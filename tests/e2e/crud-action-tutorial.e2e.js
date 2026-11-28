@@ -172,7 +172,36 @@ test.beforeEach(async ({ page }) => {
     await expect(tutorial(page)).toBeVisible();
     await expect(action(page, 'tutorial-launch')).toBeHidden();
     await expect(action(page, 'tutorial-launch')).toHaveAttribute('aria-expanded', 'true');
+    await expect(tutorial(page)).toHaveAttribute('data-resetting', 'false');
     await step(page, 'edit-record');
+    await expect(page.locator('#crud-row-states-table .tabulator-row')).toHaveCount(9);
+    const initialType = cell(page, 'REC-001', 'type');
+    await expect(initialType).toHaveText('Request');
+    await expect(initialType).toBeVisible();
+    await expect(page.locator('#crud-row-states-table .tabulator-cell.tabulator-editing')).toHaveCount(0);
+    await expect.poll(async () => {
+        try {
+            return await initialType.evaluate(async element => {
+                const snapshot = () => {
+                    const row = element.closest('.tabulator-row');
+                    const rect = element.getBoundingClientRect();
+                    return element.isConnected && row?.querySelector('[tabulator-field="id"]')?.textContent.trim() === 'REC-001'
+                        && row.querySelector('[tabulator-field="type"]') === element
+                        && element.textContent.trim() === 'Request'
+                        ? [rect.x, rect.y, rect.width, rect.height] : null;
+                };
+                const before = snapshot();
+                await new Promise(resolve => requestAnimationFrame(resolve));
+                const first = snapshot();
+                await new Promise(resolve => requestAnimationFrame(resolve));
+                const second = snapshot();
+                return before !== null && JSON.stringify(before) === JSON.stringify(first)
+                    && JSON.stringify(first) === JSON.stringify(second);
+            });
+        } catch {
+            return false;
+        }
+    }).toBe(true);
 });
 
 test('keeps the technical guide as a separate native disclosure', async ({ page }) => {

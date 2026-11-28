@@ -250,9 +250,33 @@ test('inventory tutorial reaches and completes the F2 lookup through real intera
     await step('date-picker', '1');
     await expect(calendar).not.toHaveClass(/demo-crud-tutorial-target/);
     await expect(calendar.locator('.datepicker-picker')).toHaveClass(/demo-crud-tutorial-target/);
-    const bounds = await calendar.boundingBox();
     const viewport = page.viewportSize();
-    if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > viewport.width || bounds.y + bounds.height > viewport.height) {
+    const openingBounds = await calendar.boundingBox();
+    try {
+        await expect.poll(async () => {
+            try {
+                return await calendar.evaluate(async element => {
+                    const snapshot = () => {
+                        if (!element.isConnected) return null;
+                        const { x, y, width, height } = element.getBoundingClientRect();
+                        return { x, y, width, height };
+                    };
+                    const before = snapshot();
+                    await new Promise(resolve => requestAnimationFrame(resolve));
+                    const first = snapshot();
+                    await new Promise(resolve => requestAnimationFrame(resolve));
+                    const last = snapshot();
+                    return before !== null && JSON.stringify(before) === JSON.stringify(first)
+                        && JSON.stringify(first) === JSON.stringify(last)
+                        && last.x >= 0 && last.y >= 0
+                        && last.x + last.width <= window.innerWidth
+                        && last.y + last.height <= window.innerHeight;
+                });
+            } catch {
+                return false;
+            }
+        }).toBe(true);
+    } catch (error) {
         const diagnostics = await page.evaluate(() => {
             const rect = element => {
                 if (!element) return null;
@@ -263,12 +287,9 @@ test('inventory tutorial reaches and completes the F2 lookup through real intera
             const popup = document.querySelector('.datepicker.active');
             return { cell: rect(anchor?.closest('.tabulator-cell')), anchor: rect(anchor), popup: rect(popup), popupStyle: popup?.getAttribute('style'), scrollX: window.scrollX, scrollY: window.scrollY, active: document.activeElement?.className };
         });
-        console.error('[calendar positioning diagnostics]', JSON.stringify({ viewport, ...diagnostics }));
+        console.error('[calendar positioning diagnostics]', JSON.stringify({ viewport, openingBounds, ...diagnostics }));
+        throw error;
     }
-    expect(bounds.x).toBeGreaterThanOrEqual(0);
-    expect(bounds.y).toBeGreaterThanOrEqual(0);
-    expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
-    expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
     const focusedDay = calendar.locator('.datepicker-cell.day.focused');
     const previousDay = await focusedDay.getAttribute('data-date');
     await page.keyboard.press('ArrowRight');
