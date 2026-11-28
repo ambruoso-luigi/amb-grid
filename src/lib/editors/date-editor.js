@@ -331,6 +331,35 @@ export function date(options = {}) {
                         || document.querySelector('.datepicker');
                 };
 
+                const positionPickerInViewport = () => {
+                    const popup = getPickerPopup();
+                    const editor = typeof cell?.getElement === 'function' ? cell.getElement() : wrapper;
+                    if (!popup || !editor || typeof popup.getBoundingClientRect !== 'function') return;
+
+                    const margin = 8;
+                    const viewportWidth = document.documentElement.clientWidth;
+                    const viewportHeight = document.documentElement.clientHeight;
+                    popup.style.maxWidth = `${Math.max(0, viewportWidth - margin * 2)}px`;
+                    popup.style.maxHeight = `${Math.max(0, viewportHeight - margin * 2)}px`;
+                    popup.style.boxSizing = 'border-box';
+                    popup.style.overflow = 'auto';
+
+                    const editorRect = editor.getBoundingClientRect();
+                    const popupRect = popup.getBoundingClientRect();
+                    const below = viewportHeight - margin - editorRect.bottom;
+                    const above = editorRect.top - margin;
+                    const openAbove = below < popupRect.height && above > below;
+                    const desiredTop = openAbove ? editorRect.top - popupRect.height : editorRect.bottom;
+                    const top = Math.max(margin, Math.min(desiredTop, viewportHeight - margin - popupRect.height));
+                    const left = Math.max(margin, Math.min(popupRect.left, viewportWidth - margin - popupRect.width));
+
+                    // Apply viewport-space deltas to the position already calculated for the offset parent.
+                    popup.style.left = `${parseFloat(popup.style.left) + left - popupRect.left}px`;
+                    popup.style.top = `${parseFloat(popup.style.top) + top - popupRect.top}px`;
+                    popup.classList.toggle('datepicker-orient-top', openAbove);
+                    popup.classList.toggle('datepicker-orient-bottom', !openAbove);
+                };
+
                 const isPickerFocusTarget = target => {
                     if (!target) return false;
 
@@ -494,6 +523,7 @@ export function date(options = {}) {
                     datepicker.show();
 
                     if (datepicker.active) {
+                        positionPickerInViewport();
                         addPickerKeyboardListener();
                         ensurePickerFocusTrap().activate();
 

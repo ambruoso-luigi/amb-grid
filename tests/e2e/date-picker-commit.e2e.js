@@ -51,6 +51,45 @@ const commitOutsideEditorAndVerify = async (page, cell, selectedValue) => {
 };
 
 test.describe('date picker commit regression', () => {
+    test('positions the calendar above or below the cell according to viewport space', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 720 });
+        await openDatesExample(page);
+        const cell = pickerOnlyCell(page);
+        const picker = page.locator('.datepicker.active');
+        await cell.scrollIntoViewIfNeeded();
+        await cell.evaluate(element => window.scrollBy(0, element.getBoundingClientRect().top - (window.innerHeight - 90)));
+        await enterNavigationWithClick(page, cell, 'Viewport date picker', '#dates-table');
+        const lowerCell = await cell.boundingBox();
+        await page.keyboard.press('F2');
+        await expect(picker).toBeVisible();
+        const above = await picker.boundingBox();
+        expect(720 - (lowerCell.y + lowerCell.height)).toBeLessThan(above.height);
+        expect(lowerCell.y).toBeGreaterThanOrEqual(above.height + 8);
+        expect(above.y + above.height).toBeLessThanOrEqual(lowerCell.y);
+        expect(above.x).toBeGreaterThanOrEqual(0);
+        expect(above.y).toBeGreaterThanOrEqual(0);
+        expect(above.x + above.width).toBeLessThanOrEqual(1280);
+        expect(above.y + above.height).toBeLessThanOrEqual(720);
+        await page.keyboard.press('Escape');
+        await expect(picker).toHaveCount(0);
+        await expect(cell).toBeFocused();
+        await expect(cell).not.toHaveClass(/tabulator-editing/);
+
+        await cell.evaluate(element => window.scrollBy(0, element.getBoundingClientRect().top - 100));
+        await expect(cell).toBeFocused();
+        const upperCell = await cell.boundingBox();
+        await page.keyboard.press('F2');
+        await expect(picker).toBeVisible();
+        const below = await picker.boundingBox();
+        expect(720 - upperCell.y - upperCell.height).toBeGreaterThanOrEqual(below.height + 8);
+        expect(below.y).toBeGreaterThanOrEqual(upperCell.y + upperCell.height);
+        expect(below.x).toBeGreaterThanOrEqual(0);
+        expect(below.y + below.height).toBeLessThanOrEqual(720);
+        expect(below.x + below.width).toBeLessThanOrEqual(1280);
+        await page.keyboard.press('Escape');
+        await expect(cell).toBeFocused();
+    });
+
     test('picker-only double click opens the calendar without a manual input', async ({ page }) => {
         await openDatesExample(page);
         const cell = pickerOnlyCell(page);
