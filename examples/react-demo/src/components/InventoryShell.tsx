@@ -5,11 +5,10 @@ import { CheckCircle2, CircleAlert } from 'lucide-react';
 import { InventoryGrid, type InventoryGridController } from './InventoryGrid';
 import { InventoryKpis } from './InventoryKpis';
 import { inventorySnapshot, type InventorySnapshot } from '../inventory-metrics';
-import { createSaveGate, excludedRows, reviewChanges, sendValidChanges, type SaveReview } from '../inventory-save';
+import { createSaveGate, excludedRows, fetchProducts, reviewChanges, sendValidChanges, type SaveReview } from '../inventory-save';
 import { InventoryToolbar, type InventoryFilters } from './InventoryToolbar';
 import { PayloadSheet, type InventoryPayload } from './PayloadSheet';
 import { ActionConfirmation, ChangesReport, PartialSaveAlert } from './ui/alert-dialog';
-import type { InventoryRow } from '../data/inventory';
 import {
   createDemoCommandGuide,
   type DemoCommandGuideController,
@@ -130,20 +129,20 @@ export function InventoryShell({ language }: InventoryShellProps) {
     loadAbortRef.current = abortController;
     setBusy(true);
     try {
-      const response = await fetch('/api/products', {
-        signal: abortController.signal,
-      });
-      if (!response.ok) throw new Error(`GET /api/products failed with ${response.status}`);
-      const body = await response.json() as { products: InventoryRow[] };
+      const products = await fetchProducts(abortController.signal);
       if (abortController.signal.aborted || activeGridRef.current !== controller) return;
-      await Promise.resolve(controller.replaceData(body.products));
+      await Promise.resolve(controller.replaceData(products));
       if (abortController.signal.aborted || activeGridRef.current !== controller) return;
       syncFromGrid(controller);
     } catch (error) {
       if (abortController.signal.aborted || (error instanceof DOMException && error.name === 'AbortError')) return;
       if (activeGridRef.current !== controller) return;
-      const message = languageRef.current === 'it' ? 'Impossibile caricare i prodotti.' : 'Unable to load products.';
-      showFeedback('error', error instanceof Error ? `${message} (${error.message})` : message);
+      console.error('[React inventory] Unable to load products', error);
+      const hasChanges = controller.getStateReport().hasChanges;
+      const message = languageRef.current === 'it'
+        ? (hasChanges ? 'Impossibile ricaricare i prodotti. Le modifiche non salvate sono state conservate.' : 'Impossibile caricare i prodotti.')
+        : (hasChanges ? 'Unable to reload products. Unsaved changes have been preserved.' : 'Unable to load products.');
+      showFeedback('error', message);
     } finally {
       if (loadAbortRef.current === abortController) {
         loadAbortRef.current = null;

@@ -1,11 +1,21 @@
 import { expect, test, vi } from 'vitest';
 import { inventorySnapshot, LOW_STOCK_THRESHOLD } from '../examples/react-demo/src/inventory-metrics.ts';
 import { inventoryRows } from '../examples/react-demo/src/data/inventory.ts';
-import { createSaveGate, excludedRows, reviewChanges, sendValidChanges, summarizeReport } from '../examples/react-demo/src/inventory-save.ts';
+import { createSaveGate, excludedRows, fetchProducts, reviewChanges, sendValidChanges, summarizeReport } from '../examples/react-demo/src/inventory-save.ts';
 import { CrudHelper } from '../src/lib/crud-helper.js';
 
 const row = (stockQuantity, status = 'ACTIVE', state = 'clean', cellErrors = []) => ({ state, after: { stockQuantity, status }, cellErrors });
 const report = (rows, changedRowsCount = 0, validChangedRowsCount = 0) => ({ rows, changedRowsCount, validChangedRowsCount });
+
+test('reload accepts validated JSON products and rejects HTML, HTTP errors and invalid data', async () => {
+    const signal = new AbortController().signal;
+    const respond = (body, status = 200, type = 'application/json') => async () => new Response(body, { status, headers: { 'content-type': type } });
+    await expect(fetchProducts(signal, respond(JSON.stringify({ products: inventoryRows })))).resolves.toEqual(inventoryRows);
+    await expect(fetchProducts(signal, respond('<!doctype html>', 200, 'text/html'))).rejects.toThrow('non-JSON');
+    await expect(fetchProducts(signal, respond('{}', 503))).rejects.toThrow('503');
+    await expect(fetchProducts(signal, respond(JSON.stringify({ products: [{ id: 1 }] })))).rejects.toThrow('invalid product data');
+    await expect(fetchProducts(signal, respond('{broken'))).rejects.toThrow();
+});
 
 test('counts current inventory from the complete CRUD report and distinguishes valid changes', () => {
     const rows = [row(0), row(19, 'HOLD', 'modified', [{ field: 'notes' }, { field: 'notes' }, { field: 'stockQuantity' }]), row(20), row(0, 'HOLD', 'deleted', [{ field: 'notes' }])];

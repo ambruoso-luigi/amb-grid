@@ -1,9 +1,28 @@
 import type { InventoryGridController } from './components/InventoryGrid';
 import { inventorySnapshot } from './inventory-metrics';
+import type { InventoryRow } from './data/inventory';
 
 export type SaveReport = ReturnType<InventoryGridController['getStateReport']>;
 export type SavePayload = ReturnType<InventoryGridController['getSavePayload']>;
 export type SaveReview = { report: SaveReport; payload: SavePayload; signature: string };
+
+export async function fetchProducts(signal: AbortSignal, send: typeof fetch = fetch): Promise<InventoryRow[]> {
+  const response = await send('/api/products', { signal });
+  if (!response.ok) throw new Error(`GET /api/products failed with ${response.status}`);
+  if (!/^application\/(?:[\w.+-]+\+)?json(?:\s*;|\s*$)/i.test(response.headers.get('content-type') ?? '')) {
+    throw new Error('GET /api/products returned a non-JSON response');
+  }
+  const body: unknown = await response.json();
+  const rows = body && typeof body === 'object' ? Reflect.get(body, 'products') : null;
+  const strings = ['itemCode', 'productName', 'supplierCode', 'supplierName', 'supplierCity', 'lastCheckDate', 'notes'];
+  if (!Array.isArray(rows) || !rows.every(row => row && typeof row === 'object'
+    && Number.isSafeInteger(row.id) && strings.every(field => typeof row[field] === 'string')
+    && Number.isFinite(row.stockQuantity) && Number.isFinite(row.unitPrice)
+    && typeof row.requiresInspection === 'boolean' && ['ACTIVE', 'HOLD', 'REVIEW'].includes(row.status))) {
+    throw new Error('GET /api/products returned invalid product data');
+  }
+  return rows as InventoryRow[];
+}
 
 export function createSaveGate() {
   let active = false;
