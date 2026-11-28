@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createDemoActionTutorial } from '../src/demo/components/demo-action-tutorial.js';
+import { REACT_INVENTORY_TUTORIAL_ENABLED, reactInventoryTutorialSteps } from '../examples/react-demo/src/react-inventory-tutorial.ts';
 
 class ElementMock extends EventTarget {
     constructor(tagName) {
@@ -57,6 +58,56 @@ afterEach(() => {
 });
 
 describe('demo action tutorial controller', () => {
+    test('React infrastructure keeps the public launcher disabled and all seven phases blocked until semantic actions exist', () => {
+        expect(REACT_INVENTORY_TUTORIAL_ENABLED).toBe(false);
+        expect(reactInventoryTutorialSteps).toHaveLength(7);
+        expect(new Set(reactInventoryTutorialSteps.map(step => step.id)).size).toBe(7);
+        const { controller } = mount(reactInventoryTutorialSteps, { variant: 'crud', tutorialCopyPrefix: 'examples.reactInventory' });
+        const captured = controller.capture();
+        expect(controller.notify('stock-quantity', { succeeded: true, committed: true }, captured)).toBe(false);
+        controller.setLocale('it');
+        expect(controller.capture()).toEqual(captured);
+    });
+
+    test('optional asynchronous close awaits restoration and remains recoverable on failure', async () => {
+        let resolveRestore;
+        const restore = vi.fn(() => new Promise(resolve => { resolveRestore = resolve; }));
+        const closed = vi.fn();
+        const { controller, root, button } = mount(undefined, { variant: 'crud', onBeforeSkip: restore, onSkipSuccess: closed });
+        const before = controller.capture();
+        const failed = controller.skip();
+        await Promise.resolve();
+        expect(root.getAttribute('data-hidden')).toBe('false');
+        expect(root.getAttribute('aria-busy')).toBe('true');
+        expect(controller.capture()).toBeNull();
+        expect(button('skip').disabled).toBe(true);
+        controller.skip();
+        controller.restart();
+        expect(restore).toHaveBeenCalledTimes(1);
+        resolveRestore(false);
+        expect(await failed).toBe(false);
+        expect(controller.capture()).toEqual(before);
+        expect(closed).not.toHaveBeenCalled();
+        const completed = controller.skip();
+        await Promise.resolve();
+        resolveRestore(true);
+        expect(await completed).toBe(true);
+        expect(root.getAttribute('data-hidden')).toBe('true');
+        expect(closed).toHaveBeenCalledTimes(1);
+    });
+
+    test('destroy during asynchronous restoration does not announce a successful close', async () => {
+        let resolveRestore;
+        const closed = vi.fn();
+        const { controller } = mount(undefined, { variant: 'crud', onBeforeSkip: () => new Promise(resolve => { resolveRestore = resolve; }), onSkipSuccess: closed });
+        const pending = controller.skip();
+        await Promise.resolve();
+        controller.destroy();
+        resolveRestore(true);
+        expect(await pending).toBe(false);
+        expect(closed).not.toHaveBeenCalled();
+    });
+
     test('optional restart guard preserves progress when declined and prevents concurrent restarts', async () => {
         let decide;
         const guard = vi.fn(() => new Promise(resolve => { decide = resolve; }));

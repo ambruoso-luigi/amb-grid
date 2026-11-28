@@ -7,8 +7,9 @@ import { demoIcon } from '../demo-icons.js';
  * Each action accepts `resultKey` for supporting text and `successKey` for completion feedback.
  * Capture a fresh context for each operation; feedback timers only change the displayed text.
  * Optional onRestart awaits application cleanup; onStateChange reports the current phase and visibility.
+ * Optional onBeforeSkip awaits restoration and must return true before the panel closes.
  */
-export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey, completedKey = 'tutorial.completed', onBeforeRestart, onRestart, onStateChange, onCompleteAction, onCompleteSuccess, variant = 'default', tutorialCopyPrefix = 'examples.crudRowStates', initiallyHidden = false, externalOpenButton = null, panelId = '' }) {
+export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey, completedKey = 'tutorial.completed', onBeforeRestart, onRestart, onBeforeSkip, onSkipSuccess, onStateChange, onCompleteAction, onCompleteSuccess, variant = 'default', tutorialCopyPrefix = 'examples.crudRowStates', initiallyHidden = false, externalOpenButton = null, panelId = '' }) {
     const isCrud = variant === 'crud';
     let language = locale === 'en' ? 'en' : 'it';
     let index = 0;
@@ -28,6 +29,8 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
     let restartSequence = 0;
     let completeActionPending = false;
     let completeActionFailed = false;
+    let skipPending = false;
+    let skipFailed = false;
     let pendingFocusCleanup = null;
     const root = document.createElement('section');
     const bar = document.createElement('div');
@@ -141,7 +144,7 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
         root.setAttribute('data-tutorial-step', complete ? 'complete' : steps[index].id);
         root.setAttribute('data-tutorial-action-index', complete ? '' : String(actionIndex));
         root.setAttribute('data-feedback', String(feedbackKey !== null));
-        root.setAttribute('aria-busy', String(resetting || beforeRestartPending || completeActionPending));
+        root.setAttribute('aria-busy', String(resetting || beforeRestartPending || completeActionPending || skipPending));
         root.setAttribute('data-resetting', String(resetting));
         if (isCrud) root.setAttribute('data-completing', String(completeActionPending));
         if (isCrud) root.setAttribute('data-hidden', String(hidden));
@@ -175,23 +178,24 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
             instructionRevision += 1;
             instruction.setAttribute('data-transition', instructionRevision % 2 ? 'odd' : 'even');
         }
-        result.hidden = resetting || restartFailed || Boolean(feedbackKey) || !action?.resultKey;
-        result.textContent = result.hidden ? '' : copy(action.resultKey);
+        result.hidden = !skipPending && !skipFailed && (resetting || restartFailed || Boolean(feedbackKey) || !action?.resultKey);
+        result.textContent = skipPending ? copy(`${tutorialCopyPrefix}.tutorialRestoring`)
+            : skipFailed ? copy(`${tutorialCopyPrefix}.tutorialRestoreFailed`) : result.hidden ? '' : copy(action.resultKey);
         if (isCrud) {
             completeActions.hidden = !complete || hidden;
-            finishButton.disabled = completeActionPending;
+            finishButton.disabled = completeActionPending || skipPending;
             finishButton.setAttribute('aria-busy', String(completeActionPending));
             finishButton.setAttribute('aria-disabled', String(completeActionPending));
             finishLabel.textContent = copy(`${tutorialCopyPrefix}.tutorialFinish`);
-            completeButton.disabled = completeActionPending;
+            completeButton.disabled = completeActionPending || skipPending;
             completeButton.setAttribute('aria-busy', String(completeActionPending));
             completeButton.setAttribute('aria-disabled', String(completeActionPending));
             completeLabel.textContent = copy(`${tutorialCopyPrefix}.tutorialOpenGuide`);
             completeStatus.hidden = !completeActionPending && !completeActionFailed;
             completeStatus.textContent = completeActionPending ? copy(`${tutorialCopyPrefix}.tutorialRestoring`)
                 : completeActionFailed ? copy(`${tutorialCopyPrefix}.tutorialRestoreFailed`) : '';
-            skipButton.disabled = completeActionPending || beforeRestartPending || (Boolean(onBeforeRestart) && resetting);
-            restartButton.disabled = completeActionPending || beforeRestartPending || (Boolean(onBeforeRestart) && resetting);
+            skipButton.disabled = skipPending || completeActionPending || beforeRestartPending || (Boolean(onBeforeRestart) && resetting);
+            restartButton.disabled = skipPending || completeActionPending || beforeRestartPending || (Boolean(onBeforeRestart) && resetting);
             skipLabel.textContent = copy(`${tutorialCopyPrefix}.tutorialClose`);
             restartLabel.textContent = copy('tutorial.restart');
         } else {
@@ -199,18 +203,35 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
             restartButton.textContent = copy('tutorial.restart');
         }
         reopenButton.textContent = copy('tutorial.reopen');
-        restartButton.setAttribute('aria-disabled', String(resetting || beforeRestartPending || completeActionPending));
+        restartButton.setAttribute('aria-disabled', String(resetting || beforeRestartPending || completeActionPending || skipPending));
         onStateChange?.({ stepId: complete ? null : steps[index].id, actionIndex, hidden, complete, resetting, ...(onBeforeRestart ? { beforeRestartPending } : {}), restartFailed, destroyed });
     }
 
     function skip() {
-        if (destroyed || hidden || completeActionPending || beforeRestartPending || (onBeforeRestart && resetting)) return;
+        if (destroyed || hidden || skipPending || completeActionPending || beforeRestartPending || (onBeforeRestart && resetting)) return;
         const restoreFocus = [skipButton, restartButton].includes(document.activeElement);
-        clearFeedback();
-        hidden = true;
-        generation += 1;
+        const finish = () => {
+            clearFeedback();
+            hidden = true;
+            generation += 1;
+            render();
+            if (restoreFocus) (externalOpenButton || reopenButton).focus({ preventScroll: true });
+            onSkipSuccess?.();
+            return true;
+        };
+        // Existing callers retain synchronous close. Only opted-in applications await restoration.
+        if (!onBeforeSkip) return finish();
+        skipPending = true;
+        skipFailed = false;
         render();
-        if (restoreFocus) (externalOpenButton || reopenButton).focus({ preventScroll: true });
+        return Promise.resolve().then(() => onBeforeSkip()).then(value => value === true, () => false).then(succeeded => {
+            if (destroyed) return false;
+            skipPending = false;
+            skipFailed = !succeeded;
+            if (succeeded) return finish();
+            render();
+            return false;
+        });
     }
 
     function reopen() {
@@ -225,6 +246,7 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
     function beginRestart() {
         const previous = onBeforeRestart ? { index, actionIndex, hidden } : null;
         clearFeedback();
+        skipFailed = false;
         completeActionFailed = false;
         index = 0;
         actionIndex = 0;
@@ -253,7 +275,7 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
     }
 
     function restart() {
-        if (destroyed || resetting || beforeRestartPending || completeActionPending) return;
+        if (destroyed || resetting || beforeRestartPending || completeActionPending || skipPending) return;
         const restoreExternalFocus = hidden && externalOpenButton && document.activeElement === externalOpenButton;
         let focusMoved = false;
         const trackFocus = event => {
@@ -314,7 +336,7 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
     }
 
     async function completeAndExit(openGuide) {
-        if (!isCrud || destroyed || hidden || index !== steps.length || completeActionPending) return false;
+        if (!isCrud || destroyed || hidden || index !== steps.length || completeActionPending || skipPending) return false;
         completeActionPending = true;
         completeActionFailed = false;
         render();
@@ -355,13 +377,13 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
     render();
 
     return {
-        capture: () => destroyed || hidden || resetting || beforeRestartPending || restartFailed || index === steps.length ? null : {
+        capture: () => destroyed || hidden || resetting || beforeRestartPending || skipPending || restartFailed || index === steps.length ? null : {
             generation, stepId: steps[index].id,
             ...(hasMicroActions(steps[index]) ? { actionIndex } : {})
         },
         notify(actionId, payload, context) {
             const step = steps[index];
-            if (destroyed || hidden || resetting || beforeRestartPending || restartFailed || !step || !context || context.generation !== generation || context.stepId !== step.id) return false;
+            if (destroyed || hidden || resetting || beforeRestartPending || skipPending || restartFailed || !step || !context || context.generation !== generation || context.stepId !== step.id) return false;
             const actions = actionsFor(step);
             const hasActions = hasMicroActions(step);
             if (hasActions && context.actionIndex !== actionIndex) return false;

@@ -56,7 +56,8 @@ test('decorates dynamic buttons without replacing them and disconnects the obser
 
 test('keeps the JavaScript guide before its tutorial and scopes visual styles', () => {
     const source = readFileSync(new URL('../src/demo/full-demo.js', import.meta.url), 'utf8');
-    const css = readFileSync(new URL('../src/demo/demo.css', import.meta.url), 'utf8');
+    const css = readFileSync(new URL('../src/demo/demo.css', import.meta.url), 'utf8')
+        + readFileSync(new URL('../src/demo/components/demo-tutorial-effects.css', import.meta.url), 'utf8');
     expect(source.indexOf('summaryKey: \'mainDemo.guide.summary\'')).toBeLessThan(source.indexOf('class="demo-main-tutorial-host"'));
     expect(source).toContain('stopLookupIcons();');
     expect(source).toContain('stopDateIcons();');

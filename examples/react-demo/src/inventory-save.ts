@@ -49,7 +49,7 @@ export function reviewChanges(grid: InventoryGridController): SaveReview {
   return { report, payload, signature: JSON.stringify({ changes: payload.changes, invalid: report.invalidChangedRows }) };
 }
 
-export async function sendValidChanges(grid: InventoryGridController, current: SaveReview, send: typeof fetch = fetch) {
+export async function sendValidChanges(grid: InventoryGridController, current: SaveReview, send: typeof fetch = fetch, signal?: AbortSignal) {
   const candidates = current.report.validChangedRows.map(({ key, tempId, state }) => ({ key, tempId, state }));
   const response = await send('/api/products/save', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(current.payload.changes),
@@ -57,6 +57,7 @@ export async function sendValidChanges(grid: InventoryGridController, current: S
   if (!response.ok) throw new Error(`POST /api/products/save failed with ${response.status}`);
   try {
     const result = await response.json() as { insertedIds: { tempId?: string; id: number }[] };
+    signal?.throwIfAborted();
     const idByTempId = new Map(result.insertedIds.filter(({ tempId }) => Boolean(tempId)).map(({ tempId, id }) => [tempId as string, id]));
     const newRows = candidates.filter(candidate => candidate.state === 'new');
     if (newRows.some(candidate => !candidate.tempId || !idByTempId.has(candidate.tempId))) throw new Error('Missing backend identifiers');

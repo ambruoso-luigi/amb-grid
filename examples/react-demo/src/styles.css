@@ -129,6 +129,10 @@ button, a { outline-offset: 3px; }
 @media (max-width: 479px) { .react-alert__content, .react-sheet__content { gap: 12px; padding: 16px; }.react-alert__body { gap: 12px; }.react-alert__summary { grid-template-columns: 1fr; }.react-alert__actions { align-items: stretch; flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { .react-dialog__actions button { transition: none; } }
 .react-demo-bootstrap-error { color: #a43e35; margin: 40px auto; max-width: 760px; padding: 20px; }
+.react-demo-panel .inventory-operations[hidden] { display: none; }
+.react-inventory-tutorial-host { min-width: 0; width: 100%; }
+.react-inventory-tutorial-host:has(> [hidden]) { display: none; }
+.react-demo-intro__commands { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; }
 @keyframes react-overlay-in { from { opacity: 0; } }
 @keyframes react-sheet-in { from { transform: translateX(100%); } }
 @keyframes react-alert-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } }

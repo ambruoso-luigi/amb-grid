@@ -6,6 +6,7 @@ export type InventoryGridController = ReturnType<typeof AMB.table>;
 
 type InventoryGridProps = {
   language: 'it' | 'en';
+  request?: typeof fetch;
   onConfirmDelete: (itemCode: string) => Promise<boolean>;
   onReady: (grid: InventoryGridController | null) => void;
   onStateChange: (grid: InventoryGridController) => void;
@@ -86,7 +87,7 @@ const calculationFormatters = {
   },
 };
 
-const supplierLookup = AMB.lookup({
+const createSupplierLookup = (request: typeof fetch) => AMB.lookup({
   keyField: 'id',
   valueField: 'code',
   labelField: 'description',
@@ -105,7 +106,7 @@ const supplierLookup = AMB.lookup({
     supplierCity: 'city',
   },
   load: async ({ query }) => {
-    const response = await fetch(`/api/suppliers?query=${encodeURIComponent(query)}`);
+    const response = await request(`/api/suppliers?query=${encodeURIComponent(query)}`);
     if (!response.ok) throw new Error(`GET /api/suppliers failed with ${response.status}`);
 
     const body = await response.json() as { suppliers: Supplier[] };
@@ -113,7 +114,7 @@ const supplierLookup = AMB.lookup({
   },
 });
 
-export function InventoryGrid({ language, onConfirmDelete, onReady, onStateChange }: InventoryGridProps) {
+export function InventoryGrid({ language, request = fetch, onConfirmDelete, onReady, onStateChange }: InventoryGridProps) {
   const gridElementRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<InventoryGridController | null>(null);
   const languageRef = useRef(language);
@@ -131,6 +132,7 @@ export function InventoryGrid({ language, onConfirmDelete, onReady, onStateChang
     if (!gridElementRef.current) return;
 
     const supplierDialog = new AMB.LookupDialog();
+    const supplierLookup = createSupplierLookup(request);
     const tableOptions = {
       selector: gridElementRef.current,
       data: [],
@@ -213,7 +215,7 @@ export function InventoryGrid({ language, onConfirmDelete, onReady, onStateChang
       window.clearTimeout(initializeGrid);
       destroyGrid();
     };
-  }, [onConfirmDelete, onReady, onStateChange]);
+  }, [onConfirmDelete, onReady, onStateChange, request]);
 
   return <div className="react-demo-grid" ref={gridElementRef} />;
 }

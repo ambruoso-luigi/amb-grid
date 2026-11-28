@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, CircleAlert } from 'lucide-react';
@@ -15,7 +15,16 @@ import {
 } from '../../../../src/demo/components/demo-command-guide';
 
 type Language = 'it' | 'en';
-type InventoryShellProps = { language: Language };
+export type InventoryShellHandle = { canSuspend: () => boolean; resume: () => void };
+type InventoryShellProps = {
+  language: Language;
+  suspended?: boolean;
+  request?: typeof fetch;
+  requestSignal?: AbortSignal;
+  sessionRef?: Ref<InventoryShellHandle>;
+  onLoaded?: (success: boolean) => void;
+  tutorial?: boolean;
+};
 
 const emptyPayload: InventoryPayload = {
   canSave: false,
@@ -52,7 +61,7 @@ const applyGridView = (controller: InventoryGridController, query: string, filte
   });
 };
 
-export function InventoryShell({ language }: InventoryShellProps) {
+export function InventoryShell({ language, suspended = false, request = fetch, requestSignal, sessionRef, onLoaded, tutorial = false }: InventoryShellProps) {
   const shouldReduceMotion = useReducedMotion();
   const [grid, setGrid] = useState<InventoryGridController | null>(null);
   const [snapshot, setSnapshot] = useState(emptySnapshot);
@@ -80,14 +89,26 @@ export function InventoryShell({ language }: InventoryShellProps) {
   const commandGuideHostRef = useRef<HTMLDivElement | null>(null);
   const commandGuideTriggerRef = useRef<HTMLButtonElement | null>(null);
   const commandGuideRef = useRef<DemoCommandGuideController | null>(null);
+  const workspaceRef = useRef<HTMLElement | null>(null);
+  const onLoadedRef = useRef(onLoaded);
+  onLoadedRef.current = onLoaded;
+  const mountedRef = useRef(true);
+  const pendingMutations = useRef(0);
+
+  useImperativeHandle(sessionRef, () => ({
+    canSuspend: () => Boolean(grid) && !busy && !saving && !loadAbortRef.current && pendingMutations.current === 0
+      && !payloadOpen && !partialSaveOpen && !reportOpen && !confirmation
+      && !workspaceRef.current?.querySelector('.tabulator-editing'),
+    resume: () => { grid?.redraw(true); grid?.recalc(); },
+  }), [grid, busy, saving, payloadOpen, partialSaveOpen, reportOpen, confirmation]);
 
   useEffect(() => {
-    if (!commandGuideHostRef.current || !commandGuideTriggerRef.current) return;
+    if (suspended || !commandGuideHostRef.current || !commandGuideTriggerRef.current) return;
 
     const controller = createDemoCommandGuide({
       host: commandGuideHostRef.current,
       trigger: commandGuideTriggerRef.current,
-      locale: language,
+      locale: languageRef.current,
     });
     commandGuideRef.current = controller;
 
@@ -95,7 +116,7 @@ export function InventoryShell({ language }: InventoryShellProps) {
       controller.destroy();
       if (commandGuideRef.current === controller) commandGuideRef.current = null;
     };
-  }, []);
+  }, [suspended]);
 
   useEffect(() => {
     commandGuideRef.current?.setLocale(language);
@@ -107,13 +128,17 @@ export function InventoryShell({ language }: InventoryShellProps) {
     feedbackTimer.current = setTimeout(() => setFeedback(null), 4200);
   }, []);
 
-  useEffect(() => () => {
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+    mountedRef.current = false;
     if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
     loadAbortRef.current?.abort();
     loadAbortRef.current = null;
     activeGridRef.current = null;
     confirmDeleteRef.current?.(false);
     confirmDeleteRef.current = null;
+    };
   }, []);
 
   const syncFromGrid = useCallback((controller: InventoryGridController) => {
@@ -129,11 +154,12 @@ export function InventoryShell({ language }: InventoryShellProps) {
     loadAbortRef.current = abortController;
     setBusy(true);
     try {
-      const products = await fetchProducts(abortController.signal);
+      const products = await fetchProducts(abortController.signal, request);
       if (abortController.signal.aborted || activeGridRef.current !== controller) return;
       await Promise.resolve(controller.replaceData(products));
       if (abortController.signal.aborted || activeGridRef.current !== controller) return;
       syncFromGrid(controller);
+      onLoadedRef.current?.(true);
     } catch (error) {
       if (abortController.signal.aborted || (error instanceof DOMException && error.name === 'AbortError')) return;
       if (activeGridRef.current !== controller) return;
@@ -143,13 +169,14 @@ export function InventoryShell({ language }: InventoryShellProps) {
         ? (hasChanges ? 'Impossibile ricaricare i prodotti. Le modifiche non salvate sono state conservate.' : 'Impossibile caricare i prodotti.')
         : (hasChanges ? 'Unable to reload products. Unsaved changes have been preserved.' : 'Unable to load products.');
       showFeedback('error', message);
+      onLoadedRef.current?.(false);
     } finally {
       if (loadAbortRef.current === abortController) {
         loadAbortRef.current = null;
         if (activeGridRef.current === controller) setBusy(false);
       }
     }
-  }, [showFeedback, syncFromGrid]);
+  }, [showFeedback, syncFromGrid, request]);
 
   const handleGridReady = useCallback((controller: InventoryGridController | null) => {
     if (!controller) {
@@ -166,7 +193,8 @@ export function InventoryShell({ language }: InventoryShellProps) {
   const addProduct = useCallback(() => {
     if (!grid) return;
     const itemCode = `ITM-${nextItemNumber.current++}`;
-    void Promise.resolve(grid.addRow({
+    pendingMutations.current += 1;
+    void Promise.resolve().then(() => grid.addRow({
       itemCode,
       productName: '',
       supplierCode: 'SUP-001',
@@ -179,10 +207,11 @@ export function InventoryShell({ language }: InventoryShellProps) {
       lastCheckDate: '2026-09-10',
       notes: '',
     })).then(() => {
+      if (!mountedRef.current || requestSignal?.aborted) return;
       grid.validateChanges();
       syncFromGrid(grid);
-    });
-  }, [grid, syncFromGrid]);
+    }).finally(() => { pendingMutations.current -= 1; });
+  }, [grid, syncFromGrid, requestSignal]);
 
   const openReport = useCallback(() => {
     if (!grid) return;
@@ -217,17 +246,19 @@ export function InventoryShell({ language }: InventoryShellProps) {
   const sendReviewedChanges = useCallback(async (current: SaveReview) => {
     if (!grid) return;
     try {
-      await sendValidChanges(grid, current);
+      await sendValidChanges(grid, current, request, requestSignal);
+      if (!mountedRef.current || requestSignal?.aborted) return;
       syncFromGrid(grid);
       setPartialSaveOpen(false);
       showFeedback(current.payload.isPartialSave ? 'warning' : 'success', languageRef.current === 'it' ? (current.payload.isPartialSave ? 'Modifiche valide salvate. Le righe con errori restano da correggere.' : 'Modifiche salvate correttamente.') : (current.payload.isPartialSave ? 'Valid changes saved. Rows containing errors still need correction.' : 'Changes saved successfully.'));
     } catch (error) {
+      if (!mountedRef.current || requestSignal?.aborted) return;
       syncFromGrid(grid);
       showFeedback('error', error instanceof Error && error.message === 'Local reconciliation failed after server response'
         ? (languageRef.current === 'it' ? 'Il server ha risposto, ma il riallineamento locale non è stato completato. Verifica le righe prima di riprovare.' : 'The server responded, but local reconciliation did not complete. Check the rows before retrying.')
         : (languageRef.current === 'it' ? 'Impossibile salvare le modifiche. I dati non salvati sono stati conservati.' : 'Unable to save changes. Unsaved data has been preserved.'));
     }
-  }, [grid, showFeedback, syncFromGrid]);
+  }, [grid, showFeedback, syncFromGrid, request, requestSignal]);
 
   const prepareSave = useCallback(async (confirmed?: SaveReview) => {
     if (!grid || !saveGate.current.begin()) return;
@@ -277,13 +308,13 @@ export function InventoryShell({ language }: InventoryShellProps) {
   }, []);
 
   return (
-    <motion.section animate={{ opacity: 1, y: 0 }} className="inventory-operations" id="inventory-operations" initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }} transition={{ duration: 0.45, ease: 'easeOut' }}>
+    <motion.section ref={workspaceRef} hidden={suspended} inert={suspended} animate={{ opacity: 1, y: 0 }} className="inventory-operations" id={tutorial ? 'react-tutorial-operations' : 'inventory-operations'} initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }} transition={{ duration: 0.45, ease: 'easeOut' }}>
       <div className="inventory-workspace">
         <InventoryKpis language={language} snapshot={snapshot} />
         <div className="demo-command-guide-host" ref={commandGuideHostRef} />
-        <InventoryToolbar busy={busy} commandGuideTriggerRef={commandGuideTriggerRef} filters={filters} filtersOpen={filtersOpen} gridReady={Boolean(grid)} language={language} onAdd={addProduct} onCommandGuideToggle={handleCommandGuideToggle} onFiltersChange={updateFilters} onFiltersClose={() => setFiltersOpen(false)} onFiltersToggle={() => setFiltersOpen((open) => !open)} onPayload={() => setPayloadOpen(true)} onReload={requestReload} onSave={() => void prepareSave()} onSearch={updateSearch} onReport={openReport} pending={snapshot.ready} searchQuery={searchQuery} />
+        <InventoryToolbar busy={busy || suspended} commandGuideTriggerRef={commandGuideTriggerRef} filters={filters} filtersOpen={filtersOpen && !suspended} gridReady={Boolean(grid)} language={language} onAdd={addProduct} onCommandGuideToggle={handleCommandGuideToggle} onFiltersChange={updateFilters} onFiltersClose={() => setFiltersOpen(false)} onFiltersToggle={() => setFiltersOpen((open) => !open)} onPayload={() => setPayloadOpen(true)} onReload={requestReload} onSave={() => void prepareSave()} onSearch={updateSearch} onReport={openReport} pending={snapshot.ready} searchQuery={searchQuery} />
         {feedback && <motion.div animate={{ opacity: 1, y: 0 }} className="inventory-feedback" data-tone={feedback.tone} initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }} role="status">{feedback.tone === 'success' ? <CheckCircle2 aria-hidden="true" size={16} /> : <CircleAlert aria-hidden="true" size={16} />}{feedback.text}</motion.div>}
-        <div className="react-demo-grid-shell" aria-busy={busy} inert={busy}><InventoryGrid language={language} onConfirmDelete={confirmDelete} onReady={handleGridReady} onStateChange={syncFromGrid} /></div>
+        <div className="react-demo-grid-shell" aria-busy={busy} inert={busy}><InventoryGrid language={language} request={request} onConfirmDelete={confirmDelete} onReady={handleGridReady} onStateChange={syncFromGrid} /></div>
       </div>
       <PayloadSheet language={language} onOpenChange={setPayloadOpen} open={payloadOpen} payload={payload} />
       <PartialSaveAlert busy={saving} excluded={review ? excludedRows(review.report, language) : []} language={language} invalidCount={review?.report.invalidChangedRowsCount ?? 0} onConfirm={() => review && void prepareSave(review)} onOpenChange={setPartialSaveOpen} open={partialSaveOpen} validCount={review?.report.validChangedRowsCount ?? 0} />

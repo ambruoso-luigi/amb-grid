@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { readDemoLanguage } from '../../../src/demo/demo-language-switch.js';
-import { InventoryShell } from './components/InventoryShell';
+import { InventoryWorkspace } from './components/InventoryWorkspace';
 import { ReactHero } from './components/ReactHero';
 import { ReactGettingStarted } from './components/ReactGettingStarted';
-import { TableGuideAccordion } from './components/TableGuideAccordion';
 
 type Language = 'it' | 'en';
 
@@ -25,8 +24,7 @@ export default function App() {
     <main className="react-demo-page">
       <ReactHero language={language} />
       <section aria-label={language === 'it' ? 'Demo di integrazione React' : 'React integration demo'} className="react-demo-panel">
-        <TableGuideAccordion language={language} />
-        <InventoryShell language={language} />
+        <InventoryWorkspace language={language} />
       </section>
       <ReactGettingStarted language={language} />
     </main>

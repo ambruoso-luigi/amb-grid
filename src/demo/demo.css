@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "./components/demo-tutorial-effects.css";
 @source "../../index.html";
 @source "./**/*.{js,html}";
 @plugin "daisyui" {
@@ -88,7 +89,7 @@ body {
         var(--amb-site-bg);
     background-size: auto, 64px 64px, 64px 64px, auto;
     color: var(--amb-site-navy);
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-family: var(--demo-tutorial-font-family);
     line-height: 1.5;
     margin: 0;
 }
@@ -1901,13 +1902,6 @@ a {
     min-width: 0;
 }
 
-.js-guide-page #javascript-demo .demo-main-tutorial-note {
-    color: #50677c;
-    font-size: 13px;
-    grid-column: 1 / -1;
-    margin: 8px 0;
-}
-
 .js-guide-page #javascript-demo .demo-app-shell > .demo-disclosure--technical {
     display: contents;
 }
@@ -2107,15 +2101,6 @@ body :is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-con
     line-height: 1.2;
     overflow: visible;
     white-space: nowrap;
-}
-
-:is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-confirm-dialog__button.demo-crud-tutorial-target {
-    z-index: 1;
-}
-
-:is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-confirm-dialog__button.demo-crud-tutorial-target::after {
-    inset: -3px;
-    border-radius: 10px;
 }
 
 :is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-confirm-dialog__button--cancel {
@@ -4766,144 +4751,10 @@ body :is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-con
     white-space: normal;
 }
 
-.demo-crud-tutorial-target {
-    position: relative;
-}
-
-.demo-crud-tutorial-target::after {
-    border: 2px solid #4aa8ff;
-    border-radius: 4px;
-    box-shadow: 0 0 0 2px rgb(189 227 255 / 82%), 0 0 12px rgb(125 199 255 / 75%);
-    content: '';
-    inset: 1px;
-    pointer-events: none;
-    position: absolute;
-    z-index: 1;
-}
-
-:is(#crud-row-states-table, #validation-table, #column-calculations-table) .amb-row-action-button.demo-crud-tutorial-target::after,
-:is(#crud-row-states-table, #validation-table, #column-calculations-table) .amb-row-action-button.demo-crud-tutorial-target--rays::before {
-    content: none;
-}
-
-:is(#crud-row-states-table, #validation-table, #column-calculations-table) .amb-row-action-button.demo-crud-tutorial-target:hover {
-    transform: none;
-}
-
-.demo-crud-row-action-glow {
-    position: fixed;
-    z-index: 20;
-    pointer-events: none;
-}
-
-.demo-crud-row-action-glow::after {
-    border: 2px solid #4aa8ff;
-    border-radius: 8px;
-    box-shadow: 0 0 0 2px rgb(189 227 255 / 82%), 0 0 12px rgb(125 199 255 / 75%);
-    content: '';
-    inset: -2px;
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.demo-crud-row-action-glow--pulse::after {
-    animation: demo-crud-target-pulse 4.15s ease-in-out infinite;
-}
-
-.demo-crud-tutorial-target--pulse:not(.tabulator-cell)::after {
-    animation: demo-crud-target-pulse 4.15s ease-in-out infinite;
-}
-
-@keyframes demo-crud-target-pulse {
-    0%, 25.4%, 53.2%, 100% {
-        box-shadow: 0 0 0 2px rgb(189 227 255 / 82%), 0 0 12px rgb(125 199 255 / 75%);
-    }
-
-    12.7%, 40.5% {
-        box-shadow: 0 0 0 8px rgb(189 227 255 / 64%), 0 0 25px rgb(74 168 255 / 82%);
-    }
-}
-
-.demo-crud-tutorial-target--rays::before,
-.demo-crud-row-action-glow--rays::before,
-:is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch:not([hidden]):not([data-demo-crud-rays-consumed])::before,
-.demo-action-tutorial--crud[data-tutorial-step="complete"] .demo-action-tutorial__complete-button[data-tutorial-action="finish"]:not(:disabled)::before {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cdefs%3E%3ClinearGradient id='ice' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%234AA8FF'/%3E%3Cstop offset='.42' stop-color='%2366B9FF'/%3E%3Cstop offset='.78' stop-color='%238FCEFF'/%3E%3Cstop offset='1' stop-color='%23BDE3FF' stop-opacity='.78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23ice)'%3E%3Cpath d='M0 0 C-1 -2.2 -2.8 -6.5 -2.8 -9.5 C-2.8 -12 -1.5 -13.5 0 -13.5 C1.5 -13.5 2.8 -12 2.8 -9.5 C2.8 -6.5 1 -2.2 0 0Z' transform='translate(19 16)'/%3E%3Cpath d='M0 0 C-1 -2.2 -2.8 -6.5 -2.8 -9.5 C-2.8 -12 -1.5 -13.5 0 -13.5 C1.5 -13.5 2.8 -12 2.8 -9.5 C2.8 -6.5 1 -2.2 0 0Z' transform='translate(27 18) rotate(45)'/%3E%3Cpath d='M0 0 C-1 -2.2 -2.8 -6.5 -2.8 -9.5 C-2.8 -12 -1.5 -13.5 0 -13.5 C1.5 -13.5 2.8 -12 2.8 -9.5 C2.8 -6.5 1 -2.2 0 0Z' transform='translate(28 27) rotate(90)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-    content: '';
-    filter: drop-shadow(0 0 3px #7dc7ff) drop-shadow(0 0 6px #4aa8ff);
-    height: 38px;
-    opacity: 1;
-    pointer-events: none;
-    position: absolute;
-    z-index: 2;
-    right: -17px;
-    top: -17px;
-    width: 42px;
-    animation: demo-crud-rays 4.15s ease-in-out infinite;
-}
-
-.demo-parsers-grid .tabulator-cell.demo-crud-tutorial-target--rays {
-    overflow: visible;
-    z-index: 2;
-}
-
-@keyframes demo-crud-rays {
-    0%, 25.4%, 53.2%, 100% {
-        opacity: 0.08;
-    }
-
-    12.7%, 40.5% {
-        opacity: 1;
-    }
-}
-
 @property --demo-crud-trace-angle {
     syntax: '<angle>';
     inherits: false;
     initial-value: 0deg;
-}
-
-@supports (mask-composite: exclude) {
-    .tabulator-cell.demo-crud-tutorial-target::after {
-        background: conic-gradient(from var(--demo-crud-trace-angle), #4aa8ff, #7dc7ff 55deg, transparent 115deg 245deg, #bde3ff 305deg, #4aa8ff);
-        border-color: #bde3ff;
-        box-sizing: border-box;
-        filter: drop-shadow(0 0 4px #7dc7ff);
-        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        mask-composite: exclude;
-        padding: 2px;
-    }
-
-    .tabulator-cell.demo-crud-tutorial-target--pulse::after {
-        animation: demo-crud-cell-trace 3.8s linear infinite;
-    }
-}
-
-@keyframes demo-crud-cell-trace {
-    to { --demo-crud-trace-angle: 360deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .demo-crud-tutorial-target--pulse::after,
-    .demo-crud-row-action-glow--pulse::after {
-        animation: none;
-    }
-
-    .demo-crud-tutorial-target--rays::before,
-    .demo-crud-row-action-glow--rays::before,
-    :is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch::before,
-    .demo-action-tutorial--crud .demo-action-tutorial__complete-button[data-tutorial-action="finish"]::before {
-        animation: none;
-    }
-
-    .tabulator-cell.demo-crud-tutorial-target::after {
-        background: none;
-        border-color: #4aa8ff;
-        filter: none;
-        mask: none;
-        padding: 0;
-    }
 }
 
 .demo-report-dialog[hidden] {
@@ -5543,90 +5394,19 @@ body :is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-con
     justify-self: stretch;
 }
 
-:is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch {
-    align-items: center;
-    animation: demo-crud-launch-glow 4.15s ease-in-out infinite;
-    border: 1px solid;
-    box-sizing: border-box;
-    cursor: pointer;
-    display: inline-flex;
-    flex: 0 0 auto;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    gap: 7px;
-    height: 44px;
-    min-height: 44px;
-    padding: 6px 11px;
-    padding-block: 0;
-    position: relative;
-}
-
-:is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch > svg.demo-icon {
-    align-self: center;
-    color: #fff;
-    display: block;
-    flex: 0 0 21px;
-    height: 21px;
-    stroke: #fff;
-    stroke-width: 2.6;
-    width: 21px;
-}
-
-:is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch:focus-visible {
-    outline: 2px solid #1d5f99;
-    outline-offset: 2px;
-}
-
-:is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch[hidden] {
-    animation: none;
-    display: none;
-}
-
-#javascript-demo .demo-crud-tutorial-launch[data-demo-inventory-finished] {
-    animation: none;
-}
-
-#javascript-demo .demo-crud-tutorial-launch[data-demo-inventory-finished]::before {
-    animation: none;
-    content: none;
-    display: none;
-}
-
-.demo-example .demo-crud-tutorial-launch[data-demo-tutorial-finished] {
-    animation: none;
-}
-
-.demo-example .demo-crud-tutorial-launch[data-demo-tutorial-finished]:not([hidden])::before {
-    animation: none;
-    content: none;
-    display: none;
-}
-
-.demo-action-tutorial--crud[data-tutorial-step="complete"] .demo-action-tutorial__complete-button[data-tutorial-action="finish"]:not(:disabled) {
-    animation: demo-crud-launch-glow 4.15s ease-in-out infinite;
-    position: relative;
-}
-
-:is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch,
-.demo-action-tutorial--crud .demo-action-tutorial__complete-button[data-tutorial-action="finish"],
 :is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-confirm-dialog__button--confirm {
-    background: linear-gradient(180deg, #326fa9 0%, #245d96 48%, #194c81 100%);
-    border-color: #7ab6df;
-    border-radius: 10px;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 38%), inset 0 -1px 0 rgb(10 44 81 / 35%),
-        0 2px 0 #123c68, 0 6px 14px rgb(15 39 71 / 25%), 0 0 12px rgb(74 168 255 / 20%);
-    color: #fff;
-    text-shadow: 0 1px 1px rgb(10 44 81 / 40%);
+    background: var(--demo-crud-launch-background);
+    border-color: var(--demo-crud-launch-border-color);
+    border-radius: var(--demo-crud-launch-border-radius);
+    box-shadow: var(--demo-crud-launch-box-shadow);
+    color: var(--demo-crud-launch-color);
+    text-shadow: var(--demo-crud-launch-text-shadow);
 }
 
-:is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch:hover,
-.demo-action-tutorial--crud .demo-action-tutorial__complete-button[data-tutorial-action="finish"]:hover:not(:disabled),
 :is(.demo-crud-partial-save-dialog, .demo-crud-row-confirm-dialog) .teh-confirm-dialog__button--confirm:hover {
-    background: linear-gradient(180deg, #3b7db8 0%, #2b68a2 48%, #1e568c 100%);
-    border-color: #9acbf0;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 42%), inset 0 -1px 0 rgb(10 44 81 / 30%),
-        0 2px 0 #154574, 0 7px 17px rgb(15 39 71 / 27%), 0 0 16px rgb(74 168 255 / 28%);
+    background: var(--demo-crud-launch-hover-background);
+    border-color: var(--demo-crud-launch-hover-border-color);
+    box-shadow: var(--demo-crud-launch-hover-box-shadow);
 }
 
 .demo-crud-row-confirm-dialog--delete .teh-confirm-dialog__panel {
@@ -5955,30 +5735,6 @@ body .demo-crud-row-confirm-dialog--rollback .teh-confirm-dialog__message {
     }
 }
 
-@keyframes demo-crud-launch-glow {
-    0%, 25.4%, 53.2%, 100% {
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / 38%), inset 0 -1px 0 rgb(10 44 81 / 35%),
-            0 2px 0 #123c68, 0 0 0 2px rgb(189 227 255 / 64%),
-            0 0 16px rgb(125 199 255 / 58%), 0 6px 14px rgb(15 39 71 / 25%);
-    }
-
-    12.7%, 40.5% {
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / 38%), inset 0 -1px 0 rgb(10 44 81 / 35%),
-            0 2px 0 #123c68, 0 0 0 8px rgb(189 227 255 / 48%),
-            0 0 26px rgb(74 168 255 / 72%), 0 6px 14px rgb(15 39 71 / 25%);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    :is(.demo-example, :where(#javascript-demo)) .demo-crud-tutorial-launch {
-        animation: none;
-    }
-
-    .demo-action-tutorial--crud .demo-action-tutorial__complete-button[data-tutorial-action="finish"] {
-        animation: none;
-    }
-}
-
 .demo-example .demo-crud-heading .demo-disclosure--technical {
     align-self: start;
     margin: 0;
@@ -6099,11 +5855,6 @@ body .demo-crud-row-confirm-dialog--rollback .teh-confirm-dialog__message {
 #javascript-demo .amb-toolbar__search-input { font-size: 14px; font-weight: 500; }
 #javascript-demo .tabulator-footer { font-size: 13.5px; font-weight: 650; }
 #javascript-demo .tabulator-footer .tabulator-page, #javascript-demo .tabulator-footer .tabulator-page-size { font-size: 13.5px; font-weight: 650; }
-#javascript-demo .demo-action-tutorial__instruction { color: #183b63; font-size: 16px; font-weight: 500; line-height: 1.45; }
-#javascript-demo .demo-action-tutorial__instruction strong { color: #0f2747; font-size: inherit; font-weight: 750; line-height: inherit; }
-#javascript-demo .demo-action-tutorial__title { font-size: 18px; font-weight: 800; }
-#javascript-demo .demo-action-tutorial__counter { font-size: 14px; font-weight: 800; }
-.js-guide-page #javascript-demo .demo-main-tutorial-note { font-size: 14px; font-weight: 500; }
 .demo-inventory-status-dialog .amb-lookup-dialog__search { font-size: 14.5px; font-weight: 550; }
 
 /* JavaScript getting started: explanation and source stay in the same row. */

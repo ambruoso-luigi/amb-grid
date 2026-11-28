@@ -5,16 +5,18 @@ const read = path => readFileSync(new URL(`../examples/react-demo/src/${path}`, 
 
 test('React inventory keeps the existing grid and KPI components without redundant headings', () => {
     const app = read('App.tsx');
+    const workspace = read('components/InventoryWorkspace.tsx');
     const shell = read('components/InventoryShell.tsx');
     const guide = read('components/TableGuideAccordion.tsx');
     const kpis = read('components/InventoryKpis.tsx');
-    expect(app).toContain('<TableGuideAccordion language={language} />');
-    expect(app).toContain('<InventoryShell language={language} />');
+    expect(app).toContain('<InventoryWorkspace language={language} />');
+    expect(workspace).toContain('<TableGuideAccordion language={language}');
+    expect(workspace).toContain('<InventoryShell language={language}');
     expect(app).not.toContain('Demo React + TypeScript');
     expect(shell).not.toContain('Operazioni inventario');
     expect(shell).not.toContain('inventory-workspace__header');
     expect(shell).toContain('<InventoryKpis language={language} snapshot={snapshot} />');
-    expect(shell).toContain('<InventoryGrid language={language} onConfirmDelete={confirmDelete} onReady={handleGridReady} onStateChange={syncFromGrid} />');
+    expect(shell).toContain('<InventoryGrid language={language} request={request} onConfirmDelete={confirmDelete} onReady={handleGridReady} onStateChange={syncFromGrid} />');
     expect(kpis.match(/\['(?:Products|Modified|Errors|Ready to save|Low stock|On hold)'/g)).toHaveLength(6);
     expect(guide).toContain('Inventario interattivo');
     expect(guide).toContain('Interactive inventory');
