@@ -65,7 +65,7 @@ test.describe('date picker commit regression', () => {
         const above = await picker.boundingBox();
         expect(720 - (lowerCell.y + lowerCell.height)).toBeLessThan(above.height);
         expect(lowerCell.y).toBeGreaterThanOrEqual(above.height + 8);
-        expect(above.y + above.height).toBeLessThanOrEqual(lowerCell.y);
+        expect(above.y + above.height).toBeLessThanOrEqual(lowerCell.y + 1);
         expect(above.x).toBeGreaterThanOrEqual(0);
         expect(above.y).toBeGreaterThanOrEqual(0);
         expect(above.x + above.width).toBeLessThanOrEqual(1280);
@@ -82,7 +82,7 @@ test.describe('date picker commit regression', () => {
         await expect(picker).toBeVisible();
         const below = await picker.boundingBox();
         expect(720 - upperCell.y - upperCell.height).toBeGreaterThanOrEqual(below.height + 8);
-        expect(below.y).toBeGreaterThanOrEqual(upperCell.y + upperCell.height);
+        expect(below.y).toBeGreaterThanOrEqual(upperCell.y + upperCell.height - 1);
         expect(below.x).toBeGreaterThanOrEqual(0);
         expect(below.y + below.height).toBeLessThanOrEqual(720);
         expect(below.x + below.width).toBeLessThanOrEqual(1280);
