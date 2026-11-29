@@ -67,7 +67,7 @@ test('sends only reviewed changes and reconciles accepted rows after backend suc
     const pending = sendValidChanges(grid, current, send);
     expect(JSON.parse(send.mock.calls[0][1].body)).toEqual(changes);
     expect(grid.markRowsSaved).not.toHaveBeenCalled();
-    resolveResponse({ ok: true, json: async () => ({ insertedIds: [{ tempId: 'temp-1', id: 9 }] }) });
+    resolveResponse({ ok: true, status: 200, headers: new Headers({ 'content-type': 'application/json' }), json: async () => ({ insertedIds: [{ tempId: 'temp-1', id: 9 }] }) });
     await pending;
     expect(grid.applyBackendIds).toHaveBeenCalledWith([{ tempId: 'temp-1', id: 9 }]);
     expect(grid.markRowsSaved).toHaveBeenCalledWith([9, 2, 3]);
@@ -117,7 +117,7 @@ test('partial save keeps the invalid row and updates actual CRUD and KPI counts'
     expect(inventorySnapshot(current.report)).toMatchObject({ modified: 3, errors: 1, ready: 2 });
     expect(summarizeReport(current.report)).toEqual({ pending: 3, ready: 2, invalidRows: 1, errors: 1 });
     expect(current.payload.changes.updated.map(change => change.id)).toEqual([1, 2]);
-    await sendValidChanges(crud, current, async () => ({ ok: true, json: async () => ({ insertedIds: [] }) }));
+    await sendValidChanges(crud, current, async () => ({ ok: true, status: 200, headers: new Headers({ 'content-type': 'application/json' }), json: async () => ({ insertedIds: [] }) }));
     const after = crud.getStateReport();
     expect(inventorySnapshot(after)).toMatchObject({ modified: 1, errors: 1, ready: 0 });
     expect(summarizeReport(after)).toEqual({ pending: 1, ready: 0, invalidRows: 1, errors: 1 });
@@ -125,7 +125,7 @@ test('partial save keeps the invalid row and updates actual CRUD and KPI counts'
     crud.updateRowFields(3, { productName: 'Corrected' });
     const corrected = reviewChanges(crud);
     expect(inventorySnapshot(corrected.report)).toMatchObject({ modified: 1, errors: 0, ready: 1 });
-    await sendValidChanges(crud, corrected, async () => ({ ok: true, json: async () => ({ insertedIds: [] }) }));
+    await sendValidChanges(crud, corrected, async () => ({ ok: true, status: 200, headers: new Headers({ 'content-type': 'application/json' }), json: async () => ({ insertedIds: [] }) }));
     expect(inventorySnapshot(crud.getStateReport())).toMatchObject({ modified: 0, errors: 0, ready: 0 });
     expect(summarizeReport(crud.getStateReport())).toEqual({ pending: 0, ready: 0, invalidRows: 0, errors: 0 });
     rows.push(makeRow({ _state: 'new', _ambTempId: 'amb-temp-1', itemCode: 'ITM-1009', productName: '', stockQuantity: 0, status: 'ACTIVE' }));

@@ -1,0 +1,210 @@
+import type { createDemoActionTutorial, TutorialState } from '../../../src/demo/components/demo-action-tutorial';
+import { inventorySnapshot, type InventorySnapshot } from './inventory-metrics';
+import type { InventoryGridController } from './components/InventoryGrid';
+import type { SavePayload } from './inventory-save';
+import type { CommittedEdit, InventoryTutorialEvents, TutorialFacts, TutorialTicket } from './react-inventory-tutorial';
+
+type Controller = ReturnType<typeof createDemoActionTutorial>;
+const value = (data: object, field: string) => Reflect.get(data, field);
+const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
+const money = (amount: number) => normalize(new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(amount));
+const visible = (element: HTMLElement | null | undefined): element is HTMLElement => Boolean(element?.isConnected && element.getClientRects().length);
+
+/** Operation evidence only; phase and micro-action ownership remain exclusively in the shared controller. */
+export function createInventoryTutorialAdapter({ controller, session, surface, language, recovery }: {
+  controller: Controller; session: () => { id: string; signal: AbortSignal } | null;
+  surface: () => { grid: InventoryGridController | null; root: HTMLElement | null };
+  language: () => 'it' | 'en'; recovery: (key: string | null) => void;
+}) {
+  let edit: CommittedEdit | null = null;
+  let lookup: { origin: TutorialTicket; next: TutorialTicket | null; searched: boolean; before: unknown; selected: Record<string, unknown> | null; element: HTMLElement | null } | null = null;
+  let payload: { next: TutorialTicket | null; signature: string; element: HTMLElement } | null = null;
+  let partial: HTMLElement | null = null;
+  let saving: Parameters<InventoryTutorialEvents['saved']>[0] | null = null;
+  let highlighted: HTMLElement | null = null;
+  let glow: HTMLElement | null = null;
+  let previousStep: string | null = null;
+  let disposed = false;
+  const verified = new Map<string, { code: string; field: string; value: unknown }>();
+  const prerequisites = (report: ReturnType<InventoryGridController['getStateReport']>) => [...verified.values()].every(evidence => {
+    const row = report.rows.find(row => value(row.after, 'itemCode') === evidence.code && row.state !== 'deleted');
+    return row && Object.is(value(row.after, evidence.field), evidence.value);
+  });
+  const capture = (): TutorialTicket | null => {
+    const current = session(), context = controller.capture();
+    return !disposed && current && !current.signal.aborted && context ? { sessionId: current.id, context } : null;
+  };
+  const current = (ticket: TutorialTicket | null) => {
+    const now = capture();
+    return Boolean(ticket && now && ticket.sessionId === now.sessionId && ticket.context.generation === now.context.generation
+      && ticket.context.stepId === now.context.stepId && ticket.context.actionIndex === now.context.actionIndex);
+  };
+  const sameOperation = (a: TutorialTicket | null, b: TutorialTicket) => a === b;
+  const notify = (ticket: TutorialTicket | null, action: string, facts: TutorialFacts) => {
+    if (!current(ticket)) return false;
+    const advanced = controller.notify(action, facts, ticket!.context);
+    if (advanced) recovery(null);
+    return advanced;
+  };
+  const clearHighlight = () => {
+    highlighted?.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse', 'demo-crud-tutorial-target--rays');
+    highlighted = null; glow?.remove(); glow = null;
+  };
+  const cell = (code: string, field: string) => {
+    const { grid } = surface();
+    const row = grid?.getRows().find((row: { getData: () => object }) => value(row.getData(), 'itemCode') === code);
+    return row?.getCell(field)?.getElement() as HTMLElement | undefined;
+  };
+  const syncHighlight = (scroll = false) => {
+    const context = capture()?.context;
+    let target: HTMLElement | null = null;
+    if (context) {
+      const { root } = surface();
+      const fields: Record<string, [string, string]> = { 'stock-quantity': ['ITM-1002', 'stockQuantity'], 'unit-price': ['ITM-1002', 'unitPrice'], 'supplier-lookup': ['ITM-1003', 'supplierCode'], 'product-status': ['ITM-1005', 'status'], 'validation-error': ['ITM-1001', 'productName'] };
+      if (fields[context.stepId]) target = cell(...fields[context.stepId]) ?? null;
+      if (context.stepId === 'supplier-lookup' && visible(lookup?.element)) target = lookup!.element!.querySelector('.amb-lookup-dialog__search');
+      if (context.stepId === 'inspect-payload') target = payload ? null : root?.querySelector('[data-inventory-action="payload"]') ?? null;
+      if (context.stepId === 'partial-save') target = visible(partial) ? partial!.querySelector('[data-inventory-action="partial-confirm"]') : root?.querySelector('[data-inventory-action="save"]') ?? null;
+    }
+    if (target?.classList.contains('tabulator-editing')) target = null;
+    if (!visible(target)) target = null;
+    if (target !== highlighted) {
+      clearHighlight();
+      if (target) {
+        target.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
+        if (target.tagName === 'BUTTON') target.classList.add('demo-crud-tutorial-target--rays');
+        highlighted = target;
+        if (target.tagName === 'INPUT') {
+          glow = document.createElement('div');
+          glow.className = 'demo-crud-row-action-glow demo-crud-row-action-glow--pulse';
+          glow.setAttribute('aria-hidden', 'true');
+          glow.style.zIndex = '1';
+          (target.closest('.amb-lookup-dialog') || document.body).append(glow);
+        }
+      }
+    }
+    if (glow && target) {
+      const r = target.getBoundingClientRect();
+      Object.assign(glow.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    }
+    const active = document.activeElement;
+    if (scroll && target && !(active instanceof HTMLElement && active.matches('input, textarea, select, [contenteditable="true"]'))) target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  const synchronize = (grid: InventoryGridController, root: HTMLElement, rendered: InventorySnapshot, shownPayload: Pick<SavePayload, 'changes'>) => {
+    const report = grid.getStateReport();
+    const expected = inventorySnapshot(report);
+    const numbers = new Intl.NumberFormat(language() === 'it' ? 'it-IT' : 'en-GB');
+    const displayed = [...root.querySelectorAll('.inventory-kpi > strong')].map(element => element.textContent);
+    const synced = JSON.stringify(rendered) === JSON.stringify(expected) && [expected.products, expected.modified, expected.errors, expected.ready, expected.lowStock, expected.onHold].every((number, i) => displayed[i] === numbers.format(number));
+    const actualPayload = grid.getSavePayload({ savePolicy: 'valid-only', includeInvalid: true });
+    const payloadConsistent = JSON.stringify(shownPayload.changes) === JSON.stringify(actualPayload.changes);
+    const prepared = prerequisites(report);
+    if (!prepared && capture()) recovery('examples.reactInventory.tutorialPrerequisites');
+    if (edit) {
+      let ticket = edit.ticket;
+      const candidate = report.rows.find(row => value(row.after, 'itemCode') === edit!.code);
+      const fieldCell = cell(edit.code, edit.field);
+      const rowData = candidate?.after;
+      const currentRows = report.rows.filter(row => row.state !== 'deleted');
+      const sumStock = currentRows.reduce((sum, row) => sum + Number(value(row.after, 'stockQuantity')), 0);
+      const sumValue = currentRows.reduce((sum, row) => sum + Number(value(row.after, 'stockQuantity')) * Number(value(row.after, 'unitPrice')), 0);
+      const bottom = grid.getCalcResults()?.bottom;
+      const footer = root.querySelector('.tabulator-calcs-holder [tabulator-field="inventoryValue"]');
+      const totalMatches = bottom && Math.abs(Number(bottom.inventoryValue) - sumValue) < 0.000001 && Number(bottom.stockQuantity) === sumStock && normalize(footer?.textContent ?? '').includes(money(sumValue));
+      const derived = rowData && normalize(cell(edit.code, 'inventoryValue')?.textContent ?? '') === money(Number(value(rowData, 'stockQuantity')) * Number(value(rowData, 'unitPrice')));
+      let formatted = true, consistent = false;
+      if (edit.field === 'stockQuantity') formatted = Number(fieldCell?.querySelector('strong')?.textContent) === edit.after;
+      if (edit.field === 'status') formatted = fieldCell?.querySelector<HTMLElement>('.inventory-status')?.dataset.status === String(edit.after).toLowerCase();
+      if (edit.field === 'supplierCode') {
+        const selected = lookup?.selected;
+        consistent = Boolean(selected && rowData && ['Code', 'Name', 'City'].every(name => value(rowData, `supplier${name}`) === selected[name.toLowerCase()]));
+        formatted = Boolean(selected && ['code', 'name', 'city'].every(key => fieldCell?.textContent?.includes(String(selected[key]))));
+        if (lookup && sameOperation(edit.ticket, lookup.origin)) ticket = lookup.next;
+      }
+      const invalid = Boolean(candidate?.cellErrors.some(error => error.field === edit!.field) && fieldCell?.dataset.cellError === 'true');
+      const facts: TutorialFacts = { committed: Boolean(rowData && Object.is(value(rowData, edit.field), edit.after)), code: edit.code, field: edit.field, before: edit.before, after: edit.after,
+        modified: candidate?.state === 'modified', valid: Boolean(candidate && !candidate.hasErrors), synchronized: synced && payloadConsistent,
+        totals: Boolean(totalMatches), derived: Boolean(derived), formatted, consistent, invalid,
+        excluded: Boolean(candidate && !report.validChangedRows.some(row => row.key === candidate.key)),
+        searched: Boolean(lookup?.searched), confirmed: Boolean(lookup?.selected),
+      };
+      if (!current(ticket)) edit = null;
+      else if (prepared && notify(ticket, edit.field === 'supplierCode' ? 'lookup-apply' : 'edit', facts)) {
+        verified.set(`${edit.code}.${edit.field}`, { code: edit.code, field: edit.field, value: edit.after });
+        if (edit.field === 'supplierCode' && rowData) for (const field of ['supplierName', 'supplierCity']) verified.set(`${edit.code}.${field}`, { code: edit.code, field, value: value(rowData, field) });
+        edit = null; lookup = null;
+      }
+      else recovery('examples.reactInventory.tutorialRecovery');
+    }
+    if (saving) {
+      const saved = saving;
+      const invalid = report.rows.find(row => value(row.after, 'itemCode') === 'ITM-1001');
+      const allSaved = saved.review.report.validChangedRows.every(before => !report.changedRows.some(after => after.key === before.key));
+      const pendingInvalid = invalid?.state === 'modified' && !String(value(invalid.after, 'productName')).trim() && invalid.cellErrors.some(error => error.field === 'productName');
+      if (notify(saved.ticket, 'partial-saved', { confirmed: saved.confirmed, saved: allSaved && saved.receipt.status >= 200 && saved.receipt.status < 300,
+        pendingInvalid: Boolean(pendingInvalid), synchronized: synced, consistent: prepared && payloadConsistent && saved.review.payload.isPartialSave && saved.receipt.identifiers.length === saved.review.report.validChangedRows.length })) saving = null;
+      else if (!current(saved.ticket)) saving = null;
+      else recovery('examples.reactInventory.tutorialRecovery');
+    }
+    syncHighlight();
+  };
+  const events: InventoryTutorialEvents = {
+    capture,
+    editing: clearHighlight,
+    committed: event => { edit = event; },
+    lookup: event => {
+      if (event.type === 'open' && current(event.ticket) && event.ticket?.context.stepId === 'supplier-lookup' && event.code === 'ITM-1003' && visible(event.element)) {
+        if (event.ticket.context.actionIndex === 0 && !notify(event.ticket, 'lookup-open', { opened: true, code: event.code, field: 'supplierCode' })) return;
+        lookup = { origin: event.ticket, next: capture(), before: event.before, searched: false, selected: null, element: event.element! };
+      } else if (lookup && sameOperation(event.ticket, lookup.origin)) {
+        if (event.type === 'search' && event.query?.trim()) {
+          lookup.searched = true;
+          if (lookup.next?.context.actionIndex === 1) { if (notify(lookup.next, 'lookup-search', { searched: true })) lookup.next = capture(); }
+        }
+        if (event.type === 'selection') {
+          lookup.selected = event.selected ?? null;
+          // mapToRow can update the cell before the editor closes, so the engine may emit
+          // dataChanged rather than cellEdited. Confirm the real selection against that update.
+          if (event.selected) edit = { ticket: lookup.origin, code: event.code, field: 'supplierCode', before: lookup.before, after: event.selected.code };
+        }
+        if (event.type === 'close') { lookup.element = null; if (!lookup.selected) recovery('examples.reactInventory.tutorialRecovery'); }
+      }
+      syncHighlight();
+    },
+    payload: event => {
+      if (event.element && visible(event.element) && current(event.ticket) && event.ticket?.context.stepId === 'inspect-payload') {
+        const { grid } = surface();
+        let displayedChanges: unknown;
+        try { displayedChanges = JSON.parse(event.element.querySelector('.payload-json')?.textContent ?? '').changes; } catch { /* A missing or incomplete panel cannot complete this action. */ }
+        const consistent = Boolean(grid && prerequisites(grid.getStateReport()) && JSON.stringify(displayedChanges) === JSON.stringify(event.payload.changes)
+          && JSON.stringify(event.payload.changes) === JSON.stringify(grid.getSavePayload({ savePolicy: 'valid-only', includeInvalid: true }).changes));
+        if (notify(event.ticket, 'payload-open', { opened: true, consistent })) payload = { next: capture(), signature: JSON.stringify(event.payload.changes), element: event.element };
+      } else if (!event.element && payload) {
+        const evidence = payload; payload = null;
+        notify(evidence.next, 'payload-close', { opened: true, closed: !evidence.element.isConnected, consistent: evidence.signature === JSON.stringify(event.payload.changes) });
+      }
+      syncHighlight();
+    },
+    partial: event => {
+      partial = event.element;
+      if (visible(event.element) && event.review && event.ticket?.context.stepId === 'partial-save' && event.ticket.context.actionIndex === 0) {
+        notify(event.ticket, 'partial-open', { opened: true, consistent: prerequisites(event.review.report) && event.review.payload.canSave && event.review.payload.isPartialSave && event.review.report.invalidChangedRows.some(row => value(row.after, 'itemCode') === 'ITM-1001') });
+      }
+      syncHighlight();
+    },
+    saved: event => { saving = event; },
+    sync: synchronize,
+  };
+  const onViewport = () => syncHighlight();
+  window.addEventListener('resize', onViewport);
+  window.addEventListener('scroll', onViewport, true);
+  return { events,
+    stateChanged(state: TutorialState) {
+      const changed = state.stepId !== previousStep; previousStep = state.stepId;
+      if (state.hidden || state.resetting || state.destroyed || state.complete) { clearHighlight(); edit = null; lookup = null; payload = null; partial = null; saving = null; }
+      else syncHighlight(changed);
+    },
+    reset() { edit = null; lookup = null; payload = null; partial = null; saving = null; previousStep = null; verified.clear(); clearHighlight(); },
+    destroy() { disposed = true; clearHighlight(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
+  };
+}

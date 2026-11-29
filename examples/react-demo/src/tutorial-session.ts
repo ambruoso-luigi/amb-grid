@@ -29,7 +29,7 @@ export async function createTutorialSession(send: typeof fetch = fetch) {
       if (released) return Promise.resolve();
       if (releasePending) return releasePending;
       releasePending = send(`/api/inventory-tutorial-sessions/${encodeURIComponent(id)}`, { method: 'DELETE' })
-        .then(result => { if (!result.ok) throw new Error('Unable to release tutorial session'); released = true; })
+        .then(result => { if (result.status !== 204) throw new Error('Unable to release tutorial session'); released = true; })
         .finally(() => { releasePending = null; });
       return releasePending;
     },

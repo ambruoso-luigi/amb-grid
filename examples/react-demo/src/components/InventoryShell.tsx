@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, CircleAlert } from 'lucide-react';
@@ -9,13 +9,14 @@ import { createSaveGate, excludedRows, fetchProducts, reviewChanges, sendValidCh
 import { InventoryToolbar, type InventoryFilters } from './InventoryToolbar';
 import { PayloadSheet, type InventoryPayload } from './PayloadSheet';
 import { ActionConfirmation, ChangesReport, PartialSaveAlert } from './ui/alert-dialog';
+import type { InventoryTutorialEvents, TutorialTicket } from '../react-inventory-tutorial';
 import {
   createDemoCommandGuide,
   type DemoCommandGuideController,
 } from '../../../../src/demo/components/demo-command-guide';
 
 type Language = 'it' | 'en';
-export type InventoryShellHandle = { canSuspend: () => boolean; resume: () => void };
+export type InventoryShellHandle = { canSuspend: () => boolean; resume: () => void; getGrid: () => InventoryGridController | null; getRoot: () => HTMLElement | null };
 type InventoryShellProps = {
   language: Language;
   suspended?: boolean;
@@ -24,6 +25,7 @@ type InventoryShellProps = {
   sessionRef?: Ref<InventoryShellHandle>;
   onLoaded?: (success: boolean) => void;
   tutorial?: boolean;
+  tutorialEvents?: InventoryTutorialEvents;
 };
 
 const emptyPayload: InventoryPayload = {
@@ -61,7 +63,7 @@ const applyGridView = (controller: InventoryGridController, query: string, filte
   });
 };
 
-export function InventoryShell({ language, suspended = false, request = fetch, requestSignal, sessionRef, onLoaded, tutorial = false }: InventoryShellProps) {
+export function InventoryShell({ language, suspended = false, request = fetch, requestSignal, sessionRef, onLoaded, tutorial = false, tutorialEvents }: InventoryShellProps) {
   const shouldReduceMotion = useReducedMotion();
   const [grid, setGrid] = useState<InventoryGridController | null>(null);
   const [snapshot, setSnapshot] = useState(emptySnapshot);
@@ -94,12 +96,35 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
   onLoadedRef.current = onLoaded;
   const mountedRef = useRef(true);
   const pendingMutations = useRef(0);
+  const tutorialRef = useRef(tutorialEvents);
+  tutorialRef.current = tutorialEvents;
+  const payloadRef = useRef(payload);
+  payloadRef.current = payload;
+  const reviewRef = useRef(review);
+  reviewRef.current = review;
+  const payloadTicket = useRef<TutorialTicket | null>(null);
+  const partialTicket = useRef<TutorialTicket | null>(null);
+
+  useLayoutEffect(() => {
+    if (!suspended && grid && workspaceRef.current && !requestSignal?.aborted) tutorialRef.current?.sync(grid, workspaceRef.current, snapshot, payload);
+  }, [grid, snapshot, payload, suspended, requestSignal]);
+
+  const handlePayloadContent = useCallback((element: HTMLDivElement | null) => {
+    const event = { element, ticket: payloadTicket.current, payload: payloadRef.current };
+    queueMicrotask(() => { if (mountedRef.current) tutorialRef.current?.payload(event); });
+  }, []);
+  const handlePartialContent = useCallback((element: HTMLDivElement | null) => {
+    const event = { element, ticket: partialTicket.current, review: reviewRef.current };
+    queueMicrotask(() => { if (mountedRef.current) tutorialRef.current?.partial(event); });
+  }, []);
 
   useImperativeHandle(sessionRef, () => ({
     canSuspend: () => Boolean(grid) && !busy && !saving && !loadAbortRef.current && pendingMutations.current === 0
       && !payloadOpen && !partialSaveOpen && !reportOpen && !confirmation
       && !workspaceRef.current?.querySelector('.tabulator-editing'),
     resume: () => { grid?.redraw(true); grid?.recalc(); },
+    getGrid: () => grid,
+    getRoot: () => workspaceRef.current,
   }), [grid, busy, saving, payloadOpen, partialSaveOpen, reportOpen, confirmation]);
 
   useEffect(() => {
@@ -243,11 +268,12 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
     else void loadProducts(grid);
   }, [grid, loadProducts]);
 
-  const sendReviewedChanges = useCallback(async (current: SaveReview) => {
+  const sendReviewedChanges = useCallback(async (current: SaveReview, confirmed: boolean, ticket: TutorialTicket | null) => {
     if (!grid) return;
     try {
-      await sendValidChanges(grid, current, request, requestSignal);
+      const receipt = await sendValidChanges(grid, current, request, requestSignal);
       if (!mountedRef.current || requestSignal?.aborted) return;
+      tutorialRef.current?.saved({ ticket, review: current, confirmed, receipt });
       syncFromGrid(grid);
       setPartialSaveOpen(false);
       showFeedback(current.payload.isPartialSave ? 'warning' : 'success', languageRef.current === 'it' ? (current.payload.isPartialSave ? 'Modifiche valide salvate. Le righe con errori restano da correggere.' : 'Modifiche salvate correttamente.') : (current.payload.isPartialSave ? 'Valid changes saved. Rows containing errors still need correction.' : 'Changes saved successfully.'));
@@ -262,6 +288,7 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
 
   const prepareSave = useCallback(async (confirmed?: SaveReview) => {
     if (!grid || !saveGate.current.begin()) return;
+    const ticket = tutorialRef.current?.capture() ?? null;
     flushSync(() => { setSaving(true); setBusy(true); });
     try {
       const current = reviewChanges(grid);
@@ -276,13 +303,14 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
         return showFeedback('warning', languageRef.current === 'it' ? 'Le modifiche sono cambiate. Controlla il riepilogo aggiornato.' : 'Changes have changed. Review the updated summary.');
       }
       if (!confirmed && current.payload.isPartialSave) {
+        partialTicket.current = ticket;
         setReview(current);
         setPartialSaveOpen(true);
         return;
       }
       if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
       setFeedback({ tone: 'success', text: languageRef.current === 'it' ? 'Salvataggio in corso…' : 'Saving changes…' });
-      await sendReviewedChanges(current);
+      await sendReviewedChanges(current, Boolean(confirmed), ticket);
     } catch {
       showFeedback('error', languageRef.current === 'it' ? 'Impossibile verificare le modifiche.' : 'Unable to validate changes.');
     } finally {
@@ -306,18 +334,24 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
   const handleCommandGuideToggle = useCallback(() => {
     commandGuideRef.current?.toggle(commandGuideTriggerRef.current ?? undefined);
   }, []);
+  const openPayload = useCallback(() => {
+    if (!grid) return;
+    payloadTicket.current = tutorialRef.current?.capture() ?? null;
+    syncFromGrid(grid);
+    setPayloadOpen(true);
+  }, [grid, syncFromGrid]);
 
   return (
     <motion.section ref={workspaceRef} hidden={suspended} inert={suspended} animate={{ opacity: 1, y: 0 }} className="inventory-operations" id={tutorial ? 'react-tutorial-operations' : 'inventory-operations'} initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }} transition={{ duration: 0.45, ease: 'easeOut' }}>
       <div className="inventory-workspace">
         <InventoryKpis language={language} snapshot={snapshot} />
         <div className="demo-command-guide-host" ref={commandGuideHostRef} />
-        <InventoryToolbar busy={busy || suspended} commandGuideTriggerRef={commandGuideTriggerRef} filters={filters} filtersOpen={filtersOpen && !suspended} gridReady={Boolean(grid)} language={language} onAdd={addProduct} onCommandGuideToggle={handleCommandGuideToggle} onFiltersChange={updateFilters} onFiltersClose={() => setFiltersOpen(false)} onFiltersToggle={() => setFiltersOpen((open) => !open)} onPayload={() => setPayloadOpen(true)} onReload={requestReload} onSave={() => void prepareSave()} onSearch={updateSearch} onReport={openReport} pending={snapshot.ready} searchQuery={searchQuery} />
+        <InventoryToolbar busy={busy || suspended} commandGuideTriggerRef={commandGuideTriggerRef} filters={filters} filtersOpen={filtersOpen && !suspended} gridReady={Boolean(grid)} language={language} onAdd={addProduct} onCommandGuideToggle={handleCommandGuideToggle} onFiltersChange={updateFilters} onFiltersClose={() => setFiltersOpen(false)} onFiltersToggle={() => setFiltersOpen((open) => !open)} onPayload={openPayload} onReload={requestReload} onSave={() => void prepareSave()} onSearch={updateSearch} onReport={openReport} pending={snapshot.ready} searchQuery={searchQuery} />
         {feedback && <motion.div animate={{ opacity: 1, y: 0 }} className="inventory-feedback" data-tone={feedback.tone} initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }} role="status">{feedback.tone === 'success' ? <CheckCircle2 aria-hidden="true" size={16} /> : <CircleAlert aria-hidden="true" size={16} />}{feedback.text}</motion.div>}
-        <div className="react-demo-grid-shell" aria-busy={busy} inert={busy}><InventoryGrid language={language} request={request} onConfirmDelete={confirmDelete} onReady={handleGridReady} onStateChange={syncFromGrid} /></div>
+        <div className="react-demo-grid-shell" aria-busy={busy} inert={busy}><InventoryGrid language={language} request={request} tutorialEvents={tutorialEvents} onConfirmDelete={confirmDelete} onReady={handleGridReady} onStateChange={syncFromGrid} /></div>
       </div>
-      <PayloadSheet language={language} onOpenChange={setPayloadOpen} open={payloadOpen} payload={payload} />
-      <PartialSaveAlert busy={saving} excluded={review ? excludedRows(review.report, language) : []} language={language} invalidCount={review?.report.invalidChangedRowsCount ?? 0} onConfirm={() => review && void prepareSave(review)} onOpenChange={setPartialSaveOpen} open={partialSaveOpen} validCount={review?.report.validChangedRowsCount ?? 0} />
+      <PayloadSheet onContentChange={handlePayloadContent} language={language} onOpenChange={setPayloadOpen} open={payloadOpen} payload={payload} />
+      <PartialSaveAlert onContentChange={handlePartialContent} busy={saving} excluded={review ? excludedRows(review.report, language) : []} language={language} invalidCount={review?.report.invalidChangedRowsCount ?? 0} onConfirm={() => review && void prepareSave(review)} onOpenChange={setPartialSaveOpen} open={partialSaveOpen} validCount={review?.report.validChangedRowsCount ?? 0} />
       <ChangesReport language={language} onClose={() => setReportOpen(false)} open={reportOpen} report={reportData} />
       <ActionConfirmation kind={confirmation?.kind ?? 'reload'} itemCode={confirmation?.itemCode} language={language} onClose={cancelConfirmation} onConfirm={acceptConfirmation} open={Boolean(confirmation)} />
     </motion.section>

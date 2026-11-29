@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createDemoActionTutorial } from '../../../../src/demo/components/demo-action-tutorial.js';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createDemoActionTutorial, type TutorialState } from '../../../../src/demo/components/demo-action-tutorial.js';
 import '../../../../src/demo/components/demo-tutorial-effects.css';
 import { publicExampleTranslations } from '../../../../src/demo/example-copy.js';
 import { InventoryShell, type InventoryShellHandle } from './InventoryShell';
 import { TableGuideAccordion, type TableGuideHandle } from './TableGuideAccordion';
 import { createTutorialSession, type TutorialSession } from '../tutorial-session';
 import { REACT_INVENTORY_TUTORIAL_ENABLED, REACT_INVENTORY_TUTORIAL_ID, reactInventoryTutorialPrefix as prefix, reactInventoryTutorialSteps } from '../react-inventory-tutorial';
+import type { InventoryTutorialEvents } from '../react-inventory-tutorial';
+import { createInventoryTutorialAdapter } from '../react-inventory-tutorial-adapter';
 
 type Language = 'it' | 'en';
 
@@ -17,7 +19,18 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
   const training = useRef<InventoryShellHandle | null>(null);
   const controller = useRef<ReturnType<typeof createDemoActionTutorial> | null>(null);
   const currentSession = useRef<TutorialSession | null>(null);
-  const loaded = useRef<((success: boolean) => void) | null>(null);
+  const loaded = useRef<{ id: string; resolve: (success: boolean) => void } | null>(null);
+  const adapter = useRef<ReturnType<typeof createInventoryTutorialAdapter> | null>(null);
+  const tutorialEvents = useMemo<InventoryTutorialEvents>(() => ({
+    capture: () => adapter.current?.events.capture() ?? null,
+    editing: () => adapter.current?.events.editing(),
+    committed: event => adapter.current?.events.committed(event),
+    lookup: event => adapter.current?.events.lookup(event),
+    payload: event => adapter.current?.events.payload(event),
+    partial: event => adapter.current?.events.partial(event),
+    saved: event => adapter.current?.events.saved(event),
+    sync: (...args) => adapter.current?.events.sync(...args),
+  }), []);
   const restored = useRef<((success: boolean) => void) | null>(null);
   const [session, setSession] = useState<TutorialSession | null>(null);
   const [transitioning, setTransitioning] = useState(false);
@@ -55,6 +68,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     const note = document.createElement('p');
     note.className = 'demo-main-tutorial-note';
     const clearHighlights = () => {
+      adapter.current?.reset();
       host.current?.closest('.react-demo-panel')?.querySelectorAll('.demo-crud-tutorial-target').forEach(target => {
         target.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse', 'demo-crud-tutorial-target--rays');
       });
@@ -70,7 +84,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
         const next = await createTutorialSession();
         if (!active) { await next.release(); return false; }
         currentSession.current = next;
-        const ready = new Promise<boolean>(resolve => { loaded.current = resolve; });
+        const ready = new Promise<boolean>(resolve => { loaded.current = { id: next.id, resolve }; });
         setSession(next);
         const success = await ready;
         if (active && !success) {
@@ -126,20 +140,25 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
         if (openGuide) guide.current?.open();
         else focusLauncher.current = true;
       },
-      onStateChange: (state: { hidden: boolean; destroyed: boolean }) => {
+      onStateChange: (state: TutorialState) => {
         if (!active) return;
         setVisible(!state.hidden && !state.destroyed);
         note.hidden = state.hidden;
         note.textContent = publicExampleTranslations[locale.current][`${prefix}.tutorialNote`];
         if (!note.isConnected) host.current?.querySelector('.demo-action-tutorial__bar')?.append(note);
+        adapter.current?.stateChanged(state);
       },
     });
     controller.current = instance;
+    adapter.current = createInventoryTutorialAdapter({ controller: instance, session: () => currentSession.current,
+      surface: () => ({ grid: training.current?.getGrid() ?? null, root: training.current?.getRoot() ?? null }),
+      language: () => locale.current, recovery: setErrorKey });
     return () => {
       active = false;
-      loaded.current?.(false); loaded.current = null;
+      loaded.current?.resolve(false); loaded.current = null;
       restored.current?.(false); restored.current = null;
       instance.destroy();
+      adapter.current?.destroy(); adapter.current = null;
       controller.current = null;
       note.remove();
       clearHighlights();
@@ -156,6 +175,9 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     <div className="react-inventory-tutorial-host demo-inventory-tutorial" ref={host} />
     {errorKey && <p role="status">{publicExampleTranslations[language][errorKey]}</p>}
     <InventoryShell language={language} sessionRef={ordinary} suspended={Boolean(session) || transitioning} />
-    {session && <InventoryShell key={session.id} language={language} tutorial request={session.request} requestSignal={session.signal} sessionRef={training} onLoaded={success => { loaded.current?.(success); loaded.current = null; }} />}
+    {session && <InventoryShell key={session.id} language={language} tutorial tutorialEvents={tutorialEvents} request={session.request} requestSignal={session.signal} sessionRef={training} onLoaded={success => {
+      if (currentSession.current?.id !== session.id || loaded.current?.id !== session.id) return;
+      loaded.current.resolve(success); loaded.current = null;
+    }} />}
   </>;
 }

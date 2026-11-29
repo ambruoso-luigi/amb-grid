@@ -58,8 +58,8 @@ afterEach(() => {
 });
 
 describe('demo action tutorial controller', () => {
-    test('React infrastructure keeps the public launcher disabled and all seven phases blocked until semantic actions exist', () => {
-        expect(REACT_INVENTORY_TUTORIAL_ENABLED).toBe(false);
+    test('React exposes seven real phases and rejects generic success flags', () => {
+        expect(REACT_INVENTORY_TUTORIAL_ENABLED).toBe(true);
         expect(reactInventoryTutorialSteps).toHaveLength(7);
         expect(new Set(reactInventoryTutorialSteps.map(step => step.id)).size).toBe(7);
         const { controller } = mount(reactInventoryTutorialSteps, { variant: 'crud', tutorialCopyPrefix: 'examples.reactInventory' });

@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { AMB } from '../lib/amb-grid';
 import type { Supplier } from '../data/inventory';
+import type { CommittedEdit, InventoryTutorialEvents } from '../react-inventory-tutorial';
 
 export type InventoryGridController = ReturnType<typeof AMB.table>;
 
 type InventoryGridProps = {
   language: 'it' | 'en';
   request?: typeof fetch;
+  tutorialEvents?: InventoryTutorialEvents;
   onConfirmDelete: (itemCode: string) => Promise<boolean>;
   onReady: (grid: InventoryGridController | null) => void;
   onStateChange: (grid: InventoryGridController) => void;
@@ -114,10 +116,12 @@ const createSupplierLookup = (request: typeof fetch) => AMB.lookup({
   },
 });
 
-export function InventoryGrid({ language, request = fetch, onConfirmDelete, onReady, onStateChange }: InventoryGridProps) {
+export function InventoryGrid({ language, request = fetch, tutorialEvents, onConfirmDelete, onReady, onStateChange }: InventoryGridProps) {
   const gridElementRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<InventoryGridController | null>(null);
   const languageRef = useRef(language);
+  const tutorialRef = useRef(tutorialEvents);
+  tutorialRef.current = tutorialEvents;
 
   useEffect(() => {
     languageRef.current = language;
@@ -132,6 +136,40 @@ export function InventoryGrid({ language, request = fetch, onConfirmDelete, onRe
     if (!gridElementRef.current) return;
 
     const supplierDialog = new AMB.LookupDialog();
+    let editing: CommittedEdit | null = null;
+    let dialogIntent: CommittedEdit | null = null;
+    let intentGrid: InventoryGridController | null = null;
+    const gridElement = gridElementRef.current;
+    const onF2 = (event: KeyboardEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const target = event.target.closest('.tabulator-cell');
+      if (target?.getAttribute('tabulator-field') !== 'supplierCode') return;
+      if (event.key === 'Enter' || event.key === 'Escape') {
+        requestAnimationFrame(() => { if (intentGrid) onStateChange(intentGrid); });
+      }
+      if (event.key !== 'F2') return;
+      const row = intentGrid?.getRows().find((row: { getElement: () => HTMLElement }) => row.getElement().contains(target));
+      if (!row) return;
+      dialogIntent = { ticket: tutorialRef.current?.capture() ?? null, code: String(row.getData().itemCode), field: 'supplierCode', before: row.getData().supplierCode, after: null };
+      if (editing?.code === dialogIntent.code && editing.field === 'supplierCode') editing.ticket = dialogIntent.ticket;
+    };
+    gridElement.addEventListener('keydown', onF2, true);
+    const originalOpen = supplierDialog.open.bind(supplierDialog);
+    supplierDialog.open = options => {
+      const operation = dialogIntent;
+      dialogIntent = null;
+      const result = originalOpen(options);
+      const element = supplierDialog.overlay as HTMLElement | null;
+      const search = element?.querySelector<HTMLInputElement>('.amb-lookup-dialog__search');
+      const emit = (type: 'open' | 'search' | 'selection' | 'close', selected?: object | null) => {
+        if (!operation) return;
+        tutorialRef.current?.lookup({ type, ticket: operation.ticket, code: operation.code, before: operation.before, element, selected: selected as Record<string, unknown> | null, query: search?.value });
+      };
+      emit('open');
+      const onSearch = () => emit('search');
+      search?.addEventListener('input', onSearch);
+      return result.then(selected => { emit('selection', selected); return selected; }).finally(() => { search?.removeEventListener('input', onSearch); emit('close'); });
+    };
     const supplierLookup = createSupplierLookup(request);
     const tableOptions = {
       selector: gridElementRef.current,
@@ -153,6 +191,7 @@ export function InventoryGrid({ language, request = fetch, onConfirmDelete, onRe
       ],
     } satisfies Parameters<typeof AMB.table>[0];
     const grid = AMB.table(tableOptions);
+    intentGrid = grid;
     let isActive = true;
     let initialHeightCaptured = false;
     const captureInitialHeight = (data: unknown) => {
@@ -171,6 +210,8 @@ export function InventoryGrid({ language, request = fetch, onConfirmDelete, onRe
     const refreshEditedRow = (...args: unknown[]) => {
       const cell = args[0];
       if (!isGridCell(cell)) return;
+      const operation = editing && editing.code === String(cell.getRow().getData().itemCode) && editing.field === cell.getField()
+        ? { ...editing, after: cell.getValue() } : null;
 
       requestAnimationFrame(() => {
         if (!isActive) return;
@@ -178,14 +219,25 @@ export function InventoryGrid({ language, request = fetch, onConfirmDelete, onRe
           const valueCell = cell.getRow().getCell('inventoryValue');
           if (valueCell) valueCell.getElement().textContent = inventoryValueFormatter(valueCell);
         }
+        if (operation) tutorialRef.current?.committed(operation);
         onStateChange(grid);
       });
     };
-    const engineEvents = ['rowAdded', 'rowDeleted', 'dataChanged', 'dataFiltered'];
+    const onEditing = (...args: unknown[]) => {
+      const cell = args[0];
+      if (!isGridCell(cell)) return;
+      const code = String(cell.getRow().getData().itemCode);
+      editing = { ticket: dialogIntent?.code === code && cell.getField() === 'supplierCode' ? dialogIntent.ticket : tutorialRef.current?.capture() ?? null, code, field: cell.getField(), before: cell.getValue(), after: null };
+      tutorialRef.current?.editing();
+    };
+    const onCancelled = () => { editing = null; refresh(); };
+    const engineEvents = ['rowAdded', 'rowDeleted', 'dataChanged', 'dataFiltered', 'renderComplete'];
     const crudEvents = ['row-state-changed', 'cell-error', 'cell-error-cleared', 'row-error', 'row-error-cleared', 'row-saved'];
     const removeCrudListeners = crudEvents.map((eventName) => grid.onCrud(eventName, refresh));
     engineEvents.forEach((eventName) => grid.on(eventName, refresh));
     grid.on('cellEdited', refreshEditedRow);
+    grid.on('cellEditing', onEditing);
+    grid.on('cellEditCancelled', onCancelled);
     grid.on('dataProcessed', captureInitialHeight);
 
     const handleTableBuilt = () => {
@@ -200,6 +252,10 @@ export function InventoryGrid({ language, request = fetch, onConfirmDelete, onRe
       isActive = false;
       engineEvents.forEach((eventName) => grid.off(eventName, refresh));
       grid.off('cellEdited', refreshEditedRow);
+      grid.off('cellEditing', onEditing);
+      grid.off('cellEditCancelled', onCancelled);
+      gridElement.removeEventListener('keydown', onF2, true);
+      intentGrid = null;
       grid.off('dataProcessed', captureInitialHeight);
       grid.off('tableBuilt', handleTableBuilt);
       removeCrudListeners.forEach((removeListener) => removeListener());

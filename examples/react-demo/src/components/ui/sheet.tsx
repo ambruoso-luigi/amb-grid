@@ -10,15 +10,16 @@ type SheetProps = {
   open: boolean;
   title: string;
   closeLabel: string;
+  onContentChange?: (element: HTMLDivElement | null) => void;
 };
 
-export function Sheet({ children, description, onOpenChange, open, title, closeLabel }: SheetProps) {
+export function Sheet({ children, description, onOpenChange, open, title, closeLabel, onContentChange }: SheetProps) {
   const previousFocus = useRef<HTMLElement | null>(null);
   return (
     <Dialog.Root onOpenChange={onOpenChange} open={open}>
       <Dialog.Portal>
         <Dialog.Overlay className="react-sheet__overlay" />
-        <Dialog.Content className="react-sheet__content" onOpenAutoFocus={() => { previousFocus.current = document.activeElement as HTMLElement; }} onCloseAutoFocus={event => { if (previousFocus.current?.isConnected) { event.preventDefault(); previousFocus.current.focus(); } }}>
+        <Dialog.Content ref={onContentChange} className="react-sheet__content" onOpenAutoFocus={() => { previousFocus.current = document.activeElement as HTMLElement; }} onCloseAutoFocus={event => { if (previousFocus.current?.isConnected) { event.preventDefault(); previousFocus.current.focus(); } }}>
           <DialogHeader icon={<Braces aria-hidden="true" size={20} strokeWidth={1.75} />}><Dialog.Title>{title}</Dialog.Title></DialogHeader>
           <Dialog.Description>{description}</Dialog.Description>
           {children}

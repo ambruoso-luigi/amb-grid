@@ -71,11 +71,24 @@ test('a late response cannot reconcile a disposed tutorial grid', async () => {
     const signal = new AbortController();
     const grid = { applyBackendIds: vi.fn(), markRowsSaved: vi.fn() };
     const current = { payload: { changes: {} }, report: { validChangedRows: [] } };
-    const pending = sendValidChanges(grid, current, async () => ({ ok: true, json: () => new Promise(resolve => { resolveBody = resolve; }) }), signal.signal);
+    const pending = sendValidChanges(grid, current, async () => ({ ok: true, status: 200, headers: new Headers({ 'content-type': 'application/json' }), json: () => new Promise(resolve => { resolveBody = resolve; }) }), signal.signal);
     await Promise.resolve();
     signal.abort();
     resolveBody({ insertedIds: [] });
     await expect(pending).rejects.toThrow('Local reconciliation');
     expect(grid.applyBackendIds).not.toHaveBeenCalled();
     expect(grid.markRowsSaved).not.toHaveBeenCalled();
+});
+
+test('release rejects an HTML 200 response and permits an explicit cleanup retry', async () => {
+    const send = vi.fn()
+        .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'test-session' }), { status: 201 }))
+        .mockResolvedValueOnce(new Response('<!doctype html>', { status: 200 }))
+        .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const session = await createTutorialSession(send);
+    await expect(session.release()).rejects.toThrow('Unable to release');
+    expect(session.signal.aborted).toBe(true);
+    await expect(session.release()).resolves.toBeUndefined();
+    await session.release();
+    expect(send).toHaveBeenCalledTimes(3);
 });

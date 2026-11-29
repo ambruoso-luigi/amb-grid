@@ -48,7 +48,7 @@ export function InventoryToolbar(props: InventoryToolbarProps) {
   return <div className="inventory-toolbar" aria-label={props.language === 'it' ? 'Barra comandi inventario' : 'Inventory toolbar'}>
     <div className="inventory-toolbar__actions">
       <Button disabled={disabled} onClick={props.onAdd}><PackagePlus aria-hidden="true" className="inventory-toolbar__icon" /> Add product</Button>
-      <Button disabled={disabled || props.pending === 0} onClick={props.onSave} variant="outline">{props.busy ? <LoaderCircle aria-hidden="true" className="inventory-spinner inventory-toolbar__icon" /> : <Save aria-hidden="true" className="inventory-toolbar__icon" />} Save changes</Button>
+      <Button data-inventory-action="save" disabled={disabled || props.pending === 0} onClick={props.onSave} variant="outline">{props.busy ? <LoaderCircle aria-hidden="true" className="inventory-spinner inventory-toolbar__icon" /> : <Save aria-hidden="true" className="inventory-toolbar__icon" />} Save changes</Button>
       <Button className="inventory-toolbar__report" disabled={disabled} onClick={props.onReport} variant="outline"><ClipboardList aria-hidden="true" size={16} strokeWidth={1.75} /> Report</Button>
       <Button disabled={disabled} onClick={props.onReload} variant="outline"><RotateCcw aria-hidden="true" className="inventory-toolbar__icon" /> Reload</Button>
     </div>
@@ -64,7 +64,7 @@ export function InventoryToolbar(props: InventoryToolbarProps) {
           </motion.div>}
         </AnimatePresence>
       </div>
-      <Button disabled={disabled} onClick={props.onPayload} size="sm" variant="outline"><Braces aria-hidden="true" className="inventory-toolbar__icon" /> Payload</Button>
+      <Button data-inventory-action="payload" disabled={disabled} onClick={props.onPayload} size="sm" variant="outline"><Braces aria-hidden="true" className="inventory-toolbar__icon" /> Payload</Button>
       <Button aria-label={commandGuide.title} onClick={props.onCommandGuideToggle} ref={props.commandGuideTriggerRef} size="sm" title={commandGuide.title} variant="outline"><CircleHelp aria-hidden="true" className="inventory-toolbar__icon" /> {commandGuide.label}</Button>
     </div>
   </div>;

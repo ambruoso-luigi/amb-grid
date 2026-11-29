@@ -1,0 +1,130 @@
+import { expect, test } from '@playwright/test';
+import { enterNavigationWithClick, openEditorFromNavigation } from './helpers/focus-diagnostics.js';
+
+test('React inventory tutorial completes seven real phases and restores the ordinary pending change', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'en'));
+    await page.goto('/#getting-started-react');
+    const ordinary = page.locator('#inventory-operations');
+    const training = page.locator('#react-tutorial-operations');
+    const tutorial = page.locator('#react-inventory-tutorial');
+    const grid = training.locator('.react-demo-grid.tabulator');
+    const row = (owner, code) => owner.locator('.tabulator-tableholder .tabulator-row').filter({ has: page.locator('.tabulator-cell[tabulator-field="itemCode"]', { hasText: new RegExp(`^${code}$`) }) });
+    const cell = (owner, code, field) => row(owner, code).locator(`.tabulator-cell[tabulator-field="${field}"]`);
+    const step = async (id, index = '0') => {
+        await expect(tutorial).toHaveAttribute('data-tutorial-step', id);
+        if (id !== 'complete') await expect(tutorial).toHaveAttribute('data-tutorial-action-index', index);
+    };
+    const counts = (owner, values) => expect(owner.locator('.inventory-kpi > strong')).toHaveText(values.map(String));
+    await expect(ordinary.locator('.tabulator-tableholder .tabulator-row')).toHaveCount(8);
+    const ordinaryGrid = await ordinary.locator('.react-demo-grid').elementHandle();
+    const pending = await openEditorFromNavigation(page, cell(ordinary, 'ITM-1008', 'stockQuantity'), 'Ordinary change before React tutorial', '#inventory-operations .react-demo-grid');
+    await pending.fill('62');
+    await pending.press('Enter');
+    await expect(row(ordinary, 'ITM-1008')).toHaveAttribute('data-state', 'modified');
+    await page.getByRole('button', { name: 'Start tutorial', exact: true }).click();
+    await expect(ordinary).toBeHidden();
+    await expect(grid.locator('.tabulator-tableholder .tabulator-row')).toHaveCount(8);
+    await expect(tutorial).toHaveAttribute('data-resetting', 'false');
+    await expect(tutorial.locator('.demo-action-tutorial__progress > li')).toHaveCount(7);
+    await counts(training, [8, 0, 0, 0, 4, 1]);
+    await step('stock-quantity');
+
+    const quantity = await openEditorFromNavigation(page, cell(training, 'ITM-1002', 'stockQuantity'), 'Tutorial quantity', '#react-tutorial-operations .react-demo-grid');
+    await quantity.fill('50');
+    await quantity.press('Enter');
+    await step('unit-price');
+    const price = await openEditorFromNavigation(page, cell(training, 'ITM-1002', 'unitPrice'), 'Tutorial price', '#react-tutorial-operations .react-demo-grid');
+    await price.fill('450');
+    await price.press('Enter');
+    await step('supplier-lookup');
+
+    await enterNavigationWithClick(page, cell(training, 'ITM-1003', 'supplierCode'), 'Tutorial supplier lookup', '#react-tutorial-operations .react-demo-grid');
+    await page.keyboard.press('F2');
+    const lookup = page.locator('.amb-lookup-dialog');
+    await expect(lookup).toBeVisible();
+    await step('supplier-lookup', '1');
+    await lookup.locator('.amb-lookup-dialog__search').fill('Adriatica');
+    await step('supplier-lookup', '2');
+    await lookup.locator('tbody tr').filter({ hasText: 'SUP-001' }).click();
+    await lookup.locator('.amb-lookup-dialog__button--primary').click();
+    await expect(lookup).toHaveCount(0);
+    // The lookup editor may reopen after applying mapToRow; close that editor normally.
+    await page.keyboard.press('Escape');
+    await expect(cell(training, 'ITM-1003', 'supplierCode')).toContainText('Adriatica Components');
+    await expect(cell(training, 'ITM-1003', 'supplierCode')).toContainText('SUP-001 · Ancona');
+    await step('product-status');
+
+    await openEditorFromNavigation(page, cell(training, 'ITM-1005', 'status'), 'Tutorial status', '#react-tutorial-operations .react-demo-grid', 'input');
+    await page.locator('.tabulator-edit-list-item').filter({ hasText: /^Active$/ }).click();
+    await expect(cell(training, 'ITM-1005', 'status').locator('.inventory-status')).toHaveAttribute('data-status', 'active');
+    await step('validation-error');
+    const name = await openEditorFromNavigation(page, cell(training, 'ITM-1001', 'productName'), 'Tutorial invalid name', '#react-tutorial-operations .react-demo-grid');
+    await name.fill(' ');
+    await name.press('Enter');
+    await expect(cell(training, 'ITM-1001', 'productName')).toHaveAttribute('data-cell-error', 'true');
+    await step('inspect-payload');
+    await counts(training, [8, 4, 1, 3, 3, 0]);
+
+    await training.locator('[data-inventory-action="payload"]').click();
+    const sheet = page.getByRole('dialog', { name: 'Save payload', exact: true });
+    await expect(sheet).toBeVisible();
+    await step('inspect-payload', '1');
+    const payload = JSON.parse(await sheet.locator('.payload-json').textContent());
+    expect(payload.isPartialSave).toBe(true);
+    expect(payload.changes.updated.map(change => change.id).sort()).toEqual([2, 3, 5]);
+    await sheet.getByRole('button', { name: 'Close payload', exact: true }).click();
+    await expect(sheet).toBeHidden();
+    await step('partial-save');
+
+    await training.locator('[data-inventory-action="save"]').click();
+    const confirmation = page.getByRole('alertdialog', { name: 'Some rows are invalid', exact: true });
+    await expect(confirmation).toBeVisible();
+    await step('partial-save', '1');
+    await confirmation.getByRole('button', { name: 'Back to grid', exact: true }).click();
+    await expect(confirmation).toBeHidden();
+    await step('partial-save', '1');
+    await counts(training, [8, 4, 1, 3, 3, 0]);
+    await training.locator('[data-inventory-action="save"]').click();
+    await expect(confirmation).toBeVisible();
+    const [saved] = await Promise.all([
+        page.waitForResponse(response => response.url().endsWith('/api/products/save') && response.request().method() === 'POST'),
+        confirmation.getByRole('button', { name: 'Save valid rows', exact: true }).click(),
+    ]);
+    expect(saved.ok()).toBe(true);
+    expect(saved.fromServiceWorker()).toBe(true);
+    expect(saved.request().headers()['x-amb-inventory-session']).toBeTruthy();
+    const savedProducts = (await saved.json()).products;
+    expect(savedProducts.find(product => product.id === 2)).toMatchObject({ stockQuantity: 50, unitPrice: 450 });
+    expect(savedProducts.find(product => product.id === 3)).toMatchObject({ supplierCode: 'SUP-001', supplierName: 'Adriatica Components', supplierCity: 'Ancona' });
+    expect(savedProducts.find(product => product.id === 5).status).toBe('ACTIVE');
+    await step('complete');
+    await expect(tutorial.locator('.demo-action-tutorial__counter')).toHaveText('7 of 7');
+    await counts(training, [8, 1, 1, 0, 3, 0]);
+    await expect(row(training, 'ITM-1001')).toHaveAttribute('data-state', 'modified');
+    await expect(cell(training, 'ITM-1001', 'productName')).toHaveAttribute('data-cell-error', 'true');
+    for (const code of ['ITM-1002', 'ITM-1003', 'ITM-1005']) await expect(row(training, code)).toHaveAttribute('data-state', /^(saved|clean)$/);
+
+    await tutorial.getByRole('button', { name: 'Finish', exact: true }).click();
+    await expect(tutorial).toBeHidden();
+    await expect(training).toHaveCount(0);
+    await expect(ordinary).toBeVisible();
+    expect(await ordinaryGrid.evaluate(element => element === document.querySelector('#inventory-operations .react-demo-grid'))).toBe(true);
+    await expect(row(ordinary, 'ITM-1008')).toHaveAttribute('data-state', 'modified');
+    await expect(cell(ordinary, 'ITM-1008', 'stockQuantity').locator('strong')).toHaveText('62');
+    await expect(row(ordinary, 'ITM-1008').locator('.amb-row-action-button--rollback')).toBeVisible();
+    await ordinary.getByRole('button', { name: 'Reload', exact: true }).click();
+    const reload = page.getByRole('alertdialog', { name: 'Reload data?', exact: true });
+    await expect(reload).toBeVisible();
+    const [reloaded] = await Promise.all([
+        page.waitForResponse(response => response.url().endsWith('/api/products') && response.request().method() === 'GET'),
+        reload.getByRole('button', { name: 'Reload', exact: true }).click(),
+    ]);
+    expect(reloaded.request().headers()['x-amb-inventory-session']).toBeUndefined();
+    await counts(ordinary, [8, 0, 0, 0, 4, 1]);
+    await expect(cell(ordinary, 'ITM-1002', 'stockQuantity').locator('strong')).toHaveText('12');
+    await expect(cell(ordinary, 'ITM-1002', 'unitPrice')).toContainText('425');
+    await expect(cell(ordinary, 'ITM-1003', 'supplierCode')).toContainText('SUP-003 · Milano');
+    await expect(cell(ordinary, 'ITM-1005', 'status')).toContainText('HOLD');
+    await expect(cell(ordinary, 'ITM-1008', 'stockQuantity').locator('strong')).toHaveText('61');
+    await ordinaryGrid.dispose();
+});

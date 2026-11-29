@@ -5,11 +5,11 @@ import { Button } from './button';
 import { DialogHeader } from './dialog-header';
 import { describeRows, summarizeReport, type SaveReport } from '../../inventory-save';
 
-function SharedDialog({ open, onOpenChange, busy = false, className = '', initialFocus, children }: { open: boolean; onOpenChange: (open: boolean) => void; busy?: boolean; className?: string; initialFocus: React.RefObject<HTMLButtonElement | null>; children: ReactNode }) {
+function SharedDialog({ open, onOpenChange, busy = false, className = '', initialFocus, children, onContentChange }: { open: boolean; onOpenChange: (open: boolean) => void; busy?: boolean; className?: string; initialFocus: React.RefObject<HTMLButtonElement | null>; children: ReactNode; onContentChange?: (element: HTMLDivElement | null) => void }) {
   const previousFocus = useRef<HTMLElement | null>(null);
   return <AlertDialogPrimitive.Root onOpenChange={next => { if (!busy) onOpenChange(next); }} open={open}>
     <AlertDialogPrimitive.Portal><AlertDialogPrimitive.Overlay className="react-alert__overlay" />
-      <AlertDialogPrimitive.Content className={`react-alert__content ${className}`} onOpenAutoFocus={event => { previousFocus.current = document.activeElement as HTMLElement; event.preventDefault(); initialFocus.current?.focus(); }} onCloseAutoFocus={event => { if (previousFocus.current?.isConnected) { event.preventDefault(); previousFocus.current.focus(); } }} onEscapeKeyDown={event => { if (busy) event.preventDefault(); }}>
+      <AlertDialogPrimitive.Content ref={onContentChange} className={`react-alert__content ${className}`} onOpenAutoFocus={event => { previousFocus.current = document.activeElement as HTMLElement; event.preventDefault(); initialFocus.current?.focus(); }} onCloseAutoFocus={event => { if (previousFocus.current?.isConnected) { event.preventDefault(); previousFocus.current.focus(); } }} onEscapeKeyDown={event => { if (busy) event.preventDefault(); }}>
         {children}
       </AlertDialogPrimitive.Content>
     </AlertDialogPrimitive.Portal>
@@ -17,6 +17,7 @@ function SharedDialog({ open, onOpenChange, busy = false, className = '', initia
 }
 
 type PartialSaveAlertProps = {
+  onContentChange?: (element: HTMLDivElement | null) => void;
   language: 'it' | 'en';
   invalidCount: number;
   validCount: number;
@@ -27,11 +28,11 @@ type PartialSaveAlertProps = {
   open: boolean;
 };
 
-export function PartialSaveAlert({ language, invalidCount, validCount, excluded, busy, onConfirm, onOpenChange, open }: PartialSaveAlertProps) {
+export function PartialSaveAlert({ language, invalidCount, validCount, excluded, busy, onConfirm, onOpenChange, open, onContentChange }: PartialSaveAlertProps) {
   const it = language === 'it';
   const cancelRef = useRef<HTMLButtonElement>(null);
   return (
-    <SharedDialog busy={busy} className="react-alert__content--partial react-dialog--warning" initialFocus={cancelRef} onOpenChange={onOpenChange} open={open}>
+    <SharedDialog onContentChange={onContentChange} busy={busy} className="react-alert__content--partial react-dialog--warning" initialFocus={cancelRef} onOpenChange={onOpenChange} open={open}>
           <DialogHeader icon={<TriangleAlert aria-hidden="true" size={20} strokeWidth={1.75} />}><AlertDialogPrimitive.Title>{it ? 'Alcune righe non sono valide' : 'Some rows are invalid'}</AlertDialogPrimitive.Title></DialogHeader>
           <AlertDialogPrimitive.Description>{it ? 'Vuoi salvare soltanto le modifiche valide?' : 'Do you want to save only the valid changes?'}</AlertDialogPrimitive.Description>
           <div className="react-alert__body">
@@ -46,7 +47,7 @@ export function PartialSaveAlert({ language, invalidCount, validCount, excluded,
           </div>
           <div className="react-alert__actions react-dialog__actions">
             <AlertDialogPrimitive.Cancel asChild><Button className="react-dialog__button--secondary" disabled={busy} ref={cancelRef} variant="outline">{it ? 'Torna alla tabella' : 'Back to grid'}</Button></AlertDialogPrimitive.Cancel>
-            <Button className="react-dialog__button--primary react-dialog__button--info" disabled={busy || validCount === 0} onClick={onConfirm}><Check aria-hidden="true" size={16} strokeWidth={2} />{it ? 'Salva righe valide' : 'Save valid rows'}</Button>
+            <Button data-inventory-action="partial-confirm" className="react-dialog__button--primary react-dialog__button--info" disabled={busy || validCount === 0} onClick={onConfirm}><Check aria-hidden="true" size={16} strokeWidth={2} />{it ? 'Salva righe valide' : 'Save valid rows'}</Button>
           </div>
     </SharedDialog>
   );

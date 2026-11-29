@@ -56,8 +56,10 @@ export async function sendValidChanges(grid: InventoryGridController, current: S
   });
   if (!response.ok) throw new Error(`POST /api/products/save failed with ${response.status}`);
   try {
+    if (!/^application\/(?:[\w.+-]+\+)?json(?:\s*;|\s*$)/i.test(response.headers.get('content-type') ?? '')) throw new Error('Save returned a non-JSON response');
     const result = await response.json() as { insertedIds: { tempId?: string; id: number }[] };
     signal?.throwIfAborted();
+    if (!result || !Array.isArray(result.insertedIds) || !result.insertedIds.every(item => item && Number.isSafeInteger(item.id) && (item.tempId === undefined || typeof item.tempId === 'string'))) throw new Error('Invalid save response');
     const idByTempId = new Map(result.insertedIds.filter(({ tempId }) => Boolean(tempId)).map(({ tempId, id }) => [tempId as string, id]));
     const newRows = candidates.filter(candidate => candidate.state === 'new');
     if (newRows.some(candidate => !candidate.tempId || !idByTempId.has(candidate.tempId))) throw new Error('Missing backend identifiers');
@@ -66,6 +68,7 @@ export async function sendValidChanges(grid: InventoryGridController, current: S
     if (applied.applied.length !== mappings.length || applied.notFound.length || applied.invalid.length || applied.duplicates.length) throw new Error('Backend identifiers could not be applied');
     const identifiers = candidates.map(({ key, tempId }) => tempId ? idByTempId.get(tempId) ?? key : key);
     if (!grid.markRowsSaved(identifiers)) throw new Error('Rows could not be acknowledged');
+    return { identifiers, status: response.status };
   } catch (error) {
     throw new Error('Local reconciliation failed after server response', { cause: error });
   }
