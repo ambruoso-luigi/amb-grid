@@ -103,6 +103,10 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
   const reviewRef = useRef(review);
   reviewRef.current = review;
   const payloadTicket = useRef<TutorialTicket | null>(null);
+  const payloadClosing = useRef(false);
+  const payloadCloseComplete = useRef(false);
+  const payloadOpenRef = useRef(payloadOpen);
+  payloadOpenRef.current = payloadOpen;
   const partialTicket = useRef<TutorialTicket | null>(null);
 
   useLayoutEffect(() => {
@@ -110,9 +114,27 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
   }, [grid, snapshot, payload, suspended, requestSignal]);
 
   const handlePayloadContent = useCallback((element: HTMLDivElement | null) => {
+    if (!element) return;
     const event = { element, ticket: payloadTicket.current, payload: payloadRef.current };
     queueMicrotask(() => { if (mountedRef.current) tutorialRef.current?.payload(event); });
   }, []);
+  const finishPayloadClose = useCallback(() => {
+    if (!mountedRef.current || !payloadClosing.current || !payloadCloseComplete.current || payloadOpenRef.current) return;
+    payloadClosing.current = false;
+    payloadCloseComplete.current = false;
+    tutorialRef.current?.payloadClosed({ payload: payloadRef.current });
+    payloadTicket.current = null;
+  }, []);
+  useLayoutEffect(() => { finishPayloadClose(); }, [payloadOpen, finishPayloadClose]);
+  const handlePayloadOpenChange = useCallback((open: boolean) => {
+    payloadClosing.current = !open && payloadOpenRef.current;
+    payloadCloseComplete.current = false;
+    setPayloadOpen(open);
+  }, []);
+  const handlePayloadCloseComplete = useCallback(() => {
+    payloadCloseComplete.current = true;
+    finishPayloadClose();
+  }, [finishPayloadClose]);
   const handlePartialContent = useCallback((element: HTMLDivElement | null) => {
     const event = { element, ticket: partialTicket.current, review: reviewRef.current };
     queueMicrotask(() => { if (mountedRef.current) tutorialRef.current?.partial(event); });
@@ -336,6 +358,8 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
   }, []);
   const openPayload = useCallback(() => {
     if (!grid) return;
+    payloadClosing.current = false;
+    payloadCloseComplete.current = false;
     payloadTicket.current = tutorialRef.current?.capture() ?? null;
     syncFromGrid(grid);
     setPayloadOpen(true);
@@ -350,7 +374,7 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
         {feedback && <motion.div animate={{ opacity: 1, y: 0 }} className="inventory-feedback" data-tone={feedback.tone} initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }} role="status">{feedback.tone === 'success' ? <CheckCircle2 aria-hidden="true" size={16} /> : <CircleAlert aria-hidden="true" size={16} />}{feedback.text}</motion.div>}
         <div className="react-demo-grid-shell" aria-busy={busy} inert={busy}><InventoryGrid language={language} request={request} tutorialEvents={tutorialEvents} onConfirmDelete={confirmDelete} onReady={handleGridReady} onStateChange={syncFromGrid} /></div>
       </div>
-      <PayloadSheet onContentChange={handlePayloadContent} language={language} onOpenChange={setPayloadOpen} open={payloadOpen} payload={payload} />
+      <PayloadSheet onContentChange={handlePayloadContent} onCloseComplete={handlePayloadCloseComplete} language={language} onOpenChange={handlePayloadOpenChange} open={payloadOpen} payload={payload} />
       <PartialSaveAlert onContentChange={handlePartialContent} busy={saving} excluded={review ? excludedRows(review.report, language) : []} language={language} invalidCount={review?.report.invalidChangedRowsCount ?? 0} onConfirm={() => review && void prepareSave(review)} onOpenChange={setPartialSaveOpen} open={partialSaveOpen} validCount={review?.report.validChangedRowsCount ?? 0} />
       <ChangesReport language={language} onClose={() => setReportOpen(false)} open={reportOpen} report={reportData} />
       <ActionConfirmation kind={confirmation?.kind ?? 'reload'} itemCode={confirmation?.itemCode} language={language} onClose={cancelConfirmation} onConfirm={acceptConfirmation} open={Boolean(confirmation)} />

@@ -43,8 +43,15 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     const lookup = page.locator('.amb-lookup-dialog');
     await expect(lookup).toBeVisible();
     await step('supplier-lookup', '1');
-    await lookup.locator('.amb-lookup-dialog__search').fill('Adriatica');
+    await lookup.locator('.amb-lookup-dialog__search').pressSequentially('Adriatica');
     await step('supplier-lookup', '2');
+    await lookup.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await expect(lookup).toHaveCount(0);
+    await step('supplier-lookup', '2');
+    await cell(training, 'ITM-1003', 'supplierCode').locator('.amb-lookup-editor__button').click();
+    await expect(lookup).toBeVisible();
+    await step('supplier-lookup', '2');
+    await lookup.locator('.amb-lookup-dialog__search').pressSequentially('adriatica');
     await lookup.locator('tbody tr').filter({ hasText: 'SUP-001' }).click();
     await lookup.locator('.amb-lookup-dialog__button--primary').click();
     await expect(lookup).toHaveCount(0);

@@ -153,21 +153,24 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     editing: clearHighlight,
     committed: event => { edit = event; },
     lookup: event => {
-      if (event.type === 'open' && current(event.ticket) && event.ticket?.context.stepId === 'supplier-lookup' && event.code === 'ITM-1003' && visible(event.element)) {
+      if (event.type === 'open' && current(event.ticket) && event.ticket?.context.stepId === 'supplier-lookup' && event.code === 'ITM-1003' && event.field === 'supplierCode' && visible(event.element)) {
         if (event.ticket.context.actionIndex === 0 && !notify(event.ticket, 'lookup-open', { opened: true, code: event.code, field: 'supplierCode' })) return;
         lookup = { origin: event.ticket, next: capture(), before: event.before, searched: false, selected: null, element: event.element! };
-      } else if (lookup && sameOperation(event.ticket, lookup.origin)) {
-        if (event.type === 'search' && event.query?.trim()) {
+      } else if (lookup && sameOperation(event.ticket, lookup.origin) && event.field === 'supplierCode' && event.code === 'ITM-1003') {
+        if (event.type === 'search' && event.element === lookup.element && visible(lookup.element) && event.query?.trim()) {
           lookup.searched = true;
           if (lookup.next?.context.actionIndex === 1) { if (notify(lookup.next, 'lookup-search', { searched: true })) lookup.next = capture(); }
         }
-        if (event.type === 'selection') {
+        if (event.type === 'selection' && event.element === lookup.element && lookup.searched && current(lookup.next)) {
           lookup.selected = event.selected ?? null;
           // mapToRow can update the cell before the editor closes, so the engine may emit
           // dataChanged rather than cellEdited. Confirm the real selection against that update.
           if (event.selected) edit = { ticket: lookup.origin, code: event.code, field: 'supplierCode', before: lookup.before, after: event.selected.code };
         }
-        if (event.type === 'close') { lookup.element = null; if (!lookup.selected) recovery('examples.reactInventory.tutorialRecovery'); }
+        if (event.type === 'close' && event.element === lookup.element) {
+          lookup.element = null;
+          if (!lookup.selected) { lookup = null; recovery('examples.reactInventory.tutorialRecovery'); }
+        }
       }
       syncHighlight();
     },
@@ -178,11 +181,19 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
         try { displayedChanges = JSON.parse(event.element.querySelector('.payload-json')?.textContent ?? '').changes; } catch { /* A missing or incomplete panel cannot complete this action. */ }
         const consistent = Boolean(grid && prerequisites(grid.getStateReport()) && JSON.stringify(displayedChanges) === JSON.stringify(event.payload.changes)
           && JSON.stringify(event.payload.changes) === JSON.stringify(grid.getSavePayload({ savePolicy: 'valid-only', includeInvalid: true }).changes));
-        if (notify(event.ticket, 'payload-open', { opened: true, consistent })) payload = { next: capture(), signature: JSON.stringify(event.payload.changes), element: event.element };
-      } else if (!event.element && payload) {
-        const evidence = payload; payload = null;
-        notify(evidence.next, 'payload-close', { opened: true, closed: !evidence.element.isConnected, consistent: evidence.signature === JSON.stringify(event.payload.changes) });
+        if (event.ticket.context.actionIndex === 0 && notify(event.ticket, 'payload-open', { opened: true, consistent }))
+          payload = { next: capture(), signature: JSON.stringify(event.payload.changes), element: event.element };
+        else if (event.ticket.context.actionIndex === 1 && consistent)
+          payload = { next: event.ticket, signature: JSON.stringify(event.payload.changes), element: event.element };
       }
+      syncHighlight();
+    },
+    payloadClosed: event => {
+      if (!payload) return;
+      const evidence = payload;
+      payload = null;
+      if (!notify(evidence.next, 'payload-close', { opened: true, closed: true, consistent: evidence.signature === JSON.stringify(event.payload.changes) }))
+        recovery('examples.reactInventory.tutorialRecovery');
       syncHighlight();
     },
     partial: event => {

@@ -140,6 +140,15 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
     let dialogIntent: CommittedEdit | null = null;
     let intentGrid: InventoryGridController | null = null;
     const gridElement = gridElementRef.current;
+    const captureDialogIntent = (source: EventTarget | null) => {
+      if (!(source instanceof Element)) return;
+      const target = source.closest('.tabulator-cell');
+      if (target?.getAttribute('tabulator-field') !== 'supplierCode') return;
+      const row = intentGrid?.getRows().find((row: { getElement: () => HTMLElement }) => row.getElement().contains(target));
+      if (!row) return;
+      dialogIntent = { ticket: tutorialRef.current?.capture() ?? null, code: String(row.getData().itemCode), field: 'supplierCode', before: row.getData().supplierCode, after: null };
+      if (editing?.code === dialogIntent.code && editing.field === 'supplierCode') editing.ticket = dialogIntent.ticket;
+    };
     const onF2 = (event: KeyboardEvent) => {
       if (!(event.target instanceof Element)) return;
       const target = event.target.closest('.tabulator-cell');
@@ -148,12 +157,13 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
         requestAnimationFrame(() => { if (intentGrid) onStateChange(intentGrid); });
       }
       if (event.key !== 'F2') return;
-      const row = intentGrid?.getRows().find((row: { getElement: () => HTMLElement }) => row.getElement().contains(target));
-      if (!row) return;
-      dialogIntent = { ticket: tutorialRef.current?.capture() ?? null, code: String(row.getData().itemCode), field: 'supplierCode', before: row.getData().supplierCode, after: null };
-      if (editing?.code === dialogIntent.code && editing.field === 'supplierCode') editing.ticket = dialogIntent.ticket;
+      captureDialogIntent(event.target);
+    };
+    const onLookupButton = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest('.amb-lookup-editor__button')) captureDialogIntent(event.target);
     };
     gridElement.addEventListener('keydown', onF2, true);
+    gridElement.addEventListener('click', onLookupButton, true);
     const originalOpen = supplierDialog.open.bind(supplierDialog);
     supplierDialog.open = options => {
       const operation = dialogIntent;
@@ -163,7 +173,7 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
       const search = element?.querySelector<HTMLInputElement>('.amb-lookup-dialog__search');
       const emit = (type: 'open' | 'search' | 'selection' | 'close', selected?: object | null) => {
         if (!operation) return;
-        tutorialRef.current?.lookup({ type, ticket: operation.ticket, code: operation.code, before: operation.before, element, selected: selected as Record<string, unknown> | null, query: search?.value });
+        tutorialRef.current?.lookup({ type, ticket: operation.ticket, code: operation.code, field: operation.field, before: operation.before, element, selected: selected as Record<string, unknown> | null, query: search?.value });
       };
       emit('open');
       const onSearch = () => emit('search');
@@ -255,6 +265,7 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
       grid.off('cellEditing', onEditing);
       grid.off('cellEditCancelled', onCancelled);
       gridElement.removeEventListener('keydown', onF2, true);
+      gridElement.removeEventListener('click', onLookupButton, true);
       intentGrid = null;
       grid.off('dataProcessed', captureInitialHeight);
       grid.off('tableBuilt', handleTableBuilt);

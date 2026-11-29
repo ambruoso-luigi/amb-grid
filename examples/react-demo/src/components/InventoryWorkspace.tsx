@@ -27,6 +27,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     committed: event => adapter.current?.events.committed(event),
     lookup: event => adapter.current?.events.lookup(event),
     payload: event => adapter.current?.events.payload(event),
+    payloadClosed: event => adapter.current?.events.payloadClosed(event),
     partial: event => adapter.current?.events.partial(event),
     saved: event => adapter.current?.events.saved(event),
     sync: (...args) => adapter.current?.events.sync(...args),
