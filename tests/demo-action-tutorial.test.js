@@ -69,6 +69,22 @@ describe('demo action tutorial controller', () => {
         expect(controller.capture()).toEqual(captured);
     });
 
+    test('optional step titles and instruction resolver refresh without changing the captured step', () => {
+        let alternate = false;
+        const step = { ...reactInventoryTutorialSteps[0], titleKey: 'examples.reactInventory.stockTitle' };
+        const { controller, root } = mount([step], {
+            variant: 'crud', tutorialCopyPrefix: 'examples.reactInventory', titleKey: 'examples.reactInventory.tutorialTitle',
+            instructionKeyFor: (_step, action) => alternate ? `${action.instructionKey}ByCode` : action.instructionKey,
+        });
+        expect(find(root, element => element.className === 'demo-action-tutorial__title').textContent).toBe('Update stock');
+        expect(find(root, element => element.className === 'demo-action-tutorial__label').textContent).toBe('Manage the inventory');
+        const before = controller.capture();
+        alternate = true;
+        controller.refresh();
+        expect(find(root, element => element.className === 'demo-action-tutorial__instruction').textContent).toContain('ITM-1002');
+        expect(controller.capture()).toEqual(before);
+    });
+
     test('optional asynchronous close awaits restoration and remains recoverable on failure', async () => {
         let resolveRestore;
         const restore = vi.fn(() => new Promise(resolve => { resolveRestore = resolve; }));

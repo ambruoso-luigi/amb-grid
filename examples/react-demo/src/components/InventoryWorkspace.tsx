@@ -39,6 +39,8 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
   const [restoreVersion, setRestoreVersion] = useState(0);
   const focusLauncher = useRef(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
+  const orderedRows = useRef(true);
+  const standardStatus = useRef(true);
   const locale = useRef(language);
   locale.current = language;
   const enabled = useRef(tutorialEnabled);
@@ -61,6 +63,18 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
       focusLauncher.current = false;
       launcher.current?.focus({ preventScroll: true });
     }
+  }, [visible]);
+
+  useLayoutEffect(() => {
+    const element = host.current;
+    if (!visible || !element) return;
+    const navbar = document.querySelector<HTMLElement>('#site-navbar');
+    if (!navbar) return;
+    const update = () => element.style.setProperty('--react-tutorial-navbar-height', `${navbar.getBoundingClientRect().height}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(navbar);
+    return () => { observer.disconnect(); element.style.removeProperty('--react-tutorial-navbar-height'); };
   }, [visible]);
 
   useEffect(() => {
@@ -128,6 +142,13 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     const instance = createDemoActionTutorial({
       host: host.current, variant: 'crud', initiallyHidden: true, externalOpenButton: launcher.current,
       panelId: REACT_INVENTORY_TUTORIAL_ID, locale: locale.current, tutorialCopyPrefix: prefix,
+      instructionKeyFor: (step, action) => {
+        if (orderedRows.current && !(step.id === 'product-status' && !standardStatus.current)) return action.instructionKey;
+        if (step.id === 'product-status') return `${prefix}.productStatusByCode`;
+        return ['stock-quantity', 'unit-price', 'validation-error'].includes(step.id)
+          || (step.id === 'supplier-lookup' && action.actionId === 'lookup-open')
+          ? `${action.instructionKey}ByCode` : action.instructionKey;
+      },
       titleKey: `${prefix}.tutorialTitle`, completedKey: `${prefix}.tutorialCompleted`, steps: reactInventoryTutorialSteps,
       onBeforeRestart: () => {
         const available = enabled.current && (currentSession.current ? training.current : ordinary.current)?.canSuspend();
@@ -144,7 +165,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
       onStateChange: (state: TutorialState) => {
         if (!active) return;
         setVisible(!state.hidden && !state.destroyed);
-        note.hidden = state.hidden;
+        note.hidden = state.hidden || (!state.complete && state.stepId !== 'stock-quantity');
         note.textContent = publicExampleTranslations[locale.current][`${prefix}.tutorialNote`];
         if (!note.isConnected) host.current?.querySelector('.demo-action-tutorial__bar')?.append(note);
         adapter.current?.stateChanged(state);
@@ -153,7 +174,14 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     controller.current = instance;
     adapter.current = createInventoryTutorialAdapter({ controller: instance, session: () => currentSession.current,
       surface: () => ({ grid: training.current?.getGrid() ?? null, root: training.current?.getRoot() ?? null }),
-      language: () => locale.current, recovery: setErrorKey });
+      language: () => locale.current, recovery: setErrorKey,
+      presentation: (ordered, status) => {
+        if (orderedRows.current === ordered && standardStatus.current === status) return;
+        orderedRows.current = ordered;
+        standardStatus.current = status;
+        instance.refresh();
+      },
+    });
     return () => {
       active = false;
       loaded.current?.resolve(false); loaded.current = null;

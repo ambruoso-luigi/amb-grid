@@ -28,11 +28,30 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(tutorial.locator('.demo-action-tutorial__progress > li')).toHaveCount(7);
     await counts(training, [8, 0, 0, 0, 4, 1]);
     await step('stock-quantity');
+    await expect(tutorial.locator('.demo-action-tutorial__title')).toHaveText('Update stock');
+    await expect(tutorial.locator('.demo-main-tutorial-note')).toBeVisible();
+    await page.evaluate(() => {
+        const panel = document.querySelector('.react-demo-panel');
+        window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().top + 300, behavior: 'instant' });
+    });
+    await expect.poll(() => page.evaluate(() => {
+        const navbar = document.querySelector('#site-navbar').getBoundingClientRect();
+        const panel = document.querySelector('.react-demo-panel').getBoundingClientRect();
+        const host = document.querySelector('.react-inventory-tutorial-host').getBoundingClientRect();
+        return Math.abs(host.top - navbar.bottom - 8) <= 2 && host.bottom <= panel.bottom && host.top >= navbar.bottom;
+    })).toBe(true);
 
     const quantity = await openEditorFromNavigation(page, cell(training, 'ITM-1002', 'stockQuantity'), 'Tutorial quantity', '#react-tutorial-operations .react-demo-grid');
     await quantity.fill('50');
     await quantity.press('Enter');
     await step('unit-price');
+    await expect(tutorial.locator('.demo-main-tutorial-note')).toBeHidden();
+    await expect.poll(() => cell(training, 'ITM-1002', 'unitPrice').evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        const holder = element.closest('.tabulator-tableholder').getBoundingClientRect();
+        const panel = document.querySelector('#react-inventory-tutorial').getBoundingClientRect();
+        return rect.top >= Math.max(holder.top, panel.bottom) && rect.bottom <= Math.min(holder.bottom, innerHeight);
+    })).toBe(true);
     const price = await openEditorFromNavigation(page, cell(training, 'ITM-1002', 'unitPrice'), 'Tutorial price', '#react-tutorial-operations .react-demo-grid');
     await price.fill('450');
     await price.press('Enter');
@@ -105,6 +124,7 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     expect(savedProducts.find(product => product.id === 3)).toMatchObject({ supplierCode: 'SUP-001', supplierName: 'Adriatica Components', supplierCity: 'Ancona' });
     expect(savedProducts.find(product => product.id === 5).status).toBe('ACTIVE');
     await step('complete');
+    await expect(tutorial.locator('.demo-main-tutorial-note')).toBeVisible();
     await expect(tutorial.locator('.demo-action-tutorial__counter')).toHaveText('7 of 7');
     await counts(training, [8, 1, 1, 0, 3, 0]);
     await expect(row(training, 'ITM-1001')).toHaveAttribute('data-state', 'modified');
@@ -134,4 +154,25 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(cell(ordinary, 'ITM-1005', 'status')).toContainText('HOLD');
     await expect(cell(ordinary, 'ITM-1008', 'stockQuantity').locator('strong')).toHaveText('61');
     await ordinaryGrid.dispose();
+});
+
+test('React tutorial commands and instructions remain reachable on a narrow viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 740 });
+    await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'en'));
+    await page.goto('/#getting-started-react');
+    await expect(page.locator('#inventory-operations .tabulator-tableholder .tabulator-row')).toHaveCount(8);
+    await page.getByRole('button', { name: 'Start tutorial', exact: true }).click();
+    const tutorial = page.locator('#react-inventory-tutorial');
+    await expect(tutorial).toBeVisible();
+    await expect(tutorial).toHaveAttribute('data-resetting', 'false');
+    await expect(tutorial.locator('.demo-action-tutorial__instruction')).toBeVisible();
+    await expect.poll(() => tutorial.evaluate(element => {
+        const panel = element.getBoundingClientRect();
+        const controls = [...element.querySelectorAll('[data-tutorial-action="restart"], [data-tutorial-action="skip"]')]
+            .map(button => button.getBoundingClientRect());
+        return panel.width <= innerWidth && panel.height < innerHeight
+            && controls.every(rect => rect.left >= panel.left && rect.right <= panel.right);
+    })).toBe(true);
+    await tutorial.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(tutorial).toBeHidden();
 });

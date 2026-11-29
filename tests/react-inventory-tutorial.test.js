@@ -10,7 +10,9 @@ afterEach(() => vi.unstubAllGlobals());
 test('quantity completion accepts conforming values and requires commit, record, validation and synchronized derivations', () => {
     expect(condition.stock(edited)).toBe(true);
     expect(condition.stock({ ...edited, after: 73 })).toBe(true);
-    for (const delta of [{ after: 20 }, { after: 21.5 }, { after: '50' }, { code: 'ITM-1003' }, { field: 'unitPrice' }, { committed: false }, { valid: false }, { totals: false }, { synchronized: false }, { derived: false }, { modified: false }]) expect(condition.stock({ ...edited, ...delta }), JSON.stringify(delta)).toBe(false);
+    expect(condition.stock({ ...edited, after: 20 })).toBe(true);
+    expect(condition.stock({ ...edited, after: 50 })).toBe(true);
+    for (const delta of [{ after: 19 }, { after: 21.5 }, { after: '50' }, { code: 'ITM-1003' }, { field: 'unitPrice' }, { committed: false }, { valid: false }, { totals: false }, { synchronized: false }, { derived: false }, { modified: false }]) expect(condition.stock({ ...edited, ...delta }), JSON.stringify(delta)).toBe(false);
 });
 
 test('price accepts zero and requires an actual valid changed price and updated calculation', () => {

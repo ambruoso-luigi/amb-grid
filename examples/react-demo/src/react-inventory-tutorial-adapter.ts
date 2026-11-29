@@ -3,6 +3,7 @@ import { inventorySnapshot, type InventorySnapshot } from './inventory-metrics';
 import type { InventoryGridController } from './components/InventoryGrid';
 import type { SavePayload } from './inventory-save';
 import type { CommittedEdit, InventoryTutorialEvents, TutorialFacts, TutorialTicket } from './react-inventory-tutorial';
+import { inventoryRows } from './data/inventory';
 
 type Controller = ReturnType<typeof createDemoActionTutorial>;
 const value = (data: object, field: string) => Reflect.get(data, field);
@@ -11,10 +12,11 @@ const money = (amount: number) => normalize(new Intl.NumberFormat('it-IT', { sty
 const visible = (element: HTMLElement | null | undefined): element is HTMLElement => Boolean(element?.isConnected && element.getClientRects().length);
 
 /** Operation evidence only; phase and micro-action ownership remain exclusively in the shared controller. */
-export function createInventoryTutorialAdapter({ controller, session, surface, language, recovery }: {
+export function createInventoryTutorialAdapter({ controller, session, surface, language, recovery, presentation }: {
   controller: Controller; session: () => { id: string; signal: AbortSignal } | null;
   surface: () => { grid: InventoryGridController | null; root: HTMLElement | null };
   language: () => 'it' | 'en'; recovery: (key: string | null) => void;
+  presentation?: (ordered: boolean, standardStatus: boolean) => void;
 }) {
   let edit: CommittedEdit | null = null;
   let lookup: { origin: TutorialTicket; next: TutorialTicket | null; searched: boolean; before: unknown; selected: Record<string, unknown> | null; element: HTMLElement | null } | null = null;
@@ -24,6 +26,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   let highlighted: HTMLElement | null = null;
   let glow: HTMLElement | null = null;
   let previousStep: string | null = null;
+  let pendingScroll = false;
   let disposed = false;
   const verified = new Map<string, { code: string; field: string; value: unknown }>();
   const prerequisites = (report: ReturnType<InventoryGridController['getStateReport']>) => [...verified.values()].every(evidence => {
@@ -88,11 +91,32 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       Object.assign(glow.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
     }
     const active = document.activeElement;
-    if (scroll && target && !(active instanceof HTMLElement && active.matches('input, textarea, select, [contenteditable="true"]'))) target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (scroll && target && !(active instanceof HTMLElement && active.matches('input, textarea, select, [contenteditable="true"]'))
+      && !target.closest('.amb-lookup-dialog, [role="dialog"], [role="alertdialog"]')) {
+      const holder = target.closest<HTMLElement>('.tabulator-tableholder');
+      if (holder) {
+        const cellRect = target.getBoundingClientRect(), holderRect = holder.getBoundingClientRect();
+        const delta = cellRect.top < holderRect.top ? cellRect.top - holderRect.top
+          : cellRect.bottom > holderRect.bottom ? cellRect.bottom - holderRect.bottom : 0;
+        if (delta) holder.scrollBy({ top: delta, behavior: 'instant' });
+      }
+      const rect = target.getBoundingClientRect();
+      const navbarBottom = document.querySelector('#site-navbar')?.getBoundingClientRect().bottom ?? 0;
+      const panelBottom = document.querySelector('#react-inventory-tutorial')?.getBoundingClientRect().bottom ?? 0;
+      const top = Math.max(0, navbarBottom, panelBottom) + 8;
+      const bottom = window.innerHeight - 8;
+      if (rect.top < top) window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+      else if (rect.bottom > bottom) window.scrollBy({ top: rect.bottom - bottom, behavior: 'instant' });
+      pendingScroll = false;
+    }
   };
   const synchronize = (grid: InventoryGridController, root: HTMLElement, rendered: InventorySnapshot, shownPayload: Pick<SavePayload, 'changes'>) => {
     const report = grid.getStateReport();
     const expected = inventorySnapshot(report);
+    const visibleOrder: unknown[] = grid.getRows('active').map((row: { getData: () => object }) => value(row.getData(), 'itemCode'));
+    const standardOrder = visibleOrder.length === inventoryRows.length && visibleOrder.every((code, index) => code === inventoryRows[index].itemCode);
+    const statusRow = report.rows.find(row => value(row.after, 'itemCode') === 'ITM-1005');
+    presentation?.(standardOrder, expected.onHold === 1 && value(statusRow?.after ?? {}, 'status') === 'HOLD');
     const numbers = new Intl.NumberFormat(language() === 'it' ? 'it-IT' : 'en-GB');
     const displayed = [...root.querySelectorAll('.inventory-kpi > strong')].map(element => element.textContent);
     const synced = JSON.stringify(rendered) === JSON.stringify(expected) && [expected.products, expected.modified, expected.errors, expected.ready, expected.lowStock, expected.onHold].every((number, i) => displayed[i] === numbers.format(number));
@@ -146,7 +170,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       else if (!current(saved.ticket)) saving = null;
       else recovery('examples.reactInventory.tutorialRecovery');
     }
-    syncHighlight();
+    syncHighlight(pendingScroll);
   };
   const events: InventoryTutorialEvents = {
     capture,
@@ -156,9 +180,11 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       if (event.type === 'open' && current(event.ticket) && event.ticket?.context.stepId === 'supplier-lookup' && event.code === 'ITM-1003' && event.field === 'supplierCode' && visible(event.element)) {
         if (event.ticket.context.actionIndex === 0 && !notify(event.ticket, 'lookup-open', { opened: true, code: event.code, field: 'supplierCode' })) return;
         lookup = { origin: event.ticket, next: capture(), before: event.before, searched: false, selected: null, element: event.element! };
+        if (event.ticket.context.actionIndex === 2) recovery('examples.reactInventory.supplierSearchAgain');
       } else if (lookup && sameOperation(event.ticket, lookup.origin) && event.field === 'supplierCode' && event.code === 'ITM-1003') {
         if (event.type === 'search' && event.element === lookup.element && visible(lookup.element) && event.query?.trim()) {
           lookup.searched = true;
+          recovery(null);
           if (lookup.next?.context.actionIndex === 1) { if (notify(lookup.next, 'lookup-search', { searched: true })) lookup.next = capture(); }
         }
         if (event.type === 'selection' && event.element === lookup.element && lookup.searched && current(lookup.next)) {
@@ -212,10 +238,11 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   return { events,
     stateChanged(state: TutorialState) {
       const changed = state.stepId !== previousStep; previousStep = state.stepId;
+      if (changed) pendingScroll = true;
       if (state.hidden || state.resetting || state.destroyed || state.complete) { clearHighlight(); edit = null; lookup = null; payload = null; partial = null; saving = null; }
-      else syncHighlight(changed);
+      else syncHighlight(pendingScroll);
     },
-    reset() { edit = null; lookup = null; payload = null; partial = null; saving = null; previousStep = null; verified.clear(); clearHighlight(); },
+    reset() { edit = null; lookup = null; payload = null; partial = null; saving = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); },
     destroy() { disposed = true; clearHighlight(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
   };
 }

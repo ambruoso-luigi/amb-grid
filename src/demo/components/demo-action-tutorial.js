@@ -9,7 +9,7 @@ import { demoIcon } from '../demo-icons.js';
  * Optional onRestart awaits application cleanup; onStateChange reports the current phase and visibility.
  * Optional onBeforeSkip awaits restoration and must return true before the panel closes.
  */
-export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey, completedKey = 'tutorial.completed', onBeforeRestart, onRestart, onBeforeSkip, onSkipSuccess, onStateChange, onCompleteAction, onCompleteSuccess, variant = 'default', tutorialCopyPrefix = 'examples.crudRowStates', initiallyHidden = false, externalOpenButton = null, panelId = '' }) {
+export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey, completedKey = 'tutorial.completed', onBeforeRestart, onRestart, onBeforeSkip, onSkipSuccess, onStateChange, onCompleteAction, onCompleteSuccess, variant = 'default', tutorialCopyPrefix = 'examples.crudRowStates', initiallyHidden = false, externalOpenButton = null, panelId = '', instructionKeyFor }) {
     const isCrud = variant === 'crud';
     let language = locale === 'en' ? 'en' : 'it';
     let index = 0;
@@ -151,8 +151,8 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
         root.hidden = hidden && Boolean(externalOpenButton);
         bar.hidden = hidden;
         reopenButton.hidden = !hidden || Boolean(externalOpenButton);
-        heading.textContent = copy(isCrud && complete ? `${tutorialCopyPrefix}.tutorialCompleteTitle` : titleKey);
-        label.textContent = copy(isCrud ? `${tutorialCopyPrefix}.tutorialLabel` : 'tutorial.title');
+        heading.textContent = copy(isCrud && complete ? `${tutorialCopyPrefix}.tutorialCompleteTitle` : steps[index]?.titleKey || titleKey);
+        label.textContent = copy(isCrud && !complete && steps[index]?.titleKey ? titleKey : isCrud ? `${tutorialCopyPrefix}.tutorialLabel` : 'tutorial.title');
         counter.textContent = copy('tutorial.counter', { current: Math.min(index + 1, steps.length), total: steps.length });
         progress.setAttribute('aria-label', copy('tutorial.progress'));
         indicators.forEach((indicator, stepIndex) => {
@@ -161,7 +161,7 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
             indicator.setAttribute('aria-current', !complete && stepIndex === index ? 'step' : 'false');
         });
         const text = copy(resetting ? 'tutorial.restarting' : restartFailed ? 'tutorial.restartFailed'
-            : feedbackKey ?? (complete ? completedKey : action.instructionKey));
+            : feedbackKey ?? (complete ? completedKey : instructionKeyFor?.(steps[index], action) || action.instructionKey));
         const emphasizeInstruction = isCrud && !resetting && !restartFailed && !feedbackKey && !complete;
         if (renderedInstructionSource !== text || renderedInstructionEmphasis !== emphasizeInstruction) {
             if (emphasizeInstruction) {
@@ -407,7 +407,7 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
             render();
             return true;
         },
-        setLocale, skip, reopen, restart,
+        setLocale, skip, reopen, restart, refresh: render,
         destroy() {
             if (destroyed) return;
             clearFeedback();
