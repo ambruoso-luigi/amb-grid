@@ -298,7 +298,10 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
         excluded: Boolean(candidate && !report.validChangedRows.some(row => row.key === candidate.key)),
         searched: Boolean(lookup?.searched), confirmed: Boolean(lookup?.selected),
       };
-      if (!current(ticket)) edit = null;
+      if (edit.field === 'supplierCode' && !lookup?.selected && ticket?.context.stepId === 'supplier-lookup') {
+        edit = null; before = null; recovery('examples.reactInventory.supplierF2AfterAutocomplete');
+      }
+      else if (!current(ticket)) edit = null;
       else if (prepared && notify(ticket, edit.field === 'supplierCode' ? 'lookup-apply' : 'edit', facts)) {
         showResults(ticket, edit.code, edit.field, grid, root);
         verified.set(`${edit.code}.${edit.field}`, { code: edit.code, field: edit.field, value: edit.after });

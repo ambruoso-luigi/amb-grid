@@ -174,6 +174,21 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await ordinaryGrid.dispose();
 });
 
+test('React Supplier autocomplete accepts Tab and updates mapped fields', async ({ page }) => {
+    await page.goto('/#getting-started-react');
+    const grid = page.locator('#inventory-operations .react-demo-grid');
+    const row = grid.locator('.tabulator-tableholder .tabulator-row').filter({ has: grid.locator('.tabulator-cell[tabulator-field="itemCode"]', { hasText: /^ITM-1003$/ }) });
+    const supplier = row.locator('.tabulator-cell[tabulator-field="supplierCode"]');
+    await expect(supplier).toContainText('SUP-003');
+    const editor = await openEditorFromNavigation(page, supplier, 'React Supplier autocomplete', '#inventory-operations .react-demo-grid');
+    await editor.fill('SUP-0');
+    await expect(editor).toHaveValue('SUP-001');
+    await editor.press('Tab');
+    await expect(supplier).toContainText('Adriatica Components');
+    await expect(supplier).toContainText('SUP-001 · Ancona');
+    await expect(row).toHaveAttribute('data-state', 'modified');
+});
+
 test('React tutorial commands and instructions remain reachable on a narrow viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 740 });
     await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'en'));
