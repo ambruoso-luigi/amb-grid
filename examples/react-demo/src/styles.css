@@ -152,6 +152,12 @@ button, a { outline-offset: 3px; }
 .react-demo-panel #react-inventory-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__bar {
   grid-template-areas: "identity controls" "instruction instruction" "completion completion" "progress progress";
 }
+.react-demo-panel #react-inventory-tutorial .demo-action-tutorial__bar:has(.react-tutorial-summary:not([hidden])) {
+  grid-template-areas: "identity controls" "instruction instruction" "result result" "summary summary" "progress progress";
+}
+.react-demo-panel #react-inventory-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__bar:has(.react-tutorial-summary:not([hidden])) {
+  grid-template-areas: "identity controls" "instruction instruction" "completion completion" "summary summary" "progress progress";
+}
 .react-demo-panel #react-inventory-tutorial .demo-action-tutorial__title {
   color: #10243e;
   font-size: 16px;
@@ -181,6 +187,9 @@ button, a { outline-offset: 3px; }
   .react-demo-panel #react-inventory-tutorial .demo-action-tutorial__bar,
   .react-demo-panel #react-inventory-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__bar {
     grid-template-areas: "identity identity" "controls controls" "instruction instruction" "result result" "completion completion" "progress progress";
+  }
+  .react-demo-panel #react-inventory-tutorial .demo-action-tutorial__bar:has(.react-tutorial-summary:not([hidden])) {
+    grid-template-areas: "identity identity" "controls controls" "instruction instruction" "result result" "completion completion" "summary summary" "progress progress";
   }
   .react-demo-panel #react-inventory-tutorial .demo-action-tutorial__controls { border-inline-start: 0; justify-content: flex-start; padding: 0; }
 }
@@ -370,20 +379,21 @@ button, a { outline-offset: 3px; }
 .react-demo-panel .react-tutorial-result {
   --react-result-color: #70c9dc;
   --react-result-glow: rgba(112, 201, 220, .18);
-  animation: react-tutorial-result 1800ms ease-in-out 1;
+  box-shadow: inset 0 0 0 2px var(--react-result-color), 0 0 0 4px var(--react-result-glow);
 }
 .react-demo-panel .react-tutorial-result[data-react-tutorial-result="low-stock"] { --react-result-color: #d5a34c; --react-result-glow: rgba(213, 163, 76, .18); }
 .react-demo-panel .react-tutorial-result[data-react-tutorial-result="error"] { --react-result-color: #d85550; --react-result-glow: rgba(216, 85, 80, .18); }
 .react-demo-panel .react-tutorial-result[data-react-tutorial-result="success"] { --react-result-color: #18794e; --react-result-glow: rgba(24, 121, 78, .18); }
-@keyframes react-tutorial-result {
-  0% { box-shadow: inset 0 0 0 2px transparent, 0 0 0 transparent; }
-  8.333% { box-shadow: inset 0 0 0 2px var(--react-result-color), 0 0 0 4px var(--react-result-glow); }
-  80.555% { box-shadow: inset 0 0 0 2px var(--react-result-color), 0 0 0 4px var(--react-result-glow); }
-  100% { box-shadow: inset 0 0 0 2px transparent, 0 0 0 transparent; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .react-demo-panel .react-tutorial-result { animation: none; box-shadow: inset 0 0 0 2px var(--react-result-color), 0 0 0 4px var(--react-result-glow); }
-}
+.react-tutorial-summary { border-top: 1px solid #c7d7ea; grid-area: summary; margin-top: 8px; padding-top: 8px; }
+.react-tutorial-summary[hidden] { display: none; }
+.react-tutorial-summary__title { align-items: center; color: #183b63; display: flex; font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 13px; font-weight: 600; gap: 6px; line-height: 1.3; }
+.react-tutorial-summary__title svg { color: #18794e; flex: none; }
+.react-tutorial-summary__items { align-items: baseline; column-gap: 12px; display: flex; flex-wrap: wrap; row-gap: 4px; margin-top: 4px; }
+.react-tutorial-summary__item { align-items: baseline; display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.react-tutorial-summary__label, .react-tutorial-summary__message { color: #42607c; font-size: 12px; font-weight: 500; }
+.react-tutorial-summary__before { color: #64748b; font-size: 13px; font-weight: 400; }
+.react-tutorial-summary__arrow { align-self: center; color: #64748b; display: inline-flex; }
+.react-tutorial-summary__after { color: #10243e; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 700; }
 .react-demo-panel .inventory-toolbar { border-bottom: 0; margin-top: 12px; padding-bottom: 0; }
 .react-demo-grid .inventory-calculation { border-left: 3px solid #0891b2; border-radius: 2px; display: inline-flex; flex-direction: column; gap: 3px; padding-left: 6px; text-align: left; }
 .react-demo-grid .inventory-calculation .amb-calc-label { color: #155e75; font-size: 10px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; text-transform: uppercase; }

@@ -301,6 +301,7 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
       showFeedback(current.payload.isPartialSave ? 'warning' : 'success', languageRef.current === 'it' ? (current.payload.isPartialSave ? 'Modifiche valide salvate. Le righe con errori restano da correggere.' : 'Modifiche salvate correttamente.') : (current.payload.isPartialSave ? 'Valid changes saved. Rows containing errors still need correction.' : 'Changes saved successfully.'));
     } catch (error) {
       if (!mountedRef.current || requestSignal?.aborted) return;
+      tutorialRef.current?.savingFailed();
       syncFromGrid(grid);
       showFeedback('error', error instanceof Error && error.message === 'Local reconciliation failed after server response'
         ? (languageRef.current === 'it' ? 'Il server ha risposto, ma il riallineamento locale non è stato completato. Verifica le righe prima di riprovare.' : 'The server responded, but local reconciliation did not complete. Check the rows before retrying.')
@@ -332,6 +333,7 @@ export function InventoryShell({ language, suspended = false, request = fetch, r
       }
       if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
       setFeedback({ tone: 'success', text: languageRef.current === 'it' ? 'Salvataggio in corso…' : 'Saving changes…' });
+      tutorialRef.current?.savingStarted(ticket);
       await sendReviewedChanges(current, Boolean(confirmed), ticket);
     } catch {
       showFeedback('error', languageRef.current === 'it' ? 'Impossibile verificare le modifiche.' : 'Unable to validate changes.');

@@ -29,6 +29,8 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     payload: event => adapter.current?.events.payload(event),
     payloadClosed: event => adapter.current?.events.payloadClosed(event),
     partial: event => adapter.current?.events.partial(event),
+    savingStarted: ticket => adapter.current?.events.savingStarted(ticket),
+    savingFailed: () => adapter.current?.events.savingFailed(),
     saved: event => adapter.current?.events.saved(event),
     sync: (...args) => adapter.current?.events.sync(...args),
   }), []);
@@ -174,6 +176,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     controller.current = instance;
     adapter.current = createInventoryTutorialAdapter({ controller: instance, session: () => currentSession.current,
       surface: () => ({ grid: training.current?.getGrid() ?? null, root: training.current?.getRoot() ?? null }),
+      host: () => host.current,
       language: () => locale.current, recovery: setErrorKey,
       presentation: (ordered, status) => {
         if (orderedRows.current === ordered && standardStatus.current === status) return;
@@ -197,7 +200,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     };
   }, []);
 
-  useEffect(() => { controller.current?.setLocale(language); }, [language]);
+  useEffect(() => { controller.current?.setLocale(language); adapter.current?.refreshResults(); }, [language]);
 
   return <>
     <TableGuideAccordion language={language} guideRef={guide} tutorial={{ enabled: tutorialEnabled, active: visible, busy: transitioning, launcher, onLaunch: () => { void controller.current?.restart(); } }} />

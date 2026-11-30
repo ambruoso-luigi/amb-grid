@@ -28,6 +28,7 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(tutorial.locator('.demo-action-tutorial__progress > li')).toHaveCount(7);
     await counts(training, [8, 0, 0, 0, 4, 1]);
     await step('stock-quantity');
+    await expect(tutorial.locator('.react-tutorial-summary')).toBeHidden();
     await expect(tutorial.locator('.demo-action-tutorial__title')).toHaveText('Update stock');
     await expect(tutorial.locator('.demo-main-tutorial-note')).toBeVisible();
     await page.evaluate(() => {
@@ -45,6 +46,12 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await quantity.fill('50');
     await quantity.press('Enter');
     await step('unit-price');
+    const summary = tutorial.locator('.react-tutorial-summary');
+    await expect(summary).toContainText('Quantity');
+    await expect(summary).toContainText('Low stock');
+    await expect(summary).toContainText('12');
+    await expect(summary).toContainText('50');
+    await expect(training.locator('[data-metric="lowStock"]')).toHaveClass(/react-tutorial-result/);
     await expect(tutorial.locator('.demo-main-tutorial-note')).toBeHidden();
     await expect.poll(() => cell(training, 'ITM-1002', 'unitPrice').evaluate(element => {
         const rect = element.getBoundingClientRect();
@@ -53,9 +60,13 @@ test('React inventory tutorial completes seven real phases and restores the ordi
         return rect.top >= Math.max(holder.top, panel.bottom) && rect.bottom <= Math.min(holder.bottom, innerHeight);
     })).toBe(true);
     const price = await openEditorFromNavigation(page, cell(training, 'ITM-1002', 'unitPrice'), 'Tutorial price', '#react-tutorial-operations .react-demo-grid');
+    await expect(training.locator('[data-metric="lowStock"]')).toHaveClass(/react-tutorial-result/);
     await price.fill('450');
     await price.press('Enter');
     await step('supplier-lookup');
+    await expect(summary).toContainText('Unit price');
+    await expect(summary).toContainText('Total inventory value');
+    await expect(training.locator('[data-metric="lowStock"]')).not.toHaveClass(/react-tutorial-result/);
 
     await enterNavigationWithClick(page, cell(training, 'ITM-1003', 'supplierCode'), 'Tutorial supplier lookup', '#react-tutorial-operations .react-demo-grid');
     await page.keyboard.press('F2');
@@ -79,6 +90,8 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(cell(training, 'ITM-1003', 'supplierCode')).toContainText('Adriatica Components');
     await expect(cell(training, 'ITM-1003', 'supplierCode')).toContainText('SUP-001 · Ancona');
     await step('product-status');
+    await expect(summary).toContainText('Adriatica Components (SUP-001)');
+    await expect(cell(training, 'ITM-1003', 'supplierCode').locator('.inventory-supplier')).toHaveClass(/react-tutorial-result/);
 
     await openEditorFromNavigation(page, cell(training, 'ITM-1005', 'status'), 'Tutorial status', '#react-tutorial-operations .react-demo-grid', 'input');
     await page.locator('.tabulator-edit-list-item').filter({ hasText: /^Active$/ }).click();
@@ -101,6 +114,9 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await sheet.getByRole('button', { name: 'Close payload', exact: true }).click();
     await expect(sheet).toBeHidden();
     await step('partial-save');
+    await expect(summary).toContainText('Changes prepared for submission to the server.');
+    await expect(summary).toContainText('Valid rows');
+    await expect(summary).toContainText('3');
 
     await training.locator('[data-inventory-action="save"]').click();
     const confirmation = page.getByRole('alertdialog', { name: 'Some rows are invalid', exact: true });
@@ -124,6 +140,8 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     expect(savedProducts.find(product => product.id === 3)).toMatchObject({ supplierCode: 'SUP-001', supplierName: 'Adriatica Components', supplierCity: 'Ancona' });
     expect(savedProducts.find(product => product.id === 5).status).toBe('ACTIVE');
     await step('complete');
+    await expect(summary).toContainText('Saved rows');
+    await expect(summary).toContainText('Rows needing correction');
     await expect(tutorial.locator('.demo-main-tutorial-note')).toBeVisible();
     await expect(tutorial.locator('.demo-action-tutorial__counter')).toHaveText('7 of 7');
     await counts(training, [8, 1, 1, 0, 3, 0]);

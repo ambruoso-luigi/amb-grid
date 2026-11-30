@@ -47,6 +47,8 @@ export type InventoryTutorialEvents = {
   payload: (event: { element: HTMLElement | null; ticket: TutorialTicket | null; payload: Pick<SavePayload, 'changes'> }) => void;
   payloadClosed: (event: { payload: Pick<SavePayload, 'changes'> }) => void;
   partial: (event: { element: HTMLElement | null; ticket: TutorialTicket | null; review: SaveReview | null }) => void;
+  savingStarted: (ticket: TutorialTicket | null) => void;
+  savingFailed: () => void;
   saved: (event: { ticket: TutorialTicket | null; review: SaveReview; confirmed: boolean; receipt: { identifiers: unknown[]; status: number } }) => void;
   sync: (grid: import('./components/InventoryGrid').InventoryGridController, root: HTMLElement, snapshot: InventorySnapshot, payload: Pick<SavePayload, 'changes'>) => void;
 };
