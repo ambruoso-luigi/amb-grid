@@ -41,7 +41,7 @@ export const reactInventoryTutorialSteps: TutorialStep[] = [
 ];
 export type InventoryTutorialEvents = {
   capture: () => TutorialTicket | null;
-  editing: () => void;
+  editing: (edit: CommittedEdit) => void;
   committed: (edit: CommittedEdit) => void;
   lookup: (event: { type: 'open' | 'search' | 'selection' | 'close'; ticket: TutorialTicket | null; code: string; field: string; before: unknown; element?: HTMLElement | null; selected?: Record<string, unknown> | null; query?: string }) => void;
   payload: (event: { element: HTMLElement | null; ticket: TutorialTicket | null; payload: Pick<SavePayload, 'changes'> }) => void;

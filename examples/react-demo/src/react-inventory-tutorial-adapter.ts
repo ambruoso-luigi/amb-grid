@@ -6,6 +6,8 @@ import type { CommittedEdit, InventoryTutorialEvents, TutorialFacts, TutorialTic
 import { inventoryRows } from './data/inventory';
 
 type Controller = ReturnType<typeof createDemoActionTutorial>;
+type ResultTone = 'neutral' | 'low-stock' | 'error' | 'success';
+type ResultValues = { metrics: InventorySnapshot; stock: number; total: number; rowValue: number; supplier: string; status: string; invalid: boolean };
 const value = (data: object, field: string) => Reflect.get(data, field);
 const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
 const money = (amount: number) => normalize(new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(amount));
@@ -28,6 +30,30 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   let previousStep: string | null = null;
   let pendingScroll = false;
   let disposed = false;
+  let before: { ticket: TutorialTicket; values: ResultValues } | null = null;
+  const resultTimers = new Map<HTMLElement, number>();
+  const clearResults = () => {
+    for (const [element, timer] of resultTimers) {
+      window.clearTimeout(timer);
+      element.classList.remove('react-tutorial-result');
+      element.removeAttribute('data-react-tutorial-result');
+    }
+    resultTimers.clear();
+  };
+  const markResult = (element: HTMLElement | null | undefined, tone: ResultTone) => {
+    if (!visible(element)) return;
+    const prior = resultTimers.get(element);
+    if (prior) window.clearTimeout(prior);
+    element.classList.remove('react-tutorial-result');
+    void element.offsetWidth;
+    element.dataset.reactTutorialResult = tone;
+    element.classList.add('react-tutorial-result');
+    resultTimers.set(element, window.setTimeout(() => {
+      element.classList.remove('react-tutorial-result');
+      element.removeAttribute('data-react-tutorial-result');
+      resultTimers.delete(element);
+    }, 1800));
+  };
   const verified = new Map<string, { code: string; field: string; value: unknown }>();
   const prerequisites = (report: ReturnType<InventoryGridController['getStateReport']>) => [...verified.values()].every(evidence => {
     const row = report.rows.find(row => value(row.after, 'itemCode') === evidence.code && row.state !== 'deleted');
@@ -43,6 +69,8 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       && ticket.context.stepId === now.context.stepId && ticket.context.actionIndex === now.context.actionIndex);
   };
   const sameOperation = (a: TutorialTicket | null, b: TutorialTicket) => a === b;
+  const sameContext = (a: TutorialTicket | null, b: TutorialTicket | null) => Boolean(a && b && a.sessionId === b.sessionId
+    && a.context.generation === b.context.generation && a.context.stepId === b.context.stepId && a.context.actionIndex === b.context.actionIndex);
   const notify = (ticket: TutorialTicket | null, action: string, facts: TutorialFacts) => {
     if (!current(ticket)) return false;
     const advanced = controller.notify(action, facts, ticket!.context);
@@ -57,6 +85,49 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     const { grid } = surface();
     const row = grid?.getRows().find((row: { getData: () => object }) => value(row.getData(), 'itemCode') === code);
     return row?.getCell(field)?.getElement() as HTMLElement | undefined;
+  };
+  const resultValues = (grid: InventoryGridController, code: string): ResultValues => {
+    const report = grid.getStateReport();
+    const rows = report.rows.filter(row => row.state !== 'deleted');
+    const row = rows.find(item => value(item.after, 'itemCode') === code);
+    const data = row?.after ?? {};
+    return {
+      metrics: inventorySnapshot(report),
+      stock: Number(grid.getCalcResults()?.bottom?.stockQuantity ?? 0),
+      total: Number(grid.getCalcResults()?.bottom?.inventoryValue ?? 0),
+      rowValue: Number(value(data, 'stockQuantity') ?? 0) * Number(value(data, 'unitPrice') ?? 0),
+      supplier: JSON.stringify(['supplierCode', 'supplierName', 'supplierCity'].map(field => value(data, field))),
+      status: String(value(data, 'status') ?? ''),
+      invalid: Boolean(row?.cellErrors.some(error => error.field === 'productName')),
+    };
+  };
+  const captureBefore = (ticket: TutorialTicket | null, code: string) => {
+    const { grid } = surface();
+    if (ticket && current(ticket) && grid) before = { ticket, values: resultValues(grid, code) };
+  };
+  const showResults = (ticket: TutorialTicket | null, code: string, field: string, grid: InventoryGridController, root: HTMLElement) => {
+    if (!sameContext(before?.ticket ?? null, ticket)) return;
+    const prior = before.values, next = resultValues(grid, code);
+    before = null;
+    const metricTones: Record<keyof InventorySnapshot, ResultTone> = {
+      products: 'neutral', modified: 'neutral', errors: 'error', ready: 'neutral', lowStock: 'low-stock', onHold: 'success',
+    };
+    for (const metric of Object.keys(metricTones) as (keyof InventorySnapshot)[]) {
+      if (prior.metrics[metric] !== next.metrics[metric])
+        markResult(root.querySelector<HTMLElement>(`[data-metric="${metric}"]`), metricTones[metric]);
+    }
+    const totalCell = (name: string) => root.querySelector<HTMLElement>(`.tabulator-calcs-holder .tabulator-cell[tabulator-field="${name}"] .inventory-calculation`);
+    if (prior.stock !== next.stock) markResult(totalCell('stockQuantity'), 'neutral');
+    if (prior.total !== next.total) markResult(totalCell('inventoryValue'), 'neutral');
+    if (prior.rowValue !== next.rowValue) markResult(cell(code, 'inventoryValue'), 'neutral');
+    if (field === 'stockQuantity' && prior.stock !== next.stock)
+      markResult(cell(code, 'stockQuantity')?.querySelector<HTMLElement>('.inventory-stock__track'), 'neutral');
+    if (field === 'supplierCode' && prior.supplier !== next.supplier)
+      markResult(cell(code, field)?.querySelector<HTMLElement>('.inventory-supplier'), 'neutral');
+    if (field === 'status' && prior.status !== next.status && next.status === 'ACTIVE')
+      markResult(cell(code, field)?.querySelector<HTMLElement>('.inventory-status'), 'success');
+    if (field === 'productName' && !prior.invalid && next.invalid)
+      markResult(cell(code, field), 'error');
   };
   const syncHighlight = (scroll = false) => {
     const context = capture()?.context;
@@ -154,6 +225,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       };
       if (!current(ticket)) edit = null;
       else if (prepared && notify(ticket, edit.field === 'supplierCode' ? 'lookup-apply' : 'edit', facts)) {
+        showResults(ticket, edit.code, edit.field, grid, root);
         verified.set(`${edit.code}.${edit.field}`, { code: edit.code, field: edit.field, value: edit.after });
         if (edit.field === 'supplierCode' && rowData) for (const field of ['supplierName', 'supplierCity']) verified.set(`${edit.code}.${field}`, { code: edit.code, field, value: value(rowData, field) });
         edit = null; lookup = null;
@@ -166,7 +238,10 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       const allSaved = saved.review.report.validChangedRows.every(before => !report.changedRows.some(after => after.key === before.key));
       const pendingInvalid = invalid?.state === 'modified' && !String(value(invalid.after, 'productName')).trim() && invalid.cellErrors.some(error => error.field === 'productName');
       if (notify(saved.ticket, 'partial-saved', { confirmed: saved.confirmed, saved: allSaved && saved.receipt.status >= 200 && saved.receipt.status < 300,
-        pendingInvalid: Boolean(pendingInvalid), synchronized: synced, consistent: prepared && payloadConsistent && saved.review.payload.isPartialSave && saved.receipt.identifiers.length === saved.review.report.validChangedRows.length })) saving = null;
+        pendingInvalid: Boolean(pendingInvalid), synchronized: synced, consistent: prepared && payloadConsistent && saved.review.payload.isPartialSave && saved.receipt.identifiers.length === saved.review.report.validChangedRows.length })) {
+        showResults(saved.ticket, 'ITM-1001', 'save', grid, root);
+        saving = null;
+      }
       else if (!current(saved.ticket)) saving = null;
       else recovery('examples.reactInventory.tutorialRecovery');
     }
@@ -174,10 +249,14 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   };
   const events: InventoryTutorialEvents = {
     capture,
-    editing: clearHighlight,
+    editing: event => {
+      clearHighlight();
+      if (!(event.field === 'supplierCode' && before?.ticket.context.stepId === 'supplier-lookup')) captureBefore(event.ticket, event.code);
+    },
     committed: event => { edit = event; },
     lookup: event => {
       if (event.type === 'open' && current(event.ticket) && event.ticket?.context.stepId === 'supplier-lookup' && event.code === 'ITM-1003' && event.field === 'supplierCode' && visible(event.element)) {
+        captureBefore(event.ticket, event.code);
         if (event.ticket.context.actionIndex === 0 && !notify(event.ticket, 'lookup-open', { opened: true, code: event.code, field: 'supplierCode' })) return;
         lookup = { origin: event.ticket, next: capture(), before: event.before, searched: false, selected: null, element: event.element! };
         if (event.ticket.context.actionIndex === 2) recovery('examples.reactInventory.supplierSearchAgain');
@@ -226,6 +305,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       partial = event.element;
       if (visible(event.element) && event.review && event.ticket?.context.stepId === 'partial-save' && event.ticket.context.actionIndex === 0) {
         notify(event.ticket, 'partial-open', { opened: true, consistent: prerequisites(event.review.report) && event.review.payload.canSave && event.review.payload.isPartialSave && event.review.report.invalidChangedRows.some(row => value(row.after, 'itemCode') === 'ITM-1001') });
+        captureBefore(capture(), 'ITM-1001');
       }
       syncHighlight();
     },
@@ -239,10 +319,11 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     stateChanged(state: TutorialState) {
       const changed = state.stepId !== previousStep; previousStep = state.stepId;
       if (changed) pendingScroll = true;
-      if (state.hidden || state.resetting || state.destroyed || state.complete) { clearHighlight(); edit = null; lookup = null; payload = null; partial = null; saving = null; }
+      if (state.hidden || state.resetting || state.destroyed) { clearHighlight(); clearResults(); before = null; edit = null; lookup = null; payload = null; partial = null; saving = null; }
+      else if (state.complete) { clearHighlight(); edit = null; lookup = null; payload = null; partial = null; saving = null; }
       else syncHighlight(pendingScroll);
     },
-    reset() { edit = null; lookup = null; payload = null; partial = null; saving = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); },
-    destroy() { disposed = true; clearHighlight(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
+    reset() { edit = null; lookup = null; payload = null; partial = null; saving = null; before = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); clearResults(); },
+    destroy() { disposed = true; clearHighlight(); clearResults(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
   };
 }

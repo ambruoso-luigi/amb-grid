@@ -238,7 +238,7 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
       if (!isGridCell(cell)) return;
       const code = String(cell.getRow().getData().itemCode);
       editing = { ticket: dialogIntent?.code === code && cell.getField() === 'supplierCode' ? dialogIntent.ticket : tutorialRef.current?.capture() ?? null, code, field: cell.getField(), before: cell.getValue(), after: null };
-      tutorialRef.current?.editing();
+      tutorialRef.current?.editing(editing);
     };
     const onCancelled = () => { editing = null; refresh(); };
     const engineEvents = ['rowAdded', 'rowDeleted', 'dataChanged', 'dataFiltered', 'renderComplete'];

@@ -23,7 +23,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
   const adapter = useRef<ReturnType<typeof createInventoryTutorialAdapter> | null>(null);
   const tutorialEvents = useMemo<InventoryTutorialEvents>(() => ({
     capture: () => adapter.current?.events.capture() ?? null,
-    editing: () => adapter.current?.events.editing(),
+    editing: event => adapter.current?.events.editing(event),
     committed: event => adapter.current?.events.committed(event),
     lookup: event => adapter.current?.events.lookup(event),
     payload: event => adapter.current?.events.payload(event),

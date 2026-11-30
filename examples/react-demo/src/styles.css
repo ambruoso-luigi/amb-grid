@@ -366,6 +366,24 @@ button, a { outline-offset: 3px; }
 .react-demo-panel .inventory-kpi[data-tone="error"] strong, .react-demo-panel .inventory-kpi[data-tone="error"] svg { color: #b91c1c; }
 .react-demo-panel .inventory-kpi[data-tone="low"] strong, .react-demo-panel .inventory-kpi[data-tone="low"] svg { color: #a16207; }
 .react-demo-panel .inventory-kpi[data-tone="hold"] strong, .react-demo-panel .inventory-kpi[data-tone="hold"] svg { color: #b45353; }
+/* Confirmed tutorial results: independent of the Ice Blue action target. */
+.react-demo-panel .react-tutorial-result {
+  --react-result-color: #70c9dc;
+  --react-result-glow: rgba(112, 201, 220, .18);
+  animation: react-tutorial-result 1800ms ease-in-out 1;
+}
+.react-demo-panel .react-tutorial-result[data-react-tutorial-result="low-stock"] { --react-result-color: #d5a34c; --react-result-glow: rgba(213, 163, 76, .18); }
+.react-demo-panel .react-tutorial-result[data-react-tutorial-result="error"] { --react-result-color: #d85550; --react-result-glow: rgba(216, 85, 80, .18); }
+.react-demo-panel .react-tutorial-result[data-react-tutorial-result="success"] { --react-result-color: #18794e; --react-result-glow: rgba(24, 121, 78, .18); }
+@keyframes react-tutorial-result {
+  0% { box-shadow: inset 0 0 0 2px transparent, 0 0 0 transparent; }
+  8.333% { box-shadow: inset 0 0 0 2px var(--react-result-color), 0 0 0 4px var(--react-result-glow); }
+  80.555% { box-shadow: inset 0 0 0 2px var(--react-result-color), 0 0 0 4px var(--react-result-glow); }
+  100% { box-shadow: inset 0 0 0 2px transparent, 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .react-demo-panel .react-tutorial-result { animation: none; box-shadow: inset 0 0 0 2px var(--react-result-color), 0 0 0 4px var(--react-result-glow); }
+}
 .react-demo-panel .inventory-toolbar { border-bottom: 0; margin-top: 12px; padding-bottom: 0; }
 .react-demo-grid .inventory-calculation { border-left: 3px solid #0891b2; border-radius: 2px; display: inline-flex; flex-direction: column; gap: 3px; padding-left: 6px; text-align: left; }
 .react-demo-grid .inventory-calculation .amb-calc-label { color: #155e75; font-size: 10px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; text-transform: uppercase; }

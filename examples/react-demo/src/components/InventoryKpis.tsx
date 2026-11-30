@@ -21,8 +21,8 @@ export function InventoryKpis({ snapshot, language }: { snapshot: InventorySnaps
     ['On hold', snapshot.onHold, 'Products on hold', CirclePause, snapshot.onHold ? 'hold' : 'neutral'],
   ] as const;
 
-  return <div className="inventory-kpis">{metrics.map(([label, value, helper, Icon, tone]) => (
-    <motion.article className="inventory-kpi" data-tone={tone} key={label} transition={{ duration: 0.18 }} whileHover={shouldReduceMotion ? undefined : { y: -2 }}>
+  return <div className="inventory-kpis">{metrics.map(([label, value, helper, Icon, tone], index) => (
+    <motion.article className="inventory-kpi" data-metric={['products', 'modified', 'errors', 'ready', 'lowStock', 'onHold'][index]} data-tone={tone} key={label} transition={{ duration: 0.18 }} whileHover={shouldReduceMotion ? undefined : { y: -2 }}>
       <span className="inventory-kpi__heading"><Icon aria-hidden="true" size={18} strokeWidth={2} /><span>{label}</span></span>
       <motion.strong key={value} animate={{ opacity: 1, scale: 1 }} initial={shouldReduceMotion ? false : { opacity: .65, scale: .97 }}>{integer.format(value)}</motion.strong>
       <small>{helper}</small>
