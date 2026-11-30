@@ -18,7 +18,7 @@ const edit = (p: TutorialFacts, code: string, field: string) => p.committed === 
 export const tutorialConditions = {
   stock: (p: TutorialFacts) => edit(p, 'ITM-1002', 'stockQuantity') && p.valid === true && Number.isInteger(p.after) && Number(p.after) >= LOW_STOCK_THRESHOLD && p.after !== p.before && p.after !== 12 && p.derived === true && p.totals === true && p.formatted === true,
   price: (p: TutorialFacts) => edit(p, 'ITM-1002', 'unitPrice') && p.valid === true && typeof p.after === 'number' && Number.isFinite(p.after) && p.after !== p.before && p.derived === true && p.totals === true,
-  supplier: (p: TutorialFacts) => edit(p, 'ITM-1003', 'supplierCode') && p.valid === true && p.after !== 'SUP-003' && p.after !== p.before && p.confirmed === true && p.searched === true && p.consistent === true && p.formatted === true,
+  supplier: (p: TutorialFacts) => edit(p, 'ITM-1003', 'supplierCode') && p.valid === true && p.after !== p.before && p.confirmed === true && p.searched === true && p.consistent === true && p.formatted === true,
   status: (p: TutorialFacts) => edit(p, 'ITM-1005', 'status') && p.after === 'ACTIVE' && p.valid === true && p.formatted === true,
   error: (p: TutorialFacts) => edit(p, 'ITM-1001', 'productName') && typeof p.after === 'string' && !p.after.trim() && p.invalid === true && p.excluded === true,
   opened: (p: TutorialFacts) => p.opened === true && p.consistent === true,

@@ -183,6 +183,8 @@ button, a { outline-offset: 3px; }
 .react-demo-panel #react-inventory-tutorial .demo-action-tutorial__progress { margin: 0; }
 .react-demo-panel #react-inventory-tutorial .demo-action-tutorial__progress li { height: 5px; }
 .react-demo-panel #react-inventory-tutorial .demo-main-tutorial-note { grid-column: 1 / -1; margin: 0; }
+.react-demo-panel #react-inventory-tutorial .react-tutorial-recovery { grid-column: 1 / -1; margin: 0; color: #783d19; font-size: 13px; line-height: 1.4; }
+.react-demo-panel #react-inventory-tutorial .react-tutorial-recovery[hidden] { display: none; }
 @media (max-width: 640px) {
   .react-demo-panel #react-inventory-tutorial .demo-action-tutorial__bar,
   .react-demo-panel #react-inventory-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__bar {

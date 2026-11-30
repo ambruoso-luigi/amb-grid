@@ -9,7 +9,7 @@ import { publicExampleTranslations } from '../../../src/demo/example-copy.js';
 type Controller = ReturnType<typeof createDemoActionTutorial>;
 type ResultTone = 'neutral' | 'low-stock' | 'error' | 'success';
 type ResultValues = { metrics: InventorySnapshot; stock: number; total: number; rowValue: number; quantity: number; price: number; supplier: string; supplierName: string; supplierCode: string; status: string; invalid: boolean };
-type ResultTarget = { key: string; kind: 'metric' | 'total' | 'cell' | 'stock' | 'supplier' | 'status' | 'error'; tone: ResultTone; expected: number | string | boolean; code?: string; field?: string };
+type ResultTarget = { key: string; kind: 'metric' | 'total'; tone: ResultTone; expected: number };
 type ResultItem = { key: string; before?: string | number; after: string | number };
 const value = (data: object, field: string) => Reflect.get(data, field);
 const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
@@ -39,9 +39,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   let resultItems: ResultItem[] = [];
   let resultMessage: string | null = null;
   const appliedResults = new Set<HTMLElement>();
-  const summary = document.createElement('section');
-  summary.className = 'react-tutorial-summary';
-  summary.hidden = true;
+  let summary: HTMLElement | null = null;
   const clearMarks = () => {
     for (const element of appliedResults) {
       element.classList.remove('react-tutorial-result');
@@ -51,11 +49,12 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   };
   const clearResults = () => {
     clearMarks(); resultTargets = []; resultItems = []; resultMessage = null;
-    summary.hidden = true; summary.replaceChildren();
+    if (summary) { summary.hidden = true; summary.replaceChildren(); }
   };
   const renderSummary = () => {
     const container = host?.()?.querySelector('.demo-action-tutorial__bar');
     if (!container || (!resultItems.length && !resultMessage)) return;
+    if (!summary) { summary = document.createElement('section'); summary.className = 'react-tutorial-summary'; }
     if (summary.parentElement !== container) container.append(summary);
     summary.hidden = false;
     const copy = publicExampleTranslations[language()];
@@ -149,11 +148,10 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     before = null;
     const targets: ResultTarget[] = [];
     const items: ResultItem[] = [];
-    const add = (kind: ResultTarget['kind'], key: string, oldValue: number | string | boolean, newValue: number | string | boolean, tone: ResultTone, itemKey?: string) => {
+    const add = (kind: ResultTarget['kind'], key: string, oldValue: number, newValue: number, tone: ResultTone, itemKey?: string) => {
       if (Object.is(oldValue, newValue)) return;
-      targets.push({ kind, key, tone, expected: newValue, code, field });
-      if (itemKey && (typeof oldValue === 'number' || typeof oldValue === 'string') && (typeof newValue === 'number' || typeof newValue === 'string'))
-        items.push({ key: itemKey, before: oldValue, after: newValue });
+      targets.push({ kind, key, tone, expected: newValue });
+      if (itemKey) items.push({ key: itemKey, before: oldValue, after: newValue });
     };
     const metricTones: Record<keyof InventorySnapshot, ResultTone> = {
       products: 'neutral', modified: 'neutral', errors: 'error', ready: 'neutral', lowStock: 'low-stock', onHold: 'success',
@@ -165,15 +163,13 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     }
     add('total', 'stockQuantity', prior.stock, next.stock, 'neutral', field === 'stockQuantity' ? 'stockTotal' : undefined);
     add('total', 'inventoryValue', prior.total, next.total, 'neutral', field === 'unitPrice' ? 'inventoryTotal' : undefined);
-    add('cell', 'inventoryValue', prior.rowValue, next.rowValue, 'neutral', ['stockQuantity', 'unitPrice'].includes(field) ? 'productValue' : undefined);
-    if (field === 'stockQuantity') add('stock', field, prior.quantity, next.quantity, 'neutral', 'quantity');
+    if (['stockQuantity', 'unitPrice'].includes(field) && prior.rowValue !== next.rowValue) items.push({ key: 'productValue', before: prior.rowValue, after: next.rowValue });
+    if (field === 'stockQuantity' && prior.quantity !== next.quantity) items.push({ key: 'quantity', before: prior.quantity, after: next.quantity });
     if (field === 'unitPrice') items.unshift({ key: 'unitPrice', before: prior.price, after: next.price });
     if (field === 'supplierCode' && prior.supplier !== next.supplier) {
-      add('supplier', field, prior.supplier, next.supplier, 'neutral');
       items.push({ key: 'supplier', before: `${prior.supplierName} (${prior.supplierCode})`, after: `${next.supplierName} (${next.supplierCode})` });
     }
-    if (field === 'status' && next.status === 'ACTIVE') add('status', field, prior.status, next.status, 'success', 'status');
-    if (field === 'productName') add('error', field, prior.invalid, next.invalid, 'error');
+    if (field === 'status' && prior.status !== next.status && next.status === 'ACTIVE') items.push({ key: 'status', before: prior.status, after: next.status });
     if (field === 'save') {
       items.unshift({ key: 'savedRows', after: savedCount ?? 0 });
       items.push({ key: 'pendingRows', after: grid.getStateReport().invalidChangedRowsCount });
@@ -185,16 +181,12 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   const syncResultTargets = (grid: InventoryGridController, root: HTMLElement) => {
     const nextApplied = new Set<HTMLElement>();
     for (const target of resultTargets) {
-      const values = resultValues(grid, target.code ?? 'ITM-1001');
+      const values = resultValues(grid, 'ITM-1001');
       const actual = target.kind === 'metric' ? values.metrics[target.key as keyof InventorySnapshot]
-        : target.kind === 'total' ? (target.key === 'stockQuantity' ? values.stock : values.total)
-          : target.kind === 'cell' ? values.rowValue : target.kind === 'stock' ? values.quantity
-            : target.kind === 'supplier' ? values.supplier : target.kind === 'status' ? values.status : values.invalid;
+        : target.key === 'stockQuantity' ? values.stock : values.total;
       if (!Object.is(actual, target.expected)) continue;
       const element = target.kind === 'metric' ? root.querySelector<HTMLElement>(`[data-metric="${target.key}"]`)
-        : target.kind === 'total' ? root.querySelector<HTMLElement>(`.tabulator-calcs-holder .tabulator-cell[tabulator-field="${target.key}"] .inventory-calculation`)
-          : target.kind === 'cell' || target.kind === 'error' ? cell(target.code!, target.key)
-            : cell(target.code!, target.field!)?.querySelector<HTMLElement>(target.kind === 'stock' ? '.inventory-stock__track' : target.kind === 'supplier' ? '.inventory-supplier' : '.inventory-status');
+        : root.querySelector<HTMLElement>(`.tabulator-footer .tabulator-calcs-holder .tabulator-cell[tabulator-field="${target.key}"] .inventory-calculation`);
       if (!visible(element)) continue;
       element.dataset.reactTutorialResult = target.tone;
       element.classList.add('react-tutorial-result'); nextApplied.add(element);
@@ -211,7 +203,9 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       const { root } = surface();
       const fields: Record<string, [string, string]> = { 'stock-quantity': ['ITM-1002', 'stockQuantity'], 'unit-price': ['ITM-1002', 'unitPrice'], 'supplier-lookup': ['ITM-1003', 'supplierCode'], 'product-status': ['ITM-1005', 'status'], 'validation-error': ['ITM-1001', 'productName'] };
       if (fields[context.stepId]) target = cell(...fields[context.stepId]) ?? null;
-      if (context.stepId === 'supplier-lookup' && visible(lookup?.element)) target = lookup!.element!.querySelector('.amb-lookup-dialog__search');
+      if (context.stepId === 'supplier-lookup' && visible(lookup?.element)) target = context.actionIndex === 1 || !lookup?.searched
+        ? lookup!.element!.querySelector('.amb-lookup-dialog__search')
+        : lookup!.element!.querySelector('.amb-lookup-dialog__button--primary');
       if (context.stepId === 'inspect-payload') target = payload ? null : root?.querySelector('[data-inventory-action="payload"]') ?? null;
       if (context.stepId === 'partial-save') target = visible(partial) ? partial!.querySelector('[data-inventory-action="partial-confirm"]') : root?.querySelector('[data-inventory-action="save"]') ?? null;
     }
@@ -302,6 +296,9 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
         edit = null; before = null; recovery('examples.reactInventory.supplierF2AfterAutocomplete');
       }
       else if (!current(ticket)) edit = null;
+      else if (fieldCell?.classList.contains('tabulator-editing')) {
+        if (edit.field === 'supplierCode' && lookup?.selected) recovery('examples.reactInventory.supplierCloseEditor');
+      }
       else if (prepared && notify(ticket, edit.field === 'supplierCode' ? 'lookup-apply' : 'edit', facts)) {
         showResults(ticket, edit.code, edit.field, grid, root);
         verified.set(`${edit.code}.${edit.field}`, { code: edit.code, field: edit.field, value: edit.after });
@@ -415,6 +412,6 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     },
     reset() { edit = null; lookup = null; payload = null; partial = null; saving = null; before = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); clearResults(); },
     refreshResults() { renderSummary(); const { grid, root } = surface(); if (grid && root) syncResultTargets(grid, root); },
-    destroy() { disposed = true; clearHighlight(); clearResults(); summary.remove(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
+    destroy() { disposed = true; clearHighlight(); clearResults(); summary?.remove(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
   };
 }

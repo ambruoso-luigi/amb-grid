@@ -15,6 +15,7 @@ test('React inventory tutorial completes seven real phases and restores the ordi
         if (id !== 'complete') await expect(tutorial).toHaveAttribute('data-tutorial-action-index', index);
     };
     const counts = (owner, values) => expect(owner.locator('.inventory-kpi > strong')).toHaveText(values.map(String));
+    const noRowResults = () => expect(grid.locator('.tabulator-tableholder .react-tutorial-result')).toHaveCount(0);
     await expect(ordinary.locator('.tabulator-tableholder .tabulator-row')).toHaveCount(8);
     const ordinaryGrid = await ordinary.locator('.react-demo-grid').elementHandle();
     const pending = await openEditorFromNavigation(page, cell(ordinary, 'ITM-1008', 'stockQuantity'), 'Ordinary change before React tutorial', '#inventory-operations .react-demo-grid');
@@ -52,6 +53,11 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(summary).toContainText('12');
     await expect(summary).toContainText('50');
     await expect(training.locator('[data-metric="lowStock"]')).toHaveClass(/react-tutorial-result/);
+    await expect(training.locator('[data-metric="modified"]')).toHaveClass(/react-tutorial-result/);
+    await expect(training.locator('[data-metric="ready"]')).toHaveClass(/react-tutorial-result/);
+    await expect(grid.locator('.tabulator-footer [tabulator-field="stockQuantity"] .react-tutorial-result')).toHaveCount(1);
+    await expect(grid.locator('.tabulator-footer [tabulator-field="inventoryValue"] .react-tutorial-result')).toHaveCount(1);
+    await noRowResults();
     await expect(tutorial.locator('.demo-main-tutorial-note')).toBeHidden();
     await expect.poll(() => cell(training, 'ITM-1002', 'unitPrice').evaluate(element => {
         const rect = element.getBoundingClientRect();
@@ -67,6 +73,8 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(summary).toContainText('Unit price');
     await expect(summary).toContainText('Total inventory value');
     await expect(training.locator('[data-metric="lowStock"]')).not.toHaveClass(/react-tutorial-result/);
+    await expect(grid.locator('.tabulator-footer [tabulator-field="inventoryValue"] .react-tutorial-result')).toHaveCount(1);
+    await noRowResults();
 
     await enterNavigationWithClick(page, cell(training, 'ITM-1003', 'supplierCode'), 'Tutorial supplier lookup', '#react-tutorial-operations .react-demo-grid');
     await page.keyboard.press('F2');
@@ -75,6 +83,8 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await step('supplier-lookup', '1');
     await lookup.locator('.amb-lookup-dialog__search').pressSequentially('Adriatica');
     await step('supplier-lookup', '2');
+    await expect(lookup.locator('.amb-lookup-dialog__search')).not.toHaveClass(/demo-crud-tutorial-target/);
+    await expect(lookup.locator('.amb-lookup-dialog__button--primary')).toHaveClass(/demo-crud-tutorial-target/);
     await lookup.getByRole('button', { name: 'Cancel', exact: true }).click();
     await expect(lookup).toHaveCount(0);
     await step('supplier-lookup', '2');
@@ -91,17 +101,26 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(cell(training, 'ITM-1003', 'supplierCode')).toContainText('SUP-001 · Ancona');
     await step('product-status');
     await expect(summary).toContainText('Adriatica Components (SUP-001)');
-    await expect(cell(training, 'ITM-1003', 'supplierCode').locator('.inventory-supplier')).toHaveClass(/react-tutorial-result/);
+    await noRowResults();
+    await expect(training.locator('[data-metric="modified"]')).toHaveClass(/react-tutorial-result/);
+    await expect(training.locator('[data-metric="ready"]')).toHaveClass(/react-tutorial-result/);
+    await expect(cell(training, 'ITM-1005', 'status')).toHaveClass(/demo-crud-tutorial-target/);
 
     await openEditorFromNavigation(page, cell(training, 'ITM-1005', 'status'), 'Tutorial status', '#react-tutorial-operations .react-demo-grid', 'input');
     await page.locator('.tabulator-edit-list-item').filter({ hasText: /^Active$/ }).click();
     await expect(cell(training, 'ITM-1005', 'status').locator('.inventory-status')).toHaveAttribute('data-status', 'active');
     await step('validation-error');
+    await expect(grid.locator('.tabulator-editing')).toHaveCount(0);
+    await expect(cell(training, 'ITM-1001', 'productName')).toHaveClass(/demo-crud-tutorial-target/);
+    await expect(training.locator('[data-metric="onHold"]')).toHaveClass(/react-tutorial-result/);
+    await noRowResults();
     const name = await openEditorFromNavigation(page, cell(training, 'ITM-1001', 'productName'), 'Tutorial invalid name', '#react-tutorial-operations .react-demo-grid');
     await name.fill(' ');
     await name.press('Enter');
     await expect(cell(training, 'ITM-1001', 'productName')).toHaveAttribute('data-cell-error', 'true');
     await step('inspect-payload');
+    await expect(training.locator('[data-metric="errors"]')).toHaveClass(/react-tutorial-result/);
+    await noRowResults();
     await counts(training, [8, 4, 1, 3, 3, 0]);
 
     await training.locator('[data-inventory-action="payload"]').click();
@@ -140,6 +159,10 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     expect(savedProducts.find(product => product.id === 3)).toMatchObject({ supplierCode: 'SUP-001', supplierName: 'Adriatica Components', supplierCity: 'Ancona' });
     expect(savedProducts.find(product => product.id === 5).status).toBe('ACTIVE');
     await step('complete');
+    await noRowResults();
+    await expect(training.locator('[data-metric="modified"]')).toHaveClass(/react-tutorial-result/);
+    await expect(training.locator('[data-metric="ready"]')).toHaveClass(/react-tutorial-result/);
+    await expect(training.locator('[data-metric="errors"]')).not.toHaveClass(/react-tutorial-result/);
     await expect(summary).toContainText('Saved rows');
     await expect(summary).toContainText('Rows needing correction');
     await expect(tutorial.locator('.demo-main-tutorial-note')).toBeVisible();
@@ -177,7 +200,8 @@ test('React inventory tutorial completes seven real phases and restores the ordi
 test('React Supplier autocomplete accepts Tab and updates mapped fields', async ({ page }) => {
     await page.goto('/#getting-started-react');
     const grid = page.locator('#inventory-operations .react-demo-grid');
-    const row = grid.locator('.tabulator-tableholder .tabulator-row').filter({ has: grid.locator('.tabulator-cell[tabulator-field="itemCode"]', { hasText: /^ITM-1003$/ }) });
+    await expect(grid.locator('.tabulator-tableholder .tabulator-row')).toHaveCount(8);
+    const row = grid.locator('.tabulator-tableholder .tabulator-row').filter({ has: page.locator('.tabulator-cell[tabulator-field="itemCode"]', { hasText: /^ITM-1003$/ }) });
     const supplier = row.locator('.tabulator-cell[tabulator-field="supplierCode"]');
     await expect(supplier).toContainText('SUP-003');
     const editor = await openEditorFromNavigation(page, supplier, 'React Supplier autocomplete', '#inventory-operations .react-demo-grid');

@@ -26,6 +26,7 @@ test('price accepts zero and requires an actual valid changed price and updated 
 test('supplier, status and validation steps require their semantic evidence', () => {
     const supplier = { ...edited, code: 'ITM-1003', field: 'supplierCode', before: 'SUP-003', after: 'SUP-001', searched: true, confirmed: true, consistent: true };
     expect(condition.supplier(supplier)).toBe(true);
+    expect(condition.supplier({ ...supplier, before: 'SUP-001', after: 'SUP-003' })).toBe(true);
     for (const delta of [{ after: 'SUP-003' }, { searched: false }, { confirmed: false }, { consistent: false }, { formatted: false }]) expect(condition.supplier({ ...supplier, ...delta })).toBe(false);
     const status = { ...edited, code: 'ITM-1005', field: 'status', before: 'HOLD', after: 'ACTIVE' };
     expect(condition.status(status)).toBe(true);

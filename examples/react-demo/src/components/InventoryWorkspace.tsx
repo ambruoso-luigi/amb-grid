@@ -21,6 +21,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
   const currentSession = useRef<TutorialSession | null>(null);
   const loaded = useRef<{ id: string; resolve: (success: boolean) => void } | null>(null);
   const adapter = useRef<ReturnType<typeof createInventoryTutorialAdapter> | null>(null);
+  const recoveryElement = useRef<HTMLParagraphElement | null>(null);
   const tutorialEvents = useMemo<InventoryTutorialEvents>(() => ({
     capture: () => adapter.current?.events.capture() ?? null,
     editing: event => adapter.current?.events.editing(event),
@@ -84,6 +85,11 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     let active = true;
     const note = document.createElement('p');
     note.className = 'demo-main-tutorial-note';
+    const recoveryMessage = document.createElement('p');
+    recoveryMessage.className = 'react-tutorial-recovery';
+    recoveryMessage.setAttribute('role', 'status');
+    recoveryMessage.hidden = true;
+    recoveryElement.current = recoveryMessage;
     const clearHighlights = () => {
       adapter.current?.reset();
       host.current?.closest('.react-demo-panel')?.querySelectorAll('.demo-crud-tutorial-target').forEach(target => {
@@ -170,6 +176,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
         note.hidden = state.hidden || (!state.complete && state.stepId !== 'stock-quantity');
         note.textContent = publicExampleTranslations[locale.current][`${prefix}.tutorialNote`];
         if (!note.isConnected) host.current?.querySelector('.demo-action-tutorial__bar')?.append(note);
+        if (!recoveryMessage.isConnected) host.current?.querySelector('.demo-action-tutorial__bar')?.append(recoveryMessage);
         adapter.current?.stateChanged(state);
       },
     });
@@ -193,6 +200,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
       adapter.current?.destroy(); adapter.current = null;
       controller.current = null;
       note.remove();
+      recoveryMessage.remove(); recoveryElement.current = null;
       clearHighlights();
       const pending = currentSession.current;
       currentSession.current = null;
@@ -201,11 +209,17 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
   }, []);
 
   useEffect(() => { controller.current?.setLocale(language); adapter.current?.refreshResults(); }, [language]);
+  useEffect(() => {
+    const message = recoveryElement.current;
+    if (!message) return;
+    message.hidden = !errorKey;
+    message.textContent = errorKey ? publicExampleTranslations[language][errorKey] : '';
+  }, [errorKey, language]);
 
   return <>
     <TableGuideAccordion language={language} guideRef={guide} tutorial={{ enabled: tutorialEnabled, active: visible, busy: transitioning, launcher, onLaunch: () => { void controller.current?.restart(); } }} />
     <div className="react-inventory-tutorial-host demo-inventory-tutorial" ref={host} />
-    {errorKey && <p role="status">{publicExampleTranslations[language][errorKey]}</p>}
+    {errorKey && !visible && <p role="status">{publicExampleTranslations[language][errorKey]}</p>}
     <InventoryShell language={language} sessionRef={ordinary} suspended={Boolean(session) || transitioning} />
     {session && <InventoryShell key={session.id} language={language} tutorial tutorialEvents={tutorialEvents} request={session.request} requestSignal={session.signal} sessionRef={training} onLoaded={success => {
       if (currentSession.current?.id !== session.id || loaded.current?.id !== session.id) return;
