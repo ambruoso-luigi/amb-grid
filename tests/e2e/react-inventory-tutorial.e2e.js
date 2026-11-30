@@ -176,6 +176,15 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await expect(tutorial).toBeHidden();
     await expect(training).toHaveCount(0);
     await expect(ordinary).toBeVisible();
+    const launcher = page.getByRole('button', { name: 'Start tutorial', exact: true });
+    await expect(launcher).toBeVisible();
+    await expect(launcher).toHaveAttribute('data-demo-inventory-finished', 'true');
+    await expect(launcher).toBeFocused();
+    await expect.poll(() => launcher.evaluate(element => getComputedStyle(element).animationName)).toBe('none');
+    await expect.poll(() => launcher.evaluate(element => {
+        const style = getComputedStyle(element, '::before');
+        return style.animationName === 'none' && (style.content === 'none' || style.display === 'none');
+    })).toBe(true);
     expect(await ordinaryGrid.evaluate(element => element === document.querySelector('#inventory-operations .react-demo-grid'))).toBe(true);
     await expect(row(ordinary, 'ITM-1008')).toHaveAttribute('data-state', 'modified');
     await expect(cell(ordinary, 'ITM-1008', 'stockQuantity').locator('strong')).toHaveText('62');
@@ -204,7 +213,7 @@ test('React Supplier autocomplete accepts Tab and updates mapped fields', async 
     const row = grid.locator('.tabulator-tableholder .tabulator-row').filter({ has: page.locator('.tabulator-cell[tabulator-field="itemCode"]', { hasText: /^ITM-1003$/ }) });
     const supplier = row.locator('.tabulator-cell[tabulator-field="supplierCode"]');
     await expect(supplier).toContainText('SUP-003');
-    const editor = await openEditorFromNavigation(page, supplier, 'React Supplier autocomplete', '#inventory-operations .react-demo-grid');
+    const editor = await openEditorFromNavigation(page, supplier, 'React Supplier autocomplete', '#inventory-operations .react-demo-grid', 'input.amb-lookup-editor__input');
     await editor.fill('SUP-0');
     await expect(editor).toHaveValue('SUP-001');
     await editor.press('Tab');

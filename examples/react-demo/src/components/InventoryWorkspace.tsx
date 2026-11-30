@@ -39,6 +39,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
   const [session, setSession] = useState<TutorialSession | null>(null);
   const [transitioning, setTransitioning] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [restoreVersion, setRestoreVersion] = useState(0);
   const focusLauncher = useRef(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
@@ -110,6 +111,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
         const ready = new Promise<boolean>(resolve => { loaded.current = { id: next.id, resolve }; });
         setSession(next);
         const success = await ready;
+        if (active && success) setFinished(false);
         if (active && !success) {
           if (starting) await restore();
           if (active) setErrorKey(`${prefix}.tutorialInitFailed`);
@@ -168,7 +170,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
       onCompleteAction: restore,
       onCompleteSuccess: ({ openGuide }: { openGuide: boolean }) => {
         if (openGuide) guide.current?.open();
-        else focusLauncher.current = true;
+        else { setFinished(true); focusLauncher.current = true; }
       },
       onStateChange: (state: TutorialState) => {
         if (!active) return;
@@ -217,7 +219,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
   }, [errorKey, language]);
 
   return <>
-    <TableGuideAccordion language={language} guideRef={guide} tutorial={{ enabled: tutorialEnabled, active: visible, busy: transitioning, launcher, onLaunch: () => { void controller.current?.restart(); } }} />
+    <TableGuideAccordion language={language} guideRef={guide} tutorial={{ enabled: tutorialEnabled, active: visible, busy: transitioning, finished, launcher, onLaunch: () => { void controller.current?.restart(); } }} />
     <div className="react-inventory-tutorial-host demo-inventory-tutorial" ref={host} />
     {errorKey && !visible && <p role="status">{publicExampleTranslations[language][errorKey]}</p>}
     <InventoryShell language={language} sessionRef={ordinary} suspended={Boolean(session) || transitioning} />

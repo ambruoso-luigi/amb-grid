@@ -42,7 +42,7 @@ const icons = [SlidersHorizontal, Gauge, Calculator, Database] as const;
 const fields = [['Supplier', 'LOOKUP'], ['Stock quantity', 'INTEGER + VISUAL BAR'], ['Inventory value', 'CALCULATED'], ['Status', 'SELECT + FORMATTER'], ['Last check date', 'DATE'], ['Notes', 'LONG TEXT']] as const;
 
 export type TableGuideHandle = { open: () => void };
-type TutorialLauncher = { enabled: boolean; active: boolean; busy: boolean; launcher: RefObject<HTMLButtonElement | null>; onLaunch: () => void };
+type TutorialLauncher = { enabled: boolean; active: boolean; busy: boolean; finished: boolean; launcher: RefObject<HTMLButtonElement | null>; onLaunch: () => void };
 
 export function TableGuideAccordion({ language, guideRef, tutorial }: { language: Language; guideRef?: Ref<TableGuideHandle>; tutorial?: TutorialLauncher }) {
   const text = copy[language];
@@ -54,7 +54,7 @@ export function TableGuideAccordion({ language, guideRef, tutorial }: { language
       <header className="react-demo-intro">
         <h2>{text.heading}</h2>
         <div className="react-demo-intro__commands">
-          {tutorial && <button aria-controls={REACT_INVENTORY_TUTORIAL_ID} aria-expanded={tutorial.active} aria-busy={tutorial.busy} className="demo-crud-tutorial-launch demo-inventory-tutorial" disabled={!tutorial.enabled || tutorial.busy} hidden={!tutorial.enabled || tutorial.active} onClick={tutorial.onLaunch} ref={tutorial.launcher} type="button" dangerouslySetInnerHTML={{ __html: demoIcon('tutorialPlay', { size: 21, strokeWidth: 2.6 }) + `<span>${publicExampleTranslations[language]['examples.reactInventory.tutorialStart']}</span>` }} />}
+          {tutorial && <button aria-controls={REACT_INVENTORY_TUTORIAL_ID} aria-expanded={tutorial.active} aria-busy={tutorial.busy} data-demo-inventory-finished={tutorial.finished ? 'true' : undefined} className="demo-crud-tutorial-launch demo-inventory-tutorial" disabled={!tutorial.enabled || tutorial.busy} hidden={!tutorial.enabled || tutorial.active} onClick={tutorial.onLaunch} ref={tutorial.launcher} type="button" dangerouslySetInnerHTML={{ __html: demoIcon('tutorialPlay', { size: 21, strokeWidth: 2.6 }) + `<span>${publicExampleTranslations[language]['examples.reactInventory.tutorialStart']}</span>` }} />}
           <button aria-controls="react-table-guide-content" aria-expanded={open} className="react-table-guide__trigger" onClick={() => setOpen((current) => !current)} type="button">
             <span className="react-table-guide__help-icon"><BookOpen aria-hidden="true" size={17} strokeWidth={2.2} /></span>
             <span className="react-table-guide__trigger-title">{text.title}</span>
