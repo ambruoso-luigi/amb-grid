@@ -2,6 +2,52 @@ import { expect, test } from '@playwright/test';
 import { setSiteLanguage } from './helpers/site-language.js';
 import { openEditorFromNavigation } from './helpers/focus-diagnostics.js';
 
+test('React getting started shows responsive excerpts and independent copy feedback', async ({ page }) => {
+    await page.addInitScript(() => {
+        localStorage.setItem('amb-grid-demo-language', 'en');
+        window.copiedGuideText = '';
+        window.failGuideCopy = false;
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+            writeText: async text => { if (window.failGuideCopy) throw new Error('denied'); window.copiedGuideText = text; },
+        } });
+    });
+    await page.goto('/#getting-started-react');
+    const guide = page.locator('#react-getting-started');
+    const steps = guide.locator('.react-start-step');
+    const panels = guide.locator('.react-start-panel');
+    await expect(steps).toHaveCount(4);
+    await expect(panels).toHaveCount(7);
+    await expect(guide.locator('.react-start-step__heading .react-start-step__number')).toHaveCount(4);
+    await expect(panels.locator('.react-start-panel__header > span')).toHaveText(['TSX', 'TSX', 'TypeScript', 'TypeScript', 'TypeScript', 'TypeScript', 'TypeScript']);
+    await expect(guide.locator('a[href="/install/"]')).toBeVisible();
+    await expect(panels.nth(4)).toContainText('autoComplete: true');
+    await expect(panels.nth(5)).toContainText('JSON.stringify(payload.changes)');
+    await expect(panels.nth(6)).toContainText('markRowsSaved(identifiers)');
+    await expect(guide.locator('.react-start-token--api').first()).toBeVisible();
+    for (const width of [1440, 768, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        const layout = await steps.first().evaluate(step => {
+            const body = step.querySelector('.react-start-step__body').getBoundingClientRect();
+            const code = step.querySelector('.react-start-step__code').getBoundingClientRect();
+            return { aligned: Math.abs(body.top - code.top) < 2, stacked: code.top >= body.bottom, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
+        });
+        expect(width <= 640 ? layout.stacked : layout.aligned).toBe(true);
+        expect(layout.overflow).toBe(false);
+    }
+    const first = panels.first();
+    const source = await first.locator('code').textContent();
+    await first.getByRole('button', { name: /^Copy:/ }).click();
+    await expect(first.getByRole('button', { name: /^Copied:/ })).toBeVisible();
+    expect(await page.evaluate(() => window.copiedGuideText)).toBe(source);
+    await page.evaluate(() => { window.failGuideCopy = true; });
+    await panels.nth(1).getByRole('button', { name: /^Copy:/ }).click();
+    await expect(panels.nth(1).getByRole('button', { name: /^Copy failed:/ })).toBeVisible();
+    await setSiteLanguage(page, 'it');
+    await expect(guide.getByRole('heading', { name: 'Inizia con AMB Grid in React' })).toBeVisible();
+    await expect(panels.nth(1).getByRole('button', { name: /^Copia non riuscita:/ })).toBeVisible();
+    await expect(panels.nth(1).getByRole('button', { name: /^Copia:/ })).toBeVisible();
+});
+
 test('React typography and geometry remain readable', async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });

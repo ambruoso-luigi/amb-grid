@@ -1,3 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy } from 'lucide-react';
+
 type Language = 'it' | 'en';
 
 // Display-only excerpts: never execute these strings or mount another grid.
@@ -9,7 +12,7 @@ useEffect(() => {
   const initializeGrid = window.setTimeout(() => {
     if (!gridElementRef.current) return;
     const grid = AMB.table({
-      selector: gridElementRef.current, data: [],
+      selector: gridElementRef.current, data: [], toolbar: false,
       columns: [{ title: 'Product name', field: 'productName' }],
     });
     destroyGrid = () => grid.destroy();
@@ -20,14 +23,18 @@ useEffect(() => {
   };
 }, []);
 return <div className="react-demo-grid" ref={gridElementRef} />;`,
-  state: `const [payload, setPayload] = useState<InventoryPayload>(emptyPayload);
+  state: `const [snapshot, setSnapshot] = useState<InventorySnapshot>(emptySnapshot);
+const [payload, setPayload] = useState<InventoryPayload>(emptyPayload);
 const syncFromGrid = useCallback((controller: InventoryGridController) => {
+  const report = controller.getStateReport();
   const nextPayload = controller.getSavePayload({
     savePolicy: 'valid-only', includeInvalid: true,
   });
+  setSnapshot(inventorySnapshot(report));
   setPayload(nextPayload);
 }, []);
-<InventoryGrid onReady={handleGridReady} onStateChange={syncFromGrid} />;`,
+<InventoryGrid language={language} onConfirmDelete={confirmDelete}
+  onReady={handleGridReady} onStateChange={syncFromGrid} />;`,
   events: `let isActive = true;
 const refresh = () => queueMicrotask(() => {
   if (isActive) onStateChange(grid);
@@ -41,7 +48,7 @@ destroyGrid = () => {
   removeCrudListeners.forEach((removeListener) => removeListener());
   grid.destroy();
 };`,
-  lookup: `const supplierLookup = AMB.lookup({
+  lookup: `const createSupplierLookup = (request: typeof fetch) => AMB.lookup({
   keyField: 'id', valueField: 'code', labelField: 'description',
   columns: [
     { field: 'code', title: 'Code', visible: true, width: 92 },
@@ -52,7 +59,7 @@ destroyGrid = () => {
   search: { fields: ['code', 'name', 'city'] },
   mapToRow: { supplierCode: 'code', supplierName: 'name', supplierCity: 'city' },
   load: async ({ query }) => {
-    const response = await fetch(
+    const response = await request(
       \`/api/suppliers?query=\${encodeURIComponent(query)}\`,
     );
     if (!response.ok) throw new Error(\`GET /api/suppliers failed with \${response.status}\`);
@@ -61,107 +68,163 @@ destroyGrid = () => {
   },
 });`,
   editor: `const supplierDialog = new AMB.LookupDialog();
+const supplierLookup = createSupplierLookup(request);
 const supplierEditor = AMB.editors.lookup(supplierLookup, {
   allowEmpty: false, dialog: supplierDialog,
   dialogTitle: 'Search supplier', searchPlaceholder: 'Search supplier...',
   invalidMessage: 'Unknown supplier code',
-  autoComplete: false, showDescription: true,
+  autoComplete: true, autoCompleteMinChars: 1,
+  autoCompleteOnTab: true, showDescription: true,
   dialogOptions: { closeOnBackdropClick: false, destroyOnClose: true },
 });
 // In columns: { title: 'Supplier', field: 'supplierCode', editor: supplierEditor, ... }
 // In destroyGrid: supplierDialog.destroy();`,
-  request: `grid.validateChanges();
+  request: `// reviewChanges prepares the report; prepareSave confirms partial saves.
+grid.validateChanges();
 const report = grid.getStateReport();
 const payload = grid.getSavePayload({
   savePolicy: 'valid-only', includeInvalid: true,
 });
-// Report displays the current report; React confirms a partial save.
-const response = await fetch('/api/products/save', {
+// Only after canSave and any required partial-save confirmation:
+if (!payload.canSave) return;
+const response = await send('/api/products/save', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify(payload.changes),
 });
 if (!response.ok) throw new Error(\`POST /api/products/save failed with \${response.status}\`);
-const result = await response.json();`,
-  acknowledge: `const candidates = report.validChangedRows.map(
+if (!/^application\\/(?:[\\w.+-]+\\+)?json(?:\\s*;|\\s*$)/i.test(
+  response.headers.get('content-type') ?? ''
+)) throw new Error('Save returned a non-JSON response');
+const result = await response.json() as { insertedIds: { tempId?: string; id: number }[] };
+if (!result || !Array.isArray(result.insertedIds) || !result.insertedIds.every(
+  item => item && Number.isSafeInteger(item.id)
+    && (item.tempId === undefined || typeof item.tempId === 'string')
+)) throw new Error('Invalid save response');`,
+  acknowledge: `const candidates = current.report.validChangedRows.map(
   ({ key, tempId, state }) => ({ key, tempId, state }),
 );
-const idByTempId = new Map(result.insertedIds.map(({ tempId, id }) => [tempId, id]));
-const mappings = candidates.filter(row => row.state === 'new')
-  .map(row => ({ tempId: row.tempId, id: idByTempId.get(row.tempId) }));
+const idByTempId = new Map(result.insertedIds
+  .filter(({ tempId }) => Boolean(tempId))
+  .map(({ tempId, id }) => [tempId as string, id]));
+const newRows = candidates.filter(row => row.state === 'new');
+if (newRows.some(row => !row.tempId || !idByTempId.has(row.tempId)))
+  throw new Error('Missing backend identifiers');
+const mappings = newRows.map(row => ({
+  tempId: row.tempId as string, id: idByTempId.get(row.tempId as string) as number,
+}));
 const applied = grid.applyBackendIds(mappings);
-// The demo checks applied, invalid, duplicate and missing mappings before acknowledging.
+if (applied.applied.length !== mappings.length || applied.notFound.length
+    || applied.invalid.length || applied.duplicates.length)
+  throw new Error('Backend identifiers could not be applied');
 const identifiers = candidates.map(({ key, tempId }) =>
   tempId ? idByTempId.get(tempId) ?? key : key);
-grid.markRowsSaved(identifiers);`,
+if (!grid.markRowsSaved(identifiers)) throw new Error('Rows could not be acknowledged');`,
 } as const;
 
 const copy = {
   it: {
     title: 'Inizia con AMB Grid in React',
-    intro: 'La demo Inventory Operations mostra come integrare AMB Grid nei componenti React, coordinando lifecycle, eventi, stato applicativo e salvataggio delle modifiche attraverso le API pubbliche della libreria.',
+    intro: "Quattro passaggi per integrare AMB Grid in un'applicazione React con TypeScript: inizializza la griglia, sincronizza lo stato dell'interfaccia, configura una ricerca asincrona e gestisci il salvataggio delle modifiche.",
+    introDetail: "Gli esempi sono estratti semplificati dal gestionale mostrato sopra e illustrano come utilizzare le API pubbliche della libreria all'interno di un'applicazione reale.",
+    disclaimer: 'Gli estratti illustrano parti dell’implementazione e non costituiscono necessariamente quattro blocchi da copiare consecutivamente per ottenere un’applicazione completa.',
     installPrompt: 'Devi ancora installare AMB Grid?',
     installLink: 'Vai alla pagina Installazione →',
     codeLabel: 'Codice TypeScript / TSX',
     steps: [
       {
         title: 'Integra AMB Grid nel lifecycle React',
-        description: 'React possiede il contenitore DOM; AMB Grid gestisce la griglia al suo interno. useRef mantiene il riferimento al contenitore e useEffect coordina inizializzazione e distruzione.',
-        note: 'Estratto semplificato del corpo di InventoryGrid.tsx: importa useRef e useEffect da React e AMB dal modulo della demo. Qui le colonne sono ridotte a una. Il timer viene annullato nel cleanup e la griglia viene distrutta se è stata creata. Nella demo completa il cleanup rimuove anche i listener, distrugge supplierDialog, azzera gridRef e chiama onReady(null).',
+        description: 'React gestisce il contenitore HTML, mentre AMB Grid crea la griglia al suo interno e gestisce le interazioni con le celle. useRef ottiene il riferimento DOM e useEffect coordina creazione e distruzione.',
+        note: 'La demo differisce l’inizializzazione con un timer, annullato nel cleanup: è una scelta della demo, non un requisito della libreria. data: [] è intenzionale, perché i prodotti vengono caricati dopo. Le dipendenze vuote valgono per questo frammento minimo; l’effetto reale dipende da callback e request e gestisce anche eventi e dialogo fornitori.',
+        extra: 'Quando il componente viene smontato, la griglia e le risorse associate vengono rilasciate.',
       },
       {
         title: 'Sincronizza AMB Grid con lo stato React',
-        description: 'InventoryShell passa syncFromGrid come onStateChange. In InventoryGrid, gli eventi reali row-state-changed e dataFiltered richiamano questa callback: il nuovo payload aggiorna lo stato React. La callback completa legge anche getStateReport() per aggiornare i KPI.',
-        note: 'Estratti parziali di InventoryShell.tsx e InventoryGrid.tsx; tipi, emptyPayload e handleGridReady sono definiti nella demo. Il secondo blocco mostra due sottoscrizioni e il relativo destroyGrid: onCrud restituisce la funzione di rimozione, mentre on richiede off.',
+        description: 'InventoryGrid comunica le variazioni a InventoryShell tramite onStateChange. getStateReport() e getSavePayload() aggiornano lo stato React senza duplicare la gestione delle modifiche di AMB Grid.',
+        note: 'inventorySnapshot() è un helper applicativo per le card; i totali inferiori dipendono dai calcoli delle colonne. Gli estratti mostrano parte delle sottoscrizioni: onCrud() restituisce una funzione di disiscrizione, mentre on() richiede off(). Il cleanup rimuove i listener.',
+        extra: 'I tipi, i valori iniziali e le callback usati nell’estratto sono definiti nella demo.',
       },
       {
-        title: 'Configura editor e ricerca dei fornitori',
-        description: 'AMB.lookup definisce ricerca e mappatura dei dati del fornitore nella riga. AMB.editors.lookup usa questa configurazione nell’editor della colonna Supplier e apre il dialogo di ricerca. La richiesta /api/suppliers è intercettata dal backend simulato locale.',
-        note: 'Estratti di InventoryGrid.tsx: Supplier è il tipo importato dai dati della demo. Le opzioni del lookup sono quelle effettive; supplierEditor dà un nome all’espressione che nella demo è direttamente nella proprietà editor della colonna. Il dialogo viene creato nell’effetto e distrutto nel cleanup.',
+        title: 'Configura una ricerca asincrona dei fornitori',
+        description: 'AMB.lookup() configura la ricerca per codice, nome e città. La richiesta HTTP usa request, normalmente fetch, e MSW simula la risposta locale. mapToRow aggiorna insieme codice, nome e città.',
+        note: 'L’editor supporta autocomplete e dialogo di ricerca, apribile con F2. Il dialogo viene creato durante l’inizializzazione e distrutto nel cleanup; il frammento mostra la configurazione della colonna Supplier.',
+        extra: 'L’autocompletamento propone codici; il dialogo consente anche la ricerca per nome e città.',
       },
       {
         title: 'Gestisci il salvataggio asincrono',
-        description: 'getSavePayload() prepara i dati, ma non li invia. fetch trasmette le modifiche all’API simulata; solo dopo una risposta valida applyBackendIds associa gli ID restituiti e markRowsSaved conferma le righe salvate. Le modifiche non valide restano da correggere.',
-        note: 'Estratti semplificati di reviewChanges e sendValidChanges in inventory-save.ts. Report mostra lo stato corrente; prepareSave confronta il riepilogo prima della conferma parziale. La demo verifica anche gli identificativi restituiti e gestisce errori e feedback.',
+        description: 'AMB Grid tiene traccia delle righe, mentre l’applicazione comunica con il backend. La demo valida le modifiche e prepara il payload delle righe valide; prepareSave gestisce la conferma quando il salvataggio è parziale.',
+        note: 'Dopo la conferma, sendValidChanges invia payload.changes tramite HTTP e MSW simula la risposta. La demo distingue errori HTTP, risposta non valida ed errori di riallineamento locale: questi ultimi non implicano un nuovo invio automatico. Gli estratti omettono controlli secondari, tra cui l’annullamento della richiesta.',
+        extra: 'Dopo la verifica della risposta, applyBackendIds() associa gli identificativi e markRowsSaved() conferma solo le righe salvate. Le righe non valide restano disponibili per la correzione.',
       },
     ],
   },
   en: {
     title: 'Get started with AMB Grid in React',
-    intro: 'The Inventory Operations demo shows how to integrate AMB Grid into React components, coordinating lifecycle, events, application state and saving changes through the library’s public APIs.',
+    intro: 'Four steps to integrate AMB Grid into a React application with TypeScript: initialize the grid, synchronize the application interface, configure asynchronous search and handle saving changes.',
+    introDetail: "The examples are simplified excerpts from the inventory application above and illustrate how to use the library's public APIs within a real application.",
+    disclaimer: 'The excerpts illustrate parts of the implementation and are not necessarily four consecutive blocks to copy into a complete application.',
     installPrompt: 'Still need to install AMB Grid?',
     installLink: 'Go to the Installation page →',
     codeLabel: 'TypeScript / TSX code',
     steps: [
       {
         title: 'Integrate AMB Grid into the React lifecycle',
-        description: 'React owns the DOM container; AMB Grid manages the grid inside it. useRef keeps the container reference and useEffect coordinates initialization and destruction.',
-        note: 'Simplified excerpt from the InventoryGrid.tsx component body: import useRef and useEffect from React and AMB from the demo module. Columns are reduced to one here. Cleanup cancels the timer and destroys the grid if it was created. In the full demo, cleanup also removes listeners, destroys supplierDialog, resets gridRef and calls onReady(null).',
+        description: 'React manages the HTML container while AMB Grid creates the grid and handles cell interactions. useRef obtains the DOM reference and useEffect coordinates initialization and destruction.',
+        note: 'The demo defers initialization with a timer cancelled during cleanup: this is a demo choice, not a library requirement. data: [] is intentional because products load later. Empty dependencies apply to this minimal excerpt; the real effect depends on callbacks and request and also manages events and the supplier dialog.',
+        extra: 'When the component unmounts, the grid and its associated resources are released.',
       },
       {
         title: 'Synchronize AMB Grid with React state',
-        description: 'InventoryShell passes syncFromGrid as onStateChange. In InventoryGrid, the real row-state-changed and dataFiltered events call this callback: the new payload updates React state. The full callback also reads getStateReport() to update the KPIs.',
-        note: 'Partial excerpts from InventoryShell.tsx and InventoryGrid.tsx; types, emptyPayload and handleGridReady are defined in the demo. The second block shows two subscriptions and their destroyGrid cleanup: onCrud returns an unsubscribe function, while on requires off.',
+        description: 'InventoryGrid communicates changes to InventoryShell through onStateChange. getStateReport() and getSavePayload() update React state without duplicating AMB Grid change tracking.',
+        note: 'inventorySnapshot() is an application helper for the cards; bottom totals use column calculations. The excerpts show part of the subscriptions: onCrud() returns an unsubscribe function, while on() requires off(). Cleanup removes listeners.',
+        extra: 'The types, initial values and callbacks used in the excerpt are defined in the demo.',
       },
       {
-        title: 'Configure editors and supplier search',
-        description: 'AMB.lookup defines supplier search and maps supplier data into the row. AMB.editors.lookup uses this configuration in the Supplier column editor and opens the search dialog. The local mock backend intercepts the /api/suppliers request.',
-        note: 'Excerpts from InventoryGrid.tsx: Supplier is the type imported from the demo data. These are the actual lookup options; supplierEditor names the expression that the demo places directly in the column’s editor property. The dialog is created inside the effect and destroyed during cleanup.',
+        title: 'Configure asynchronous supplier search',
+        description: 'AMB.lookup() configures search by code, name and city. The HTTP request uses request, normally fetch, and MSW simulates the local response. mapToRow updates code, name and city together.',
+        note: 'The editor supports autocomplete and a search dialog, also accessible with F2. The dialog is created during initialization and destroyed during cleanup; the excerpt shows the Supplier column configuration.',
+        extra: 'Autocomplete suggests codes; the dialog also supports searching by name and city.',
       },
       {
         title: 'Handle asynchronous saving',
-        description: 'getSavePayload() prepares data but does not send it. fetch submits changes to the mock API; only after a successful response does applyBackendIds assign the returned IDs and markRowsSaved acknowledge saved rows. Invalid changes remain pending correction.',
-        note: 'Simplified excerpts from reviewChanges and sendValidChanges in inventory-save.ts. Report displays the current state; prepareSave compares the summary before partial confirmation. The demo also checks returned identifiers and handles errors and feedback.',
+        description: 'AMB Grid tracks rows while the application communicates with the backend. The demo validates changes and prepares a payload of valid rows; prepareSave handles confirmation when saving partially.',
+        note: 'After confirmation, sendValidChanges submits payload.changes over HTTP and MSW simulates the response. The demo distinguishes HTTP errors, invalid responses and local reconciliation errors; the latter do not imply an automatic retry. The excerpts omit secondary checks, including request cancellation.',
+        extra: 'After checking the response, applyBackendIds() assigns identifiers and markRowsSaved() acknowledges only saved rows. Invalid rows remain available for correction.',
       },
     ],
   },
 } as const;
 
 // A small, local tokenizer for these fixed excerpts. React escapes all text.
-function CodeBlock({ code, label }: { code: string; label: string }) {
+function ReactGuideCodePanel({ code, label, language, syntax }: { code: string; label: string; language: Language; syntax: 'TSX' | 'TypeScript' }) {
+  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const operation = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { operation.current += 1; if (timer.current) clearTimeout(timer.current); }, []);
+  const copyText = async () => {
+    const id = ++operation.current;
+    if (timer.current) clearTimeout(timer.current);
+    setStatus('idle');
+    let result: 'success' | 'error' = 'success';
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(code);
+    } catch { result = 'error'; }
+    if (id !== operation.current) return;
+    setStatus(result);
+    timer.current = setTimeout(() => { if (id === operation.current) setStatus('idle'); }, 1600);
+  };
+  const caption = status === 'success' ? (language === 'it' ? 'Copiato' : 'Copied')
+    : status === 'error' ? (language === 'it' ? 'Copia non riuscita' : 'Copy failed')
+      : (language === 'it' ? 'Copia' : 'Copy');
   const tokens = code.split(/(\/\/[^\n]*|'[^'\n]*'|"[^"\n]*"|`[^`]*`|\b(?:const|let|if|return|useEffect|useRef|useState|useCallback|async|await|as|new|typeof|true|false|null)\b|\bAMB\b|\b\d+\b|\b[A-Za-z_$][\w$]*(?=\())/g);
   return (
-    <pre aria-label={label} className="react-start-code" tabIndex={0}><code>{tokens.map((token, index) => {
+    <div className="react-start-panel">
+      <div className="react-start-panel__header"><span>{syntax}</span><button type="button" className="react-start-panel__copy" data-status={status} onClick={() => void copyText()} aria-label={`${caption}: ${label}`}>
+        {status === 'success' ? <Check aria-hidden="true" size={14} strokeWidth={2} /> : <Copy aria-hidden="true" size={14} strokeWidth={2} />}<span>{caption}</span>
+      </button></div>
+      <span className="react-start-panel__live" aria-live="polite">{status === 'idle' ? '' : caption}</span>
+      <pre aria-label={label} className="react-start-code" tabIndex={0}><code>{tokens.map((token, index) => {
       const kind = token.startsWith('//') ? 'comment'
         : /^['"`]/.test(token) ? 'string'
           : token === 'AMB' ? 'api'
@@ -170,6 +233,7 @@ function CodeBlock({ code, label }: { code: string; label: string }) {
                 : index % 2 === 1 ? 'function' : undefined;
       return kind ? <span className={`react-start-token--${kind}`} key={index}>{token}</span> : token;
     })}</code></pre>
+    </div>
   );
 }
 
@@ -180,6 +244,11 @@ const stepCode = [
   [snippets.request, snippets.acknowledge],
 ];
 
+const inlineTerms = /(useRef|useEffect|InventoryGrid|InventoryShell|onStateChange|getStateReport\(\)|getSavePayload\(\)|inventorySnapshot\(\)|onCrud\(\)|on\(\)|off\(\)|AMB\.lookup\(\)|mapToRow|request|fetch|prepareSave|sendValidChanges|payload\.changes|data: \[\])/g;
+function GuideParagraph({ text }: { text: string }) {
+  return <p>{text.split(inlineTerms).map((part, index) => index % 2 ? <code key={index}>{part}</code> : part)}</p>;
+}
+
 export function ReactGettingStarted({ language }: { language: Language }) {
   const text = copy[language];
   return (
@@ -188,18 +257,20 @@ export function ReactGettingStarted({ language }: { language: Language }) {
         <p className="react-start-guide__kicker">REACT · TYPESCRIPT</p>
         <h2 id="react-getting-started-title">{text.title}</h2>
         <p>{text.intro}</p>
+        <p>{text.introDetail}</p>
+        <p>{text.disclaimer}</p>
         <p className="react-start-guide__install">{text.installPrompt} <a href="/install/">{text.installLink}</a></p>
       </header>
       <ol className="react-start-guide__steps">
         {text.steps.map((step, index) => (
           <li className="react-start-step" key={index}>
-            <span aria-hidden="true" className="react-start-step__number">{index + 1}</span>
             <div className="react-start-step__body">
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              <p className="react-start-step__note">{step.note}</p>
-              {stepCode[index].map((code, block) => <CodeBlock code={code} key={block} label={`${step.title} — ${text.codeLabel} ${block + 1}`} />)}
+              <div className="react-start-step__heading"><span aria-hidden="true" className="react-start-step__number">{index + 1}</span><h3>{step.title}</h3></div>
+              <GuideParagraph text={step.description} />
+              <GuideParagraph text={step.note} />
+              <GuideParagraph text={step.extra} />
             </div>
+            <div className="react-start-step__code">{stepCode[index].map((code, block) => <ReactGuideCodePanel code={code} key={block} language={language} syntax={index === 0 || (index === 1 && block === 0) ? 'TSX' : 'TypeScript'} label={`${step.title} — ${text.codeLabel} ${block + 1}`} />)}</div>
           </li>
         ))}
       </ol>
