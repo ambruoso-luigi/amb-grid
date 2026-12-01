@@ -21,7 +21,11 @@ test('React getting started shows responsive excerpts and independent copy feedb
     await expect(panels.locator('.react-start-panel__header > span')).toHaveText(['TSX', 'TSX', 'TypeScript', 'TypeScript', 'TypeScript', 'TypeScript', 'TypeScript']);
     await expect(guide.locator('a[href="/install/"]')).toBeVisible();
     await expect(panels.nth(4)).toContainText('autoComplete: true');
-    await expect(panels.nth(5)).toContainText('JSON.stringify(payload.changes)');
+    await expect(panels.nth(5)).toContainText('current.payload.isPartialSave');
+    await expect(panels.nth(5)).toContainText('current.signature !== confirmed.signature');
+    await expect(panels.nth(5)).toContainText('prepareSave(review)');
+    await expect(panels.nth(6)).toContainText('JSON.stringify(current.payload.changes)');
+    await expect(panels.nth(6)).toContainText('signal?.throwIfAborted()');
     await expect(panels.nth(6)).toContainText('markRowsSaved(identifiers)');
     await expect(guide.locator('.react-start-token--api').first()).toBeVisible();
     for (const width of [1440, 768, 390]) {

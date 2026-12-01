@@ -79,117 +79,146 @@ const supplierEditor = AMB.editors.lookup(supplierLookup, {
 });
 // In columns: { title: 'Supplier', field: 'supplierCode', editor: supplierEditor, ... }
 // In destroyGrid: supplierDialog.destroy();`,
-  request: `// reviewChanges prepares the report; prepareSave confirms partial saves.
-grid.validateChanges();
-const report = grid.getStateReport();
-const payload = grid.getSavePayload({
-  savePolicy: 'valid-only', includeInvalid: true,
-});
-// Only after canSave and any required partial-save confirmation:
-if (!payload.canSave) return;
-const response = await send('/api/products/save', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(payload.changes),
-});
-if (!response.ok) throw new Error(\`POST /api/products/save failed with \${response.status}\`);
-if (!/^application\\/(?:[\\w.+-]+\\+)?json(?:\\s*;|\\s*$)/i.test(
-  response.headers.get('content-type') ?? ''
-)) throw new Error('Save returned a non-JSON response');
-const result = await response.json() as { insertedIds: { tempId?: string; id: number }[] };
-if (!result || !Array.isArray(result.insertedIds) || !result.insertedIds.every(
-  item => item && Number.isSafeInteger(item.id)
-    && (item.tempId === undefined || typeof item.tempId === 'string')
-)) throw new Error('Invalid save response');`,
-  acknowledge: `const candidates = current.report.validChangedRows.map(
-  ({ key, tempId, state }) => ({ key, tempId, state }),
-);
-const idByTempId = new Map(result.insertedIds
-  .filter(({ tempId }) => Boolean(tempId))
-  .map(({ tempId, id }) => [tempId as string, id]));
-const newRows = candidates.filter(row => row.state === 'new');
-if (newRows.some(row => !row.tempId || !idByTempId.has(row.tempId)))
-  throw new Error('Missing backend identifiers');
-const mappings = newRows.map(row => ({
-  tempId: row.tempId as string, id: idByTempId.get(row.tempId as string) as number,
-}));
-const applied = grid.applyBackendIds(mappings);
-if (applied.applied.length !== mappings.length || applied.notFound.length
-    || applied.invalid.length || applied.duplicates.length)
-  throw new Error('Backend identifiers could not be applied');
-const identifiers = candidates.map(({ key, tempId }) =>
-  tempId ? idByTempId.get(tempId) ?? key : key);
-if (!grid.markRowsSaved(identifiers)) throw new Error('Rows could not be acknowledged');`,
+  request: `function reviewChanges(grid: InventoryGridController): SaveReview {
+  grid.validateChanges();
+  const report = grid.getStateReport();
+  const payload = grid.getSavePayload({
+    savePolicy: 'valid-only', includeInvalid: true,
+  });
+  return { report, payload, signature: JSON.stringify({
+    changes: payload.changes, invalid: report.invalidChangedRows,
+  }) };
+}
+
+// Excerpt from prepareSave: save gate, feedback and tutorial notifications omitted.
+const prepareSave = async (confirmed?: SaveReview) => {
+  if (!grid) return;
+  const ticket = tutorialRef.current?.capture() ?? null;
+  const current = reviewChanges(grid);
+  syncFromGrid(grid);
+  if (!current.payload.canSave) { setReview(current); return; }
+  if (confirmed && current.signature !== confirmed.signature) {
+    setReview(current); return;
+  }
+  if (!confirmed && current.payload.isPartialSave) {
+    setReview(current);
+    setPartialSaveOpen(true);
+    return;
+  }
+  await sendReviewedChanges(current, Boolean(confirmed), ticket);
+};
+// PartialSaveAlert onConfirm: () => review && void prepareSave(review)`,
+  acknowledge: `async function sendValidChanges(
+  grid: InventoryGridController, current: SaveReview,
+  send: typeof fetch = fetch, signal?: AbortSignal,
+) {
+  const candidates = current.report.validChangedRows.map(
+    ({ key, tempId, state }) => ({ key, tempId, state }),
+  );
+  const response = await send('/api/products/save', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(current.payload.changes),
+  });
+  if (!response.ok) throw new Error(\`POST /api/products/save failed with \${response.status}\`);
+  try {
+    // The demo also verifies the Content-Type before parsing JSON.
+    const result = await response.json() as { insertedIds: { tempId?: string; id: number }[] };
+    signal?.throwIfAborted();
+    if (!result || !Array.isArray(result.insertedIds) || !result.insertedIds.every(
+      item => item && Number.isSafeInteger(item.id)
+        && (item.tempId === undefined || typeof item.tempId === 'string')
+    )) throw new Error('Invalid save response');
+    const idByTempId = new Map(result.insertedIds
+      .filter(({ tempId }) => Boolean(tempId))
+      .map(({ tempId, id }) => [tempId as string, id]));
+    const newRows = candidates.filter(row => row.state === 'new');
+    if (newRows.some(row => !row.tempId || !idByTempId.has(row.tempId)))
+      throw new Error('Missing backend identifiers');
+    const mappings = newRows.map(row => ({
+      tempId: row.tempId as string, id: idByTempId.get(row.tempId as string) as number,
+    }));
+    const applied = grid.applyBackendIds(mappings);
+    if (applied.applied.length !== mappings.length || applied.notFound.length
+        || applied.invalid.length || applied.duplicates.length)
+      throw new Error('Backend identifiers could not be applied');
+    const identifiers = candidates.map(({ key, tempId }) =>
+      tempId ? idByTempId.get(tempId) ?? key : key);
+    if (!grid.markRowsSaved(identifiers)) throw new Error('Rows could not be acknowledged');
+    return { identifiers, status: response.status };
+  } catch (error) {
+    throw new Error('Local reconciliation failed after server response', { cause: error });
+  }
+}`,
 } as const;
 
 const copy = {
   it: {
     title: 'Inizia con AMB Grid in React',
-    intro: "Quattro passaggi per integrare AMB Grid in un'applicazione React con TypeScript: inizializza la griglia, sincronizza lo stato dell'interfaccia, configura una ricerca asincrona e gestisci il salvataggio delle modifiche.",
-    introDetail: "Gli esempi sono estratti semplificati dal gestionale mostrato sopra e illustrano come utilizzare le API pubbliche della libreria all'interno di un'applicazione reale.",
-    disclaimer: 'Gli estratti illustrano parti dell’implementazione e non costituiscono necessariamente quattro blocchi da copiare consecutivamente per ottenere un’applicazione completa.',
+    intro: "Quattro passaggi per integrare AMB Grid in un'applicazione React con TypeScript: inizializzazione della griglia, sincronizzazione dello stato, ricerca asincrona e salvataggio delle modifiche.",
+    introDetail: "Gli esempi, estratti dal gestionale dimostrativo, illustrano l'integrazione delle API pubbliche di AMB Grid con il ciclo di vita e lo stato applicativo di React.",
+    disclaimer: "Gli estratti sono semplificati per evidenziare i principali aspetti dell'integrazione e non costituiscono un'applicazione completa da copiare consecutivamente.",
     installPrompt: 'Devi ancora installare AMB Grid?',
     installLink: 'Vai alla pagina Installazione →',
     codeLabel: 'Codice TypeScript / TSX',
     steps: [
       {
         title: 'Integra AMB Grid nel lifecycle React',
-        description: 'React gestisce il contenitore HTML, mentre AMB Grid crea la griglia al suo interno e gestisce le interazioni con le celle. useRef ottiene il riferimento DOM e useEffect coordina creazione e distruzione.',
-        note: 'La demo differisce l’inizializzazione con un timer, annullato nel cleanup: è una scelta della demo, non un requisito della libreria. data: [] è intenzionale, perché i prodotti vengono caricati dopo. Le dipendenze vuote valgono per questo frammento minimo; l’effetto reale dipende da callback e request e gestisce anche eventi e dialogo fornitori.',
-        extra: 'Quando il componente viene smontato, la griglia e le risorse associate vengono rilasciate.',
+        description: 'React gestisce il contenitore HTML, mentre AMB Grid crea e gestisce la griglia al suo interno. Attraverso useRef e useEffect è possibile coordinare l’inizializzazione della libreria con il ciclo di vita del componente React.',
+        note: 'La disattivazione della toolbar integrata tramite toolbar: false consente controlli applicativi personalizzati, mantenendo le funzionalità della griglia accessibili attraverso le API pubbliche. data: [] rappresenta lo stato iniziale in attesa dei prodotti.',
+        extra: 'La demo differisce l’inizializzazione con un timer, una scelta non richiesta dalla libreria; il cleanup annulla il timer e rilascia la griglia. Le dipendenze vuote appartengono all’estratto minimo: l’implementazione completa utilizza ulteriori dipendenze.',
       },
       {
         title: 'Sincronizza AMB Grid con lo stato React',
-        description: 'InventoryGrid comunica le variazioni a InventoryShell tramite onStateChange. getStateReport() e getSavePayload() aggiornano lo stato React senza duplicare la gestione delle modifiche di AMB Grid.',
-        note: 'inventorySnapshot() è un helper applicativo per le card; i totali inferiori dipendono dai calcoli delle colonne. Gli estratti mostrano parte delle sottoscrizioni: onCrud() restituisce una funzione di disiscrizione, mentre on() richiede off(). Il cleanup rimuove i listener.',
-        extra: 'I tipi, i valori iniziali e le callback usati nell’estratto sono definiti nella demo.',
+        description: 'AMB Grid gestisce dati, validazione e stati CRUD; React coordina lo stato dell’interfaccia. Attraverso gli eventi della griglia, InventoryGrid comunica le variazioni a InventoryShell mediante onStateChange.',
+        note: 'getStateReport() e getSavePayload() restituiscono le informazioni; setSnapshot() e setPayload() aggiornano lo stato React senza duplicare gli stati CRUD. inventorySnapshot() è un helper applicativo per le card; i totali inferiori usano i calcoli delle colonne.',
+        extra: 'Il cleanup rimuove le sottoscrizioni: onCrud() restituisce una funzione di disiscrizione, mentre quelle create con on() vengono rimosse tramite off().',
       },
       {
         title: 'Configura una ricerca asincrona dei fornitori',
-        description: 'AMB.lookup() configura la ricerca per codice, nome e città. La richiesta HTTP usa request, normalmente fetch, e MSW simula la risposta locale. mapToRow aggiorna insieme codice, nome e città.',
-        note: 'L’editor supporta autocomplete e dialogo di ricerca, apribile con F2. Il dialogo viene creato durante l’inizializzazione e distrutto nel cleanup; il frammento mostra la configurazione della colonna Supplier.',
-        extra: 'L’autocompletamento propone codici; il dialogo consente anche la ricerca per nome e città.',
+        description: 'AMB Grid permette lookup asincroni collegati a servizi applicativi. La ricerca usa richieste HTTP tramite request, la funzione iniettata normalmente corrispondente a fetch; MSW intercetta le richieste e simula il backend senza un server dedicato.',
+        note: 'L’editor completa automaticamente il codice del fornitore oppure apre con F2 un dialogo di ricerca per codice, nome e città. Il dialogo viene distrutto durante il cleanup.',
+        extra: 'Attraverso mapToRow, la selezione aggiorna contemporaneamente codice, nome e città nella riga.',
       },
       {
         title: 'Gestisci il salvataggio asincrono',
-        description: 'AMB Grid tiene traccia delle righe, mentre l’applicazione comunica con il backend. La demo valida le modifiche e prepara il payload delle righe valide; prepareSave gestisce la conferma quando il salvataggio è parziale.',
-        note: 'Dopo la conferma, sendValidChanges invia payload.changes tramite HTTP e MSW simula la risposta. La demo distingue errori HTTP, risposta non valida ed errori di riallineamento locale: questi ultimi non implicano un nuovo invio automatico. Gli estratti omettono controlli secondari, tra cui l’annullamento della richiesta.',
-        extra: 'Dopo la verifica della risposta, applyBackendIds() associa gli identificativi e markRowsSaved() conferma solo le righe salvate. Le righe non valide restano disponibili per la correzione.',
+        description: 'AMB Grid tiene traccia delle modifiche e prepara il payload, mentre React comunica con il backend. Prima dell’invio la demo valida le modifiche e, se coesistono righe valide e righe con errori, consente la conferma del salvataggio parziale.',
+        note: 'Dopo la conferma, prepareSave esegue una nuova validazione e confronta la signature con il riepilogo approvato. Prima di riallineare le righe locali, sendValidChanges verifica che l’operazione non sia stata invalidata attraverso il segnale di annullamento; il controllo non annulla un’operazione già elaborata dal backend.',
+        extra: 'applyBackendIds() associa gli identificativi restituiti e markRowsSaved() conferma solo le righe salvate. Un errore HTTP è distinto da una risposta non valida o da un errore di riallineamento: dopo una risposta positiva la demo li raccoglie in “Local reconciliation failed after server response”. Il backend potrebbe aver già elaborato le modifiche, quindi non viene suggerito un nuovo invio automatico. Gli estratti omettono save gate, feedback, notifiche del tutorial e controllo del tipo della risposta.',
       },
     ],
   },
   en: {
     title: 'Get started with AMB Grid in React',
-    intro: 'Four steps to integrate AMB Grid into a React application with TypeScript: initialize the grid, synchronize the application interface, configure asynchronous search and handle saving changes.',
-    introDetail: "The examples are simplified excerpts from the inventory application above and illustrate how to use the library's public APIs within a real application.",
-    disclaimer: 'The excerpts illustrate parts of the implementation and are not necessarily four consecutive blocks to copy into a complete application.',
+    intro: 'Four steps to integrate AMB Grid into a React application with TypeScript: grid initialization, state synchronization, asynchronous search and saving changes.',
+    introDetail: "The examples, drawn from the inventory demonstration, illustrate how AMB Grid's public APIs integrate with the React component lifecycle and application state.",
+    disclaimer: 'The excerpts are simplified to highlight the main aspects of the integration and do not constitute a complete application to be assembled by copying them consecutively.',
     installPrompt: 'Still need to install AMB Grid?',
     installLink: 'Go to the Installation page →',
     codeLabel: 'TypeScript / TSX code',
     steps: [
       {
         title: 'Integrate AMB Grid into the React lifecycle',
-        description: 'React manages the HTML container while AMB Grid creates the grid and handles cell interactions. useRef obtains the DOM reference and useEffect coordinates initialization and destruction.',
-        note: 'The demo defers initialization with a timer cancelled during cleanup: this is a demo choice, not a library requirement. data: [] is intentional because products load later. Empty dependencies apply to this minimal excerpt; the real effect depends on callbacks and request and also manages events and the supplier dialog.',
-        extra: 'When the component unmounts, the grid and its associated resources are released.',
+        description: 'React manages the HTML container, while AMB Grid creates and manages the grid inside it. The useRef and useEffect hooks coordinate library initialization with the React component lifecycle.',
+        note: 'Disabling the built-in toolbar through toolbar: false allows custom application controls while keeping grid functionality accessible through public APIs. data: [] represents the initial state before products load.',
+        extra: 'The demo defers initialization with a timer, a choice not required by the library; cleanup cancels the timer and releases the grid. Empty dependencies belong to this minimal excerpt; the full implementation uses additional dependencies.',
       },
       {
         title: 'Synchronize AMB Grid with React state',
-        description: 'InventoryGrid communicates changes to InventoryShell through onStateChange. getStateReport() and getSavePayload() update React state without duplicating AMB Grid change tracking.',
-        note: 'inventorySnapshot() is an application helper for the cards; bottom totals use column calculations. The excerpts show part of the subscriptions: onCrud() returns an unsubscribe function, while on() requires off(). Cleanup removes listeners.',
-        extra: 'The types, initial values and callbacks used in the excerpt are defined in the demo.',
+        description: 'AMB Grid manages data, validation and row CRUD states; React coordinates application interface state. Through grid events, InventoryGrid communicates changes to InventoryShell using onStateChange.',
+        note: 'getStateReport() and getSavePayload() provide information; setSnapshot() and setPayload() update React state without duplicating CRUD tracking. inventorySnapshot() is an application helper for the cards; bottom totals use column calculations.',
+        extra: 'Cleanup removes subscriptions: onCrud() returns an unsubscribe function, while subscriptions created with on() are removed with off().',
       },
       {
         title: 'Configure asynchronous supplier search',
-        description: 'AMB.lookup() configures search by code, name and city. The HTTP request uses request, normally fetch, and MSW simulates the local response. mapToRow updates code, name and city together.',
-        note: 'The editor supports autocomplete and a search dialog, also accessible with F2. The dialog is created during initialization and destroyed during cleanup; the excerpt shows the Supplier column configuration.',
-        extra: 'Autocomplete suggests codes; the dialog also supports searching by name and city.',
+        description: 'AMB Grid supports asynchronous lookups connected to application services. Supplier search uses HTTP through request, the injected function normally corresponding to fetch; MSW intercepts requests and simulates backend responses without a dedicated server.',
+        note: 'The editor supports automatic supplier code completion and a search dialog, accessible through F2, for code, name and city. The dialog is destroyed during cleanup.',
+        extra: 'Through mapToRow, selecting a supplier updates the row’s code, name and city together.',
       },
       {
         title: 'Handle asynchronous saving',
-        description: 'AMB Grid tracks rows while the application communicates with the backend. The demo validates changes and prepares a payload of valid rows; prepareSave handles confirmation when saving partially.',
-        note: 'After confirmation, sendValidChanges submits payload.changes over HTTP and MSW simulates the response. The demo distinguishes HTTP errors, invalid responses and local reconciliation errors; the latter do not imply an automatic retry. The excerpts omit secondary checks, including request cancellation.',
-        extra: 'After checking the response, applyBackendIds() assigns identifiers and markRowsSaved() acknowledges only saved rows. Invalid rows remain available for correction.',
+        description: 'AMB Grid tracks changes and prepares the payload while React communicates with the backend. Before submission, the demo validates changes and allows partial-save confirmation when valid and invalid rows coexist.',
+        note: 'After confirmation, prepareSave validates again and compares the signature with the approved review. Before reconciling local rows, sendValidChanges checks that the operation has not been invalidated through the abort signal; this does not undo work already processed by the backend.',
+        extra: 'applyBackendIds() assigns returned identifiers and markRowsSaved() acknowledges only saved rows. HTTP errors are distinct from invalid responses or reconciliation errors: after a successful response, the demo wraps the latter as “Local reconciliation failed after server response”. The backend may already have processed the changes, so an automatic retry is not suggested. The excerpts omit the save gate, feedback, tutorial notifications and response content-type check.',
       },
     ],
   },
