@@ -1,5 +1,53 @@
 import { expect, test } from '@playwright/test';
 
+test('pending replaceData cannot rebase a destroyed grid or affect its replacement', async ({ page }) => {
+    const messages = [];
+    page.on('pageerror', error => messages.push(`pageerror: ${error.message}`));
+    page.on('console', message => {
+        if (['error', 'warning'].includes(message.type())) messages.push(`${message.type()}: ${message.text()}`);
+    });
+    await page.goto('/');
+    const result = await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div');
+        document.body.appendChild(host);
+        let started, resolveData;
+        const requestStarted = new Promise(resolve => { started = resolve; });
+        const response = new Promise(resolve => { resolveData = resolve; });
+        const columns = [{ title: 'Name', field: 'name' }];
+        const first = AMB.table({ selector: host, toolbar: false, data: [{ id: 1, name: 'FIRST' }], columns, ajaxRequestFunc: () => { started(); return response; } });
+        await new Promise(resolve => first.on('tableBuilt', resolve));
+        let rebaseCalls = 0;
+        const originalRebase = first.crud.rebaseCurrentData.bind(first.crud);
+        first.crud.rebaseCurrentData = (...args) => { rebaseCalls++; return originalRebase(...args); };
+        const pending = first.replaceData('/controlled').then(() => 'unexpected success', error => error.message);
+        await requestStarted;
+        first.destroy();
+        const second = AMB.table({ selector: host, toolbar: false, data: [{ id: 2, name: 'SECOND' }], columns });
+        await new Promise(resolve => second.on('tableBuilt', resolve));
+        resolveData([{ id: 3, name: 'STALE' }]);
+        const outcome = await pending;
+        const state = { outcome, rebaseCalls, text: host.textContent, rows: second.getRows().length, data: second.getData().map(row => row.name), changes: second.crud.getChanges(), holders: host.querySelectorAll('.tabulator-tableholder').length };
+        await second.updateData([{ id: 2, name: 'UPDATED' }]);
+        state.updated = host.textContent;
+        second.destroy();
+        state.remaining = host.children.length;
+        host.remove();
+        return state;
+    });
+    expect(result.outcome).toBe('Cannot rebase a destroyed CrudHelper');
+    expect(result.rebaseCalls).toBe(0);
+    expect(result.text).toContain('SECOND');
+    expect(result.text).not.toContain('STALE');
+    expect(result.rows).toBe(1);
+    expect(result.data).toEqual(['SECOND']);
+    expect(result.updated).toContain('UPDATED');
+    expect(result.changes).toEqual({ inserted: [], updated: [], deleted: [] });
+    expect(result.holders).toBe(1);
+    expect(result.remaining).toBe(0);
+    expect(messages).toEqual(['warning: Data Load Response Blocked - Table has been destroyed']);
+});
+
 test('repeated and reentrant destroy cannot damage a replacement grid', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));

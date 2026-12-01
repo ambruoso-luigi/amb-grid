@@ -1,8 +1,52 @@
 import { describe, expect, test, vi } from 'vitest';
 
 import { createDataMethods } from '../src/lib/table/controller/data-methods.js';
+import { createLifecycleRuntime } from '../src/lib/table/lifecycle-runtime.js';
 
 describe('AMB table controller data method group', () => {
+    test.each(['setData', 'replaceData', 'clearData', 'import'])('%s guards invalidation and preserves delegated errors', async methodName => {
+        const lifecycle = createLifecycleRuntime();
+        const crud = { isDestroyed: false, rebaseCurrentData: vi.fn() };
+        let resolveOperation, rejectOperation;
+        const operation = new Promise((resolve, reject) => { resolveOperation = resolve; rejectOperation = reject; });
+        const table = { [methodName]: vi.fn(() => operation) };
+        const methods = createDataMethods({ table, crud, lifecycle });
+        const pending = methods[methodName]();
+        lifecycle.beginDestroy();
+        expect(methods[methodName]()).toBe(false);
+        expect(table[methodName]).toHaveBeenCalledOnce();
+        const rejected = expect(pending).rejects.toThrow('Cannot rebase a destroyed CrudHelper');
+        resolveOperation('done');
+        await rejected;
+        expect(crud.rebaseCurrentData).not.toHaveBeenCalled();
+
+        const other = createLifecycleRuntime();
+        const failed = new Promise((resolve, reject) => { rejectOperation = reject; });
+        table[methodName].mockReturnValueOnce(failed);
+        const pendingFailure = createDataMethods({ table, crud, lifecycle: other })[methodName]();
+        other.beginDestroy();
+        const original = new Error('original');
+        const failure = expect(pendingFailure).rejects.toBe(original);
+        rejectOperation(original);
+        await failure;
+        expect(crud.rebaseCurrentData).not.toHaveBeenCalled();
+    });
+
+    test.each(['setData', 'replaceData', 'clearData', 'import'])('%s rejects reentrant destruction during synchronous delegation', methodName => {
+        const lifecycle = createLifecycleRuntime();
+        const crud = { rebaseCurrentData: vi.fn() };
+        const table = { [methodName]: vi.fn(() => { lifecycle.beginDestroy(); return 'done'; }) };
+        expect(() => createDataMethods({ table, crud, lifecycle })[methodName]()).toThrow('Cannot rebase a destroyed CrudHelper');
+        expect(crud.rebaseCurrentData).not.toHaveBeenCalled();
+    });
+
+    test.each(['setData', 'replaceData', 'clearData', 'import'])('%s does not delegate after independent CRUD destruction', methodName => {
+        const table = { [methodName]: vi.fn() };
+        const crud = { isDestroyed: true, rebaseCurrentData: vi.fn() };
+        expect(createDataMethods({ table, crud, lifecycle: createLifecycleRuntime() })[methodName]()).toBe(false);
+        expect(table[methodName]).not.toHaveBeenCalled();
+        expect(crud.rebaseCurrentData).not.toHaveBeenCalled();
+    });
     test('exposes exactly the flat data controller methods', () => {
         const methods = createDataMethods({
             table: {},

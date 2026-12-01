@@ -1162,6 +1162,7 @@ export function createTable(options = {}) {
     const dataMethods = createDataMethods({
         table,
         crud,
+        lifecycle,
         autoColumnsEnabled: normalizedOptions.autoColumns === true
     });
     const crudMethods = createCrudMethods({ crud });

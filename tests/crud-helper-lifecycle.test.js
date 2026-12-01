@@ -36,6 +36,70 @@ const createTableMock = (rows = []) => {
 };
 
 describe('CrudHelper destroy lifecycle', () => {
+    test('stops rebase phases after destruction during a row update', async () => {
+        const row = createRowMock({ id: 1 });
+        const crud = new CrudHelper(createTableMock([row]));
+        let resolveUpdate;
+        const pending = new Promise(resolve => { resolveUpdate = resolve; });
+        vi.spyOn(crud, '_patchRow').mockReturnValue(pending);
+        const numbers = vi.spyOn(crud, '_assignMissingRowNumbers');
+        const ids = vi.spyOn(crud, '_assignMissingTempIds');
+        const snapshot = vi.spyOn(crud, '_captureInitialSnapshot');
+        const operation = crud.rebaseCurrentData();
+        const rejection = expect(operation).rejects.toThrow('Cannot rebase a destroyed CrudHelper');
+        crud.destroy();
+        resolveUpdate();
+        await rejection;
+        expect(numbers).not.toHaveBeenCalled();
+        expect(ids).not.toHaveBeenCalled();
+        expect(snapshot).not.toHaveBeenCalled();
+        expect(crud.originalRows.size).toBe(0);
+    });
+
+    test.each(['_assignMissingRowNumbers', '_assignMissingTempIds'])('stops rebase after destruction while awaiting %s', async phase => {
+        const crud = new CrudHelper(createTableMock([createRowMock({ id: 1 })]));
+        let resolvePhase;
+        const pending = new Promise(resolve => { resolvePhase = resolve; });
+        vi.spyOn(crud, phase).mockReturnValue([pending]);
+        const ids = phase === '_assignMissingRowNumbers' ? vi.spyOn(crud, '_assignMissingTempIds') : null;
+        const snapshot = vi.spyOn(crud, '_captureInitialSnapshot');
+        const operation = crud.rebaseCurrentData();
+        await vi.waitFor(() => expect(crud[phase]).toHaveBeenCalledOnce());
+        const rejection = expect(operation).rejects.toThrow('Cannot rebase a destroyed CrudHelper');
+        crud.destroy();
+        resolvePhase();
+        await rejection;
+        if (ids) expect(ids).not.toHaveBeenCalled();
+        expect(snapshot).not.toHaveBeenCalled();
+        expect(crud.originalRows.size).toBe(0);
+    });
+
+    test('preserves a row update failure after destruction', async () => {
+        const crud = new CrudHelper(createTableMock([createRowMock({ id: 1 })]));
+        const error = new Error('row update failed');
+        let rejectUpdate;
+        vi.spyOn(crud, '_patchRow').mockReturnValue(new Promise((resolve, reject) => { rejectUpdate = reject; }));
+        const result = crud.rebaseCurrentData();
+        const rejection = expect(result).rejects.toBe(error);
+        crud.destroy();
+        rejectUpdate(error);
+        await rejection;
+    });
+
+    test('stops scheduling rows after reentrant destruction and observes the pending update', async () => {
+        const crud = new CrudHelper(createTableMock([createRowMock({ id: 1 }), createRowMock({ id: 2 })]));
+        let rejectUpdate;
+        const error = new Error('pending update failed');
+        const patch = vi.spyOn(crud, '_patchRow').mockImplementation(() => {
+            crud.destroy();
+            return new Promise((resolve, reject) => { rejectUpdate = reject; });
+        });
+        const operation = crud.rebaseCurrentData();
+        const rejection = expect(operation).rejects.toBe(error);
+        rejectUpdate(error);
+        await rejection;
+        expect(patch).toHaveBeenCalledOnce();
+    });
     test('removes registered Tabulator handlers without destroying the table', () => {
         const table = createTableMock();
         const crud = new CrudHelper(table);

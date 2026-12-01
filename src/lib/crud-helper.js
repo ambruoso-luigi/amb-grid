@@ -689,6 +689,7 @@ export class CrudHelper {
         const operations = [];
 
         this._getManagedRows().forEach(row => {
+            if (this.isDestroyed) return;
             const data = row.getData();
 
             if (data[field] !== undefined && data[field] !== null) return;
@@ -711,6 +712,7 @@ export class CrudHelper {
         this._syncNextTempIdNumber();
 
         this._getManagedRows().forEach(row => {
+            if (this.isDestroyed) return;
             const data = row.getData();
 
             if (!this._isMissingId(data[idField]) || data[tempIdField]) return;
@@ -2100,6 +2102,8 @@ export class CrudHelper {
      *
      * The operation waits for asynchronous row updates and does not emit
      * save-confirmation events.
+     * Destruction invalidates later rebase phases without cancelling row
+     * updates that have already been delegated.
      *
      * @returns {Promise<void>} Promise fulfilled when the new CRUD baseline is coherent.
      * @throws {Error} When the CRUD helper has already been destroyed.
@@ -2113,7 +2117,9 @@ export class CrudHelper {
         const rows = this._getManagedRows();
         const originalDataField = this.options.originalDataField;
         const stateField = this.options.stateField;
-        const stateOperations = rows.map(row => {
+        const stateOperations = [];
+        for (const row of rows) {
+            if (this.isDestroyed) break;
             const data = row.getData();
             const rowElement = row.getElement && row.getElement();
             const cells = row.getCells && row.getCells();
@@ -2148,12 +2154,13 @@ export class CrudHelper {
                 });
             }
 
-            return this._patchRow(row, {
+            stateOperations.push(this._patchRow(row, {
                 [stateField]: ROW_STATE.CLEAN
-            });
-        });
+            }));
+        }
 
         await this._waitForOperations(stateOperations);
+        if (this.isDestroyed) throw new Error('Cannot rebase a destroyed CrudHelper');
 
         this.originalRows.clear();
         this.modifiedCells.clear();
@@ -2161,7 +2168,9 @@ export class CrudHelper {
         this.rowErrors.clear();
 
         await this._waitForOperations(this._assignMissingRowNumbers());
+        if (this.isDestroyed) throw new Error('Cannot rebase a destroyed CrudHelper');
         await this._waitForOperations(this._assignMissingTempIds());
+        if (this.isDestroyed) throw new Error('Cannot rebase a destroyed CrudHelper');
 
         this._captureInitialSnapshot();
     }
