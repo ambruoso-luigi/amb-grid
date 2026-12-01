@@ -2,6 +2,7 @@
  * Creates lifecycle methods for the AMB Grid controller.
  *
  * @param {object} context - Owned lifecycle dependencies.
+ * @param {object} context.lifecycle - Instance-local destruction coordinator.
  * @param {object} context.table - Internal table engine.
  * @param {object} context.crud - AMB Grid CRUD layer.
  * @param {object} context.resources - Mutable owned AMB Grid resources.
@@ -14,6 +15,7 @@
  * @internal
  */
 export const createLifecycleMethods = ({
+    lifecycle,
     table,
     crud,
     resources,
@@ -36,82 +38,52 @@ export const createLifecycleMethods = ({
      * @returns {void}
      */
     destroy() {
-        const controller = getController();
-
-        if (resources.largeTextEditor) {
-            resources.largeTextEditor();
-            resources.largeTextEditor = null;
+        if (!lifecycle.beginDestroy()) return;
+        const errors = [];
+        const attempt = cleanup => {
+            try { cleanup(); } catch (error) { errors.push(error); }
+        };
+        const release = (name, callback = false) => attempt(() => {
+            if (!resources[name]) return;
+            if (callback) resources[name]();
+            else resources[name].destroy();
+            resources[name] = null;
+        });
+        try {
+            release('largeTextEditor', true);
+            release('imageViewerRuntime');
+            release('imagePreviewRuntime');
+            release('calculationPresentationRuntime');
+            release('historyRuntime');
+            attempt(() => {
+                if (!resources.toolbarController) return;
+                resources.toolbarController.destroy();
+                resources.toolbarController = null;
+                getController().toolbar = null;
+            });
+            release('unsubscribeRowActionColumn', true);
+            release('unsubscribeCalculationRecalc', true);
+            release('unsubscribeSelectionColumn', true);
+            release('unsubscribeLookupMetadata', true);
+            release('searchController');
+            release('keyboardNavigationRuntime');
+            attempt(() => {
+                if (!resources.feedback) return;
+                resources.feedback.destroy();
+                resources.feedback = null;
+                getController().feedback = null;
+            });
+            attempt(() => cellMessageBinder.destroy());
+            attempt(() => floatingMessage.destroy());
+            attempt(() => confirmDialog.destroy());
+            attempt(() => crud.destroy());
+            attempt(() => {
+                if (typeof table.destroy === 'function') table.destroy();
+            });
+        } finally {
+            lifecycle.finishDestroy();
         }
-
-        if (resources.imageViewerRuntime) {
-            resources.imageViewerRuntime.destroy();
-            resources.imageViewerRuntime = null;
-        }
-
-        if (resources.imagePreviewRuntime) {
-            resources.imagePreviewRuntime.destroy();
-            resources.imagePreviewRuntime = null;
-        }
-
-        if (resources.calculationPresentationRuntime) {
-            resources.calculationPresentationRuntime.destroy();
-            resources.calculationPresentationRuntime = null;
-        }
-
-        if (resources.historyRuntime) {
-            resources.historyRuntime.destroy();
-            resources.historyRuntime = null;
-        }
-
-        if (resources.toolbarController) {
-            resources.toolbarController.destroy();
-            resources.toolbarController = null;
-            controller.toolbar = null;
-        }
-
-        if (resources.unsubscribeRowActionColumn) {
-            resources.unsubscribeRowActionColumn();
-            resources.unsubscribeRowActionColumn = null;
-        }
-
-        if (resources.unsubscribeCalculationRecalc) {
-            resources.unsubscribeCalculationRecalc();
-            resources.unsubscribeCalculationRecalc = null;
-        }
-
-        if (resources.unsubscribeSelectionColumn) {
-            resources.unsubscribeSelectionColumn();
-            resources.unsubscribeSelectionColumn = null;
-        }
-
-        if (resources.unsubscribeLookupMetadata) {
-            resources.unsubscribeLookupMetadata();
-            resources.unsubscribeLookupMetadata = null;
-        }
-
-        if (resources.searchController) {
-            resources.searchController.destroy();
-            resources.searchController = null;
-        }
-
-        if (resources.keyboardNavigationRuntime) {
-            resources.keyboardNavigationRuntime.destroy();
-            resources.keyboardNavigationRuntime = null;
-        }
-
-        if (resources.feedback) {
-            resources.feedback.destroy();
-            resources.feedback = null;
-            controller.feedback = null;
-        }
-
-        cellMessageBinder.destroy();
-        floatingMessage.destroy();
-        confirmDialog.destroy();
-        crud.destroy();
-
-        if (typeof table.destroy === 'function') {
-            table.destroy();
-        }
+        if (errors.length === 1) throw errors[0];
+        if (errors.length > 1) throw new AggregateError(errors, 'AMB Grid cleanup failed');
     }
 });

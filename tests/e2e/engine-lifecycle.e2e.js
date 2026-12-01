@@ -1,5 +1,55 @@
 import { expect, test } from '@playwright/test';
 
+test('repeated and reentrant destroy cannot damage a replacement grid', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {
+        if (['error', 'warning'].includes(message.type())) errors.push(`${message.type()}: ${message.text()}`);
+    });
+    await page.goto('/');
+    const result = await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div');
+        host.id = 'lifecycle-owner';
+        document.body.appendChild(host);
+        const options = name => ({ selector: host, toolbar: false, data: [{ id: 1, name }], columns: [{ title: 'Name', field: 'name' }] });
+        const first = AMB.table(options('FIRST'));
+        await new Promise(resolve => first.on('tableBuilt', resolve));
+        let destroyed = 0;
+        first.on('tableDestroyed', () => { destroyed++; if (destroyed === 1) first.destroy(); });
+        first.destroy();
+        const second = AMB.table(options('SECOND'));
+        await new Promise(resolve => second.on('tableBuilt', resolve));
+        const before = host.textContent;
+        first.destroy();
+        const state = {
+            sameHost: host.isConnected && host === document.getElementById('lifecycle-owner'),
+            before, after: host.textContent, rows: second.getRows().length,
+            headers: host.querySelectorAll('.tabulator-header').length,
+            holders: host.querySelectorAll('.tabulator-tableholder').length,
+            rowElements: host.querySelectorAll('.tabulator-row').length,
+            destroyed
+        };
+        await second.updateData([{ id: 1, name: 'UPDATED' }]);
+        state.updated = host.textContent;
+        second.destroy();
+        state.remaining = host.children.length;
+        host.remove();
+        return state;
+    });
+    expect(result.sameHost).toBe(true);
+    expect(result.before).toContain('SECOND');
+    expect(result.after).toContain('SECOND');
+    expect(result.updated).toContain('UPDATED');
+    expect(result.rows).toBe(1);
+    expect(result.headers).toBe(1);
+    expect(result.holders).toBe(1);
+    expect(result.rowElements).toBe(1);
+    expect(result.destroyed).toBe(1);
+    expect(result.remaining).toBe(0);
+    expect(errors).toEqual([]);
+});
+
 test('destroy before construction prevents stale work and permits recreation', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.stack));

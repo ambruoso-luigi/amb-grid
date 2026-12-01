@@ -1,4 +1,5 @@
 import { LifecycleSafeTabulator as Tabulator } from './engine-lifecycle.js';
+import { createLifecycleRuntime } from './lifecycle-runtime.js';
 import { CrudHelper } from '../crud-helper.js';
 import { largeTextLifecycleResources } from '../editors/large-text-editor.js';
 import { createImagePreviewRuntime, hasImagePreviewFormatter } from '../image-preview-runtime.js';
@@ -1004,6 +1005,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @alias AMB.table
  */
 export function createTable(options = {}) {
+    const lifecycle = createLifecycleRuntime();
     if (Object.prototype.hasOwnProperty.call(options, 'deleteColumn')) {
         throw new TypeError(
             'AMB.table: `deleteColumn` was renamed to `rowActionColumn`.'
@@ -1256,6 +1258,7 @@ export function createTable(options = {}) {
     }
 
     const lifecycleMethods = createLifecycleMethods({
+        lifecycle,
         table,
         crud,
         resources: lifecycleResources,
