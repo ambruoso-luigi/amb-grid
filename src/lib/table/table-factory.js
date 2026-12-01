@@ -1,4 +1,4 @@
-import { TabulatorFull as Tabulator } from 'tabulator-tables';
+import { LifecycleSafeTabulator as Tabulator } from './engine-lifecycle.js';
 import { CrudHelper } from '../crud-helper.js';
 import { largeTextLifecycleResources } from '../editors/large-text-editor.js';
 import { createImagePreviewRuntime, hasImagePreviewFormatter } from '../image-preview-runtime.js';
