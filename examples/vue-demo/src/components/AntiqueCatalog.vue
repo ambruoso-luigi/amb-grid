@@ -96,3 +96,7 @@ onBeforeUnmount(() => {
 .antique-catalog :deep(.tabulator-cell[tabulator-field="price"]) { font-variant-numeric: tabular-nums; font-weight: 600; }
 .antique-catalog :deep(.tabulator-cell:focus-visible) { outline: 2px solid #6c8060; outline-offset: -2px; }
 </style>
+
+<style>
+.antique-catalog:has(.catalog-guide[data-open="true"]) > .antique-catalog__scroll { margin-top: 20px; }
+</style>

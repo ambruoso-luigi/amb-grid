@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { Images, Eye, GalleryHorizontal, ZoomIn, Move, Keyboard, Hand, Scan, Focus } from 'lucide';
 import { demoIcon } from '../../../../src/demo/demo-icons.js';
 import { language } from '../language';
 
@@ -9,24 +10,31 @@ const book = demoIcon('guide', { size: 17, strokeWidth: 2.2 });
 const chevron = demoIcon('chevronDown', { size: 18, strokeWidth: 2.4 });
 const componentIcon = demoIcon('angular', { size: 18, strokeWidth: 1.75 });
 const cardBook = demoIcon('guide', { size: 18, strokeWidth: 1.75 });
+const viewerFeatures = [
+  { key: 'preview', icon: Eye }, { key: 'gallery', icon: GalleryHorizontal },
+  { key: 'zoom', icon: ZoomIn }, { key: 'pan', icon: Move },
+  { key: 'keyboard', icon: Keyboard }, { key: 'touch', icon: Hand },
+  { key: 'fit', icon: Scan }, { key: 'focus', icon: Focus },
+] as const;
 const copy = {
   it: {
     title: 'Catalogo delle collezioni', trigger: 'Guida tecnica demo',
     description: "articoli in consultazione · Catalogo dimostrativo di oggetti d'epoca. Fotografie reali, prezzi simulati.",
     sources: 'Fonti e licenze',
-    intro: "AMB Grid gestisce la griglia, mentre Vue coordina il ciclo di vita del componente e l'integrazione nell'applicazione.",
+    intro: "AMB Grid gestisce la griglia, mentre Vue coordina il ciclo di vita del componente e la sua integrazione nell'applicazione.",
     integration: 'Integrazione Vue', features: 'Funzionalità dimostrate',
     cards: [
-      { title: 'Composition API', description: 'Inizializzazione della griglia tramite onMounted e rilascio delle risorse tramite onBeforeUnmount, utilizzando un riferimento al contenitore HTML.' },
-      { title: 'Sola consultazione', description: 'AMB Grid viene utilizzata come catalogo interattivo, senza toolbar CRUD né modifica dei dati. Immagini e descrizioni rimangono consultabili attraverso componenti dedicati.' },
-      { title: 'Personalizzazione grafica', description: "Stili CSS dedicati personalizzano colori, intestazioni, celle e contenuti della griglia, adattandola all'identità visiva del catalogo senza modificare il CORE di AMB Grid." },
+      { title: 'Composition API', description: 'La griglia viene inizializzata con onMounted e distrutta con onBeforeUnmount, rispettando il ciclo di vita Vue.' },
+      { title: 'Sola consultazione', description: 'Un catalogo interattivo che consente di esplorare immagini e descrizioni senza modificare i dati.' },
+      { title: 'Personalizzazione grafica', description: 'Colori, celle e intestazioni personalizzabili tramite CSS, senza modificare il core della libreria.' },
     ],
     details: [
-      { title: 'Foto', label: 'IMAGE VIEWER', description: 'Il formatter image visualizza le miniature direttamente nella griglia. Il visualizzatore integrato permette di esplorare le fotografie disponibili, navigare nelle gallerie e utilizzare lo zoom.' },
-      { title: 'Note', label: 'READ-ONLY LONG TEXT', description: "Le descrizioni estese vengono sintetizzate nella cella. I Floating Messages mostrano un'anteprima più ampia, mentre il dialogo di sola lettura permette di consultare la storia completa dell'oggetto. L'editor largeText può essere utilizzato anche in modalità readOnly." },
-      { title: 'Epoca', label: 'CUSTOM FORMATTER', description: "Un formatter personalizzato mostra la descrizione dell'epoca storica, mantenendo la possibilità di ordinare gli oggetti numericamente in base all'anno di riferimento." },
-      { title: 'Prezzo', label: 'CURRENCY', description: "Il formatter currency presenta i prezzi in euro secondo il formato monetario configurato, mantenendo il valore numerico utilizzabile per l'ordinamento." },
+      { title: 'Foto — Visualizzatore immagini', label: 'IMAGE VIEWER', description: 'Il formatter image integra anteprime e gallerie fotografiche direttamente nella griglia, con un visualizzatore navigabile tramite mouse, tastiera e touch.' },
+      { title: 'Note', label: 'READ-ONLY LONG TEXT', description: 'Anteprime del testo tramite Floating Messages e consultazione delle descrizioni complete in una finestra di sola lettura.' },
+      { title: 'Epoca', label: 'CUSTOM FORMATTER', description: "Visualizzazione della descrizione storica, mantenendo l'ordinamento numerico per anno." },
+      { title: 'Prezzo', label: 'CURRENCY', description: "Formattazione monetaria in euro senza alterare il valore numerico utilizzato per l'ordinamento." },
     ],
+    viewer: { preview: 'Anteprime al passaggio del mouse', gallery: 'Gallerie con miniature e didascalie', zoom: 'Zoom e dimensione naturale', pan: "Spostamento dell'immagine ingrandita", keyboard: 'Navigazione da tastiera', touch: 'Gesture touch e pinch-to-zoom', fit: 'Adattamento alla finestra', focus: 'Ripristino del focus alla chiusura' },
   },
   en: {
     title: 'Collections catalogue', trigger: 'Demo technical guide',
@@ -35,16 +43,17 @@ const copy = {
     intro: 'AMB Grid manages the data grid, while Vue coordinates the component lifecycle and its integration into the application.',
     integration: 'Vue integration', features: 'Demonstrated features',
     cards: [
-      { title: 'Composition API', description: 'The grid is initialized through onMounted and its resources are released through onBeforeUnmount, using a reference to the HTML container.' },
-      { title: 'Read-only catalogue', description: 'AMB Grid is used as an interactive catalogue, without a CRUD toolbar or data editing. Images and descriptions remain accessible through dedicated components.' },
-      { title: 'Visual customization', description: "Dedicated CSS styles customize the grid's colours, headers, cells and content, adapting it to the catalogue's visual identity without modifying the AMB Grid core." },
+      { title: 'Composition API', description: 'The grid is initialized with onMounted and destroyed with onBeforeUnmount, following the Vue component lifecycle.' },
+      { title: 'Read-only catalogue', description: 'An interactive catalogue that allows users to explore images and descriptions without modifying data.' },
+      { title: 'Visual customization', description: "Colours, cells and headers can be customized through CSS without modifying the library's core." },
     ],
     details: [
-      { title: 'Photo', label: 'IMAGE VIEWER', description: 'The image formatter displays thumbnails directly in the grid. The integrated viewer allows users to explore available photographs, navigate galleries and zoom in.' },
-      { title: 'Notes', label: 'READ-ONLY LONG TEXT', description: "Long descriptions are shortened within the cell. Floating Messages display an extended preview, while a read-only dialog provides access to the object's complete history. The largeText editor can also be used in readOnly mode." },
-      { title: 'Period', label: 'CUSTOM FORMATTER', description: 'A custom formatter displays the historical period while allowing items to be sorted numerically by their reference year.' },
-      { title: 'Price', label: 'CURRENCY', description: 'The currency formatter displays prices in euros according to the configured monetary format, while retaining the numerical value for sorting.' },
+      { title: 'Photo — Image viewer', label: 'IMAGE VIEWER', description: 'The image formatter integrates previews and photo galleries directly into the grid, with an image viewer accessible through mouse, keyboard and touch interactions.' },
+      { title: 'Notes', label: 'READ-ONLY LONG TEXT', description: 'Text previews through Floating Messages and access to complete descriptions in a read-only dialog.' },
+      { title: 'Period', label: 'CUSTOM FORMATTER', description: 'Display of historical descriptions while retaining numerical sorting by year.' },
+      { title: 'Price', label: 'CURRENCY', description: 'Currency formatting in euros without altering the numerical value used for sorting.' },
     ],
+    viewer: { preview: 'Hover previews', gallery: 'Galleries with thumbnails and captions', zoom: 'Zoom and actual size', pan: 'Panning of zoomed images', keyboard: 'Keyboard navigation', touch: 'Touch gestures and pinch-to-zoom', fit: 'Fit to viewport', focus: 'Focus restoration on close' },
   },
 } as const;
 const text = computed(() => copy[language.value]);
@@ -81,7 +90,26 @@ const text = computed(() => copy[language.value]);
         <section class="catalog-guide__section">
           <h3>{{ text.features }}</h3>
           <div class="catalog-guide__features">
-            <article v-for="(detail, index) in text.details" :key="index"><div><h4>{{ detail.title }}</h4><span>{{ detail.label }}</span></div><p>{{ detail.description }}</p></article>
+            <article v-for="(detail, index) in text.details" :key="detail.label" :class="{ 'catalog-guide__viewer': index === 0 }">
+              <div>
+                <div class="catalog-guide__feature-title">
+                  <svg v-if="index === 0" class="catalog-guide__viewer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <component :is="tag" v-for="([tag, attrs], nodeIndex) in Images" :key="nodeIndex" v-bind="attrs" />
+                  </svg>
+                  <h4>{{ detail.title }}</h4>
+                </div>
+                <span>{{ detail.label }}</span>
+              </div>
+              <p>{{ detail.description }}</p>
+              <ul v-if="index === 0" class="catalog-guide__viewer-features">
+                <li v-for="item in viewerFeatures" :key="item.key">
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <component :is="tag" v-for="([tag, attrs], nodeIndex) in item.icon" :key="nodeIndex" v-bind="attrs" />
+                  </svg>
+                  <span>{{ text.viewer[item.key] }}</span>
+                </li>
+              </ul>
+            </article>
           </div>
         </section>
       </div>
@@ -110,25 +138,31 @@ const text = computed(() => copy[language.value]);
 .catalog-guide[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
 .catalog-guide__clip { min-height: 0; overflow: hidden; }
 .catalog-guide__panel { background: #f8fbf9; border: 1px solid #b6d7cb; border-radius: 8px; box-sizing: border-box; display: grid; gap: 20px; margin-top: 14px; min-width: 0; padding: 16px; width: 100%; }
-.catalog-guide__intro { color: #334155; font-size: 14px; font-weight: 400; line-height: 1.5; margin: 0; }
+.catalog-guide__intro { color: #334155; font-size: 15px; font-weight: 400; line-height: 1.5; margin: 0; }
 .catalog-guide__section { border-top: 1px solid #cde3d9; min-width: 0; padding-top: 20px; }
-.catalog-guide__section h3 { color: #163253; font-size: 12px; font-weight: 850; letter-spacing: .08em; margin: 0 0 12px; text-transform: uppercase; }
+.catalog-guide__section h3 { color: #163253; font-size: 13px; font-weight: 850; letter-spacing: .08em; margin: 0 0 12px; text-transform: uppercase; }
 .catalog-guide__cards, .catalog-guide__features { align-items: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .catalog-guide__cards article { background: #fff; border: 1px solid #cde3d9; border-top: 2px solid #78c7aa; border-radius: 8px; box-sizing: border-box; min-width: 0; padding: 13px; }
 .catalog-guide__card-icon { align-items: center; background: #e0f3eb; border-radius: 6px; color: #14765d; display: inline-flex; height: 30px; justify-content: center; margin-bottom: 12px; width: 30px; }
-.catalog-guide__cards h4, .catalog-guide__features h4 { color: #163253; font-size: 14px; font-weight: 800; line-height: 1.3; margin: 0; }
-.catalog-guide__cards p, .catalog-guide__features p { color: #40566f; font-size: 13px; font-weight: 400; line-height: 1.5; margin: 6px 0 0; }
-.catalog-guide__features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.catalog-guide__cards h4, .catalog-guide__features h4 { color: #163253; font-size: 15px; font-weight: 800; line-height: 1.3; margin: 0; }
+.catalog-guide__cards p, .catalog-guide__features p { color: #334155; font-size: 14px; font-weight: 400; line-height: 1.55; margin: 6px 0 0; }
+.catalog-guide__features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .catalog-guide__features article { background: #eaf6f0; border: 1px solid #c5e2d6; border-radius: 6px; box-sizing: border-box; min-width: 0; padding: 12px; }
 .catalog-guide__features article > div { align-items: baseline; column-gap: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
 .catalog-guide__features h4 { font-weight: 750; }
-.catalog-guide__features article > div > span { color: #14654f; font-size: 10px; font-weight: 700; letter-spacing: .02em; line-height: 1.3; text-transform: uppercase; }
-@media (max-width: 1099px) { .catalog-guide__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.catalog-guide__features article > div > span { color: #14654f; font-size: 11px; font-weight: 700; letter-spacing: .02em; line-height: 1.3; text-transform: uppercase; }
+.catalog-guide__viewer { grid-column: 1 / -1; }
+.catalog-guide__feature-title { align-items: center; display: flex; gap: 8px; min-width: 0; }
+.catalog-guide__viewer-icon { color: #14765d; flex-shrink: 0; }
+.catalog-guide__viewer-features { column-gap: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 16px 0 0; padding: 0; row-gap: 12px; }
+.catalog-guide__viewer-features li { align-items: flex-start; color: #334155; display: flex; font-size: 14px; font-weight: 400; gap: 8px; line-height: 1.55; min-width: 0; }
+.catalog-guide__viewer-features svg { color: #14765d; flex-shrink: 0; }
+@media (max-width: 1099px) { .catalog-guide__cards, .catalog-guide__features, .catalog-guide__viewer-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .catalog-intro { grid-template-columns: minmax(0, 1fr); }
   .catalog-intro h2 { font-size: clamp(28px, 9vw, 36px); }
   .catalog-intro__commands { justify-self: start; margin-top: 10px; }
-  .catalog-guide__cards, .catalog-guide__features { grid-template-columns: minmax(0, 1fr); }
+  .catalog-guide__cards, .catalog-guide__features, .catalog-guide__viewer-features { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .catalog-guide, .catalog-guide__trigger, .catalog-guide__chevron :deep(svg) { transition: none; } }
 </style>
