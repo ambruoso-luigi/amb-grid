@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { AMB } from 'amb-grid';
 import { createAntiqueItems } from '../data/antique-items';
 import type { AntiqueItem } from '../models/antique-item';
+import CatalogTechnicalGuide from './CatalogTechnicalGuide.vue';
 
 const container = ref<HTMLDivElement | null>(null);
 const items = createAntiqueItems();
@@ -65,10 +66,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="antique-catalog">
-    <p class="antique-catalog__description">{{ items.length }} articoli in consultazione · Catalogo dimostrativo di oggetti d'epoca. Fotografie reali, prezzi simulati.</p>
-    <p class="antique-catalog__credits">
-      <a href="https://github.com/ambruoso-luigi/amb-grid/blob/main/examples/vue-demo/IMAGE_SOURCES.md" target="_blank" rel="noopener noreferrer">Fonti e licenze</a>
-    </p>
+    <CatalogTechnicalGuide :count="items.length" />
     <div class="antique-catalog__scroll">
       <div ref="container" class="antique-catalog__grid" aria-labelledby="catalogue-title"></div>
     </div>
@@ -82,10 +80,7 @@ onBeforeUnmount(() => {
   color: var(--catalog-ink);
   min-width: 0;
 }
-.antique-catalog__description { margin: 12px 0 20px; color: #6a5a46; font-size: 14px; line-height: 1.5; }
-.antique-catalog__credits { margin: -10px 0 20px; color: #6a5a46; font-size: 13px; line-height: 1.5; }
-.antique-catalog__credits a { color: #526844; text-underline-offset: 3px; }
-.antique-catalog__scroll { overflow-x: auto; border: 1px solid var(--catalog-border); border-radius: 6px; }
+.antique-catalog__scroll { overflow-x: auto; border: 1px solid var(--catalog-border); border-radius: 6px; margin-top: 14px; }
 .antique-catalog__grid { min-width: 1500px; }
 .antique-catalog :deep(.tabulator) { border: 0; background: #f6f1e6; color: var(--catalog-ink); font: inherit; font-size: 14px; }
 .antique-catalog :deep(.tabulator-header) { background: #eee6d5; border-bottom: 2px solid #ac8d55; color: #493921; }
