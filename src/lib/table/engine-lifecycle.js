@@ -1,15 +1,24 @@
 import { TabulatorFull } from 'tabulator-tables';
 
 /**
- * Stops Tabulator 6.4's deferred construction after an immediate destroy.
- * Tabulator schedules _create without cancelling it on destroy, so it can
- * otherwise rebuild a reused container. This adapter depends on the internal
- * _create method and must be reviewed when upgrading Tabulator; the browser
- * regression is covered by tests/e2e/engine-lifecycle.e2e.js.
+ * Tabulator 6.4 can construct or append alerts after destruction. Guard its
+ * internal _create and retire its internal element reference after successful
+ * cleanup, keeping the original reference during tableDestroyed. The detached
+ * element isolates late DOM writes; it does not cancel requests or other work.
+ * Review these internals on upgrades and remove each workaround once fixed
+ * upstream. After destroy, advanced access to table.element sees the detached
+ * element rather than the original host.
  * @private
  * @internal
  */
 export class LifecycleSafeTabulator extends TabulatorFull {
+    destroy() {
+        const document = this.element.ownerDocument;
+        const result = super.destroy();
+        this.element = document.createElement('div');
+        return result;
+    }
+
     _create() {
         if (this.destroyed) return;
         return super._create();

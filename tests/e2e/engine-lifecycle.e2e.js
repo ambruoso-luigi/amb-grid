@@ -275,3 +275,118 @@ test('removing an immediately destroyed grid does not affect an independent grid
     expect(result.liveChildren).toBe(0);
     expect(errors).toEqual([]);
 });
+
+test('reentrant error alert stays in the destroyed engine detached element', async ({ page }) => {
+    const messages = [];
+    page.on('pageerror', error => messages.push(`pageerror: ${error.message}`));
+    page.on('console', message => { if (['error', 'warning'].includes(message.type())) messages.push(`${message.type()}: ${message.text()}`); });
+    await page.goto('/');
+    const result = await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div');
+        document.body.appendChild(host);
+        const columns = [{ title: 'Name', field: 'name' }];
+        let started, rejectRequest, first, second, detached, duringDestroyed;
+        let detachedAdded = [], hostAdded = [];
+        const startedRequest = new Promise(resolve => { started = resolve; });
+        const response = new Promise((resolve, reject) => { rejectRequest = reject; });
+        let cleared;
+        const alertCleared = new Promise(resolve => { cleared = resolve; });
+        const hostObserver = new MutationObserver(records => {
+            for (const record of records) for (const node of record.addedNodes) {
+                if (node.nodeType === 1 && node.classList.contains('tabulator-alert')) hostAdded.push(node.textContent);
+            }
+        });
+        let detachedObserver;
+        first = AMB.table({
+            selector: host, toolbar: false, ajaxURL: '/controlled', columns, dataLoaderErrorTimeout: 20,
+            ajaxRequestFunc: () => { started(); return response; },
+            dataLoaderError: () => {
+                first.destroy();
+                detached = first.table.element;
+                detachedObserver = new MutationObserver(records => {
+                    for (const record of records) {
+                        for (const node of record.addedNodes) if (node.nodeType === 1 && node.classList.contains('tabulator-alert')) detachedAdded.push(node.textContent);
+                        for (const node of record.removedNodes) if (node.nodeType === 1 && node.classList.contains('tabulator-alert')) cleared();
+                    }
+                });
+                detachedObserver.observe(detached, { childList: true });
+                second = AMB.table({ selector: host, toolbar: false, data: [{ id: 2, name: 'SECOND' }], columns });
+                return 'STALE ERROR';
+            }
+        });
+        first.on('tableDestroyed', () => { duringDestroyed = first.table.element === host; });
+        await startedRequest;
+        const activeIdentity = first.table.element === host;
+        const loading = host.querySelector('.tabulator-alert')?.textContent;
+        const oldBuilt = new Promise(resolve => first.table.on('tableBuilt', resolve));
+        hostObserver.observe(host, { childList: true, subtree: true });
+        rejectRequest(new Error('controlled failure'));
+        await oldBuilt;
+        await new Promise(resolve => second.on('tableBuilt', resolve));
+        await alertCleared;
+        const state = {
+            activeIdentity, loading, duringDestroyed, detached: detached !== host && !detached.isConnected,
+            detachedId: detached.id, detachedAdded, hostAdded, cleared: !detached.querySelector('.tabulator-alert'),
+            data: second.getData().map(row => row.name), changes: second.crud.getChanges(), sameHost: second.table.element === host
+        };
+        await second.updateData([{ id: 2, name: 'UPDATED' }]);
+        state.updated = second.getData().map(row => row.name);
+        detachedObserver.disconnect(); hostObserver.disconnect(); second.destroy(); state.remaining = host.children.length; host.remove();
+        return state;
+    });
+    expect(result.activeIdentity).toBe(true);
+    expect(result.loading).toContain('Loading');
+    expect(result.duringDestroyed).toBe(true);
+    expect(result.detached).toBe(true);
+    expect(result.detachedId).toBe('');
+    expect(result.detachedAdded).toEqual(['STALE ERROR']);
+    expect(result.hostAdded).toEqual([]);
+    expect(result.cleared).toBe(true);
+    expect(result.data).toEqual(['SECOND']);
+    expect(result.changes).toEqual({ inserted: [], updated: [], deleted: [] });
+    expect(result.sameHost).toBe(true);
+    expect(result.updated).toEqual(['UPDATED']);
+    expect(result.remaining).toBe(0);
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain('Data Load Error:');
+});
+
+test('late rejected load cannot mutate a replacement grid', async ({ page }) => {
+    const messages = [];
+    page.on('pageerror', error => messages.push(`pageerror: ${error.message}`));
+    page.on('console', message => { if (['error', 'warning'].includes(message.type())) messages.push(`${message.type()}: ${message.text()}`); });
+    await page.goto('/');
+    const result = await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div'); document.body.appendChild(host);
+        const columns = [{ title: 'Name', field: 'name' }];
+        let started, rejectRequest;
+        const requestStarted = new Promise(resolve => { started = resolve; });
+        const response = new Promise((resolve, reject) => { rejectRequest = reject; });
+        const first = AMB.table({ selector: host, toolbar: false, ajaxURL: '/controlled', columns, dataLoaderErrorTimeout: 20, ajaxRequestFunc: () => { started(); return response; } });
+        await requestStarted;
+        const built = new Promise(resolve => first.table.on('tableBuilt', resolve));
+        first.destroy();
+        const detached = first.table.element;
+        let removed;
+        const cleared = new Promise(resolve => { removed = resolve; });
+        const detachedObserver = new MutationObserver(records => { if (records.some(record => record.removedNodes.length)) removed(); });
+        detachedObserver.observe(detached, { childList: true });
+        const second = AMB.table({ selector: host, toolbar: false, data: [{ id: 2, name: 'SECOND' }], columns });
+        await new Promise(resolve => second.on('tableBuilt', resolve));
+        let mutations = 0;
+        const observer = new MutationObserver(records => { mutations += records.length; });
+        observer.observe(host, { childList: true, subtree: true, attributes: true, characterData: true });
+        rejectRequest(new Error('controlled failure'));
+        await Promise.all([built, cleared]);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        observer.disconnect(); detachedObserver.disconnect();
+        const state = { mutations, detached: !detached.isConnected && detached !== host, alert: host.querySelector('.tabulator-alert') !== null, data: second.getData().map(row => row.name), changes: second.crud.getChanges(), cleared: !detached.querySelector('.tabulator-alert') };
+        await second.updateData([{ id: 2, name: 'UPDATED' }]); state.updated = second.getData().map(row => row.name);
+        second.destroy(); state.remaining = host.children.length; host.remove(); return state;
+    });
+    expect(result).toEqual({ mutations: 0, detached: true, alert: false, data: ['SECOND'], changes: { inserted: [], updated: [], deleted: [] }, cleared: true, updated: ['UPDATED'], remaining: 0 });
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain('Data Load Error:');
+});
