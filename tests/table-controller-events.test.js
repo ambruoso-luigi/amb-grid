@@ -260,9 +260,13 @@ describe('AMB table controller event API', () => {
             expect(controller.on('dataLoaded', secondCallback)).toBeUndefined();
             expect(controller.on('rowAdded', otherEventCallback)).toBeUndefined();
             expect(table.on).toHaveBeenCalledTimes(3);
-            expect(table.on).toHaveBeenNthCalledWith(1, 'dataLoaded', firstCallback);
-            expect(table.on).toHaveBeenNthCalledWith(2, 'dataLoaded', secondCallback);
-            expect(table.on).toHaveBeenNthCalledWith(3, 'rowAdded', otherEventCallback);
+            const [[firstEvent, firstWrapper], [secondEvent, secondWrapper], [otherEvent, otherWrapper]] = table.on.mock.calls;
+            expect([firstEvent, secondEvent, otherEvent]).toEqual(['dataLoaded', 'dataLoaded', 'rowAdded']);
+            expect([firstWrapper, secondWrapper, otherWrapper].every(callback => typeof callback === 'function')).toBe(true);
+            expect(new Set([firstWrapper, secondWrapper, otherWrapper]).size).toBe(3);
+            expect(firstWrapper).not.toBe(firstCallback);
+            expect(secondWrapper).not.toBe(secondCallback);
+            expect(otherWrapper).not.toBe(otherEventCallback);
 
             table.on('dataLoaded', advancedCallback);
             table.on.mockClear();
@@ -280,7 +284,7 @@ describe('AMB table controller event API', () => {
 
             expect(controller.off('dataLoaded', firstCallback)).toBeUndefined();
             expect(table.off).toHaveBeenCalledOnce();
-            expect(table.off).toHaveBeenCalledWith('dataLoaded', firstCallback);
+            expect(table.off).toHaveBeenCalledWith('dataLoaded', firstWrapper);
 
             table.emit('dataLoaded', { rows: [3] });
             expect(firstCallback).toHaveBeenCalledOnce();
@@ -290,7 +294,7 @@ describe('AMB table controller event API', () => {
 
             expect(controller.off('dataLoaded')).toBeUndefined();
             expect(table.off).toHaveBeenCalledTimes(2);
-            expect(table.off).toHaveBeenLastCalledWith('dataLoaded', secondCallback);
+            expect(table.off).toHaveBeenLastCalledWith('dataLoaded', secondWrapper);
             table.off.mock.calls.forEach(call => {
                 expect(call).toHaveLength(2);
             });
@@ -309,6 +313,10 @@ describe('AMB table controller event API', () => {
             expect(table.off).toHaveBeenCalledTimes(2);
 
             controller.on('tableDestroyed', destroyCallback);
+            const [destroyEvent, destroyWrapper] = table.on.mock.calls.at(-1);
+            expect(destroyEvent).toBe('tableDestroyed');
+            expect(typeof destroyWrapper).toBe('function');
+            expect(destroyWrapper).not.toBe(destroyCallback);
             table.on.mockClear();
             table.off.mockClear();
 
@@ -323,11 +331,26 @@ describe('AMB table controller event API', () => {
                     'historyUndo',
                     'historyRedo',
                     'cellEdited',
-                    'renderComplete'
+                    'renderComplete',
+                    'rowAdded',
+                    'tableDestroyed'
                 ]);
             expect(table.off).toHaveBeenCalledWith('historyUndo', expect.any(Function));
             expect(table.off).toHaveBeenCalledWith('historyRedo', expect.any(Function));
             expect(table.off).toHaveBeenCalledWith('renderComplete', expect.any(Function));
+            expect(table.off).toHaveBeenCalledWith('rowAdded', otherWrapper);
+            expect(table.off).toHaveBeenCalledWith('tableDestroyed', destroyWrapper);
+            const releaseCalls = table.off.mock.calls
+                .map(([event], index) => ({ event, order: table.off.mock.invocationCallOrder[index] }))
+                .filter(({ event }) => event === 'rowAdded' || event === 'tableDestroyed');
+            expect(releaseCalls).toHaveLength(2);
+            releaseCalls.forEach(({ order }) => expect(order).toBeGreaterThan(table.destroy.mock.invocationCallOrder[0]));
+            expect(table.listeners.get('dataLoaded')).toEqual([table.technicalDataLoaded, advancedCallback]);
+            expect(table.listeners.has('rowAdded')).toBe(false);
+            expect(table.listeners.has('tableDestroyed')).toBe(false);
+            controller.destroy();
+            expect(destroyCallback).toHaveBeenCalledOnce();
+            expect(table.destroy).toHaveBeenCalledOnce();
             table.off.mock.calls.forEach(call => {
                 expect(call).toHaveLength(2);
             });

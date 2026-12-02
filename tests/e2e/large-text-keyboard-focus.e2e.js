@@ -110,6 +110,10 @@ test.describe('large-text keyboard focus regression', () => {
             await page.evaluate(() => {
                 const state = window.__largeTextConsultation;
                 state.focusAfterDestroy = 0;
+                state.engineCancellations = 0;
+                state.destroyed = 0;
+                state.grid.table.on('cellEditCancelled', () => { state.engineCancellations += 1; });
+                state.grid.on('tableDestroyed', () => { state.destroyed += 1; });
                 document.querySelector('#large-text-consultation').addEventListener('focusin', () => {
                     state.focusAfterDestroy += 1;
                 });
@@ -120,8 +124,8 @@ test.describe('large-text keyboard focus regression', () => {
             expect(await page.evaluate(async () => {
                 await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                 const state = window.__largeTextConsultation;
-                return { edits: state.edits, cancellations: state.cancellations, focusAfterDestroy: state.focusAfterDestroy };
-            })).toEqual({ edits: 0, cancellations: 1, focusAfterDestroy: 0 });
+                return { edits: state.edits, cancellations: state.cancellations, engineCancellations: state.engineCancellations, destroyed: state.destroyed, focusAfterDestroy: state.focusAfterDestroy };
+            })).toEqual({ edits: 0, cancellations: 0, engineCancellations: 1, destroyed: 1, focusAfterDestroy: 0 });
         }
         expect(errors).toEqual([]);
     });
