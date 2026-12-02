@@ -1,5 +1,35 @@
 import { expect, test } from '@playwright/test';
 
+test('active ajaxResponse preserves context, arguments and transformed data', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
+    await page.goto('/');
+    const state = await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div');
+        document.body.appendChild(host);
+        const raw = [{ id: 1, name: 'RAW' }];
+        let grid, observed;
+        const callback = function (url, params, data) {
+            observed = { url, params, sameData: data === raw, sameContext: this === grid.table };
+            return data.map(row => ({ ...row, name: 'TRANSFORMED' }));
+        };
+        const options = { selector: host, toolbar: false, ajaxURL: '/controlled', ajaxParams: { category: 'test' }, ajaxRequestFunc: () => Promise.resolve(raw), ajaxResponse: callback, columns: [{ title: 'Name', field: 'name' }] };
+        grid = AMB.table(options);
+        await new Promise(resolve => grid.on('tableBuilt', resolve));
+        const result = { observed, unchanged: options.ajaxResponse === callback, data: grid.getData().map(row => row.name), text: host.textContent };
+        grid.destroy();
+        host.remove();
+        return result;
+    });
+    expect(state.observed).toEqual({ url: '/controlled', params: { category: 'test' }, sameData: true, sameContext: true });
+    expect(state.unchanged).toBe(true);
+    expect(state.data).toEqual(['TRANSFORMED']);
+    expect(state.text).toContain('TRANSFORMED');
+    expect(errors).toEqual([]);
+});
+
 test('destroying during a row click prevents later application callbacks', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -35,7 +65,8 @@ test('application listeners stop after destroy while the engine may still finish
         const requestStarted = new Promise(resolve => { started = resolve; });
         const response = new Promise(resolve => { resolveData = resolve; });
         const columns = [{ title: 'Name', field: 'name' }];
-        const first = AMB.table({ selector: host, toolbar: false, ajaxURL: '/controlled', ajaxRequestFunc: () => { started(); return response; }, columns });
+        let responseCalls = 0;
+        const first = AMB.table({ selector: host, toolbar: false, ajaxURL: '/controlled', ajaxRequestFunc: () => { started(); return response; }, ajaxResponse: (url, params, data) => { responseCalls++; return data; }, columns });
         let appBuilt = 0, engineBuilt = 0, destroyed = 0, blocked = 0;
         const callback = () => { appBuilt++; };
         first.on('tableBuilt', callback);
@@ -52,13 +83,13 @@ test('application listeners stop after destroy while the engine may still finish
         await new Promise(resolve => second.on('tableBuilt', resolve));
         resolveData([{ id: 1, name: 'OLD' }]);
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const result = { appBuilt, engineBuilt, destroyed, blocked, secondBuilt, text: host.textContent, rows: second.getRows().length };
+        const result = { appBuilt, engineBuilt, destroyed, blocked, secondBuilt, responseCalls, text: host.textContent, rows: second.getRows().length };
         second.destroy();
         result.remaining = host.children.length;
         host.remove();
         return result;
     });
-    expect(state).toEqual({ appBuilt: 0, engineBuilt: 1, destroyed: 1, blocked: 0, secondBuilt: 1, text: expect.stringContaining('SECOND'), rows: 1, remaining: 0 });
+    expect(state).toEqual({ appBuilt: 0, engineBuilt: 1, destroyed: 1, blocked: 0, secondBuilt: 1, responseCalls: 0, text: expect.stringContaining('SECOND'), rows: 1, remaining: 0 });
     expect(messages).toEqual(['warning: Data Load Response Blocked - Table has been destroyed']);
 });
 
@@ -77,7 +108,8 @@ test('pending replaceData cannot rebase a destroyed grid or affect its replaceme
         const requestStarted = new Promise(resolve => { started = resolve; });
         const response = new Promise(resolve => { resolveData = resolve; });
         const columns = [{ title: 'Name', field: 'name' }];
-        const first = AMB.table({ selector: host, toolbar: false, data: [{ id: 1, name: 'FIRST' }], columns, ajaxRequestFunc: () => { started(); return response; } });
+        let responseCalls = 0;
+        const first = AMB.table({ selector: host, toolbar: false, data: [{ id: 1, name: 'FIRST' }], columns, ajaxRequestFunc: () => { started(); return response; }, ajaxResponse: (url, params, data) => { responseCalls++; return data; } });
         await new Promise(resolve => first.on('tableBuilt', resolve));
         let rebaseCalls = 0;
         const originalRebase = first.crud.rebaseCurrentData.bind(first.crud);
@@ -89,7 +121,7 @@ test('pending replaceData cannot rebase a destroyed grid or affect its replaceme
         await new Promise(resolve => second.on('tableBuilt', resolve));
         resolveData([{ id: 3, name: 'STALE' }]);
         const outcome = await pending;
-        const state = { outcome, rebaseCalls, text: host.textContent, rows: second.getRows().length, data: second.getData().map(row => row.name), changes: second.crud.getChanges(), holders: host.querySelectorAll('.tabulator-tableholder').length };
+        const state = { outcome, rebaseCalls, responseCalls, text: host.textContent, rows: second.getRows().length, data: second.getData().map(row => row.name), changes: second.crud.getChanges(), holders: host.querySelectorAll('.tabulator-tableholder').length };
         await second.updateData([{ id: 2, name: 'UPDATED' }]);
         state.updated = host.textContent;
         second.destroy();
@@ -99,6 +131,7 @@ test('pending replaceData cannot rebase a destroyed grid or affect its replaceme
     });
     expect(result.outcome).toBe('Cannot rebase a destroyed CrudHelper');
     expect(result.rebaseCalls).toBe(0);
+    expect(result.responseCalls).toBe(0);
     expect(result.text).toContain('SECOND');
     expect(result.text).not.toContain('STALE');
     expect(result.rows).toBe(1);

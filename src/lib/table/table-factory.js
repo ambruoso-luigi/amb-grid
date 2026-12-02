@@ -1032,6 +1032,13 @@ export function createTable(options = {}) {
         ...messages
     };
     const normalizedOptions = normalizePaginationOptions(tabulatorOptions);
+    if (typeof normalizedOptions.ajaxResponse === 'function') {
+        const ajaxResponse = normalizedOptions.ajaxResponse;
+        normalizedOptions.ajaxResponse = function (...args) {
+            if (!lifecycle.isUsable()) return args[2];
+            return ajaxResponse.apply(this, args);
+        };
+    }
     const normalizedKeyboardNavigation = normalizeKeyboardNavigationOptions(keyboardNavigation);
     const normalizedCellEditing = normalizeCellEditingOptions(cellEditing);
     if (cellEditing !== undefined || normalizedOptions.editTriggerEvent === undefined) {

@@ -310,6 +310,48 @@ const expectNoAjaxReadSideEffects = (table, crud) => {
 };
 
 describe('AMB table controller AJAX URL read API', () => {
+    test('protects ajaxResponse per instance and preserves its active contract', () => {
+        const harness = createDocumentHarness();
+        try {
+            const transformed = [{ id: 2 }];
+            const original = vi.fn(function (url, params, data) { return transformed; });
+            const options = { selector: harness.mount, toolbar: false, columns: [], ajaxResponse: original };
+            const first = createTable(options);
+            const second = createTable(options);
+            const firstTable = tabulatorMock.instances[0];
+            const secondTable = tabulatorMock.instances[1];
+            const context = { token: 'context' };
+            const params = { page: 2 };
+            const data = [{ id: 1 }];
+            expect(options.ajaxResponse).toBe(original);
+            expect(firstTable.options.ajaxResponse).not.toBe(original);
+            expect(firstTable.options.ajaxResponse.call(context, '/records', params, data)).toBe(transformed);
+            expect(original.mock.instances[0]).toBe(context);
+            expect(original).toHaveBeenLastCalledWith('/records', params, data);
+            const error = new Error('application failure');
+            original.mockImplementationOnce(() => { throw error; });
+            let caught;
+            try { firstTable.options.ajaxResponse.call(context, '/records', params, data); } catch (failure) { caught = failure; }
+            expect(caught).toBe(error);
+            first.destroy();
+            expect(firstTable.options.ajaxResponse.call(context, '/records', params, data)).toBe(data);
+            expect(original).toHaveBeenCalledTimes(2);
+            expect(secondTable.options.ajaxResponse.call(context, '/records', params, data)).toBe(transformed);
+            expect(original).toHaveBeenCalledTimes(3);
+            second.destroy();
+        } finally { harness.restore(); }
+    });
+
+    test.each([undefined, false, 'custom-value'])('preserves non-function ajaxResponse %s', value => {
+        const harness = createDocumentHarness();
+        try {
+            const options = { selector: harness.mount, toolbar: false, columns: [], ajaxResponse: value };
+            const grid = createTable(options);
+            expect(tabulatorMock.instances[0].options.ajaxResponse).toBe(value);
+            expect(options.ajaxResponse).toBe(value);
+            grid.destroy();
+        } finally { harness.restore(); }
+    });
     test('exposes getAjaxUrl as a flat read-only controller method', () => {
         const harness = createDocumentHarness();
 
