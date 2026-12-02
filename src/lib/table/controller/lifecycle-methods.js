@@ -3,6 +3,7 @@
  *
  * @param {object} context - Owned lifecycle dependencies.
  * @param {object} context.lifecycle - Instance-local destruction coordinator.
+ * @param {Function} context.releaseEventListeners - Releases application listeners after engine destruction.
  * @param {object} context.table - Internal table engine.
  * @param {object} context.crud - AMB Grid CRUD layer.
  * @param {object} context.resources - Mutable owned AMB Grid resources.
@@ -16,6 +17,7 @@
  */
 export const createLifecycleMethods = ({
     lifecycle,
+    releaseEventListeners = () => {},
     table,
     crud,
     resources,
@@ -80,6 +82,7 @@ export const createLifecycleMethods = ({
             attempt(() => {
                 if (typeof table.destroy === 'function') table.destroy();
             });
+            attempt(() => releaseEventListeners());
         } finally {
             lifecycle.finishDestroy();
         }

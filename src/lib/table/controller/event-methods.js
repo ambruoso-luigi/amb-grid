@@ -8,19 +8,31 @@
  *
  * @param {object} context - Required method dependencies.
  * @param {object} context.table - Internal table engine instance.
+ * @param {object} context.lifecycle - Instance-local lifecycle coordinator.
+ * @param {Function} context.registerCleanup - Receives the internal listener cleanup.
  * @returns {object} Event methods for the flat controller API.
  * @private
  * @internal
  */
-export const createEventMethods = ({ table }) => {
+export const createEventMethods = ({ table, lifecycle, registerCleanup = () => {} }) => {
     const listeners = new Map();
+    registerCleanup(() => {
+        const errors = [];
+        listeners.forEach((registrations, eventName) => {
+            registrations.forEach(({ wrapped }) => {
+                try { table.off(eventName, wrapped); } catch (error) { errors.push(error); }
+            });
+        });
+        listeners.clear();
+        if (errors.length === 1) throw errors[0];
+        if (errors.length > 1) throw new AggregateError(errors, 'Event listener cleanup failed');
+    });
 
     return {
         /**
          * Subscribes an application callback to a public grid event.
          *
-         * The event name and callback are delegated unchanged to the underlying
-         * table engine. The subscription is tracked by AMB Grid so it can later be
+         * The callback is tracked by AMB Grid so it can later be
          * removed without affecting internal event bindings.
          *
          * Application code should use a captured `grid` reference instead of relying
@@ -31,11 +43,16 @@ export const createEventMethods = ({ table }) => {
          * @returns {void}
          */
         on(eventName, callback) {
-            table.on(eventName, callback);
+            if (lifecycle && !lifecycle.isUsable()) return;
+            const wrapped = lifecycle ? function (...args) {
+                if (!lifecycle.isUsable() && !(eventName === 'tableDestroyed' && lifecycle.isDestroying())) return;
+                return callback.apply(this, args);
+            } : callback;
+            table.on(eventName, wrapped);
 
             const eventListeners = listeners.get(eventName) || [];
 
-            eventListeners.push(callback);
+            eventListeners.push({ callback, wrapped });
             listeners.set(eventName, eventListeners);
         },
 
@@ -59,11 +76,11 @@ export const createEventMethods = ({ table }) => {
             if (!eventListeners || eventListeners.length === 0) return;
 
             if (typeof callback === 'function') {
-                const index = eventListeners.indexOf(callback);
+                const index = eventListeners.findIndex(listener => listener.callback === callback);
 
                 if (index === -1) return;
 
-                table.off(eventName, callback);
+                table.off(eventName, eventListeners[index].wrapped);
                 eventListeners.splice(index, 1);
 
                 if (eventListeners.length === 0) {
@@ -74,7 +91,7 @@ export const createEventMethods = ({ table }) => {
             }
 
             eventListeners.slice().forEach(listener => {
-                table.off(eventName, listener);
+                table.off(eventName, listener.wrapped);
             });
 
             listeners.delete(eventName);

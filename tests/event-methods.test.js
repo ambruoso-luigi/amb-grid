@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 
 import { createEventMethods } from '../src/lib/table/controller/event-methods.js';
+import { createLifecycleRuntime } from '../src/lib/table/lifecycle-runtime.js';
 
 const forbiddenMethodNames = [
     'getData',
@@ -73,6 +74,90 @@ const createTable = () => {
 };
 
 describe('AMB table controller event method group', () => {
+    test('rejects new registrations after lifecycle invalidation', () => {
+        const table = createTable();
+        const lifecycle = createLifecycleRuntime();
+        const methods = createEventMethods({ table, lifecycle });
+        lifecycle.beginDestroy();
+        expect(methods.on('dataLoaded', vi.fn())).toBeUndefined();
+        expect(table.on).not.toHaveBeenCalled();
+    });
+    test('tracks duplicate wrappers, preserves invocation and releases only owned listeners', () => {
+        const table = createTable();
+        const lifecycle = createLifecycleRuntime();
+        let release;
+        const methods = createEventMethods({ table, lifecycle, registerCleanup: cleanup => { release = cleanup; } });
+        const context = { identity: true };
+        const callback = vi.fn(function (...args) { expect(this).toBe(context); return args[0]; });
+        const direct = vi.fn();
+        const technical = vi.fn();
+        table.addTechnicalListener('dataLoaded', technical);
+        table.on('dataLoaded', direct);
+        methods.on('dataLoaded', callback);
+        methods.on('dataLoaded', callback);
+        const wrappers = table.listeners.get('dataLoaded').slice(2);
+        expect(wrappers[0]).not.toBe(callback);
+        expect(wrappers[0]).not.toBe(wrappers[1]);
+        expect(wrappers[0].call(context, 'value', 2)).toBe('value');
+        expect(callback).toHaveBeenCalledWith('value', 2);
+        methods.off('dataLoaded', callback);
+        expect(table.listeners.get('dataLoaded')).toEqual([technical, direct, wrappers[1]]);
+        lifecycle.beginDestroy();
+        expect(wrappers[1].call(context, 'obsolete')).toBeUndefined();
+        release();
+        expect(table.listeners.get('dataLoaded')).toEqual([technical, direct]);
+        methods.off('dataLoaded');
+    });
+
+    test('allows only the legitimate destruction event during cleanup and propagates callback errors', () => {
+        const table = createTable();
+        const lifecycle = createLifecycleRuntime();
+        let release;
+        const methods = createEventMethods({ table, lifecycle, registerCleanup: cleanup => { release = cleanup; } });
+        const destroyed = vi.fn();
+        const error = new Error('application failure');
+        methods.on('dataLoaded', () => { throw error; });
+        const wrapper = table.listeners.get('dataLoaded')[0];
+        expect(() => wrapper()).toThrow(error);
+        methods.on('tableDestroyed', destroyed);
+        lifecycle.beginDestroy();
+        table.emit('dataLoaded');
+        table.emit('tableDestroyed');
+        expect(destroyed).toHaveBeenCalledOnce();
+        release();
+        lifecycle.finishDestroy();
+        table.emit('tableDestroyed');
+        expect(destroyed).toHaveBeenCalledOnce();
+    });
+
+    test('does not execute callbacks retained by an event snapshot after destruction', () => {
+        const table = createTable();
+        const lifecycle = createLifecycleRuntime();
+        let release;
+        const methods = createEventMethods({ table, lifecycle, registerCleanup: cleanup => { release = cleanup; } });
+        const after = vi.fn();
+        methods.on('dataLoaded', () => { lifecycle.beginDestroy(); release(); lifecycle.finishDestroy(); });
+        methods.on('dataLoaded', after);
+        table.emit('dataLoaded');
+        expect(after).not.toHaveBeenCalled();
+    });
+    test('attempts all listener releases when one engine unsubscribe fails', () => {
+        const table = createTable();
+        const lifecycle = createLifecycleRuntime();
+        let release;
+        const methods = createEventMethods({ table, lifecycle, registerCleanup: cleanup => { release = cleanup; } });
+        methods.on('dataLoaded', vi.fn());
+        methods.on('rowAdded', vi.fn());
+        const error = new Error('unsubscribe failed');
+        table.off.mockImplementationOnce(() => { throw error; });
+        lifecycle.beginDestroy();
+        let thrown;
+        try { release(); } catch (caught) { thrown = caught; }
+        expect(thrown).toBe(error);
+        expect(table.off).toHaveBeenCalledTimes(2);
+        release();
+        expect(table.off).toHaveBeenCalledTimes(2);
+    });
     test('exposes exactly the flat event controller methods', () => {
         const methods = createEventMethods({
             table: {}

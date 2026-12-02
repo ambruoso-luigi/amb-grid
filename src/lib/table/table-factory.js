@@ -1121,7 +1121,8 @@ export function createTable(options = {}) {
         createCalculationPresentationRuntime(tableElement);
     const alertMethods = createAlertMethods({ table });
     const calculationMethods = createCalculationMethods({ table });
-    const eventMethods = createEventMethods({ table });
+    let releaseEventListeners = () => {};
+    const eventMethods = createEventMethods({ table, lifecycle, registerCleanup: cleanup => { releaseEventListeners = cleanup; } });
     const exportMethods = createExportMethods({ table });
     const groupingMethods = createGroupingMethods({ table });
     const layoutMethods = createLayoutMethods({ table });
@@ -1260,6 +1261,7 @@ export function createTable(options = {}) {
 
     const lifecycleMethods = createLifecycleMethods({
         lifecycle,
+        releaseEventListeners,
         table,
         crud,
         resources: lifecycleResources,

@@ -191,7 +191,8 @@ describe('AMB table controller method modularization', () => {
         const controllerMethodsSpreads = source.match(/\.\.\.controllerMethods/g) || [];
 
         expect(source).toContain("import { createEventMethods } from './controller/event-methods.js';");
-        expect(source).toContain('const eventMethods = createEventMethods({ table });');
+        expect(source).toContain('const eventMethods = createEventMethods({ table, lifecycle, registerCleanup: cleanup => { releaseEventListeners = cleanup; } });');
+        expect(source).toMatch(/createLifecycleMethods\(\{\s*lifecycle,\s*releaseEventListeners,/);
         expect(composition).not.toBeNull();
         expect(composition[1]).toContain('alertMethods');
         expect(composition[1]).toContain('eventMethods');
@@ -208,14 +209,14 @@ describe('AMB table controller method modularization', () => {
         expect(controllerModules).not.toContain('events-methods.js');
         expect(controllerModules).not.toContain('table-event-methods.js');
         expect(controllerModules).not.toContain('event-controller.js');
-        expect(eventSource).toMatch(/createEventMethods = \(\{ table \}\) => \{/);
+        expect(eventSource).toMatch(/createEventMethods = \(\{ table, lifecycle, registerCleanup = \(\) => \{\} \}\) => \{/);
         expect(eventSource).toMatch(/const listeners = new Map\(\);/);
-        expect(eventSource).toMatch(/on\(eventName,\s*callback\) \{[\s\S]*?table\.on\(eventName,\s*callback\);[\s\S]*?eventListeners\.push\(callback\);/);
+        expect(eventSource).toMatch(/on\(eventName,\s*callback\) \{[\s\S]*?table\.on\(eventName,\s*wrapped\);[\s\S]*?eventListeners\.push\(\{ callback, wrapped \}\);/);
         expect(eventSource).toMatch(/off\(eventName,\s*callback\) \{/);
         expect(eventImplementationSource).not.toContain('table.off(eventName);');
         expect(eventImplementationSource).not.toMatch(/table\.off\(eventName\)\s*[;\n]/);
-        expect(eventImplementationSource).toMatch(/table\.off\(eventName,\s*callback\);/);
-        expect(eventImplementationSource).toMatch(/table\.off\(eventName,\s*listener\);/);
+        expect(eventImplementationSource).toMatch(/table\.off\(eventName,\s*eventListeners\[index\]\.wrapped\);/);
+        expect(eventImplementationSource).toMatch(/table\.off\(eventName,\s*listener\.wrapped\);/);
         expect(eventImplementationSource).not.toContain('CrudHelper');
         expect(eventImplementationSource).not.toMatch(/(^|[^A-Za-z])crud\b/);
         expect(eventImplementationSource).not.toContain('searchController');

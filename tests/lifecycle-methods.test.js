@@ -4,6 +4,18 @@ import { createLifecycleMethods } from '../src/lib/table/controller/lifecycle-me
 import { createLifecycleRuntime } from '../src/lib/table/lifecycle-runtime.js';
 
 describe('AMB table controller lifecycle methods', () => {
+    test('releases listeners after an engine failure and preserves the error', () => {
+        const lifecycle = createLifecycleRuntime();
+        const error = new Error('engine failure');
+        const order = [];
+        const methods = createLifecycleMethods({ lifecycle, table: { destroy() { order.push('engine'); throw error; } }, crud: { destroy() {} }, resources: {}, getController: () => ({}), cellMessageBinder: { destroy() {} }, floatingMessage: { destroy() {} }, confirmDialog: { destroy() {} }, releaseEventListeners: () => order.push('listeners') });
+        let thrown;
+        try { methods.destroy(); } catch (caught) { thrown = caught; }
+        expect(thrown).toBe(error);
+        expect(order).toEqual(['engine', 'listeners']);
+        methods.destroy();
+        expect(order).toEqual(['engine', 'listeners']);
+    });
     test('destroys owned AMB resources before the internal table engine', () => {
         const order = [];
         const destroyResource = name => ({

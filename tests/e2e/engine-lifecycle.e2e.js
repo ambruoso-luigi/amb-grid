@@ -1,5 +1,67 @@
 import { expect, test } from '@playwright/test';
 
+test('destroying during a row click prevents later application callbacks', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('/');
+    await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div');
+        host.id = 'event-lifecycle-host';
+        document.body.appendChild(host);
+        const grid = AMB.table({ selector: host, toolbar: false, data: [{ id: 1, name: 'CLICK' }], columns: [{ title: 'Name', field: 'name' }] });
+        window.__lifecycleEventResult = { first: 0, later: 0, destroyed: 0 };
+        grid.on('rowClick', () => { window.__lifecycleEventResult.first++; grid.destroy(); });
+        grid.on('rowClick', () => { window.__lifecycleEventResult.later++; });
+        grid.on('tableDestroyed', () => { window.__lifecycleEventResult.destroyed++; });
+        await new Promise(resolve => grid.on('tableBuilt', resolve));
+    });
+    await page.locator('#event-lifecycle-host .tabulator-row').click();
+    expect(await page.evaluate(() => window.__lifecycleEventResult)).toEqual({ first: 1, later: 0, destroyed: 1 });
+    await expect(page.locator('#event-lifecycle-host')).toBeEmpty();
+    expect(errors).toEqual([]);
+});
+
+test('application listeners stop after destroy while the engine may still finish its load', async ({ page }) => {
+    const messages = [];
+    page.on('pageerror', error => messages.push(`pageerror: ${error.message}`));
+    page.on('console', message => { if (['error', 'warning'].includes(message.type())) messages.push(`${message.type()}: ${message.text()}`); });
+    await page.goto('/');
+    const state = await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div');
+        document.body.appendChild(host);
+        let started, resolveData;
+        const requestStarted = new Promise(resolve => { started = resolve; });
+        const response = new Promise(resolve => { resolveData = resolve; });
+        const columns = [{ title: 'Name', field: 'name' }];
+        const first = AMB.table({ selector: host, toolbar: false, ajaxURL: '/controlled', ajaxRequestFunc: () => { started(); return response; }, columns });
+        let appBuilt = 0, engineBuilt = 0, destroyed = 0, blocked = 0;
+        const callback = () => { appBuilt++; };
+        first.on('tableBuilt', callback);
+        first.on('tableBuilt', callback);
+        first.off('tableBuilt', callback);
+        first.table.on('tableBuilt', () => { engineBuilt++; });
+        first.on('tableDestroyed', () => { destroyed++; first.destroy(); });
+        await requestStarted;
+        first.destroy();
+        first.on('tableBuilt', () => { blocked++; });
+        const second = AMB.table({ selector: host, toolbar: false, data: [{ id: 2, name: 'SECOND' }], columns });
+        let secondBuilt = 0;
+        second.on('tableBuilt', () => { secondBuilt++; });
+        await new Promise(resolve => second.on('tableBuilt', resolve));
+        resolveData([{ id: 1, name: 'OLD' }]);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const result = { appBuilt, engineBuilt, destroyed, blocked, secondBuilt, text: host.textContent, rows: second.getRows().length };
+        second.destroy();
+        result.remaining = host.children.length;
+        host.remove();
+        return result;
+    });
+    expect(state).toEqual({ appBuilt: 0, engineBuilt: 1, destroyed: 1, blocked: 0, secondBuilt: 1, text: expect.stringContaining('SECOND'), rows: 1, remaining: 0 });
+    expect(messages).toEqual(['warning: Data Load Response Blocked - Table has been destroyed']);
+});
+
 test('pending replaceData cannot rebase a destroyed grid or affect its replacement', async ({ page }) => {
     const messages = [];
     page.on('pageerror', error => messages.push(`pageerror: ${error.message}`));
