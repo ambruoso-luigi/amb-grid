@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Reentrant alert after destroy</title></head>
+<body>
+<div id="grid"></div>
+<pre id="result">Running…</pre>
+<script type="module">
+import { AMB } from '/src/index.js';
+
+const host = document.querySelector('#grid');
+const columns = [{ title: 'Name', field: 'name' }];
+let started, rejectRequest, first, second;
+const requestStarted = new Promise(resolve => { started = resolve; });
+const request = new Promise((resolve, reject) => { rejectRequest = reject; });
+let callbackRan = false;
+
+first = AMB.table({
+    selector: host, toolbar: false, ajaxURL: '/controlled', columns,
+    ajaxRequestFunc: () => { started(); return request; },
+    dataLoaderErrorTimeout: 1,
+    dataLoaderError: () => {
+        callbackRan = true;
+        first.destroy();
+        second = AMB.table({ selector: host, toolbar: false, data: [{ name: 'SECOND' }], columns });
+        return 'STALE ERROR';
+    }
+});
+
+// Reproduce A03's proposed per-instance guard without changing the runtime.
+const manager = first.table.alertManager;
+if (!manager || typeof manager.alert !== 'function') throw new Error('AlertManager.alert unavailable');
+const original = manager.alert;
+manager.alert = function (...args) {
+    if (this.table.destroyed) return;
+    return original.apply(this, args);
+};
+
+window.reproduction = (async () => {
+    await requestStarted;
+    const oldBuilt = new Promise(resolve => first.table.on('tableBuilt', resolve));
+    const added = [];
+    const observer = new MutationObserver(records => {
+        for (const record of records) {
+            for (const node of record.addedNodes) {
+                if (node.nodeType === 1 && node.classList.contains('tabulator-alert')) {
+                    added.push({ text: node.textContent, connected: node.isConnected, destroyed: first.table.destroyed });
+                }
+            }
+        }
+    });
+    observer.observe(host, { childList: true, subtree: true });
+    rejectRequest(new Error('controlled failure'));
+    await oldBuilt;
+    await new Promise(resolve => second.on('tableBuilt', resolve));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    observer.disconnect();
+    const result = {
+        callbackRan, added, secondData: second.getData().map(row => row.name),
+        hostText: host.textContent, identity: first.table.element === host
+    };
+    second.destroy();
+    document.querySelector('#result').textContent = JSON.stringify(result, null, 2);
+    return result;
+})();
+</script>
+</body>
+</html>
