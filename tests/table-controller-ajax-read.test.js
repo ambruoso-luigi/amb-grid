@@ -13,6 +13,7 @@ vi.mock('tabulator-tables', () => ({
         constructor(selector, options) {
             this.selector = selector;
             this.element = typeof selector === 'string' ? document.querySelector(selector) : selector;
+            this.destroyed = false;
             this.options = options;
             this.alert = vi.fn();
             this.clearAlert = vi.fn();
@@ -94,6 +95,10 @@ vi.mock('tabulator-tables', () => ({
             this.blockRedraw = vi.fn(() => 'block-result');
             this.restoreRedraw = vi.fn(() => 'restore-result');
             tabulatorMock.instances.push(this);
+        }
+
+        destroy() {
+            this.destroyed = true;
         }
     }
 }));

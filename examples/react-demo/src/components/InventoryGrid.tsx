@@ -131,10 +131,6 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
   useEffect(() => {
     if (!gridElementRef.current) return;
 
-    let destroyGrid = () => {};
-    const initializeGrid = window.setTimeout(() => {
-    if (!gridElementRef.current) return;
-
     const supplierDialog = new AMB.LookupDialog();
     let editing: CommittedEdit | null = null;
     let dialogIntent: CommittedEdit | null = null;
@@ -258,7 +254,7 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
     };
     grid.on('tableBuilt', handleTableBuilt);
 
-    destroyGrid = () => {
+    return () => {
       isActive = false;
       engineEvents.forEach((eventName) => grid.off(eventName, refresh));
       grid.off('cellEdited', refreshEditedRow);
@@ -274,13 +270,6 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
       supplierDialog.destroy();
       gridRef.current = null;
       onReady(null);
-    };
-
-    }, 0);
-
-    return () => {
-      window.clearTimeout(initializeGrid);
-      destroyGrid();
     };
   }, [onConfirmDelete, onReady, onStateChange, request]);
 
