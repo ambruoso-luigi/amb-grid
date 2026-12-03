@@ -12,6 +12,7 @@ vi.mock('tabulator-tables', () => ({
     TabulatorFull: class TabulatorMock {
         constructor(selector, options) {
             this.selector = selector;
+            this.element = typeof selector === 'string' ? document.querySelector(selector) : selector;
             this.options = options;
             this.alert = vi.fn();
             this.clearAlert = vi.fn();
@@ -146,7 +147,8 @@ vi.mock('../src/lib/crud-helper.js', () => ({
 const { createTable } = await import('../src/lib/table/table-factory.js');
 
 class ElementMock {
-    constructor() {
+    constructor(ownerDocument) {
+        this.ownerDocument = ownerDocument;
         this.children = [];
         this.parentNode = null;
         this.className = '';
@@ -203,15 +205,16 @@ class ElementMock {
 
 const createDocumentHarness = () => {
     const originalDocument = globalThis.document;
-    const parent = new ElementMock();
-    const mount = new ElementMock();
+    const document = {
+        createElement: () => new ElementMock(document),
+        querySelector: () => mount
+    };
+    const parent = document.createElement('div');
+    const mount = document.createElement('div');
 
     parent.appendChild(mount);
 
-    globalThis.document = {
-        createElement: () => new ElementMock(),
-        querySelector: () => mount
-    };
+    globalThis.document = document;
     tabulatorMock.instances.length = 0;
     crudMock.instances.length = 0;
 
