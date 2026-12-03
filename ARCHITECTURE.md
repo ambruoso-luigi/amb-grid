@@ -292,7 +292,12 @@ A single collected exception is rethrown unchanged; multiple collected errors
 are reported in an `AggregateError`. Calling `destroy()` again does not retry
 failed cleanup. A failed destruction must not be treated as completed cleanup.
 
-The destroy path releases AMB-owned resources before destroying the internal table engine. This includes calculation and history runtimes, toolbar resources, column and lookup subscriptions, binders, search, feedback, messages, dialogs, CRUD bindings, and finally the table engine itself.
+The destroy path releases AMB-owned resources before destroying the internal
+table engine. This includes calculation and history runtimes, toolbar resources,
+column and lookup subscriptions, binders, search, feedback, messages, dialogs and
+CRUD bindings. Engine destruction follows, then any remaining tracked application
+event subscriptions are released. Each stage is attempted even if an earlier
+stage fails.
 
 `LifecycleSafeTabulator` is a private engine-compatibility adapter, verified
 against Tabulator 6.4.0. It guards the internal `_create()` against deferred

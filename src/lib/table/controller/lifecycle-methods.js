@@ -33,7 +33,8 @@ export const createLifecycleMethods = ({
      * coordination, toolbar, column and binder subscriptions, search,
      * feedback, cell messages, floating messages and dialogs. History
      * listeners and pending waits are released before CRUD event bindings are
-     * disconnected, and the internal table engine is destroyed last.
+     * disconnected. The internal table engine is then destroyed, followed by
+     * release of any remaining tracked application event subscriptions.
      *
      * The instance is invalidated before cleanup; repeated or reentrant calls
      * do no further work. Cleanup attempts all owned resources. A single error

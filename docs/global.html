@@ -1188,7 +1188,7 @@ select, change pages, or expand managed rows.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line237">line 237</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line268">line 268</a>
     </li></ul></dd>
     
 
@@ -4474,6 +4474,10 @@ identifier progression, and the active lifecycle remain available.
 Internal and rebase rejections propagate unchanged without automatic
 rollback. Direct `grid.table.clearData()` calls remain advanced engine
 access and can bypass CRUD synchronization.
+
+An invalidated controller returns false without delegating to the engine.
+A pending clear can reject if destruction prevents rebasing; rows already
+removed by the engine are not automatically restored.
 </div>
 
 
@@ -4517,7 +4521,7 @@ access and can bypass CRUD synchronization.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line211">line 211</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line241">line 241</a>
     </li></ul></dd>
     
 
@@ -7693,7 +7697,7 @@ which case the operation is rejected.
 
 
 <div class="description">
-    Releases the complete AMB Grid controller.Lifecycle cleanup destroys owned AMB Grid resources first: historycoordination, toolbar, column and binder subscriptions, search,feedback, cell messages, floating messages and dialogs. Historylisteners and pending waits are released before CRUD event bindings aredisconnected, and the internal table engine is destroyed last.The controller should not normally be reused after destruction.
+    Releases the complete AMB Grid controller.Lifecycle cleanup destroys owned AMB Grid resources first: historycoordination, toolbar, column and binder subscriptions, search,feedback, cell messages, floating messages and dialogs. Historylisteners and pending waits are released before CRUD event bindings aredisconnected. The internal table engine is then destroyed, followed byrelease of any remaining tracked application event subscriptions.The instance is invalidated before cleanup; repeated or reentrant callsdo no further work. Cleanup attempts all owned resources. A single erroris rethrown unchanged, or multiple errors are collected in AggregateError.The controller remains terminal even after failure; destruction is notretried automatically and the controller must not be reused.Successful destruction permits a new grid on the same application-ownedhost. During tableDestroyed the engine still refers to that host; aftersuccessful engine cleanup, table.element may refer to a detached element.This does not cancel HTTP requests or all internal engine work.
 </div>
 
 
@@ -7737,7 +7741,7 @@ which case the operation is rejected.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_lifecycle-methods.js.html">lib/table/controller/lifecycle-methods.js</a>, <a href="lib_table_controller_lifecycle-methods.js.html#line38">line 38</a>
+        <a href="lib_table_controller_lifecycle-methods.js.html">lib/table/controller/lifecycle-methods.js</a>, <a href="lib_table_controller_lifecycle-methods.js.html#line52">line 52</a>
     </li></ul></dd>
     
 
@@ -8733,7 +8737,7 @@ CRUD state.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line75">line 75</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line88">line 88</a>
     </li></ul></dd>
     
 
@@ -13989,7 +13993,7 @@ be treated as read-only because direct changes may bypass CRUD tracking.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line93">line 93</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line106">line 106</a>
     </li></ul></dd>
     
 
@@ -14167,7 +14171,7 @@ search, pagination, selection, or AMB Grid CRUD state.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line110">line 110</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line123">line 123</a>
     </li></ul></dd>
     
 
@@ -24851,6 +24855,10 @@ resources remain active. Automatic runtime column generation is excluded
 because it can bypass the managed AMB Grid column pipeline. Runtime and
 rebase rejections propagate without rollback; after a rebase error the
 runtime dataset may already contain the imported rows.
+
+An invalidated controller returns false without starting an import.
+An accepted pending import may reject if destruction prevents its rebase;
+application callbacks and external requests need application cancellation.
 </div>
 
 
@@ -24989,7 +24997,7 @@ runtime dataset may already contain the imported rows.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line175">line 175</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line200">line 200</a>
     </li></ul></dd>
     
 
@@ -29806,6 +29814,7 @@ for the event are removed.
 
 Internal AMB Grid bindings and listeners registered through advanced direct
 engine access are preserved.
+Destruction also releases registrations tracked by this public API.
 </div>
 
 
@@ -29941,7 +29950,7 @@ engine access are preserved.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_event-methods.js.html">lib/table/controller/event-methods.js</a>, <a href="lib_table_controller_event-methods.js.html#line56">line 56</a>
+        <a href="lib_table_controller_event-methods.js.html">lib/table/controller/event-methods.js</a>, <a href="lib_table_controller_event-methods.js.html#line81">line 81</a>
     </li></ul></dd>
     
 
@@ -30187,9 +30196,15 @@ engine access are preserved.
 <div class="description">
     Subscribes an application callback to a public grid event.
 
-The event name and callback are delegated unchanged to the underlying
-table engine. The subscription is tracked by AMB Grid so it can later be
+The callback is tracked by AMB Grid so it can later be
 removed without affecting internal event bindings.
+
+No registrations are accepted after controller invalidation. Existing
+callbacks stop receiving normal events during destruction, including
+cellEditCancelled from internal editor cleanup. tableDestroyed is the
+concluding exception while destruction is in progress. These rules
+do not describe the separate onCrud channel or direct engine listeners.
+Pair subscriptions here with off(), not table.off().
 
 Application code should use a captured `grid` reference instead of relying
 on the callback `this` value.
@@ -30308,7 +30323,7 @@ on the callback `this` value.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_event-methods.js.html">lib/table/controller/event-methods.js</a>, <a href="lib_table_controller_event-methods.js.html#line33">line 33</a>
+        <a href="lib_table_controller_event-methods.js.html">lib/table/controller/event-methods.js</a>, <a href="lib_table_controller_event-methods.js.html#line52">line 52</a>
     </li></ul></dd>
     
 
@@ -32393,6 +32408,10 @@ active.
 A rejected internal operation leaves the previous tracking unchanged and
 rejects with the same error. On success, the resolved value is preserved
 after every row has a clean CRUD state.
+
+After controller invalidation, returns false without engine delegation.
+A pending operation may reject if destruction prevents its CRUD rebase.
+Already delegated work is not rolled back and HTTP requests are not aborted.
 </div>
 
 
@@ -32497,7 +32516,7 @@ after every row has a clean CRUD state.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line151">line 151</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line172">line 172</a>
     </li></ul></dd>
     
 
@@ -34046,7 +34065,7 @@ as read-only. Direct mutations may bypass AMB Grid CRUD tracking.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line320">line 320</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line351">line 351</a>
     </li></ul></dd>
     
 
@@ -35397,6 +35416,10 @@ subscriptions remain active.
 A rejected internal operation leaves the previous tracking unchanged and
 rejects with the same error. On success, the resolved value is preserved
 after every row has a clean CRUD state.
+
+After controller invalidation, returns false without engine delegation.
+A pending operation may reject if destruction prevents its CRUD rebase.
+Already delegated work is not rolled back and HTTP requests are not aborted.
 </div>
 
 
@@ -35501,7 +35524,7 @@ after every row has a clean CRUD state.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line130">line 130</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line147">line 147</a>
     </li></ul></dd>
     
 
@@ -42956,7 +42979,7 @@ advanced engine access.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line274">line 274</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line305">line 305</a>
     </li></ul></dd>
     
 
@@ -43130,7 +43153,7 @@ access and can bypass the AMB CRUD lifecycle.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line300">line 300</a>
+        <a href="lib_table_controller_data-methods.js.html">lib/table/controller/data-methods.js</a>, <a href="lib_table_controller_data-methods.js.html#line331">line 331</a>
     </li></ul></dd>
     
 
@@ -45038,7 +45061,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line902">line 902</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line903">line 903</a>
     </li></ul></dd>
     
 
@@ -45230,7 +45253,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line790">line 790</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line791">line 791</a>
     </li></ul></dd>
     
 
@@ -45422,7 +45445,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line805">line 805</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line806">line 806</a>
     </li></ul></dd>
     
 
@@ -45645,7 +45668,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line797">line 797</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line798">line 798</a>
     </li></ul></dd>
     
 
@@ -45872,7 +45895,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line901">line 901</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line902">line 902</a>
     </li></ul></dd>
     
 
@@ -46006,7 +46029,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line900">line 900</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line901">line 901</a>
     </li></ul></dd>
     
 
@@ -46230,7 +46253,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line893">line 893</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line894">line 894</a>
     </li></ul></dd>
     
 
@@ -46368,7 +46391,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line837">line 837</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line838">line 838</a>
     </li></ul></dd>
     
 
@@ -46530,7 +46553,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line310">line 310</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line311">line 311</a>
     </li></ul></dd>
     
 
@@ -46779,7 +46802,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line317">line 317</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line318">line 318</a>
     </li></ul></dd>
     
 
@@ -47065,7 +47088,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line812">line 812</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line813">line 813</a>
     </li></ul></dd>
     
 
@@ -47289,7 +47312,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line451">line 451</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line452">line 452</a>
     </li></ul></dd>
     
 
@@ -47514,7 +47537,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line380">line 380</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line381">line 381</a>
     </li></ul></dd>
     
 
@@ -47737,7 +47760,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line432">line 432</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line433">line 433</a>
     </li></ul></dd>
     
 
@@ -47843,7 +47866,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line287">line 287</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line288">line 288</a>
     </li></ul></dd>
     
 
@@ -47945,7 +47968,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line375">line 375</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line376">line 376</a>
     </li></ul></dd>
     
 
@@ -48114,7 +48137,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line345">line 345</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line346">line 346</a>
     </li></ul></dd>
     
 
@@ -48216,7 +48239,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line250">line 250</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line251">line 251</a>
     </li></ul></dd>
     
 
@@ -48379,7 +48402,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line224">line 224</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line225">line 225</a>
     </li></ul></dd>
     
 
@@ -48550,7 +48573,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line203">line 203</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line204">line 204</a>
     </li></ul></dd>
     
 
@@ -48717,7 +48740,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line361">line 361</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line362">line 362</a>
     </li></ul></dd>
     
 
@@ -48825,7 +48848,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line262">line 262</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line263">line 263</a>
     </li></ul></dd>
     
 
@@ -48988,7 +49011,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line230">line 230</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line231">line 231</a>
     </li></ul></dd>
     
 
@@ -49151,7 +49174,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line339">line 339</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line340">line 340</a>
     </li></ul></dd>
     
 
@@ -49253,7 +49276,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line356">line 356</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line357">line 357</a>
     </li></ul></dd>
     
 
@@ -49416,7 +49439,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line325">line 325</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line326">line 326</a>
     </li></ul></dd>
     
 
@@ -49518,7 +49541,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line271">line 271</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line272">line 272</a>
     </li></ul></dd>
     
 
@@ -49623,7 +49646,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line276">line 276</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line277">line 277</a>
     </li></ul></dd>
     
 
@@ -49820,7 +49843,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line367">line 367</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line368">line 368</a>
     </li></ul></dd>
     
 
@@ -50017,7 +50040,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line243">line 243</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line244">line 244</a>
     </li></ul></dd>
     
 
@@ -50191,7 +50214,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line236">line 236</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line237">line 237</a>
     </li></ul></dd>
     
 
@@ -50365,7 +50388,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line255">line 255</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line256">line 256</a>
     </li></ul></dd>
     
 
@@ -50471,7 +50494,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line413">line 413</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line414">line 414</a>
     </li></ul></dd>
     
 
@@ -50573,7 +50596,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line351">line 351</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line352">line 352</a>
     </li></ul></dd>
     
 
@@ -50724,7 +50747,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line418">line 418</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line419">line 419</a>
     </li></ul></dd>
     
 
@@ -50960,7 +50983,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line424">line 424</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line425">line 425</a>
     </li></ul></dd>
     
 
@@ -51123,7 +51146,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line407">line 407</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line408">line 408</a>
     </li></ul></dd>
     
 
@@ -51359,7 +51382,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line331">line 331</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line332">line 332</a>
     </li></ul></dd>
     
 
@@ -51510,7 +51533,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line298">line 298</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line299">line 299</a>
     </li></ul></dd>
     
 
@@ -51661,7 +51684,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line281">line 281</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line282">line 282</a>
     </li></ul></dd>
     
 
@@ -51812,7 +51835,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line292">line 292</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line293">line 293</a>
     </li></ul></dd>
     
 
@@ -51963,7 +51986,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line304">line 304</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line305">line 305</a>
     </li></ul></dd>
     
 
@@ -52114,7 +52137,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line388">line 388</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line389">line 389</a>
     </li></ul></dd>
     
 
@@ -52268,7 +52291,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line394">line 394</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line395">line 395</a>
     </li></ul></dd>
     
 
@@ -52445,7 +52468,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line400">line 400</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line401">line 401</a>
     </li></ul></dd>
     
 
@@ -52599,7 +52622,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line842">line 842</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line843">line 843</a>
     </li></ul></dd>
     
 
@@ -52730,7 +52753,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line866">line 866</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line867">line 867</a>
     </li></ul></dd>
     
 
@@ -53201,7 +53224,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line852">line 852</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line853">line 853</a>
     </li></ul></dd>
     
 
@@ -53459,7 +53482,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line873">line 873</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line874">line 874</a>
     </li></ul></dd>
     
 
@@ -53702,7 +53725,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line884">line 884</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line885">line 885</a>
     </li></ul></dd>
     
 
@@ -53780,7 +53803,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line867">line 867</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line868">line 868</a>
     </li></ul></dd>
     
 
@@ -53851,7 +53874,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line892">line 892</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line893">line 893</a>
     </li></ul></dd>
     
 
@@ -57798,7 +57821,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line267">line 267</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line268">line 268</a>
     </li></ul></dd>
     
 
@@ -58048,7 +58071,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line727">line 727</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line728">line 728</a>
     </li></ul></dd>
     
 
@@ -58260,7 +58283,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line735">line 735</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line736">line 736</a>
     </li></ul></dd>
     
 
@@ -58452,7 +58475,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line742">line 742</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line743">line 743</a>
     </li></ul></dd>
     
 
@@ -58664,7 +58687,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line749">line 749</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line750">line 750</a>
     </li></ul></dd>
     
 
@@ -59084,7 +59107,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line756">line 756</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line757">line 757</a>
     </li></ul></dd>
     
 
@@ -59222,7 +59245,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line776">line 776</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line777">line 777</a>
     </li></ul></dd>
     
 
@@ -59506,7 +59529,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line781">line 781</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line782">line 782</a>
     </li></ul></dd>
     
 
@@ -59721,7 +59744,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line769">line 769</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line770">line 770</a>
     </li></ul></dd>
     
 
@@ -65870,7 +65893,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line460">line 460</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line461">line 461</a>
     </li></ul></dd>
     
 
@@ -66008,7 +66031,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line832">line 832</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line833">line 833</a>
     </li></ul></dd>
     
 
@@ -66845,7 +66868,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line907">line 907</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line908">line 908</a>
     </li></ul></dd>
     
 
@@ -66920,7 +66943,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line848">line 848</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line849">line 849</a>
     </li></ul></dd>
     
 
@@ -67270,7 +67293,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line821">line 821</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line822">line 822</a>
     </li></ul></dd>
     
 
@@ -67347,7 +67370,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line441">line 441</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line442">line 442</a>
     </li></ul></dd>
     
 
@@ -67523,7 +67546,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line445">line 445</a>
+        <a href="lib_table_table-factory.js.html">lib/table/table-factory.js</a>, <a href="lib_table_table-factory.js.html#line446">line 446</a>
     </li></ul></dd>
     
 

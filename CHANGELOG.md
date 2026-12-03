@@ -4,6 +4,15 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Made grid destruction idempotent and reentrant, with instance invalidation
+  before best-effort cleanup and explicit propagation of cleanup errors.
+- Protected obsolete asynchronous controller operations and callbacks, and
+  isolated reproduced late engine DOM writes from replacement grids.
+- Aligned application event forwarding and subscription cleanup with the grid
+  lifecycle, preserving the concluding `tableDestroyed` notification.
+- Removed the React demo's compensating creation timer; each effect directly
+  creates and cleans up its own grid instance, including under StrictMode.
+
 - Added optional per-column `largeTextPreviews.maxLength` for Floating Messages,
   preserving full text by default and leaving cell previews and dialog values unchanged.
 - Added Large Text readonly consultation with `readOnly` and `closeText`,

@@ -33,18 +33,27 @@
  *
  * @param {object} table - Internal table engine.
  * @param {object} crud - AMB Grid CRUD helper.
+ * @param {object} lifecycle - Instance-local lifecycle coordinator.
  * @param {string} methodName - Internal data operation method name.
  * @param {Array.&lt;*>} args - Arguments forwarded without transformation.
  * @returns {*|false} Delegated result, a Promise preserving its resolved value, or `false`.
  * @private
  * @internal
+ * An invalidated instance returns false before delegation. A pending successful
+ * engine operation rejects before rebase if invalidated; this does not cancel
+ * or undo work already delegated to the engine.
  */
-const dataOperationAndRebase = (table, crud, methodName, args) => {
+const dataOperationAndRebase = (table, crud, lifecycle, methodName, args) => {
+    const usable = () => (!lifecycle || lifecycle.isUsable()) &amp;&amp; crud?.isDestroyed !== true;
+    const ensureUsable = () => {
+        if (!usable()) throw new Error('Cannot rebase a destroyed CrudHelper');
+    };
     if (
         !table
         || typeof table[methodName] !== 'function'
         || !crud
         || typeof crud.rebaseCurrentData !== 'function'
+        || !usable()
     ) {
         return false;
     }
@@ -52,6 +61,7 @@ const dataOperationAndRebase = (table, crud, methodName, args) => {
     const operation = table[methodName](...args);
 
     if (!operation || typeof operation.then !== 'function') {
+        ensureUsable();
         const rebase = crud.rebaseCurrentData();
 
         if (rebase &amp;&amp; typeof rebase.then === 'function') {
@@ -62,6 +72,7 @@ const dataOperationAndRebase = (table, crud, methodName, args) => {
     }
 
     return operation.then(result => {
+        ensureUsable();
         const rebase = crud.rebaseCurrentData();
 
         if (rebase &amp;&amp; typeof rebase.then === 'function') {
@@ -78,6 +89,7 @@ const dataOperationAndRebase = (table, crud, methodName, args) => {
  * @param {object} context - Required method dependencies.
  * @param {object} context.table - Grid table instance.
  * @param {object} context.crud - AMB Grid CRUD helper.
+ * @param {object} context.lifecycle - Instance-local lifecycle coordinator.
  * @param {boolean} [context.autoColumnsEnabled=false] - Whether runtime automatic columns are enabled.
  * @returns {object} Data methods for the flat controller API.
  * @private
@@ -86,6 +98,7 @@ const dataOperationAndRebase = (table, crud, methodName, args) => {
 export const createDataMethods = ({
     table,
     crud,
+    lifecycle,
     autoColumnsEnabled = false
 }) => ({
     /**
@@ -153,11 +166,15 @@ export const createDataMethods = ({
      * rejects with the same error. On success, the resolved value is preserved
      * after every row has a clean CRUD state.
      *
+     * After controller invalidation, returns false without engine delegation.
+     * A pending operation may reject if destruction prevents its CRUD rebase.
+     * Already delegated work is not rolled back and HTTP requests are not aborted.
+     *
      * @param {...*} args - Data-loading arguments forwarded without transformation.
      * @returns {Promise&lt;*>|*|false} Replacement result, or `false` when unavailable.
      */
     setData(...args) {
-        return dataOperationAndRebase(table, crud, 'setData', args);
+        return dataOperationAndRebase(table, crud, lifecycle, 'setData', args);
     },
 
     /**
@@ -174,11 +191,15 @@ export const createDataMethods = ({
      * rejects with the same error. On success, the resolved value is preserved
      * after every row has a clean CRUD state.
      *
+     * After controller invalidation, returns false without engine delegation.
+     * A pending operation may reject if destruction prevents its CRUD rebase.
+     * Already delegated work is not rolled back and HTTP requests are not aborted.
+     *
      * @param {...*} args - Data-replacement arguments forwarded without transformation.
      * @returns {Promise&lt;*>|*|false} Replacement result, or `false` when unavailable.
      */
     replaceData(...args) {
-        return dataOperationAndRebase(table, crud, 'replaceData', args);
+        return dataOperationAndRebase(table, crud, lifecycle, 'replaceData', args);
     },
 
     /**
@@ -195,6 +216,10 @@ export const createDataMethods = ({
      * because it can bypass the managed AMB Grid column pipeline. Runtime and
      * rebase rejections propagate without rollback; after a rebase error the
      * runtime dataset may already contain the imported rows.
+     *
+     * An invalidated controller returns false without starting an import.
+     * An accepted pending import may reject if destruction prevents its rebase;
+     * application callbacks and external requests need application cancellation.
      *
      * @param {*} format - Supported importer name or custom importer.
      * @param {*} accept - Supported file-picker accept value.
@@ -213,6 +238,7 @@ export const createDataMethods = ({
         const result = dataOperationAndRebase(
             table,
             crud,
+            lifecycle,
             'import',
             [format, accept, reader]
         );
@@ -235,12 +261,17 @@ export const createDataMethods = ({
      * rollback. Direct `grid.table.clearData()` calls remain advanced engine
      * access and can bypass CRUD synchronization.
      *
+     * An invalidated controller returns false without delegating to the engine.
+     * A pending clear can reject if destruction prevents rebasing; rows already
+     * removed by the engine are not automatically restored.
+     *
      * @returns {Promise&lt;*>|false} Preserved internal result after rebase, or `false`.
      */
     clearData() {
         return dataOperationAndRebase(
             table,
             crud,
+            lifecycle,
             'clearData',
             []
         );

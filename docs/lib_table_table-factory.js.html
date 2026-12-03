@@ -27,7 +27,8 @@
     
     <section>
         <article>
-            <pre class="prettyprint source linenums"><code>import { TabulatorFull as Tabulator } from 'tabulator-tables';
+            <pre class="prettyprint source linenums"><code>import { LifecycleSafeTabulator as Tabulator } from './engine-lifecycle.js';
+import { createLifecycleRuntime } from './lifecycle-runtime.js';
 import { CrudHelper } from '../crud-helper.js';
 import { largeTextLifecycleResources } from '../editors/large-text-editor.js';
 import { createImagePreviewRuntime, hasImagePreviewFormatter } from '../image-preview-runtime.js';
@@ -979,6 +980,23 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * methods exposed directly on the controller.
  * `grid.on(...)` and `grid.off(...)` manage public engine events, while
  * `grid.onCrud(...)` and `grid.offCrud(...)` manage AMB CRUD lifecycle events.
+ * Registrations through `grid.on` stop after invalidation; normal application
+ * events are not forwarded during destroy, except tableDestroyed while cleanup
+ * is in progress. Use grid.off to remove grid.on subscriptions. The separate
+ * CRUD event channel and direct engine listeners have their own boundaries.
+ *
+ * Function-valued ajaxResponse callbacks preserve this, arguments, results and
+ * exceptions while usable. After invalidation they are skipped and the raw
+ * response is returned; this does not abort HTTP or stop all engine completion.
+ *
+ * The controller owns its lifecycle; do not reuse it after destroy. Advanced
+ * grid.table and grid.crud calls can bypass controller guards. Keep your own
+ * host reference: grid.table.element is the original container while active
+ * and during tableDestroyed, but may be detached after successful destruction.
+ * An internal compatibility adapter blocks deferred engine construction after
+ * destroy and retires the old element reference only after successful engine
+ * cleanup. This isolates late DOM writes from a replacement grid; it does not
+ * cancel all engine work or repair cleanup interrupted by an engine exception.
  *
  * AMB Grid provides the CRUD application layer, column validation, rollback
  * handling, lookup behavior, initial lookup description metadata for loaded
@@ -1033,6 +1051,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @alias AMB.table
  */
 export function createTable(options = {}) {
+    const lifecycle = createLifecycleRuntime();
     if (Object.prototype.hasOwnProperty.call(options, 'deleteColumn')) {
         throw new TypeError(
             'AMB.table: `deleteColumn` was renamed to `rowActionColumn`.'
@@ -1059,6 +1078,13 @@ export function createTable(options = {}) {
         ...messages
     };
     const normalizedOptions = normalizePaginationOptions(tabulatorOptions);
+    if (typeof normalizedOptions.ajaxResponse === 'function') {
+        const ajaxResponse = normalizedOptions.ajaxResponse;
+        normalizedOptions.ajaxResponse = function (...args) {
+            if (!lifecycle.isUsable()) return args[2];
+            return ajaxResponse.apply(this, args);
+        };
+    }
     const normalizedKeyboardNavigation = normalizeKeyboardNavigationOptions(keyboardNavigation);
     const normalizedCellEditing = normalizeCellEditingOptions(cellEditing);
     if (cellEditing !== undefined || normalizedOptions.editTriggerEvent === undefined) {
@@ -1148,7 +1174,8 @@ export function createTable(options = {}) {
         createCalculationPresentationRuntime(tableElement);
     const alertMethods = createAlertMethods({ table });
     const calculationMethods = createCalculationMethods({ table });
-    const eventMethods = createEventMethods({ table });
+    let releaseEventListeners = () => {};
+    const eventMethods = createEventMethods({ table, lifecycle, registerCleanup: cleanup => { releaseEventListeners = cleanup; } });
     const exportMethods = createExportMethods({ table });
     const groupingMethods = createGroupingMethods({ table });
     const layoutMethods = createLayoutMethods({ table });
@@ -1189,6 +1216,7 @@ export function createTable(options = {}) {
     const dataMethods = createDataMethods({
         table,
         crud,
+        lifecycle,
         autoColumnsEnabled: normalizedOptions.autoColumns === true
     });
     const crudMethods = createCrudMethods({ crud });
@@ -1285,6 +1313,8 @@ export function createTable(options = {}) {
     }
 
     const lifecycleMethods = createLifecycleMethods({
+        lifecycle,
+        releaseEventListeners,
         table,
         crud,
         resources: lifecycleResources,

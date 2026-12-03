@@ -1,2 +1,0 @@
-﻿import { defineConfig, devices } from '@playwright/test';
-export default defineConfig({testDir: '.',testMatch: 'amb-grid-36b02-recovered.e2e.js',reporter: [['list']],use:{baseURL:'http://127.0.0.1:5173',...devices['Desktop Chrome'],channel:'chrome'},webServer:{command:'node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort',cwd:'..',url:'http://127.0.0.1:5173/',timeout:120000}});

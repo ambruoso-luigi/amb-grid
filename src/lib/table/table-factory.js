@@ -964,6 +964,10 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * grid.table and grid.crud calls can bypass controller guards. Keep your own
  * host reference: grid.table.element is the original container while active
  * and during tableDestroyed, but may be detached after successful destruction.
+ * An internal compatibility adapter blocks deferred engine construction after
+ * destroy and retires the old element reference only after successful engine
+ * cleanup. This isolates late DOM writes from a replacement grid; it does not
+ * cancel all engine work or repair cleanup interrupted by an engine exception.
  *
  * AMB Grid provides the CRUD application layer, column validation, rollback
  * handling, lookup behavior, initial lookup description metadata for loaded
