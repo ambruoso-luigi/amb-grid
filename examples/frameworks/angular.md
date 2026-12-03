@@ -66,6 +66,12 @@ Load the package stylesheet once in the application's global `styles.css`:
 `AfterViewInit` guarantees that the container is available. `OnDestroy`
 releases the AMB Grid controller when Angular removes the component.
 
+The component owns the controller and clears its reference after destruction.
+Subscribe to `tableBuilt` when work requires completed engine construction.
+Release application subscriptions, timers and requests in the component's
+cleanup; the grid's lifecycle does not replace these responsibilities. See the
+[shared lifecycle contract](../../ARCHITECTURE.md#resource-lifecycle).
+
 ## Responsibilities
 
 Angular owns the component and its container. AMB Grid owns the table DOM

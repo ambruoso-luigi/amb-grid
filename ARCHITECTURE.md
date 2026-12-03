@@ -223,7 +223,17 @@ AMB Grid separates application event subscriptions from its own internal runtime
 
 `grid.on(...)` and `grid.off(...)` manage application listeners for public grid events while AMB Grid tracks those listeners separately from the bindings it uses internally for lifecycle, lookup, validation, and other coordination. Removing an application listener through the public controller therefore does not dismantle AMB-owned event wiring.
 
+Events are forwarded normally while the instance is usable. Once invalidated,
+`grid.on()` accepts no new registrations and existing wrappers stop forwarding
+normal application events. `tableDestroyed` is the concluding exception while
+destruction is in progress. Internal editor cancellation still happens during
+cleanup, but its `cellEditCancelled` event is not forwarded through `grid.on()`.
+Remove subscriptions made with `grid.on()` through `grid.off()`; destruction
+also releases the tracked application subscriptions. Direct `grid.table`
+listeners are separate and do not receive these controller-level guarantees.
+
 CRUD lifecycle events form a separate channel exposed through `grid.onCrud(...)` and `grid.offCrud(...)`. This keeps application observers of AMB CRUD state distinct from generic grid runtime events.
+The forwarding rules above describe `on`/`off`, not the separate CRUD channel.
 
 Direct event management through `grid.table` remains advanced engine access and should not be used as a substitute for the public event APIs when AMB Grid already exposes the required event boundary.
 
@@ -251,6 +261,14 @@ AMB.table(...)
 
 Framework integrations follow the same model rather than introducing framework-specific grid ownership. React creates the grid after mount and destroys it during effect cleanup; Vue maps creation and destruction to its mount/unmount lifecycle; Angular creates the grid after the view exists and destroys it from the component lifecycle.
 
+Each setup owns its specific controller and cleans up that same instance.
+React can create it directly in an effect with StrictMode enabled; no creation
+timer is needed. Controller availability does not imply that the engine has
+finished building: subscribe to `tableBuilt` when work requires readiness.
+Applications still cancel their requests, reject stale results and release
+their own listeners, subscriptions and timers. Keep an application reference to
+the host rather than recovering it from a destroyed controller.
+
 The Angular portfolio demo keeps 14 fixed holdings in application data. Angular
 creates the AMB table in `ngAfterViewInit()` and releases its dialog, timer,
 visibility listener, and grid in `ngOnDestroy()`. AMB Grid owns the table DOM and
@@ -266,7 +284,51 @@ in the page.
 
 Resources created for one AMB Grid instance are released through that instance's `grid.destroy()`.
 
+An instance-local lifecycle coordinator invalidates the controller before any
+cleanup. Only the first call performs destruction, including reentrant calls;
+the instance reaches a terminal state even if cleanup fails. Cleanup is
+best-effort: later owned resources are still attempted after an earlier error.
+A single collected exception is rethrown unchanged; multiple collected errors
+are reported in an `AggregateError`. Calling `destroy()` again does not retry
+failed cleanup. A failed destruction must not be treated as completed cleanup.
+
 The destroy path releases AMB-owned resources before destroying the internal table engine. This includes calculation and history runtimes, toolbar resources, column and lookup subscriptions, binders, search, feedback, messages, dialogs, CRUD bindings, and finally the table engine itself.
+
+`LifecycleSafeTabulator` is a private engine-compatibility adapter, verified
+against Tabulator 6.4.0. It guards the internal `_create()` against deferred
+construction after destruction. After `super.destroy()` returns successfully,
+it retires the old engine's `element` reference to a private detached element,
+isolating reproduced late alert writes from a replacement grid. It preserves
+the original reference throughout engine cleanup and `tableDestroyed`, and
+does not replace it if engine destruction throws. Thus advanced
+`grid.table.element` access may see a detached element after successful destroy;
+the application retains ownership of the original host. Review `_create`,
+`destroyed`, `element` and the engine destruction behavior on dependency upgrades.
+Remove the corresponding adapter protections when upstream fixes make them
+unnecessary. Neither the engine nor `grid.crud` is a substitute for the primary
+controller API or automatically covered by all its guards.
+
+For `setData()`, `replaceData()`, `clearData()` and `import()`, an invalidated
+controller returns `false` without delegating a new operation. These methods
+also return `false` when their required engine/CRUD support is unavailable;
+`import()` additionally rejects unsupported automatic column generation by
+returning `false`. Accepted operations preserve the engine result after a
+successful CRUD rebase. Original failures propagate unchanged. If a pending
+operation finishes after invalidation, it can reject because rebasing a
+destroyed CrudHelper is forbidden. No rollback is promised for work already
+delegated to the engine, including a dataset already replaced before rebase.
+
+Function-valued `ajaxResponse` configurations are wrapped per instance. While
+usable, their `this`, arguments, result and exceptions are preserved. After
+invalidation the application callback is skipped and the raw response argument
+is returned. Non-function configurations remain unchanged. This guard neither
+cancels HTTP requests nor stops engine processing already in progress.
+
+These boundaries do not suppress every late direct engine event, warning or
+request error, stop all internal completions, repair interrupted engine cleanup,
+or guarantee freedom from every memory leak. Applications must still invalidate
+their own asynchronous work. A successfully destroyed grid can be replaced on
+the same host; its controller must not be reused.
 
 The table factory initially creates image runtimes when canonical application
 column definitions contain an image formatter, including within nested groups.
@@ -302,7 +364,7 @@ grid.destroy()
 release owned resources and destroy the engine
 ```
 
-A controller should not normally be reused after destruction.
+A destroyed controller must not be reused.
 
 ### Dependency direction
 

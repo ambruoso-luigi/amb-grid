@@ -52,6 +52,12 @@ onBeforeUnmount(() => {
 `onMounted` creates the controller after the container exists, while
 `onBeforeUnmount` destroys it before Vue removes the component.
 
+The component owns that controller and clears its reference after destruction;
+a subsequent mount creates a new instance. Use `tableBuilt` if application work
+requires completed engine construction. The application remains responsible for
+cancelling its own requests and ignoring results belonging to an unmounted
+component. See the [shared lifecycle contract](../../ARCHITECTURE.md#resource-lifecycle).
+
 ## Responsibilities
 
 Vue owns the container. AMB Grid owns the table DOM inside it, so the template

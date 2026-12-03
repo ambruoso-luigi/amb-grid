@@ -1327,10 +1327,24 @@ const grid = AMB.table({ selector: '#people', data, columns });
 grid.destroy();
 ```
 
+Destruction is idempotent and safe to call again from a destruction callback:
+the instance is invalidated before cleanup starts, and cleanup runs once.
+AMB Grid releases the resources owned by that instance and prevents obsolete
+controller callbacks and dataset operations from continuing through the guarded
+public paths. Do not reuse a destroyed controller. After successful destruction,
+create a new grid on the same application-owned container if needed.
+
+Applications remain responsible for their own asynchronous work, including
+aborting HTTP requests and ignoring stale responses. `destroy()` does not cancel
+requests or stop every internal engine completion. See the
+[lifecycle contract](ARCHITECTURE.md#resource-lifecycle) for error handling and
+the limits of these protections.
+
 The controller returned by `AMB.table(...)` is the primary public API. Use
-`grid.table` only for advanced engine access not yet covered by AMB Grid.
-Direct engine calls can bypass AMB Grid lifecycle, validation, state tracking,
-events, or UI coordination.
+`grid.table` and `grid.crud` only for advanced access not yet covered by AMB Grid.
+Direct calls can bypass controller coordination. Keep your own container
+reference: during normal operation and `tableDestroyed`, `grid.table.element`
+is the original host; after successful destruction it may be a detached element.
 
 ## License
 

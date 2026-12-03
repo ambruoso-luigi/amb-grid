@@ -951,6 +951,19 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * methods exposed directly on the controller.
  * `grid.on(...)` and `grid.off(...)` manage public engine events, while
  * `grid.onCrud(...)` and `grid.offCrud(...)` manage AMB CRUD lifecycle events.
+ * Registrations through `grid.on` stop after invalidation; normal application
+ * events are not forwarded during destroy, except tableDestroyed while cleanup
+ * is in progress. Use grid.off to remove grid.on subscriptions. The separate
+ * CRUD event channel and direct engine listeners have their own boundaries.
+ *
+ * Function-valued ajaxResponse callbacks preserve this, arguments, results and
+ * exceptions while usable. After invalidation they are skipped and the raw
+ * response is returned; this does not abort HTTP or stop all engine completion.
+ *
+ * The controller owns its lifecycle; do not reuse it after destroy. Advanced
+ * grid.table and grid.crud calls can bypass controller guards. Keep your own
+ * host reference: grid.table.element is the original container while active
+ * and during tableDestroyed, but may be detached after successful destruction.
  *
  * AMB Grid provides the CRUD application layer, column validation, rollback
  * handling, lookup behavior, initial lookup description metadata for loaded

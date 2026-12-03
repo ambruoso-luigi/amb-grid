@@ -8,19 +8,11 @@ const snippets = {
   lifecycle: `const gridElementRef = useRef<HTMLDivElement | null>(null);
 useEffect(() => {
   if (!gridElementRef.current) return;
-  let destroyGrid = () => {};
-  const initializeGrid = window.setTimeout(() => {
-    if (!gridElementRef.current) return;
-    const grid = AMB.table({
-      selector: gridElementRef.current, data: [], toolbar: false,
-      columns: [{ title: 'Product name', field: 'productName' }],
-    });
-    destroyGrid = () => grid.destroy();
-  }, 0);
-  return () => {
-    window.clearTimeout(initializeGrid);
-    destroyGrid();
-  };
+  const grid = AMB.table({
+    selector: gridElementRef.current, data: [], toolbar: false,
+    columns: [{ title: 'Product name', field: 'productName' }],
+  });
+  return () => grid.destroy();
 }, []);
 return <div className="react-demo-grid" ref={gridElementRef} />;`,
   state: `const [snapshot, setSnapshot] = useState<InventorySnapshot>(emptySnapshot);
@@ -42,7 +34,7 @@ const refresh = () => queueMicrotask(() => {
 const removeCrudListeners = [grid.onCrud('row-state-changed', refresh)];
 grid.on('dataFiltered', refresh);
 
-destroyGrid = () => {
+return () => {
   isActive = false;
   grid.off('dataFiltered', refresh);
   removeCrudListeners.forEach((removeListener) => removeListener());
@@ -78,7 +70,7 @@ const supplierEditor = AMB.editors.lookup(supplierLookup, {
   dialogOptions: { closeOnBackdropClick: false, destroyOnClose: true },
 });
 // In columns: { title: 'Supplier', field: 'supplierCode', editor: supplierEditor, ... }
-// In destroyGrid: supplierDialog.destroy();`,
+// In effect cleanup: supplierDialog.destroy();`,
   request: `function reviewChanges(grid: InventoryGridController): SaveReview {
   grid.validateChanges();
   const report = grid.getStateReport();
@@ -165,7 +157,7 @@ const copy = {
         title: 'Integra AMB Grid nel lifecycle React',
         description: 'React gestisce il contenitore HTML, mentre AMB Grid crea e gestisce la griglia al suo interno. Attraverso useRef e useEffect è possibile coordinare l’inizializzazione della libreria con il ciclo di vita del componente React.',
         note: 'La disattivazione della toolbar integrata tramite toolbar: false consente controlli applicativi personalizzati, mantenendo le funzionalità della griglia accessibili attraverso le API pubbliche. data: [] rappresenta lo stato iniziale in attesa dei prodotti.',
-        extra: 'La demo differisce l’inizializzazione con un timer, una scelta non richiesta dalla libreria; il cleanup annulla il timer e rilascia la griglia. Le dipendenze vuote appartengono all’estratto minimo: l’implementazione completa utilizza ulteriori dipendenze.',
+        extra: 'La creazione avviene direttamente nell’effect e il cleanup distrugge la stessa istanza, anche con StrictMode. Il controller è subito disponibile, ma onReady viene notificato solo da tableBuilt. Le dipendenze vuote appartengono all’estratto minimo; l’applicazione resta responsabile delle proprie richieste asincrone.',
       },
       {
         title: 'Sincronizza AMB Grid con lo stato React',
@@ -200,7 +192,7 @@ const copy = {
         title: 'Integrate AMB Grid into the React lifecycle',
         description: 'React manages the HTML container, while AMB Grid creates and manages the grid inside it. The useRef and useEffect hooks coordinate library initialization with the React component lifecycle.',
         note: 'Disabling the built-in toolbar through toolbar: false allows custom application controls while keeping grid functionality accessible through public APIs. data: [] represents the initial state before products load.',
-        extra: 'The demo defers initialization with a timer, a choice not required by the library; cleanup cancels the timer and releases the grid. Empty dependencies belong to this minimal excerpt; the full implementation uses additional dependencies.',
+        extra: 'Creation happens directly in the effect and cleanup destroys that same instance, including with StrictMode. The controller is available immediately, but onReady is notified only from tableBuilt. Empty dependencies belong to this minimal excerpt; the application remains responsible for its asynchronous requests.',
       },
       {
         title: 'Synchronize AMB Grid with React state',

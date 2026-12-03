@@ -35,6 +35,13 @@ export const createEventMethods = ({ table, lifecycle, registerCleanup = () => {
          * The callback is tracked by AMB Grid so it can later be
          * removed without affecting internal event bindings.
          *
+         * No registrations are accepted after controller invalidation. Existing
+         * callbacks stop receiving normal events during destruction, including
+         * cellEditCancelled from internal editor cleanup. tableDestroyed is the
+         * concluding exception while destruction is in progress. These rules
+         * do not describe the separate onCrud channel or direct engine listeners.
+         * Pair subscriptions here with off(), not table.off().
+         *
          * Application code should use a captured `grid` reference instead of relying
          * on the callback `this` value.
          *
@@ -65,6 +72,7 @@ export const createEventMethods = ({ table, lifecycle, registerCleanup = () => {
          *
          * Internal AMB Grid bindings and listeners registered through advanced direct
          * engine access are preserved.
+         * Destruction also releases registrations tracked by this public API.
          *
          * @param {string} eventName - Public grid event name.
          * @param {Function} [callback] - Specific application callback to remove.

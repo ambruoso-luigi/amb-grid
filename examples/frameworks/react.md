@@ -29,15 +29,16 @@ export function PeopleGrid() {
   const gridRef = useRef(null);
 
   useEffect(() => {
-    gridRef.current = AMB.table({
+    const grid = AMB.table({
       selector: gridElementRef.current,
       data: rows,
       columns
     });
+    gridRef.current = grid;
 
     return () => {
-      gridRef.current?.destroy();
-      gridRef.current = null;
+      grid.destroy();
+      if (gridRef.current === grid) gridRef.current = null;
     };
   }, []);
 
@@ -47,8 +48,16 @@ export function PeopleGrid() {
 
 ## Lifecycle
 
-`useEffect` creates the controller after React mounts the container. Its cleanup
-destroys the controller before the component is removed.
+`useEffect` creates the controller directly after React mounts the container.
+Each effect execution owns its local `grid`; cleanup destroys that same instance
+and only clears `gridRef` if it still refers to it. Keep React StrictMode enabled:
+its setup, cleanup and new setup require no creation timer or additional wrapper.
+
+Receiving the controller does not mean that engine construction has finished.
+When initialization depends on readiness, register a `tableBuilt` handler inside
+the effect and remove it in cleanup before destroying the grid. Notify an
+application `onReady` callback from that handler, not immediately after
+`AMB.table()`. Invalidate application callbacks during cleanup as well.
 
 ## Responsibilities
 
@@ -57,3 +66,7 @@ React should not render the grid rows or cells directly.
 
 In TSX, use the package declarations directly for the JavaScript/JSDoc API; no
 framework-specific wrapper is required.
+
+React remains responsible for aborting its HTTP requests and ignoring stale
+results, including checking instance identity before and after awaited grid
+operations. See the [shared lifecycle contract](../../ARCHITECTURE.md#resource-lifecycle).

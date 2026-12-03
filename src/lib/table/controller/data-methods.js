@@ -137,6 +137,10 @@ export const createDataMethods = ({
      * rejects with the same error. On success, the resolved value is preserved
      * after every row has a clean CRUD state.
      *
+     * After controller invalidation, returns false without engine delegation.
+     * A pending operation may reject if destruction prevents its CRUD rebase.
+     * Already delegated work is not rolled back and HTTP requests are not aborted.
+     *
      * @param {...*} args - Data-loading arguments forwarded without transformation.
      * @returns {Promise<*>|*|false} Replacement result, or `false` when unavailable.
      */
@@ -157,6 +161,10 @@ export const createDataMethods = ({
      * A rejected internal operation leaves the previous tracking unchanged and
      * rejects with the same error. On success, the resolved value is preserved
      * after every row has a clean CRUD state.
+     *
+     * After controller invalidation, returns false without engine delegation.
+     * A pending operation may reject if destruction prevents its CRUD rebase.
+     * Already delegated work is not rolled back and HTTP requests are not aborted.
      *
      * @param {...*} args - Data-replacement arguments forwarded without transformation.
      * @returns {Promise<*>|*|false} Replacement result, or `false` when unavailable.
@@ -179,6 +187,10 @@ export const createDataMethods = ({
      * because it can bypass the managed AMB Grid column pipeline. Runtime and
      * rebase rejections propagate without rollback; after a rebase error the
      * runtime dataset may already contain the imported rows.
+     *
+     * An invalidated controller returns false without starting an import.
+     * An accepted pending import may reject if destruction prevents its rebase;
+     * application callbacks and external requests need application cancellation.
      *
      * @param {*} format - Supported importer name or custom importer.
      * @param {*} accept - Supported file-picker accept value.
@@ -219,6 +231,10 @@ export const createDataMethods = ({
      * Internal and rebase rejections propagate unchanged without automatic
      * rollback. Direct `grid.table.clearData()` calls remain advanced engine
      * access and can bypass CRUD synchronization.
+     *
+     * An invalidated controller returns false without delegating to the engine.
+     * A pending clear can reject if destruction prevents rebasing; rows already
+     * removed by the engine are not automatically restored.
      *
      * @returns {Promise<*>|false} Preserved internal result after rebase, or `false`.
      */

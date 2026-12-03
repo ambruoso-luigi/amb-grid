@@ -35,7 +35,16 @@ export const createLifecycleMethods = ({
      * listeners and pending waits are released before CRUD event bindings are
      * disconnected, and the internal table engine is destroyed last.
      *
-     * The controller should not normally be reused after destruction.
+     * The instance is invalidated before cleanup; repeated or reentrant calls
+     * do no further work. Cleanup attempts all owned resources. A single error
+     * is rethrown unchanged, or multiple errors are collected in AggregateError.
+     * The controller remains terminal even after failure; destruction is not
+     * retried automatically and the controller must not be reused.
+     *
+     * Successful destruction permits a new grid on the same application-owned
+     * host. During tableDestroyed the engine still refers to that host; after
+     * successful engine cleanup, table.element may refer to a detached element.
+     * This does not cancel HTTP requests or all internal engine work.
      *
      * @returns {void}
      */
