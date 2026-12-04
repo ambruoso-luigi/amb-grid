@@ -3,6 +3,8 @@ export const snippets = {
   lifecycle: `@ViewChild('gridHost', { static: true })
 private gridHost!: ElementRef<HTMLElement>;
 private grid: ReturnType<typeof AMB.table> | null = null;
+private gridReady = false;
+private handleTableBuilt: (() => void) | null = null;
 
 ngAfterViewInit(): void {
   const initialHoldings = initialRows();
@@ -17,6 +19,14 @@ ngAfterViewInit(): void {
         this.liveCell(cell.getRow().getData(), 'price'),
     }],
   });
+  const grid = this.grid;
+  this.handleTableBuilt = () => {
+    if (this.grid !== grid) return;
+    this.gridReady = true;
+    this.startFeed();
+  };
+  grid.on('tableBuilt', this.handleTableBuilt);
+  document.addEventListener('visibilitychange', this.onVisibilityChange);
 }`,
   cleanup: `private stopFeed(): void {
   this.feedSubscription?.unsubscribe();
@@ -24,7 +34,10 @@ ngAfterViewInit(): void {
 }
 
 ngOnDestroy(): void {
+  this.gridReady = false;
   this.stopFeed();
+  if (this.handleTableBuilt) this.grid?.off('tableBuilt', this.handleTableBuilt);
+  this.handleTableBuilt = null;
   document.removeEventListener('visibilitychange', this.onVisibilityChange);
   this.pendingIdentityFormats.clear();
   this.activeLookupKey = null;
@@ -101,7 +114,7 @@ private readonly feed = inject(SimulatedMarketFeed);
 private feedSubscription: Subscription | null = null;
 
 private startFeed(): void {
-  if (this.feedSubscription || !this.grid || !this.live() || document.hidden) return;
+  if (this.feedSubscription || !this.grid || !this.gridReady || !this.live() || document.hidden) return;
   this.feedSubscription = this.feed.ticks(() =>
     (this.grid?.getData() as HoldingsRow[] | undefined)?.map((row) => row.instrumentId) ?? [],
   ).subscribe(({ instrumentIds }) => {
@@ -152,8 +165,8 @@ export const copy = {
     steps: [
       {
         title: 'Inizializza AMB Grid nel lifecycle Angular',
-        description: 'Angular possiede il contenitore DOM collegato a #gridHost. @ViewChild e ElementRef lo rendono disponibile in ngAfterViewInit; AMB.table crea la griglia al suo interno. Angular coordina il componente, AMB Grid gestisce la tabella.',
-        note: 'Estratti parziali di PortfolioGridComponent, con la sola colonna Price. Import, helper e sottoscrizioni sono omessi. Il cleanup completo annulla la sottoscrizione al feed, rimuove il listener e distrugge il lookup e la griglia.',
+        description: 'Angular possiede il contenitore DOM collegato a #gridHost. @ViewChild e ElementRef lo rendono disponibile in ngAfterViewInit, dove AMB.table crea il controller. tableBuilt segnala il completamento della costruzione e consente l’avvio del feed per l’istanza ancora corrente.',
+        note: 'Estratti parziali di PortfolioGridComponent, con la sola colonna Price. Import, helper e altri eventi sono omessi. Il cleanup invalida gridReady, annulla la sottoscrizione al feed, rimuove i listener tableBuilt e visibilitychange e distrugge il lookup e la griglia.',
       },
       {
         title: 'Modifica soltanto i campi necessari',
@@ -162,7 +175,7 @@ export const copy = {
       },
       {
         title: 'Aggiorna le quotazioni con un feed WebSocket simulato',
-        description: 'SimulatedMarketFeed pubblica eventi RxJS ogni 900 ms mentre Live è attivo e la pagina è visibile; MarketSimulator genera prezzi e storici. PortfolioGridComponent riceve gli eventi e aggiorna soltanto le celle interessate; AMB Grid visualizza i dati e ricalcola i totali. La simulazione è locale: non apre connessioni WebSocket e non usa un server o quotazioni reali.',
+        description: 'SimulatedMarketFeed pubblica eventi RxJS ogni 900 ms soltanto quando la griglia è pronta, Live è attivo e la pagina è visibile; MarketSimulator genera prezzi e storici. PortfolioGridComponent riceve gli eventi e aggiorna soltanto le celle interessate; AMB Grid visualizza i dati e ricalcola i totali. La simulazione è locale: non apre connessioni WebSocket e non usa un server o quotazioni reali.',
         note: 'ticks, startFeed, refreshLiveCells e paintLiveCell sono metodi applicativi; getData(), getCellElement() e recalc() sono API pubbliche AMB Grid. LIVE_FIELDS seleziona timeline, price, value e profitLoss. paintLiveCell delega a paintTimeline il disegno SVG dei 32 campioni locali; i formatter creano il contenuto iniziale tramite liveCell.',
       },
       {
@@ -181,8 +194,8 @@ export const copy = {
     steps: [
       {
         title: 'Initialize AMB Grid in the Angular lifecycle',
-        description: 'Angular owns the DOM container linked to #gridHost. @ViewChild and ElementRef make it available in ngAfterViewInit; AMB.table creates the grid inside it. Angular coordinates the component, while AMB Grid manages the table.',
-        note: 'Partial excerpts from PortfolioGridComponent, showing only the Price column. Imports, helpers and subscriptions are omitted. The complete cleanup unsubscribes from the feed, removes the listener and destroys the lookup and grid.',
+        description: 'Angular owns the DOM container linked to #gridHost. @ViewChild and ElementRef make it available in ngAfterViewInit, where AMB.table creates the controller. tableBuilt signals completed construction and allows the feed to start for the instance that is still current.',
+        note: 'Partial excerpts from PortfolioGridComponent, showing only the Price column. Imports, helpers and other events are omitted. Cleanup invalidates gridReady, unsubscribes from the feed, removes the tableBuilt and visibilitychange listeners and destroys the lookup and grid.',
       },
       {
         title: 'Edit only the fields you need',
@@ -191,7 +204,7 @@ export const copy = {
       },
       {
         title: 'Update quotes with a simulated WebSocket feed',
-        description: 'SimulatedMarketFeed publishes RxJS events every 900 ms while Live is active and the page is visible; MarketSimulator generates prices and histories. PortfolioGridComponent receives events and updates only affected cells; AMB Grid displays the data and recalculates totals. The simulation is local: it opens no WebSocket connection and uses no server or real quotes.',
+        description: 'SimulatedMarketFeed publishes RxJS events every 900 ms only when the grid is ready, Live is active and the page is visible; MarketSimulator generates prices and histories. PortfolioGridComponent receives events and updates only affected cells; AMB Grid displays the data and recalculates totals. The simulation is local: it opens no WebSocket connection and uses no server or real quotes.',
         note: 'ticks, startFeed, refreshLiveCells and paintLiveCell are application methods; getData(), getCellElement() and recalc() are public AMB Grid APIs. LIVE_FIELDS selects timeline, price, value and profitLoss. paintLiveCell delegates the SVG drawing of 32 local samples to paintTimeline; formatters create the initial content through liveCell.',
       },
       {

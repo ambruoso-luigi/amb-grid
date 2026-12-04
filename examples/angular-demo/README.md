@@ -92,7 +92,11 @@ with fixed Previous Close and per-category bands: Stock
 limits. Each Timeline keeps its latest 32 price samples. There is no WebSocket
 server or connection and no real financial quote. Pause unsubscribes from the
 feed, and `visibilitychange` suspends it while the browser tab is hidden. It
-resumes when visible only if Live is active, preserving market state and rotation.
+resumes when visible only if Live is active and the grid is ready, preserving
+market state and rotation. The controller is created in `ngAfterViewInit()`;
+its `tableBuilt` event marks readiness and permits the first subscription. The
+same readiness guard applies to Start and visibility changes. Cleanup invalidates
+readiness and removes the instance's `tableBuilt` listener before destroying it.
 
 Live Price, Change %, Value, P/L and Timeline are rendered from the market store.
 They do not enter AMB Grid CRUD data or its save payload. Sorting on these live

@@ -220,6 +220,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
   private readonly feed = inject(SimulatedMarketFeed);
   private readonly lookupDialog = new AMB.LookupDialog();
   private grid: ReturnType<typeof AMB.table> | null = null;
+  private gridReady = false;
+  private handleTableBuilt: (() => void) | null = null;
   private feedSubscription: Subscription | null = null;
   private activeLookupKey: string | null = null;
   private readonly pendingIdentityFormats = new Set<string>();
@@ -534,6 +536,14 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
       ],
     });
 
+    const grid = this.grid;
+    this.handleTableBuilt = () => {
+      if (this.grid !== grid) return;
+      this.gridReady = true;
+      this.startFeed();
+    };
+    grid.on('tableBuilt', this.handleTableBuilt);
+
     this.grid.on('cellEditing', (event: unknown) => {
       const cell = event as EditedCell;
       if (cell.getField() === 'instrument') this.activeLookupKey = positionKey(cell.getRow().getData());
@@ -552,7 +562,6 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
     });
     document.addEventListener('visibilitychange', this.onVisibilityChange);
-    this.startFeed();
   }
 
   toggleMarket(): void {
@@ -562,7 +571,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
   }
 
   private startFeed(): void {
-    if (this.feedSubscription || !this.grid || !this.live() || document.hidden) return;
+    if (this.feedSubscription || !this.grid || !this.gridReady || !this.live() || document.hidden) return;
     this.feedSubscription = this.feed.ticks(() =>
       (this.grid?.getData() as HoldingsRow[] | undefined)?.map((row) => row.instrumentId) ?? [],
     ).subscribe(({ instrumentIds }) => {
@@ -581,7 +590,10 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
 
   /** Releases the feed, document listener, lookup dialog and AMB-owned grid DOM. */
   ngOnDestroy(): void {
+    this.gridReady = false;
     this.stopFeed();
+    if (this.handleTableBuilt) this.grid?.off('tableBuilt', this.handleTableBuilt);
+    this.handleTableBuilt = null;
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
     this.pendingIdentityFormats.clear();
     this.activeLookupKey = null;

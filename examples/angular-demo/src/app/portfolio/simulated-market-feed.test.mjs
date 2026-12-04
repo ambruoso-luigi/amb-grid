@@ -1,9 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Injector, runInInjectionContext } from '@angular/core';
+import { AMB } from 'amb-grid';
 import { INITIAL_POSITIONS } from './portfolio-seed.ts';
 import { SimulatedMarketFeed } from './simulated-market-feed.service.ts';
 
-vi.mock('amb-grid', () => ({ AMB: { LookupDialog: class { destroy() {} } } }));
+vi.mock('amb-grid', () => ({ AMB: {
+  LookupDialog: class { destroy() {} },
+  table: vi.fn(),
+  lookup: vi.fn(),
+  multifieldLookup: () => ({
+    masterColumn: options => options,
+    dependentColumn: (field, options) => ({ field, ...options }),
+  }),
+  formatters: { calculation: () => () => '' },
+  validators: { custom: () => () => true },
+} }));
 
 describe('SimulatedMarketFeed', () => {
   beforeEach(() => vi.useFakeTimers());
@@ -74,19 +85,39 @@ describe('SimulatedMarketFeed', () => {
 
   it('keeps one component subscription across pause, visibility and destruction', async () => {
     const { PortfolioGridComponent } = await import('./portfolio-grid.component.ts');
-    const document = { hidden: false, removeEventListener: vi.fn() };
+    const document = { hidden: false, addEventListener: vi.fn(), removeEventListener: vi.fn() };
     vi.stubGlobal('document', document);
     const feed = new SimulatedMarketFeed();
+    const ticks = vi.spyOn(feed, 'ticks');
     const injector = Injector.create({ providers: [{ provide: SimulatedMarketFeed, useValue: feed }] });
     const component = runInInjectionContext(injector, () => new PortfolioGridComponent());
     const rows = INITIAL_POSITIONS.slice(0, 5);
-    const grid = { getData: () => rows, recalc: vi.fn(), destroy: vi.fn() };
-    component.grid = grid;
+    const listeners = new Map();
+    const grid = {
+      getData: () => rows, recalc: vi.fn(), destroy: vi.fn(),
+      on: vi.fn((event, callback) => listeners.set(event, callback)),
+      off: vi.fn((event, callback) => { if (listeners.get(event) === callback) listeners.delete(event); }),
+    };
+    AMB.table.mockReturnValue(grid);
+    component.gridHost = { nativeElement: {} };
     const refresh = vi.spyOn(component, 'refreshLiveCells').mockImplementation(() => {});
 
+    component.ngAfterViewInit();
+    expect(vi.getTimerCount()).toBe(0);
+    component.toggleMarket();
+    component.toggleMarket(); // Starting before tableBuilt must remain blocked.
+    component.onVisibilityChange();
+    component.startFeed();
+    expect(vi.getTimerCount()).toBe(0);
+    expect(ticks).not.toHaveBeenCalled();
+    const tableBuilt = listeners.get('tableBuilt');
+    expect(tableBuilt).toBeTypeOf('function');
+    tableBuilt();
     component.startFeed();
     component.startFeed();
+    tableBuilt();
     expect(vi.getTimerCount()).toBe(1);
+    expect(ticks).toHaveBeenCalledOnce();
     vi.advanceTimersByTime(900);
     expect(refresh).toHaveBeenCalledTimes(4);
     expect(grid.recalc).toHaveBeenCalledTimes(1);
@@ -104,8 +135,15 @@ describe('SimulatedMarketFeed', () => {
     vi.advanceTimersByTime(900);
     expect(grid.recalc).toHaveBeenCalledTimes(2);
     component.ngOnDestroy();
+    expect(component.gridReady).toBe(false);
+    expect(grid.off).toHaveBeenCalledWith('tableBuilt', tableBuilt);
+    expect(listeners.has('tableBuilt')).toBe(false);
     expect(grid.destroy).toHaveBeenCalledOnce();
     expect(document.removeEventListener).toHaveBeenCalledWith('visibilitychange', component.onVisibilityChange);
+    expect(vi.getTimerCount()).toBe(0);
+    tableBuilt(); // A previously queued readiness callback must stay obsolete.
+    component.onVisibilityChange();
+    expect(component.gridReady).toBe(false);
     expect(vi.getTimerCount()).toBe(0);
     vi.advanceTimersByTime(900);
     expect(grid.recalc).toHaveBeenCalledTimes(2);

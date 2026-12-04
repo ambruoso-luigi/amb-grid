@@ -270,8 +270,11 @@ their own listeners, subscriptions and timers. Keep an application reference to
 the host rather than recovering it from a destroyed controller.
 
 The Angular portfolio demo keeps 14 fixed holdings in application data. Angular
-creates the AMB table in `ngAfterViewInit()` and releases its dialog, timer,
-visibility listener, and grid in `ngOnDestroy()`. AMB Grid owns the table DOM and
+creates the AMB controller in `ngAfterViewInit()` and waits for its `tableBuilt`
+event before starting the feed. A component-local readiness flag also gates
+Start and visibility changes; Live must be active and the page visible. Cleanup
+invalidates readiness and removes the instance's readiness listener. It releases
+its dialog, timer, visibility listener, and grid in `ngOnDestroy()`. AMB Grid owns the table DOM and
 its internal CRUD tracking; the demo exposes only Instrument and Quantity edits,
 without full CRUD controls. The application filters occupied lookup instruments
 and checks uniqueness again on selection. Simulated quotes remain outside CRUD
