@@ -31,7 +31,7 @@ test('Vue catalogue guide opens, translates and closes without recreating the gr
     await expect(catalogue.locator('.antique-catalog__scroll')).toHaveCSS('margin-top', '20px');
     for (const width of [1280, 768, 390]) {
         await page.setViewportSize({ width, height: 900 });
-        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 && document.body.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
         await expect(trigger).toBeVisible();
         const columns = await panel.evaluate(element => ({
             cards: getComputedStyle(element.querySelector('.catalog-guide__features')).gridTemplateColumns.split(' ').length,
@@ -83,7 +83,7 @@ test('Vue catalogue uses the grid scroll across responsive widths', async ({ pag
                     holder.scrollLeft = holder.scrollWidth;
                     const cell = grid.querySelector('.tabulator-row .tabulator-cell[tabulator-field="notes"]');
                     const items = [...root.querySelectorAll('.catalog-guide__viewer-features li')];
-                    return { page: document.documentElement.scrollWidth, viewport: innerWidth,
+                    return { page: document.documentElement.scrollWidth, body: document.body.scrollWidth, viewport: document.documentElement.clientWidth,
                         wrapperScroll: wrapper.scrollLeft, wrapperWidth: wrapper.clientWidth, wrapperContent: wrapper.scrollWidth,
                         gridWidth: grid.clientWidth, holderWidth: holder.clientWidth, holderContent: holder.scrollWidth,
                         holderScroll: holder.scrollLeft, fixedShift: Math.max(...fixed.map((element, index) => Math.abs(element.getBoundingClientRect().left - positions[index]))),
@@ -93,6 +93,7 @@ test('Vue catalogue uses the grid scroll across responsive widths', async ({ pag
                         textOverflow: items.some(item => item.scrollWidth > item.clientWidth + 1) };
                 });
                 expect(metrics.page, `${language} ${width} ${opened}`).toBeLessThanOrEqual(metrics.viewport + 1);
+                expect(metrics.body, `${language} ${width} ${opened}`).toBeLessThanOrEqual(metrics.viewport + 1);
                 expect(metrics.wrapperScroll).toBe(0);
                 expect(metrics.fixedShift).toBeLessThanOrEqual(1);
                 expect(metrics.wrapperContent).toBeLessThanOrEqual(metrics.wrapperWidth + 1);
@@ -132,6 +133,49 @@ test('Vue catalogue uses the grid scroll across responsive widths', async ({ pag
     await expect(dialog.locator('textarea')).toHaveAttribute('readonly', '');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+});
+
+test('shared navbar stays sticky across routes and responsive widths', async ({ page }) => {
+    test.setTimeout(90000);
+    const routes = [
+        ['/', '.demo-hero'],
+        ['/#feature-examples', '#feature-examples'],
+        ['/#getting-started-javascript', '#javascript-demo'],
+        ['/#getting-started-react', '.react-demo-grid'],
+        ['/vue/', '.antique-catalog__grid'],
+        ['/angular/', '#site-navbar .site-navbar'],
+        ['/install/', '#site-navbar .site-navbar'],
+    ];
+    for (const [route, ready] of routes) {
+        await page.goto(route);
+        await page.locator(ready).first().waitFor({ state: 'attached' });
+        const navbar = page.locator('#site-navbar');
+        for (const width of [1440, 768, 641, 640, 480, 375]) {
+            await page.setViewportSize({ width, height: 800 });
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.evaluate(() => window.scrollTo(0, 600));
+            await expect.poll(() => page.evaluate(() => window.scrollY), `${route} ${width}: scroll`).toBeGreaterThan(0);
+            await expect.poll(() => navbar.evaluate(el => Math.round(el.getBoundingClientRect().top)), `${route} ${width}: top`).toBe(0);
+            await expect(navbar.locator('.site-navbar')).toHaveClass(/is-scrolled/);
+        }
+    }
+    await page.goto('/');
+    await page.setViewportSize({ width: 375, height: 800 });
+    const navbar = page.locator('#site-navbar');
+    const toggle = navbar.locator('.site-navbar__menu-toggle');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const demo = navbar.getByRole('button', { name: /Demo/ });
+    await demo.click();
+    await expect(demo).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(demo).toHaveAttribute('aria-expanded', 'false');
+    await setSiteLanguage(page, 'en');
+    await toggle.click();
+    await navbar.getByRole('button', { name: /Demo/ }).click();
+    await navbar.locator('#site-navbar-demo-menu').getByRole('link', { name: 'Vue' }).click();
+    await expect(page.locator('.antique-catalog__grid')).toBeVisible();
 });
 
 test('keeps the shared navbar sticky and remounts the React demo', async ({ page }) => {
