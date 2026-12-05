@@ -146,18 +146,18 @@ const prepareSave = async (confirmed?: SaveReview) => {
 const copy = {
   it: {
     title: 'Inizia con AMB Grid in React',
-    intro: "Quattro passaggi per integrare AMB Grid in un'applicazione React con TypeScript: inizializzazione della griglia, sincronizzazione dello stato, ricerca asincrona e salvataggio delle modifiche.",
-    introDetail: "Gli esempi, estratti dal gestionale dimostrativo, illustrano l'integrazione delle API pubbliche di AMB Grid con il ciclo di vita e lo stato applicativo di React.",
-    disclaimer: "Gli estratti sono semplificati per evidenziare i principali aspetti dell'integrazione e non costituiscono un'applicazione completa da copiare consecutivamente.",
+    intro: "Scopri come integrare AMB Grid in un'applicazione React con TypeScript attraverso quattro passaggi: inizializzazione, sincronizzazione dello stato, ricerca asincrona e salvataggio delle modifiche.",
+    introDetail: "Gli esempi sono estratti dal gestionale dimostrativo e illustrano come utilizzare le API pubbliche della libreria all'interno di un'architettura React.",
+    disclaimer: "Gli estratti evidenziano specifici aspetti dell'integrazione e non costituiscono un'applicazione completa.",
     installPrompt: 'Devi ancora installare AMB Grid?',
     installLink: 'Vai alla pagina Installazione →',
     codeLabel: 'Codice TypeScript / TSX',
     steps: [
       {
         title: 'Integra AMB Grid nel lifecycle React',
-        description: 'React gestisce il contenitore HTML, mentre AMB Grid crea e gestisce la griglia al suo interno. Attraverso useRef e useEffect è possibile coordinare l’inizializzazione della libreria con il ciclo di vita del componente React.',
-        note: 'La disattivazione della toolbar integrata tramite toolbar: false consente controlli applicativi personalizzati, mantenendo le funzionalità della griglia accessibili attraverso le API pubbliche. data: [] rappresenta lo stato iniziale in attesa dei prodotti.',
-        extra: 'La creazione avviene direttamente nell’effect e il cleanup distrugge la stessa istanza, anche con StrictMode. Il controller è subito disponibile, ma onReady viene notificato solo da tableBuilt. Le dipendenze vuote appartengono all’estratto minimo; l’applicazione resta responsabile delle proprie richieste asincrone.',
+        description: 'React gestisce il contenitore HTML, mentre AMB Grid si occupa della costruzione e del funzionamento della griglia. Attraverso useRef e useEffect, la libreria si integra direttamente nel ciclo di vita del componente, anche con StrictMode attivo.',
+        note: 'La disattivazione della toolbar integrata tramite toolbar: false consente di realizzare controlli applicativi personalizzati, mantenendo le funzionalità della griglia accessibili attraverso le API pubbliche.',
+        extra: "Il cleanup dell'effetto distrugge l'istanza e ne rilascia le risorse. Il controller è disponibile immediatamente, mentre l'evento tableBuilt segnala il completamento della costruzione. Nell'esempio, la griglia parte da un dataset vuoto in attesa dei dati gestiti dall'applicazione. L'estratto utilizza un array di dipendenze vuoto perché non dipende da valori reattivi esterni. L'applicazione rimane responsabile delle proprie operazioni asincrone.",
       },
       {
         title: 'Sincronizza AMB Grid con lo stato React',
@@ -181,18 +181,18 @@ const copy = {
   },
   en: {
     title: 'Get started with AMB Grid in React',
-    intro: 'Four steps to integrate AMB Grid into a React application with TypeScript: grid initialization, state synchronization, asynchronous search and saving changes.',
-    introDetail: "The examples, drawn from the inventory demonstration, illustrate how AMB Grid's public APIs integrate with the React component lifecycle and application state.",
-    disclaimer: 'The excerpts are simplified to highlight the main aspects of the integration and do not constitute a complete application to be assembled by copying them consecutively.',
+    intro: 'Learn how to integrate AMB Grid into a React application with TypeScript in four steps: initialization, state synchronization, asynchronous search, and saving changes.',
+    introDetail: "The examples are drawn from the inventory demonstration and illustrate how to use the library's public APIs within a React architecture.",
+    disclaimer: 'The excerpts highlight specific aspects of the integration and do not constitute a complete application.',
     installPrompt: 'Still need to install AMB Grid?',
     installLink: 'Go to the Installation page →',
     codeLabel: 'TypeScript / TSX code',
     steps: [
       {
         title: 'Integrate AMB Grid into the React lifecycle',
-        description: 'React manages the HTML container, while AMB Grid creates and manages the grid inside it. The useRef and useEffect hooks coordinate library initialization with the React component lifecycle.',
-        note: 'Disabling the built-in toolbar through toolbar: false allows custom application controls while keeping grid functionality accessible through public APIs. data: [] represents the initial state before products load.',
-        extra: 'Creation happens directly in the effect and cleanup destroys that same instance, including with StrictMode. The controller is available immediately, but onReady is notified only from tableBuilt. Empty dependencies belong to this minimal excerpt; the application remains responsible for its asynchronous requests.',
+        description: 'React manages the HTML container, while AMB Grid handles the construction and operation of the grid. Through useRef and useEffect, the library integrates directly into the component lifecycle, including when StrictMode is enabled.',
+        note: 'Disabling the built-in toolbar through toolbar: false allows developers to create custom application controls while keeping grid functionality accessible through the public APIs.',
+        extra: 'The effect cleanup destroys the instance and releases its resources. The controller is available immediately, while the tableBuilt event signals that construction is complete. In this example, the grid starts with an empty dataset while waiting for application-managed data. The excerpt uses an empty dependency array because it does not depend on external reactive values. The application remains responsible for its own asynchronous operations.',
       },
       {
         title: 'Synchronize AMB Grid with React state',
@@ -265,7 +265,7 @@ const stepCode = [
   [snippets.request, snippets.acknowledge],
 ];
 
-const inlineTerms = /(useRef|useEffect|InventoryGrid|InventoryShell|onStateChange|getStateReport\(\)|getSavePayload\(\)|inventorySnapshot\(\)|onCrud\(\)|on\(\)|off\(\)|AMB\.lookup\(\)|mapToRow|request|fetch|prepareSave|sendValidChanges|payload\.changes|data: \[\])/g;
+const inlineTerms = /(useRef|useEffect|StrictMode|tableBuilt|toolbar: false|InventoryGrid|InventoryShell|onStateChange|getStateReport\(\)|getSavePayload\(\)|inventorySnapshot\(\)|onCrud\(\)|on\(\)|off\(\)|AMB\.lookup\(\)|mapToRow|request|fetch|prepareSave|sendValidChanges|payload\.changes|data: \[\])/g;
 function GuideParagraph({ text }: { text: string }) {
   return <p>{text.split(inlineTerms).map((part, index) => index % 2 ? <code key={index}>{part}</code> : part)}</p>;
 }
