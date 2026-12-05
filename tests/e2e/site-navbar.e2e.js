@@ -25,7 +25,9 @@ test('Vue catalogue guide opens, translates and closes without recreating the gr
     await expect(panel.locator('.catalog-guide__viewer h4')).toHaveText('Foto — Visualizzatore immagini');
     await expect(panel.locator('.catalog-guide__viewer-features li')).toHaveCount(8);
     await expect(panel.locator('.catalog-guide__viewer-features li svg[aria-hidden="true"]')).toHaveCount(8);
-    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText('Gesture touch e pinch-to-zoom');
+    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText('Gestualità touch e zoom con due dita');
+    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText("Adattamento dell'immagine alla finestra");
+    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText('Ritorno alla cella dopo la chiusura');
     await expect(catalogue.locator('.antique-catalog__scroll')).toHaveCSS('margin-top', '20px');
     for (const width of [1280, 768, 390]) {
         await page.setViewportSize({ width, height: 900 });
@@ -42,7 +44,9 @@ test('Vue catalogue guide opens, translates and closes without recreating the gr
     await expect(translated).toHaveAttribute('aria-expanded', 'true');
     await expect(panel).toContainText('Read-only catalogue');
     await expect(panel.locator('.catalog-guide__viewer h4')).toHaveText('Photo — Image viewer');
-    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText('Touch gestures and pinch-to-zoom');
+    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText('Touch gestures and two-finger zoom');
+    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText('Fit image to window');
+    await expect(panel.locator('.catalog-guide__viewer-features')).toContainText('Return to the cell on close');
     await expect(catalogue.locator('.catalog-intro__description')).toContainText('items to browse');
     expect(await original.evaluate(element => element === document.querySelector('.antique-catalog__grid'))).toBe(true);
     await translated.click();
@@ -51,6 +55,83 @@ test('Vue catalogue guide opens, translates and closes without recreating the gr
     await expect(catalogue.locator('.antique-catalog__scroll')).toHaveCSS('margin-top', '14px');
     await expect(grid.locator('.tabulator-row').first()).toBeVisible();
     await original.dispose();
+});
+
+test('Vue catalogue uses the grid scroll across responsive widths', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'it'));
+    await page.goto('/vue/');
+    const catalogue = page.locator('.antique-catalog');
+    const holder = catalogue.locator('.tabulator-tableholder');
+    const guide = catalogue.locator('.catalog-guide');
+    const trigger = catalogue.locator('.catalog-guide__trigger');
+    await expect(holder.locator('.tabulator-row').first()).toBeVisible();
+    for (const language of ['it', 'en']) {
+        if (language === 'en') await setSiteLanguage(page, 'en');
+        for (const width of [1920, 1440, 1024, 800, 768, 480, 375]) {
+            await page.setViewportSize({ width, height: 900 });
+            for (const opened of [false, true]) {
+                if ((await trigger.getAttribute('aria-expanded')) !== String(opened)) await trigger.click();
+                const metrics = await catalogue.evaluate(root => {
+                    const wrapper = root.querySelector('.antique-catalog__scroll');
+                    const grid = root.querySelector('.antique-catalog__grid');
+                    const holder = grid.querySelector('.tabulator-tableholder');
+                    const fixed = [wrapper, root.querySelector('h2'), root.querySelector('.catalog-intro__description'),
+                        root.querySelector('.catalog-intro__sources'), root.querySelector('.catalog-guide__trigger'), root.querySelector('.catalog-guide')];
+                    const positions = fixed.map(element => element.getBoundingClientRect().left);
+                    wrapper.scrollLeft = 100;
+                    holder.scrollLeft = holder.scrollWidth;
+                    const cell = grid.querySelector('.tabulator-row .tabulator-cell[tabulator-field="notes"]');
+                    const items = [...root.querySelectorAll('.catalog-guide__viewer-features li')];
+                    return { page: document.documentElement.scrollWidth, viewport: innerWidth,
+                        wrapperScroll: wrapper.scrollLeft, wrapperWidth: wrapper.clientWidth, wrapperContent: wrapper.scrollWidth,
+                        gridWidth: grid.clientWidth, holderWidth: holder.clientWidth, holderContent: holder.scrollWidth,
+                        holderScroll: holder.scrollLeft, fixedShift: Math.max(...fixed.map((element, index) => Math.abs(element.getBoundingClientRect().left - positions[index]))),
+                        cellRight: cell.getBoundingClientRect().right,
+                        holderRight: holder.getBoundingClientRect().right,
+                        columns: getComputedStyle(root.querySelector('.catalog-guide__viewer-features')).gridTemplateColumns.split(' ').length,
+                        textOverflow: items.some(item => item.scrollWidth > item.clientWidth + 1) };
+                });
+                expect(metrics.page, `${language} ${width} ${opened}`).toBeLessThanOrEqual(metrics.viewport + 1);
+                expect(metrics.wrapperScroll).toBe(0);
+                expect(metrics.fixedShift).toBeLessThanOrEqual(1);
+                expect(metrics.wrapperContent).toBeLessThanOrEqual(metrics.wrapperWidth + 1);
+                expect(Math.abs(metrics.gridWidth - metrics.wrapperWidth)).toBeLessThanOrEqual(1);
+                if (metrics.holderContent > metrics.holderWidth + 1) expect(metrics.holderScroll).toBeGreaterThan(0);
+                await expect.poll(() => catalogue.evaluate(root => {
+                    const cell = root.querySelector('.tabulator-row .tabulator-cell[tabulator-field="notes"]');
+                    const col = root.querySelector('.tabulator-col[tabulator-field="notes"]');
+                    return Math.abs(cell.getBoundingClientRect().right - col.getBoundingClientRect().right);
+                })).toBeLessThanOrEqual(1);
+                expect(metrics.cellRight).toBeLessThanOrEqual(metrics.holderRight + 1);
+                if (opened) {
+                    expect(metrics.columns).toBe(width <= 640 ? 1 : width <= 1099 ? 2 : 4);
+                    expect(metrics.textOverflow).toBe(false);
+                }
+            }
+        }
+    }
+    await expect(guide).toHaveAttribute('data-open', 'true');
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await trigger.click();
+    await holder.evaluate(el => { el.scrollLeft = 0; el.scrollTop = 100; });
+    await expect.poll(() => holder.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await holder.evaluate(el => { el.scrollTop = 0; });
+    const imageCell = holder.locator('.tabulator-row').first().locator('[tabulator-field="images"]');
+    await imageCell.locator('button.amb-image--viewable').dblclick();
+    const viewer = page.getByRole('dialog', { name: 'Raccolta immagini' });
+    await expect(viewer).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(imageCell).toBeFocused();
+    await holder.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+    const notes = holder.locator('.tabulator-row').first().locator('[tabulator-field="notes"]');
+    await notes.dblclick();
+    const dialog = page.locator('.amb-large-text-editor');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('textarea')).toHaveAttribute('readonly', '');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
 });
 
 test('keeps the shared navbar sticky and remounts the React demo', async ({ page }) => {

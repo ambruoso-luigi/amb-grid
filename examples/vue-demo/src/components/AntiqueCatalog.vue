@@ -80,8 +80,8 @@ onBeforeUnmount(() => {
   color: var(--catalog-ink);
   min-width: 0;
 }
-.antique-catalog__scroll { overflow-x: auto; border: 1px solid var(--catalog-border); border-radius: 6px; margin-top: 14px; }
-.antique-catalog__grid { min-width: 1500px; }
+.antique-catalog__scroll { border: 1px solid var(--catalog-border); border-radius: 6px; margin-top: 14px; }
+.antique-catalog__grid { min-width: 0; }
 .antique-catalog :deep(.tabulator) { border: 0; background: #f6f1e6; color: var(--catalog-ink); font: inherit; font-size: 14px; }
 .antique-catalog :deep(.tabulator-header) { background: #eee6d5; border-bottom: 2px solid #ac8d55; color: #493921; }
 .antique-catalog :deep(.tabulator-header .tabulator-col) { background: transparent; border-right-color: var(--catalog-border); }

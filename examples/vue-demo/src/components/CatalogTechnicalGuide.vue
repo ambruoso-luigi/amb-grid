@@ -34,7 +34,7 @@ const copy = {
       { title: 'Epoca', label: 'CUSTOM FORMATTER', description: "Visualizzazione della descrizione storica, mantenendo l'ordinamento numerico per anno." },
       { title: 'Prezzo', label: 'CURRENCY', description: "Formattazione monetaria in euro senza alterare il valore numerico utilizzato per l'ordinamento." },
     ],
-    viewer: { preview: 'Anteprime al passaggio del mouse', gallery: 'Gallerie con miniature e didascalie', zoom: 'Zoom e dimensione naturale', pan: "Spostamento dell'immagine ingrandita", keyboard: 'Navigazione da tastiera', touch: 'Gesture touch e pinch-to-zoom', fit: 'Adattamento alla finestra', focus: 'Ripristino del focus alla chiusura' },
+    viewer: { preview: 'Anteprime al passaggio del mouse', gallery: 'Gallerie con miniature e didascalie', zoom: 'Zoom e dimensione naturale', pan: "Spostamento dell'immagine ingrandita", keyboard: 'Navigazione da tastiera', touch: 'Gestualità touch e zoom con due dita', fit: "Adattamento dell'immagine alla finestra", focus: 'Ritorno alla cella dopo la chiusura' },
   },
   en: {
     title: 'Collections catalogue', trigger: 'Demo technical guide',
@@ -53,7 +53,7 @@ const copy = {
       { title: 'Period', label: 'CUSTOM FORMATTER', description: 'Display of historical descriptions while retaining numerical sorting by year.' },
       { title: 'Price', label: 'CURRENCY', description: 'Currency formatting in euros without altering the numerical value used for sorting.' },
     ],
-    viewer: { preview: 'Hover previews', gallery: 'Galleries with thumbnails and captions', zoom: 'Zoom and actual size', pan: 'Panning of zoomed images', keyboard: 'Keyboard navigation', touch: 'Touch gestures and pinch-to-zoom', fit: 'Fit to viewport', focus: 'Focus restoration on close' },
+    viewer: { preview: 'Hover previews', gallery: 'Galleries with thumbnails and captions', zoom: 'Zoom and actual size', pan: 'Panning of zoomed images', keyboard: 'Keyboard navigation', touch: 'Touch gestures and two-finger zoom', fit: 'Fit image to window', focus: 'Return to the cell on close' },
   },
 } as const;
 const text = computed(() => copy[language.value]);
