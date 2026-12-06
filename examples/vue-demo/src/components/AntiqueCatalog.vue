@@ -4,13 +4,22 @@ import { AMB } from 'amb-grid';
 import { createAntiqueItems } from '../data/antique-items';
 import type { AntiqueItem } from '../models/antique-item';
 import CatalogTechnicalGuide from './CatalogTechnicalGuide.vue';
+import { createCatalogTutorial } from '../catalog-tutorial';
+import { language } from '../language';
+import { demoIcon } from '../../../../src/demo/demo-icons.js';
 
 const container = ref<HTMLDivElement | null>(null);
+const tutorialHost = ref<HTMLDivElement | null>(null);
+const tutorialButton = ref<HTMLButtonElement | null>(null);
+const guide = ref<InstanceType<typeof CatalogTechnicalGuide> | null>(null);
+const tutorialIcon = demoIcon('tutorialPlay', { size: 21, strokeWidth: 2.6 });
 const items = createAntiqueItems();
 let grid: ReturnType<typeof AMB.table> | null = null;
+let tutorial: ReturnType<typeof createCatalogTutorial> | null = null;
 
 onMounted(() => {
-  if (!container.value) return;
+  if (!container.value || !tutorialHost.value || !tutorialButton.value) return;
+  tutorial = createCatalogTutorial(tutorialHost.value, tutorialButton.value, () => guide.value?.openGuide());
   grid = AMB.table({
     selector: container.value,
     data: items,
@@ -30,7 +39,7 @@ onMounted(() => {
       { title: 'Oggetto', field: 'name', minWidth: 260, widthGrow: 3, sorter: 'string', sorterParams: { locale: 'it' } },
       {
         title: 'Foto', field: 'images', width: 120, headerSort: false,
-        formatter: AMB.formatters.image({ width: 80, height: 72, fit: 'cover', preview: true, viewer: true })
+        formatter: AMB.formatters.image({ width: 80, height: 72, fit: 'cover', preview: true, viewer: true, viewerContext: tutorial.viewerContext })
       },
       { title: 'Categoria', field: 'category', minWidth: 190, sorter: 'string', sorterParams: { locale: 'it' } },
       {
@@ -56,9 +65,12 @@ onMounted(() => {
       }
     ]
   });
+  tutorial.bind(grid);
 });
 
 onBeforeUnmount(() => {
+  tutorial?.destroy();
+  tutorial = null;
   grid?.destroy();
   grid = null;
 });
@@ -66,7 +78,12 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="antique-catalog">
-    <CatalogTechnicalGuide :count="items.length" />
+    <CatalogTechnicalGuide ref="guide" :count="items.length">
+      <template #commands>
+        <span class="demo-example vue-tutorial-launch"><button ref="tutorialButton" class="demo-crud-tutorial-launch" type="button" aria-controls="vue-collections-tutorial" aria-expanded="false"><span v-html="tutorialIcon"></span><span>{{ language === 'it' ? 'Avvia tutorial' : 'Start tutorial' }}</span></button></span>
+      </template>
+    </CatalogTechnicalGuide>
+    <div ref="tutorialHost" class="vue-tutorial-host"></div>
     <div class="antique-catalog__scroll">
       <div ref="container" class="antique-catalog__grid" aria-labelledby="catalogue-title"></div>
     </div>

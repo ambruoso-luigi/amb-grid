@@ -6,6 +6,7 @@ import { language } from '../language';
 
 defineProps<{ count: number }>();
 const open = ref(false);
+defineExpose({ openGuide: () => { open.value = true; } });
 const book = demoIcon('guide', { size: 17, strokeWidth: 2.2 });
 const chevron = demoIcon('chevronDown', { size: 18, strokeWidth: 2.4 });
 const componentIcon = demoIcon('angular', { size: 18, strokeWidth: 1.75 });
@@ -63,6 +64,7 @@ const text = computed(() => copy[language.value]);
   <div class="catalog-intro">
     <h2 id="catalogue-title">{{ text.title }}</h2>
     <div class="catalog-intro__commands">
+      <slot name="commands" />
       <button class="catalog-guide__trigger" type="button" aria-controls="vue-catalogue-technical-guide" :aria-expanded="open" @click="open = !open">
         <span class="catalog-guide__trigger-icon" v-html="book"></span>
         <span class="catalog-guide__trigger-title">{{ text.trigger }}</span>

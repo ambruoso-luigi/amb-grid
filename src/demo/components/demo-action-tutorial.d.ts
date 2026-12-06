@@ -19,6 +19,7 @@ export function createDemoActionTutorial(options: {
     variant?: 'default' | 'crud'; tutorialCopyPrefix?: string; initiallyHidden?: boolean;
     externalOpenButton?: HTMLElement | null; panelId?: string;
     instructionKeyFor?: (step: TutorialStep, action: TutorialAction) => string | undefined;
+    translations?: Partial<Record<'it' | 'en', Record<string, string>>>;
 }): {
     capture: () => TutorialContext | null;
     notify: (actionId: string, payload: unknown, context: TutorialContext | null) => boolean;

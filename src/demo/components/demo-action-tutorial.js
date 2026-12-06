@@ -9,7 +9,7 @@ import { demoIcon } from '../demo-icons.js';
  * Optional onRestart awaits application cleanup; onStateChange reports the current phase and visibility.
  * Optional onBeforeSkip awaits restoration and must return true before the panel closes.
  */
-export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey, completedKey = 'tutorial.completed', onBeforeRestart, onRestart, onBeforeSkip, onSkipSuccess, onStateChange, onCompleteAction, onCompleteSuccess, variant = 'default', tutorialCopyPrefix = 'examples.crudRowStates', initiallyHidden = false, externalOpenButton = null, panelId = '', instructionKeyFor }) {
+export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey, completedKey = 'tutorial.completed', onBeforeRestart, onRestart, onBeforeSkip, onSkipSuccess, onStateChange, onCompleteAction, onCompleteSuccess, variant = 'default', tutorialCopyPrefix = 'examples.crudRowStates', initiallyHidden = false, externalOpenButton = null, panelId = '', instructionKeyFor, translations }) {
     const isCrud = variant === 'crud';
     let language = locale === 'en' ? 'en' : 'it';
     let index = 0;
@@ -59,7 +59,7 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
     const indicators = steps.map(() => document.createElement('li'));
     const copy = (key, values = {}) => Object.entries(values).reduce(
         (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-        publicExampleTranslations[language][key]
+        translations?.[language]?.[key] ?? publicExampleTranslations[language][key]
     );
     root.className = `demo-action-tutorial${isCrud ? ' demo-action-tutorial--crud' : ''}`;
     if (panelId) root.id = panelId;

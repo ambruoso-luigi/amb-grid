@@ -1,0 +1,108 @@
+import { test, expect } from '@playwright/test';
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 }]) {
+    test(`Vue collections tutorial completes at ${viewport.width}px`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto('/vue/');
+        const panel = page.locator('#vue-collections-tutorial');
+        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+        await expect(row).toBeAttached();
+        await page.getByRole('button', { name: 'Avvia tutorial' }).click();
+        await expect(row.locator('[tabulator-field="images"]')).toHaveClass(/demo-crud-tutorial-target/);
+        await row.locator('[tabulator-field="images"] button').dblclick();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+        await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+        const image = page.locator('.viewer-canvas img');
+        const before = await image.boundingBox();
+        const context = page.locator('.amb-image-viewer__context');
+        const contextHeight = (await context.boundingBox()).height;
+        await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+        const zoomed = await image.boundingBox();
+        expect(zoomed.width).toBeGreaterThan(before.width);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        expect((await context.boundingBox()).height).toBe(contextHeight);
+        expect((await image.boundingBox()).width).toBe(zoomed.width);
+        for (let i = 0; i < 7; i++) await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
+        const canvas = await page.locator('.viewer-canvas').boundingBox();
+        await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(canvas.x + canvas.width / 2 + 70, canvas.y + canvas.height / 2 + 40, { steps: 8 });
+        await page.mouse.up();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'fit');
+        await page.locator('.viewer-toolbar [data-viewer-action="reset"]').click();
+        await panel.getByRole('button', { name: "Ho adattato l'immagine" }).click();
+        await expect(panel).toHaveAttribute('data-tutorial-action-index', '1');
+        await page.keyboard.press('Escape');
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'notes');
+        await expect(row.locator('[tabulator-field="notes"]')).toHaveClass(/demo-crud-tutorial-target/);
+        await row.locator('[tabulator-field="notes"]').dblclick();
+        await expect(page.locator('[role="dialog"]')).toBeVisible();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'notes');
+        await page.keyboard.press('Escape');
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'complete');
+        if (viewport.width === 375) {
+            await panel.getByRole('button', { name: 'Apri guida tecnica' }).click();
+            await expect(page.getByRole('button', { name: 'Guida tecnica demo' })).toHaveAttribute('aria-expanded', 'true');
+        } else await panel.getByRole('button', { name: 'Fine' }).click();
+        await expect(page.getByRole('button', { name: 'Avvia tutorial' })).toHaveAttribute('data-demo-tutorial-finished', '');
+    });
+}
+
+test('Vue tutorial resumes after an early viewer close and can restart', async ({ page }) => {
+    await page.goto('/vue/');
+    const panel = page.locator('#vue-collections-tutorial');
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    await expect(row).toBeAttached();
+    await page.getByRole('button', { name: 'Avvia tutorial' }).click();
+    const other = page.locator('.tabulator-row').filter({ hasNotText: 'ADT-006' }).locator('[tabulator-field="images"] button').first();
+    await other.dblclick();
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'gallery');
+    await expect(page.locator('.amb-image-viewer__context')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await row.locator('[tabulator-field="images"] button').dblclick();
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+    await panel.getByRole('button', { name: 'Ricomincia' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(panel.getByRole('button', { name: 'Chiudi' })).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(panel.getByRole('button', { name: 'Ricomincia' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+    await expect(row.locator('[tabulator-field="images"]')).toBeFocused();
+    await expect(panel).toContainText('Riapri la galleria');
+    await row.locator('[tabulator-field="images"] button').dblclick();
+    await expect(page.locator('.amb-image-viewer__context').locator('#vue-collections-tutorial')).toBeVisible();
+    await panel.getByRole('button', { name: 'Ricomincia' }).click();
+    await expect(page.locator('.amb-image-viewer')).toHaveCount(0);
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'gallery');
+    await panel.getByRole('button', { name: 'Chiudi' }).click();
+    await expect(page.getByRole('button', { name: 'Avvia tutorial' })).toBeVisible();
+    await page.getByRole('button', { name: 'English', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Start tutorial' })).toBeVisible();
+    await page.getByRole('button', { name: 'Start tutorial' }).click();
+    await expect(panel).toContainText('Discover the photo gallery');
+});
+
+test('Vue tutorial supports wheel zoom and viewport resizing', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/vue/');
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    await expect(row).toBeAttached();
+    await page.getByRole('button', { name: 'Avvia tutorial' }).click();
+    await row.locator('[tabulator-field="images"] button').dblclick();
+    await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
+    const panel = page.locator('#vue-collections-tutorial');
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+    const canvas = page.locator('.viewer-canvas');
+    await canvas.hover({ position: { x: 100, y: 100 } });
+    await page.mouse.wheel(0, -120);
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+    await page.setViewportSize({ width: 500, height: 800 });
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+    const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width);
+});
