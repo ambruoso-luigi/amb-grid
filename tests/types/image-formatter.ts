@@ -9,6 +9,18 @@ const formatImage = AMB.formatters.image({
     openOn: 'doubleClick'
 });
 AMB.formatters.image({ openOn: 'singleClick' });
+AMB.formatters.image({ viewerContext: ({ images, rowData }) => {
+    const element = document.createElement('div');
+    element.textContent = `${images[0]?.src}: ${rowData.id}`;
+    // @ts-expect-error Row data is read-only in the context callback.
+    rowData.id = 3;
+    return { element, cleanup: () => element.remove() };
+} });
+AMB.formatters.image({ viewerContext: () => null });
+// @ts-expect-error Context must be a callback.
+AMB.formatters.image({ viewerContext: true });
+// @ts-expect-error Context must return an element or null.
+AMB.formatters.image({ viewerContext: () => ({ element: 'not an element' }) });
 
 const result: HTMLElement = formatImage({
     getValue: () => [

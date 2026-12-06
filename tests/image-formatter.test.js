@@ -46,7 +46,7 @@ describe('public image formatter', () => {
         delete globalThis.document;
         expect(() => formatters.image()).not.toThrow();
         expect(() => formatters.image({ width: 24, height: 32, fit: 'cover', preview: false, viewer: false })).not.toThrow();
-        for (const options of [null, [], { width: 0 }, { height: Infinity }, { fit: 'fill' }, { preview: 1 }, { viewer: 'yes' }, { unknown: true }]) {
+        for (const options of [null, [], { width: 0 }, { height: Infinity }, { fit: 'fill' }, { preview: 1 }, { viewer: 'yes' }, { viewerContext: null }, { viewerContext: 'yes' }, { unknown: true }]) {
             expect(() => formatters.image(options)).toThrow(TypeError);
         }
     });

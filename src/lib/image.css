@@ -133,6 +133,27 @@ button.amb-image {
     pointer-events: none;
 }
 
+.amb-image-viewer--context .viewer-canvas {
+    bottom: auto;
+    height: var(--amb-image-viewer-photo-height, 100%);
+}
+
+.amb-image-viewer__context {
+    box-sizing: border-box;
+    max-height: min(30vh, 240px);
+    overflow: auto;
+    margin: 0 auto 8px;
+    width: min(100% - 24px, 900px);
+    padding: 8px;
+    color: var(--amb-color-text, #1f2937);
+    background: var(--amb-color-background, #fff);
+    border: 1px solid var(--amb-color-border, #cbd5e1);
+    border-radius: var(--amb-radius-sm, 4px);
+    font: 14px/1.4 var(--amb-font-family, system-ui, sans-serif);
+    text-align: left;
+    touch-action: auto;
+}
+
 .viewer-container [role='button']:focus-visible {
     outline: 3px solid var(--amb-color-focus, #315f8f);
     outline-offset: 3px;

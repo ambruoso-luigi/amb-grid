@@ -1,13 +1,13 @@
 import Viewer from 'viewerjs';
 import { createFocusTrap } from '../ui/focus-trap.js';
-import { getImageViewerMetadata, getImageViewerOpenOn } from './image-renderer.js';
+import { getImageViewerMetadata, getImageViewerOpenOn, getImageViewerContext } from './image-renderer.js';
 import { closeImagePreview } from './image-preview-runtime.js';
 import { focusCellWithoutEditing } from './editors/shared.js';
 
 const activeByDocument = new WeakMap();
 let lastTouchEndAt = 0;
 
-const openCollection = (items, trigger, owner) => {
+const openCollection = (items, trigger, owner, contextMetadata) => {
     const doc = owner.ownerDocument;
     activeByDocument.get(doc)?.dispose(false);
     closeImagePreview(doc);
@@ -30,6 +30,24 @@ const openCollection = (items, trigger, owner) => {
     let correctingMove = false;
     let trap;
     let status;
+    let context = null;
+    let contextObserver = null;
+    if (contextMetadata) {
+        try {
+            const result = contextMetadata.viewerContext({ images: items.map(item => ({ ...item })), rowData: contextMetadata.cell.getRow().getData() });
+            if (result !== null) {
+                if (!result || !(result.element instanceof doc.defaultView.HTMLElement)
+                    || result.element.contains(host)
+                    || (result.cleanup !== undefined && typeof result.cleanup !== 'function')) {
+                    if (typeof result?.cleanup === 'function') result.cleanup();
+                    throw new TypeError('Image viewerContext must return an element and optional cleanup');
+                }
+                context = result;
+            }
+        } catch (error) {
+            console.error('Image viewer context initialization failed', error);
+        }
+    }
     const session = {
         owner,
         viewer: null,
@@ -37,12 +55,17 @@ const openCollection = (items, trigger, owner) => {
             if (disposed) return;
             disposed = true;
             aborter.abort();
+            contextObserver?.disconnect();
             trap?.deactivate({ restore: false });
             session.viewer?.destroy();
             host.remove();
             for (const [element, wasInert] of inertBefore) element.inert = wasInert;
             inertBefore.clear();
             if (activeByDocument.get(doc) === session) activeByDocument.delete(doc);
+            if (context) {
+                try { context.cleanup?.(); } catch (error) { console.error('Image viewer context cleanup failed', error); }
+                context = null;
+            }
             if (restore) {
                 const target = trigger?.isConnected ? trigger : owner.isConnected ? owner : null;
                 if (target) {
@@ -82,6 +105,7 @@ const openCollection = (items, trigger, owner) => {
         doc.addEventListener('pointerup', settleTouch, { signal: aborter.signal });
         doc.addEventListener('pointercancel', settleTouch, { signal: aborter.signal });
         root.addEventListener('click', event => {
+            if (context && event.target.closest?.('.amb-image-viewer__context')) return;
             if (event.isTrusted
                 && performance.now() < guardUntil
                 && (event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents === true)) {
@@ -136,6 +160,45 @@ const openCollection = (items, trigger, owner) => {
     const enhance = () => {
         const root = session.viewer.viewer;
         root.classList.add('amb-image-viewer');
+        if (context) {
+            root.classList.add('amb-image-viewer--context');
+            const toolbar = root.querySelector('.viewer-toolbar');
+            const title = root.querySelector('.viewer-title');
+            const navbar = root.querySelector('.viewer-navbar');
+            const panel = doc.createElement('div');
+            panel.className = 'amb-image-viewer__context';
+            panel.append(context.element);
+            toolbar.prepend(panel);
+            const synchronize = () => {
+                title.style.bottom = `${navbar.offsetHeight + toolbar.offsetHeight}px`;
+                root.style.setProperty('--amb-image-viewer-photo-height', `${title.offsetTop}px`);
+            };
+            synchronize();
+            contextObserver = new ResizeObserver(() => {
+                if (disposed) return;
+                const oldHeight = root.style.getPropertyValue('--amb-image-viewer-photo-height');
+                synchronize();
+                if (oldHeight !== root.style.getPropertyValue('--amb-image-viewer-photo-height') && session.viewer?.viewed) {
+                    session.viewer.resize();
+                }
+            });
+            contextObserver.observe(toolbar);
+            contextObserver.observe(title);
+            contextObserver.observe(navbar);
+            panel.addEventListener('keydown', event => {
+                if (event.key !== 'Tab' && event.key !== 'Escape') event.stopPropagation();
+            }, { signal: aborter.signal });
+            panel.addEventListener('click', event => event.stopPropagation(), { signal: aborter.signal });
+            // The viewer listens for wheel events on the root in capture phase.
+            // Keep its handler for the photo, while allowing normal panel scrolling.
+            const viewerWheel = session.viewer.onWheel;
+            if (viewerWheel) {
+                root.removeEventListener('wheel', viewerWheel, true);
+                root.addEventListener('wheel', event => {
+                    if (!panel.contains(event.target)) viewerWheel(event);
+                }, { capture: true, passive: false, signal: aborter.signal });
+            }
+        }
         enhanceThumbnails(root);
         root.removeAttribute('aria-labelledby');
         root.setAttribute('aria-label', 'Raccolta immagini');
@@ -162,8 +225,11 @@ const openCollection = (items, trigger, owner) => {
             container: root,
             initialFocus: close,
             fallbackFocus: root,
-            getElements: () => [...root.querySelectorAll('[tabindex="0"]')].filter(element => (
+            getElements: () => [...root.querySelectorAll(context ? '[tabindex="0"], .amb-image-viewer__context :is(button,input,select,textarea,a[href],[tabindex])' : '[tabindex="0"]')].filter(element => (
                 element.getClientRects().length && element.getAttribute('aria-disabled') !== 'true'
+                && (!context || (element.tabIndex >= 0 && !element.matches(':disabled')
+                    && !element.closest('[inert], [hidden], [aria-hidden="true"]')
+                    && doc.defaultView.getComputedStyle(element).visibility === 'visible'))
             ))
         });
         trap.activate();
@@ -207,12 +273,19 @@ const openCollection = (items, trigger, owner) => {
         if (!imageData || !viewerData) return { x, y };
         const bound = (position, size, extent, initialPosition, initialSize) => (
             size <= extent
-                ? initialPosition + (initialSize - size) / 2
+                ? (context ? Math.max(0, Math.min(extent - size, initialPosition + (initialSize - size) / 2))
+                    : initialPosition + (initialSize - size) / 2)
                 : Math.max(extent - size, Math.min(0, position))
         );
+        const area = context ? session.viewer.canvas.getBoundingClientRect() : null;
+        const root = context ? session.viewer.viewer.getBoundingClientRect() : null;
+        const originX = area ? area.left - root.left : 0;
+        const originY = area ? area.top - root.top : 0;
+        const width = area ? area.width : viewerData.width;
+        const height = area ? area.height : viewerData.height;
         return {
-            x: bound(x, imageData.width, viewerData.width, initialImageData.x, initialImageData.width),
-            y: bound(y, imageData.height, viewerData.height, initialImageData.y, initialImageData.height)
+            x: originX + bound(x - originX, imageData.width, width, initialImageData.x - originX, initialImageData.width),
+            y: originY + bound(y - originY, imageData.height, height, initialImageData.y - originY, initialImageData.height)
         };
     };
 
@@ -225,6 +298,7 @@ const openCollection = (items, trigger, owner) => {
         }
     };
 
+    try {
     const viewer = new Viewer(host, {
         url: 'data-original', initialViewIndex: 0, loop: false, preload: false,
         rotatable: false, scalable: false, rotateOnGesture: false, rotateOnTouch: false,
@@ -232,7 +306,13 @@ const openCollection = (items, trigger, owner) => {
         keyboard: true, zIndex: 11000, slideOnWheel: false,
         toolbar: { zoomIn: true, zoomOut: true, oneToOne: true, reset: true, prev: true, next: true },
         title: image => image.alt,
-        shown() { guardCompatibilityClick(); enhance(); coordinateDialogFocus(); },
+        shown() {
+            try { guardCompatibilityClick(); enhance(); coordinateDialogFocus(); }
+            catch (error) {
+                session.dispose();
+                console.error('Image viewer initialization failed', error);
+            }
+        },
         view(event) {
             sync(event.detail.index);
             event.detail.image.addEventListener('error', () => {
@@ -247,9 +327,10 @@ const openCollection = (items, trigger, owner) => {
             if (disposed || correctingMove) return;
             const { x, y, oldX, oldY, originalEvent } = event.detail;
             const { imageData, viewerData } = session.viewer;
+            const photoArea = context ? session.viewer.canvas.getBoundingClientRect() : viewerData;
             const touchMove = originalEvent?.pointerType === 'touch' || originalEvent?.type === 'touchmove';
             if (touchMove && session.viewer.options.slideOnTouch
-                && imageData.width <= viewerData.width && imageData.height <= viewerData.height) return;
+                && imageData.width <= photoArea.width && imageData.height <= photoArea.height) return;
             const bounded = boundedPosition(x, y);
             if (Math.abs(bounded.x - x) <= 0.5 && Math.abs(bounded.y - y) <= 0.5) return;
             event.preventDefault();
@@ -267,6 +348,11 @@ const openCollection = (items, trigger, owner) => {
     session.viewer = viewer;
     viewer.show(true);
     return session;
+    } catch (error) {
+        session.dispose();
+        console.error('Image viewer initialization failed', error);
+        return null;
+    }
 };
 
 export const createImageViewerRuntime = tableElement => {
@@ -284,14 +370,14 @@ export const createImageViewerRuntime = tableElement => {
     const imageControl = cell => {
         const trigger = cell?.querySelector?.('.amb-image--viewable');
         const items = trigger && getImageViewerMetadata(trigger);
-        return items?.length ? { trigger, items, openOn: getImageViewerOpenOn(trigger) || 'doubleClick' } : null;
+        return items?.length ? { trigger, items, context: getImageViewerContext(trigger), openOn: getImageViewerOpenOn(trigger) || 'doubleClick' } : null;
     };
     const selectCell = cell => focusCellWithoutEditing({ getElement: () => cell });
     const openCell = cell => {
         const control = imageControl(cell);
         if (!control || activeByDocument.get(doc)?.owner === tableElement) return;
         selectCell(cell);
-        openCollection(control.items, cell, tableElement);
+        openCollection(control.items, cell, tableElement, control.context);
     };
     tableElement.addEventListener('focusin', event => {
         const cell = imageCell(event.target);

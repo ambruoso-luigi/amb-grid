@@ -12,6 +12,18 @@ import { renderImage } from './image-renderer.js';
 /** @typedef {string|ImageItem|ImageItem[]|null|undefined} ImageValue */
 
 /**
+ * @typedef {object} ImageViewerContextResult
+ * @property {HTMLElement} element - Application-owned content shown inside the viewer dialog.
+ * @property {() => void} [cleanup] - Called once when the viewer session ends.
+ */
+
+/**
+ * @callback ImageViewerContext
+ * @param {{images: ReadonlyArray<ImageItem>, rowData: Readonly<Record<string, unknown>>}} context - Normalized images and the row's data, treated as read-only.
+ * @returns {ImageViewerContextResult|null} Content for this opening, or null for the ordinary viewer.
+ */
+
+/**
  * @typedef {object} ImageFormatterOptions
  * @property {number} [width=48] - Thumbnail width in pixels.
  * @property {number} [height=68] - Thumbnail height in pixels.
@@ -19,6 +31,7 @@ import { renderImage } from './image-renderer.js';
  * @property {boolean} [preview=true] - Show the first image on pointer hover or keyboard focus.
  * @property {boolean} [viewer=true] - Enable opening a single image or gallery from its cell.
  * @property {'doubleClick'|'singleClick'} [openOn='doubleClick'] - Open the viewer from a double click/tap on the cell, or immediately from a single click/tap. Enter and Space work in either mode.
+ * @property {ImageViewerContext} [viewerContext] - Optional application content created once per viewer opening; the application owns its content and cleanup. Ignored when viewer is false. Return null to use the ordinary viewer; initialization errors are logged and use the ordinary viewer.
  */
 
 const normalizeImageOptions = options => {
@@ -28,7 +41,7 @@ const normalizeImageOptions = options => {
 
     const normalized = { width: 48, height: 68, fit: 'contain', preview: true, viewer: true, openOn: 'doubleClick', ...options };
     for (const key of Object.keys(options)) {
-        if (!['width', 'height', 'fit', 'preview', 'viewer', 'openOn'].includes(key)) {
+        if (!['width', 'height', 'fit', 'preview', 'viewer', 'openOn', 'viewerContext'].includes(key)) {
             throw new TypeError(`Unknown image formatter option: ${key}`);
         }
     }
@@ -44,6 +57,9 @@ const normalizeImageOptions = options => {
     }
     if (!['doubleClick', 'singleClick'].includes(normalized.openOn)) {
         throw new TypeError('Image openOn must be doubleClick or singleClick');
+    }
+    if (normalized.viewerContext !== undefined && typeof normalized.viewerContext !== 'function') {
+        throw new TypeError('Image viewerContext must be a function');
     }
 
     return normalized;
@@ -94,13 +110,16 @@ export const formatters = {
      * values show a placeholder. Preview opens on hover or focus. With the viewer enabled,
      * one click selects the cell and a double click opens the image or gallery by default;
      * Enter and Space open it from the active cell. Set `openOn: 'singleClick'` for immediate opening.
+     * Optional viewer context is placed in the viewer dialog with internal scrolling as needed.
+     * The supplied cleanup runs once when its viewer session ends. Resizing the viewer or changing
+     * the context dimensions can restore the image to its fitted size.
      *
      * @param {ImageFormatterOptions} [options={}] - Image presentation options.
      * @returns {(cell: {getValue: () => ImageValue}) => HTMLElement} Image cell formatter.
      */
     image(options = {}) {
         const normalizedOptions = normalizeImageOptions(options);
-        const formatter = cell => renderImage(cell.getValue(), normalizedOptions);
+        const formatter = cell => renderImage(cell.getValue(), normalizedOptions, cell);
         formatter._ambFormatterType = 'image';
         return formatter;
     },
