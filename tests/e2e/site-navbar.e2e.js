@@ -10,7 +10,7 @@ test('Vue catalogue guide opens, translates and closes without recreating the gr
     const trigger = catalogue.getByRole('button', { name: 'Guida tecnica demo' });
     await expect(grid.locator('.tabulator-row').first()).toBeVisible();
     await expect(catalogue.locator('.catalog-intro__description')).toContainText('articoli in consultazione');
-    await expect(catalogue.locator('.catalog-intro__sources a')).toHaveAttribute('href', 'https://github.com/ambruoso-luigi/amb-grid/blob/main/examples/vue-demo/IMAGE_SOURCES.md');
+    await expect(catalogue.locator('.catalog-intro__description a.catalog-intro__sources')).toHaveAttribute('href', 'https://github.com/ambruoso-luigi/amb-grid/blob/main/examples/vue-demo/IMAGE_SOURCES.md');
     const original = await grid.elementHandle();
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(panel).toHaveAttribute('aria-hidden', 'true');

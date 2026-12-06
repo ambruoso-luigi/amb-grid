@@ -15,6 +15,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 
         await expect(row.locator('[tabulator-field="images"]')).toHaveClass(/demo-crud-tutorial-target/);
         await row.locator('[tabulator-field="images"] button').dblclick();
         await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+        await expect.poll(() => page.locator('.viewer-canvas img').evaluate(image => parseFloat(image.style.width) || 0)).toBeGreaterThan(0);
         await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
         await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
         const image = page.locator('.viewer-canvas img');
@@ -71,6 +72,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 
         await page.keyboard.press('Escape');
         await expect(panel).toHaveAttribute('data-tutorial-step', 'complete');
         const finish = panel.getByRole('button', { name: 'Fine' });
+        await expect(panel.locator('.demo-action-tutorial__complete-button--guide svg')).toHaveCSS('color', 'rgb(20, 118, 93)');
         const finishRay = await finish.evaluate(el => { const s = getComputedStyle(el, '::before'); return { image: decodeURIComponent(s.backgroundImage), filter: s.filter, animation: s.animationName, duration: s.animationDuration, width: s.width, height: s.height }; });
         expect(finishRay.image).toContain('#23876C');
         expect(finishRay.filter).toContain('rgb(116, 183, 157)');
@@ -134,6 +136,7 @@ test('Vue tutorial explains confirmation when resizing invalidates the fit refer
     await expect(row).toBeAttached();
     await page.getByRole('button', { name: 'Avvia tutorial' }).click();
     await row.locator('[tabulator-field="images"] button').dblclick();
+    await expect.poll(() => page.locator('.viewer-canvas img').evaluate(image => parseFloat(image.style.width) || 0)).toBeGreaterThan(0);
     await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
     const panel = page.locator('#vue-collections-tutorial');
     await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
@@ -238,6 +241,7 @@ test('Vue tutorial supports wheel zoom and viewport resizing', async ({ page }) 
     await expect(row).toBeAttached();
     await page.getByRole('button', { name: 'Avvia tutorial' }).click();
     await row.locator('[tabulator-field="images"] button').dblclick();
+    await expect.poll(() => page.locator('.viewer-canvas img').evaluate(image => parseFloat(image.style.width) || 0)).toBeGreaterThan(0);
     await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
     const panel = page.locator('#vue-collections-tutorial');
     await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');

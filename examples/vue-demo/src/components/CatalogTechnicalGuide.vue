@@ -71,8 +71,7 @@ const text = computed(() => copy[language.value]);
         <span class="catalog-guide__chevron" :data-open="open" v-html="chevron"></span>
       </button>
     </div>
-    <p class="catalog-intro__description">{{ count }} {{ text.description }}</p>
-    <p class="catalog-intro__sources"><a href="https://github.com/ambruoso-luigi/amb-grid/blob/main/examples/vue-demo/IMAGE_SOURCES.md" target="_blank" rel="noopener noreferrer">{{ text.sources }}</a></p>
+    <p class="catalog-intro__description">{{ count }} {{ text.description }} · <a class="catalog-intro__sources" href="https://github.com/ambruoso-luigi/amb-grid/blob/main/examples/vue-demo/IMAGE_SOURCES.md" target="_blank" rel="noopener noreferrer">{{ text.sources }}</a></p>
   </div>
   <div id="vue-catalogue-technical-guide" class="catalog-guide" :data-open="open" :aria-hidden="!open" :inert="!open">
     <div class="catalog-guide__clip">
@@ -125,10 +124,9 @@ const text = computed(() => copy[language.value]);
 .catalog-intro h2 { color: #10233f; font-size: clamp(30px, 3.4vw, 42px); font-weight: 750; letter-spacing: -.04em; line-height: 1.08; margin: 0; min-width: 0; }
 .catalog-intro__commands { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; justify-self: end; }
 .catalog-intro__description { color: #40566f; font-size: 16px; font-weight: 400; grid-column: 1 / -1; line-height: 1.6; margin: 10px 0 0; }
-.catalog-intro__sources { grid-column: 1 / -1; line-height: 1.5; margin: 2px 0 0; }
-.catalog-intro__sources a { color: #14654f; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-.catalog-intro__sources a:hover { color: #126b55; }
-.catalog-intro__sources a:focus-visible, .catalog-guide__trigger:focus-visible { outline: 2px solid #19866b; outline-offset: 2px; }
+.catalog-intro__sources { color: #14654f; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.catalog-intro__sources:hover { color: #126b55; }
+.catalog-intro__sources:focus-visible, .catalog-guide__trigger:focus-visible { outline: 2px solid #19866b; outline-offset: 2px; }
 .catalog-guide__trigger { align-items: center; background: #e0f3eb; border: 1px solid #a6dccb; border-radius: 8px; box-sizing: border-box; color: #10233f; cursor: pointer; display: grid; font: inherit; gap: 8px; grid-template-columns: 30px minmax(0, 1fr) 32px; min-height: 42px; padding: 5px 10px; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; width: auto; }
 .catalog-guide__trigger:hover { background: #d1ebe0; border-color: #19866b; }
 .catalog-guide__trigger-title { font-size: 14px; font-weight: 750; line-height: 1.3; white-space: nowrap; }

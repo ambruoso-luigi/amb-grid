@@ -13,7 +13,9 @@ const tutorialHost = ref<HTMLDivElement | null>(null);
 const tutorialButton = ref<HTMLButtonElement | null>(null);
 const guide = ref<InstanceType<typeof CatalogTechnicalGuide> | null>(null);
 const tutorialIcon = demoIcon('tutorialPlay', { size: 21, strokeWidth: 2.6 });
-const items = createAntiqueItems();
+const exhibitionOrder = [21, 26, 27, 6, 7, 4, 13, 12, 10, 2, 1, 19, 28, 18, 25];
+const exhibitionRank = new Map(exhibitionOrder.map((id, index) => [id, index]));
+const items = createAntiqueItems().sort((a, b) => (exhibitionRank.get(a.id) ?? Infinity) - (exhibitionRank.get(b.id) ?? Infinity));
 let grid: ReturnType<typeof AMB.table> | null = null;
 let tutorial: ReturnType<typeof createCatalogTutorial> | null = null;
 
@@ -32,8 +34,7 @@ onMounted(() => {
       searchFilterStatus: false
     },
     layout: 'fitColumns',
-    height: 540,
-    initialSort: [{ column: 'name', dir: 'asc' }],
+    height: 758,
     columns: [
       { title: 'Codice', field: 'code', width: 115, sorter: 'string' },
       { title: 'Oggetto', field: 'name', minWidth: 260, widthGrow: 3, sorter: 'string', sorterParams: { locale: 'it' } },
