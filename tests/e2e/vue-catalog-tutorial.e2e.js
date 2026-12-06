@@ -36,32 +36,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 
         await page.mouse.move(canvas.x + canvas.width / 2 + 70, canvas.y + canvas.height / 2 + 40, { steps: 8 });
         await page.mouse.up();
         await expect(panel).toHaveAttribute('data-tutorial-step', 'fit');
-        await expect(panel.locator('.vue-tutorial-confirm')).toBeHidden();
-        if (viewport.width === 375) {
-            await page.keyboard.press('Escape');
-            await expect(panel).toHaveAttribute('data-tutorial-action-index', '0');
-            await expect(panel).toContainText('Riapri la galleria');
-            await expect(row.locator('[tabulator-field="images"]')).toHaveClass(/demo-crud-tutorial-target/);
-            await row.locator('[tabulator-field="images"] button').dblclick();
-            await expect(panel).toHaveAttribute('data-tutorial-step', 'fit');
-        }
-        await page.locator('.viewer-toolbar [data-viewer-action="one-to-one"]').click();
-        await expect(panel).toHaveAttribute('data-tutorial-action-index', '0');
-        await page.setViewportSize({ width: viewport.width + 10, height: viewport.height });
-        await expect(panel).toHaveAttribute('data-tutorial-action-index', '0');
-        const previous = page.locator('.viewer-toolbar [data-viewer-action="prev"]');
-        const next = page.locator('.viewer-toolbar [data-viewer-action="next"]');
-        await (await previous.getAttribute('aria-disabled') === 'true' ? next : previous).click();
-        await expect(panel).toHaveAttribute('data-tutorial-action-index', '0');
-        await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
-        await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
-        await page.evaluate(() => document.querySelector('.amb-image-viewer').addEventListener('click', event => {
-            if (event.target.closest('[data-viewer-action="reset"]')) event.stopPropagation();
-        }, { capture: true, once: true }));
-        await page.locator('.viewer-toolbar [data-viewer-action="reset"]').click();
-        await expect(panel).toHaveAttribute('data-tutorial-action-index', '0');
-        await page.locator('.viewer-toolbar [data-viewer-action="reset"]').click();
-        await expect(panel).toHaveAttribute('data-tutorial-action-index', '1');
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        expect((await context.boundingBox()).height).toBe(contextHeight);
+        expect((await image.boundingBox()).width).toBeGreaterThan(before.width);
+        await expect(panel.locator('.vue-tutorial-confirm')).toHaveCount(0);
+        await expect(panel.locator('.demo-action-tutorial__instruction')).toContainText('Puoi adattare');
         if (viewport.width === 375) await page.locator('.amb-image-viewer .viewer-button').click();
         else await page.keyboard.press('Escape');
         await expect(panel).toHaveAttribute('data-tutorial-step', 'notes');
@@ -129,7 +108,7 @@ test('Vue tutorial resumes after an early viewer close and can restart', async (
     await expect(panel).toContainText('Discover the photo gallery');
 });
 
-test('Vue tutorial explains confirmation when resizing invalidates the fit reference', async ({ page }) => {
+test('Vue tutorial advances when Reset is used before closing', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/vue/');
     const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
@@ -147,14 +126,42 @@ test('Vue tutorial explains confirmation when resizing invalidates the fit refer
     await page.mouse.move(canvas.x + canvas.width / 2 + 70, canvas.y + canvas.height / 2 + 40, { steps: 8 });
     await page.mouse.up();
     await expect(panel).toHaveAttribute('data-tutorial-step', 'fit');
-    await page.setViewportSize({ width: 1024, height: 768 });
     await page.locator('.viewer-toolbar [data-viewer-action="reset"]').click();
-    await expect(panel).toHaveAttribute('data-tutorial-action-index', '0');
-    await expect(panel.locator('.demo-action-tutorial__instruction')).toContainText('premi Ho adattato');
-    await panel.getByRole('button', { name: "Ho adattato l'immagine" }).click();
-    await expect(panel).toHaveAttribute('data-tutorial-action-index', '1');
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'fit');
     await page.keyboard.press('Escape');
     await expect(panel).toHaveAttribute('data-tutorial-step', 'notes');
+    await expect(row.locator('[tabulator-field="notes"]')).toHaveClass(/demo-crud-tutorial-target/);
+});
+
+test('closing a viewer in steps two through four preserves tutorial progress', async ({ page }) => {
+    await page.goto('/vue/');
+    const panel = page.locator('#vue-collections-tutorial');
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    const photo = row.locator('[tabulator-field="images"] button');
+    await expect(row).toBeAttached();
+    await page.getByRole('button', { name: 'Avvia tutorial' }).click();
+    await photo.dblclick();
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+    const other = page.locator('.tabulator-row').filter({ hasNotText: 'ADT-006' }).locator('[tabulator-field="images"] button').first();
+    await other.dblclick();
+    await expect(page.locator('.amb-image-viewer__context')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+    await photo.dblclick();
+    await expect.poll(() => page.locator('.viewer-canvas img').evaluate(image => parseFloat(image.style.width) || 0)).toBeGreaterThan(0);
+    await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+    await photo.dblclick();
+    await expect.poll(() => page.locator('.viewer-canvas img').evaluate(image => parseFloat(image.style.width) || 0)).toBeGreaterThan(0);
+    await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+    await expect(panel).toContainText('Riapri la galleria');
 });
 
 for (const mode of ['photo', 'cell', 'Enter', 'Space']) {

@@ -26,8 +26,6 @@
 #vue-collections-tutorial .demo-action-tutorial__complete-button--guide svg { color: #14765d; }
 .vue-tutorial-recovery { color: #176e58; font-size: 13px; grid-area: result; margin: 0; }
 .vue-tutorial-recovery:empty { display: none; }
-.vue-tutorial-confirm { grid-area: result; justify-self: start; }
-.vue-tutorial-confirm[hidden] { display: none; }
 .vue-tutorial-viewer { font-family: var(--demo-tutorial-font-family); }
 .vue-tutorial-viewer #vue-collections-tutorial { margin: 0; }
 .antique-catalog .tabulator-cell.demo-crud-tutorial-target::after { border-color: #23876c; box-shadow: 0 0 0 4px rgb(35 135 108 / 25%); }

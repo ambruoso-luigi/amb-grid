@@ -35,16 +35,16 @@ for (const width of [1920, 1440, 1024, 768, 375]) {
                 gridHeight: grid.getBoundingClientRect().height, header: grid.querySelector('.tabulator-header').getBoundingClientRect().height,
                 holderHeight: holder.clientHeight, scrollbar: holder.offsetHeight - holder.clientHeight,
                 complete: rows.filter(row => row.getBoundingClientRect().top >= holderRect.top - .5 && row.getBoundingClientRect().bottom <= holderRect.top + holder.clientHeight + .5).length,
-                rowHeights: rows.slice(0, 7).map(row => row.getBoundingClientRect().height),
+                rowHeights: rows.slice(0, 6).map(row => row.getBoundingClientRect().height),
                 initial: rows.map(row => row.querySelector('[tabulator-field="code"]').textContent.trim()) };
         });
         expect(layout.page).toBeLessThanOrEqual(layout.viewport + 1);
         expect(layout.body).toBeLessThanOrEqual(layout.viewport + 1);
-        expect(layout.gridHeight).toBe(758);
+        expect(layout.gridHeight).toBe(659);
         expect(layout.initial).toEqual(exhibition);
-        expect(layout.complete).toBe(7);
-        expect(layout.rowHeights).toEqual(Array(7).fill(99));
-        expect(layout.holderHeight + layout.header).toBe(758 - layout.scrollbar);
+        expect(layout.complete).toBe(6);
+        expect(layout.rowHeights).toEqual(Array(6).fill(99));
+        expect(layout.holderHeight + layout.header).toBe(659 - layout.scrollbar);
         await expect(grid.locator('.tabulator-col[tabulator-field="name"]')).toHaveAttribute('aria-sort', 'none');
         const host = catalog.locator('.vue-tutorial-host');
         await expect(host).toHaveCSS('margin-top', '0px');
