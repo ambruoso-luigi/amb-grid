@@ -111,7 +111,8 @@ onBeforeUnmount(() => {
 .antique-catalog :deep(.tabulator-cell[tabulator-field="code"]) { color: #79603a; font-variant-numeric: tabular-nums; }
 .antique-catalog :deep(.tabulator-cell[tabulator-field="name"]) { font-weight: 600; }
 .antique-catalog :deep(.tabulator-cell[tabulator-field="price"]) { font-variant-numeric: tabular-nums; font-weight: 600; }
-.antique-catalog :deep(.tabulator-cell:focus-visible) { outline: 2px solid #6c8060; outline-offset: -2px; }
+.antique-catalog :deep(.tabulator-cell) { --amb-color-focus: #ac8d55; --amb-readonly-actionable-marker: #ac8d55; }
+.antique-catalog :deep(.tabulator-cell:focus-visible) { outline: 2px solid #ac8d55; outline-offset: -2px; }
 </style>
 
 <style>

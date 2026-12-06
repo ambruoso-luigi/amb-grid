@@ -7,7 +7,7 @@ const copy = {
   it: {
     'vue.title': 'Esplora le collezioni', 'vue.done': 'Hai esplorato le gallerie fotografiche, utilizzato lo zoom interattivo e consultato le descrizioni degli oggetti. Ora puoi continuare a scoprire liberamente il catalogo.',
     'vue.one': 'Scopri la galleria fotografica', 'vue.two': 'Esplora le fotografie', 'vue.three': 'Ingrandisci i dettagli', 'vue.four': "Esplora l'immagine ingrandita", 'vue.five': 'Torna alla visualizzazione completa', 'vue.six': "Scopri la storia dell'oggetto",
-    'vue.photo': "Passa il mouse sulla fotografia del fonografo a cilindri per visualizzare l'anteprima, poi apri la galleria fotografica con doppio clic, Enter o Spazio.",
+    'vue.photo': "Passa il mouse sulla fotografia del fonografo per vedere l'anteprima. [[Apri quindi la galleria con un doppio clic oppure premi Invio o Spazio.]]",
     'vue.photoTouch': 'Apri la galleria fotografica del fonografo a cilindri con un doppio tocco.',
     'vue.navigate': "Questo oggetto dispone di più fotografie. Passa all'immagine successiva utilizzando le frecce della tastiera, i pulsanti del visualizzatore oppure le miniature.",
     'vue.zoom': "Usa la rotella del mouse oppure allontana due dita sull'immagine per ingrandirla e osservarne i dettagli. Puoi usare anche il pulsante di zoom.",
@@ -21,7 +21,7 @@ const copy = {
   en: {
     'vue.title': 'Explore the collections', 'vue.done': 'You have explored photo galleries, used interactive zoom and opened detailed object descriptions. You can now continue browsing the catalogue freely.',
     'vue.one': 'Discover the photo gallery', 'vue.two': 'Explore the photographs', 'vue.three': 'Zoom in on the details', 'vue.four': 'Explore the zoomed image', 'vue.five': 'Return to the full image', 'vue.six': "Discover the object's story",
-    'vue.photo': 'Hover over the cylinder phonograph photograph to see a preview, then open its photo gallery with a double click, Enter or Space.',
+    'vue.photo': 'Hover over the phonograph photograph to see a preview. [[Then open the gallery with a double click, or press Enter or Space.]]',
     'vue.photoTouch': 'Open the cylinder phonograph photo gallery with a double tap.',
     'vue.navigate': 'This object has several photographs. Switch to the next image using the arrow keys, the viewer controls or the thumbnails.',
     'vue.zoom': 'Use the mouse wheel or spread two fingers apart on the image to zoom in and explore its details. You can also use the zoom button.',
@@ -108,7 +108,7 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
       queueMicrotask(() => document.querySelector<HTMLElement>('.amb-image-viewer .viewer-button')?.click());
     }
   }, { signal: aborter.signal });
-  launcher.addEventListener('click', () => controller.reopen(), { signal: aborter.signal });
+  launcher.addEventListener('click', () => { finished = false; controller.reopen(); }, { signal: aborter.signal });
   confirm.addEventListener('click', () => controller.notify('fit', true, controller.capture()), { signal: aborter.signal });
   const isSource = (target: EventTarget | null) => target === activeSource;
   const sizeContext = () => {
