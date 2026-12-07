@@ -1,4 +1,5 @@
 import type { AntiqueItem } from '../models/antique-item';
+import { englishCategories, englishConditions, englishItems } from './antique-items.en';
 
 // Demonstration records: dates are approximate, prices simulated, licensed photographs show illustrative analogues.
 // Historical notes describe the object type, without certified makers or provenance.
@@ -187,3 +188,18 @@ export const createAntiqueItems = (): AntiqueItem[] => antiqueItems.map(item => 
   materials: [...item.materials],
   images: item.images.map(image => ({ ...image }))
 }));
+
+export type LocalizedAntiqueItem = Omit<AntiqueItem, 'category' | 'condition'> & { category: string; condition: string };
+
+export function createLocalizedAntiqueItems(locale: 'it' | 'en'): LocalizedAntiqueItem[] {
+  return createAntiqueItems().map(item => {
+    if (locale === 'it') return item;
+    const translation = englishItems[item.id];
+    if (!translation || translation.images.length !== item.images.length) throw new Error(`Missing English translation for ${item.code}`);
+    return {
+      ...item, name: translation.name, category: englishCategories[item.category], period: translation.period,
+      materials: [...translation.materials], condition: englishConditions[item.condition], notes: translation.notes,
+      images: item.images.map((image, index) => ({ ...image, ...translation.images[index] }))
+    };
+  });
+}
