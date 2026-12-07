@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { setSiteLanguage } from './helpers/site-language.js';
+import { monitorVueOverflow, expectNoVueOverflow } from './helpers/vue-overflow.js';
 
 const exhibition = ['ADT-021', 'ADT-026', 'ADT-027', 'ADT-006', 'ADT-007', 'ADT-004', 'ADT-013', 'ADT-012', 'ADT-010', 'ADT-002', 'ADT-001', 'ADT-019', 'ADT-028', 'ADT-018', 'ADT-025'];
 
-for (const width of [1920, 1440, 1024, 768, 375]) {
+for (const width of [1920, 1440, 1024, 768, 641, 640, 500, 375]) {
     test(`Vue catalog layout at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'it'));
@@ -35,23 +36,23 @@ for (const width of [1920, 1440, 1024, 768, 375]) {
                 gridHeight: grid.getBoundingClientRect().height, header: grid.querySelector('.tabulator-header').getBoundingClientRect().height,
                 holderHeight: holder.clientHeight, scrollbar: holder.offsetHeight - holder.clientHeight,
                 complete: rows.filter(row => row.getBoundingClientRect().top >= holderRect.top - .5 && row.getBoundingClientRect().bottom <= holderRect.top + holder.clientHeight + .5).length,
-                rowHeights: rows.slice(0, 6).map(row => row.getBoundingClientRect().height),
+                rowHeights: rows.slice(0, 5).map(row => row.getBoundingClientRect().height),
                 initial: rows.map(row => row.querySelector('[tabulator-field="code"]').textContent.trim()) };
         });
         expect(layout.page).toBeLessThanOrEqual(layout.viewport + 1);
         expect(layout.body).toBeLessThanOrEqual(layout.viewport + 1);
-        expect(layout.gridHeight).toBe(659);
+        expect(layout.gridHeight).toBe(560);
         expect(layout.initial).toEqual(exhibition);
-        expect(layout.complete).toBe(6);
-        expect(layout.rowHeights).toEqual(Array(6).fill(99));
-        expect(layout.holderHeight + layout.header).toBe(659 - layout.scrollbar);
+        expect(layout.complete).toBe(5);
+        expect(layout.rowHeights).toEqual(Array(5).fill(99));
+        expect(layout.holderHeight + layout.header).toBe(560 - layout.scrollbar);
         await expect(grid.locator('.tabulator-col[tabulator-field="name"]')).toHaveAttribute('aria-sort', 'none');
         const host = catalog.locator('.vue-tutorial-host');
         await expect(host).toHaveCSS('margin-top', '0px');
         await catalog.getByRole('button', { name: 'Avvia tutorial' }).click();
         await expect(host).toHaveCSS('margin-top', '12px');
         await expect.poll(() => catalog.evaluate(root => Math.abs(root.querySelector('#vue-collections-tutorial').getBoundingClientRect().top - root.querySelector('.catalog-intro__description').getBoundingClientRect().bottom - 12))).toBeLessThan(.5);
-        await expect(grid.locator('.tabulator-row').filter({ hasText: 'ADT-006' }).locator('[tabulator-field="images"]')).toHaveClass(/demo-crud-tutorial-target/);
+        await expect(grid.locator('.tabulator-row').filter({ hasText: 'ADT-026' }).locator('[tabulator-field="images"]')).toHaveClass(/demo-crud-tutorial-target/);
         await catalog.locator('#vue-collections-tutorial').getByRole('button', { name: 'Chiudi' }).click();
         await expect(host).toHaveCSS('margin-top', '0px');
         await setSiteLanguage(page, 'en');
@@ -66,8 +67,72 @@ test('Vue catalog retains all records and supports manual sorting', async ({ pag
     const rows = grid.locator('.tabulator-row [tabulator-field="code"]');
     await expect(rows).toHaveCount(15);
     expect(await rows.allTextContents()).toEqual(exhibition);
+    await rows.last().scrollIntoViewIfNeeded();
+    await expect(rows.last()).toBeInViewport();
+    await expect.poll(() => grid.locator('.tabulator-tableholder').evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await grid.locator('.tabulator-tableholder').evaluate(el => { el.scrollTop = 0; });
+    await expect(rows.first()).toHaveText('ADT-021');
     await grid.locator('.tabulator-col[tabulator-field="name"]').click();
     await expect(grid.locator('.tabulator-col[tabulator-field="name"]')).toHaveAttribute('aria-sort', 'ascending');
     await expect(rows.nth(1)).toHaveText('ADT-019');
     expect(new Set(await rows.allTextContents()).size).toBe(15);
 });
+
+test('Vue page remains within the viewport during catalog interactions and resizing', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await monitorVueOverflow(page);
+    await page.goto('/vue/');
+    const guide = page.getByRole('button', { name: 'Guida tecnica demo' });
+    const catalog = page.locator('.antique-catalog');
+    const phonograph = catalog.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    await expect(phonograph).toBeAttached();
+    await page.evaluate(() => { window.__vuePhase = 'guide-opening'; });
+    await guide.click();
+    for (const width of [1920, 1440, 1024, 768, 641, 640, 500, 375]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
+    await page.evaluate(() => { window.__vuePhase = 'guide-closing'; });
+    await guide.click();
+    await page.evaluate(() => { window.__vuePhase = 'ordinary-viewer'; });
+    await phonograph.locator('[tabulator-field="images"] button').dblclick();
+    await expect(page.locator('.amb-image-viewer')).toBeVisible();
+    await expect(page.locator('.amb-image-viewer__context')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(phonograph.locator('[tabulator-field="images"]')).toBeFocused();
+    await page.evaluate(() => { window.__vuePhase = 'notes'; });
+    await phonograph.locator('[tabulator-field="notes"]').dblclick();
+    await expect(page.locator('[role="dialog"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { window.__vuePhase = 'getting-started'; });
+    await page.locator('#vue-getting-started').scrollIntoViewIfNeeded();
+    const code = page.locator('.vue-start-code').first();
+    const codeScroll = await code.evaluate(el => { el.scrollLeft = el.scrollWidth; return { scroll: el.scrollLeft, width: el.clientWidth, content: el.scrollWidth }; });
+    expect(codeScroll.content).toBeGreaterThan(codeScroll.width);
+    expect(codeScroll.scroll).toBeGreaterThan(0);
+    for (const width of [400, 500, 640, 641, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
+    await expectNoVueOverflow(page);
+});
+
+for (const width of [1440, 375]) {
+    test(`Vue Notes preview stays inside the viewport at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await monitorVueOverflow(page);
+        await page.goto('/vue/');
+        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
+        await expect(row).toBeAttached();
+        await row.locator('[tabulator-field="notes"]').hover();
+        const tooltip = page.locator('.antique-notes-tooltip.teh-floating-message--visible');
+        await expect(tooltip).toBeVisible();
+        await expect(tooltip).toContainText("Storia dell'oggetto");
+        const box = await tooltip.boundingBox();
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        await expectNoVueOverflow(page);
+    });
+}

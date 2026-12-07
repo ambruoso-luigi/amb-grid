@@ -14,6 +14,9 @@ body { min-width: 320px; min-height: 100vh; margin: 0; }
 /* Floating Messages are mounted in body, outside the component's scoped styles. */
 .teh-floating-message.antique-notes-tooltip {
   max-width: min(520px, calc(100vw - 32px));
+  left: auto !important;
+  right: 16px;
+  transform: translate(0, -100%);
   padding: 14px 16px;
   border: 1px solid #ac8d55;
   background: #fffaf0;

@@ -34,7 +34,7 @@ onMounted(() => {
       searchFilterStatus: false
     },
     layout: 'fitColumns',
-    height: 659,
+    height: 560,
     columns: [
       { title: 'Codice', field: 'code', width: 115, sorter: 'string' },
       { title: 'Oggetto', field: 'name', minWidth: 260, widthGrow: 3, sorter: 'string', sorterParams: { locale: 'it' } },

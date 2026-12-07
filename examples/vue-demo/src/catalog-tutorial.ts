@@ -3,31 +3,32 @@ import '../../../src/demo/components/demo-tutorial-effects.css';
 import './catalog-tutorial.css';
 
 const prefix = 'vue.collections';
+const TUTORIAL_ITEM_ID = 26;
 const copy = {
   it: {
     'vue.title': 'Esplora le collezioni', 'vue.done': 'Hai esplorato le gallerie fotografiche, utilizzato lo zoom interattivo e consultato le descrizioni degli oggetti. Ora puoi continuare a scoprire liberamente il catalogo.',
-    'vue.one': 'Scopri la galleria fotografica', 'vue.two': 'Esplora le fotografie', 'vue.three': 'Ingrandisci i dettagli', 'vue.four': "Esplora l'immagine ingrandita", 'vue.five': 'Torna alla visualizzazione completa', 'vue.six': "Scopri la storia dell'oggetto",
-    'vue.photo': "Passa il mouse sulla fotografia del fonografo per vedere l'anteprima. [[Apri quindi la galleria con un doppio clic oppure premi Invio o Spazio.]]",
-    'vue.photoTouch': 'Apri la galleria fotografica del fonografo a cilindri con un doppio tocco.',
-    'vue.navigate': "Questo oggetto dispone di più fotografie. Passa all'immagine successiva utilizzando le frecce della tastiera, i pulsanti del visualizzatore oppure le miniature.",
-    'vue.zoom': "Usa la rotella del mouse oppure allontana due dita sull'immagine per ingrandirla e osservarne i dettagli. Puoi usare anche il pulsante di zoom.",
-    'vue.pan': "Trascina l'immagine ingrandita per osservare anche i dettagli che non sono più visibili nella finestra. Se necessario, ingrandiscila ancora.",
-    'vue.fit': "Puoi adattare nuovamente l'immagine alla finestra utilizzando il comando Reset. Chiudi quindi il visualizzatore con Esc oppure con il pulsante di chiusura.",
-    'vue.notes': "Apri la cella Note del fonografo per leggere la descrizione completa dell'oggetto.",
-    'vue.reopen': 'Riapri la galleria del fonografo per continuare.',
+    'vue.one': 'Scopri la radio', 'vue.two': 'Esplora la galleria', 'vue.three': 'Ingrandisci i dettagli', 'vue.four': "Sposta l'immagine", 'vue.five': 'Torna alla visualizzazione completa', 'vue.six': 'Scopri la sua storia',
+    'vue.photo': "Passa il mouse sulla fotografia della radio per vedere l'anteprima. [[Apri quindi la galleria con un doppio clic oppure seleziona la cella e premi Invio o Spazio.]]",
+    'vue.photoTouch': 'Apri la galleria fotografica della radio con un doppio tocco.',
+    'vue.navigate': "La radio dispone di tre fotografie. Usa le frecce della tastiera, i pulsanti del visualizzatore oppure le miniature per passare a un'altra fotografia.",
+    'vue.zoom': "Usa la rotella del mouse oppure allontana due dita sull'immagine per ingrandirla e osservarne i dettagli. Puoi utilizzare anche il pulsante di zoom (+).",
+    'vue.pan': "Trascina l'immagine ingrandita per esplorarne le diverse parti. Se necessario, ingrandiscila ancora.",
+    'vue.fit': 'Puoi premere il pulsante Reset per adattare nuovamente la fotografia alla finestra. Chiudi quindi il visualizzatore con Esc oppure con il pulsante di chiusura.',
+    'vue.notes': 'Apri la cella Note della radio per leggere la sua storia e le caratteristiche tecniche.',
+    'vue.reopen': 'Riapri la galleria della radio per continuare.',
     'vue.collections.tutorialCompleteTitle': 'Tutorial completato', 'vue.collections.tutorialLabel': 'Tutorial', 'vue.collections.tutorialFinish': 'Fine', 'vue.collections.tutorialOpenGuide': 'Apri guida tecnica', 'vue.collections.tutorialClose': 'Chiudi', 'vue.collections.tutorialRestoring': 'Attendere...', 'vue.collections.tutorialRestoreFailed': 'Operazione non riuscita.',
   },
   en: {
     'vue.title': 'Explore the collections', 'vue.done': 'You have explored photo galleries, used interactive zoom and opened detailed object descriptions. You can now continue browsing the catalogue freely.',
-    'vue.one': 'Discover the photo gallery', 'vue.two': 'Explore the photographs', 'vue.three': 'Zoom in on the details', 'vue.four': 'Explore the zoomed image', 'vue.five': 'Return to the full image', 'vue.six': "Discover the object's story",
-    'vue.photo': 'Hover over the phonograph photograph to see a preview. [[Then open the gallery with a double click, or press Enter or Space.]]',
-    'vue.photoTouch': 'Open the cylinder phonograph photo gallery with a double tap.',
-    'vue.navigate': 'This object has several photographs. Switch to the next image using the arrow keys, the viewer controls or the thumbnails.',
-    'vue.zoom': 'Use the mouse wheel or spread two fingers apart on the image to zoom in and explore its details. You can also use the zoom button.',
-    'vue.pan': 'Drag the zoomed image to explore details that are no longer visible within the window. Zoom in further if necessary.',
-    'vue.fit': 'You can fit the image to the window again using the Reset control. Then close the viewer using Esc or the close button.',
-    'vue.notes': "Open the phonograph's Notes (Note) cell to read the object's full description.",
-    'vue.reopen': 'Reopen the phonograph gallery to continue.',
+    'vue.one': 'Discover the radio', 'vue.two': 'Explore the gallery', 'vue.three': 'Zoom in on the details', 'vue.four': 'Move the image', 'vue.five': 'Return to the full image', 'vue.six': 'Discover its history',
+    'vue.photo': "Hover over the radio's photograph to see a preview. [[Then open the gallery with a double click, or select the cell and press Enter or Space.]]",
+    'vue.photoTouch': "Open the radio's photo gallery with a double tap.",
+    'vue.navigate': 'The radio has three photographs. Use the arrow keys, the viewer controls or the thumbnails to switch to another photograph.',
+    'vue.zoom': 'Use the mouse wheel or spread two fingers apart on the image to zoom in and explore its details. You can also use the zoom button (+).',
+    'vue.pan': 'Drag the zoomed image to explore its different areas. Zoom in further if necessary.',
+    'vue.fit': 'You can press Reset to fit the photograph to the window again. Then close the viewer using Esc or the close button.',
+    'vue.notes': "Open the radio's Notes (Note) cell to read about its history and technical features.",
+    'vue.reopen': "Reopen the radio's gallery to continue.",
     'vue.collections.tutorialCompleteTitle': 'Tutorial completed', 'vue.collections.tutorialLabel': 'Tutorial', 'vue.collections.tutorialFinish': 'Finish', 'vue.collections.tutorialOpenGuide': 'Open technical guide', 'vue.collections.tutorialClose': 'Close', 'vue.collections.tutorialRestoring': 'Please wait...', 'vue.collections.tutorialRestoreFailed': 'Operation failed.',
   },
 };
@@ -65,9 +66,9 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
     const table = grid; if (!table) return;
     const step = state?.stepId;
     try {
-      await table.scrollToRow(6, 'nearest', false);
+      await table.scrollToRow(TUTORIAL_ITEM_ID, 'nearest', false);
       if (!alive || grid !== table || state?.hidden || state?.stepId !== step) return;
-      const getCell = () => table.getRows().find((item: { getData: () => { id: number } }) => item.getData().id === 6)?.getCell(field)?.getElement() as HTMLElement | undefined;
+      const getCell = () => table.getRows().find((item: { getData: () => { id: number } }) => item.getData().id === TUTORIAL_ITEM_ID)?.getCell(field)?.getElement() as HTMLElement | undefined;
       getCell()?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       if (!alive || grid !== table || state?.hidden || state?.stepId !== step) return;
@@ -163,7 +164,7 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
   }, { capture: true, signal: aborter.signal });
   const onEditing = (value: unknown) => {
     const cell = value as { getField: () => string; getRow: () => { getData: () => { id: number } } };
-    if (cell.getField() === 'notes' && cell.getRow().getData().id === 6 && controller.capture()?.stepId === 'notes') noteTicket = controller.capture();
+    if (cell.getField() === 'notes' && cell.getRow().getData().id === TUTORIAL_ITEM_ID && controller.capture()?.stepId === 'notes') noteTicket = controller.capture();
   };
   const onCancelled = () => { if (noteTicket) controller.notify('notes', true, noteTicket); noteTicket = null; };
   const onBuilt = () => controller.refresh();
@@ -171,7 +172,7 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
     if (!grid || !state || state.hidden || state.complete) return;
     const field = state.stepId === 'gallery' ? 'images' : state.stepId === 'notes' ? 'notes' : null;
     if (!field) return;
-    const row = grid.getRows().find((item: { getData: () => { id: number } }) => item.getData().id === 6);
+    const row = grid.getRows().find((item: { getData: () => { id: number } }) => item.getData().id === TUTORIAL_ITEM_ID);
     const element = row?.getCell(field)?.getElement() as HTMLElement | undefined;
     if (!element || element === highlighted) return;
     clearHighlight(); highlighted = element;
@@ -180,7 +181,7 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
   return {
     bind(next: Grid) { grid = next; grid.on('tableBuilt', onBuilt); grid.on('renderComplete', onRendered); grid.on('cellEditing', onEditing); grid.on('cellEditCancelled', onCancelled); },
     viewerContext({ images, rowData }: ContextArgs) {
-      if (!state || state.hidden || state.complete || rowData.id !== 6 || !['gallery', 'photos', 'zoom', 'pan', 'fit'].includes(state.stepId ?? '')) return null;
+      if (!state || state.hidden || state.complete || rowData.id !== TUTORIAL_ITEM_ID || !['gallery', 'photos', 'zoom', 'pan', 'fit'].includes(state.stepId ?? '')) return null;
       const source = [...document.querySelectorAll<HTMLElement>('.amb-image-viewer-source')].find(element => {
         const actual = [...element.querySelectorAll<HTMLImageElement>('img')].map(img => img.dataset.original);
         return actual.length === images.length && images.every((image, index) => image.src === actual[index]);

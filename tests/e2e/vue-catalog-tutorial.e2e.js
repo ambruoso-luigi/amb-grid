@@ -1,12 +1,14 @@
 import { test, expect } from '@playwright/test';
+import { monitorVueOverflow, expectNoVueOverflow } from './helpers/vue-overflow.js';
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 }]) {
     test(`Vue collections tutorial completes at ${viewport.width}px`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.setViewportSize(viewport);
+        await monitorVueOverflow(page);
         await page.goto('/vue/');
         const panel = page.locator('#vue-collections-tutorial');
-        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
         await expect(row).toBeAttached();
         await page.getByRole('button', { name: 'Avvia tutorial' }).click();
         const reopen = panel.locator('[data-tutorial-action="reopen"]');
@@ -15,13 +17,22 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 
         await expect(row.locator('[tabulator-field="images"]')).toHaveClass(/demo-crud-tutorial-target/);
         await row.locator('[tabulator-field="images"] button').dblclick();
         await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+        const contextBox = page.locator('.amb-image-viewer__context');
+        await expect(contextBox).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(contextBox).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
+        await expect(contextBox).toHaveCSS('border-top-width', '1px');
+        await expect(contextBox).toHaveCSS('padding-top', '8px');
+        await expect(panel).toHaveCSS('background-color', 'rgb(240, 248, 244)');
+        await expect(page.locator('.viewer-list li')).toHaveCount(3);
         await expect.poll(() => page.locator('.viewer-canvas img').evaluate(image => parseFloat(image.style.width) || 0)).toBeGreaterThan(0);
+        await expect.poll(() => contextBox.evaluate(el => el.style.height)).not.toBe('');
+        const contextHeight = (await contextBox.boundingBox()).height;
         await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
         await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+        expect((await contextBox.boundingBox()).height).toBe(contextHeight);
         const image = page.locator('.viewer-canvas img');
         const before = await image.boundingBox();
         const context = page.locator('.amb-image-viewer__context');
-        const contextHeight = (await context.boundingBox()).height;
         await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
         await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
         const zoomed = await image.boundingBox();
@@ -40,13 +51,14 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 
         expect((await context.boundingBox()).height).toBe(contextHeight);
         expect((await image.boundingBox()).width).toBeGreaterThan(before.width);
         await expect(panel.locator('.vue-tutorial-confirm')).toHaveCount(0);
-        await expect(panel.locator('.demo-action-tutorial__instruction')).toContainText('Puoi adattare');
+        await expect(panel.locator('.demo-action-tutorial__instruction')).toContainText('Puoi premere il pulsante Reset');
         if (viewport.width === 375) await page.locator('.amb-image-viewer .viewer-button').click();
         else await page.keyboard.press('Escape');
         await expect(panel).toHaveAttribute('data-tutorial-step', 'notes');
         await expect(row.locator('[tabulator-field="notes"]')).toHaveClass(/demo-crud-tutorial-target/);
         await row.locator('[tabulator-field="notes"]').dblclick();
         await expect(page.locator('[role="dialog"]')).toBeVisible();
+        await expect(page.locator('[role="dialog"] textarea')).toHaveValue(/DRECO 513/);
         await expect(panel).toHaveAttribute('data-tutorial-step', 'notes');
         await page.keyboard.press('Escape');
         await expect(panel).toHaveAttribute('data-tutorial-step', 'complete');
@@ -70,16 +82,17 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 
         await panel.getByRole('button', { name: 'Chiudi' }).click();
         await expect(launcher).not.toHaveAttribute('data-demo-tutorial-finished', '');
         expect(await launcher.evaluate(el => getComputedStyle(el, '::before').content)).not.toBe('none');
+        await expectNoVueOverflow(page);
     });
 }
 
 test('Vue tutorial resumes after an early viewer close and can restart', async ({ page }) => {
     await page.goto('/vue/');
     const panel = page.locator('#vue-collections-tutorial');
-    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
     await expect(row).toBeAttached();
     await page.getByRole('button', { name: 'Avvia tutorial' }).click();
-    const other = page.locator('.tabulator-row').filter({ hasNotText: 'ADT-006' }).locator('[tabulator-field="images"] button').first();
+    const other = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' }).locator('[tabulator-field="images"] button');
     await other.dblclick();
     await expect(panel).toHaveAttribute('data-tutorial-step', 'gallery');
     await expect(page.locator('.amb-image-viewer__context')).toHaveCount(0);
@@ -105,13 +118,13 @@ test('Vue tutorial resumes after an early viewer close and can restart', async (
     await page.getByRole('button', { name: 'English', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Start tutorial' })).toBeVisible();
     await page.getByRole('button', { name: 'Start tutorial' }).click();
-    await expect(panel).toContainText('Discover the photo gallery');
+    await expect(panel).toContainText('Discover the radio');
 });
 
 test('Vue tutorial advances when Reset is used before closing', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/vue/');
-    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
     await expect(row).toBeAttached();
     await page.getByRole('button', { name: 'Avvia tutorial' }).click();
     await row.locator('[tabulator-field="images"] button').dblclick();
@@ -133,10 +146,61 @@ test('Vue tutorial advances when Reset is used before closing', async ({ page })
     await expect(row.locator('[tabulator-field="notes"]')).toHaveClass(/demo-crud-tutorial-target/);
 });
 
+for (const photoIndex of [1, 2, 3]) {
+    test(`Vue radio zoom and pan on photograph ${photoIndex}`, async ({ page }) => {
+        if (photoIndex === 3) await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'en'));
+        await page.goto('/vue/');
+        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
+        await expect(row).toBeAttached();
+        await page.getByRole('button', { name: photoIndex === 3 ? 'Start tutorial' : 'Avvia tutorial' }).click();
+        await row.locator('[tabulator-field="images"] button').dblclick();
+        const panel = page.locator('#vue-collections-tutorial');
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+        if (photoIndex === 3) await expect(panel).toContainText('The radio has three photographs.');
+        const image = page.locator('.viewer-canvas img');
+        await expect.poll(() => image.evaluate(el => parseFloat(el.style.width) || 0)).toBeGreaterThan(0);
+        if (photoIndex === 3) await page.locator('.viewer-list li').nth(2).click();
+        else await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+        if (photoIndex === 3) await expect(panel).toContainText('You can also use the zoom button (+).');
+        if (photoIndex === 1) await page.locator('.viewer-toolbar [data-viewer-action="prev"]').click();
+        await expect(image).toHaveAttribute('src', new RegExp(`adt-026-${photoIndex}\\.jpg`));
+        await expect.poll(() => image.evaluate(el => parseFloat(el.style.width) || 0)).toBeGreaterThan(0);
+        const context = page.locator('.amb-image-viewer__context');
+        const height = (await context.boundingBox()).height;
+        const before = (await image.boundingBox()).width;
+        await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+        if (photoIndex === 3) await expect(panel).toContainText('Drag the zoomed image');
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        expect((await context.boundingBox()).height).toBe(height);
+        expect((await image.boundingBox()).width).toBeGreaterThan(before);
+        for (let i = 0; i < 10; i++) await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
+        const canvas = await page.locator('.viewer-canvas').boundingBox();
+        await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(canvas.x + canvas.width / 2 + 70, canvas.y + canvas.height / 2 + 40, { steps: 8 });
+        await page.mouse.up();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'fit');
+        if (photoIndex === 3) {
+            await expect(panel).toContainText('You can press Reset to fit the photograph');
+            await page.keyboard.press('Escape');
+            await expect(panel).toHaveAttribute('data-tutorial-step', 'notes');
+            await expect(panel).toContainText("Open the radio's Notes (Note) cell");
+            await row.locator('[tabulator-field="notes"]').dblclick();
+            await expect(page.locator('[role="dialog"] textarea')).toHaveValue(/DRECO 513/);
+            await page.keyboard.press('Escape');
+            await expect(panel).toHaveAttribute('data-tutorial-step', 'complete');
+            await expect(panel).toContainText('Tutorial completed');
+        }
+        else expect((await context.boundingBox()).height).toBe(height);
+    });
+}
+
 test('closing a viewer in steps two through four preserves tutorial progress', async ({ page }) => {
     await page.goto('/vue/');
     const panel = page.locator('#vue-collections-tutorial');
-    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
     const photo = row.locator('[tabulator-field="images"] button');
     await expect(row).toBeAttached();
     await page.getByRole('button', { name: 'Avvia tutorial' }).click();
@@ -144,7 +208,7 @@ test('closing a viewer in steps two through four preserves tutorial progress', a
     await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
     await page.keyboard.press('Escape');
     await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
-    const other = page.locator('.tabulator-row').filter({ hasNotText: 'ADT-006' }).locator('[tabulator-field="images"] button').first();
+    const other = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' }).locator('[tabulator-field="images"] button');
     await other.dblclick();
     await expect(page.locator('.amb-image-viewer__context')).toHaveCount(0);
     await page.keyboard.press('Escape');
@@ -165,10 +229,10 @@ test('closing a viewer in steps two through four preserves tutorial progress', a
 });
 
 for (const mode of ['photo', 'cell', 'Enter', 'Space']) {
-    test(`Vue tutorial opens the phonograph gallery by ${mode}`, async ({ page }) => {
+    test(`Vue tutorial opens the radio gallery by ${mode}`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.goto('/vue/');
-        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
         await expect(row).toBeAttached();
         const launcher = page.getByRole('button', { name: 'Avvia tutorial' });
         const ray = await launcher.evaluate(el => { const s = getComputedStyle(el, '::before'); return { image: decodeURIComponent(s.backgroundImage), filter: s.filter, animation: s.animationName, duration: s.animationDuration, width: s.width, height: s.height }; });
@@ -205,7 +269,7 @@ for (const mode of ['photo', 'cell', 'Enter', 'Space']) {
 
 test('Vue catalog focus is brass while the tutorial target stays green', async ({ page }) => {
     await page.goto('/vue/');
-    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
     await expect(row).toBeAttached();
     const notes = row.locator('[tabulator-field="notes"]');
     await notes.click({ position: { x: 5, y: 5 } });
@@ -243,8 +307,9 @@ test('Vue tutorial respects reduced motion for the green rays', async ({ page })
 
 test('Vue tutorial supports wheel zoom and viewport resizing', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
+    await monitorVueOverflow(page);
     await page.goto('/vue/');
-    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-006' });
+    const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
     await expect(row).toBeAttached();
     await page.getByRole('button', { name: 'Avvia tutorial' }).click();
     await row.locator('[tabulator-field="images"] button').dblclick();
@@ -258,8 +323,35 @@ test('Vue tutorial supports wheel zoom and viewport resizing', async ({ page }) 
     await canvas.hover({ position: { x: 100, y: 100 } });
     await page.mouse.wheel(0, -120);
     await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
-    await page.setViewportSize({ width: 500, height: 800 });
-    await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+    for (const width of [641, 640, 500, 375, 500, 640, 641, 768]) {
+        await page.setViewportSize({ width, height: 800 });
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+    }
     const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
     expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width);
+    await expectNoVueOverflow(page);
+});
+
+test.describe('Vue radio touch simulation', () => {
+    test.use({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 800 } });
+    test('a synthetic pinch increases zoom in the contextual viewer', async ({ page, context }) => {
+        await page.goto('/vue/');
+        const row = page.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
+        await expect(row).toBeAttached();
+        await page.getByRole('button', { name: 'Avvia tutorial' }).click();
+        const panel = page.locator('#vue-collections-tutorial');
+        await expect(panel).toContainText('Apri la galleria fotografica della radio con un doppio tocco.');
+        await row.locator('[tabulator-field="images"] button').dblclick();
+        await expect.poll(() => page.locator('.viewer-canvas img').evaluate(image => parseFloat(image.style.width) || 0)).toBeGreaterThan(0);
+        await page.locator('.viewer-toolbar [data-viewer-action="next"]').click();
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'zoom');
+        const canvas = await page.locator('.viewer-canvas').boundingBox();
+        const x = canvas.x + canvas.width / 2, y = canvas.y + canvas.height / 2;
+        const cdp = await context.newCDPSession(page);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x - 30, y, id: 1 }, { x: x + 30, y, id: 2 }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - 65, y, id: 1 }, { x: x + 65, y, id: 2 }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+        await cdp.detach();
+    });
 });
