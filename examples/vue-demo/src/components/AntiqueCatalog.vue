@@ -44,7 +44,7 @@ onMounted(() => {
       searchFilterStatus: false
     },
     layout: 'fitColumns',
-    height: 560,
+    height: 544,
     columns: [
       { title: titles[language.value][0], field: 'code', width: 115, sorter: 'string' },
       { title: titles[language.value][1], field: 'name', minWidth: 260, widthGrow: 3, sorter: textSorter },
