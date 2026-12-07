@@ -71,19 +71,20 @@ onMounted(() => {
     ]
   });
   tutorial.bind(grid);
+  (window as Window & { __observeVueCatalog?: (table: typeof grid) => void }).__observeVueCatalog?.(grid);
 });
 
 watch(language, locale => {
   const table = grid;
   if (!table) return;
-  languageUpdate = languageUpdate.then(async () => {
+  languageUpdate = languageUpdate.catch(error => { console.error('Catalog language update failed', error); }).then(async () => {
     if (grid !== table) return;
     const sorters = table.getSorters().map((sorter: { field: string; dir: string }) => ({ column: sorter.field, dir: sorter.dir }));
     for (const [index, field] of fields.entries()) {
       const patch = { title: titles[locale][index], ...(field === 'price' ? { formatter: currency[locale] } : {}), ...(field === 'notes' ? notesOptions(locale) : {}) };
       await table.updateColumnDefinition(field, patch);
     }
-    await table.updateData(localizedItems(locale));
+    await table.replaceData(localizedItems(locale));
     if (sorters.length) await table.setSort(sorters);
   });
 }, { flush: 'sync' });

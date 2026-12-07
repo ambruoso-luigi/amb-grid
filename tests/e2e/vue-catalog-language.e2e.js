@@ -1,13 +1,44 @@
 import { test, expect } from '@playwright/test';
+import { createLocalizedAntiqueItems } from '../../examples/vue-demo/src/data/antique-items.ts';
+
+async function observeCatalog(page) {
+    await page.addInitScript(() => { window.__observeVueCatalog = grid => { window.__catalog = grid; }; });
+}
+
+async function expectClean(page) {
+    await expect.poll(() => page.evaluate(() => {
+        const table = window.__catalog;
+        if (!table) return null;
+        const report = table.getStateReport();
+        return { changes: table.getChanges(), hasChanges: report.hasChanges, count: report.changedRowsCount, rows: report.rows.map(row => row.state) };
+    })).toEqual({ changes: { inserted: [], updated: [], deleted: [] }, hasChanges: false, count: 0, rows: Array(15).fill('clean') });
+    await expect(page.locator('.antique-catalog__grid [data-state=modified], .antique-catalog__grid [data-cell-state=modified]')).toHaveCount(0);
+}
+
+async function expectRenderedLocale(page, locale) {
+    const items = createLocalizedAntiqueItems(locale);
+    for (const item of items) {
+        await page.evaluate(id => window.__catalog.scrollToRow(id, 'nearest', false), item.id);
+        const row = page.locator('.antique-catalog__grid .tabulator-row').filter({ has: page.locator('[tabulator-field=code]', { hasText: item.code }) });
+        for (const [field, value] of Object.entries({ code: item.code, name: item.name, category: item.category, approximateYear: item.period, condition: item.condition })) {
+            await expect(row.locator(`[tabulator-field="${field}"]`)).toHaveText(value);
+        }
+        await expect(row.locator('[tabulator-field=notes]')).toContainText(item.notes.slice(0, 25));
+        await expect(row.locator('[tabulator-field=images] img')).toHaveAttribute('alt', item.images[0].alt);
+    }
+}
+
 import { setSiteLanguage } from './helpers/site-language.js';
 import { monitorVueOverflow, expectNoVueOverflow } from './helpers/vue-overflow.js';
 
 for (const width of [1440, 375]) {
     test(`Vue catalog language changes at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
+        await observeCatalog(page);
         await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'it'));
         await monitorVueOverflow(page);
         await page.goto('/vue/');
+        await expectClean(page);
         const grid = page.locator('.antique-catalog__grid');
         const row = grid.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
         await expect(row.locator('[tabulator-field="name"]')).toHaveText('Radio a valvole da tavolo in legno');
@@ -20,6 +51,9 @@ for (const width of [1440, 375]) {
         await expect(row.locator('[tabulator-field="price"]')).toContainText('€420.00');
         await expect(panel).toHaveAttribute('data-tutorial-step', 'gallery');
         await expect(panel).toContainText('Discover the radio');
+        await expectClean(page);
+        await expectRenderedLocale(page, 'en');
+        await page.evaluate(() => window.__catalog.scrollToRow(26, 'nearest', false));
         const headers = await grid.locator('.tabulator-col[tabulator-field] .tabulator-col-title').allTextContents();
         expect(headers).toEqual(['Code', 'Item', 'Photos', 'Category', 'Period', 'Condition', 'Price', 'Notes']);
         const photo = row.locator('[tabulator-field="images"] button');
@@ -47,14 +81,23 @@ for (const width of [1440, 375]) {
         await expect(row.locator('[tabulator-field="name"]')).toHaveText('Radio a valvole da tavolo in legno');
         await expect(panel).toContainText('Esplora la galleria');
         await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+        await expectClean(page);
+        await expectRenderedLocale(page, 'it');
+        await setSiteLanguage(page, 'en');
+        await expect(grid.locator('.tabulator-col[tabulator-field=notes]')).toContainText('Notes');
+        await expectClean(page);
         await expectNoVueOverflow(page);
     });
 }
 
 test('English startup and language changes preserve sorting', async ({ page }) => {
+    await observeCatalog(page);
     await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'en'));
     await page.goto('/vue/');
     const grid = page.locator('.antique-catalog__grid');
+    await expectClean(page);
+    await expectRenderedLocale(page, 'en');
+    await page.evaluate(() => window.__catalog.scrollToRow(26, 'nearest', false));
     const name = grid.locator('.tabulator-col[tabulator-field="name"]');
     await expect(name).toContainText('Item');
     const radio = grid.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
@@ -78,4 +121,26 @@ test('English startup and language changes preserve sorting', async ({ page }) =
     await expect(grid.locator('.tabulator-row [tabulator-field="price"]').first()).toContainText('€185.00');
     await grid.locator('.tabulator-col[tabulator-field="approximateYear"]').click();
     await expect(grid.locator('.tabulator-row [tabulator-field="code"]').first()).toHaveText('ADT-001');
+});
+
+test('Rapid changes and a rejected replacement do not block later language updates', async ({ page }) => {
+    await observeCatalog(page);
+    await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'it'));
+    await page.goto('/vue/');
+    await expectClean(page);
+    await page.evaluate(() => {
+        const table = window.__catalog;
+        const replace = table.replaceData.bind(table);
+        let reject = true;
+        table.replaceData = (...args) => {
+            if (reject) { reject = false; return Promise.reject(new Error('simulated replacement failure')); }
+            return replace(...args);
+        };
+    });
+    await setSiteLanguage(page, 'en');
+    await setSiteLanguage(page, 'it');
+    await setSiteLanguage(page, 'en');
+    await expect(page.locator('.antique-catalog__grid .tabulator-col[tabulator-field=notes]')).toContainText('Notes');
+    await expect(page.locator('.antique-catalog__grid .tabulator-row').filter({ hasText: 'ADT-021' }).locator('[tabulator-field=approximateYear]')).toHaveText('Late nineteenth century, circa 1895');
+    await expectClean(page);
 });
