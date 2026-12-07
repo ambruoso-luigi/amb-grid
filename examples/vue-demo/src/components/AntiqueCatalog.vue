@@ -24,6 +24,7 @@ const notesOptions = (locale: 'it' | 'en') => ({
   editor: AMB.editors.largeText({ title: locale === 'it' ? "Storia dell'oggetto" : 'History of the item', readOnly: true, closeText: locale === 'it' ? 'Chiudi' : 'Close', width: 720, maxWidth: '92vw', textareaHeight: 320 }),
   floatingMessages: { largeTextPreviews: { enabled: true, title: locale === 'it' ? "Storia dell'oggetto" : 'History of the item', className: 'antique-notes-tooltip', maxLength: 160 } }
 });
+const imageFormatter = (locale: 'it' | 'en') => AMB.formatters.image({ width: 80, height: 72, fit: 'cover', preview: true, viewer: true, viewerContext: tutorial!.viewerContext, locale });
 const currency = { it: AMB.formatters.currency({ locale: 'it-IT', currency: 'EUR' }), en: AMB.formatters.currency({ locale: 'en-GB', currency: 'EUR' }) };
 let grid: ReturnType<typeof AMB.table> | null = null;
 let tutorial: ReturnType<typeof createCatalogTutorial> | null = null;
@@ -50,7 +51,7 @@ onMounted(() => {
       { title: titles[language.value][1], field: 'name', minWidth: 260, widthGrow: 3, sorter: textSorter },
       {
         title: titles[language.value][2], field: 'images', width: 120, headerSort: false,
-        formatter: AMB.formatters.image({ width: 80, height: 72, fit: 'cover', preview: true, viewer: true, viewerContext: tutorial.viewerContext })
+        formatter: imageFormatter(language.value)
       },
       { title: titles[language.value][3], field: 'category', minWidth: 190, sorter: textSorter },
       {
@@ -81,7 +82,7 @@ watch(language, locale => {
     if (grid !== table) return;
     const sorters = table.getSorters().map((sorter: { field: string; dir: string }) => ({ column: sorter.field, dir: sorter.dir }));
     for (const [index, field] of fields.entries()) {
-      const patch = { title: titles[locale][index], ...(field === 'price' ? { formatter: currency[locale] } : {}), ...(field === 'notes' ? notesOptions(locale) : {}) };
+      const patch = { title: titles[locale][index], ...(field === 'price' ? { formatter: currency[locale] } : {}), ...(field === 'images' ? { formatter: imageFormatter(locale) } : {}), ...(field === 'notes' ? notesOptions(locale) : {}) };
       await table.updateColumnDefinition(field, patch);
     }
     await table.replaceData(localizedItems(locale));

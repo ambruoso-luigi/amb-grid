@@ -255,7 +255,7 @@ test('dialog semantics, focus cycle, keyboard navigation and controls', async ({
     await expect(viewer(page).locator('.viewer-button')).toHaveAttribute('aria-label', 'Chiudi immagini');
     for (const [action, name] of Object.entries({
         'zoom-in': 'Ingrandisci', 'zoom-out': 'Riduci', 'one-to-one': 'Dimensione naturale / iniziale',
-        reset: 'Fit / Reset', prev: 'Precedente', next: 'Successiva'
+        reset: 'Adatta alla finestra / Reset', prev: 'Precedente', next: 'Successiva'
     })) {
         await expect(viewer(page).locator(`.viewer-toolbar [data-viewer-action="${action}"]`)).toHaveAttribute('aria-label', name);
     }
@@ -467,4 +467,35 @@ test('rapid close and reopen ignores events from the disposed session', async ({
     await page.evaluate(() => window.__img04.b.destroy());
     await expect(page.locator('.amb-image-preview')).toHaveCount(0);
     expect(errors).toEqual([]);
+});
+
+test('image locales remain independent across grids and preview errors', async ({ page }) => {
+    await page.route('**/__i18n_missing__/**', route => route.fulfill({ status: 404, body: '' }));
+    await install(page);
+    await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        await window.__img04.b.updateColumnDefinition('images', { formatter: AMB.formatters.image({ locale: 'en' }) });
+    });
+    const italian = page.locator('#img04-a .tabulator-row').nth(1).locator('[tabulator-field=images] button');
+    const english = page.locator('#img04-b .tabulator-row [tabulator-field=images] button');
+    await expect(italian).toHaveAttribute('aria-label', /Apri raccolta di 4 immagini/);
+    await expect(english).toHaveAttribute('aria-label', /Open image/);
+    await english.dblclick();
+    await expect(viewer(page)).toHaveAttribute('aria-label', 'Image gallery');
+    await expect(viewer(page).locator('.viewer-button')).toHaveAttribute('title', 'Close image gallery');
+    await page.keyboard.press('Escape');
+    await italian.dblclick();
+    await expect(viewer(page)).toHaveAttribute('aria-label', 'Raccolta immagini');
+    await expect(page.locator('.amb-image-viewer-status')).toContainText('Immagine 1 di 4');
+    await viewer(page).locator('.viewer-toolbar [data-viewer-action=next]').click();
+    await expect(page.locator('.amb-image-viewer-status')).toContainText('Immagine 2 di 4');
+    await viewer(page).locator('.viewer-button').click();
+    await expect(viewer(page)).toHaveCount(0);
+    await page.evaluate(() => window.__img04.b.replaceData([{ id: 3, images: { src: '/__i18n_missing__/original', thumbnail: '/__i18n_missing__/thumb', alt: 'Missing' } }]));
+    await expect(page.locator('#img04-b .amb-image-placeholder')).toHaveText('Image unavailable');
+    await page.mouse.move(0, 0);
+    await page.locator('#img04-b .tabulator-row [tabulator-field=images] .amb-image').hover();
+    await expect(page.locator('.amb-image-preview__status')).toHaveText('Image unavailable');
+    await page.locator('#img04-b .tabulator-row [tabulator-field=images] .amb-image').dblclick();
+    await expect(page.locator('.amb-image-viewer-status')).toHaveText('Image 1: original unavailable');
 });

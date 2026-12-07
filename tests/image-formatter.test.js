@@ -46,7 +46,7 @@ describe('public image formatter', () => {
         delete globalThis.document;
         expect(() => formatters.image()).not.toThrow();
         expect(() => formatters.image({ width: 24, height: 32, fit: 'cover', preview: false, viewer: false })).not.toThrow();
-        for (const options of [null, [], { width: 0 }, { height: Infinity }, { fit: 'fill' }, { preview: 1 }, { viewer: 'yes' }, { viewerContext: null }, { viewerContext: 'yes' }, { unknown: true }]) {
+        for (const options of [null, [], { width: 0 }, { height: Infinity }, { fit: 'fill' }, { preview: 1 }, { viewer: 'yes' }, { viewerContext: null }, { viewerContext: 'yes' }, { locale: 'fr' }, { locale: null }, { unknown: true }]) {
             expect(() => formatters.image(options)).toThrow(TypeError);
         }
     });
@@ -64,6 +64,23 @@ describe('public image formatter', () => {
         expect(getImageViewerMetadata(previewOnly)).toBeUndefined();
         expect(getImageViewerOpenOn(previewOnly)).toBeUndefined();
         expect(() => formatters.image({ openOn: 'click' })).toThrow(TypeError);
+    });
+
+    test('localizes each formatter independently and counts valid images', () => {
+        const en = formatters.image({ locale: 'en' });
+        const it = formatters.image();
+        expect(en(cell(null)).children[0].textContent).toBe('No image');
+        expect(it(cell(null)).children[0].textContent).toBe('Nessuna immagine');
+        const two = en(cell([{ src: '/a', alt: 'First' }, { src: 'javascript:bad' }, { src: '/b' }]));
+        expect(two.getAttribute('aria-label')).toBe('Open gallery of 2 images: First');
+        expect(two.children[1].getAttribute('aria-label')).toBe('1 additional image');
+        expect(en(cell([{ src: '/a' }, { src: '/b' }, { src: '/c' }])).children[1].getAttribute('aria-label')).toBe('2 additional images');
+        expect(it(cell([{ src: '/a' }, { src: '/b' }])).children[1].getAttribute('aria-label')).toBe('1 immagine aggiuntiva');
+        const image = en(cell({ src: '/a', thumbnail: '/b' }));
+        image.children[0].dispatch('error');
+        expect(image.children[0].src).toBe('/a');
+        image.children[0].dispatch('error');
+        expect(image.children[0].textContent).toBe('Image unavailable');
     });
 
     test('normalizes supported values, filters invalid entries and preserves source data and order', () => {

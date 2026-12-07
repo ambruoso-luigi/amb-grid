@@ -4,6 +4,8 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Added per-formatter Italian and English localization for image messages, previews, and the Image Viewer; application captions and alt text remain application-owned.
+
 - Made grid destruction idempotent and reentrant, with instance invalidation
   before best-effort cleanup and explicit propagation of cleanup errors.
 - Protected obsolete asynchronous controller operations and callbacks, and

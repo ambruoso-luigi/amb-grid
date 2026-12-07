@@ -1,4 +1,5 @@
-import { getImagePreviewMetadata } from './image-renderer.js';
+import { imageMessages } from './image-messages.js';
+import { getImageLocale, getImagePreviewMetadata } from './image-renderer.js';
 
 const activeByDocument = new WeakMap();
 export const closeImagePreview = doc => activeByDocument.get(doc)?.close();
@@ -82,6 +83,7 @@ export const createImagePreviewRuntime = tableElement => {
         if (candidate.overlay) return;
 
         const { src, thumbnail, alt, caption } = candidate.data;
+        const messages = imageMessages[getImageLocale(candidate.root)];
         const overlay = doc.createElement('div');
         overlay.className = 'amb-image-preview';
         overlay.id = `amb-image-preview-${++previewId}`;
@@ -95,7 +97,7 @@ export const createImagePreviewRuntime = tableElement => {
         image.style.maxHeight = `${Math.max(1, Math.min(300, win.innerHeight - 80))}px`;
         const status = doc.createElement('span');
         status.className = 'amb-image-preview__status';
-        status.textContent = 'Caricamento immagine';
+        status.textContent = messages.loading;
         overlay.append(image, status);
         if (caption) {
             const label = doc.createElement('span');
@@ -125,7 +127,7 @@ export const createImagePreviewRuntime = tableElement => {
                 return;
             }
             image.remove();
-            status.textContent = 'Immagine non disponibile';
+            status.textContent = messages.unavailable;
             position(candidate);
         }, { signal: candidate.aborter.signal });
         image.src = src;

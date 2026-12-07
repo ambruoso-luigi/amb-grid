@@ -1,13 +1,15 @@
+import { imageMessages } from './image-messages.js';
 import Viewer from 'viewerjs';
 import { createFocusTrap } from '../ui/focus-trap.js';
-import { getImageViewerMetadata, getImageViewerOpenOn, getImageViewerContext } from './image-renderer.js';
+import { getImageViewerMetadata, getImageViewerOpenOn, getImageViewerContext, getImageLocale } from './image-renderer.js';
 import { closeImagePreview } from './image-preview-runtime.js';
 import { focusCellWithoutEditing } from './editors/shared.js';
 
 const activeByDocument = new WeakMap();
 let lastTouchEndAt = 0;
 
-const openCollection = (items, trigger, owner, contextMetadata) => {
+const openCollection = (items, trigger, owner, contextMetadata, locale) => {
+    const messages = imageMessages[locale];
     const doc = owner.ownerDocument;
     activeByDocument.get(doc)?.dispose(false);
     closeImagePreview(doc);
@@ -201,7 +203,7 @@ const openCollection = (items, trigger, owner, contextMetadata) => {
         }
         enhanceThumbnails(root);
         root.removeAttribute('aria-labelledby');
-        root.setAttribute('aria-label', 'Raccolta immagini');
+        root.setAttribute('aria-label', messages.dialog);
         for (const element of doc.body.children) {
             if (element !== root && element !== host) {
                 inertBefore.set(element, element.inert);
@@ -209,13 +211,13 @@ const openCollection = (items, trigger, owner, contextMetadata) => {
             }
         }
         const close = root.querySelector('.viewer-button');
-        close.setAttribute('aria-label', 'Chiudi immagini');
-        const labels = {
-            'zoom-in': 'Ingrandisci', 'zoom-out': 'Riduci', 'one-to-one': 'Dimensione naturale / iniziale',
-            reset: 'Fit / Reset', prev: 'Precedente', next: 'Successiva'
-        };
-        root.querySelectorAll('.viewer-toolbar [data-viewer-action]').forEach(element => {
-            element.setAttribute('aria-label', labels[element.dataset.viewerAction]);
+        close.setAttribute('aria-label', messages.close);
+        close.setAttribute('title', messages.close);
+        root.querySelectorAll('[data-viewer-action]').forEach(element => {
+            const label = messages.controls[element.dataset.viewerAction];
+            if (!label) return;
+            element.setAttribute('aria-label', label);
+            element.setAttribute('title', label);
         });
         status = doc.createElement('p');
         status.className = 'amb-image-viewer-status';
@@ -250,7 +252,7 @@ const openCollection = (items, trigger, owner, contextMetadata) => {
     const sync = index => {
         if (disposed || !status) return;
         const root = session.viewer.viewer;
-        const message = `Immagine ${index + 1} di ${items.length}${items[index]?.caption ? ' — ' + items[index].caption : ''}`;
+        const message = `${messages.count(index + 1, items.length)}${items[index]?.caption ? ' — ' + items[index].caption : ''}`;
         if (status.textContent !== message) status.textContent = message;
         for (const [action, disabled] of [['prev', index === 0], ['next', index === items.length - 1]]) {
             root.querySelectorAll(`[data-viewer-action="${action}"]`).forEach(element => {
@@ -259,9 +261,9 @@ const openCollection = (items, trigger, owner, contextMetadata) => {
             });
         }
         const list = root.querySelector('.viewer-list');
-        list.setAttribute('aria-label', 'Miniature delle immagini');
+        list.setAttribute('aria-label', messages.thumbnails);
         list.querySelectorAll(':scope > li').forEach(element => {
-            element.setAttribute('aria-label', `Immagine ${Number(element.dataset.index) + 1} di ${items.length}`);
+            element.setAttribute('aria-label', messages.count(Number(element.dataset.index) + 1, items.length));
             element.removeAttribute('aria-selected');
             if (Number(element.dataset.index) === index) element.setAttribute('aria-current', 'true');
             else element.removeAttribute('aria-current');
@@ -318,7 +320,7 @@ const openCollection = (items, trigger, owner, contextMetadata) => {
             event.detail.image.addEventListener('error', () => {
                 if (!disposed && session.viewer?.image === event.detail.image) {
                     sync(event.detail.index);
-                    status.textContent = `Immagine ${event.detail.index + 1}: originale non disponibile`;
+                    status.textContent = messages.error(event.detail.index + 1);
                 }
             }, { once: true, signal: aborter.signal });
         },
@@ -377,7 +379,7 @@ export const createImageViewerRuntime = tableElement => {
         const control = imageControl(cell);
         if (!control || activeByDocument.get(doc)?.owner === tableElement) return;
         selectCell(cell);
-        openCollection(control.items, cell, tableElement, control.context);
+        openCollection(control.items, cell, tableElement, control.context, getImageLocale(control.trigger));
     };
     tableElement.addEventListener('focusin', event => {
         const cell = imageCell(event.target);

@@ -31,6 +31,7 @@ import { renderImage } from './image-renderer.js';
  * @property {boolean} [preview=true] - Show the first image on pointer hover or keyboard focus.
  * @property {boolean} [viewer=true] - Enable opening a single image or gallery from its cell.
  * @property {'doubleClick'|'singleClick'} [openOn='doubleClick'] - Open the viewer from a double click/tap on the cell, or immediately from a single click/tap. Enter and Space work in either mode.
+ * @property {'it'|'en'} [locale='it'] - Language for library image messages; unsupported values throw TypeError. Application alt text and captions are unchanged. Create a new formatter and update the column to change it.
  * @property {ImageViewerContext} [viewerContext] - Optional application content created once per viewer opening; the application owns its content and cleanup. Ignored when viewer is false. Return null to use the ordinary viewer; initialization errors are logged and use the ordinary viewer.
  */
 
@@ -39,9 +40,9 @@ const normalizeImageOptions = options => {
         throw new TypeError('Image formatter options must be an object');
     }
 
-    const normalized = { width: 48, height: 68, fit: 'contain', preview: true, viewer: true, openOn: 'doubleClick', ...options };
+    const normalized = { width: 48, height: 68, fit: 'contain', preview: true, viewer: true, openOn: 'doubleClick', locale: 'it', ...options };
     for (const key of Object.keys(options)) {
-        if (!['width', 'height', 'fit', 'preview', 'viewer', 'openOn', 'viewerContext'].includes(key)) {
+        if (!['width', 'height', 'fit', 'preview', 'viewer', 'openOn', 'viewerContext', 'locale'].includes(key)) {
             throw new TypeError(`Unknown image formatter option: ${key}`);
         }
     }
@@ -57,6 +58,9 @@ const normalizeImageOptions = options => {
     }
     if (!['doubleClick', 'singleClick'].includes(normalized.openOn)) {
         throw new TypeError('Image openOn must be doubleClick or singleClick');
+    }
+    if (!['it', 'en'].includes(normalized.locale)) {
+        throw new TypeError('Image locale must be it or en');
     }
     if (normalized.viewerContext !== undefined && typeof normalized.viewerContext !== 'function') {
         throw new TypeError('Image viewerContext must be a function');

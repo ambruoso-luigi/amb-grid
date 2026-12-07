@@ -8,7 +8,9 @@ const formatImage = AMB.formatters.image({
     viewer: true,
     openOn: 'doubleClick'
 });
-AMB.formatters.image({ openOn: 'singleClick' });
+AMB.formatters.image({ openOn: 'singleClick', locale: 'en' });
+// @ts-expect-error Only Italian and English are supported.
+AMB.formatters.image({ locale: 'fr' });
 AMB.formatters.image({ viewerContext: ({ images, rowData }) => {
     const element = document.createElement('div');
     element.textContent = `${images[0]?.src}: ${rowData.id}`;

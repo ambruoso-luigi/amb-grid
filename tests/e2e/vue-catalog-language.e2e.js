@@ -62,8 +62,18 @@ for (const width of [1440, 375]) {
             await photo.hover();
             await expect(page.locator('.amb-image-preview__caption')).toHaveText('DRECO 513 radio, front view with tuning scale.');
         }
+        await expect(photo).toHaveAttribute('aria-label', /Open gallery of 3 images/);
+        await expect(row.locator('.amb-image-count')).toHaveAttribute('aria-label', '2 additional images');
         await photo.dblclick();
         await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
+        const viewer = page.locator('.amb-image-viewer');
+        await expect(viewer).toHaveAttribute('aria-label', 'Image gallery');
+        await expect(viewer.locator('.viewer-button')).toHaveAttribute('title', 'Close image gallery');
+        await expect(viewer.locator('[data-viewer-action=zoom-in]').first()).toHaveAttribute('title', 'Zoom in');
+        await expect(viewer.locator('[data-viewer-action=reset]').first()).toHaveAttribute('aria-label', 'Fit to window / Reset');
+        await expect(viewer.locator('.viewer-list')).toHaveAttribute('aria-label', 'Image thumbnails');
+        await expect(viewer.locator('.viewer-list li').first()).toHaveAttribute('aria-label', 'Image 1 of 3');
+        await expect(page.locator('.amb-image-viewer-status')).toContainText('Image 1 of 3');
         await expect(page.locator('.amb-image-viewer-status')).toContainText('DRECO 513 radio, front view with tuning scale.');
         await page.keyboard.press('Escape');
         await expect(row.locator('[tabulator-field="images"]')).toBeFocused();
@@ -80,6 +90,7 @@ for (const width of [1440, 375]) {
         await setSiteLanguage(page, 'it');
         await expect(row.locator('[tabulator-field="name"]')).toHaveText('Radio a valvole da tavolo in legno');
         await expect(panel).toContainText('Esplora la galleria');
+        await expect(row.locator('[tabulator-field=images] button')).toHaveAttribute('aria-label', /Apri raccolta di 3 immagini/);
         await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
         await expectClean(page);
         await expectRenderedLocale(page, 'it');
@@ -103,8 +114,11 @@ test('English startup and language changes preserve sorting', async ({ page }) =
     const radio = grid.locator('.tabulator-row').filter({ hasText: 'ADT-026' });
     await radio.locator('[tabulator-field="images"] button').dblclick();
     await expect(page.locator('.amb-image-viewer__context')).toHaveCount(0);
+    await expect(page.locator('.amb-image-viewer')).toHaveAttribute('aria-label', 'Image gallery');
     await expect(page.locator('.amb-image-viewer-status')).toContainText('DRECO 513 radio, front view with tuning scale.');
     await expect(page.locator('.viewer-canvas img')).toHaveAttribute('alt', 'Wooden DRECO radio, front with tuning scale and three knobs');
+    await page.locator('.viewer-toolbar [data-viewer-action=next]').click();
+    await expect(page.locator('.amb-image-viewer-status')).toContainText('Image 2 of 3');
     await page.keyboard.press('Escape');
     await expect(radio.locator('[tabulator-field="images"]')).toBeFocused();
     await name.click();

@@ -606,6 +606,8 @@ show a placeholder; invalid entries in a collection are skipped.
 | `fit` | `'contain' \| 'cover'` | `'contain'` | Show the whole image or fill the thumbnail with possible cropping. |
 | `preview` | `boolean` | `true` | Enable the first-image preview on hover or focus. |
 | `viewer` | `boolean` | `true` | Enable opening the single image or gallery. |
+| `locale` | `'it' \| 'en'` | `'it'` | Language of AMB Grid image messages; unsupported values throw `TypeError`. |
+| `viewerContext` | `function` | omitted | Optional application content for each viewer opening; ignored when `viewer` is false. |
 | `openOn` | `'doubleClick' \| 'singleClick'` | `'doubleClick'` | Open on double click/tap or on the first click/tap; Enter and Space work in both modes. |
 
 For example, customize a column's formatter with:
@@ -618,6 +620,32 @@ formatter: AMB.formatters.image({
     preview: true,
     viewer: true
 })
+```
+
+Each formatter has its own language, independent of other columns and grids. To
+change it, create a formatter with the desired locale and update the column with
+`grid.updateColumnDefinition('photos', { formatter: AMB.formatters.image({ locale: 'en' }) })`.
+Italian is the default when omitted; unsupported values are rejected rather than
+silently falling back. This setting translates AMB Grid messages only: the
+application supplies and localizes image `alt` and `caption` values.
+
+The existing optional `viewerContext` callback is invoked once per opening with
+read-only normalized `images` and `rowData`. Return an application-owned HTML
+element and, optionally, a cleanup callback, or return `null` for the ordinary
+viewer. AMB Grid places the element in the viewer and calls cleanup once when
+the session ends; the application owns its content and cleanup. If initialization
+fails, AMB Grid logs the error and opens the ordinary viewer. The option is ignored
+when the viewer is disabled, and can be used with either locale.
+
+```js
+AMB.formatters.image({
+    locale: 'en',
+    viewerContext: ({ images, rowData }) => {
+        const element = document.createElement('div');
+        element.textContent = rowData.name;
+        return { element };
+    }
+});
 ```
 
 For the previous single-click behavior, use
