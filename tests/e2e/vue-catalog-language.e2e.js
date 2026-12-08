@@ -5,6 +5,18 @@ async function observeCatalog(page) {
     await page.addInitScript(() => { window.__observeVueCatalog = grid => { window.__catalog = grid; }; });
 }
 
+async function expectThumbnails(viewer, locale, current) {
+    const list = viewer.locator('.viewer-list li');
+    await expect(list).toHaveCount(3);
+    for (let index = 0; index < 3; index++) {
+        const item = list.nth(index);
+        await expect(item).toHaveAttribute('aria-label', locale === 'en' ? `Image ${index + 1} of 3` : `Immagine ${index + 1} di 3`);
+        if (index === current) await expect(item).toHaveAttribute('aria-current', 'true');
+        else await expect(item).not.toHaveAttribute('aria-current');
+        await expect(item).not.toHaveAttribute('aria-selected');
+    }
+}
+
 async function expectClean(page) {
     await expect.poll(() => page.evaluate(() => {
         const table = window.__catalog;
@@ -73,6 +85,13 @@ for (const width of [1440, 375]) {
         await expect(viewer.locator('[data-viewer-action=reset]').first()).toHaveAttribute('aria-label', 'Fit to window / Reset');
         await expect(viewer.locator('.viewer-list')).toHaveAttribute('aria-label', 'Image thumbnails');
         await expect(viewer.locator('.viewer-list li').first()).toHaveAttribute('aria-label', 'Image 1 of 3');
+        await expectThumbnails(viewer, 'en', 0);
+        await viewer.locator('.viewer-list li').first().evaluate(element => { window.__previousThumbnail = element; });
+        await page.setViewportSize({ width: width - 1, height: 900 });
+        await expect.poll(() => page.evaluate(() => window.__previousThumbnail !== document.querySelector('.viewer-list li'))).toBe(true);
+        await expectThumbnails(viewer, 'en', 0);
+        await page.setViewportSize({ width, height: 900 });
+        await expectThumbnails(viewer, 'en', 0);
         await expect(page.locator('.amb-image-viewer-status')).toContainText('Image 1 of 3');
         await expect(page.locator('.amb-image-viewer-status')).toContainText('DRECO 513 radio, front view with tuning scale.');
         await page.keyboard.press('Escape');
@@ -91,6 +110,10 @@ for (const width of [1440, 375]) {
         await expect(row.locator('[tabulator-field="name"]')).toHaveText('Radio a valvole da tavolo in legno');
         await expect(panel).toContainText('Esplora la galleria');
         await expect(row.locator('[tabulator-field=images] button')).toHaveAttribute('aria-label', /Apri raccolta di 3 immagini/);
+        await row.locator('[tabulator-field=images] button').dblclick();
+        await expect(viewer).toHaveAttribute('aria-label', 'Raccolta immagini');
+        await expectThumbnails(viewer, 'it', 0);
+        await page.keyboard.press('Escape');
         await expect(panel).toHaveAttribute('data-tutorial-step', 'photos');
         await expectClean(page);
         await expectRenderedLocale(page, 'it');
@@ -119,6 +142,11 @@ test('English startup and language changes preserve sorting', async ({ page }) =
     await expect(page.locator('.viewer-canvas img')).toHaveAttribute('alt', 'Wooden DRECO radio, front with tuning scale and three knobs');
     await page.locator('.viewer-toolbar [data-viewer-action=next]').click();
     await expect(page.locator('.amb-image-viewer-status')).toContainText('Image 2 of 3');
+    await expectThumbnails(page.locator('.amb-image-viewer'), 'en', 1);
+    await page.locator('.viewer-list li').first().evaluate(element => { window.__previousThumbnail = element; });
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await expect.poll(() => page.evaluate(() => window.__previousThumbnail !== document.querySelector('.viewer-list li'))).toBe(true);
+    await expectThumbnails(page.locator('.amb-image-viewer'), 'en', 1);
     await page.keyboard.press('Escape');
     await expect(radio.locator('[tabulator-field="images"]')).toBeFocused();
     await name.click();

@@ -5,14 +5,25 @@ import { monitorVueOverflow, expectNoVueOverflow } from './helpers/vue-overflow.
 async function expectFiveRows(grid) {
     const geometry = await grid.evaluate(root => {
         const holder = root.querySelector('.tabulator-tableholder');
-        const bounds = holder.getBoundingClientRect();
-        const rows = [...holder.querySelectorAll('.tabulator-row')];
-        const bottom = bounds.top + holder.clientHeight;
-        return { scrollTop: holder.scrollTop, complete: rows.filter(row => row.getBoundingClientRect().top >= bounds.top - .5 && row.getBoundingClientRect().bottom <= bottom + .5).length, sixthVisible: Math.max(0, bottom - rows[5].getBoundingClientRect().top), scrollbar: holder.offsetHeight - holder.clientHeight };
+        const rows = [...holder.querySelectorAll('.tabulator-row')].map(row => { const rect = row.getBoundingClientRect(); return { top: rect.top, bottom: rect.bottom }; });
+        const clips = [];
+        for (let element = holder; element; element = element.parentElement) {
+            const style = getComputedStyle(element);
+            if (element === holder || ['auto', 'scroll', 'hidden', 'clip'].includes(style.overflowY)) {
+                const rect = element.getBoundingClientRect();
+                const top = rect.top + element.clientTop;
+                clips.push({ element: element.className, top, bottom: top + element.clientHeight, clientHeight: element.clientHeight, offsetHeight: element.offsetHeight, overflowY: style.overflowY });
+            }
+            if (element.classList.contains('antique-catalog__scroll')) break;
+        }
+        const top = Math.max(...clips.map(clip => clip.top));
+        const bottom = Math.min(...clips.map(clip => clip.bottom));
+        return { scrollTop: holder.scrollTop, top, bottom, clips, rows: rows.slice(0, 6), complete: rows.filter(row => row.top >= top && row.bottom <= bottom).length, sixthVisible: Math.max(0, Math.min(bottom, rows[5].bottom) - Math.max(top, rows[5].top)) };
     });
-    expect(geometry.scrollTop).toBe(0);
-    expect(geometry.complete).toBe(5);
-    expect(geometry.sixthVisible).toBe(0);
+    const detail = JSON.stringify(geometry);
+    expect(geometry.scrollTop, detail).toBe(0);
+    expect(geometry.complete, detail).toBe(5);
+    expect(geometry.sixthVisible, detail).toBe(0);
 }
 
 const exhibition = ['ADT-021', 'ADT-026', 'ADT-027', 'ADT-006', 'ADT-007', 'ADT-004', 'ADT-013', 'ADT-012', 'ADT-010', 'ADT-002', 'ADT-001', 'ADT-019', 'ADT-028', 'ADT-018', 'ADT-025'];
@@ -43,12 +54,10 @@ for (const width of [1920, 1440, 1024, 768, 641, 640, 500, 375]) {
         const layout = await catalog.evaluate(root => {
             const grid = root.querySelector('.tabulator');
             const holder = grid.querySelector('.tabulator-tableholder');
-            const holderRect = holder.getBoundingClientRect();
             const rows = [...holder.querySelectorAll('.tabulator-row')];
             return { page: document.documentElement.scrollWidth, body: document.body.scrollWidth, viewport: document.documentElement.clientWidth,
                 gridHeight: grid.getBoundingClientRect().height, header: grid.querySelector('.tabulator-header').getBoundingClientRect().height,
                 holderHeight: holder.clientHeight, scrollbar: holder.offsetHeight - holder.clientHeight,
-                complete: rows.filter(row => row.getBoundingClientRect().top >= holderRect.top - .5 && row.getBoundingClientRect().bottom <= holderRect.top + holder.clientHeight + .5).length,
                 rowHeights: rows.slice(0, 5).map(row => row.getBoundingClientRect().height),
                 initial: rows.map(row => row.querySelector('[tabulator-field="code"]').textContent.trim()) };
         });
@@ -56,7 +65,6 @@ for (const width of [1920, 1440, 1024, 768, 641, 640, 500, 375]) {
         expect(layout.body).toBeLessThanOrEqual(layout.viewport + 1);
         expect(layout.gridHeight).toBe(544);
         expect(layout.initial).toEqual(exhibition);
-        expect(layout.complete).toBe(5);
         expect(layout.rowHeights).toEqual(Array(5).fill(99));
         await expectFiveRows(grid);
         expect(layout.holderHeight + layout.header).toBe(544 - layout.scrollbar);

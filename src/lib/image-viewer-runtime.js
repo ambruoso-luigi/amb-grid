@@ -34,6 +34,8 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
     let status;
     let context = null;
     let contextObserver = null;
+    let thumbnailObserver = null;
+    const enhancedThumbnails = new WeakSet();
     if (contextMetadata) {
         try {
             const result = contextMetadata.viewerContext({ images: items.map(item => ({ ...item })), rowData: contextMetadata.cell.getRow().getData() });
@@ -58,6 +60,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
             disposed = true;
             aborter.abort();
             contextObserver?.disconnect();
+            thumbnailObserver?.disconnect();
             trap?.deactivate({ restore: false });
             session.viewer?.destroy();
             host.remove();
@@ -147,7 +150,8 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
         for (const element of root.querySelectorAll('.viewer-list > li')) {
             const thumbnail = element.querySelector('img');
             const item = items[Number(element.dataset.index)];
-            if (!thumbnail || !item?.thumbnail || item.thumbnail === item.src) continue;
+            if (!thumbnail || !item?.thumbnail || item.thumbnail === item.src || enhancedThumbnails.has(thumbnail)) continue;
+            enhancedThumbnails.add(thumbnail);
             let fallbackUsed = false;
             const fallback = () => {
                 if (disposed || fallbackUsed) return;
@@ -202,6 +206,13 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
             }
         }
         enhanceThumbnails(root);
+        const list = root.querySelector('.viewer-list');
+        thumbnailObserver = new MutationObserver(records => {
+            if (disposed || !records.some(record => [...record.addedNodes].some(node => node.nodeType === 1 && node.matches('li[data-index]')))) return;
+            enhanceThumbnails(root);
+            syncThumbnails(session.viewer.index);
+        });
+        thumbnailObserver.observe(list, { childList: true });
         root.removeAttribute('aria-labelledby');
         root.setAttribute('aria-label', messages.dialog);
         for (const element of doc.body.children) {
@@ -249,6 +260,19 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
         }, { signal: aborter.signal });
     };
 
+    const syncThumbnails = index => {
+        if (disposed || !session.viewer) return;
+        const root = session.viewer.viewer;
+        const list = root.querySelector('.viewer-list');
+        list.setAttribute('aria-label', messages.thumbnails);
+        list.querySelectorAll(':scope > li').forEach(element => {
+            element.setAttribute('aria-label', messages.count(Number(element.dataset.index) + 1, items.length));
+            element.removeAttribute('aria-selected');
+            if (Number(element.dataset.index) === index) element.setAttribute('aria-current', 'true');
+            else element.removeAttribute('aria-current');
+        });
+    };
+
     const sync = index => {
         if (disposed || !status) return;
         const root = session.viewer.viewer;
@@ -260,14 +284,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
                 element.tabIndex = disabled ? -1 : 0;
             });
         }
-        const list = root.querySelector('.viewer-list');
-        list.setAttribute('aria-label', messages.thumbnails);
-        list.querySelectorAll(':scope > li').forEach(element => {
-            element.setAttribute('aria-label', messages.count(Number(element.dataset.index) + 1, items.length));
-            element.removeAttribute('aria-selected');
-            if (Number(element.dataset.index) === index) element.setAttribute('aria-current', 'true');
-            else element.removeAttribute('aria-current');
-        });
+        syncThumbnails(index);
     };
 
     const boundedPosition = (x, y) => {

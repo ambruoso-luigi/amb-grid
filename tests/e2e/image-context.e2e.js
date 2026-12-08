@@ -30,6 +30,13 @@ test('context checkpoint: ordinary, contextual and null galleries', async ({ pag
         await cell('contextual').dblclick();
         await expect(viewer.locator('.amb-image-viewer__context button').first()).toBeVisible();
         await expect(viewer.locator('.viewer-canvas img')).toBeVisible();
+        await expect.poll(() => viewer.locator('.viewer-canvas img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+        await viewer.locator('.viewer-list li').first().evaluate(element => { window.__contextThumbnail = element; });
+        await viewer.locator('.amb-image-viewer__context').evaluate(element => { element.style.minHeight = `${element.offsetHeight + 40}px`; });
+        await expect.poll(() => page.evaluate(() => window.__contextThumbnail !== document.querySelector('.viewer-list li'))).toBe(true);
+        await expect(viewer.locator('.viewer-list li').first()).toHaveAttribute('aria-label', 'Immagine 1 di 2');
+        await expect(viewer.locator('.viewer-list li').first()).toHaveAttribute('aria-current', 'true');
+        await expect(viewer.locator('.viewer-list li[aria-selected]')).toHaveCount(0);
         const layout = await viewer.evaluate(root => {
             const canvas = root.querySelector('.viewer-canvas').getBoundingClientRect();
             const panel = root.querySelector('.amb-image-viewer__context').getBoundingClientRect();
