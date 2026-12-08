@@ -46,6 +46,8 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
     let pendingSelection = null;
     let selection = null;
     let navigationOrigin = null;
+    let apiZoom = null;
+    let keyboardActivation = false;
     let correctingMove = false;
     let trap;
     let status;
@@ -83,13 +85,36 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             const pending = pendingSelection && selection !== pendingSelection
                 && session.viewer?.image === pendingSelection.image && session.viewer.index === pendingSelection.index;
             const index = pending ? pendingSelection.index : currentIndex;
+            const geometry = !pending && selection && session.viewer?.viewed
+                && session.viewer.image === selection.image && session.viewer.index === index;
+            const ratio = geometry ? session.viewer.imageData?.ratio : null;
+            const initialRatio = geometry ? session.viewer.initialImageData?.ratio : null;
             return {
                 sessionId, rowId: details.rowId, field: details.field, index,
                 count: items.length, locale, hasContext: Boolean(context),
                 currentImage: { ...items[index] }, loadState: pending ? 'loading' : loadState,
                 canGoPrevious: index > 0, canGoNext: index < items.length - 1,
-                naturalWidth: pending ? null : naturalWidth, naturalHeight: pending ? null : naturalHeight
+                naturalWidth: pending ? null : naturalWidth, naturalHeight: pending ? null : naturalHeight,
+                zoomRatio: Number.isFinite(ratio) ? ratio : null,
+                initialZoomRatio: Number.isFinite(initialRatio) ? initialRatio : null
             };
+        },
+        zoom(kind, ratio) {
+            if (kind === 'to' && (typeof ratio !== 'number' || !Number.isFinite(ratio) || ratio <= 0)) return false;
+            const state = session.getState();
+            if (!state || activeByDocument.get(doc) !== session || state.loadState !== 'loaded'
+                || state.zoomRatio === null || state.initialZoomRatio === null
+                || !session.viewer.isShown || session.viewer.hiding) return false;
+            const operation = { changed: false };
+            const previous = apiZoom;
+            apiZoom = operation;
+            // The engine retains the last input event; an API request must not reuse it.
+            session.viewer.actionEvent = null;
+            try {
+                if (kind === 'to') session.viewer.zoomTo(ratio);
+                else session.viewer.zoom(kind === 'in' ? 0.1 : -0.1);
+                return operation.changed;
+            } finally { apiZoom = previous; }
         },
         navigateTo(index) {
             if (!opened || disposed || activeByDocument.get(doc) !== session
@@ -354,7 +379,8 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             } else if (event.key === ' ' && event.target.matches('[role="button"]')) {
                 event.preventDefault();
                 event.stopPropagation();
-                event.target.click();
+                keyboardActivation = event.isTrusted;
+                try { event.target.click(); } finally { keyboardActivation = false; }
             }
         }, { signal: aborter.signal });
     };
@@ -476,7 +502,21 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
                 correctingMove = false;
             }
         },
-        zoomed() { correctPosition(); },
+        zoomed(event) {
+            correctPosition();
+            const { ratio, oldRatio, originalEvent } = event.detail;
+            if (ratio === oldRatio || !Number.isFinite(ratio) || !Number.isFinite(oldRatio)) return;
+            if (apiZoom) apiZoom.changed = true;
+            const state = session.getState();
+            if (!state || state.zoomRatio === null || activeByDocument.get(doc) !== session) return;
+            const trusted = originalEvent instanceof doc.defaultView.Event
+                && originalEvent.isTrusted && originalEvent.eventPhase > 0;
+            const origin = apiZoom ? 'api' : trusted || keyboardActivation ? 'user' : 'unknown';
+            const operation = apiZoom;
+            apiZoom = null;
+            try { details.events?.emit('zoomed', { ...state, previousRatio: oldRatio, ratio, origin }); }
+            finally { apiZoom = operation; }
+        },
         hidden() { session.dispose(); }
     });
     session.viewer = viewer;
@@ -612,6 +652,10 @@ export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}
             const active = activeByDocument.get(doc);
             const state = !destroyed && active?.owner === tableElement ? active.getState() : null;
             return state ? active.navigateTo(state.index + offset) : false;
+        },
+        zoom(kind, ratio) {
+            const active = activeByDocument.get(doc);
+            return !destroyed && active?.owner === tableElement ? active.zoom?.(kind, ratio) ?? false : false;
         },
         close() {
             const active = activeByDocument.get(doc);

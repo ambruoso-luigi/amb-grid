@@ -667,6 +667,12 @@ return `false` without an owned session, at collection boundaries, for invalid
 indexes or when the requested index is already current. They do not wrap and
 remain available while the current original is loading or unavailable. A `true`
 result accepts selection; it does not wait for loading.
+`imageViewerZoomIn()` and `imageViewerZoomOut()` use the standard zoom step;
+`imageViewerZoomTo(ratio)` requests an absolute, positive finite numeric ratio.
+They return `true` only when the ratio actually changes, and `false` without an
+owned session, a loaded original and ready geometry, for an invalid ratio, or
+when existing zoom limits or the current ratio prevent a change. Requests are
+clamped to the existing zoom limits. A fallback thumbnail does not enable them.
 The row is resolved by backend or temporary identifier. Opening requires a
 connected, rendered image cell with viewer enabled and a valid zero-based index;
 it does not scroll. An invalid or unavailable request returns `false`. A `true`
@@ -686,6 +692,11 @@ thumbnail fallback is displayed. Selecting another photograph resets availabilit
 and dimensions. Image loading is independent of session opening. The formatter's
 locale and existing `viewerContext` behavior apply to programmatic and interactive
 openings alike.
+`zoomRatio` and `initialZoomRatio` describe the current and initially fitted
+ratios when the current image geometry is ready; otherwise they are `null`.
+They describe displayed geometry, including a fallback thumbnail when available,
+and are reset for a newly selected photograph. Resizing or the existing graphical
+Reset can update these values without an intercepted zoom event.
 
 `opened` fires after successful viewer initialization. `closed` fires once
 for each opened session after its context cleanup, including replacement, image
@@ -697,13 +708,17 @@ snapshot with a `type` discriminator. Additional events are:
 | `imageChanged` | An actual index change, with `previousIndex`, current `index`, and `origin`. Initial opening and resizing do not emit it. |
 | `imageLoaded` | The current original is available, including the first photograph. Includes `origin: 'automatic'` and original dimensions. |
 | `error` | The current original failed. Includes `origin: 'automatic'` and `code: 'original-unavailable'`, even if a thumbnail fallback can be shown. |
+| `zoomed` | An intercepted actual ratio change, with `previousRatio`, effective `ratio`, and `origin`. Unchanged ratios do not emit it. |
 
 Every payload contains the complete updated state and identifies the session and
 cell. `origin` for selection is `api` for a public navigation command, `user`
 when an active trusted input can be identified, and `unknown` otherwise. The
 origin vocabulary also includes `automatic`; loading and errors are automatic
-results, not user actions. No native input events are exposed. A photograph
-loaded again on a later visit can emit another load event; resizing or rebuilding
+results, not user actions. No native input events are exposed.
+For zoom, `api` identifies a public zoom request and `user` a demonstrably
+trusted active input; otherwise the origin is `unknown`. Automatic geometry
+changes that do not pass through zoom do not generate `zoomed`.
+A photograph loaded again on a later visit can emit another load event; resizing or rebuilding
 thumbnails alone does not. Obsolete image and session callbacks are ignored.
 
 Selection notifications follow the internal selection commit and precede its

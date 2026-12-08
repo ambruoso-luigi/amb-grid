@@ -44,14 +44,17 @@
  * @property {boolean} canGoNext - A next photograph exists, including during loading or error.
  * @property {number|null} naturalWidth - Original pixel width when loaded, otherwise null.
  * @property {number|null} naturalHeight - Original pixel height when loaded, otherwise null.
+ * @property {number|null} zoomRatio - Current displayed image ratio when geometry is ready, otherwise null.
+ * @property {number|null} initialZoomRatio - Fitted ratio for the current image when geometry is ready, otherwise null.
  */
 /** @typedef {'user'|'api'|'automatic'|'unknown'} ImageViewerOrigin */
-/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'} ImageViewerEventName */
+/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'|'zoomed'} ImageViewerEventName */
 /** @typedef {ImageViewerState &amp; {type: 'opened'|'closed'}} ImageViewerSessionEvent */
 /** @typedef {ImageViewerState &amp; {type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin}} ImageViewerChangedEvent */
 /** @typedef {ImageViewerState &amp; {type: 'imageLoaded', origin: 'automatic'}} ImageViewerLoadedEvent */
 /** @typedef {ImageViewerState &amp; {type: 'error', origin: 'automatic', code: 'original-unavailable'}} ImageViewerErrorEvent */
-/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent} ImageViewerEvent */
+/** @typedef {ImageViewerState &amp; {type: 'zoomed', previousRatio: number, ratio: number, origin: ImageViewerOrigin}} ImageViewerZoomedEvent */
+/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent} ImageViewerEvent */
 /** @typedef {(event: ImageViewerEvent) => void} ImageViewerCallback */
 
 /**
@@ -59,7 +62,7 @@
  * @internal
  */
 export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
-    const listeners = new Map(['opened', 'closed', 'imageChanged', 'imageLoaded', 'error'].map(name => [name, new Set()]));
+    const listeners = new Map(['opened', 'closed', 'imageChanged', 'imageLoaded', 'error', 'zoomed'].map(name => [name, new Set()]));
     const notifications = [];
     let notifying = false;
     let releasePending = false;
@@ -131,6 +134,12 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
          * @returns {boolean} Request accepted; imageChanged identifies selection and imageLoaded/error identifies loading.
          */
         imageViewerGoTo(index) { return runtime()?.navigateTo(index) ?? false; },
+        /** Zooms in by the viewer's standard step. False if unavailable or unchanged. @returns {boolean} Whether the ratio changed. */
+        imageViewerZoomIn() { return runtime()?.zoom('in') ?? false; },
+        /** Zooms out by the viewer's standard step. False if unavailable or unchanged. @returns {boolean} Whether the ratio changed. */
+        imageViewerZoomOut() { return runtime()?.zoom('out') ?? false; },
+        /** Requests a positive finite absolute ratio, subject to existing limits. False if unavailable or unchanged. @param {number} ratio Requested ratio. @returns {boolean} Whether the ratio changed. */
+        imageViewerZoomTo(ratio) { return runtime()?.zoom('to', ratio) ?? false; },
         /**
          * Subscribes to session, selection, original-load or original-error events. Subscriptions survive image column changes.
          * Closed is emitted once after context cleanup, including during controller destruction;

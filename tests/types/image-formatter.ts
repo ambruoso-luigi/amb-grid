@@ -48,9 +48,11 @@ if (state) {
     const locale: 'it' | 'en' = state.locale;
     const loadState: 'loading' | 'loaded' | 'error' = state.loadState;
     const width: number | null = state.naturalWidth;
+    const zoom: number | null = state.zoomRatio;
+    const initialZoom: number | null = state.initialZoomRatio;
     const source: string = state.currentImage.src;
     const canNavigate: boolean = state.canGoPrevious || state.canGoNext;
-    void [locale, loadState, width, source, canNavigate];
+    void [locale, loadState, width, source, canNavigate, zoom, initialZoom];
 }
 const navigationAccepted: boolean[] = [imageGrid.imageViewerNext(), imageGrid.imageViewerPrevious(), imageGrid.imageViewerGoTo(1)];
 imageGrid.onImageViewer('imageChanged', event => {
@@ -70,7 +72,12 @@ imageGrid.onImageViewer('error', event => {
 imageGrid.imageViewerGoTo('1');
 const unsubscribeImage = imageGrid.onImageViewer('opened', snapshot => { const id: number = snapshot.sessionId; void id; });
 unsubscribeImage();
-// @ts-expect-error Zoom events are not available in the navigation contract.
-imageGrid.onImageViewer('zoomed', () => {});
+const zoomAccepted: boolean[] = [imageGrid.imageViewerZoomIn(), imageGrid.imageViewerZoomOut(), imageGrid.imageViewerZoomTo(1)];
+imageGrid.onImageViewer('zoomed', event => {
+    if (event.type === 'zoomed') { const ratios: number[] = [event.previousRatio, event.ratio]; void ratios; }
+});
+// @ts-expect-error Zoom ratio must be numeric.
+imageGrid.imageViewerZoomTo('1');
+void zoomAccepted;
 void accepted;
 void navigationAccepted;

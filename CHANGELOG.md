@@ -4,6 +4,8 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Added controller-owned zoom commands, current and fitted ratios, and isolated zoomed notifications.
+
 - Added non-wrapping Image Viewer navigation, original-image availability and dimensions, and isolated imageChanged/imageLoaded/error notifications with operation origins.
 
 - Added controller-owned Image Viewer session opening, closing, snapshots and opened/closed subscriptions.

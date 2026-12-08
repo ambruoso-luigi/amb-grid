@@ -44,6 +44,77 @@ const install = async page => {
     await expect(page.locator('#img04-b button.amb-image--viewable')).toHaveCount(1);
 };
 
+test('public zoom commands report effective ratios and isolate sessions', async ({ page }) => {
+    await install(page);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerZoomIn())).toBe(false);
+    await page.evaluate(() => {
+        window.__zoomEvents = [];
+        window.__img04.a.onImageViewer('zoomed', event => window.__zoomEvents.push(event));
+        window.__img04.a.openImageViewer(2, 'images');
+    });
+    await expect.poll(() => page.evaluate(() => {
+        const state = window.__img04.a.getImageViewerState();
+        return state?.loadState === 'loaded' && state.zoomRatio !== null;
+    })).toBe(true);
+    const result = await page.evaluate(() => {
+        const { a, b } = window.__img04;
+        const before = a.getImageViewerState();
+        const invalid = [0, -1, Infinity, NaN, '1'].map(value => a.imageViewerZoomTo(value));
+        const other = b.imageViewerZoomIn();
+        const same = a.imageViewerZoomTo(before.zoomRatio);
+        const up = a.imageViewerZoomIn();
+        const afterUp = a.getImageViewerState();
+        const down = a.imageViewerZoomOut();
+        const absolute = a.imageViewerZoomTo(0.75);
+        const limit = a.imageViewerZoomTo(1e9);
+        const atLimit = a.imageViewerZoomTo(1e9);
+        return { before, invalid, other, same, up, afterUp, down, absolute, limit, atLimit, events: window.__zoomEvents };
+    });
+    expect(result.invalid).toEqual([false, false, false, false, false]);
+    expect([result.other, result.same, result.atLimit]).toEqual([false, false, false]);
+    expect([result.up, result.down, result.absolute, result.limit]).toEqual([true, true, true, true]);
+    expect(result.afterUp.zoomRatio).toBeGreaterThan(result.before.zoomRatio);
+    expect(result.events).toHaveLength(4);
+    expect(result.events[0]).toMatchObject({ type: 'zoomed', origin: 'api', previousRatio: result.before.zoomRatio, ratio: result.afterUp.zoomRatio, sessionId: result.before.sessionId });
+    expect(result.events.at(-1).ratio).toBe(result.events.at(-1).zoomRatio);
+    await viewer(page).locator('[data-viewer-action="zoom-out"]').click();
+    expect(await page.evaluate(() => window.__zoomEvents.at(-1).origin)).toBe('user');
+    await viewer(page).locator('[data-viewer-action="zoom-out"]').focus();
+    await page.keyboard.press('Space');
+    expect(await page.evaluate(() => window.__zoomEvents.at(-1).origin)).toBe('user');
+    await page.evaluate(() => window.__img04.a.imageViewerGoTo(1));
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.index)).toBe(1);
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+    const changed = await page.evaluate(() => window.__img04.a.getImageViewerState());
+    expect(changed.zoomRatio).toBe(changed.initialZoomRatio);
+    expect(changed.zoomRatio).not.toBe(result.events.at(-1).ratio);
+    await viewer(page).locator('[data-viewer-action="reset"]').click();
+    expect(await page.evaluate(() => window.__img04.a.getImageViewerState().zoomRatio)).toBe(changed.initialZoomRatio);
+});
+
+test('zoom remains unavailable for a loading or failed original', async ({ page }) => {
+    await install(page);
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    let requested;
+    const request = new Promise(resolve => { requested = resolve; });
+    await page.route('**/__img04__/original-2.svg', async route => {
+        requested();
+        await gate;
+        await route.fulfill({ status: 404, body: '' });
+    });
+    await page.evaluate(() => window.__img04.a.openImageViewer(2, 'images'));
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+    await page.evaluate(() => window.__img04.a.imageViewerGoTo(1));
+    await request;
+    const loading = await page.evaluate(() => ({ state: window.__img04.a.getImageViewerState(), result: window.__img04.a.imageViewerZoomIn() }));
+    expect(loading.state).toMatchObject({ index: 1, loadState: 'loading', zoomRatio: null, initialZoomRatio: null });
+    expect(loading.result).toBe(false);
+    release();
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('error');
+    expect(await page.evaluate(() => window.__img04.a.imageViewerZoomTo(1))).toBe(false);
+});
+
 test('dynamic image columns activate, retain, release and recreate preview and viewer runtimes', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));

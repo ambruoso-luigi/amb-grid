@@ -585,10 +585,13 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {() => boolean} imageViewerNext - Request the next photograph without wrapping; false when unavailable or at the last photograph. Does not wait for loading.
  * @property {() => boolean} imageViewerPrevious - Request the previous photograph without wrapping; false when unavailable or at the first photograph. Does not wait for loading.
  * @property {(index: number) => boolean} imageViewerGoTo - Request a zero-based integer index; false for invalid or current indexes or an unavailable session. Does not wait for loading.
+ * @property {() => boolean} imageViewerZoomIn - Zoom in by one step; false when unavailable or unchanged.
+ * @property {() => boolean} imageViewerZoomOut - Zoom out by one step; false when unavailable or unchanged.
+ * @property {(ratio: number) => boolean} imageViewerZoomTo - Request a positive finite absolute ratio subject to existing limits; false when unavailable or unchanged.
  * @property {() => boolean} closeImageViewer - Synchronously request closure of this controller's open session; false when unavailable.
  * @property {() => boolean} isImageViewerOpen - Return false during initialization, after closure or when another controller owns the session.
  * @property {() => AMBImageViewerState|null} getImageViewerState - Return an independent session snapshot, or null during initialization or when closed.
- * @property {(eventName: AMBImageViewerEventName, callback: AMBImageViewerCallback) => () => void} onImageViewer - Subscribe to opened, closed, imageChanged, imageLoaded or error; returns an unsubscribe function. Each listener receives a deep snapshot with a type discriminator; reentrant notifications are delivered in order. Invalid names or callbacks throw TypeError. Subscriptions survive runtime recreation and are released on controller destruction.
+ * @property {(eventName: AMBImageViewerEventName, callback: AMBImageViewerCallback) => () => void} onImageViewer - Subscribe to opened, closed, imageChanged, imageLoaded, error or zoomed; returns an unsubscribe function. Each listener receives a deep snapshot with a type discriminator; reentrant notifications are delivered in order. Invalid names or callbacks throw TypeError. Subscriptions survive runtime recreation and are released on controller destruction.
  * @property {(eventName: AMBImageViewerEventName, callback: AMBImageViewerCallback) => void} offImageViewer - Remove a specific session listener. Closed is emitted once after context cleanup, including during destruction.
  * @property {CrudHelper['getChanges']} getChanges - Read changes currently classified by the AMB CRUD lifecycle.
  * @property {CrudHelper['getStateReport']} getStateReport - Return the complete AMB snapshot of rows, lifecycle state, errors, and changes.
