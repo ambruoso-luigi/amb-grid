@@ -4,6 +4,8 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Added non-wrapping Image Viewer navigation, original-image availability and dimensions, and isolated imageChanged/imageLoaded/error notifications with operation origins.
+
 - Added controller-owned Image Viewer session opening, closing, snapshots and opened/closed subscriptions.
 
 - Added per-formatter Italian and English localization for image messages, previews, and the Image Viewer; application captions and alt text remain application-owned.

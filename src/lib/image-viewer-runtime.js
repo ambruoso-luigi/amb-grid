@@ -39,6 +39,13 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
     let disposed = false;
     let opened = false;
     const sessionId = ++nextSessionId;
+    let currentIndex = details.index;
+    let loadState = 'loading';
+    let naturalWidth = null;
+    let naturalHeight = null;
+    let pendingSelection = null;
+    let selection = null;
+    let navigationOrigin = null;
     let correctingMove = false;
     let trap;
     let status;
@@ -73,7 +80,36 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         viewer: null,
         getState() {
             if (!opened || disposed) return null;
-            return { sessionId, rowId: details.rowId, field: details.field, index: session.viewer?.index ?? details.index, count: items.length, locale, hasContext: Boolean(context) };
+            const pending = pendingSelection && selection !== pendingSelection
+                && session.viewer?.image === pendingSelection.image && session.viewer.index === pendingSelection.index;
+            const index = pending ? pendingSelection.index : currentIndex;
+            return {
+                sessionId, rowId: details.rowId, field: details.field, index,
+                count: items.length, locale, hasContext: Boolean(context),
+                currentImage: { ...items[index] }, loadState: pending ? 'loading' : loadState,
+                canGoPrevious: index > 0, canGoNext: index < items.length - 1,
+                naturalWidth: pending ? null : naturalWidth, naturalHeight: pending ? null : naturalHeight
+            };
+        },
+        navigateTo(index) {
+            if (!opened || disposed || activeByDocument.get(doc) !== session
+                || !Number.isInteger(index) || index < 0 || index >= items.length) return false;
+            // An interactive selection may already be committed while its notification is pending.
+            if (pendingSelection) commitSelection(pendingSelection);
+            if (!opened || disposed || activeByDocument.get(doc) !== session
+                || !Number.isInteger(index) || index < 0 || index >= items.length
+                || index === currentIndex || !session.viewer.isShown || session.viewer.hiding) return false;
+            const previousOrigin = navigationOrigin;
+            navigationOrigin = 'api';
+            try {
+                session.viewer.view(index);
+                const candidate = pendingSelection;
+                const accepted = candidate?.index === index && isCurrentSelection(candidate);
+                if (accepted) commitSelection(candidate);
+                return Boolean(accepted);
+            } finally {
+                navigationOrigin = previousOrigin;
+            }
         },
         dispose(restore = true) {
             if (disposed) return;
@@ -108,6 +144,47 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         }
     };
     activeByDocument.set(doc, session);
+
+    // The selection callback runs before the internal engine commits its image. Public
+    // notifications must run after that stack, or after an API view request has returned.
+    const isCurrentSelection = candidate => !disposed && opened
+        && activeByDocument.get(doc) === session && candidate === pendingSelection
+        && session.viewer?.image === candidate.image && session.viewer.index === candidate.index;
+    const commitSelection = candidate => {
+        if (!isCurrentSelection(candidate)) return false;
+        if (selection === candidate) return true;
+        const previousIndex = currentIndex;
+        selection = candidate;
+        currentIndex = candidate.index;
+        loadState = 'loading';
+        naturalWidth = null;
+        naturalHeight = null;
+        sync(currentIndex);
+        if (previousIndex !== currentIndex) {
+            details.events?.emit('imageChanged', { ...session.getState(), previousIndex, origin: candidate.origin });
+        }
+        return isCurrentSelection(candidate);
+    };
+    const settleOriginal = (candidate, failed = false) => {
+        if (!commitSelection(candidate) || candidate.finished) return;
+        if (failed) candidate.failed = true;
+        if (candidate.failed) {
+            candidate.finished = true;
+            loadState = 'error';
+            sync(currentIndex);
+            status.textContent = messages.error(currentIndex + 1);
+            details.events?.emit('error', { ...session.getState(), origin: 'automatic', code: 'original-unavailable' });
+            return;
+        }
+        const image = candidate.image;
+        if (!image.complete || image.naturalWidth <= 0 || image.naturalHeight <= 0
+            || (image.currentSrc || image.src) !== new URL(items[currentIndex].src, doc.baseURI).href) return;
+        candidate.finished = true;
+        loadState = 'loaded';
+        naturalWidth = image.naturalWidth;
+        naturalHeight = image.naturalHeight;
+        details.events?.emit('imageLoaded', { ...session.getState(), origin: 'automatic' });
+    };
 
     const guardCompatibilityClick = () => {
         const root = session.viewer.viewer;
@@ -355,15 +432,31 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             }
         },
         view(event) {
+            if (disposed) return;
             sync(event.detail.index);
-            event.detail.image.addEventListener('error', () => {
-                if (!disposed && session.viewer?.image === event.detail.image) {
-                    sync(event.detail.index);
-                    status.textContent = messages.error(event.detail.index + 1);
-                }
+            const input = event.detail.originalEvent;
+            const candidate = {
+                index: event.detail.index, image: event.detail.image,
+                origin: navigationOrigin || (input instanceof doc.defaultView.Event && input.isTrusted && input.eventPhase > 0 ? 'user' : 'unknown'),
+                failed: false, finished: false
+            };
+            pendingSelection = candidate;
+            candidate.image.addEventListener('load', () => {
+                queueMicrotask(() => settleOriginal(candidate));
             }, { once: true, signal: aborter.signal });
+            candidate.image.addEventListener('error', () => {
+                candidate.failed = true;
+                queueMicrotask(() => settleOriginal(candidate, true));
+            }, { once: true, signal: aborter.signal });
+            queueMicrotask(() => settleOriginal(candidate));
         },
-        viewed(event) { sync(event.detail.index); },
+        viewed(event) {
+            const candidate = pendingSelection;
+            if (disposed || !candidate || candidate.image !== event.detail.image || !isCurrentSelection(candidate)) return;
+            sync(event.detail.index);
+            if (candidate.failed) status.textContent = messages.error(candidate.index + 1);
+            queueMicrotask(() => settleOriginal(candidate));
+        },
         move(event) {
             if (disposed || correctingMove) return;
             const { x, y, oldX, oldY, originalEvent } = event.detail;
@@ -511,6 +604,15 @@ export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}
     return {
         open: openCell,
         getState() { const active = activeByDocument.get(doc); return !destroyed && active?.owner === tableElement ? active.getState() : null; },
+        navigateTo(index) {
+            const active = activeByDocument.get(doc);
+            return !destroyed && active?.owner === tableElement ? active.navigateTo?.(index) ?? false : false;
+        },
+        navigateRelative(offset) {
+            const active = activeByDocument.get(doc);
+            const state = !destroyed && active?.owner === tableElement ? active.getState() : null;
+            return state ? active.navigateTo(state.index + offset) : false;
+        },
         close() {
             const active = activeByDocument.get(doc);
             if (destroyed || !active || active.owner !== tableElement || !active.getState()) return false;

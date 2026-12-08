@@ -44,9 +44,33 @@ formatImage({ getValue: () => ({ src: 42 }) });
 const imageGrid = AMB.table({ selector: '#grid', columns: [] });
 const accepted: boolean = imageGrid.openImageViewer(1, 'photos', 0);
 const state = imageGrid.getImageViewerState();
-if (state) { const locale: 'it' | 'en' = state.locale; void locale; }
+if (state) {
+    const locale: 'it' | 'en' = state.locale;
+    const loadState: 'loading' | 'loaded' | 'error' = state.loadState;
+    const width: number | null = state.naturalWidth;
+    const source: string = state.currentImage.src;
+    const canNavigate: boolean = state.canGoPrevious || state.canGoNext;
+    void [locale, loadState, width, source, canNavigate];
+}
+const navigationAccepted: boolean[] = [imageGrid.imageViewerNext(), imageGrid.imageViewerPrevious(), imageGrid.imageViewerGoTo(1)];
+imageGrid.onImageViewer('imageChanged', event => {
+    if (event.type === 'imageChanged') {
+        const previous: number = event.previousIndex;
+        const origin: 'user' | 'api' | 'automatic' | 'unknown' = event.origin;
+        void [previous, origin];
+    }
+});
+imageGrid.onImageViewer('imageLoaded', event => {
+    if (event.type === 'imageLoaded') { const origin: 'automatic' = event.origin; void origin; }
+});
+imageGrid.onImageViewer('error', event => {
+    if (event.type === 'error') { const code: 'original-unavailable' = event.code; void code; }
+});
+// @ts-expect-error Indexes must be numeric.
+imageGrid.imageViewerGoTo('1');
 const unsubscribeImage = imageGrid.onImageViewer('opened', snapshot => { const id: number = snapshot.sessionId; void id; });
 unsubscribeImage();
-// @ts-expect-error Only session events are available.
+// @ts-expect-error Zoom events are not available in the navigation contract.
 imageGrid.onImageViewer('zoomed', () => {});
 void accepted;
+void navigationAccepted;

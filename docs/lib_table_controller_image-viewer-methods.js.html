@@ -27,7 +27,9 @@
     
     <section>
         <article>
-            <pre class="prettyprint source linenums"><code>/**
+            <pre class="prettyprint source linenums"><code>/** @import { ImageItem } from '../../formatters.js' */
+
+/**
  * @typedef {object} ImageViewerState
  * @property {number} sessionId - Unique session identifier.
  * @property {string|number} rowId - Backend or temporary row identifier.
@@ -36,25 +38,54 @@
  * @property {number} count - Number of valid images.
  * @property {'it'|'en'} locale - Session language.
  * @property {boolean} hasContext - Whether application context was installed.
+ * @property {ImageItem} currentImage - Independent metadata of the current photograph.
+ * @property {'loading'|'loaded'|'error'} loadState - Availability of the current original, not its thumbnail fallback.
+ * @property {boolean} canGoPrevious - A previous photograph exists, including during loading or error.
+ * @property {boolean} canGoNext - A next photograph exists, including during loading or error.
+ * @property {number|null} naturalWidth - Original pixel width when loaded, otherwise null.
+ * @property {number|null} naturalHeight - Original pixel height when loaded, otherwise null.
  */
-/** @typedef {'opened'|'closed'} ImageViewerEventName */
-/** @typedef {(state: ImageViewerState) => void} ImageViewerCallback */
+/** @typedef {'user'|'api'|'automatic'|'unknown'} ImageViewerOrigin */
+/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'} ImageViewerEventName */
+/** @typedef {ImageViewerState &amp; {type: 'opened'|'closed'}} ImageViewerSessionEvent */
+/** @typedef {ImageViewerState &amp; {type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin}} ImageViewerChangedEvent */
+/** @typedef {ImageViewerState &amp; {type: 'imageLoaded', origin: 'automatic'}} ImageViewerLoadedEvent */
+/** @typedef {ImageViewerState &amp; {type: 'error', origin: 'automatic', code: 'original-unavailable'}} ImageViewerErrorEvent */
+/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent} ImageViewerEvent */
+/** @typedef {(event: ImageViewerEvent) => void} ImageViewerCallback */
 
 /**
  * @private
  * @internal
  */
 export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
-    const listeners = new Map([['opened', new Set()], ['closed', new Set()]]);
+    const listeners = new Map(['opened', 'closed', 'imageChanged', 'imageLoaded', 'error'].map(name => [name, new Set()]));
+    const notifications = [];
+    let notifying = false;
+    let releasePending = false;
     const runtime = () => lifecycle.isUsable() ? resources.imageViewerRuntime : null;
     const releaseImageViewerSubscriptions = () => {
+        if (notifying) { releasePending = true; return; }
         for (const set of listeners.values()) set.clear();
+        notifications.length = 0;
+        releasePending = false;
     };
     const events = {
         emit(name, state) {
-            for (const callback of [...(listeners.get(name) || [])]) {
-                if (!listeners.get(name)?.has(callback)) continue;
-                try { callback({ ...state }); } catch (error) { console.error('Image viewer event callback failed', error); }
+            notifications.push({ name, payload: structuredClone({ ...state, type: name }) });
+            if (notifying) return;
+            notifying = true;
+            try {
+                while (notifications.length) {
+                    const notification = notifications.shift();
+                    for (const callback of [...(listeners.get(notification.name) || [])]) {
+                        if (!listeners.get(notification.name)?.has(callback)) continue;
+                        try { callback(structuredClone(notification.payload)); } catch (error) { console.error('Image viewer event callback failed', error); }
+                    }
+                }
+            } finally {
+                notifying = false;
+                if (releasePending) releaseImageViewerSubscriptions();
             }
         }
     };
@@ -82,9 +113,30 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
         /** Returns an independent session snapshot, or null during initialization or when closed. @returns {ImageViewerState|null} Session snapshot. */
         getImageViewerState() { return runtime()?.getState() ?? null; },
         /**
-         * Subscribes to opened or closed events. Subscriptions survive image column changes.
+         * Requests the next photograph without wrapping. Loading and failed originals do not
+         * disable navigation. Returns false without an owned session or at the last photograph.
+         * @returns {boolean} Request accepted; completion is reported by imageLoaded or error.
+         */
+        imageViewerNext() { return runtime()?.navigateRelative(1) ?? false; },
+        /**
+         * Requests the previous photograph without wrapping. Loading and failed originals do not
+         * disable navigation. Returns false without an owned session or at the first photograph.
+         * @returns {boolean} Request accepted; completion is reported by imageLoaded or error.
+         */
+        imageViewerPrevious() { return runtime()?.navigateRelative(-1) ?? false; },
+        /**
+         * Requests a photograph by zero-based index. Returns false for a non-integer, out-of-range
+         * or already current index, or without an owned session. Does not wait for image loading.
+         * @param {number} index Zero-based photograph index.
+         * @returns {boolean} Request accepted; imageChanged identifies selection and imageLoaded/error identifies loading.
+         */
+        imageViewerGoTo(index) { return runtime()?.navigateTo(index) ?? false; },
+        /**
+         * Subscribes to session, selection, original-load or original-error events. Subscriptions survive image column changes.
          * Closed is emitted once after context cleanup, including during controller destruction;
-         * all subscriptions are then removed. Invalid arguments throw TypeError.
+         * all subscriptions are then removed. Each listener receives an independent deep snapshot.
+         * Reentrant notifications are delivered in order after the current notification.
+         * Invalid arguments throw TypeError.
          * @param {ImageViewerEventName} eventName Event name.
          * @param {ImageViewerCallback} callback Event listener.
          * @returns {() => void} Idempotent unsubscribe function.

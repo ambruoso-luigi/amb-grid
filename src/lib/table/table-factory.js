@@ -266,18 +266,12 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @returns {void}
  */
 
-/**
- * @typedef {object} AMBImageViewerState
- * @property {number} sessionId Unique session identifier.
- * @property {string|number} rowId Backend or temporary row identifier.
- * @property {string} field Image column field.
- * @property {number} index Zero-based current image index.
- * @property {number} count Number of valid images.
- * @property {'it'|'en'} locale Session language.
- * @property {boolean} hasContext Whether application context was installed.
- */
-/** @typedef {'opened'|'closed'} AMBImageViewerEventName */
-/** @typedef {(state: AMBImageViewerState) => void} AMBImageViewerCallback */
+/** @import { ImageViewerState, ImageViewerEventName, ImageViewerEvent, ImageViewerCallback, ImageViewerOrigin } from './controller/image-viewer-methods.js' */
+/** @typedef {ImageViewerState} AMBImageViewerState */
+/** @typedef {ImageViewerEventName} AMBImageViewerEventName */
+/** @typedef {ImageViewerEvent} AMBImageViewerEvent */
+/** @typedef {ImageViewerCallback} AMBImageViewerCallback */
+/** @typedef {ImageViewerOrigin} AMBImageViewerOrigin */
 
 /**
  * @typedef {number|'first'|'prev'|'next'|'last'} AMBPageSelector
@@ -588,10 +582,13 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} isCellEdited - Read a native edited marker independently from CRUD state and save payloads.
  * @property {Function} isCellValid - Read native runtime validation state independently from AMB Grid validation.
  * @property {(rowId: string|number, field: string, index?: number) => boolean} openImageViewer - Synchronously request opening of a connected rendered cell by backend or temporary row id and zero-based index. Returns false if invalid, unavailable or closed by a reentrant callback; no scrolling or image-load completion is implied.
+ * @property {() => boolean} imageViewerNext - Request the next photograph without wrapping; false when unavailable or at the last photograph. Does not wait for loading.
+ * @property {() => boolean} imageViewerPrevious - Request the previous photograph without wrapping; false when unavailable or at the first photograph. Does not wait for loading.
+ * @property {(index: number) => boolean} imageViewerGoTo - Request a zero-based integer index; false for invalid or current indexes or an unavailable session. Does not wait for loading.
  * @property {() => boolean} closeImageViewer - Synchronously request closure of this controller's open session; false when unavailable.
  * @property {() => boolean} isImageViewerOpen - Return false during initialization, after closure or when another controller owns the session.
  * @property {() => AMBImageViewerState|null} getImageViewerState - Return an independent session snapshot, or null during initialization or when closed.
- * @property {(eventName: AMBImageViewerEventName, callback: AMBImageViewerCallback) => () => void} onImageViewer - Subscribe to opened or closed; returns an unsubscribe function. Invalid names or callbacks throw TypeError. Subscriptions survive runtime recreation and are released on controller destruction.
+ * @property {(eventName: AMBImageViewerEventName, callback: AMBImageViewerCallback) => () => void} onImageViewer - Subscribe to opened, closed, imageChanged, imageLoaded or error; returns an unsubscribe function. Each listener receives a deep snapshot with a type discriminator; reentrant notifications are delivered in order. Invalid names or callbacks throw TypeError. Subscriptions survive runtime recreation and are released on controller destruction.
  * @property {(eventName: AMBImageViewerEventName, callback: AMBImageViewerCallback) => void} offImageViewer - Remove a specific session listener. Closed is emitted once after context cleanup, including during destruction.
  * @property {CrudHelper['getChanges']} getChanges - Read changes currently classified by the AMB CRUD lifecycle.
  * @property {CrudHelper['getStateReport']} getStateReport - Return the complete AMB snapshot of rows, lifecycle state, errors, and changes.

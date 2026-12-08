@@ -661,6 +661,12 @@ operations.
 The controller exposes `openImageViewer(rowId, field, index = 0)`,
 `closeImageViewer()`, `isImageViewerOpen()`, `getImageViewerState()`,
 `onImageViewer(name, callback)`, and `offImageViewer(name, callback)`.
+Use `imageViewerNext()`, `imageViewerPrevious()`, or `imageViewerGoTo(index)`
+to request navigation in the owning controller's current session. These methods
+return `false` without an owned session, at collection boundaries, for invalid
+indexes or when the requested index is already current. They do not wrap and
+remain available while the current original is loading or unavailable. A `true`
+result accepts selection; it does not wait for loading.
 The row is resolved by backend or temporary identifier. Opening requires a
 connected, rendered image cell with viewer enabled and a valid zero-based index;
 it does not scroll. An invalid or unavailable request returns `false`. A `true`
@@ -671,30 +677,62 @@ Only the owning controller can close or inspect a session. Closing returns
 `null` respectively during initialization or when no session is open.
 
 The state is an independent snapshot with `sessionId`, `rowId`, `field`,
-zero-based `index`, image `count`, `locale`, and `hasContext`. Image
-loading is independent of session opening. The formatter's locale and existing
-`viewerContext` behavior apply to programmatic and interactive openings alike.
+zero-based `index`, image `count`, `locale`, and `hasContext`. It also includes
+a copy of `currentImage` (the supplied ImageItem metadata), `loadState`
+(`loading`, `loaded`, or `error`), `canGoPrevious`, `canGoNext`, and
+`naturalWidth`/`naturalHeight`. Natural dimensions are numbers only after the
+original has loaded; they are `null` while loading or after an error, even if a
+thumbnail fallback is displayed. Selecting another photograph resets availability
+and dimensions. Image loading is independent of session opening. The formatter's
+locale and existing `viewerContext` behavior apply to programmatic and interactive
+openings alike.
 
 `opened` fires after successful viewer initialization. `closed` fires once
 for each opened session after its context cleanup, including replacement, image
 column removal and grid destruction. The callback receives a fresh state
-snapshot. Subscriptions belong to the controller, survive image runtime
+snapshot with a `type` discriminator. Additional events are:
+
+| Event | Meaning and additional payload |
+| --- | --- |
+| `imageChanged` | An actual index change, with `previousIndex`, current `index`, and `origin`. Initial opening and resizing do not emit it. |
+| `imageLoaded` | The current original is available, including the first photograph. Includes `origin: 'automatic'` and original dimensions. |
+| `error` | The current original failed. Includes `origin: 'automatic'` and `code: 'original-unavailable'`, even if a thumbnail fallback can be shown. |
+
+Every payload contains the complete updated state and identifies the session and
+cell. `origin` for selection is `api` for a public navigation command, `user`
+when an active trusted input can be identified, and `unknown` otherwise. The
+origin vocabulary also includes `automatic`; loading and errors are automatic
+results, not user actions. No native input events are exposed. A photograph
+loaded again on a later visit can emit another load event; resizing or rebuilding
+thumbnails alone does not. Obsolete image and session callbacks are ignored.
+
+Selection notifications follow the internal selection commit and precede its
+load/error notification. Interactive notifications may run after the input handler
+returns. Each subscriber receives its own deep snapshot, including `currentImage`.
+Reentrant notifications are queued until the current notification has reached its
+remaining subscribers; removal of a subscriber is respected. If a callback closes
+or destroys the viewer, no later image result from that session is emitted.
+During reentrant grid destruction the final `closed` notification drains before
+subscriptions are released.
+
+Subscriptions belong to the controller, survive image runtime
 recreation and are removed when the controller is destroyed. During destruction
 the closed callback can observe its payload, but controller operations are no
 longer available. Listener errors are logged and do not interrupt cleanup.
 
 ```js
-const unsubscribe = grid.onImageViewer('opened', state => {
-    console.log(state.sessionId, state.rowId, state.field);
+const unsubscribe = grid.onImageViewer('imageLoaded', event => {
+    console.log(event.sessionId, event.currentImage.src, event.naturalWidth);
 });
-if (grid.openImageViewer(1, 'photos')) {
+if (grid.openImageViewer(3, 'photos')) {
     console.log(grid.getImageViewerState());
-    grid.closeImageViewer();
+    // Request the second photograph; observe imageLoaded or error for its result.
+    grid.imageViewerGoTo(1);
 }
-unsubscribe();
+// Later, when the application no longer needs notifications: unsubscribe();
 ```
 
-Use `offImageViewer('opened', callback)` to remove a specific listener. Invalid
+Use `offImageViewer('imageLoaded', callback)` to remove a specific listener. Invalid
 event names or callbacks passed to `onImageViewer` throw `TypeError`.
 
 ### Column calculations

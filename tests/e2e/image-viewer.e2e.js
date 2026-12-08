@@ -435,8 +435,11 @@ test('a late image error cannot replace the status of the next photograph', asyn
     await page.evaluate(() => { window.__img04.oldImage = document.querySelector('.viewer-canvas img'); });
     await viewer(page).locator('.viewer-toolbar [data-viewer-action="next"]').click();
     await expect(viewer(page).locator('.amb-image-viewer-status')).toContainText('Caption 2');
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+    const state = await page.evaluate(() => window.__img04.a.getImageViewerState());
     await page.evaluate(() => window.__img04.oldImage.dispatchEvent(new Event('error')));
     await expect(viewer(page).locator('.amb-image-viewer-status')).toContainText('Caption 2');
+    expect(await page.evaluate(() => window.__img04.a.getImageViewerState())).toEqual(state);
     await page.keyboard.press('Escape');
     await expect(viewer(page)).toHaveCount(0);
 });
@@ -603,4 +606,123 @@ test('session events cover interactive openings and temporary row identifiers', 
     expect(result.events.map(event => event[0])).toEqual(['opened', 'closed', 'opened', 'closed']);
     expect(result.events[0][1].rowId).toBe(1);
     expect(result.events[2][1].rowId).toBe(result.id);
+});
+
+test('public navigation separates selection, original loading and errors', async ({ page }) => {
+    await install(page);
+    await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        await window.__img04.a.updateColumnDefinition('images', {
+            formatter: AMB.formatters.image({ viewerContext: () => ({ element: document.createElement('div') }) })
+        });
+    });
+    let releaseSlow;
+    let startedSlow;
+    const slowStarted = new Promise(resolve => { startedSlow = resolve; });
+    const slowReleased = new Promise(resolve => { releaseSlow = resolve; });
+    await page.route('**/__img04__/original-2.svg', async route => {
+        startedSlow();
+        await slowReleased;
+        await route.fulfill({ contentType: 'image/svg+xml', body: SVG });
+    });
+    await page.route('**/__img04__/bad.svg', route => route.fulfill({ status: 404, body: '' }));
+    try {
+        const before = await page.evaluate(() => {
+            const { a, b } = window.__img04;
+            window.__navigationEvents = [];
+            for (const name of ['opened', 'closed', 'imageChanged', 'imageLoaded', 'error']) {
+                a.onImageViewer(name, event => { event.currentImage.alt = 'Subscriber mutation'; });
+                a.onImageViewer(name, event => window.__navigationEvents.push(event));
+            }
+            const unavailable = [a.imageViewerNext(), a.imageViewerPrevious(), a.imageViewerGoTo(0), b.imageViewerNext()];
+            a.openImageViewer(2, 'images');
+            const state = a.getImageViewerState();
+            state.currentImage.alt = 'Snapshot mutation';
+            return { unavailable, state: a.getImageViewerState() };
+        });
+        expect(before.unavailable).toEqual([false, false, false, false]);
+        expect(before.state).toMatchObject({ index: 0, loadState: 'loading', naturalWidth: null, naturalHeight: null, canGoPrevious: false, canGoNext: true, hasContext: true, currentImage: { alt: 'Technical image 1' } });
+        await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+        expect(await page.evaluate(() => window.__img04.a.getImageViewerState())).toMatchObject({ naturalWidth: 480, naturalHeight: 320 });
+        const next = await page.evaluate(() => {
+            const { a, b } = window.__img04;
+            return { accepted: a.imageViewerNext(), other: b.imageViewerGoTo(1), state: a.getImageViewerState() };
+        });
+        expect(next).toMatchObject({ accepted: true, other: false, state: { index: 1, loadState: 'loading', naturalWidth: null, naturalHeight: null } });
+        await slowStarted;
+        const rapid = await page.evaluate(() => {
+            const a = window.__img04.a;
+            return [a.imageViewerNext(), a.imageViewerGoTo(3), a.imageViewerNext(), ...[-1, 1.5, NaN, 99, 3].map(index => a.imageViewerGoTo(index))];
+        });
+        expect(rapid).toEqual([true, true, false, false, false, false, false, false]);
+        releaseSlow();
+        await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+        const events = await page.evaluate(() => window.__navigationEvents);
+        expect(events.filter(event => event.type === 'imageChanged').map(event => [event.previousIndex, event.index, event.origin])).toEqual([[0, 1, 'api'], [1, 2, 'api'], [2, 3, 'api']]);
+        expect(events.filter(event => event.type === 'imageLoaded').map(event => event.index)).toEqual([0, 3]);
+        expect(events.every(event => event.currentImage.alt !== 'Subscriber mutation')).toBe(true);
+        expect(await page.evaluate(() => window.__img04.a.getImageViewerState())).toMatchObject({ index: 3, canGoPrevious: true, canGoNext: false });
+        expect(await page.evaluate(() => window.__img04.a.imageViewerPrevious())).toBe(true);
+        await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+        await viewer(page).locator('.viewer-toolbar [data-viewer-action="prev"]').click();
+        await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+        expect(await page.evaluate(() => window.__navigationEvents.filter(event => event.type === 'imageChanged').at(-1))).toMatchObject({ index: 1, origin: 'user' });
+        const counts = await page.evaluate(() => window.__navigationEvents.map(event => event.type));
+        await viewer(page).locator('.viewer-list li').first().evaluate(element => { window.__thumbnailBeforeNavigationResize = element; });
+        await page.setViewportSize({ width: 1024, height: 900 });
+        await expect.poll(() => page.evaluate(() => window.__thumbnailBeforeNavigationResize !== document.querySelector('.viewer-list li'))).toBe(true);
+        expect(await page.evaluate(() => window.__navigationEvents.map(event => event.type))).toEqual(counts);
+        await viewer(page).locator('.viewer-toolbar [data-viewer-action="next"]').evaluate(element => element.click());
+        await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+        expect(await page.evaluate(() => window.__navigationEvents.filter(event => event.type === 'imageChanged').at(-1))).toMatchObject({ index: 2, origin: 'unknown' });
+        await page.evaluate(async () => {
+            const a = window.__img04.a;
+            a.closeImageViewer();
+            await a.replaceData([{ id: 2, images: [{ src: '/__img04__/bad.svg', thumbnail: '/__img04__/thumb-1.svg' }, { src: '/__img04__/original-3.svg' }] }]);
+            a.openImageViewer(2, 'images');
+        });
+        await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('error');
+        await expect(viewer(page).locator('.viewer-canvas img')).toHaveJSProperty('naturalWidth', 480);
+        const failed = await page.evaluate(() => ({ state: window.__img04.a.getImageViewerState(), events: window.__navigationEvents }));
+        expect(failed.state).toMatchObject({ index: 0, loadState: 'error', naturalWidth: null, naturalHeight: null, canGoNext: true });
+        expect(failed.events.at(-1)).toMatchObject({ type: 'error', code: 'original-unavailable', origin: 'automatic' });
+        expect(failed.events.filter(event => event.sessionId === failed.state.sessionId && event.type === 'imageLoaded')).toHaveLength(0);
+        expect(await page.evaluate(() => window.__img04.a.imageViewerNext())).toBe(true);
+        await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+        expect(await page.evaluate(() => window.__img04.a.getImageViewerState()?.index)).toBe(1);
+    } finally {
+        releaseSlow();
+    }
+});
+
+test('navigation notifications stay ordered when a listener navigates and destroys the grid', async ({ page }) => {
+    await install(page);
+    await page.evaluate(() => window.__img04.a.openImageViewer(2, 'images'));
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+    const result = await page.evaluate(() => {
+        const a = window.__img04.a;
+        const order = [];
+        for (const name of ['imageChanged', 'closed', 'imageLoaded']) {
+            a.onImageViewer(name, event => {
+                order.push(['first', event.type, event.index, event.currentImage.alt]);
+                event.currentImage.alt = 'mutated';
+                if (event.type === 'imageChanged') {
+                    if (event.index === 1) a.imageViewerNext();
+                    else a.destroy();
+                }
+            });
+            a.onImageViewer(name, event => order.push(['second', event.type, event.index, event.currentImage.alt]));
+        }
+        const accepted = a.imageViewerNext();
+        return { accepted, order, state: a.getImageViewerState(), next: a.imageViewerNext() };
+    });
+    expect(result.accepted).toBe(true);
+    expect(result.state).toBeNull();
+    expect(result.next).toBe(false);
+    expect(result.order).toEqual([
+        ['first', 'imageChanged', 1, 'Technical image 2'], ['second', 'imageChanged', 1, 'Technical image 2'],
+        ['first', 'imageChanged', 2, 'Technical image 3'], ['second', 'imageChanged', 2, 'Technical image 3'],
+        ['first', 'closed', 2, 'Technical image 3'], ['second', 'closed', 2, 'Technical image 3']
+    ]);
+    await expect(viewer(page)).toHaveCount(0);
 });
