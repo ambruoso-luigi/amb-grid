@@ -48,7 +48,7 @@ import { renderImage } from './image-renderer.js';
 
 /**
  * @callback ImageViewerContext
- * @param {{images: ReadonlyArray&lt;ImageItem>, rowData: Readonly&lt;Record&lt;string, unknown>>}} context - Normalized images and the row's data, treated as read-only.
+ * @param {{images: ReadonlyArray&lt;ImageItem>, rowData: Readonly&lt;Record&lt;string, unknown>>, sessionId: number, rowId: string|number, field: string}} context - Normalized images, read-only row data, and session and cell identifiers.
  * @returns {ImageViewerContextResult|null} Content for this opening, or null for the ordinary viewer.
  */
 
@@ -62,6 +62,7 @@ import { renderImage } from './image-renderer.js';
  * @property {'doubleClick'|'singleClick'} [openOn='doubleClick'] - Open the viewer from a double click/tap on the cell, or immediately from a single click/tap. Enter and Space work in either mode.
  * @property {'it'|'en'} [locale='it'] - Language for library image messages; unsupported values throw TypeError. Application alt text and captions are unchanged. Create a new formatter and update the column to change it.
  * @property {ImageViewerContext} [viewerContext] - Optional application content created once per viewer opening; the application owns its content and cleanup. Ignored when viewer is false. Return null to use the ordinary viewer; initialization errors are logged and use the ordinary viewer.
+ * @property {string} [viewerClass] - Space-separated ASCII CSS class names, each starting with a letter, underscore or a hyphen followed by either; remaining characters may be letters, digits, underscores or hyphens. Applied only to this session's viewer.
  */
 
 const normalizeImageOptions = options => {
@@ -71,7 +72,7 @@ const normalizeImageOptions = options => {
 
     const normalized = { width: 48, height: 68, fit: 'contain', preview: true, viewer: true, openOn: 'doubleClick', locale: 'it', ...options };
     for (const key of Object.keys(options)) {
-        if (!['width', 'height', 'fit', 'preview', 'viewer', 'openOn', 'viewerContext', 'locale'].includes(key)) {
+        if (!['width', 'height', 'fit', 'preview', 'viewer', 'openOn', 'viewerContext', 'viewerClass', 'locale'].includes(key)) {
             throw new TypeError(`Unknown image formatter option: ${key}`);
         }
     }
@@ -93,6 +94,14 @@ const normalizeImageOptions = options => {
     }
     if (normalized.viewerContext !== undefined &amp;&amp; typeof normalized.viewerContext !== 'function') {
         throw new TypeError('Image viewerContext must be a function');
+    }
+    if (normalized.viewerClass !== undefined) {
+        const value = typeof normalized.viewerClass === 'string'
+            ? normalized.viewerClass.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '') : '';
+        if (!value || !value.split(/[\t\n\f\r ]+/).every(name => /^-?[A-Za-z_][A-Za-z0-9_-]*$/.test(name))) {
+            throw new TypeError('Image viewerClass must contain valid ASCII CSS class names');
+        }
+        normalized.viewerClass = value.split(/[\t\n\f\r ]+/).join(' ');
     }
 
     return normalized;

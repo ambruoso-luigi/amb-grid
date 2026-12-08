@@ -9,11 +9,13 @@ const viewerCells = new WeakMap();
 export const getImageViewerCell = element => viewerCells.get(element);
 const viewerOpenOn = new WeakMap();
 const viewerContextMetadata = new WeakMap();
+const viewerClasses = new WeakMap();
 
 export const getImagePreviewMetadata = element => previewMetadata.get(element);
 export const getImageViewerMetadata = element => viewerMetadata.get(element);
 export const getImageViewerOpenOn = element => viewerOpenOn.get(element);
 export const getImageViewerContext = element => viewerContextMetadata.get(element);
+export const getImageViewerClass = element => viewerClasses.get(element);
 
 const createPlaceholder = (label, extraClass = '') => {
     const placeholder = document.createElement('span');
@@ -22,7 +24,7 @@ const createPlaceholder = (label, extraClass = '') => {
     return placeholder;
 };
 
-export const renderImage = (value, { width, height, fit, preview, viewer, openOn, viewerContext, locale }, cell) => {
+export const renderImage = (value, { width, height, fit, preview, viewer, openOn, viewerContext, viewerClass, locale }, cell) => {
     const images = normalizeImages(value);
     const messages = imageMessages[locale];
     const root = document.createElement(viewer && images.length ? 'button' : 'span');
@@ -47,6 +49,7 @@ export const renderImage = (value, { width, height, fit, preview, viewer, openOn
         viewerCells.set(root, cell);
         viewerOpenOn.set(root, openOn);
         if (viewerContext) viewerContextMetadata.set(root, { viewerContext, cell });
+        if (viewerClass) viewerClasses.set(root, viewerClass);
     }
     if (preview) {
         if (!viewer) root.tabIndex = 0;

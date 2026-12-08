@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { formatters } from '../src/lib/formatters.js';
 import { normalizeImages } from '../src/lib/image-model.js';
-import { getImagePreviewMetadata, getImageViewerMetadata, getImageViewerOpenOn } from '../src/lib/image-renderer.js';
+import { getImagePreviewMetadata, getImageViewerMetadata, getImageViewerOpenOn, getImageViewerClass } from '../src/lib/image-renderer.js';
 import { getImagePreviewPosition, hasImagePreviewFormatter } from '../src/lib/image-preview-runtime.js';
 
 const createElement = tagName => ({
@@ -46,9 +46,18 @@ describe('public image formatter', () => {
         delete globalThis.document;
         expect(() => formatters.image()).not.toThrow();
         expect(() => formatters.image({ width: 24, height: 32, fit: 'cover', preview: false, viewer: false })).not.toThrow();
-        for (const options of [null, [], { width: 0 }, { height: Infinity }, { fit: 'fill' }, { preview: 1 }, { viewer: 'yes' }, { viewerContext: null }, { viewerContext: 'yes' }, { locale: 'fr' }, { locale: null }, { unknown: true }]) {
+        for (const options of [null, [], { width: 0 }, { height: Infinity }, { fit: 'fill' }, { preview: 1 }, { viewer: 'yes' }, { viewerContext: null }, { viewerContext: 'yes' }, { viewerClass: null }, { viewerClass: '' }, { viewerClass: '9bad' }, { viewerClass: 'good .bad' }, { viewerClass: 'good\u00a0bad' }, { viewerClass: '\u00a0good' }, { locale: 'fr' }, { locale: null }, { unknown: true }]) {
             expect(() => formatters.image(options)).toThrow(TypeError);
         }
+    });
+
+    test('keeps normalized viewer classes per formatter and ignores them when viewer is disabled', () => {
+        const styled = formatters.image({ viewerClass: ' catalog-viewer\t_alt ' })(cell('/one.jpg'));
+        const plain = formatters.image()(cell('/one.jpg'));
+        const disabled = formatters.image({ viewer: false, viewerClass: 'catalog-viewer' })(cell('/one.jpg'));
+        expect(getImageViewerClass(styled)).toBe('catalog-viewer _alt');
+        expect(getImageViewerClass(plain)).toBeUndefined();
+        expect(getImageViewerClass(disabled)).toBeUndefined();
     });
 
     test('defaults to double-click opening and accepts the single-click compatibility mode', () => {

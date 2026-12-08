@@ -4,6 +4,8 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Added per-formatter viewer classes, a measured controls-height CSS variable, and viewer context session and cell identifiers.
+
 - Added bounded relative image panning and effective movement notifications.
 
 - Added a viewer reset command and reset action notifications for fitted ratio and position.

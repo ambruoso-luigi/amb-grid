@@ -11,14 +11,18 @@ const formatImage = AMB.formatters.image({
 AMB.formatters.image({ openOn: 'singleClick', locale: 'en' });
 // @ts-expect-error Only Italian and English are supported.
 AMB.formatters.image({ locale: 'fr' });
-AMB.formatters.image({ viewerContext: ({ images, rowData }) => {
+AMB.formatters.image({ viewerClass: 'catalog-viewer', viewerContext: ({ images, rowData, sessionId, rowId, field }) => {
     const element = document.createElement('div');
     element.textContent = `${images[0]?.src}: ${rowData.id}`;
+    const identifiers: [number, string | number, string] = [sessionId, rowId, field];
+    void identifiers;
     // @ts-expect-error Row data is read-only in the context callback.
     rowData.id = 3;
     return { element, cleanup: () => element.remove() };
 } });
 AMB.formatters.image({ viewerContext: () => null });
+// @ts-expect-error Viewer classes must be a string.
+AMB.formatters.image({ viewerClass: 42 });
 // @ts-expect-error Context must be a callback.
 AMB.formatters.image({ viewerContext: true });
 // @ts-expect-error Context must return an element or null.

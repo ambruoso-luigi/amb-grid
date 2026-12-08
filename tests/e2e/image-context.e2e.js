@@ -2,6 +2,67 @@ import { expect, test } from '@playwright/test';
 
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#ddd"/></svg>';
 
+test('viewer classes and controls height are isolated per session and context', async ({ page }) => {
+    await page.route('**/__viewer_hooks__/**', route => route.fulfill({ contentType: 'image/svg+xml', body: svg }));
+    await page.goto('/test/');
+    await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const hosts = ['hook-a', 'hook-b'].map(id => { const host = document.createElement('div'); host.id = id; document.body.append(host); return host; });
+        const images = [{ src: '/__viewer_hooks__/one.svg', caption: 'One' }, { src: '/__viewer_hooks__/two.svg', caption: 'Two' }];
+        window.__hookContexts = []; window.__hookCleanup = 0;
+        const context = ({ images: list, rowData, sessionId, rowId, field }) => {
+            window.__hookContexts.push({ count: list.length, name: rowData.name, sessionId, rowId, field });
+            const element = document.createElement('div'); element.textContent = 'Application context';
+            return { element, cleanup() { window.__hookCleanup++; } };
+        };
+        window.__hookGrids = [AMB.table({ selector: hosts[0], data: [{ id: 1, name: 'First', styled: images, plain: images }], columns: [
+            { field: 'styled', formatter: AMB.formatters.image({ viewerClass: 'catalog-viewer accent', locale: 'en', viewerContext: context }) },
+            { field: 'plain', formatter: AMB.formatters.image() }
+        ] }), AMB.table({ selector: hosts[1], data: [{ id: 2, styled: images }], columns: [
+            { field: 'styled', formatter: AMB.formatters.image({ viewerClass: 'other-viewer' }) }
+        ] })];
+    });
+    await expect(page.locator('#hook-a .amb-image--viewable')).toHaveCount(2);
+    await expect(page.locator('#hook-b .amb-image--viewable')).toHaveCount(1);
+    expect(await page.evaluate(() => window.__hookGrids[0].openImageViewer(1, 'styled'))).toBe(true);
+    const root = page.locator('.amb-image-viewer');
+    await expect(root).toHaveClass(/catalog-viewer/);
+    await expect(root).toHaveClass(/accent/);
+    await expect(root.locator('.amb-image-viewer__context')).toBeVisible();
+    const metadata = await page.evaluate(() => ({ context: window.__hookContexts[0], state: window.__hookGrids[0].getImageViewerState() }));
+    expect(metadata.context).toEqual({ count: 2, name: 'First', sessionId: metadata.state.sessionId, rowId: 1, field: 'styled' });
+    const measurementMatches = () => root.evaluate(element => {
+        const expected = Math.max(0, ...[...element.querySelectorAll('.viewer-footer, .viewer-toolbar, .viewer-navbar, .viewer-title')]
+            .filter(control => control.getClientRects().length && getComputedStyle(control).visibility === 'visible' && Number(getComputedStyle(control).opacity) > 0)
+            .map(control => element.getBoundingClientRect().bottom - control.getBoundingClientRect().top));
+        return Math.abs(parseFloat(element.style.getPropertyValue('--amb-image-viewer-controls-height')) - expected) < 0.1;
+    });
+    await expect.poll(measurementMatches).toBe(true);
+    const initialHeight = await root.evaluate(element => parseFloat(element.style.getPropertyValue('--amb-image-viewer-controls-height')));
+    await root.locator('.amb-image-viewer__context').evaluate(element => { element.style.minHeight = '160px'; });
+    await expect.poll(() => root.evaluate(element => parseFloat(element.style.getPropertyValue('--amb-image-viewer-controls-height')))).toBeGreaterThan(initialHeight);
+    await expect.poll(measurementMatches).toBe(true);
+    await root.evaluate(element => element.querySelectorAll('.viewer-toolbar, .viewer-navbar, .viewer-title').forEach(control => { control.style.visibility = 'hidden'; }));
+    await expect.poll(() => root.evaluate(element => parseFloat(element.style.getPropertyValue('--amb-image-viewer-controls-height')))).toBe(0);
+    await root.evaluate(element => element.querySelectorAll('.viewer-toolbar, .viewer-navbar, .viewer-title').forEach(control => { control.style.visibility = ''; }));
+    await expect.poll(measurementMatches).toBe(true);
+    await page.setViewportSize({ width: 900, height: 650 });
+    await expect.poll(measurementMatches).toBe(true);
+    await page.evaluate(() => window.__hookGrids[0].imageViewerNext());
+    await expect.poll(() => page.evaluate(() => window.__hookGrids[0].getImageViewerState()?.index)).toBe(1);
+    await expect.poll(measurementMatches).toBe(true);
+    await page.evaluate(() => window.__hookGrids[0].closeImageViewer());
+    expect(await page.evaluate(() => window.__hookCleanup)).toBe(1);
+    expect(await page.evaluate(() => window.__hookGrids[0].openImageViewer(1, 'plain'))).toBe(true);
+    await expect(root).not.toHaveClass(/catalog-viewer|accent|other-viewer/);
+    expect(await root.evaluate(element => element.style.getPropertyValue('--amb-image-viewer-controls-height'))).toBe('');
+    await page.evaluate(() => window.__hookGrids[0].closeImageViewer());
+    expect(await page.evaluate(() => window.__hookGrids[1].openImageViewer(2, 'styled'))).toBe(true);
+    await expect(root).toHaveClass(/other-viewer/);
+    await expect(root).not.toHaveClass(/catalog-viewer|accent/);
+    await expect.poll(measurementMatches).toBe(true);
+});
+
 test('public reset restores contextual image geometry', async ({ page }) => {
     await page.route('**/__context_reset__/**', route => route.fulfill({ contentType: 'image/svg+xml', body: svg }));
     await page.goto('/test/');

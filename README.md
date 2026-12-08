@@ -608,6 +608,7 @@ show a placeholder; invalid entries in a collection are skipped.
 | `viewer` | `boolean` | `true` | Enable opening the single image or gallery. |
 | `locale` | `'it' \| 'en'` | `'it'` | Language of AMB Grid image messages; unsupported values throw `TypeError`. |
 | `viewerContext` | `function` | omitted | Optional application content for each viewer opening; ignored when `viewer` is false. |
+| `viewerClass` | `string` | omitted | Application class names on this viewer session; enables controls-height measurement. |
 | `openOn` | `'doubleClick' \| 'singleClick'` | `'doubleClick'` | Open on double click/tap or on the first click/tap; Enter and Space work in both modes. |
 
 For example, customize a column's formatter with:
@@ -629,8 +630,9 @@ Italian is the default when omitted; unsupported values are rejected rather than
 silently falling back. This setting translates AMB Grid messages only: the
 application supplies and localizes image `alt` and `caption` values.
 
-The existing optional `viewerContext` callback is invoked once per opening with
-read-only normalized `images` and `rowData`. Return an application-owned HTML
+The optional `viewerContext` callback is invoked once per opening with
+read-only normalized `images` and `rowData`, plus `sessionId`, `rowId` and `field`.
+The session identifier matches viewer state and events. Return an application-owned HTML
 element and, optionally, a cleanup callback, or return `null` for the ordinary
 viewer. AMB Grid places the element in the viewer and calls cleanup once when
 the session ends; the application owns its content and cleanup. If initialization
@@ -640,13 +642,39 @@ when the viewer is disabled, and can be used with either locale.
 ```js
 AMB.formatters.image({
     locale: 'en',
-    viewerContext: ({ images, rowData }) => {
+    viewerClass: 'catalog-viewer',
+    viewerContext: ({ images, rowData, sessionId, rowId, field }) => {
         const element = document.createElement('div');
+        element.className = 'catalog-caption';
         element.textContent = rowData.name;
         return { element };
     }
 });
 ```
+
+`viewerClass` accepts one or more ASCII CSS class names separated by ASCII
+whitespace. Each name starts with a letter, underscore, or hyphen followed by a
+letter or underscore; subsequent characters can also include digits and hyphens.
+Empty or invalid values throw `TypeError`. Classes apply only to that formatter's
+viewer session and are ignored when the viewer is disabled. A session with this
+option exposes `--amb-image-viewer-controls-height` on its viewer root: the
+measured vertical space from the bottom to the top of the visible lower controls,
+including toolbar, title and thumbnails, in CSS pixels. It updates as those
+controls or the viewport change. Application captions are excluded from the
+measurement when placed outside those controls, for example:
+
+```css
+.catalog-viewer .catalog-caption {
+    position: fixed;
+    bottom: calc(var(--amb-image-viewer-controls-height) + 8px);
+}
+```
+
+The supported AMB hooks are `.amb-image-viewer` (dialog root),
+`.amb-image-viewer-status` (live image status), `.amb-image-viewer__context`
+(application content container), and `.amb-image-viewer--context` (root modifier
+when context content is present). Use these hooks and application-owned classes
+for customization; other internal selectors are not part of this contract.
 
 For the previous single-click behavior, use
 `AMB.formatters.image({ openOn: 'singleClick' })`. The default behavior change

@@ -1,7 +1,7 @@
 import { imageMessages } from './image-messages.js';
 import Viewer from 'viewerjs';
 import { createFocusTrap } from '../ui/focus-trap.js';
-import { getImageViewerMetadata, getImageViewerOpenOn, getImageViewerContext, getImageLocale, getImageViewerCell } from './image-renderer.js';
+import { getImageViewerMetadata, getImageViewerOpenOn, getImageViewerContext, getImageViewerClass, getImageLocale, getImageViewerCell } from './image-renderer.js';
 import { closeImagePreview } from './image-preview-runtime.js';
 import { focusCellWithoutEditing } from './editors/shared.js';
 
@@ -57,11 +57,13 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
     let status;
     let context = null;
     let contextObserver = null;
+    let controlsObserver = null;
+    let updateControlsHeight = () => {};
     let thumbnailObserver = null;
     const enhancedThumbnails = new WeakSet();
     if (contextMetadata) {
         try {
-            const result = contextMetadata.viewerContext({ images: items.map(item => ({ ...item })), rowData: contextMetadata.cell.getRow().getData() });
+            const result = contextMetadata.viewerContext({ images: items.map(item => ({ ...item })), rowData: contextMetadata.cell.getRow().getData(), sessionId, rowId: details.rowId, field: details.field });
             if (result !== null) {
                 if (!result || !(result.element instanceof doc.defaultView.HTMLElement)
                     || result.element.contains(host)
@@ -186,6 +188,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             disposed = true;
             aborter.abort();
             contextObserver?.disconnect();
+            controlsObserver?.disconnect();
             thumbnailObserver?.disconnect();
             trap?.deactivate({ restore: false });
             session.viewer?.destroy();
@@ -387,31 +390,43 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
     const enhance = () => {
         const root = session.viewer.viewer;
         root.classList.add('amb-image-viewer');
+        if (details.viewerClass) root.classList.add(...details.viewerClass.split(' '));
+        const toolbar = root.querySelector('.viewer-toolbar');
+        const title = root.querySelector('.viewer-title');
+        const navbar = root.querySelector('.viewer-navbar');
+        const footer = root.querySelector('.viewer-footer');
+        let synchronizeContext = null;
+        if (details.viewerClass) {
+            updateControlsHeight = () => {
+                if (disposed) return;
+                const bottom = root.getBoundingClientRect().bottom;
+                const visible = element => {
+                    if (!element || !element.getClientRects().length) return false;
+                    for (let current = element; current && current !== root; current = current.parentElement) {
+                        const style = doc.defaultView.getComputedStyle(current);
+                        if (style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
+                    }
+                    return true;
+                };
+                const occupied = [footer, toolbar, navbar, title].filter(visible)
+                    .map(element => bottom - element.getBoundingClientRect().top);
+                const value = `${Math.max(0, ...occupied)}px`;
+                if (root.style.getPropertyValue('--amb-image-viewer-controls-height') !== value) {
+                    root.style.setProperty('--amb-image-viewer-controls-height', value);
+                }
+            };
+        }
         if (context) {
             root.classList.add('amb-image-viewer--context');
-            const toolbar = root.querySelector('.viewer-toolbar');
-            const title = root.querySelector('.viewer-title');
-            const navbar = root.querySelector('.viewer-navbar');
             const panel = doc.createElement('div');
             panel.className = 'amb-image-viewer__context';
             panel.append(context.element);
             toolbar.prepend(panel);
-            const synchronize = () => {
+            synchronizeContext = () => {
                 title.style.bottom = `${navbar.offsetHeight + toolbar.offsetHeight}px`;
                 root.style.setProperty('--amb-image-viewer-photo-height', `${title.offsetTop}px`);
             };
-            synchronize();
-            contextObserver = new ResizeObserver(() => {
-                if (disposed) return;
-                const oldHeight = root.style.getPropertyValue('--amb-image-viewer-photo-height');
-                synchronize();
-                if (oldHeight !== root.style.getPropertyValue('--amb-image-viewer-photo-height') && session.viewer?.viewed) {
-                    session.viewer.resize();
-                }
-            });
-            contextObserver.observe(toolbar);
-            contextObserver.observe(title);
-            contextObserver.observe(navbar);
+            synchronizeContext();
             panel.addEventListener('keydown', event => {
                 if (event.key !== 'Tab' && event.key !== 'Escape') event.stopPropagation();
             }, { signal: aborter.signal });
@@ -425,6 +440,29 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
                     if (!panel.contains(event.target)) viewerWheel(event);
                 }, { capture: true, passive: false, signal: aborter.signal });
             }
+        }
+        if (context || details.viewerClass) {
+            contextObserver = new ResizeObserver(() => {
+                if (disposed) return;
+                if (synchronizeContext) {
+                    const oldHeight = root.style.getPropertyValue('--amb-image-viewer-photo-height');
+                    synchronizeContext();
+                    if (oldHeight !== root.style.getPropertyValue('--amb-image-viewer-photo-height') && session.viewer?.viewed) {
+                        session.viewer.resize();
+                    }
+                }
+                updateControlsHeight();
+            });
+            for (const element of [toolbar, title, navbar]) contextObserver.observe(element);
+            if (details.viewerClass) { contextObserver.observe(root); if (footer) contextObserver.observe(footer); }
+            if (details.viewerClass) {
+                controlsObserver = new MutationObserver(updateControlsHeight);
+                controlsObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
+                for (const element of [footer, toolbar, navbar, title]) {
+                    if (element) controlsObserver.observe(element, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+                }
+            }
+            updateControlsHeight();
         }
         enhanceThumbnails(root);
         const list = root.querySelector('.viewer-list');
@@ -535,6 +573,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             });
         }
         syncThumbnails(index);
+        updateControlsHeight();
     };
 
     const boundedPosition = (x, y) => {
@@ -605,6 +644,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             const candidate = pendingSelection;
             if (disposed || !candidate || candidate.image !== event.detail.image || !isCurrentSelection(candidate)) return;
             sync(event.detail.index);
+            updateControlsHeight();
             if (candidate.failed) status.textContent = messages.error(candidate.index + 1);
             queueMicrotask(() => settleOriginal(candidate));
         },
@@ -694,7 +734,7 @@ export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}
     const imageControl = cell => {
         const trigger = cell?.querySelector?.('.amb-image--viewable');
         const items = trigger && getImageViewerMetadata(trigger);
-        return items?.length ? { trigger, items, cell: getImageViewerCell(trigger), context: getImageViewerContext(trigger), openOn: getImageViewerOpenOn(trigger) || 'doubleClick' } : null;
+        return items?.length ? { trigger, items, cell: getImageViewerCell(trigger), context: getImageViewerContext(trigger), viewerClass: getImageViewerClass(trigger), openOn: getImageViewerOpenOn(trigger) || 'doubleClick' } : null;
     };
     const selectCell = cell => focusCellWithoutEditing({ getElement: () => cell });
     const openCell = (cell, index = 0) => {
@@ -704,7 +744,7 @@ export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}
         const rowId = row && getRowId?.(row);
         const field = control.cell?.getField?.();
         selectCell(cell);
-        const session = openCollection(control.items, cell, tableElement, control.context, getImageLocale(control.trigger), { rowId, field, index, events });
+        const session = openCollection(control.items, cell, tableElement, control.context, getImageLocale(control.trigger), { rowId, field, index, events, viewerClass: control.viewerClass });
         return Boolean(session && activeByDocument.get(doc) === session);
     };
     tableElement.addEventListener('focusin', event => {
