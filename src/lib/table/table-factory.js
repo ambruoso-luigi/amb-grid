@@ -1131,6 +1131,7 @@ export function createTable(options = {}) {
         keyboardNavigationRuntime: null,
         imagePreviewRuntime: null,
         imageViewerRuntime: null,
+        imageViewerSubscriptions: null,
         cellMessageBinder: null,
         syncImageRuntimes: null
     };
@@ -1149,7 +1150,7 @@ export function createTable(options = {}) {
         ? document.querySelector(selector)
         : selector;
     const imageViewer = createImageViewerMethods({ resources: lifecycleResources, lifecycle, getRow: id => crud?.findRowByKey(id) || table.getRow(id) });
-    lifecycleResources.imageViewerEvents = imageViewer.events;
+    lifecycleResources.imageViewerSubscriptions = imageViewer.releaseImageViewerSubscriptions;
     lifecycleResources.syncImageRuntimes = applicationColumns => {
         if (crud?.isDestroyed) return;
         if (hasImagePreviewFormatter(applicationColumns)) {

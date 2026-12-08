@@ -2,8 +2,37 @@ import { describe, expect, test, vi } from 'vitest';
 
 import { createLifecycleMethods } from '../src/lib/table/controller/lifecycle-methods.js';
 import { createLifecycleRuntime } from '../src/lib/table/lifecycle-runtime.js';
+import { createImageViewerMethods } from '../src/lib/table/controller/image-viewer-methods.js';
 
 describe('AMB table controller lifecycle methods', () => {
+    test('releases image viewer subscriptions after the runtime emits closed', () => {
+        const lifecycle = createLifecycleRuntime();
+        const resources = {};
+        const order = [];
+        const imageViewer = createImageViewerMethods({ resources, lifecycle, getRow: vi.fn() });
+        const listener = vi.fn(() => order.push('closed'));
+        imageViewer.methods.onImageViewer('closed', listener);
+        resources.imageViewerRuntime = { destroy: vi.fn(() => {
+            order.push('runtime');
+            imageViewer.events.emit('closed', { sessionId: 1 });
+        }) };
+        resources.imageViewerSubscriptions = vi.fn(() => {
+            order.push('subscriptions');
+            imageViewer.releaseImageViewerSubscriptions();
+        });
+        const releaseSubscriptions = resources.imageViewerSubscriptions;
+        const methods = createLifecycleMethods({ lifecycle, table: { destroy() {} }, crud: { destroy() {} }, resources, getController: () => ({}), cellMessageBinder: { destroy() {} }, floatingMessage: { destroy() {} }, confirmDialog: { destroy() {} } });
+
+        methods.destroy();
+        methods.destroy();
+        imageViewer.events.emit('closed', { sessionId: 2 });
+
+        expect(order).toEqual(['runtime', 'closed', 'subscriptions']);
+        expect(listener).toHaveBeenCalledOnce();
+        expect(releaseSubscriptions).toHaveBeenCalledOnce();
+        expect(resources.imageViewerRuntime).toBeNull();
+        expect(resources.imageViewerSubscriptions).toBeNull();
+    });
     test('releases listeners after an engine failure and preserves the error', () => {
         const lifecycle = createLifecycleRuntime();
         const error = new Error('engine failure');

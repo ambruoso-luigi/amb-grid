@@ -47,14 +47,16 @@
 export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
     const listeners = new Map([['opened', new Set()], ['closed', new Set()]]);
     const runtime = () => lifecycle.isUsable() ? resources.imageViewerRuntime : null;
+    const releaseImageViewerSubscriptions = () => {
+        for (const set of listeners.values()) set.clear();
+    };
     const events = {
         emit(name, state) {
             for (const callback of [...(listeners.get(name) || [])]) {
                 if (!listeners.get(name)?.has(callback)) continue;
                 try { callback({ ...state }); } catch (error) { console.error('Image viewer event callback failed', error); }
             }
-        },
-        destroy() { for (const set of listeners.values()) set.clear(); }
+        }
     };
     const methods = {
         /**
@@ -96,7 +98,7 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
         /** Removes a specific image viewer listener. @param {ImageViewerEventName} eventName Event name. @param {ImageViewerCallback} callback Listener. @returns {void} */
         offImageViewer(eventName, callback) { listeners.get(eventName)?.delete(callback); }
     };
-    return { methods, events };
+    return { methods, events, releaseImageViewerSubscriptions };
 };
 </code></pre>
         </article>
