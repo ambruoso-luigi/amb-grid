@@ -618,6 +618,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {() => boolean} imageViewerZoomOut - Zoom out by one step; false when unavailable or unchanged.
  * @property {(ratio: number) => boolean} imageViewerZoomTo - Request a positive finite absolute ratio subject to existing limits; false when unavailable or unchanged.
  * @property {() => boolean} imageViewerActualSize - Request ratio 1 without toggling; false when unavailable or unchanged. An available command emits action, including when unchanged.
+ * @property {() => boolean} imageViewerReset - Restore fitted ratio and initial position; false when unavailable or unchanged. An available command emits action, including when unchanged.
  * @property {() => boolean} closeImageViewer - Synchronously request closure of this controller's open session; false when unavailable.
  * @property {() => boolean} isImageViewerOpen - Return false during initialization, after closure or when another controller owns the session.
  * @property {() => AMBImageViewerState|null} getImageViewerState - Return an independent session snapshot, or null during initialization or when closed.

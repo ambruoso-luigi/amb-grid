@@ -134,6 +134,15 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             }
             return changed;
         },
+        resetImage() {
+            const state = session.getState();
+            const before = photoGeometry();
+            if (!state || activeByDocument.get(doc) !== session || state.loadState !== 'loaded'
+                || !before || !session.viewer.isShown || session.viewer.hiding) return false;
+            const action = { state, before, candidate: selection, origin: 'api' };
+            session.viewer.reset();
+            return finishReset(action);
+        },
         navigateTo(index) {
             if (!opened || disposed || activeByDocument.get(doc) !== session
                 || !Number.isInteger(index) || index < 0 || index >= items.length) return false;
@@ -185,6 +194,40 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             }
             trigger = null;
         }
+    };
+    // The existing movement correction uses a half-pixel tolerance for positions.
+    const samePosition = (a, b) => Math.abs(a.x - b.x) <= 0.5 && Math.abs(a.y - b.y) <= 0.5;
+    const sameGeometry = (a, b) => a.ratio === b.ratio && samePosition(a, b);
+    const photoGeometry = () => {
+        const state = session.getState();
+        if (!state || state.zoomRatio === null || state.initialZoomRatio === null || !session.viewer?.viewed) return null;
+        const current = session.viewer.imageData;
+        const initial = session.viewer.initialImageData;
+        const values = [current?.ratio, current?.x, current?.y, initial?.ratio, initial?.x, initial?.y];
+        if (!values.every(Number.isFinite)) return null;
+        return { ratio: current.ratio, x: current.x, y: current.y,
+            initial: { ratio: initial.ratio, x: initial.x, y: initial.y } };
+    };
+    const finishReset = action => {
+        const state = session.getState();
+        const after = photoGeometry();
+        if (!state || !after || activeByDocument.get(doc) !== session || selection !== action.candidate
+            || state.index !== action.state.index) return false;
+        const changed = !sameGeometry(action.before, after);
+        const valid = () => {
+            const current = photoGeometry();
+            return activeByDocument.get(doc) === session && selection === action.candidate
+                && current && session.getState()?.index === state.index
+                && sameGeometry(current, after) && sameGeometry(current.initial, after.initial);
+        };
+        if (action.before.ratio !== after.ratio) {
+            details.events?.emit('zoomed', { ...state, previousRatio: action.before.ratio,
+                ratio: after.ratio, origin: action.origin }, valid);
+        }
+        if (valid()) details.events?.emit('action', { ...state, action: 'reset', origin: action.origin,
+            previousRatio: action.before.ratio, ratio: after.ratio, changed,
+            reachedInitialState: sameGeometry(after, after.initial) }, valid);
+        return changed;
     };
     activeByDocument.set(doc, session);
 
@@ -373,17 +416,21 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             element.setAttribute('title', label);
         });
         const beginActualSize = event => {
-            if (event.target?.dataset?.viewerAction !== 'one-to-one') return;
+            const control = event.target?.dataset?.viewerAction;
+            if (control !== 'one-to-one' && control !== 'reset') return;
             if (event.type === 'keydown' && !session.viewer.options.keyboard) return;
             const state = session.getState();
             if (!state || state.zoomRatio === null || !session.viewer.viewed) return;
-            actionInputs.set(event, { state, candidate: selection, observedRatio: null,
+            const before = control === 'reset' ? photoGeometry() : null;
+            if (control === 'reset' && !before) return;
+            actionInputs.set(event, { state, candidate: selection, observedRatio: null, before, control,
                 origin: event.isTrusted || keyboardActivation ? 'user' : 'unknown' });
         };
         const finishActualSize = event => {
             const action = actionInputs.get(event);
             if (!action) return;
             actionInputs.delete(event);
+            if (action.control === 'reset') { finishReset(action); return; }
             const state = session.getState();
             if (!state || activeByDocument.get(doc) !== session || selection !== action.candidate
                 || state.index !== action.state.index || state.zoomRatio === null
@@ -705,6 +752,10 @@ export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}
         actualSize() {
             const active = activeByDocument.get(doc);
             return !destroyed && active?.owner === tableElement ? active.actualSize?.() ?? false : false;
+        },
+        resetImage() {
+            const active = activeByDocument.get(doc);
+            return !destroyed && active?.owner === tableElement ? active.resetImage?.() ?? false : false;
         },
         close() {
             const active = activeByDocument.get(doc);

@@ -44,9 +44,94 @@ const install = async page => {
     await expect(page.locator('#img04-b button.amb-image--viewable')).toHaveCount(1);
 };
 
+test('reset restores ratio and position with ordered action notifications', async ({ page }) => {
+    await install(page);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(false);
+    await page.evaluate(() => {
+        window.__resetEvents = [];
+        for (const name of ['zoomed', 'action']) window.__img04.a.onImageViewer(name, event => window.__resetEvents.push(event));
+        window.__img04.a.openImageViewer(2, 'images');
+    });
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.zoomRatio)).toEqual(expect.any(Number));
+    const initial = await viewer(page).locator('.viewer-canvas img').boundingBox();
+    const unchanged = await page.evaluate(() => ({ value: window.__img04.a.imageViewerReset(), event: window.__resetEvents.at(-1), other: window.__img04.b.imageViewerReset() }));
+    expect(unchanged.value).toBe(false);
+    expect(unchanged.other).toBe(false);
+    expect(unchanged.event).toMatchObject({ type: 'action', action: 'reset', origin: 'api', changed: false, reachedInitialState: true });
+    await page.evaluate(() => { window.__img04.a.imageViewerZoomTo(3); window.__resetEvents.length = 0; });
+    const canvas = await viewer(page).locator('.viewer-canvas').boundingBox();
+    await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(canvas.x + canvas.width / 2 - 100, canvas.y + canvas.height / 2 - 60, { steps: 4 });
+    await page.mouse.up();
+    expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(true);
+    const after = await viewer(page).locator('.viewer-canvas img').boundingBox();
+    expect(Math.abs(after.x - initial.x)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(after.y - initial.y)).toBeLessThanOrEqual(0.5);
+    const events = await page.evaluate(() => window.__resetEvents);
+    expect(events.map(event => event.type)).toEqual(['zoomed', 'action']);
+    expect(events[1]).toMatchObject({ action: 'reset', origin: 'api', previousRatio: 3, changed: true, reachedInitialState: true });
+    // Exercise a position-only geometry state directly; the movement bounds normally
+    // recenter a fitted photo before a pointer drag can leave it displaced.
+    const positionOnly = await page.evaluate(() => {
+        const engine = document.querySelector('.amb-image-viewer-source').viewer;
+        engine.imageData.x += 20;
+        engine.renderImage();
+        window.__resetEvents.length = 0;
+        const value = window.__img04.a.imageViewerReset();
+        return { value, events: window.__resetEvents };
+    });
+    expect(positionOnly.value).toBe(true);
+    expect(positionOnly.events).toHaveLength(1);
+    expect(positionOnly.events[0]).toMatchObject({ type: 'action', action: 'reset', changed: true, reachedInitialState: true });
+    const control = viewer(page).locator('[data-viewer-action="reset"]');
+    await page.evaluate(() => window.__img04.a.imageViewerZoomTo(2));
+    await control.click();
+    expect(await page.evaluate(() => window.__resetEvents.at(-1))).toMatchObject({ action: 'reset', origin: 'user', changed: true, reachedInitialState: true });
+    await control.focus();
+    await page.keyboard.press('Enter');
+    expect(await page.evaluate(() => window.__resetEvents.at(-1))).toMatchObject({ action: 'reset', origin: 'user', changed: false });
+    await page.keyboard.press('Space');
+    expect(await page.evaluate(() => window.__resetEvents.at(-1))).toMatchObject({ action: 'reset', origin: 'user', changed: false });
+    await page.evaluate(() => document.querySelector('[data-viewer-action="reset"]').click());
+    expect(await page.evaluate(() => window.__resetEvents.at(-1))).toMatchObject({ action: 'reset', origin: 'unknown', changed: false });
+});
+
+test('reset suppresses obsolete notifications when callbacks change the image', async ({ page }) => {
+    await install(page);
+    await page.evaluate(() => {
+        window.__resetActions = [];
+        const grid = window.__img04.a;
+        grid.onImageViewer('action', event => { if (event.action === 'reset') window.__resetActions.push(event); });
+        grid.openImageViewer(2, 'images');
+    });
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.zoomRatio)).toEqual(expect.any(Number));
+    await page.evaluate(() => {
+        const grid = window.__img04.a;
+        grid.imageViewerZoomTo(2);
+        const off = grid.onImageViewer('zoomed', () => { off(); grid.imageViewerGoTo(1); });
+        grid.imageViewerReset();
+    });
+    expect(await page.evaluate(() => window.__resetActions)).toEqual([]);
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+    const queued = await page.evaluate(() => {
+        const grid = window.__img04.a;
+        const events = [];
+        const offFirst = grid.onImageViewer('zoomed', () => { offFirst(); grid.imageViewerReset(); });
+        const offSecond = grid.onImageViewer('zoomed', () => { offSecond(); grid.imageViewerGoTo(2); });
+        const offObserve = grid.onImageViewer('zoomed', event => events.push(event));
+        grid.imageViewerZoomTo(2);
+        offObserve();
+        return events;
+    });
+    expect(queued).toHaveLength(1);
+    expect(await page.evaluate(() => window.__resetActions)).toEqual([]);
+});
+
 test('natural size action distinguishes API and graphical toggle activation', async ({ page }) => {
     await install(page);
     expect(await page.evaluate(() => window.__img04.a.imageViewerActualSize())).toBe(false);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(false);
     await page.evaluate(() => {
         window.__actionEvents = [];
         for (const name of ['zoomed', 'action']) window.__img04.a.onImageViewer(name, event => window.__actionEvents.push(event));
@@ -188,10 +273,12 @@ test('zoom remains unavailable for a loading or failed original', async ({ page 
     expect(loading.state).toMatchObject({ index: 1, loadState: 'loading', zoomRatio: null, initialZoomRatio: null });
     expect(loading.result).toBe(false);
     expect(await page.evaluate(() => window.__img04.a.imageViewerActualSize())).toBe(false);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(false);
     release();
     await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('error');
     expect(await page.evaluate(() => window.__img04.a.imageViewerZoomTo(1))).toBe(false);
     expect(await page.evaluate(() => window.__img04.a.imageViewerActualSize())).toBe(false);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(false);
 });
 
 test('dynamic image columns activate, retain, release and recreate preview and viewer runtimes', async ({ page }) => {

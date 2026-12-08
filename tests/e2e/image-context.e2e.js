@@ -2,6 +2,28 @@ import { expect, test } from '@playwright/test';
 
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#ddd"/></svg>';
 
+test('public reset restores contextual image geometry', async ({ page }) => {
+    await page.route('**/__context_reset__/**', route => route.fulfill({ contentType: 'image/svg+xml', body: svg }));
+    await page.goto('/test/');
+    await page.evaluate(async () => {
+        const { AMB } = await import('/src/index.js');
+        const host = document.createElement('div'); document.body.append(host);
+        window.contextReset = AMB.table({ selector: host, data: [{ id: 1, image: { src: '/__context_reset__/one.svg' } }],
+            columns: [{ field: 'image', formatter: AMB.formatters.image({ viewerContext: () => ({ element: document.createElement('div') }) }) }] });
+    });
+    await expect(page.locator('.amb-image--viewable').last()).toBeVisible();
+    await page.evaluate(() => window.contextReset.openImageViewer(1, 'image'));
+    await expect.poll(() => page.evaluate(() => window.contextReset.getImageViewerState()?.zoomRatio)).toEqual(expect.any(Number));
+    const image = page.locator('.amb-image-viewer .viewer-canvas img');
+    const initial = await image.boundingBox();
+    expect(await page.evaluate(() => window.contextReset.imageViewerZoomTo(2))).toBe(true);
+    expect(await page.evaluate(() => window.contextReset.imageViewerReset())).toBe(true);
+    const restored = await image.boundingBox();
+    expect(Math.abs(restored.x - initial.x)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(restored.y - initial.y)).toBeLessThanOrEqual(0.5);
+    expect(await page.evaluate(() => window.contextReset.getImageViewerState().zoomRatio)).toBe(await page.evaluate(() => window.contextReset.getImageViewerState().initialZoomRatio));
+});
+
 test('context checkpoint: ordinary, contextual and null galleries', async ({ page }) => {
     await page.route('**/__context__/**', route => route.fulfill({ contentType: 'image/svg+xml', body: route.request().url().includes('two.svg')
         ? '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1200"><rect width="600" height="1200" fill="#ddd"/></svg>' : svg }));

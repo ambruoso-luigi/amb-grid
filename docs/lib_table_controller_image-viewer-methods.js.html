@@ -54,7 +54,9 @@
 /** @typedef {ImageViewerState &amp; {type: 'imageLoaded', origin: 'automatic'}} ImageViewerLoadedEvent */
 /** @typedef {ImageViewerState &amp; {type: 'error', origin: 'automatic', code: 'original-unavailable'}} ImageViewerErrorEvent */
 /** @typedef {ImageViewerState &amp; {type: 'zoomed', previousRatio: number, ratio: number, origin: ImageViewerOrigin}} ImageViewerZoomedEvent */
-/** @typedef {ImageViewerState &amp; {type: 'action', action: 'actualSize', previousRatio: number, ratio: number, changed: boolean, reachedActualSize: boolean, origin: ImageViewerOrigin}} ImageViewerActionEvent */
+/** @typedef {ImageViewerState &amp; {type: 'action', action: 'actualSize', previousRatio: number, ratio: number, changed: boolean, reachedActualSize: boolean, origin: ImageViewerOrigin}} ImageViewerActualSizeEvent */
+/** @typedef {ImageViewerState &amp; {type: 'action', action: 'reset', previousRatio: number, ratio: number, changed: boolean, reachedInitialState: boolean, origin: ImageViewerOrigin}} ImageViewerResetEvent */
+/** @typedef {ImageViewerActualSizeEvent|ImageViewerResetEvent} ImageViewerActionEvent */
 /** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent|ImageViewerActionEvent} ImageViewerEvent */
 /** @typedef {(event: ImageViewerEvent) => void} ImageViewerCallback */
 
@@ -75,13 +77,14 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
         releasePending = false;
     };
     const events = {
-        emit(name, state) {
-            notifications.push({ name, payload: structuredClone({ ...state, type: name }) });
+        emit(name, state, valid = null) {
+            notifications.push({ name, payload: structuredClone({ ...state, type: name }), valid });
             if (notifying) return;
             notifying = true;
             try {
                 while (notifications.length) {
                     const notification = notifications.shift();
+                    if (notification.valid &amp;&amp; !notification.valid()) continue;
                     for (const callback of [...(listeners.get(notification.name) || [])]) {
                         if (!listeners.get(notification.name)?.has(callback)) continue;
                         try { callback(structuredClone(notification.payload)); } catch (error) { console.error('Image viewer event callback failed', error); }
@@ -143,6 +146,8 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
         imageViewerZoomTo(ratio) { return runtime()?.zoom('to', ratio) ?? false; },
         /** Requests natural size (ratio 1), without toggling. Emits action when available, even if unchanged. @returns {boolean} Whether the ratio changed. */
         imageViewerActualSize() { return runtime()?.actualSize() ?? false; },
+        /** Restores the fitted ratio and initial position. False if unavailable or unchanged; an available request emits action. @returns {boolean} Whether ratio or position changed. */
+        imageViewerReset() { return runtime()?.resetImage() ?? false; },
         /**
          * Subscribes to opened, closed, imageChanged, imageLoaded, error, zoomed or action events. Subscriptions survive image column changes.
          * Closed is emitted once after context cleanup, including during controller destruction;

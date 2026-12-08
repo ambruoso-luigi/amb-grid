@@ -74,14 +74,18 @@ const unsubscribeImage = imageGrid.onImageViewer('opened', snapshot => { const i
 unsubscribeImage();
 const zoomAccepted: boolean[] = [imageGrid.imageViewerZoomIn(), imageGrid.imageViewerZoomOut(), imageGrid.imageViewerZoomTo(1)];
 const actualSizeAccepted: boolean = imageGrid.imageViewerActualSize();
+const resetAccepted: boolean = imageGrid.imageViewerReset();
 imageGrid.onImageViewer('action', event => {
     if (event.type === 'action') {
-        const action: 'actualSize' = event.action;
-        const reached: boolean = event.reachedActualSize;
-        void [action, reached, event.previousRatio, event.ratio, event.changed, event.origin];
+        const reached: boolean = event.action === 'actualSize' ? event.reachedActualSize : event.reachedInitialState;
+        if (event.action === 'reset') {
+            // @ts-expect-error Reset does not expose the natural-size outcome.
+            event.reachedActualSize;
+        }
+        void [event.action, reached, event.previousRatio, event.ratio, event.changed, event.origin];
     }
 });
-void actualSizeAccepted;
+void [actualSizeAccepted, resetAccepted];
 imageGrid.onImageViewer('zoomed', event => {
     if (event.type === 'zoomed') { const ratios: number[] = [event.previousRatio, event.ratio]; void ratios; }
 });

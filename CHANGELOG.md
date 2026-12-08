@@ -4,6 +4,8 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Added a viewer reset command and reset action notifications for fitted ratio and position.
+
 - Added a non-toggling natural-size command and semantic actualSize action notifications.
 
 - Added controller-owned zoom commands, current and fitted ratios, and isolated zoomed notifications.
