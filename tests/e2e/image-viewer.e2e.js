@@ -499,3 +499,108 @@ test('image locales remain independent across grids and preview errors', async (
     await page.locator('#img04-b .tabulator-row [tabulator-field=images] .amb-image').dblclick();
     await expect(page.locator('.amb-image-viewer-status')).toHaveText('Image 1: original unavailable');
 });
+
+test('public image viewer sessions remain isolated across runtime recreation', async ({ page }) => {
+    await install(page);
+    const result = await page.evaluate(async () => {
+        const { a, b } = window.__img04;
+        const { AMB } = await import('/src/index.js');
+        const events = [];
+        const off = a.onImageViewer('opened', state => events.push(['opened', state]));
+        a.onImageViewer('closed', state => events.push(['closed', state]));
+        const before = [a.isImageViewerOpen(), a.getImageViewerState(), a.closeImageViewer(), a.openImageViewer(1, 'disabled'), a.openImageViewer(2, 'images', 9), a.openImageViewer(999, 'images'), a.openImageViewer(1, 'missing'), a.openImageViewer(1, 'images', -1)];
+        const accepted = a.openImageViewer(2, 'images', 2);
+        const first = a.getImageViewerState();
+        const isolated = [b.isImageViewerOpen(), b.closeImageViewer()];
+        const closed = a.closeImageViewer();
+        off();
+        await a.deleteColumn('images');
+        await a.deleteColumn('disabled');
+        await a.deleteColumn('noPreview');
+        await a.addColumn({ field: 'images', formatter: AMB.formatters.image({ locale: 'en' }) });
+        const reopened = a.openImageViewer(1, 'images');
+        const second = a.getImageViewerState();
+        a.destroy();
+        return { before, accepted, first, isolated, closed, reopened, second, events };
+    });
+    expect(result.before).toEqual([false, null, false, false, false, false, false, false]);
+    expect(result.accepted).toBe(true);
+    expect(result.first).toMatchObject({ rowId: 2, field: 'images', index: 2, count: 4, locale: 'it', hasContext: false });
+    expect(result.isolated).toEqual([false, false]);
+    expect(result.closed).toBe(true);
+    expect(result.reopened).toBe(true);
+    expect(result.second).toMatchObject({ rowId: 1, field: 'images', index: 0, count: 1, locale: 'en' });
+    expect(result.second.sessionId).not.toBe(result.first.sessionId);
+    expect(result.events.map(event => event[0])).toEqual(['opened', 'closed', 'closed']);
+    expect(result.events[0][1]).toMatchObject({ rowId: 2, field: 'images', index: 2, count: 4 });
+    expect(result.events[1][1].sessionId).toBe(result.first.sessionId);
+    expect(result.events[2][1].sessionId).toBe(result.second.sessionId);
+    await expect(viewer(page)).toHaveCount(0);
+});
+
+test('viewer session events handle context cleanup and reentrant closure', async ({ page }) => {
+    await install(page);
+    const result = await page.evaluate(async () => {
+        const { a, b } = window.__img04;
+        const { AMB } = await import('/src/index.js');
+        const order = [];
+        await a.updateColumnDefinition('images', { formatter: AMB.formatters.image({ locale: 'en', viewerContext: () => ({ element: document.createElement('div'), cleanup: () => order.push('cleanup') }) }) });
+        const listener = state => { order.push('opened:' + state.sessionId); a.closeImageViewer(); };
+        a.onImageViewer('opened', listener);
+        a.onImageViewer('closed', state => order.push('closed:' + state.sessionId));
+        const accepted = a.openImageViewer(1, 'images');
+        a.offImageViewer('opened', listener);
+        const first = a.openImageViewer(1, 'images');
+        const context = a.getImageViewerState();
+        const other = b.openImageViewer(3, 'images');
+        const owner = [a.isImageViewerOpen(), b.isImageViewerOpen()];
+        b.closeImageViewer();
+        await a.updateColumnDefinition('images', { formatter: AMB.formatters.image({ viewerContext: () => {
+            b.openImageViewer(3, 'images');
+            return { element: document.createElement('div'), cleanup: () => order.push('cancelled-cleanup') };
+        } }) });
+        const cancelled = a.openImageViewer(1, 'images');
+        const replacementOwner = [a.isImageViewerOpen(), b.isImageViewerOpen()];
+        b.closeImageViewer();
+        return { accepted, first, context, other, owner, order, cancelled, replacementOwner };
+    });
+    expect(result.accepted).toBe(false);
+    expect(result.first).toBe(true);
+    expect(result.context).toMatchObject({ rowId: 1, field: 'images', locale: 'en', hasContext: true });
+    expect(result.other).toBe(true);
+    expect(result.owner).toEqual([false, true]);
+    expect(result.cancelled).toBe(false);
+    expect(result.replacementOwner).toEqual([false, true]);
+    expect(result.order).toEqual([
+        expect.stringMatching(/^opened:/), 'cleanup', expect.stringMatching(/^closed:/),
+        'cleanup', expect.stringMatching(/^closed:/), 'cancelled-cleanup'
+    ]);
+});
+
+test('session events cover interactive openings and temporary row identifiers', async ({ page }) => {
+    await install(page);
+    await page.evaluate(() => {
+        window.__sessionEvents = [];
+        window.__img04.a.onImageViewer('opened', state => window.__sessionEvents.push(['opened', state]));
+        window.__img04.a.onImageViewer('closed', state => window.__sessionEvents.push(['closed', state]));
+    });
+    await page.locator('#img04-a .tabulator-row').first().locator('[tabulator-field=images] button').dblclick();
+    await expect(viewer(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(viewer(page)).toHaveCount(0);
+    const result = await page.evaluate(async () => {
+        const a = window.__img04.a;
+        const row = await a.addRow({ images: '/__img04__/original-new.svg' });
+        const id = row.getData()._ambTempId;
+        const opened = a.openImageViewer(id, 'images');
+        const state = a.getImageViewerState();
+        a.closeImageViewer();
+        return { id, opened, state, events: window.__sessionEvents };
+    });
+    expect(result.id).toMatch(/^amb-temp-/);
+    expect(result.opened).toBe(true);
+    expect(result.state.rowId).toBe(result.id);
+    expect(result.events.map(event => event[0])).toEqual(['opened', 'closed', 'opened', 'closed']);
+    expect(result.events[0][1].rowId).toBe(1);
+    expect(result.events[2][1].rowId).toBe(result.id);
+});

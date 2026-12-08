@@ -656,6 +656,47 @@ Image columns can also be added, updated, removed, or replaced through the publi
 AMB Grid column APIs; preview and viewer support is synchronized after successful
 operations.
 
+### Image Viewer sessions
+
+The controller exposes `openImageViewer(rowId, field, index = 0)`,
+`closeImageViewer()`, `isImageViewerOpen()`, `getImageViewerState()`,
+`onImageViewer(name, callback)`, and `offImageViewer(name, callback)`.
+The row is resolved by backend or temporary identifier. Opening requires a
+connected, rendered image cell with viewer enabled and a valid zero-based index;
+it does not scroll. An invalid or unavailable request returns `false`. A `true`
+result means the request was accepted and the session still belongs to the
+controller after synchronous callbacks, rather than a promise of image loading.
+Only the owning controller can close or inspect a session. Closing returns
+`false` when no open session is available. The read methods return `false` and
+`null` respectively during initialization or when no session is open.
+
+The state is an independent snapshot with `sessionId`, `rowId`, `field`,
+zero-based `index`, image `count`, `locale`, and `hasContext`. Image
+loading is independent of session opening. The formatter's locale and existing
+`viewerContext` behavior apply to programmatic and interactive openings alike.
+
+`opened` fires after successful viewer initialization. `closed` fires once
+for each opened session after its context cleanup, including replacement, image
+column removal and grid destruction. The callback receives a fresh state
+snapshot. Subscriptions belong to the controller, survive image runtime
+recreation and are removed when the controller is destroyed. During destruction
+the closed callback can observe its payload, but controller operations are no
+longer available. Listener errors are logged and do not interrupt cleanup.
+
+```js
+const unsubscribe = grid.onImageViewer('opened', state => {
+    console.log(state.sessionId, state.rowId, state.field);
+});
+if (grid.openImageViewer(1, 'photos')) {
+    console.log(grid.getImageViewerState());
+    grid.closeImageViewer();
+}
+unsubscribe();
+```
+
+Use `offImageViewer('opened', callback)` to remove a specific listener. Invalid
+event names or callbacks passed to `onImageViewer` throw `TypeError`.
+
 ### Column calculations
 
 AMB Grid supports top and bottom column calculations directly in column

@@ -64,6 +64,7 @@ export const createLifecycleMethods = ({
         try {
             release('largeTextEditor', true);
             release('imageViewerRuntime');
+            release('imageViewerEvents');
             release('imagePreviewRuntime');
             release('calculationPresentationRuntime');
             release('historyRuntime');

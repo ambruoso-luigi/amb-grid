@@ -40,3 +40,13 @@ AMB.formatters.image({ width: '48' });
 AMB.formatters.image({ openOn: 'click' });
 // @ts-expect-error A source URL must be a string.
 formatImage({ getValue: () => ({ src: 42 }) });
+
+const imageGrid = AMB.table({ selector: '#grid', columns: [] });
+const accepted: boolean = imageGrid.openImageViewer(1, 'photos', 0);
+const state = imageGrid.getImageViewerState();
+if (state) { const locale: 'it' | 'en' = state.locale; void locale; }
+const unsubscribeImage = imageGrid.onImageViewer('opened', snapshot => { const id: number = snapshot.sessionId; void id; });
+unsubscribeImage();
+// @ts-expect-error Only session events are available.
+imageGrid.onImageViewer('zoomed', () => {});
+void accepted;

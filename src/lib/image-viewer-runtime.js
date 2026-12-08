@@ -1,18 +1,26 @@
 import { imageMessages } from './image-messages.js';
 import Viewer from 'viewerjs';
 import { createFocusTrap } from '../ui/focus-trap.js';
-import { getImageViewerMetadata, getImageViewerOpenOn, getImageViewerContext, getImageLocale } from './image-renderer.js';
+import { getImageViewerMetadata, getImageViewerOpenOn, getImageViewerContext, getImageLocale, getImageViewerCell } from './image-renderer.js';
 import { closeImagePreview } from './image-preview-runtime.js';
 import { focusCellWithoutEditing } from './editors/shared.js';
 
 const activeByDocument = new WeakMap();
 let lastTouchEndAt = 0;
+let nextSessionId = 0;
 
-const openCollection = (items, trigger, owner, contextMetadata, locale) => {
+const openCollection = (items, trigger, owner, contextMetadata, locale, details) => {
     const messages = imageMessages[locale];
     const doc = owner.ownerDocument;
     activeByDocument.get(doc)?.dispose(false);
+    if (activeByDocument.has(doc)) return null;
     closeImagePreview(doc);
+    const reservation = {
+        owner,
+        getState: () => null,
+        dispose() { if (activeByDocument.get(doc) === reservation) activeByDocument.delete(doc); }
+    };
+    activeByDocument.set(doc, reservation);
 
     const host = doc.createElement('div');
     host.hidden = true;
@@ -29,6 +37,8 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
     const aborter = new AbortController();
     const inertBefore = new Map();
     let disposed = false;
+    let opened = false;
+    const sessionId = ++nextSessionId;
     let correctingMove = false;
     let trap;
     let status;
@@ -52,11 +62,22 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
             console.error('Image viewer context initialization failed', error);
         }
     }
+    if (activeByDocument.get(doc) !== reservation) {
+        aborter.abort();
+        host.remove();
+        try { context?.cleanup?.(); } catch (error) { console.error('Image viewer context cleanup failed', error); }
+        return null;
+    }
     const session = {
         owner,
         viewer: null,
+        getState() {
+            if (!opened || disposed) return null;
+            return { sessionId, rowId: details.rowId, field: details.field, index: session.viewer?.index ?? details.index, count: items.length, locale, hasContext: Boolean(context) };
+        },
         dispose(restore = true) {
             if (disposed) return;
+            const finalState = session.getState();
             disposed = true;
             aborter.abort();
             contextObserver?.disconnect();
@@ -71,7 +92,8 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
                 try { context.cleanup?.(); } catch (error) { console.error('Image viewer context cleanup failed', error); }
                 context = null;
             }
-            if (restore) {
+            if (finalState) details.events?.emit('closed', finalState);
+            if (restore && !activeByDocument.has(doc)) {
                 const target = trigger?.isConnected ? trigger : owner.isConnected ? owner : null;
                 if (target) {
                     const previousTabIndex = target.getAttribute('tabindex');
@@ -319,14 +341,14 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
 
     try {
     const viewer = new Viewer(host, {
-        url: 'data-original', initialViewIndex: 0, loop: false, preload: false,
+        url: 'data-original', initialViewIndex: details.index, loop: false, preload: false,
         rotatable: false, scalable: false, rotateOnGesture: false, rotateOnTouch: false,
         autoplay: false, fullscreen: false, transition: false, focus: false,
         keyboard: true, zIndex: 11000, slideOnWheel: false,
         toolbar: { zoomIn: true, zoomOut: true, oneToOne: true, reset: true, prev: true, next: true },
         title: image => image.alt,
         shown() {
-            try { guardCompatibilityClick(); enhance(); coordinateDialogFocus(); }
+            try { guardCompatibilityClick(); enhance(); coordinateDialogFocus(); opened = true; details.events?.emit('opened', session.getState()); }
             catch (error) {
                 session.dispose();
                 console.error('Image viewer initialization failed', error);
@@ -374,10 +396,11 @@ const openCollection = (items, trigger, owner, contextMetadata, locale) => {
     }
 };
 
-export const createImageViewerRuntime = tableElement => {
+export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}) => {
     if (!tableElement) return { destroy() {} };
     const aborter = new AbortController();
     const doc = tableElement.ownerDocument;
+    let destroyed = false;
     let touchPointer = null;
     let recentTouchTap = null;
     let previousTouchTap = null;
@@ -389,14 +412,18 @@ export const createImageViewerRuntime = tableElement => {
     const imageControl = cell => {
         const trigger = cell?.querySelector?.('.amb-image--viewable');
         const items = trigger && getImageViewerMetadata(trigger);
-        return items?.length ? { trigger, items, context: getImageViewerContext(trigger), openOn: getImageViewerOpenOn(trigger) || 'doubleClick' } : null;
+        return items?.length ? { trigger, items, cell: getImageViewerCell(trigger), context: getImageViewerContext(trigger), openOn: getImageViewerOpenOn(trigger) || 'doubleClick' } : null;
     };
     const selectCell = cell => focusCellWithoutEditing({ getElement: () => cell });
-    const openCell = cell => {
+    const openCell = (cell, index = 0) => {
         const control = imageControl(cell);
-        if (!control || activeByDocument.get(doc)?.owner === tableElement) return;
+        if (destroyed || !cell?.isConnected || !tableElement.contains(cell) || !control || !Number.isInteger(index) || index < 0 || index >= control.items.length || activeByDocument.get(doc)?.owner === tableElement) return false;
+        const row = control.cell?.getRow?.();
+        const rowId = row && getRowId?.(row);
+        const field = control.cell?.getField?.();
         selectCell(cell);
-        openCollection(control.items, cell, tableElement, control.context, getImageLocale(control.trigger));
+        const session = openCollection(control.items, cell, tableElement, control.context, getImageLocale(control.trigger), { rowId, field, index, events });
+        return Boolean(session && activeByDocument.get(doc) === session);
     };
     tableElement.addEventListener('focusin', event => {
         const cell = imageCell(event.target);
@@ -482,7 +509,17 @@ export const createImageViewerRuntime = tableElement => {
     }, { signal: aborter.signal });
 
     return {
+        open: openCell,
+        getState() { const active = activeByDocument.get(doc); return !destroyed && active?.owner === tableElement ? active.getState() : null; },
+        close() {
+            const active = activeByDocument.get(doc);
+            if (destroyed || !active || active.owner !== tableElement || !active.getState()) return false;
+            active.viewer.hide(true);
+            return true;
+        },
         destroy() {
+            if (destroyed) return;
+            destroyed = true;
             aborter.abort();
             touchPointer = null;
             recentTouchTap = null;

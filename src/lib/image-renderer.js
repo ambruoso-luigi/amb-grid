@@ -5,6 +5,8 @@ const previewMetadata = new WeakMap();
 const localeMetadata = new WeakMap();
 export const getImageLocale = element => localeMetadata.get(element);
 const viewerMetadata = new WeakMap();
+const viewerCells = new WeakMap();
+export const getImageViewerCell = element => viewerCells.get(element);
 const viewerOpenOn = new WeakMap();
 const viewerContextMetadata = new WeakMap();
 
@@ -42,6 +44,7 @@ export const renderImage = (value, { width, height, fit, preview, viewer, openOn
             ? `${messages.gallery(images.length)}${first.alt ? ': ' + first.alt : ''}`
             : `${messages.open}${first.alt ? ': ' + first.alt : ''}`);
         viewerMetadata.set(root, images);
+        viewerCells.set(root, cell);
         viewerOpenOn.set(root, openOn);
         if (viewerContext) viewerContextMetadata.set(root, { viewerContext, cell });
     }
