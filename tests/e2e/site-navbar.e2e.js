@@ -120,7 +120,7 @@ test('Vue catalogue uses the grid scroll across responsive widths', async ({ pag
     await holder.evaluate(el => { el.scrollTop = 0; });
     const imageCell = holder.locator('.tabulator-row').first().locator('[tabulator-field="images"]');
     await imageCell.locator('button.amb-image--viewable').dblclick();
-    const viewer = page.getByRole('dialog', { name: 'Raccolta immagini' });
+    const viewer = page.getByRole('dialog', { name: 'Image gallery' });
     await expect(viewer).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();

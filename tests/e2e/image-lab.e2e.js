@@ -275,13 +275,13 @@ test('single and gallery keyboard flow, metadata, navigation and distinct thumbn
     await expect(viewer(page).locator('.viewer-list li')).toHaveCount(5);
     for (let index = 0; index < 4; index += 1) await page.keyboard.press('ArrowRight');
     await expect(viewer(page).getByRole('status')).toContainText('Immagine 5 di 5');
-    await expect(viewer(page).getByLabel('Successiva', { exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await expect(viewer(page).locator('.viewer-toolbar').getByLabel('Successiva', { exact: true })).toHaveAttribute('aria-disabled', 'true');
     await page.keyboard.press('ArrowRight');
     await expect(viewer(page).getByRole('status')).toContainText('Immagine 5 di 5');
     await page.keyboard.press('ArrowLeft');
     await expect(viewer(page).getByRole('status')).toContainText('Immagine 4 di 5');
     await viewer(page).getByRole('button', { name: 'Immagine 1 di 5', exact: true }).click();
-    await expect(viewer(page).getByLabel('Precedente', { exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await expect(viewer(page).locator('.viewer-toolbar').getByLabel('Precedente', { exact: true })).toHaveAttribute('aria-disabled', 'true');
     await close(page);
     await expect(row(page, 7).locator('img')).toHaveAttribute('src', '/test/images/thumb-landscape-01.jpg');
     await imageCell(page, 7).dblclick();
@@ -314,7 +314,7 @@ test('photograph orientations fit and high resolution supports zoom, pan and res
             expect(bounds.height).toBeLessThanOrEqual(page.viewportSize().height);
             expect(bounds.x).toBeGreaterThanOrEqual(0);
             expect(bounds.y).toBeGreaterThanOrEqual(0);
-            if (index < count - 1) await viewer(page).getByLabel('Successiva', { exact: true }).click();
+            if (index < count - 1) await viewer(page).locator('.viewer-toolbar').getByLabel('Successiva', { exact: true }).click();
         }
         await close(page);
     }
@@ -342,7 +342,7 @@ test('photograph orientations fit and high resolution supports zoom, pan and res
     expect(afterPan.x + afterPan.width).toBeGreaterThan(0);
     await viewer(page).getByLabel('Riduci', { exact: true }).click();
     expect((await image().boundingBox()).width).toBeLessThan(afterPan.width);
-    await viewer(page).getByLabel('Fit / Reset', { exact: true }).click();
+    await viewer(page).getByLabel('Adatta alla finestra / Reset', { exact: true }).click();
     await expect.poll(async () => (await image().boundingBox()).width).toBeCloseTo(initial.width, 0);
     await page.screenshot({ path: testInfo.outputPath('image-lab-desktop-viewer.png') });
     await close(page);
@@ -546,7 +546,7 @@ test('zoom tooltip allows central and uncovered pan after zoom, wheel and reopen
         await expectBounded();
         await drag(720, 450, -719, -449);
         await expectBounded();
-        await viewer(page).getByLabel('Fit / Reset', { exact: true }).click();
+        await viewer(page).getByLabel('Adatta alla finestra / Reset', { exact: true }).click();
         const reset = await image().boundingBox();
         for (const key of ['x', 'y', 'width', 'height']) expect(reset[key]).toBeCloseTo(fit[key], 0);
         await close(page);
@@ -580,7 +580,7 @@ test('real gallery resets zoom and position between all five photograph formats'
         expect((await image().boundingBox()).width).toBeGreaterThan(fit.width);
         if (index < 4) await page.keyboard.press('ArrowRight');
     }
-    await expect(viewer(page).getByLabel('Successiva', { exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await expect(viewer(page).locator('.viewer-toolbar').getByLabel('Successiva', { exact: true })).toHaveAttribute('aria-disabled', 'true');
     await page.keyboard.press('ArrowRight');
     await expect(viewer(page).getByRole('status')).toContainText('Immagine 5 di 5');
     await page.keyboard.press('ArrowLeft');
