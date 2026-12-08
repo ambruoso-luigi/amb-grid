@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
 .antique-catalog :deep(.tabulator-header) { background: #eee6d5; border-bottom: 2px solid #ac8d55; color: #493921; }
 .antique-catalog :deep(.tabulator-header .tabulator-col) { background: transparent; border-right-color: var(--catalog-border); }
 .antique-catalog :deep(.tabulator-header .tabulator-col:hover) { background: #e2dac7; }
-.antique-catalog :deep(.tabulator-header .tabulator-col-content) { padding: 14px 12px; }
+.antique-catalog :deep(.tabulator-header .tabulator-col-content) { padding: 14px 12px; line-height: 19px; }
 .antique-catalog :deep(.tabulator-row) { background: #fffdf6; color: var(--catalog-ink); border-bottom: 1px solid #e8decb; }
 .antique-catalog :deep(.tabulator-row.tabulator-row-even) { background: #f7f2e8; }
 .antique-catalog :deep(.tabulator-row:hover) { background: #eaf0e4; }
