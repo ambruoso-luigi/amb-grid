@@ -19,7 +19,7 @@
  * @property {number|null} initialZoomRatio - Fitted ratio for the current image when geometry is ready, otherwise null.
  */
 /** @typedef {'user'|'api'|'automatic'|'unknown'} ImageViewerOrigin */
-/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'|'zoomed'|'action'} ImageViewerEventName */
+/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'|'zoomed'|'action'|'panned'} ImageViewerEventName */
 /** @typedef {ImageViewerState & {type: 'opened'|'closed'}} ImageViewerSessionEvent */
 /** @typedef {ImageViewerState & {type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin}} ImageViewerChangedEvent */
 /** @typedef {ImageViewerState & {type: 'imageLoaded', origin: 'automatic'}} ImageViewerLoadedEvent */
@@ -28,7 +28,8 @@
 /** @typedef {ImageViewerState & {type: 'action', action: 'actualSize', previousRatio: number, ratio: number, changed: boolean, reachedActualSize: boolean, origin: ImageViewerOrigin}} ImageViewerActualSizeEvent */
 /** @typedef {ImageViewerState & {type: 'action', action: 'reset', previousRatio: number, ratio: number, changed: boolean, reachedInitialState: boolean, origin: ImageViewerOrigin}} ImageViewerResetEvent */
 /** @typedef {ImageViewerActualSizeEvent|ImageViewerResetEvent} ImageViewerActionEvent */
-/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent|ImageViewerActionEvent} ImageViewerEvent */
+/** @typedef {ImageViewerState & {type: 'panned', deltaX: number, deltaY: number, origin: ImageViewerOrigin}} ImageViewerPannedEvent */
+/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent|ImageViewerActionEvent|ImageViewerPannedEvent} ImageViewerEvent */
 /** @typedef {(event: ImageViewerEvent) => void} ImageViewerCallback */
 
 /**
@@ -36,7 +37,7 @@
  * @internal
  */
 export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
-    const listeners = new Map(['opened', 'closed', 'imageChanged', 'imageLoaded', 'error', 'zoomed', 'action'].map(name => [name, new Set()]));
+    const listeners = new Map(['opened', 'closed', 'imageChanged', 'imageLoaded', 'error', 'zoomed', 'action', 'panned'].map(name => [name, new Set()]));
     const notifications = [];
     let notifying = false;
     let releasePending = false;
@@ -119,8 +120,10 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
         imageViewerActualSize() { return runtime()?.actualSize() ?? false; },
         /** Restores the fitted ratio and initial position. False if unavailable or unchanged; an available request emits action. @returns {boolean} Whether ratio or position changed. */
         imageViewerReset() { return runtime()?.resetImage() ?? false; },
+        /** Moves the photograph by finite CSS pixel offsets, subject to bounds. False if unavailable or unchanged within 0.5px. @param {number} dx Horizontal offset. @param {number} dy Vertical offset. @returns {boolean} Whether the position changed. */
+        imageViewerPan(dx, dy) { return runtime()?.pan(dx, dy) ?? false; },
         /**
-         * Subscribes to opened, closed, imageChanged, imageLoaded, error, zoomed or action events. Subscriptions survive image column changes.
+         * Subscribes to opened, closed, imageChanged, imageLoaded, error, zoomed, action or panned events. Subscriptions survive image column changes.
          * Closed is emitted once after context cleanup, including during controller destruction;
          * all subscriptions are then removed. Each listener receives an independent deep snapshot.
          * Reentrant notifications are delivered in order after the current notification.

@@ -44,6 +44,83 @@ const install = async page => {
     await expect(page.locator('#img04-b button.amb-image--viewable')).toHaveCount(1);
 };
 
+test('public pan reports bounded effective movement and user dragging', async ({ page }) => {
+    await install(page);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerPan(1, 1))).toBe(false);
+    await page.evaluate(() => {
+        window.__panEvents = [];
+        window.__img04.a.onImageViewer('panned', event => window.__panEvents.push(event));
+        window.__img04.a.openImageViewer(2, 'images');
+    });
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.zoomRatio)).toEqual(expect.any(Number));
+    const invalid = await page.evaluate(() => {
+        const { a, b } = window.__img04;
+        return [a.imageViewerPan(NaN, 0), a.imageViewerPan(0, Infinity), a.imageViewerPan('1', 0),
+            a.imageViewerPan(0, 0), b.imageViewerPan(1, 1), a.imageViewerPan(0.1, 0.1)];
+    });
+    expect(invalid).toEqual([false, false, false, false, false, false]);
+    await page.evaluate(() => window.__img04.a.imageViewerZoomTo(3));
+    expect(await page.evaluate(() => window.__panEvents)).toEqual([]);
+    const image = viewer(page).locator('.viewer-canvas img');
+    const before = await image.boundingBox();
+    expect(await page.evaluate(() => window.__img04.a.imageViewerPan(99999, 99999))).toBe(true);
+    const after = await image.boundingBox();
+    const pan = await page.evaluate(() => window.__panEvents.at(-1));
+    expect(pan).toMatchObject({ type: 'panned', origin: 'api' });
+    // Browser layout rounds element rectangles to subpixel units.
+    expect(Math.abs(pan.deltaX - (after.x - before.x))).toBeLessThan(1 / 32);
+    expect(Math.abs(pan.deltaY - (after.y - before.y))).toBeLessThan(1 / 32);
+    expect(pan.deltaX).toBeLessThan(99999);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerPan(100, 100))).toBe(false);
+    expect(await page.evaluate(() => window.__panEvents.length)).toBe(1);
+    const area = await viewer(page).locator('.viewer-canvas').boundingBox();
+    await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(area.x + area.width / 2 - 90, area.y + area.height / 2 - 50, { steps: 3 });
+    await page.mouse.up();
+    expect(await page.evaluate(() => window.__panEvents.at(-1))).toMatchObject({ type: 'panned', origin: 'user' });
+    const beforeBounded = await image.boundingBox();
+    const countBeforeBounded = await page.evaluate(() => window.__panEvents.length);
+    await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(area.x + area.width / 2 - 400, area.y + area.height / 2, { steps: 1 });
+    await page.mouse.up();
+    const afterBounded = await image.boundingBox();
+    const boundedEvents = await page.evaluate(count => window.__panEvents.slice(count), countBeforeBounded);
+    expect(boundedEvents).toHaveLength(1);
+    expect(boundedEvents[0].origin).toBe('user');
+    expect(Math.abs(boundedEvents[0].deltaX - (afterBounded.x - beforeBounded.x))).toBeLessThan(1 / 32);
+    const count = await page.evaluate(() => window.__panEvents.length);
+    await page.evaluate(() => window.__img04.a.imageViewerReset());
+    await page.setViewportSize({ width: 1100, height: 700 });
+    expect(await page.evaluate(() => window.__panEvents.length)).toBe(count);
+});
+
+test('queued panning notifications are discarded after a reentrant image change', async ({ page }) => {
+    await install(page);
+    await page.evaluate(() => {
+        window.__panEvents = [];
+        window.__img04.a.onImageViewer('panned', event => window.__panEvents.push(event));
+        window.__img04.a.openImageViewer(2, 'images');
+    });
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.zoomRatio)).toEqual(expect.any(Number));
+    await page.evaluate(() => {
+        const grid = window.__img04.a;
+        const offFirst = grid.onImageViewer('zoomed', () => { offFirst(); grid.imageViewerPan(20, 20); });
+        const offSecond = grid.onImageViewer('zoomed', () => { offSecond(); grid.imageViewerGoTo(1); });
+        grid.imageViewerZoomTo(3);
+    });
+    expect(await page.evaluate(() => window.__panEvents)).toEqual([]);
+    await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+    await page.evaluate(() => {
+        const grid = window.__img04.a;
+        const offFirst = grid.onImageViewer('zoomed', () => { offFirst(); grid.imageViewerPan(20, 20); });
+        const offSecond = grid.onImageViewer('zoomed', () => { offSecond(); grid.imageViewerReset(); });
+        grid.imageViewerZoomTo(3);
+    });
+    expect(await page.evaluate(() => window.__panEvents)).toEqual([]);
+});
+
 test('reset restores ratio and position with ordered action notifications', async ({ page }) => {
     await install(page);
     expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(false);
@@ -272,6 +349,7 @@ test('zoom remains unavailable for a loading or failed original', async ({ page 
     const loading = await page.evaluate(() => ({ state: window.__img04.a.getImageViewerState(), result: window.__img04.a.imageViewerZoomIn() }));
     expect(loading.state).toMatchObject({ index: 1, loadState: 'loading', zoomRatio: null, initialZoomRatio: null });
     expect(loading.result).toBe(false);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerPan(20, 20))).toBe(false);
     expect(await page.evaluate(() => window.__img04.a.imageViewerActualSize())).toBe(false);
     expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(false);
     release();
@@ -279,6 +357,7 @@ test('zoom remains unavailable for a loading or failed original', async ({ page 
     expect(await page.evaluate(() => window.__img04.a.imageViewerZoomTo(1))).toBe(false);
     expect(await page.evaluate(() => window.__img04.a.imageViewerActualSize())).toBe(false);
     expect(await page.evaluate(() => window.__img04.a.imageViewerReset())).toBe(false);
+    expect(await page.evaluate(() => window.__img04.a.imageViewerPan(20, 20))).toBe(false);
 });
 
 test('dynamic image columns activate, retain, release and recreate preview and viewer runtimes', async ({ page }) => {

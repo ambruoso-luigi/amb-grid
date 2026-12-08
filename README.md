@@ -681,6 +681,12 @@ the previous ratio.
 `true` if the ratio or position changes, and `false` when unavailable or already
 initial. It requires an owned session, a loaded original and ready geometry.
 Position comparisons use the existing half-pixel movement tolerance.
+`imageViewerPan(dx, dy)` requests a relative movement in CSS pixels: positive
+`dx` moves right and positive `dy` moves down. Both arguments must be finite
+numbers. Existing movement bounds apply; it returns `true` only for an effective
+position change exceeding 0.5 px on at least one axis. It returns `false` for
+invalid arguments, unavailable sessions or originals, unready geometry, and
+movements blocked by the bounds.
 The row is resolved by backend or temporary identifier. Opening requires a
 connected, rendered image cell with viewer enabled and a valid zero-based index;
 it does not scroll. An invalid or unavailable request returns `false`. A `true`
@@ -717,6 +723,7 @@ snapshot with a `type` discriminator. Additional events are:
 | `imageLoaded` | The current original is available, including the first photograph. Includes `origin: 'automatic'` and original dimensions. |
 | `error` | The current original failed. Includes `origin: 'automatic'` and `code: 'original-unavailable'`, even if a thumbnail fallback can be shown. |
 | `zoomed` | An intercepted actual ratio change, with `previousRatio`, effective `ratio`, and `origin`. Unchanged ratios do not emit it. |
+| `panned` | An effective relative movement with CSS pixel `deltaX`, `deltaY`, and `origin`; deltas reflect the applied bounds. |
 | `action` | An available explicit `actualSize` or `reset` command, with `previousRatio`, effective `ratio`, `changed`, and `origin`. `actualSize` adds `reachedActualSize`; `reset` adds `reachedInitialState`. The graphical 1:1 toggle also reports its return to the previous ratio. |
 
 Every payload contains the complete updated state and identifies the session and
@@ -740,6 +747,10 @@ notifications after a reentrant session, image or geometry change. Its
 `reachedInitialState` covers both fitted ratio and position. The graphical 1:1
 control can report `reachedActualSize` for fallback thumbnail geometry; inspect
 `loadState` to establish whether the original is available.
+For `panned`, `api` identifies the public command; a demonstrably trusted drag
+is `user`, and an uncertain input is `unknown`. Zoom centering, automatic
+corrections, Reset, resizing and collection navigation do not count as panning.
+Notifications from obsolete sessions, images or geometry are suppressed.
 A photograph loaded again on a later visit can emit another load event; resizing or rebuilding
 thumbnails alone does not. Obsolete image and session callbacks are ignored.
 

@@ -47,6 +47,9 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
     let selection = null;
     let navigationOrigin = null;
     let apiZoom = null;
+    let apiPan = false;
+    let geometryEpoch = 0;
+    const panInputs = new WeakMap();
     let keyboardActivation = false;
     const actionInputs = new WeakMap();
     let correctingMove = false;
@@ -143,6 +146,20 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             session.viewer.reset();
             return finishReset(action);
         },
+        pan(dx, dy) {
+            if (typeof dx !== 'number' || typeof dy !== 'number' || !Number.isFinite(dx) || !Number.isFinite(dy)) return false;
+            const state = session.getState();
+            const before = photoGeometry();
+            if (!state || activeByDocument.get(doc) !== session || state.loadState !== 'loaded'
+                || !before || !session.viewer.isShown || session.viewer.hiding
+                || !Number.isFinite(before.x + dx) || !Number.isFinite(before.y + dy)) return false;
+            const action = { state, before, candidate: selection, epoch: geometryEpoch, origin: 'api' };
+            const previous = apiPan;
+            apiPan = true;
+            session.viewer.actionEvent = null;
+            try { session.viewer.move(dx, dy); } finally { apiPan = previous; }
+            return finishPan(action);
+        },
         navigateTo(index) {
             if (!opened || disposed || activeByDocument.get(doc) !== session
                 || !Number.isInteger(index) || index < 0 || index >= items.length) return false;
@@ -209,6 +226,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             initial: { ratio: initial.ratio, x: initial.x, y: initial.y } };
     };
     const finishReset = action => {
+        geometryEpoch++;
         const state = session.getState();
         const after = photoGeometry();
         if (!state || !after || activeByDocument.get(doc) !== session || selection !== action.candidate
@@ -229,6 +247,23 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             reachedInitialState: sameGeometry(after, after.initial) }, valid);
         return changed;
     };
+    const finishPan = action => {
+        const state = session.getState();
+        const after = photoGeometry();
+        if (!state || !after || activeByDocument.get(doc) !== session || selection !== action.candidate
+            || state.index !== action.state.index || geometryEpoch !== action.epoch
+            || after.ratio !== action.before.ratio || !sameGeometry(after.initial, action.before.initial)
+            || samePosition(after, action.before)) return false;
+        const valid = () => {
+            const current = photoGeometry();
+            return activeByDocument.get(doc) === session && selection === action.candidate
+                && current && session.getState()?.index === state.index && geometryEpoch === action.epoch
+                && current.ratio === after.ratio && sameGeometry(current.initial, after.initial);
+        };
+        details.events?.emit('panned', { ...state, deltaX: after.x - action.before.x,
+            deltaY: after.y - action.before.y, origin: action.origin }, valid);
+        return true;
+    };
     activeByDocument.set(doc, session);
 
     // The selection callback runs before the internal engine commits its image. Public
@@ -241,6 +276,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         if (selection === candidate) return true;
         const previousIndex = currentIndex;
         selection = candidate;
+        geometryEpoch++;
         currentIndex = candidate.index;
         loadState = 'loading';
         naturalWidth = null;
@@ -575,6 +611,17 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         move(event) {
             if (disposed || correctingMove) return;
             const { x, y, oldX, oldY, originalEvent } = event.detail;
+            let pan = null;
+            if (!apiPan && session.viewer.action === 'move' && originalEvent instanceof doc.defaultView.Event
+                && ['pointermove', 'mousemove', 'touchmove'].includes(originalEvent.type)) {
+                const state = session.getState();
+                const before = photoGeometry();
+                if (state && before) {
+                    pan = { state, before, candidate: selection, epoch: geometryEpoch,
+                        origin: originalEvent.isTrusted && originalEvent.eventPhase > 0 ? 'user' : 'unknown' };
+                    panInputs.set(originalEvent, pan);
+                }
+            }
             const { imageData, viewerData } = session.viewer;
             const photoArea = context ? session.viewer.canvas.getBoundingClientRect() : viewerData;
             const touchMove = originalEvent?.pointerType === 'touch' || originalEvent?.type === 'touchmove';
@@ -590,10 +637,20 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             } finally {
                 correctingMove = false;
             }
+            if (pan) { panInputs.delete(originalEvent); finishPan(pan); }
+        },
+        moved(event) {
+            if (disposed || correctingMove || apiPan) return;
+            const input = event.detail.originalEvent;
+            const pan = input && panInputs.get(input);
+            if (!pan) return;
+            panInputs.delete(input);
+            finishPan(pan);
         },
         zoomed(event) {
             correctPosition();
             const { ratio, oldRatio, originalEvent } = event.detail;
+            if (ratio !== oldRatio) geometryEpoch++;
             const action = originalEvent && actionInputs.get(originalEvent);
             if (action && action.observedRatio === null) action.observedRatio = ratio;
             if (apiZoom && apiZoom.observedRatio === null) apiZoom.observedRatio = ratio;
@@ -756,6 +813,10 @@ export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}
         resetImage() {
             const active = activeByDocument.get(doc);
             return !destroyed && active?.owner === tableElement ? active.resetImage?.() ?? false : false;
+        },
+        pan(dx, dy) {
+            const active = activeByDocument.get(doc);
+            return !destroyed && active?.owner === tableElement ? active.pan?.(dx, dy) ?? false : false;
         },
         close() {
             const active = activeByDocument.get(doc);

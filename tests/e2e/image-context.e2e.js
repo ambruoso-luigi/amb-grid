@@ -17,6 +17,16 @@ test('public reset restores contextual image geometry', async ({ page }) => {
     const image = page.locator('.amb-image-viewer .viewer-canvas img');
     const initial = await image.boundingBox();
     expect(await page.evaluate(() => window.contextReset.imageViewerZoomTo(2))).toBe(true);
+    const pan = await page.evaluate(() => {
+        const events = [];
+        const off = window.contextReset.onImageViewer('panned', event => events.push(event));
+        const changed = window.contextReset.imageViewerPan(25, 20);
+        off();
+        return { changed, events };
+    });
+    expect(pan.changed).toBe(true);
+    expect(pan.events).toHaveLength(1);
+    expect(pan.events[0]).toMatchObject({ origin: 'api', type: 'panned' });
     expect(await page.evaluate(() => window.contextReset.imageViewerReset())).toBe(true);
     const restored = await image.boundingBox();
     expect(Math.abs(restored.x - initial.x)).toBeLessThanOrEqual(0.5);

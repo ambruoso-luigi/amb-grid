@@ -75,6 +75,12 @@ unsubscribeImage();
 const zoomAccepted: boolean[] = [imageGrid.imageViewerZoomIn(), imageGrid.imageViewerZoomOut(), imageGrid.imageViewerZoomTo(1)];
 const actualSizeAccepted: boolean = imageGrid.imageViewerActualSize();
 const resetAccepted: boolean = imageGrid.imageViewerReset();
+const panAccepted: boolean = imageGrid.imageViewerPan(12, -5);
+imageGrid.onImageViewer('panned', event => {
+    if (event.type === 'panned') { const delta: number[] = [event.deltaX, event.deltaY]; void [delta, event.origin]; }
+});
+// @ts-expect-error Both offsets must be numeric.
+imageGrid.imageViewerPan('12', 0);
 imageGrid.onImageViewer('action', event => {
     if (event.type === 'action') {
         const reached: boolean = event.action === 'actualSize' ? event.reachedActualSize : event.reachedInitialState;
@@ -85,7 +91,7 @@ imageGrid.onImageViewer('action', event => {
         void [event.action, reached, event.previousRatio, event.ratio, event.changed, event.origin];
     }
 });
-void [actualSizeAccepted, resetAccepted];
+void [actualSizeAccepted, resetAccepted, panAccepted];
 imageGrid.onImageViewer('zoomed', event => {
     if (event.type === 'zoomed') { const ratios: number[] = [event.previousRatio, event.ratio]; void ratios; }
 });
