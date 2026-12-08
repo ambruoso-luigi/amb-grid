@@ -48,13 +48,14 @@
  * @property {number|null} initialZoomRatio - Fitted ratio for the current image when geometry is ready, otherwise null.
  */
 /** @typedef {'user'|'api'|'automatic'|'unknown'} ImageViewerOrigin */
-/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'|'zoomed'} ImageViewerEventName */
+/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'|'zoomed'|'action'} ImageViewerEventName */
 /** @typedef {ImageViewerState &amp; {type: 'opened'|'closed'}} ImageViewerSessionEvent */
 /** @typedef {ImageViewerState &amp; {type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin}} ImageViewerChangedEvent */
 /** @typedef {ImageViewerState &amp; {type: 'imageLoaded', origin: 'automatic'}} ImageViewerLoadedEvent */
 /** @typedef {ImageViewerState &amp; {type: 'error', origin: 'automatic', code: 'original-unavailable'}} ImageViewerErrorEvent */
 /** @typedef {ImageViewerState &amp; {type: 'zoomed', previousRatio: number, ratio: number, origin: ImageViewerOrigin}} ImageViewerZoomedEvent */
-/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent} ImageViewerEvent */
+/** @typedef {ImageViewerState &amp; {type: 'action', action: 'actualSize', previousRatio: number, ratio: number, changed: boolean, reachedActualSize: boolean, origin: ImageViewerOrigin}} ImageViewerActionEvent */
+/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent|ImageViewerActionEvent} ImageViewerEvent */
 /** @typedef {(event: ImageViewerEvent) => void} ImageViewerCallback */
 
 /**
@@ -62,7 +63,7 @@
  * @internal
  */
 export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
-    const listeners = new Map(['opened', 'closed', 'imageChanged', 'imageLoaded', 'error', 'zoomed'].map(name => [name, new Set()]));
+    const listeners = new Map(['opened', 'closed', 'imageChanged', 'imageLoaded', 'error', 'zoomed', 'action'].map(name => [name, new Set()]));
     const notifications = [];
     let notifying = false;
     let releasePending = false;
@@ -140,8 +141,10 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
         imageViewerZoomOut() { return runtime()?.zoom('out') ?? false; },
         /** Requests a positive finite absolute ratio, subject to existing limits. False if unavailable or unchanged. @param {number} ratio Requested ratio. @returns {boolean} Whether the ratio changed. */
         imageViewerZoomTo(ratio) { return runtime()?.zoom('to', ratio) ?? false; },
+        /** Requests natural size (ratio 1), without toggling. Emits action when available, even if unchanged. @returns {boolean} Whether the ratio changed. */
+        imageViewerActualSize() { return runtime()?.actualSize() ?? false; },
         /**
-         * Subscribes to session, selection, original-load or original-error events. Subscriptions survive image column changes.
+         * Subscribes to opened, closed, imageChanged, imageLoaded, error, zoomed or action events. Subscriptions survive image column changes.
          * Closed is emitted once after context cleanup, including during controller destruction;
          * all subscriptions are then removed. Each listener receives an independent deep snapshot.
          * Reentrant notifications are delivered in order after the current notification.

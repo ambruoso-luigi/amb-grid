@@ -673,6 +673,10 @@ They return `true` only when the ratio actually changes, and `false` without an
 owned session, a loaded original and ready geometry, for an invalid ratio, or
 when existing zoom limits or the current ratio prevent a change. Requests are
 clamped to the existing zoom limits. A fallback thumbnail does not enable them.
+`imageViewerActualSize()` requests ratio 1 using the same availability and boolean
+rules. Unlike `imageViewerZoomTo(1)`, it also reports an explicit `actualSize`
+action. The graphical 1:1 control retains its toggle between natural size and
+the previous ratio.
 The row is resolved by backend or temporary identifier. Opening requires a
 connected, rendered image cell with viewer enabled and a valid zero-based index;
 it does not scroll. An invalid or unavailable request returns `false`. A `true`
@@ -709,6 +713,7 @@ snapshot with a `type` discriminator. Additional events are:
 | `imageLoaded` | The current original is available, including the first photograph. Includes `origin: 'automatic'` and original dimensions. |
 | `error` | The current original failed. Includes `origin: 'automatic'` and `code: 'original-unavailable'`, even if a thumbnail fallback can be shown. |
 | `zoomed` | An intercepted actual ratio change, with `previousRatio`, effective `ratio`, and `origin`. Unchanged ratios do not emit it. |
+| `action` | An available explicit `actualSize` command, with `previousRatio`, effective `ratio`, `changed`, `reachedActualSize`, and `origin`. The graphical toggle also reports its return to the previous ratio. |
 
 Every payload contains the complete updated state and identifies the session and
 cell. `origin` for selection is `api` for a public navigation command, `user`
@@ -718,6 +723,12 @@ results, not user actions. No native input events are exposed.
 For zoom, `api` identifies a public zoom request and `user` a demonstrably
 trusted active input; otherwise the origin is `unknown`. Automatic geometry
 changes that do not pass through zoom do not generate `zoomed`.
+When both events occur, `zoomed` precedes `action`. An available unchanged
+natural-size command emits `action` with `changed: false`; unavailable commands
+do not emit it. A reentrant closure, image change or replacement suppresses an
+obsolete action, as does a further ratio change before its result is reported.
+The graphical action is `user` only for a trusted click or keyboard activation;
+otherwise it is `unknown`. A normal `imageViewerZoomTo(1)` does not emit `action`.
 A photograph loaded again on a later visit can emit another load event; resizing or rebuilding
 thumbnails alone does not. Obsolete image and session callbacks are ignored.
 

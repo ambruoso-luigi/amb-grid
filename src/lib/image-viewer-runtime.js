@@ -48,6 +48,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
     let navigationOrigin = null;
     let apiZoom = null;
     let keyboardActivation = false;
+    const actionInputs = new WeakMap();
     let correctingMove = false;
     let trap;
     let status;
@@ -99,13 +100,12 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
                 initialZoomRatio: Number.isFinite(initialRatio) ? initialRatio : null
             };
         },
-        zoom(kind, ratio) {
+        zoom(kind, ratio, operation = { changed: false, observedRatio: null }) {
             if (kind === 'to' && (typeof ratio !== 'number' || !Number.isFinite(ratio) || ratio <= 0)) return false;
             const state = session.getState();
             if (!state || activeByDocument.get(doc) !== session || state.loadState !== 'loaded'
                 || state.zoomRatio === null || state.initialZoomRatio === null
                 || !session.viewer.isShown || session.viewer.hiding) return false;
-            const operation = { changed: false };
             const previous = apiZoom;
             apiZoom = operation;
             // The engine retains the last input event; an API request must not reuse it.
@@ -115,6 +115,24 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
                 else session.viewer.zoom(kind === 'in' ? 0.1 : -0.1);
                 return operation.changed;
             } finally { apiZoom = previous; }
+        },
+        actualSize() {
+            const state = session.getState();
+            if (!state || activeByDocument.get(doc) !== session || state.loadState !== 'loaded'
+                || state.zoomRatio === null || state.initialZoomRatio === null
+                || !session.viewer.isShown || session.viewer.hiding) return false;
+            const candidate = selection;
+            const operation = { changed: false, observedRatio: null };
+            const changed = session.zoom('to', 1, operation);
+            const result = session.getState();
+            if (result && activeByDocument.get(doc) === session && selection === candidate
+                && result.index === state.index && result.zoomRatio !== null
+                && result.zoomRatio === (operation.observedRatio ?? state.zoomRatio)) {
+                details.events?.emit('action', { ...result, action: 'actualSize', origin: 'api',
+                    previousRatio: state.zoomRatio, ratio: result.zoomRatio, changed,
+                    reachedActualSize: result.zoomRatio === 1 });
+            }
+            return changed;
         },
         navigateTo(index) {
             if (!opened || disposed || activeByDocument.get(doc) !== session
@@ -354,6 +372,30 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
             element.setAttribute('aria-label', label);
             element.setAttribute('title', label);
         });
+        const beginActualSize = event => {
+            if (event.target?.dataset?.viewerAction !== 'one-to-one') return;
+            if (event.type === 'keydown' && !session.viewer.options.keyboard) return;
+            const state = session.getState();
+            if (!state || state.zoomRatio === null || !session.viewer.viewed) return;
+            actionInputs.set(event, { state, candidate: selection, observedRatio: null,
+                origin: event.isTrusted || keyboardActivation ? 'user' : 'unknown' });
+        };
+        const finishActualSize = event => {
+            const action = actionInputs.get(event);
+            if (!action) return;
+            actionInputs.delete(event);
+            const state = session.getState();
+            if (!state || activeByDocument.get(doc) !== session || selection !== action.candidate
+                || state.index !== action.state.index || state.zoomRatio === null
+                || state.zoomRatio !== (action.observedRatio ?? action.state.zoomRatio)) return;
+            details.events?.emit('action', { ...state, action: 'actualSize', origin: action.origin,
+                previousRatio: action.state.zoomRatio, ratio: state.zoomRatio,
+                changed: state.zoomRatio !== action.state.zoomRatio, reachedActualSize: state.zoomRatio === 1 });
+        };
+        root.addEventListener('click', beginActualSize, { capture: true, signal: aborter.signal });
+        root.addEventListener('click', finishActualSize, { signal: aborter.signal });
+        root.addEventListener('keydown', event => { if (event.key === 'Enter') beginActualSize(event); }, { capture: true, signal: aborter.signal });
+        doc.addEventListener('keydown', event => { if (event.key === 'Enter') finishActualSize(event); }, { signal: aborter.signal });
         status = doc.createElement('p');
         status.className = 'amb-image-viewer-status';
         status.setAttribute('role', 'status');
@@ -505,6 +547,9 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         zoomed(event) {
             correctPosition();
             const { ratio, oldRatio, originalEvent } = event.detail;
+            const action = originalEvent && actionInputs.get(originalEvent);
+            if (action && action.observedRatio === null) action.observedRatio = ratio;
+            if (apiZoom && apiZoom.observedRatio === null) apiZoom.observedRatio = ratio;
             if (ratio === oldRatio || !Number.isFinite(ratio) || !Number.isFinite(oldRatio)) return;
             if (apiZoom) apiZoom.changed = true;
             const state = session.getState();
@@ -656,6 +701,10 @@ export const createImageViewerRuntime = (tableElement, { events, getRowId } = {}
         zoom(kind, ratio) {
             const active = activeByDocument.get(doc);
             return !destroyed && active?.owner === tableElement ? active.zoom?.(kind, ratio) ?? false : false;
+        },
+        actualSize() {
+            const active = activeByDocument.get(doc);
+            return !destroyed && active?.owner === tableElement ? active.actualSize?.() ?? false : false;
         },
         close() {
             const active = activeByDocument.get(doc);
