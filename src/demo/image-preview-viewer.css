@@ -54,7 +54,7 @@
 
 .amb-image-viewer.demo-image-example-viewer .amb-image-viewer-status {
     top: auto;
-    bottom: calc(var(--demo-image-controls-height, 0px) + 8px);
+    bottom: calc(var(--amb-image-viewer-controls-height, 0px) + 8px);
     left: 50%;
     right: auto;
     transform: translateX(-50%);

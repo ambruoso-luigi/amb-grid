@@ -26,7 +26,7 @@ const imageRows = locale => imagePreviewViewerCatalog.collections.map(collection
     images: collection.photoIds.map(id => photo(locale, id))
 }));
 
-const imageFormatter = () => AMB.formatters.image({ width: 152, height: 96, fit: 'contain', preview: true, viewer: true });
+const imageFormatter = () => AMB.formatters.image({ width: 152, height: 96, fit: 'contain', preview: true, viewer: true, viewerClass: 'demo-image-example-viewer' });
 const descriptionFormatter = cell => {
     const note = document.createElement('span');
     note.className = 'demo-image-description-note';
@@ -130,118 +130,51 @@ export default function imagePreviewViewer(app) {
     grid.table.on('scrollHorizontal', syncTutorialHighlight);
     syncTutorialHighlight();
 
-    const gallerySources = new Map(imagePreviewViewerCatalog.collections.map(collection => [
-        collection.id,
-        collection.photoIds.map(id => imagePreviewViewerCatalog.photographs[id].assetUrl)
-    ]));
-    const galleryForSource = source => {
-        if (!(source instanceof HTMLElement) || !source.children.length) return null;
-        const sources = Array.from(source.children, image => image.tagName === 'IMG' ? image.dataset.original : null);
-        for (const [id, expected] of gallerySources) {
-            if (sources.length === expected.length && sources.every((src, index) => src === expected[index])) return id;
-        }
-        return null;
+    const currentSession = event => {
+        const session = activeSession;
+        return !destroyed && session && session.generation === scenarioGeneration
+            && event.sessionId === session.sessionId && event.rowId === session.rowId
+            && event.field === session.field ? session : null;
     };
-    const onViewerShown = event => {
-        activeSession?.aborter.abort();
-        activeSession?.resizeObserver?.disconnect();
-        const galleryId = galleryForSource(event.target);
-        if (!galleryId) {
+    const subscriptions = [
+        grid.onImageViewer('opened', event => {
+            activeSession = {
+                sessionId: event.sessionId, rowId: event.rowId, field: event.field,
+                context: tutorial.capture(), generation: scenarioGeneration,
+                newYorkViewed: false, tokyoAfterNewYork: false, zoomed: false, naturalSize: false
+            };
+            clearTutorialHighlight();
+        }),
+        grid.onImageViewer('imageLoaded', event => {
+            const session = currentSession(event);
+            if (!session || session.field !== 'images' || session.rowId !== 'CITY-001'
+                || session.context?.stepId !== 'navigate-city' || event.loadState !== 'loaded') return;
+            if (event.index === 0) session.newYorkViewed = true;
+            if (event.index === 1 && session.newYorkViewed) session.tokyoAfterNewYork = true;
+        }),
+        grid.onImageViewer('zoomed', event => {
+            const session = currentSession(event);
+            if (session?.field === 'images' && session.rowId === 'SEA-001'
+                && session.context?.stepId === 'zoom-seaside' && event.loadState === 'loaded'
+                && event.origin === 'user' && event.ratio > event.previousRatio
+                && Number.isFinite(event.initialZoomRatio) && event.ratio > event.initialZoomRatio + 0.001) session.zoomed = true;
+        }),
+        grid.onImageViewer('action', event => {
+            const session = currentSession(event);
+            if (session?.field === 'images' && session.rowId === 'RETRO-001'
+                && session.context?.stepId === 'natural-size-retro' && event.action === 'actualSize'
+                && event.origin === 'user' && event.index === 0 && event.loadState === 'loaded'
+                && event.reachedActualSize && event.changed) session.naturalSize = true;
+        }),
+        grid.onImageViewer('closed', event => {
+            const session = currentSession(event);
+            if (!session) return;
             activeSession = null;
-            return;
-        }
-        activeSession = {
-            source: event.target,
-            galleryId,
-            context: tutorial.capture(),
-            generation: scenarioGeneration,
-            newYorkViewed: false,
-            tokyoAfterNewYork: false,
-            currentIndex: null,
-            currentImage: null,
-            initialRatio: null,
-            zoomed: false,
-            naturalSize: false,
-            pendingNaturalAction: null,
-            aborter: new AbortController(),
-            resizeObserver: null
-        };
-        clearTutorialHighlight();
-        const session = activeSession;
-        queueMicrotask(() => {
-            if (destroyed || activeSession !== session) return;
-            const root = session.source.ownerDocument.querySelector('.amb-image-viewer');
-            if (!root) return;
-            root.classList.add('demo-image-example-viewer');
-            const updateCaptionOffset = () => {
-                const rootBounds = root.getBoundingClientRect();
-                const controls = [...root.querySelectorAll('.viewer-footer, .viewer-toolbar, .viewer-navbar, .viewer-title')];
-                const occupied = controls.filter(element => element.getClientRects().length)
-                    .map(element => rootBounds.bottom - element.getBoundingClientRect().top);
-                root.style.setProperty('--demo-image-controls-height', `${Math.max(0, ...occupied)}px`);
-            };
-            session.resizeObserver = new ResizeObserver(updateCaptionOffset);
-            session.resizeObserver.observe(root);
-            root.querySelectorAll('.viewer-footer, .viewer-toolbar, .viewer-navbar, .viewer-title')
-                .forEach(element => session.resizeObserver.observe(element));
-            updateCaptionOffset();
-            const trackNaturalAction = event => {
-                const control = event.target.closest?.('[data-viewer-action="one-to-one"]');
-                if (!control || !root.contains(control) || session.galleryId !== 'RETRO-001'
-                    || session.context?.stepId !== 'natural-size-retro' || session.currentIndex !== 0
-                    || (event.type === 'keydown' && event.key !== 'Enter')) return;
-                session.pendingNaturalAction = { event, image: session.currentImage, index: session.currentIndex };
-            };
-            root.addEventListener('click', trackNaturalAction, { capture: true, signal: session.aborter.signal });
-            root.addEventListener('keydown', trackNaturalAction, { capture: true, signal: session.aborter.signal });
-        });
-    };
-    const onViewerViewed = event => {
-        const session = activeSession;
-        if (!session || session.source !== event.target) return;
-        const index = event.detail?.index;
-        const image = event.detail?.image;
-        if (!Number.isInteger(index) || !image?.naturalWidth || !image?.naturalHeight) return;
-        session.currentIndex = index;
-        session.currentImage = image;
-        session.initialRatio = parseFloat(image.style.width) / image.naturalWidth;
-        session.pendingNaturalAction = null;
-        if (session.galleryId === 'CITY-001') {
-            if (index === 0) session.newYorkViewed = true;
-            if (index === 1 && session.newYorkViewed) session.tokyoAfterNewYork = true;
-        }
-    };
-    const onViewerZoomed = event => {
-        const session = activeSession;
-        if (!session || destroyed || session.source !== event.target || session.generation !== scenarioGeneration) return;
-        const { ratio, oldRatio, originalEvent } = event.detail || {};
-        if (!Number.isFinite(ratio) || !session.currentImage || !Number.isInteger(session.currentIndex)) return;
-        if (session.context?.stepId === 'zoom-seaside' && session.galleryId === 'SEA-001'
-            && originalEvent && Number.isFinite(session.initialRatio) && ratio > oldRatio
-            && ratio > session.initialRatio + 0.001) session.zoomed = true;
-        const pending = session.pendingNaturalAction;
-        if (session.context?.stepId === 'natural-size-retro' && session.galleryId === 'RETRO-001'
-            && pending?.event === originalEvent && pending.index === 0 && pending.image === session.currentImage
-            && Math.abs(ratio - 1) < 0.001
-            && Math.abs(parseFloat(session.currentImage.style.width) / session.currentImage.naturalWidth - 1) < 0.001) {
-            session.naturalSize = true;
-        }
-        session.pendingNaturalAction = null;
-    };
-    const onViewerHidden = event => {
-        const session = activeSession;
-        if (!session || session.source !== event.target) return;
-        activeSession = null;
-        session.aborter.abort();
-        session.resizeObserver?.disconnect();
-        tutorial.notify('viewer-closed', { galleryId: session.galleryId, tokyoAfterNewYork: session.tokyoAfterNewYork,
-            zoomed: session.zoomed, naturalSize: session.naturalSize }, session.context);
-        syncTutorialHighlight();
-    };
-    document.addEventListener('shown', onViewerShown, true);
-    document.addEventListener('viewed', onViewerViewed, true);
-    document.addEventListener('zoomed', onViewerZoomed, true);
-    document.addEventListener('hidden', onViewerHidden, true);
+            tutorial.notify('viewer-closed', { galleryId: session.rowId, tokyoAfterNewYork: session.tokyoAfterNewYork,
+                zoomed: session.zoomed, naturalSize: session.naturalSize }, session.context);
+            syncTutorialHighlight();
+        })
+    ];
 
     const updateHeader = (field, key) => {
         const title = app.querySelector(`#image-preview-viewer-table .tabulator-col[tabulator-field="${field}"] .tabulator-col-title`);
@@ -268,12 +201,7 @@ export default function imagePreviewViewer(app) {
             grid.table.off('renderComplete', syncTutorialHighlight);
             grid.table.off('scrollVertical', syncTutorialHighlight);
             grid.table.off('scrollHorizontal', syncTutorialHighlight);
-            document.removeEventListener('shown', onViewerShown, true);
-            document.removeEventListener('viewed', onViewerViewed, true);
-            document.removeEventListener('zoomed', onViewerZoomed, true);
-            document.removeEventListener('hidden', onViewerHidden, true);
-            activeSession?.aborter.abort();
-            activeSession?.resizeObserver?.disconnect();
+            subscriptions.forEach(unsubscribe => unsubscribe());
             activeSession = null;
             window.removeEventListener('amb-demo-language-change', onLanguageChange);
             commandGuideToolbar.destroy();
@@ -297,12 +225,9 @@ export default function imagePreviewViewer(app) {
 
     async function resetTutorialScenario() {
         const generation = ++scenarioGeneration;
-        const session = activeSession;
         activeSession = null;
-        session?.aborter.abort();
-        session?.resizeObserver?.disconnect();
         clearTutorialHighlight();
-        session?.source.ownerDocument.querySelector('.amb-image-viewer .viewer-button')?.click();
+        grid.closeImageViewer();
         try {
             await grid.setData(imageRows(currentLocale));
             if (destroyed || generation !== scenarioGeneration) return false;

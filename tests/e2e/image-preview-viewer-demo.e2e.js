@@ -95,6 +95,46 @@ test('supports close, reopen, restart and cleanup across examples', async ({ pag
     await expect(grid(page)).toHaveCount(0);
 });
 
+test('completes the tutorial only after the required loaded photos and user actions', async ({ page }) => {
+    await openExample(page);
+    await launch(page).click();
+    await expect(tutorial(page)).toHaveAttribute('data-resetting', 'false');
+    await image(page, 'CITY-001').dblclick();
+    await expect(status(page)).toContainText('New York');
+    await expect(viewer(page).locator('.viewer-canvas img')).toHaveJSProperty('complete', true);
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
+    await image(page, 'CITY-001').dblclick();
+    await expect(status(page)).toContainText('New York');
+    await expect(viewer(page).locator('.viewer-canvas img')).toHaveJSProperty('naturalWidth', 1916);
+    await page.keyboard.press('ArrowRight');
+    await expect(status(page)).toContainText('Tokyo');
+    await expect(viewer(page).locator('.viewer-canvas img')).toHaveJSProperty('complete', true);
+    await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'zoom-seaside');
+    await image(page, 'SEA-001').dblclick();
+    await expect(status(page)).toContainText('Cala Brandinchi');
+    await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'zoom-seaside');
+    await image(page, 'SEA-001').dblclick();
+    await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await viewer(page).locator('[data-viewer-action="zoom-in"]').click();
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'natural-size-retro');
+    await image(page, 'RETRO-001').dblclick();
+    await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await viewer(page).locator('[data-viewer-action="zoom-in"]').click();
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'natural-size-retro');
+    await image(page, 'RETRO-001').dblclick();
+    await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await viewer(page).locator('[data-viewer-action="one-to-one"]').click();
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'complete');
+});
+
 test('updates collection text and later viewer captions after a language change', async ({ page }) => {
     await openExample(page);
     const trigger = page.locator('#feature-example [data-action="demo-command-guide"]');
@@ -127,20 +167,19 @@ test('retains native zoom and mouse pan', async ({ page }) => {
     await openExample(page);
     await image(page, 'CITY-001').dblclick();
     await expect(viewer(page)).toBeVisible();
-    const ratio = () => page.evaluate(() => document.querySelector('.amb-image-viewer-source')?.viewer?.imageData?.ratio);
-    const initial = await ratio();
-    await viewer(page).locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
-    await expect.poll(ratio).toBeGreaterThan(initial);
-    await viewer(page).locator('.viewer-toolbar [data-viewer-action="one-to-one"]').click();
     const canvasImage = viewer(page).locator('.viewer-canvas img');
-    const before = await page.evaluate(() => document.querySelector('.amb-image-viewer-source').viewer.imageData.x);
+    await expect.poll(() => canvasImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const initial = await canvasImage.boundingBox();
+    await viewer(page).locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
+    await expect.poll(async () => (await canvasImage.boundingBox()).width).toBeGreaterThan(initial.width);
+    await viewer(page).locator('.viewer-toolbar [data-viewer-action="one-to-one"]').click();
     const box = await canvasImage.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2, { steps: 8 });
     await page.mouse.up();
-    const after = await page.evaluate(() => document.querySelector('.amb-image-viewer-source').viewer.imageData.x);
-    expect(after).not.toBeCloseTo(before, 0);
+    const after = await canvasImage.boundingBox();
+    expect(after.x).not.toBeCloseTo(box.x, 0);
     await page.keyboard.press('Escape');
 });
 
