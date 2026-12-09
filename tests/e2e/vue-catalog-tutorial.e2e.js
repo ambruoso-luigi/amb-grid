@@ -352,6 +352,15 @@ test.describe('Vue radio touch simulation', () => {
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - 65, y, id: 1 }, { x: x + 65, y, id: 2 }] });
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
         await expect(panel).toHaveAttribute('data-tutorial-step', 'pan');
+        for (let i = 0; i < 10; i++) await page.locator('.viewer-toolbar [data-viewer-action="zoom-in"]').click();
+        const image = page.locator('.viewer-canvas img');
+        const before = await image.boundingBox();
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 70, y: y + 40, id: 1 }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await expect(panel).toHaveAttribute('data-tutorial-step', 'fit');
+        const after = await image.boundingBox();
+        expect(Math.abs(after.x - before.x) + Math.abs(after.y - before.y)).toBeGreaterThan(0.5);
         await cdp.detach();
     });
 });

@@ -43,13 +43,16 @@ const steps = [
 ];
 
 type Grid = ReturnType<typeof import('amb-grid').AMB.table>;
-type ContextArgs = { images: ReadonlyArray<{ src: string }>; rowData: Readonly<Record<string, unknown>> };
+type ContextArgs = Parameters<NonNullable<NonNullable<Parameters<typeof import('amb-grid').AMB.formatters.image>[0]>['viewerContext']>>[0];
+type ViewerEvent = Parameters<Parameters<Grid['onImageViewer']>[1]>[0];
+type PhotoSession = { sessionId: number; rowId: string | number; field: string; opened: boolean; firstIndex: number | null };
 
 export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonElement, openGuide: () => void) {
   let grid: Grid | null = null;
   let state: TutorialState | null = null;
-  let activeSource: HTMLElement | null = null;
-  let currentIndex: number | null = null;
+  let photoSession: PhotoSession | null = null;
+  let contextSession: PhotoSession | null = null;
+  let subscriptions: Array<() => void> = [];
   let noteTicket: TutorialContext | null = null;
   let previousStep: string | null = null;
   let finished = false;
@@ -82,7 +85,7 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
     state = next;
     launcher.hidden = !next.hidden; launcher.setAttribute('aria-expanded', String(!next.hidden));
     launcher.toggleAttribute('data-demo-tutorial-finished', finished);
-    recovery.textContent = !next.hidden && !next.complete && ['photos', 'zoom', 'pan', 'fit'].includes(next.stepId ?? '') && !activeSource ? copy[locale()]['vue.reopen'] : '';
+    recovery.textContent = !next.hidden && !next.complete && ['photos', 'zoom', 'pan', 'fit'].includes(next.stepId ?? '') && !contextSession ? copy[locale()]['vue.reopen'] : '';
     const targetField = next.stepId === 'gallery' ? 'images' : next.stepId === 'notes' ? 'notes' : null;
     if (next.hidden || next.complete || next.destroyed) clearHighlight();
     else if (previousStep !== next.stepId || !highlighted && targetField) {
@@ -101,12 +104,14 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
   const bar = root.querySelector<HTMLElement>('.demo-action-tutorial__bar')!; bar.append(recovery);
   root.addEventListener('click', event => {
     const action = (event.target as Element).closest<HTMLElement>('[data-tutorial-action]')?.dataset.tutorialAction;
-    if (activeSource && (action === 'restart' || action === 'skip')) {
-      queueMicrotask(() => document.querySelector<HTMLElement>('.amb-image-viewer .viewer-button')?.click());
+    if (photoSession && (action === 'restart' || action === 'skip')) {
+      const sessionId = photoSession.sessionId;
+      queueMicrotask(() => {
+        if (alive && grid?.getImageViewerState()?.sessionId === sessionId) grid.closeImageViewer();
+      });
     }
   }, { signal: aborter.signal });
   launcher.addEventListener('click', () => { finished = false; controller.reopen(); }, { signal: aborter.signal });
-  const isSource = (target: EventTarget | null) => target === activeSource;
   const sizeContext = () => {
     const context = root.closest<HTMLElement>('.amb-image-viewer__context');
     if (!context) return;
@@ -127,41 +132,38 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
     const style = getComputedStyle(context);
     context.style.height = `${Math.ceil(height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth))}px`;
   };
-  document.addEventListener('shown', event => {
-    if (!isSource(event.target)) return;
-    currentIndex = null;
-    controller.notify('opened', true, controller.capture());
-    queueMicrotask(() => { if (activeSource === event.target) sizeContext(); });
-  }, { capture: true, signal: aborter.signal });
-  document.addEventListener('viewed', event => {
-    if (!isSource(event.target)) return;
-    const index = (event as CustomEvent).detail?.index;
-    if (!Number.isInteger(index)) return;
-    if (currentIndex !== null && currentIndex !== index) controller.notify('changed', true, controller.capture());
-    currentIndex = index;
-  }, { capture: true, signal: aborter.signal });
-  document.addEventListener('zoomed', event => {
-    if (!isSource(event.target)) return;
-    const detail = (event as CustomEvent).detail;
-    if (detail?.originalEvent && detail.ratio > detail.oldRatio) controller.notify('zoomed', true, controller.capture());
-  }, { capture: true, signal: aborter.signal });
-  document.addEventListener('move', event => {
-    if (!isSource(event.target)) return;
-    const detail = (event as CustomEvent).detail;
-    if (!detail?.originalEvent || !['pointermove', 'mousemove', 'touchmove'].includes(detail.originalEvent.type)) return;
-    const ticket = controller.capture(); if (ticket?.stepId !== 'pan') return;
-    const image = document.querySelector<HTMLElement>('.amb-image-viewer .viewer-canvas img'); if (!image) return;
-    const before = image.getBoundingClientRect(); const source = activeSource;
-    queueMicrotask(() => {
-      if (!alive || source !== activeSource || !image.isConnected) return;
-      const after = image.getBoundingClientRect();
-      if (Math.abs(after.left - before.left) > .5 || Math.abs(after.top - before.top) > .5) controller.notify('moved', true, ticket);
-    });
-  }, { capture: true, signal: aborter.signal });
-  document.addEventListener('hidden', event => {
-    if (!isSource(event.target)) return;
-    controller.notify('closed', true, controller.capture());
-  }, { capture: true, signal: aborter.signal });
+  const matches = (event: ViewerEvent) => alive && photoSession?.opened
+    && event.sessionId === photoSession.sessionId && event.rowId === photoSession.rowId
+    && event.field === photoSession.field;
+  const subscribeViewer = (table: Grid) => [
+    table.onImageViewer('opened', event => {
+      if (!alive || !photoSession || contextSession !== photoSession || event.sessionId !== photoSession.sessionId
+          || event.rowId !== photoSession.rowId || event.field !== photoSession.field || !event.hasContext) return;
+      const session = photoSession;
+      session.opened = true;
+      controller.notify('opened', true, controller.capture());
+      queueMicrotask(() => { if (alive && contextSession === session) sizeContext(); });
+    }),
+    table.onImageViewer('imageLoaded', event => {
+      if (event.type !== 'imageLoaded' || !matches(event) || event.loadState !== 'loaded' || !photoSession) return;
+      if (photoSession.firstIndex !== null && photoSession.firstIndex !== event.index) controller.notify('changed', true, controller.capture());
+      if (photoSession.firstIndex === null) photoSession.firstIndex = event.index;
+    }),
+    table.onImageViewer('zoomed', event => {
+      if (event.type === 'zoomed' && matches(event) && event.loadState === 'loaded'
+          && event.origin === 'user' && event.ratio > event.previousRatio) controller.notify('zoomed', true, controller.capture());
+    }),
+    table.onImageViewer('panned', event => {
+      if (event.type === 'panned' && matches(event) && event.loadState === 'loaded' && event.origin === 'user'
+          && (Math.abs(event.deltaX) > 0.5 || Math.abs(event.deltaY) > 0.5)) controller.notify('moved', true, controller.capture());
+    }),
+    table.onImageViewer('closed', event => {
+      if (!matches(event)) return;
+      photoSession = null;
+      controller.notify('closed', true, controller.capture());
+      controller.refresh();
+    }),
+  ];
   const onEditing = (value: unknown) => {
     const cell = value as { getField: () => string; getRow: () => { getData: () => { id: number } } };
     if (cell.getField() === 'notes' && cell.getRow().getData().id === TUTORIAL_ITEM_ID && controller.capture()?.stepId === 'notes') noteTicket = controller.capture();
@@ -179,19 +181,23 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
     element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
   };
   return {
-    bind(next: Grid) { grid = next; grid.on('tableBuilt', onBuilt); grid.on('renderComplete', onRendered); grid.on('cellEditing', onEditing); grid.on('cellEditCancelled', onCancelled); },
-    viewerContext({ images, rowData }: ContextArgs) {
-      if (!state || state.hidden || state.complete || rowData.id !== TUTORIAL_ITEM_ID || !['gallery', 'photos', 'zoom', 'pan', 'fit'].includes(state.stepId ?? '')) return null;
-      const source = [...document.querySelectorAll<HTMLElement>('.amb-image-viewer-source')].find(element => {
-        const actual = [...element.querySelectorAll<HTMLImageElement>('img')].map(img => img.dataset.original);
-        return actual.length === images.length && images.every((image, index) => image.src === actual[index]);
-      });
-      if (!source) return null;
-      activeSource = source; clearHighlight();
-      resizeContext = sizeContext; window.addEventListener('resize', resizeContext);
+    bind(next: Grid) { grid = next; subscriptions = subscribeViewer(next); grid.on('tableBuilt', onBuilt); grid.on('renderComplete', onRendered); grid.on('cellEditing', onEditing); grid.on('cellEditCancelled', onCancelled); },
+    viewerContext({ images, rowData, sessionId, rowId, field }: ContextArgs) {
+      if (!state || state.hidden || state.complete || rowId !== TUTORIAL_ITEM_ID || rowData.id !== TUTORIAL_ITEM_ID
+          || field !== 'images' || !images.length || !['gallery', 'photos', 'zoom', 'pan', 'fit'].includes(state.stepId ?? '')) return null;
+      const session: PhotoSession = { sessionId, rowId, field, opened: false, firstIndex: null };
+      photoSession = session; contextSession = session; clearHighlight();
+      const resize = () => sizeContext(); resizeContext = resize; window.addEventListener('resize', resize);
       const element = document.createElement('div'); element.className = 'vue-tutorial-viewer'; element.append(root);
-      return { element, cleanup() { if (resizeContext) window.removeEventListener('resize', resizeContext); resizeContext = null; if (alive) panelHome.append(root); if (activeSource === source) { activeSource = null; currentIndex = null; controller.refresh(); } } };
+      return { element, cleanup() {
+        window.removeEventListener('resize', resize);
+        if (contextSession !== session) return;
+        contextSession = null; resizeContext = null;
+        if (alive) panelHome.append(root);
+        if (!session.opened && photoSession === session) photoSession = null;
+        if (alive) controller.refresh();
+      } };
     },
-    destroy() { alive = false; if (resizeContext) window.removeEventListener('resize', resizeContext); resizeContext = null; clearHighlight(); aborter.abort(); if (grid) { grid.off('tableBuilt', onBuilt); grid.off('renderComplete', onRendered); grid.off('cellEditing', onEditing); grid.off('cellEditCancelled', onCancelled); } controller.destroy(); },
+    destroy() { alive = false; if (resizeContext) window.removeEventListener('resize', resizeContext); resizeContext = null; clearHighlight(); aborter.abort(); subscriptions.forEach(unsubscribe => unsubscribe()); subscriptions = []; photoSession = null; contextSession = null; if (grid) { grid.off('tableBuilt', onBuilt); grid.off('renderComplete', onRendered); grid.off('cellEditing', onEditing); grid.off('cellEditCancelled', onCancelled); } controller.destroy(); },
   };
 }
