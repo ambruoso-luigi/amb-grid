@@ -631,10 +631,12 @@ silently falling back. This setting translates AMB Grid messages only: the
 application supplies and localizes image `alt` and `caption` values.
 
 The optional `viewerContext` callback is invoked once per opening with
-read-only normalized `images` and `rowData`, plus `sessionId`, `rowId` and `field`.
+normalized `images`, `rowData`, plus `sessionId`, `rowId` and `field`. Treat
+`images` and `rowData` as read-only application data; `rowData` is not frozen by
+the viewer.
 The session identifier matches viewer state and events. Return an application-owned HTML
 element and, optionally, a cleanup callback, or return `null` for the ordinary
-viewer. AMB Grid places the element in the viewer and calls cleanup once when
+viewer. AMB Grid places the element in the contextual panel and calls cleanup once when
 the session ends; the application owns its content and cleanup. If initialization
 fails, AMB Grid logs the error and opens the ordinary viewer. The option is ignored
 when the viewer is disabled, and can be used with either locale.
@@ -642,7 +644,6 @@ when the viewer is disabled, and can be used with either locale.
 ```js
 AMB.formatters.image({
     locale: 'en',
-    viewerClass: 'catalog-viewer',
     viewerContext: ({ images, rowData, sessionId, rowId, field }) => {
         const element = document.createElement('div');
         element.className = 'catalog-caption';
@@ -661,11 +662,15 @@ option exposes `--amb-image-viewer-controls-height` on its viewer root: the
 measured vertical space from the bottom to the top of the visible lower controls,
 including toolbar, title and thumbnails, in CSS pixels. It updates as those
 controls or the viewport change. Application captions are excluded from the
-measurement when placed outside those controls, for example:
+measurement. For example, customize the viewer's status caption:
+
+```js
+AMB.formatters.image({ viewerClass: 'catalog-viewer' });
+```
 
 ```css
-.catalog-viewer .catalog-caption {
-    position: fixed;
+.catalog-viewer .amb-image-viewer-status {
+    top: auto;
     bottom: calc(var(--amb-image-viewer-controls-height) + 8px);
 }
 ```

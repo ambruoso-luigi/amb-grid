@@ -48,7 +48,7 @@ import { renderImage } from './image-renderer.js';
 
 /**
  * @callback ImageViewerContext
- * @param {{images: ReadonlyArray&lt;ImageItem>, rowData: Readonly&lt;Record&lt;string, unknown>>, sessionId: number, rowId: string|number, field: string}} context - Normalized images, read-only row data, and session and cell identifiers.
+ * @param {{images: ReadonlyArray&lt;ImageItem>, rowData: Readonly&lt;Record&lt;string, unknown>>, sessionId: number, rowId: string|number, field: string}} context - Normalized images, row data to be treated as read-only by the application (not frozen at runtime), and session and cell identifiers.
  * @returns {ImageViewerContextResult|null} Content for this opening, or null for the ordinary viewer.
  */
 
@@ -61,8 +61,8 @@ import { renderImage } from './image-renderer.js';
  * @property {boolean} [viewer=true] - Enable opening a single image or gallery from its cell.
  * @property {'doubleClick'|'singleClick'} [openOn='doubleClick'] - Open the viewer from a double click/tap on the cell, or immediately from a single click/tap. Enter and Space work in either mode.
  * @property {'it'|'en'} [locale='it'] - Language for library image messages; unsupported values throw TypeError. Application alt text and captions are unchanged. Create a new formatter and update the column to change it.
- * @property {ImageViewerContext} [viewerContext] - Optional application content created once per viewer opening; the application owns its content and cleanup. Ignored when viewer is false. Return null to use the ordinary viewer; initialization errors are logged and use the ordinary viewer.
- * @property {string} [viewerClass] - Space-separated ASCII CSS class names, each starting with a letter, underscore or a hyphen followed by either; remaining characters may be letters, digits, underscores or hyphens. Applied only to this session's viewer.
+ * @property {ImageViewerContext} [viewerContext] - Optional application content placed in the contextual panel once per viewer opening; the application owns its content and cleanup. Ignored when viewer is false. Return null to use the ordinary viewer; initialization errors are logged and use the ordinary viewer.
+ * @property {string} [viewerClass] - Space-separated ASCII CSS class names, each starting with a letter, underscore or a hyphen followed by either; remaining characters may be letters, digits, underscores or hyphens. Applied to the session viewer container; enables the --amb-image-viewer-controls-height CSS variable. The documented AMB classes are public customization hooks.
  */
 
 const normalizeImageOptions = options => {

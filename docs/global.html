@@ -68596,7 +68596,7 @@ means the callback, row or operation is unavailable.
                 </td>
             
 
-            <td class="description last">Optional application content created once per viewer opening; the application owns its content and cleanup. Ignored when viewer is false. Return null to use the ordinary viewer; initialization errors are logged and use the ordinary viewer.</td>
+            <td class="description last">Optional application content placed in the contextual panel once per viewer opening; the application owns its content and cleanup. Ignored when viewer is false. Return null to use the ordinary viewer; initialization errors are logged and use the ordinary viewer.</td>
         </tr>
 
     
@@ -68631,7 +68631,7 @@ means the callback, row or operation is unavailable.
                 </td>
             
 
-            <td class="description last">Space-separated ASCII CSS class names, each starting with a letter, underscore or a hyphen followed by either; remaining characters may be letters, digits, underscores or hyphens. Applied only to this session's viewer.</td>
+            <td class="description last">Space-separated ASCII CSS class names, each starting with a letter, underscore or a hyphen followed by either; remaining characters may be letters, digits, underscores or hyphens. Applied to the session viewer container; enables the --amb-image-viewer-controls-height CSS variable. The documented AMB classes are public customization hooks.</td>
         </tr>
 
     
@@ -70380,7 +70380,7 @@ means the callback, row or operation is unavailable.
 
             
 
-            <td class="description last">Normalized images, read-only row data, and session and cell identifiers.</td>
+            <td class="description last">Normalized images, row data to be treated as read-only by the application (not frozen at runtime), and session and cell identifiers.</td>
         </tr>
 
     

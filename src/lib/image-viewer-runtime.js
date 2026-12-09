@@ -135,7 +135,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
                 && result.zoomRatio === (operation.observedRatio ?? state.zoomRatio)) {
                 details.events?.emit('action', { ...result, action: 'actualSize', origin: 'api',
                     previousRatio: state.zoomRatio, ratio: result.zoomRatio, changed,
-                    reachedActualSize: result.zoomRatio === 1 });
+                    reachedActualSize: result.zoomRatio === 1 }, actualSizeValidity(candidate, result));
             }
             return changed;
         },
@@ -227,6 +227,21 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         if (!values.every(Number.isFinite)) return null;
         return { ratio: current.ratio, x: current.x, y: current.y,
             initial: { ratio: initial.ratio, x: initial.x, y: initial.y } };
+    };
+    const actualSizeValidity = (candidate, state) => {
+        const geometry = () => {
+            const current = session.viewer?.imageData;
+            const initial = session.viewer?.initialImageData;
+            return [current?.ratio, current?.x, current?.y, initial?.ratio, initial?.x, initial?.y];
+        };
+        const after = geometry();
+        const epoch = geometryEpoch;
+        return () => {
+            const current = session.getState();
+            return activeByDocument.get(doc) === session && selection === candidate
+                && current?.index === state.index && current.zoomRatio === state.zoomRatio
+                && geometryEpoch === epoch && geometry().every((value, index) => Object.is(value, after[index]));
+        };
     };
     const finishReset = action => {
         geometryEpoch++;
@@ -511,7 +526,7 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
                 || state.zoomRatio !== (action.observedRatio ?? action.state.zoomRatio)) return;
             details.events?.emit('action', { ...state, action: 'actualSize', origin: action.origin,
                 previousRatio: action.state.zoomRatio, ratio: state.zoomRatio,
-                changed: state.zoomRatio !== action.state.zoomRatio, reachedActualSize: state.zoomRatio === 1 });
+                changed: state.zoomRatio !== action.state.zoomRatio, reachedActualSize: state.zoomRatio === 1 }, actualSizeValidity(action.candidate, state));
         };
         root.addEventListener('click', beginActualSize, { capture: true, signal: aborter.signal });
         root.addEventListener('click', finishActualSize, { signal: aborter.signal });

@@ -283,6 +283,37 @@ test('natural size action is suppressed when a zoom listener changes the session
     expect(await page.evaluate(() => window.__img04.b.isImageViewerOpen())).toBe(true);
 });
 
+test('queued natural size actions are suppressed after subsequent changes', async ({ page }) => {
+    await install(page);
+    for (const activation of ['api', 'control']) {
+        for (const mutation of ['navigate', 'close', 'zoom']) {
+            await page.evaluate(() => window.__img04.a.openImageViewer(2, 'images'));
+            await expect.poll(() => page.evaluate(() => window.__img04.a.getImageViewerState()?.loadState)).toBe('loaded');
+            const actions = await page.evaluate(({ activation, mutation }) => {
+                const grid = window.__img04.a;
+                const actions = [];
+                const offAction = grid.onImageViewer('action', event => actions.push(event));
+                const offFirst = grid.onImageViewer('zoomed', () => {
+                    offFirst();
+                    if (activation === 'api') grid.imageViewerActualSize();
+                    else document.querySelector('[data-viewer-action="one-to-one"]').click();
+                });
+                const offSecond = grid.onImageViewer('zoomed', () => {
+                    offSecond();
+                    if (mutation === 'navigate') grid.imageViewerGoTo(1);
+                    else if (mutation === 'close') grid.closeImageViewer();
+                    else grid.imageViewerZoomTo(0.75);
+                });
+                grid.imageViewerZoomTo(0.5);
+                offAction();
+                grid.closeImageViewer();
+                return actions;
+            }, { activation, mutation });
+            expect(actions, activation + ': ' + mutation).toEqual([]);
+        }
+    }
+});
+
 test('public zoom commands report effective ratios and isolate sessions', async ({ page }) => {
     await install(page);
     expect(await page.evaluate(() => window.__img04.a.imageViewerZoomIn())).toBe(false);
