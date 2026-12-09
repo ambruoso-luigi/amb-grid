@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, defineComponent, h, onBeforeUnmount, ref } from 'vue';
 import { demoIcon } from '../../../../src/demo/demo-icons.js';
 
@@ -67,7 +67,7 @@ const images = [
   viewer: true,
   viewerContext: ({ rowData }) => {
     const element = document.createElement('div');
-    element.textContent = `${rowData.name} — ${rowData.period}`;
+    element.textContent = rowData.name + ' — ' + rowData.period;
     return { element };
   },
 });`,
