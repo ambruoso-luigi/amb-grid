@@ -6,11 +6,14 @@ import {
   OnDestroy,
   ViewChild,
   ViewEncapsulation,
+  effect,
   inject,
   input,
   signal,
+  untracked,
 } from '@angular/core';
 import { PORTFOLIO_TECHNICAL_GUIDE, PORTFOLIO_TOOLBAR_COPY } from './portfolio-technical-guide.content';
+import { PORTFOLIO_MESSAGES, PORTFOLIO_NUMBERS, portfolioSubtitle, type PortfolioLanguage } from './portfolio-i18n';
 import { AMB } from 'amb-grid';
 import type { Subscription } from 'rxjs';
 import { INSTRUMENT_CATALOG } from './instrument-catalog';
@@ -69,21 +72,17 @@ function initialRows(): HoldingsRow[] {
   });
 }
 
-// The installed TypeScript Intl declarations still type useGrouping as boolean.
-const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' as unknown as boolean });
-const quantity = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 8 });
-const percent = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero' });
-
 function displayedAtTwoDecimals(value: number): number {
   return Math.abs(value) < 0.005 ? 0 : value;
 }
 
-function formatEuro(value: number): string {
-  return euro.format(displayedAtTwoDecimals(value));
+function formatEuro(value: number, language: PortfolioLanguage, signed = false): string {
+  const formats = PORTFOLIO_NUMBERS[language];
+  return (signed ? formats.signedMoney : formats.money).format(displayedAtTwoDecimals(value));
 }
 
-function formatPercent(value: number): string {
-  return `${percent.format(displayedAtTwoDecimals(value))}%`;
+function formatPercent(value: number, language: PortfolioLanguage): string {
+  return `${PORTFOLIO_NUMBERS[language].percent.format(displayedAtTwoDecimals(value))}%`;
 }
 
 function movementClass(value: number | null): string {
@@ -91,7 +90,7 @@ function movementClass(value: number | null): string {
   return displayed === 0 ? 'is-neutral' : displayed > 0 ? 'is-positive' : 'is-negative';
 }
 
-function paintProfitLoss(content: HTMLElement, derived: ReturnType<typeof calculatePosition>): void {
+function paintProfitLoss(content: HTMLElement, derived: ReturnType<typeof calculatePosition>, language: PortfolioLanguage): void {
   if (!content.classList.contains('portfolio-grid__profit-loss')) {
     content.className = 'portfolio-grid__profit-loss';
     const amount = document.createElement('span');
@@ -112,18 +111,19 @@ function paintProfitLoss(content: HTMLElement, derived: ReturnType<typeof calcul
   const pill = content.querySelector<HTMLElement>('.portfolio-grid__daily-change')!;
   const icon = pill.querySelector<SVGPathElement>('path')!;
   const percentage = pill.querySelector<HTMLElement>('.portfolio-grid__daily-change-value')!;
-  amount.textContent = `${displayedAtTwoDecimals(derived.profitLoss) > 0 ? '+' : ''}${formatEuro(derived.profitLoss)}`;
+  amount.textContent = formatEuro(derived.profitLoss, language, true);
+  amount.setAttribute('aria-label', `${PORTFOLIO_MESSAGES[language].profit}: ${amount.textContent}`);
   const change = derived.changePercent;
   const direction = movementClass(change);
   pill.className = `portfolio-grid__daily-change ${direction}`;
-  percentage.textContent = change === null ? '—' : formatPercent(change);
-  pill.setAttribute('aria-label', `Variazione giornaliera ${change === null ? 'non disponibile' : formatPercent(change)}`);
+  percentage.textContent = change === null ? '—' : formatPercent(change, language);
+  pill.setAttribute('aria-label', `${PORTFOLIO_MESSAGES[language].daily} ${change === null ? PORTFOLIO_MESSAGES[language].unavailable : formatPercent(change, language)}`);
   icon.setAttribute('d', direction === 'is-positive'
     ? 'M2 11 6 7 9 9 14 4 M10 4h4v4'
     : direction === 'is-negative' ? 'M2 5 6 9 9 7 14 12 M10 12h4V8' : '');
 }
 
-function profitSummary(cell: { getValue(): ReturnType<typeof calculatePortfolioTotals> }): HTMLElement {
+function profitSummary(cell: { getValue(): ReturnType<typeof calculatePortfolioTotals> }, language: PortfolioLanguage): HTMLElement {
   const totals = cell.getValue();
   const summary = document.createElement('span');
   summary.className = `amb-calc-content portfolio-grid__top-summary portfolio-grid__top-summary--profit ${
@@ -134,20 +134,20 @@ function profitSummary(cell: { getValue(): ReturnType<typeof calculatePortfolioT
   label.textContent = 'TOTAL P/L';
   const amount = document.createElement('span');
   amount.className = 'amb-calc-value';
-  amount.textContent = `${displayedAtTwoDecimals(totals.profitLoss) > 0 ? '+' : ''}${formatEuro(totals.profitLoss)}`;
+  amount.textContent = formatEuro(totals.profitLoss, language, true);
   const result = document.createElement('span');
   result.className = 'portfolio-grid__top-return';
-  result.textContent = formatPercent(totals.returnPercent);
+  result.textContent = formatPercent(totals.returnPercent, language);
   summary.append(label, amount, result);
   return summary;
 }
 
-function instrumentCell(row: HoldingsRow): HTMLElement {
+function instrumentCell(row: HoldingsRow, language: PortfolioLanguage): HTMLElement {
   const wrapper = document.createElement('span');
   wrapper.className = 'portfolio-grid__instrument';
   if (!row.instrumentId) {
     wrapper.classList.add('is-empty');
-    wrapper.textContent = 'Select an instrument';
+    wrapper.textContent = PORTFOLIO_MESSAGES[language].select;
     return wrapper;
   }
 
@@ -192,7 +192,7 @@ function instrumentCell(row: HoldingsRow): HTMLElement {
     separator.textContent = '·';
     const detail = document.createElement('span');
     detail.className = 'portfolio-grid__instrument-subtitle';
-    detail.textContent = subtitle;
+    detail.textContent = portfolioSubtitle(subtitle, language);
     meta.append(separator, detail);
   }
   text.append(name, meta);
@@ -230,6 +230,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
   private handleTableBuilt: (() => void) | null = null;
   private feedSubscription: Subscription | null = null;
   private activeLookupKey: string | null = null;
+  private duplicateName: string | null = null;
   private readonly pendingIdentityFormats = new Set<string>();
   private filterInstalled = false;
   private readonly matchesFilters = (data: object): boolean => {
@@ -243,6 +244,17 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     if (document.hidden) this.stopFeed();
     else this.startFeed();
   };
+  constructor() {
+    effect(() => {
+      const language = this.language();
+      untracked(() => {
+        if (this.duplicateName) this.lookupError.set(PORTFOLIO_MESSAGES[language].duplicate(this.duplicateName));
+        if (!this.grid || !this.gridReady) return;
+        this.refreshVisibleRows(false);
+        this.grid.recalc();
+      });
+    });
+  }
 
   private quoteFor(row: HoldingsRow) {
     return this.feed.quoteFor(row.instrumentId);
@@ -270,15 +282,22 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     this.visibleCount.set(this.grid.getDataCount('active'));
   }
 
-  private refreshVisibleRows(): void {
+  private refreshVisibleRows(reformatPending = true): void {
     if (!this.grid) return;
     for (const row of this.grid.getData('active') as HoldingsRow[]) {
       const key = positionKey(row);
-      if (this.pendingIdentityFormats.has(key)) {
+      if (reformatPending && this.pendingIdentityFormats.has(key)) {
         this.grid.reformatRow(key);
         this.pendingIdentityFormats.delete(key);
       }
       this.refreshLiveCells(row);
+      const quantityCell = this.grid.getCellElement(key, 'quantity');
+      const quantityText = quantityCell && quantityCell.querySelector<HTMLElement>('[data-portfolio-quantity]');
+      if (quantityText) quantityText.textContent = PORTFOLIO_NUMBERS[this.language()].quantity.format(row.quantity);
+      const instrument = this.grid.getCellElement(key, 'instrument');
+      const subtitle = instrument && instrument.querySelector<HTMLElement>('.portfolio-grid__instrument-subtitle');
+      const original = instrumentsById.get(row.instrumentId)?.subtitle;
+      if (subtitle && original) subtitle.textContent = portfolioSubtitle(original, this.language());
     }
   }
 
@@ -323,15 +342,15 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
       return;
     }
     if (field === 'price') {
-      content.textContent = formatEuro(this.quoteFor(row).price);
+      content.textContent = formatEuro(this.quoteFor(row).price, this.language());
       return;
     }
     const derived = this.derivedFor(row);
     if (field === 'value') {
-      content.textContent = formatEuro(derived.value);
+      content.textContent = formatEuro(derived.value, this.language());
       return;
     }
-    paintProfitLoss(content, derived);
+    paintProfitLoss(content, derived, this.language());
   }
 
   private paintTimeline(content: HTMLElement, row: HoldingsRow): void {
@@ -352,7 +371,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     const base = low - spread * 0.15;
     const scale = spread * 1.3;
     svg.setAttribute('class', 'portfolio-grid__timeline');
-    svg.setAttribute('aria-label', `${row.ticker}: andamento simulato degli ultimi ${history.length} campioni`);
+    svg.setAttribute('aria-label', PORTFOLIO_MESSAGES[this.language()].trend(row.ticker, history.length));
     while (svg.children.length < history.length) svg.append(document.createElementNS(namespace, 'rect'));
     while (svg.children.length > history.length) svg.lastElementChild?.remove();
     history.forEach((price, index) => {
@@ -384,13 +403,17 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const instrumentDialog = {
       open: async (options: object) => {
-        const record = await this.lookupDialog.open(options) as { id: string; name: string } | null;
+        const messages = PORTFOLIO_MESSAGES[this.language()];
+        const record = await this.lookupDialog.open({ ...options, title: messages.select, searchPlaceholder: messages.search,
+          noResultsText: messages.none, selectText: messages.choose, cancelText: messages.cancel }) as { id: string; name: string } | null;
         const key = this.activeLookupKey;
         if (!record || !key || !this.grid) return null;
         if (isDuplicateInstrument(this.grid.getData() as HoldingsRow[], record.id, key)) {
-          this.lookupError.set(`${record.name} is already in the portfolio. Choose another instrument.`);
+          this.duplicateName = record.name;
+          this.lookupError.set(PORTFOLIO_MESSAGES[this.language()].duplicate(record.name));
           return null;
         }
+        this.duplicateName = null;
         this.lookupError.set('');
         return record;
       },
@@ -423,18 +446,26 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
         { field: 'type', from: 'category', title: 'Type', visibleInGrid: true, visibleInLookup: true, searchable: true, required: true },
       ],
     });
-    const instrumentColumn = multifield.masterColumn({
+    const makeInstrumentColumn = (language: PortfolioLanguage) => multifield.masterColumn({
       minWidth: 275, widthGrow: 2.4,
       dialog: instrumentDialog,
-      formatter: (cell: { getRow(): { getData(): HoldingsRow } }) => instrumentCell(cell.getRow().getData()),
+      formatter: (cell: { getRow(): { getData(): HoldingsRow } }) => instrumentCell(cell.getRow().getData(), this.language()),
+      validator: {
+        message: PORTFOLIO_MESSAGES[language].invalid,
+        validate: (value: unknown, rowData: object) => ({
+          isValid: multifield.validateMasterValue(value, rowData), message: PORTFOLIO_MESSAGES[this.language()].invalid,
+        }),
+      },
       editorOptions: {
-        buttonText: 'Apri ricerca strumenti',
-        dialogTitle: 'Select a portfolio instrument',
-        searchPlaceholder: 'Search name, ticker, category or ISIN...',
+        buttonText: PORTFOLIO_MESSAGES[language].open,
+        dialogTitle: PORTFOLIO_MESSAGES[language].select,
+        searchPlaceholder: PORTFOLIO_MESSAGES[language].search,
+        invalidMessage: PORTFOLIO_MESSAGES[language].invalid,
         autoComplete: true,
         showDescription: false,
         search: { fields: ['ticker', 'name', 'category', 'isin'] },
-        dialogOptions: { destroyOnClose: true, pagination: { enabled: false } },
+        dialogOptions: { destroyOnClose: true, pagination: { enabled: false }, noResultsText: PORTFOLIO_MESSAGES[language].none,
+          selectText: PORTFOLIO_MESSAGES[language].choose, cancelText: PORTFOLIO_MESSAGES[language].cancel },
         applyRecord: (cell, _patch, record) => {
           if (!this.grid) return null;
           const instrument = record as Instrument;
@@ -444,9 +475,11 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
             this.grid.getData() as HoldingsRow[], key, instrument, this.feed.quoteFor(instrument.id).price,
           );
           if (!selection) {
-            this.lookupError.set(`${instrument.name} is already in the portfolio. Choose another instrument.`);
+            this.duplicateName = instrument.name;
+            this.lookupError.set(PORTFOLIO_MESSAGES[this.language()].duplicate(instrument.name));
             return null;
           }
+          this.duplicateName = null;
           this.lookupError.set('');
           queueMicrotask(() => {
             if (!this.grid) return;
@@ -465,6 +498,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
         },
       },
     });
+    const instrumentColumn = makeInstrumentColumn(this.language());
     const initialHoldings = initialRows();
     const allHoldings = () => (this.grid?.getData() as HoldingsRow[] | undefined) ?? initialHoldings;
     const portfolioTotals = () => calculatePortfolioTotals(allHoldings(), (id) => this.feed.quoteFor(id));
@@ -502,7 +536,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
           editor: (cell: EditedCell, onRendered: (callback: () => void) => void, success: (value: number) => void, cancel: () => void) => {
             const isCrypto = cell.getRow().getData().type === 'Crypto';
             const quantityEditor = isCrypto
-              ? AMB.editors.decimal({ decimalDigits: 8, integerDigits: 10, allowEmpty: false, min: Number.MIN_VALUE })
+              ? AMB.editors.decimal({ decimalDigits: 8, integerDigits: 10, allowEmpty: false, min: Number.MIN_VALUE,
+                decimalSeparator: this.language() === 'it' ? ',' : '.' })
               : AMB.editors.integer({ maxLength: 10, allowEmpty: false, min: 1, max: 9999999999 });
             const input = quantityEditor(cell, onRendered, (value: unknown) => {
               if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0 ||
@@ -521,23 +556,28 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
           },
           required: true,
           validation: { number: true },
-          validator: AMB.validators.custom('Enter a positive quantity; whole units are required except for Crypto.', (value: unknown, rowData: HoldingsRow) => {
-            return typeof value === 'number' && Number.isFinite(value) && value > 0
-              && (rowData.type === 'Crypto' || Number.isInteger(value));
+          validator: AMB.validators.custom(PORTFOLIO_MESSAGES[this.language()].quantity, (value: unknown, rowData: HoldingsRow) => {
+            return { isValid: typeof value === 'number' && Number.isFinite(value) && value > 0
+              && (rowData.type === 'Crypto' || Number.isInteger(value)), message: PORTFOLIO_MESSAGES[this.language()].quantity };
           }),
-          formatter: (cell: { getValue(): number }) => quantity.format(cell.getValue()),
+          formatter: (cell: { getValue(): number }) => {
+            const value = document.createElement('span');
+            value.dataset['portfolioQuantity'] = '';
+            value.textContent = PORTFOLIO_NUMBERS[this.language()].quantity.format(cell.getValue());
+            return value;
+          },
           cssClass: 'portfolio-grid__editable',
         },
         { title: 'Value', field: 'value', minWidth: 132, widthGrow: 1.1, hozAlign: 'right', headerHozAlign: 'right', headerSort: false,
           topCalc: () => portfolioTotals().value,
           topCalcFormatter: AMB.formatters.calculation({
             label: 'TOTAL VALUE', className: 'portfolio-grid__top-summary portfolio-grid__top-summary--value',
-            formatValue: (value: number) => formatEuro(value),
+            formatValue: (value: number) => formatEuro(value, this.language()),
           }),
           formatter: (cell: { getRow(): { getData(): HoldingsRow } }) => this.liveCell(cell.getRow().getData(), 'value') },
         { title: 'Daily Change · P/L', field: 'profitLoss', minWidth: 210, widthGrow: 1.6, hozAlign: 'right', headerHozAlign: 'right', headerSort: false,
           topCalc: () => portfolioTotals(),
-          topCalcFormatter: profitSummary,
+          topCalcFormatter: (cell: { getValue(): ReturnType<typeof calculatePortfolioTotals> }) => profitSummary(cell, this.language()),
           formatter: (cell: { getRow(): { getData(): HoldingsRow } }) => this.liveCell(cell.getRow().getData(), 'profitLoss') },
       ],
     });
@@ -546,6 +586,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     this.handleTableBuilt = () => {
       if (this.grid !== grid) return;
       this.gridReady = true;
+      this.refreshVisibleRows();
+      this.grid.recalc();
       this.startFeed();
     };
     grid.on('tableBuilt', this.handleTableBuilt);

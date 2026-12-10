@@ -39,6 +39,7 @@ const expectAlignedNames = async page => {
 };
 
 const openPortfolio = async page => {
+    await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'it'));
     const response = await page.goto('/angular/');
     expect(response?.ok()).toBe(true);
     await expect(portfolio(page).getByRole('heading', { name: 'Portfolio Holdings' })).toBeVisible();
