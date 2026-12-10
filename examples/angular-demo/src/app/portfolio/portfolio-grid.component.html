@@ -1,62 +1,100 @@
 <section class="portfolio-grid" aria-labelledby="portfolio-holdings-title">
   <div class="portfolio-grid__heading">
-    <div>
-      <p class="portfolio-grid__eyebrow">Portfolio / Holdings</p>
-      <h2 id="portfolio-holdings-title">Portfolio Holdings</h2>
-      <p>14 posizioni multiasset fisse con quotazioni simulate. Modifica Instrument o Quantity per aggiornare valori e totali.</p>
+    <h2 id="portfolio-holdings-title">Portfolio Holdings</h2>
+    <div class="portfolio-grid__commands">
+      <button class="portfolio-guide__trigger" type="button" aria-controls="angular-portfolio-technical-guide" [attr.aria-expanded]="guideOpen()" (click)="guideOpen.set(!guideOpen())">
+        <span class="portfolio-guide__trigger-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span>
+        <span class="portfolio-guide__trigger-title">{{ guideContent[language()].trigger }}</span>
+        <span class="portfolio-guide__chevron" [class.is-open]="guideOpen()"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+      </button>
+    </div>
+    <p class="portfolio-grid__description">{{ guideContent[language()].description }}</p>
+  </div>
+  <div id="angular-portfolio-technical-guide" class="portfolio-guide" [class.is-open]="guideOpen()" [attr.aria-hidden]="!guideOpen()" [attr.inert]="guideOpen() ? null : ''">
+    <div class="portfolio-guide__clip">
+      <div class="portfolio-guide__panel">
+        <p class="portfolio-guide__intro">{{ guideContent[language()].intro }}</p>
+        <section class="portfolio-guide__section">
+          <h3>{{ guideContent[language()].integration }}</h3>
+          <div class="portfolio-guide__cards">
+            @for (card of guideContent[language()].cards; track card.title; let index = $index) {
+              <article>
+                <span class="portfolio-guide__card-icon">@switch (index) { @case (0) { <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"></path><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"></path><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"></path><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"></path></svg> }
+@case (1) { <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg> }
+@case (2) { <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg> } }</span>
+                <h4>{{ card.title }}</h4><p>{{ card.description }}</p>
+              </article>
+            }
+          </div>
+        </section>
+        <section class="portfolio-guide__section">
+          <h3>{{ guideContent[language()].features }}</h3>
+          <div class="portfolio-guide__features">
+            <article class="portfolio-guide__live">
+              <div class="portfolio-guide__feature-heading">
+                <div class="portfolio-guide__feature-title"><svg class="portfolio-guide__live-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"></path><path d="M16 14.639V21"></path><path d="M20 10.656V21"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18.463V21"></path><path d="M8 14.656V21"></path></svg><h4>{{ guideContent[language()].live.title }}</h4></div>
+                <span>{{ guideContent[language()].live.label }}</span>
+              </div>
+              <p>{{ guideContent[language()].live.description }}</p>
+              <ul class="portfolio-guide__live-features">
+                @for (feature of guideContent[language()].liveFeatures; track $index; let index = $index) {
+                  <li>@switch (index) { @case (0) { <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg> }
+@case (1) { <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg> }
+@case (2) { <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="10" x2="10" y1="15" y2="9"></line><line x1="14" x2="14" y1="15" y2="9"></line></svg> }
+@case (3) { <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg> } }<span>{{ feature }}</span></li>
+                }
+              </ul>
+            </article>
+            @for (detail of guideContent[language()].details; track detail.label) {
+              <article>
+                <div class="portfolio-guide__feature-heading"><h4>{{ detail.title }}</h4><span>{{ detail.label }}</span></div>
+                <p>{{ detail.description }}</p>
+              </article>
+            }
+          </div>
+        </section>
+      </div>
     </div>
   </div>
-  <details class="portfolio-grid__guide">
-    <summary>
-      <span>Come funziona questa tabella</span>
-      <small>Angular · Editing selettivo · Quotazioni simulate · Calcoli</small>
-    </summary>
-    <div class="portfolio-grid__guide-content">
-      <p><strong>Integrazione Angular.</strong> Angular gestisce il componente e il suo ciclo di vita; AMB Grid gestisce la tabella e le sue funzionalità.</p>
-      <p><strong>Editing selettivo.</strong> Solo Instrument e Quantity sono modificabili. Instrument offre autocomplete e lookup completo con F2. Le modifiche aggiornano i valori derivati e i totali.</p>
-      <p><strong>Toolbar integrata.</strong> Cerca per nome, ticker o categoria e usa i filtri rapidi per tipologia di strumento. Con ricerca o filtri attivi compaiono contatore e azzeramento; Live/Pause controlla il simulatore.</p>
-      <p><strong>P/L · Δ giorno.</strong> La pill colorata mostra la variazione percentuale rispetto alla chiusura precedente; l'importo in euro indica il P/L rispetto al costo medio della posizione. I due valori possono avere segni differenti. Quotazioni e variazioni provengono da un simulatore locale in memoria.</p>
-      <p><strong>Personalizzazione grafica.</strong> Loghi locali, ticker, informazioni secondarie permanenti, badge e formattazione finanziaria aiutano a leggere le posizioni. La Timeline mostra gli ultimi 32 campioni simulati: ogni barra è verde se supera la chiusura precedente, rossa se è inferiore, neutra se è sostanzialmente invariata.</p>
-      <p><strong>Totali dinamici.</strong> La riga superiore mostra valore totale, P/L monetario complessivo e rendimento percentuale rispetto al costo. I totali considerano tutte le 14 posizioni, anche quando ricerca o filtri ne nascondono alcune.</p>
-    </div>
-  </details>
   @if (lookupError()) {
     <p class="portfolio-grid__error" role="alert">{{ lookupError() }}</p>
   }
   <div class="portfolio-grid__surface">
-    <div class="portfolio-grid__toolbar" role="group" aria-label="Controlli del portafoglio">
+    <div class="portfolio-grid__toolbar" role="group" [attr.aria-label]="toolbarCopy[language()].group">
       <div class="portfolio-grid__search">
         <svg class="portfolio-grid__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
-        <input type="search" aria-label="Cerca posizioni" placeholder="Cerca strumento, ticker o categoria..." [value]="searchQuery()" (input)="setSearch($any($event.target).value)" />
+        <input type="search" [attr.aria-label]="toolbarCopy[language()].search" [placeholder]="toolbarCopy[language()].placeholder" [value]="searchQuery()" (input)="setSearch($any($event.target).value)" />
         @if (searchQuery()) {
-          <button type="button" class="portfolio-grid__clear-search" aria-label="Cancella ricerca" (click)="setSearch('')">×</button>
+          <button type="button" class="portfolio-grid__clear-search" [attr.aria-label]="toolbarCopy[language()].clearSearch" (click)="setSearch('')">×</button>
         }
       </div>
-      <div class="portfolio-grid__chips" role="group" aria-label="Filtra per categoria">
-        @for (filter of categoryFilters; track filter.label) {
-          <button type="button" class="portfolio-grid__chip" [class.is-active]="categoryFilter() === filter.value" [attr.aria-pressed]="categoryFilter() === filter.value" (click)="setCategory(filter.value)">{{ filter.label }}</button>
+      <div class="portfolio-grid__chips" role="group" [attr.aria-label]="toolbarCopy[language()].categories">
+        @for (filter of categoryFilters; track filter.value) {
+          <button type="button" class="portfolio-grid__chip" [class.is-active]="categoryFilter() === filter.value" [attr.aria-pressed]="categoryFilter() === filter.value" (click)="setCategory(filter.value)">{{ filter.label[language()] }}</button>
         }
       </div>
       @if (searchQuery().trim() || categoryFilter() !== null) {
-        <span class="portfolio-grid__count" aria-live="polite">{{ visibleCount() === 0 ? 'Nessun risultato' : visibleCount() === 1 ? '1 risultato' : visibleCount() + ' risultati' }}</span>
-        <button type="button" class="portfolio-grid__reset" (click)="clearFilters()">Azzera filtri</button>
+        <div class="portfolio-grid__filter-status">
+          <span class="portfolio-grid__count" aria-live="polite">{{ visibleCount() }} {{ toolbarCopy[language()].countJoin }} {{ totalCount() }} {{ toolbarCopy[language()].positions }}</span>
+          <button type="button" class="portfolio-grid__reset" (click)="clearFilters()">{{ toolbarCopy[language()].clearFilters }}</button>
+        </div>
       }
       <span class="portfolio-grid__spacer" aria-hidden="true"></span>
       <div class="portfolio-grid__market">
-        <span class="portfolio-grid__simulated" [class.is-paused]="!live()" aria-live="polite"><span class="portfolio-grid__status-dot" aria-hidden="true"></span>{{ live() ? 'LIVE · SIMULATED' : 'PAUSED · SIMULATED' }}</span>
-        <button class="portfolio-grid__pause" type="button" (click)="toggleMarket()" [attr.aria-label]="live() ? 'Metti in pausa le quotazioni simulate' : 'Riprendi le quotazioni simulate'">
+        <span class="portfolio-grid__simulated" [class.is-paused]="!live()" aria-live="polite"><span class="portfolio-grid__status-dot" aria-hidden="true"></span>{{ live() ? toolbarCopy[language()].live : toolbarCopy[language()].paused }}</span>
+        <button class="portfolio-grid__pause" type="button" (click)="toggleMarket()" [attr.aria-label]="live() ? toolbarCopy[language()].pauseQuotes : toolbarCopy[language()].resumeQuotes" [title]="live() ? toolbarCopy[language()].pauseQuotes : toolbarCopy[language()].resumeQuotes">
           @if (live()) {
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
           } @else {
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
           }
         </button>
       </div>
     </div>
     @if (visibleCount() === 0) {
       <div class="portfolio-grid__empty" role="status">
-        <span>Nessuna posizione corrisponde alla ricerca.</span>
-        <button type="button" (click)="clearFilters()">Azzera filtri</button>
+        <span>{{ toolbarCopy[language()].noResults }}</span>
+        <button type="button" (click)="clearFilters()">{{ toolbarCopy[language()].clearFilters }}</button>
       </div>
     }
     <div #gridHost class="portfolio-grid__table" aria-label="Portfolio Holdings"></div>

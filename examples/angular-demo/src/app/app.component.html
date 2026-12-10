@@ -20,7 +20,7 @@
 
       <div class="portfolio-hero__intro">
         <h1 id="hero-title">Live Multi-Asset Portfolio</h1>
-        <p>{{ language() === 'it' ? 'Un portafoglio finanziario con quotazioni aggiornate tramite un feed WebSocket simulato, timeline dinamiche e calcoli di valore e P/L.' : 'A financial portfolio with quotes updated through a simulated WebSocket feed, dynamic timelines, and value and P/L calculations.' }}</p>
+        <p>{{ language() === 'it' ? 'Un portafoglio finanziario con quotazioni simulate aggiornate in tempo reale tramite RxJS, timeline dinamiche e calcoli di valore e rendimento.' : 'A financial portfolio with simulated quotes updated in real time through RxJS, dynamic timelines, and value and performance calculations.' }}</p>
         <p class="portfolio-hero__stack">Angular 22 · TypeScript · RxJS · Signals · Standalone Components</p>
       </div>
     </div>
@@ -49,6 +49,6 @@
       </span>
     </a>
   </header>
-  <app-portfolio-grid />
+  <app-portfolio-grid [language]="language()" />
   <app-angular-getting-started />
 </main>

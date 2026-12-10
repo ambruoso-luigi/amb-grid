@@ -47,9 +47,9 @@ const openPortfolio = async page => {
 
 const pauseMarket = async page => {
     const control = portfolio(page).locator('.portfolio-grid__pause');
-    await expect(control).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni simulate');
+    await expect(control).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni');
     await control.click();
-    await expect(control).toHaveAttribute('aria-label', 'Riprendi le quotazioni simulate');
+    await expect(control).toHaveAttribute('aria-label', 'Riprendi le quotazioni');
 };
 
 const searchPositions = page => portfolio(page).getByRole('searchbox', { name: 'Cerca posizioni' });
@@ -102,7 +102,7 @@ for (const filtered of [false, true]) {
         await expect(table(page).locator('.amb-lookup-editor__input')).toHaveCount(0);
         if (filtered) {
             await expect(holdings(page)).toHaveCount(0);
-            await expect(positionCount(page)).toHaveText('Nessun risultato');
+            await expect(positionCount(page)).toHaveText('0 di 14 posizioni');
             await searchPositions(page).fill('NVDA');
         } else {
             const quantityInput = cell(holding(page, 'NVDA'), 'quantity').locator('input');
@@ -259,11 +259,11 @@ test('Search and category chips combine, clear independently, and report empty r
     await expect(categoryChip(page, 'Azioni')).toHaveAttribute('aria-pressed', 'false');
     await expect(holdings(page)).toHaveCount(1);
     await expect(holding(page, 'VWCE')).toHaveCount(1);
-    await expect(positionCount(page)).toHaveText('1 risultato');
+    await expect(positionCount(page)).toHaveText('1 di 14 posizioni');
     await categoryChip(page, 'Crypto').click();
     await expect(searchPositions(page)).toHaveValue('Vanguard');
     await expect(holdings(page)).toHaveCount(0);
-    await expect(positionCount(page)).toHaveText('Nessun risultato');
+    await expect(positionCount(page)).toHaveText('0 di 14 posizioni');
     await expect(portfolio(page).getByRole('status')).toContainText('Nessuna posizione corrisponde alla ricerca.');
     await portfolio(page).getByRole('button', { name: 'Cancella ricerca' }).click();
     await expect(holdings(page)).toHaveCount(3);
@@ -386,7 +386,7 @@ test('Replacing an instrument reevaluates filters and hidden positions receive l
         await editingInput.press('Escape');
     }
     await expect(holdings(page)).toHaveCount(0);
-    await expect(positionCount(page)).toHaveText('Nessun risultato');
+    await expect(positionCount(page)).toHaveText('0 di 14 posizioni');
     await searchPositions(page).fill('NVDA');
     const initialNvidiaPrice = await expectNvidiaIdentity(page);
     await expect(holding(page, 'NVDA')).toHaveAttribute('data-state', 'modified');
@@ -480,34 +480,48 @@ test('Angular portfolio renders fixed holdings, integrated totals, guide and liv
     await expect(table(page).locator('.tabulator-calcs-top')).toHaveCount(1);
     await expect(table(page).locator('.tabulator-calcs-bottom')).toHaveCount(0);
     await expect(table(page).locator('.tabulator-header .tabulator-calcs-top')).toHaveCount(1);
-    await expect(totalCell(page, 'instrument').locator('.amb-calc-label')).toHaveText('POSIZIONI');
+    await expect(totalCell(page, 'instrument').locator('.amb-calc-label')).toHaveText('POSITIONS');
     await expect(totalCell(page, 'instrument').locator('.amb-calc-value')).toHaveText('14');
-    await expect(totalCell(page, 'value').locator('.amb-calc-label')).toHaveText('VALORE TOTALE');
+    await expect(totalCell(page, 'value').locator('.amb-calc-label')).toHaveText('TOTAL VALUE');
     await expect(totalCell(page, 'value').locator('.amb-calc-value')).toHaveText(/\d{1,3}(?:\.\d{3})+,\d{2}\s*€/);
     await expect(cell(holding(page, 'AAPL'), 'value')).toHaveText(/^\d\.\d{3},\d{2}\s*€$/);
-    await expect(totalCell(page, 'profitLoss').locator('.amb-calc-label')).toHaveText('P/L TOTALE');
+    await expect(totalCell(page, 'profitLoss').locator('.amb-calc-label')).toHaveText('TOTAL P/L');
     await expect(totalCell(page, 'profitLoss').locator('.amb-calc-value')).toHaveText(/[+-]?[\d.]+,\d{2}\s*€/);
     await expect(totalCell(page, 'profitLoss').locator('.portfolio-grid__top-return')).toHaveText(/[+-]?[\d.]+,\d{2}%/);
     expect((await table(page).locator('.portfolio-grid__daily-change-value, .portfolio-grid__top-return').allTextContents())
         .every(text => !text.includes('-0,00%'))).toBe(true);
     await expect(table(page).locator('.tabulator-col[tabulator-field="changePercent"]')).toHaveCount(0);
     await expect(table(page).locator('.tabulator-col[tabulator-field="profitLoss"]')).toHaveCount(1);
-    await expect(table(page).locator('.tabulator-col[tabulator-field="profitLoss"] .tabulator-col-title')).toHaveText('P/L · Δ giorno');
+    await expect(table(page).locator('.tabulator-col[tabulator-field="profitLoss"] .tabulator-col-title')).toHaveText('Daily Change · P/L');
     await expect(holdings(page).locator('.portfolio-grid__profit-amount')).toHaveCount(14);
     await expect(holdings(page).locator('.portfolio-grid__daily-change')).toHaveCount(14);
 
-    const guide = portfolio(page).locator('.portfolio-grid__guide');
-    const summary = guide.locator('summary');
-    await expect(guide).not.toHaveAttribute('open', '');
-    await summary.click();
-    await expect(guide).toHaveAttribute('open', '');
-    await summary.click();
-    await expect(guide).not.toHaveAttribute('open', '');
-    await summary.focus();
-    await summary.press('Enter');
-    await expect(guide).toHaveAttribute('open', '');
-    await summary.press('Space');
-    await expect(guide).not.toHaveAttribute('open', '');
+    const guide = portfolio(page).locator('#angular-portfolio-technical-guide');
+    const trigger = portfolio(page).getByRole('button', { name: 'Guida tecnica demo' });
+    const guideContent = guide.locator('.portfolio-guide__panel');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(guide).toHaveAttribute('aria-hidden', 'true');
+    await expect(guide).toHaveCSS('opacity', '0');
+    await expect(guide.locator('.portfolio-guide__clip')).toHaveCSS('height', '0px');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(guide).toHaveAttribute('aria-hidden', 'false');
+    await expect(guideContent).toBeVisible();
+    await expect(guide).toHaveCSS('opacity', '1');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(guide).toHaveCSS('opacity', '0');
+    await expect(guide.locator('.portfolio-guide__clip')).toHaveCSS('height', '0px');
+    await trigger.focus();
+    await trigger.press('Enter');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(guideContent).toBeVisible();
+    await expect(guide).toHaveCSS('opacity', '1');
+    await trigger.press('Space');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(guide).toHaveAttribute('aria-hidden', 'true');
+    await expect(guide).toHaveCSS('opacity', '0');
+    await expect(guide.locator('.portfolio-guide__clip')).toHaveCSS('height', '0px');
 
     const prices = holdings(page).locator('.tabulator-cell[tabulator-field="price"]');
     const initialPrices = await prices.allTextContents();

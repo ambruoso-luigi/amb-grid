@@ -7,8 +7,10 @@ import {
   ViewChild,
   ViewEncapsulation,
   inject,
+  input,
   signal,
 } from '@angular/core';
+import { PORTFOLIO_TECHNICAL_GUIDE, PORTFOLIO_TOOLBAR_COPY } from './portfolio-technical-guide.content';
 import { AMB } from 'amb-grid';
 import type { Subscription } from 'rxjs';
 import { INSTRUMENT_CATALOG } from './instrument-catalog';
@@ -41,12 +43,12 @@ const LIVE_FIELDS: readonly LiveField[] = ['timeline', 'price', 'value', 'profit
 const TIMELINE_WIDTH = 212;
 const TIMELINE_HEIGHT = 38;
 const TIMELINE_BAR_WIDTH = 4.8;
-const CATEGORY_FILTERS: readonly { label: string; value: CategoryFilter }[] = [
-  { label: 'Tutti', value: null },
-  { label: 'Azioni', value: 'Stock' },
-  { label: 'ETF', value: 'ETF' },
-  { label: 'Obbligazioni', value: 'Bond' },
-  { label: 'Crypto', value: 'Crypto' },
+const CATEGORY_FILTERS: readonly { label: Readonly<Record<'it' | 'en', string>>; value: CategoryFilter }[] = [
+  { label: { it: 'Tutti', en: 'All' }, value: null },
+  { label: { it: 'Azioni', en: 'Stocks' }, value: 'Stock' },
+  { label: { it: 'ETF', en: 'ETFs' }, value: 'ETF' },
+  { label: { it: 'Obbligazioni', en: 'Bonds' }, value: 'Bond' },
+  { label: { it: 'Crypto', en: 'Crypto' }, value: 'Crypto' },
 ];
 
 const instrumentsById = new Map(INSTRUMENT_CATALOG.map((instrument) => [instrument.id, instrument]));
@@ -129,7 +131,7 @@ function profitSummary(cell: { getValue(): ReturnType<typeof calculatePortfolioT
   }`;
   const label = document.createElement('span');
   label.className = 'amb-calc-label';
-  label.textContent = 'P/L TOTALE';
+  label.textContent = 'TOTAL P/L';
   const amount = document.createElement('span');
   amount.className = 'amb-calc-value';
   amount.textContent = `${displayedAtTwoDecimals(totals.profitLoss) > 0 ? '+' : ''}${formatEuro(totals.profitLoss)}`;
@@ -208,6 +210,10 @@ function instrumentCell(row: HoldingsRow): HTMLElement {
   providers: [SimulatedMarketFeed],
 })
 export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
+  readonly language = input<'it' | 'en'>('it');
+  readonly guideOpen = signal(false);
+  readonly guideContent = PORTFOLIO_TECHNICAL_GUIDE;
+  readonly toolbarCopy = PORTFOLIO_TOOLBAR_COPY;
   @ViewChild('gridHost', { static: true }) private gridHost!: ElementRef<HTMLElement>;
 
   readonly live = signal(true);
@@ -473,7 +479,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
         { ...instrumentColumn,
           topCalc: () => allHoldings().length,
           topCalcFormatter: AMB.formatters.calculation({
-            label: 'POSIZIONI', className: 'portfolio-grid__top-summary portfolio-grid__top-summary--count',
+            label: 'POSITIONS', className: 'portfolio-grid__top-summary portfolio-grid__top-summary--count',
           }),
         },
         multifield.dependentColumn('instrumentId') as Record<string, unknown>,
@@ -525,11 +531,11 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
         { title: 'Value', field: 'value', minWidth: 132, widthGrow: 1.1, hozAlign: 'right', headerHozAlign: 'right', headerSort: false,
           topCalc: () => portfolioTotals().value,
           topCalcFormatter: AMB.formatters.calculation({
-            label: 'VALORE TOTALE', className: 'portfolio-grid__top-summary portfolio-grid__top-summary--value',
+            label: 'TOTAL VALUE', className: 'portfolio-grid__top-summary portfolio-grid__top-summary--value',
             formatValue: (value: number) => formatEuro(value),
           }),
           formatter: (cell: { getRow(): { getData(): HoldingsRow } }) => this.liveCell(cell.getRow().getData(), 'value') },
-        { title: 'P/L · Δ giorno', field: 'profitLoss', minWidth: 210, widthGrow: 1.6, hozAlign: 'right', headerHozAlign: 'right', headerSort: false,
+        { title: 'Daily Change · P/L', field: 'profitLoss', minWidth: 210, widthGrow: 1.6, hozAlign: 'right', headerHozAlign: 'right', headerSort: false,
           topCalc: () => portfolioTotals(),
           topCalcFormatter: profitSummary,
           formatter: (cell: { getRow(): { getData(): HoldingsRow } }) => this.liveCell(cell.getRow().getData(), 'profitLoss') },
