@@ -553,7 +553,7 @@ test('Angular portfolio renders fixed holdings, integrated totals, guide and liv
         const rowValues = await holdings(page).locator('.tabulator-cell[tabulator-field="value"]').allTextContents();
         return Math.abs(await totalMoneyIn(page, 'value') - rowValues.reduce((sum, value) => sum + money(value), 0));
     }).toBeLessThan(0.2);
-    await summary.focus();
+    await trigger.focus();
     const priceOutsideGrid = await cell(apple, 'price').innerText();
     await expect.poll(() => cell(apple, 'price').innerText()).not.toBe(priceOutsideGrid);
     expect(await apple.getAttribute('data-state')).toBe(rowState);
@@ -770,5 +770,5 @@ test('Multifield Lookup replaces one holding, excludes duplicates and releases i
     await expect(releasedApple).toHaveCount(1);
     await releasedApple.click();
     await expect(microsoftDialog.locator('.amb-lookup-dialog__button--primary')).toBeEnabled();
-    await microsoftDialog.getByRole('button', { name: 'Cancel' }).click();
+    await microsoftDialog.getByRole('button', { name: 'Chiudi' }).click();
 });

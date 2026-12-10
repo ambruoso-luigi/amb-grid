@@ -3,14 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  OnChanges,
   OnDestroy,
+  type SimpleChanges,
   ViewChild,
   ViewEncapsulation,
-  effect,
   inject,
   input,
   signal,
-  untracked,
 } from '@angular/core';
 import { PORTFOLIO_TECHNICAL_GUIDE, PORTFOLIO_TOOLBAR_COPY } from './portfolio-technical-guide.content';
 import { PORTFOLIO_MESSAGES, PORTFOLIO_NUMBERS, portfolioSubtitle, type PortfolioLanguage } from './portfolio-i18n';
@@ -209,7 +209,7 @@ function instrumentCell(row: HoldingsRow, language: PortfolioLanguage): HTMLElem
   styleUrl: './portfolio-grid.component.css',
   providers: [SimulatedMarketFeed],
 })
-export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
+export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestroy {
   readonly language = input<'it' | 'en'>('it');
   readonly guideOpen = signal(false);
   readonly guideContent = PORTFOLIO_TECHNICAL_GUIDE;
@@ -231,6 +231,11 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
   private feedSubscription: Subscription | null = null;
   private activeLookupKey: string | null = null;
   private duplicateName: string | null = null;
+  private renderedLanguage: PortfolioLanguage | null = null;
+  private editorLanguage: PortfolioLanguage | null = null;
+  private createInstrumentColumn: ((language: PortfolioLanguage) => object) | null = null;
+  private editingField: string | null = null;
+  private updatingInstrumentEditor = false;
   private readonly pendingIdentityFormats = new Set<string>();
   private filterInstalled = false;
   private readonly matchesFilters = (data: object): boolean => {
@@ -244,15 +249,38 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     if (document.hidden) this.stopFeed();
     else this.startFeed();
   };
-  constructor() {
-    effect(() => {
-      const language = this.language();
-      untracked(() => {
-        if (this.duplicateName) this.lookupError.set(PORTFOLIO_MESSAGES[language].duplicate(this.duplicateName));
-        if (!this.grid || !this.gridReady) return;
-        this.refreshVisibleRows(false);
-        this.grid.recalc();
-      });
+  ngOnChanges(changes: SimpleChanges): void {
+    const change = changes['language'];
+    if (!change || change.previousValue === change.currentValue) return;
+    if (this.duplicateName) this.lookupError.set(PORTFOLIO_MESSAGES[this.language()].duplicate(this.duplicateName));
+    if (this.grid && this.gridReady) this.refreshLanguage();
+  }
+
+  private refreshLanguage(): void {
+    if (!this.grid || !this.gridReady) return;
+    if (this.renderedLanguage !== this.language()) {
+      this.refreshVisibleRows(false);
+      this.grid.recalc();
+      this.renderedLanguage = this.language();
+    }
+    this.refreshInstrumentEditor();
+  }
+
+  private refreshInstrumentEditor(): void {
+    const grid = this.grid;
+    const factory = this.createInstrumentColumn;
+    const language = this.language();
+    if (!grid || !this.gridReady || !factory || this.editingField || this.updatingInstrumentEditor || this.editorLanguage === language) return;
+    const column = factory(language) as { editor: unknown };
+    this.updatingInstrumentEditor = true;
+    const update = grid.updateColumnDefinition('instrument', { editor: column.editor });
+    Promise.resolve(update).then(result => {
+      if (this.grid !== grid) return;
+      if (result !== false) this.editorLanguage = language;
+    }).catch(error => console.error('Instrument editor localization failed', error)).finally(() => {
+      this.updatingInstrumentEditor = false;
+      if (this.grid === grid && this.editorLanguage !== language) return;
+      if (this.grid === grid && this.editorLanguage !== this.language()) this.refreshInstrumentEditor();
     });
   }
 
@@ -292,10 +320,10 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
       }
       this.refreshLiveCells(row);
       const quantityCell = this.grid.getCellElement(key, 'quantity');
-      const quantityText = quantityCell && quantityCell.querySelector<HTMLElement>('[data-portfolio-quantity]');
+      const quantityText = quantityCell instanceof HTMLElement ? quantityCell.querySelector<HTMLElement>('[data-portfolio-quantity]') : null;
       if (quantityText) quantityText.textContent = PORTFOLIO_NUMBERS[this.language()].quantity.format(row.quantity);
       const instrument = this.grid.getCellElement(key, 'instrument');
-      const subtitle = instrument && instrument.querySelector<HTMLElement>('.portfolio-grid__instrument-subtitle');
+      const subtitle = instrument instanceof HTMLElement ? instrument.querySelector<HTMLElement>('.portfolio-grid__instrument-subtitle') : null;
       const original = instrumentsById.get(row.instrumentId)?.subtitle;
       if (subtitle && original) subtitle.textContent = portfolioSubtitle(original, this.language());
     }
@@ -404,8 +432,11 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     const instrumentDialog = {
       open: async (options: object) => {
         const messages = PORTFOLIO_MESSAGES[this.language()];
-        const record = await this.lookupDialog.open({ ...options, title: messages.select, searchPlaceholder: messages.search,
-          noResultsText: messages.none, selectText: messages.choose, cancelText: messages.cancel }) as { id: string; name: string } | null;
+        const dialogOptions: NonNullable<Parameters<typeof this.lookupDialog.open>[0]> & { noResultsText: string; selectText: string; cancelText: string } = {
+          ...options, title: messages.select, searchPlaceholder: messages.search,
+          noResultsText: messages.none, selectText: messages.choose, cancelText: messages.cancel,
+        };
+        const record = await this.lookupDialog.open(dialogOptions) as { id: string; name: string } | null;
         const key = this.activeLookupKey;
         if (!record || !key || !this.grid) return null;
         if (isDuplicateInstrument(this.grid.getData() as HoldingsRow[], record.id, key)) {
@@ -498,6 +529,9 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
         },
       },
     });
+    this.createInstrumentColumn = makeInstrumentColumn;
+    this.renderedLanguage = this.language();
+    this.editorLanguage = this.language();
     const instrumentColumn = makeInstrumentColumn(this.language());
     const initialHoldings = initialRows();
     const allHoldings = () => (this.grid?.getData() as HoldingsRow[] | undefined) ?? initialHoldings;
@@ -586,28 +620,32 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     this.handleTableBuilt = () => {
       if (this.grid !== grid) return;
       this.gridReady = true;
-      this.refreshVisibleRows();
-      this.grid.recalc();
+      if (this.renderedLanguage !== this.language() || this.editorLanguage !== this.language()) this.refreshLanguage();
       this.startFeed();
     };
     grid.on('tableBuilt', this.handleTableBuilt);
 
     this.grid.on('cellEditing', (event: unknown) => {
       const cell = event as EditedCell;
+      this.editingField = cell.getField();
       if (cell.getField() === 'instrument') this.activeLookupKey = positionKey(cell.getRow().getData());
     });
     this.grid.on('cellEdited', (event: unknown) => {
       const cell = event as EditedCell;
+      this.editingField = null;
       if (cell.getField() === 'quantity') {
         const row = cell.getRow().getData();
         this.refreshLiveCells(row);
         this.grid?.recalc();
       }
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
+      queueMicrotask(() => this.refreshInstrumentEditor());
     });
     this.grid.on('cellEditCancelled', (event: unknown) => {
       const cell = event as EditedCell;
+      this.editingField = null;
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
+      queueMicrotask(() => this.refreshInstrumentEditor());
     });
     document.addEventListener('visibilitychange', this.onVisibilityChange);
   }
@@ -645,6 +683,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
     this.pendingIdentityFormats.clear();
     this.activeLookupKey = null;
+    this.createInstrumentColumn = null;
     this.lookupDialog.destroy();
     this.grid?.destroy();
     this.grid = null;
