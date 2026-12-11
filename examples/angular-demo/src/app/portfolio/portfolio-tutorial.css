@@ -53,6 +53,23 @@
   box-shadow: 0 0 0 3px rgb(204 135 165 / 35%), 0 0 12px rgb(204 135 165 / 45%);
 }
 .portfolio-grid .demo-crud-tutorial-target--pulse:not(.tabulator-cell)::after { animation-name: portfolio-tutorial-target-pulse; }
+.portfolio-grid .tabulator-cell.demo-crud-tutorial-target::after { border-color: #a05272; box-shadow: 0 0 0 3px rgb(204 135 165 / 35%), 0 0 12px rgb(204 135 165 / 45%); }
+@supports (mask-composite: exclude) {
+  .portfolio-grid .tabulator-cell.demo-crud-tutorial-target::after {
+    background: conic-gradient(from var(--demo-crud-trace-angle, 0deg), #a05272, #cc87a5 55deg, transparent 115deg 245deg, #dec0ce 305deg, #a05272);
+    filter: drop-shadow(0 0 4px #cc87a5);
+  }
+}
+.portfolio-grid .tabulator-cell.portfolio-tutorial-result::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border: 2px solid #a05272;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px rgb(204 135 165 / 35%), 0 0 12px rgb(204 135 165 / 45%);
+  pointer-events: none;
+  z-index: 1;
+}
 @keyframes portfolio-tutorial-target-pulse {
   0%, 25.4%, 53.2%, 100% { box-shadow: 0 0 0 3px rgb(204 135 165 / 35%), 0 0 12px rgb(204 135 165 / 45%); }
   12.7%, 40.5% { box-shadow: 0 0 0 7px rgb(204 135 165 / 48%), 0 0 22px rgb(204 135 165 / 65%); }
@@ -78,4 +95,5 @@
   .portfolio-tutorial-launch.demo-example .demo-crud-tutorial-launch::before,
   #angular-portfolio-tutorial .demo-action-tutorial__complete-button[data-tutorial-action="finish"]::before { animation: none; }
   .portfolio-grid .demo-crud-tutorial-target--pulse:not(.tabulator-cell)::after { animation: none; }
+  .portfolio-grid .tabulator-cell.demo-crud-tutorial-target::after { animation: none; background: none; border-color: #a05272; filter: none; mask: none; padding: 0; }
 }

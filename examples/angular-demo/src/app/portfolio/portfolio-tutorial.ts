@@ -64,11 +64,18 @@ const steps: TutorialStep[] = [
 /** Coordinates the initial observation and market pause with the shared tutorial. */
 export function createPortfolioTutorial(options: {
   host: HTMLElement; launcher: HTMLButtonElement; locale: PortfolioLanguage;
+  grid: ReturnType<typeof import('amb-grid').AMB.table>;
   reset: () => Promise<boolean>; openGuide: () => void;
 }) {
-  const { host, launcher, reset, openGuide } = options;
+  const { host, launcher, grid, reset, openGuide } = options;
   const portfolio = host.closest<HTMLElement>('.portfolio-grid');
   const highlighted = new Set<HTMLElement>();
+  const results = new Set<HTMLElement>();
+  let resultTimer: ReturnType<typeof setTimeout> | null = null;
+  let currentState: TutorialState | null = null;
+  let activeStep: string | null = null;
+  let revision = 0;
+  let alive = true;
   let language = options.locale;
   const continueButton = document.createElement('button');
   continueButton.type = 'button';
@@ -83,6 +90,57 @@ export function createPortfolioTutorial(options: {
     highlighted.forEach(element => element.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse'));
     highlighted.clear();
   };
+  const clearResults = () => {
+    if (resultTimer !== null) clearTimeout(resultTimer);
+    resultTimer = null;
+    results.forEach(element => element.classList.remove('portfolio-tutorial-result'));
+    results.clear();
+  };
+  const cellTarget = (step: string | null) => step === 'quantity'
+    ? { id: 'pos-001', field: 'quantity' } : step === 'instrument' ? { id: 'pos-002', field: 'instrument' } : null;
+  const addHighlight = (element: Element | false | null | undefined) => {
+    if (!(element instanceof HTMLElement)) return;
+    element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
+    highlighted.add(element);
+  };
+  const refreshHighlights = () => {
+    clearHighlights();
+    const state = currentState;
+    if (!alive || !state || state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed) return;
+    const selectors = state.stepId === 'observe'
+      ? ['.portfolio-grid__simulated', '.portfolio-grid__table .tabulator-header']
+      : state.stepId === 'pause' ? ['.portfolio-grid__pause'] : [];
+    for (const selector of selectors) addHighlight(portfolio?.querySelector<HTMLElement>(selector));
+    const target = cellTarget(state.stepId);
+    if (target) addHighlight(grid.getCellElement(target.id, target.field));
+  };
+  const revealCell = async (step: string, version: number) => {
+    const target = cellTarget(step);
+    if (!target || !alive || revision !== version || currentState?.stepId !== step || currentState.hidden
+        || portfolio?.querySelector('.portfolio-grid__table .tabulator-editing')) return;
+    try {
+      let cell = grid.getCellElement(target.id, target.field);
+      const rect = cell instanceof HTMLElement ? cell.getBoundingClientRect() : null;
+      const holderRect = cell instanceof HTMLElement ? cell.closest<HTMLElement>('.tabulator-tableholder')?.getBoundingClientRect() : null;
+      if (!rect || rect.bottom < 0 || rect.top > window.innerHeight
+          || (holderRect && (rect.bottom < holderRect.top || rect.top > holderRect.bottom))) {
+        await grid.scrollToRow(target.id, 'nearest', false);
+      }
+      if (!alive || revision !== version || currentState?.stepId !== step || currentState.hidden
+          || portfolio?.querySelector('.portfolio-grid__table .tabulator-editing')) return;
+      cell = grid.getCellElement(target.id, target.field);
+      if (cell instanceof HTMLElement) {
+        const bounds = cell.getBoundingClientRect();
+        const holder = cell.closest<HTMLElement>('.tabulator-tableholder');
+        const viewport = holder?.getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > window.innerHeight || bounds.left < 0 || bounds.right > window.innerWidth
+            || (viewport && (bounds.left < viewport.left || bounds.right > viewport.right))) {
+          cell.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      }
+      refreshHighlights();
+    } catch { /* The row can be filtered out or the grid destroyed. */ }
+  };
   const update = (state: TutorialState) => {
     launcher.hidden = !state.hidden;
     launcher.disabled = Boolean(state.beforeRestartPending);
@@ -90,16 +148,18 @@ export function createPortfolioTutorial(options: {
     continueLabel.textContent = language === 'it' ? 'Continua' : 'Continue';
     continueButton.hidden = state.hidden || state.complete || state.stepId !== 'observe';
     continueButton.disabled = state.resetting || Boolean(state.beforeRestartPending) || state.restartFailed;
-    clearHighlights();
-    if (state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed) return;
-    const selectors = state.stepId === 'observe'
-      ? ['.portfolio-grid__simulated', '.portfolio-grid__table .tabulator-header']
-      : state.stepId === 'pause' ? ['.portfolio-grid__pause'] : [];
-    for (const selector of selectors) {
-      const element = portfolio?.querySelector<HTMLElement>(selector);
-      if (!element) continue;
-      element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
-      highlighted.add(element);
+    const nextStep = state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed ? null : state.stepId;
+    const changed = nextStep !== activeStep;
+    currentState = state;
+    if (changed) {
+      activeStep = nextStep;
+      revision++;
+      clearResults();
+    }
+    refreshHighlights();
+    if (changed && nextStep && cellTarget(nextStep)) {
+      const version = revision;
+      queueMicrotask(() => { void revealCell(nextStep, version); });
     }
   };
   const icon = launcher.querySelector<HTMLElement>('[data-tutorial-icon]');
@@ -116,6 +176,7 @@ export function createPortfolioTutorial(options: {
     onStateChange: update,
   });
   host.querySelector<HTMLElement>('.demo-action-tutorial__controls')?.append(continueButton);
+  grid.on('renderComplete', refreshHighlights);
   const proceed = () => {
     const context = controller.capture();
     if (context?.stepId === 'observe') controller.notify('observe', true, context);
@@ -131,14 +192,33 @@ export function createPortfolioTutorial(options: {
     notifyPause(context: TutorialContext | null) {
       if (context?.stepId === 'pause') controller.notify('pause', true, context);
     },
+    notifyQuantity(context: TutorialContext | null) {
+      if (context?.stepId !== 'quantity' || !controller.notify('quantity', true, context)) return;
+      clearResults();
+      const value = grid.getCellElement('pos-001', 'value');
+      const total = portfolio?.querySelector<HTMLElement>('.portfolio-grid__top-summary--value')?.closest('.tabulator-cell');
+      for (const element of [value, total]) {
+        if (!(element instanceof HTMLElement)) continue;
+        element.classList.add('portfolio-tutorial-result');
+        results.add(element);
+      }
+      resultTimer = setTimeout(clearResults, 600);
+    },
+    notifyInstrument(context: TutorialContext | null) {
+      if (context?.stepId === 'instrument') controller.notify('instrument', true, context);
+    },
     setLocale(locale: PortfolioLanguage) {
       language = locale;
       controller.setLocale(locale);
     },
     destroy() {
+      alive = false;
+      revision++;
+      grid.off('renderComplete', refreshHighlights);
       launcher.removeEventListener('click', start);
       continueButton.removeEventListener('click', proceed);
       clearHighlights();
+      clearResults();
       controller.destroy();
     },
   };

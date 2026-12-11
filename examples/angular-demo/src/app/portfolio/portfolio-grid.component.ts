@@ -25,6 +25,7 @@ import { calculateChangePercent, calculatePortfolioTotals, calculatePosition } f
 import { INITIAL_POSITIONS } from './portfolio-seed';
 import type { AssetCategory, Instrument } from './portfolio.models';
 import { createPortfolioTutorial } from './portfolio-tutorial';
+import type { TutorialContext } from '../../../../../src/demo/components/demo-action-tutorial.js';
 
 interface HoldingsRow {
   id: string;
@@ -240,6 +241,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   private createInstrumentColumn: ((language: PortfolioLanguage) => object) | null = null;
   private editingField: string | null = null;
   private editingRowKey: string | null = null;
+  private tutorialEdit: { context: TutorialContext | null; key: string; quantity: number } | null = null;
   private resettingPortfolio = false;
   private lookupGeneration = 0;
   private updatingInstrumentEditor = false;
@@ -510,9 +512,11 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
         applyRecord: (cell, _patch, record) => {
           if (!this.grid || this.resettingPortfolio) return null;
           const generation = this.lookupGeneration;
+          const context = this.tutorial?.capture() ?? null;
           const instrument = record as Instrument;
           const row = cell.getRow().getData() as HoldingsRow;
           const key = positionKey(row);
+          const previousInstrumentId = row.instrumentId;
           const selection = instrumentSelectionPatch(
             this.grid.getData() as HoldingsRow[], key, instrument, this.feed.quoteFor(instrument.id).price,
           );
@@ -535,6 +539,17 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
             this.refreshVisibleRows();
             this.grid.recalc();
             this.activeLookupKey = null;
+            const initial = INITIAL_POSITIONS.find(position => position.id === 'pos-002');
+            const catalogInstrument = instrumentsById.get(instrument.id);
+            if (context?.stepId === 'instrument' && key === 'pos-002' && initial
+                && current.instrumentId !== initial.instrumentId && current.instrumentId !== previousInstrumentId
+                && catalogInstrument && current.instrument === catalogInstrument.name
+                && current.ticker === catalogInstrument.ticker && current.type === catalogInstrument.category
+                && current.quantity === selection.quantity && current.averageCost === selection.averageCost
+                && !isDuplicateInstrument(this.grid.getData() as HoldingsRow[], current.instrumentId, key)
+                && !this.live() && !this.feedSubscription) {
+              this.tutorial?.notifyInstrument(context);
+            }
           });
           return selection;
         },
@@ -640,22 +655,36 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       const cell = event as EditedCell;
       this.editingField = cell.getField();
       this.editingRowKey = positionKey(cell.getRow().getData());
+      const row = cell.getRow().getData();
+      this.tutorialEdit = cell.getField() === 'quantity'
+        ? { context: this.tutorial?.capture() ?? null, key: positionKey(row), quantity: row.quantity } : null;
       if (cell.getField() === 'instrument') this.activeLookupKey = positionKey(cell.getRow().getData());
     });
     this.grid.on('cellEdited', (event: unknown) => {
       const cell = event as EditedCell;
+      const tutorialEdit = this.tutorialEdit;
+      this.tutorialEdit = null;
       this.editingField = null;
       this.editingRowKey = null;
       if (cell.getField() === 'quantity') {
         const row = cell.getRow().getData();
         this.refreshLiveCells(row);
         this.grid?.recalc();
+        const initial = INITIAL_POSITIONS.find(position => position.id === 'pos-001');
+        if (this.grid && tutorialEdit?.context?.stepId === 'quantity' && initial
+            && tutorialEdit.key === 'pos-001' && positionKey(row) === tutorialEdit.key
+            && row.instrumentId === initial.instrumentId && Number.isFinite(row.quantity)
+            && Number.isInteger(row.quantity) && row.quantity > initial.quantity
+            && row.quantity !== tutorialEdit.quantity && !this.live() && !this.feedSubscription) {
+          this.tutorial?.notifyQuantity(tutorialEdit.context);
+        }
       }
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
       queueMicrotask(() => this.refreshInstrumentEditor());
     });
     this.grid.on('cellEditCancelled', (event: unknown) => {
       const cell = event as EditedCell;
+      this.tutorialEdit = null;
       this.editingField = null;
       this.editingRowKey = null;
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
@@ -665,7 +694,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     const launcher = this.tutorialLauncher?.nativeElement;
     if (host && launcher) {
       this.tutorial = createPortfolioTutorial({
-        host, launcher, locale: this.language(),
+        host, launcher, grid, locale: this.language(),
         reset: () => this.resetPortfolioForTutorial(),
         openGuide: () => this.guideOpen.set(true),
       });
@@ -749,6 +778,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   ngOnDestroy(): void {
     this.tutorial?.destroy();
     this.tutorial = null;
+    this.tutorialEdit = null;
     this.lookupGeneration++;
     this.gridReady = false;
     this.stopFeed();
