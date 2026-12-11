@@ -2,6 +2,11 @@
   <div class="portfolio-grid__heading">
     <h2 id="portfolio-holdings-title">Portfolio Holdings</h2>
     <div class="portfolio-grid__commands">
+      <span class="demo-example portfolio-tutorial-launch" hidden>
+        <button #tutorialLauncher class="demo-crud-tutorial-launch" type="button" hidden aria-controls="angular-portfolio-tutorial" aria-expanded="false">
+          <span data-tutorial-icon aria-hidden="true"></span><span>{{ language() === 'it' ? 'Avvia tutorial' : 'Start tutorial' }}</span>
+        </button>
+      </span>
       <button class="portfolio-guide__trigger" type="button" aria-controls="angular-portfolio-technical-guide" [attr.aria-expanded]="guideOpen()" (click)="guideOpen.set(!guideOpen())">
         <span class="portfolio-guide__trigger-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span>
         <span class="portfolio-guide__trigger-title">{{ guideContent[language()].trigger }}</span>
@@ -56,6 +61,7 @@
       </div>
     </div>
   </div>
+  <div #tutorialHost class="portfolio-tutorial-host"></div>
   @if (lookupError()) {
     <p class="portfolio-grid__error" role="alert">{{ lookupError() }}</p>
   }

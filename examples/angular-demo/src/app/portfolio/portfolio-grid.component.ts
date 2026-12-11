@@ -24,6 +24,7 @@ import { SimulatedMarketFeed } from './simulated-market-feed.service';
 import { calculateChangePercent, calculatePortfolioTotals, calculatePosition } from './portfolio-calculations';
 import { INITIAL_POSITIONS } from './portfolio-seed';
 import type { AssetCategory, Instrument } from './portfolio.models';
+import { createPortfolioTutorial } from './portfolio-tutorial';
 
 interface HoldingsRow {
   id: string;
@@ -206,7 +207,7 @@ function instrumentCell(row: HoldingsRow, language: PortfolioLanguage): HTMLElem
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './portfolio-grid.component.html',
-  styleUrl: './portfolio-grid.component.css',
+  styleUrls: ['./portfolio-grid.component.css', './portfolio-tutorial.css'],
   providers: [SimulatedMarketFeed],
 })
 export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestroy {
@@ -215,6 +216,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   readonly guideContent = PORTFOLIO_TECHNICAL_GUIDE;
   readonly toolbarCopy = PORTFOLIO_TOOLBAR_COPY;
   @ViewChild('gridHost', { static: true }) private gridHost!: ElementRef<HTMLElement>;
+  @ViewChild('tutorialHost', { static: true }) private tutorialHost?: ElementRef<HTMLElement>;
+  @ViewChild('tutorialLauncher', { static: true }) private tutorialLauncher?: ElementRef<HTMLButtonElement>;
 
   readonly live = signal(true);
   readonly lookupError = signal('');
@@ -226,6 +229,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   private readonly feed = inject(SimulatedMarketFeed);
   private readonly lookupDialog = new AMB.LookupDialog();
   private grid: ReturnType<typeof AMB.table> | null = null;
+  private tutorial: ReturnType<typeof createPortfolioTutorial> | null = null;
   private gridReady = false;
   private handleTableBuilt: (() => void) | null = null;
   private feedSubscription: Subscription | null = null;
@@ -255,6 +259,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   ngOnChanges(changes: SimpleChanges): void {
     const change = changes['language'];
     if (!change || change.previousValue === change.currentValue) return;
+    this.tutorial?.setLocale(this.language());
     if (this.duplicateName) this.lookupError.set(PORTFOLIO_MESSAGES[this.language()].duplicate(this.duplicateName));
     if (this.grid && this.gridReady) this.refreshLanguage();
   }
@@ -656,6 +661,15 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
       queueMicrotask(() => this.refreshInstrumentEditor());
     });
+    const host = this.tutorialHost?.nativeElement;
+    const launcher = this.tutorialLauncher?.nativeElement;
+    if (host && launcher) {
+      this.tutorial = createPortfolioTutorial({
+        host, launcher, locale: this.language(),
+        reset: () => this.resetPortfolioForTutorial(),
+        openGuide: () => this.guideOpen.set(true),
+      });
+    }
     document.addEventListener('visibilitychange', this.onVisibilityChange);
   }
 
@@ -729,6 +743,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
 
   /** Releases the feed, document listener, lookup dialog and AMB-owned grid DOM. */
   ngOnDestroy(): void {
+    this.tutorial?.destroy();
+    this.tutorial = null;
     this.lookupGeneration++;
     this.gridReady = false;
     this.stopFeed();
