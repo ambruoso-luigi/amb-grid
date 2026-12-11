@@ -61,7 +61,7 @@ const steps: TutorialStep[] = [
   { id: 'resume', titleKey: 'portfolio.resume.title', actions: [action('clear', 'portfolio.clear'), action('resume', 'portfolio.resume')] },
 ];
 
-/** Coordinates the initial observation and market pause with the shared tutorial. */
+/** Coordinates portfolio actions with the shared tutorial. */
 export function createPortfolioTutorial(options: {
   host: HTMLElement; launcher: HTMLButtonElement; locale: PortfolioLanguage;
   grid: ReturnType<typeof import('amb-grid').AMB.table>;
@@ -109,7 +109,10 @@ export function createPortfolioTutorial(options: {
     if (!alive || !state || state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed) return;
     const selectors = state.stepId === 'observe'
       ? ['.portfolio-grid__simulated', '.portfolio-grid__table .tabulator-header']
-      : state.stepId === 'pause' ? ['.portfolio-grid__pause'] : [];
+      : state.stepId === 'pause' ? ['.portfolio-grid__pause']
+      : state.stepId === 'filter' ? ['[data-portfolio-category="ETF"]']
+      : state.stepId === 'resume' && state.actionIndex === 0 ? ['.portfolio-grid__reset']
+      : state.stepId === 'resume' && state.actionIndex === 1 ? ['.portfolio-grid__pause'] : [];
     for (const selector of selectors) addHighlight(portfolio?.querySelector<HTMLElement>(selector));
     const target = cellTarget(state.stepId);
     if (target) addHighlight(grid.getCellElement(target.id, target.field));
@@ -189,6 +192,7 @@ export function createPortfolioTutorial(options: {
   launcher.addEventListener('click', start);
   return {
     capture: controller.capture,
+    refreshHighlights,
     notifyPause(context: TutorialContext | null) {
       if (context?.stepId === 'pause') controller.notify('pause', true, context);
     },
@@ -206,6 +210,15 @@ export function createPortfolioTutorial(options: {
     },
     notifyInstrument(context: TutorialContext | null) {
       if (context?.stepId === 'instrument') controller.notify('instrument', true, context);
+    },
+    notifyFilter(context: TutorialContext | null) {
+      if (context?.stepId === 'filter') controller.notify('filter', true, context);
+    },
+    notifyClear(context: TutorialContext | null) {
+      if (context?.stepId === 'resume' && context.actionIndex === 0) controller.notify('clear', true, context);
+    },
+    notifyResume(context: TutorialContext | null) {
+      if (context?.stepId === 'resume' && context.actionIndex === 1) controller.notify('resume', true, context);
     },
     setLocale(locale: PortfolioLanguage) {
       language = locale;

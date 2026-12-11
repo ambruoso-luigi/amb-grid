@@ -219,6 +219,9 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   @ViewChild('gridHost', { static: true }) private gridHost!: ElementRef<HTMLElement>;
   @ViewChild('tutorialHost', { static: true }) private tutorialHost?: ElementRef<HTMLElement>;
   @ViewChild('tutorialLauncher', { static: true }) private tutorialLauncher?: ElementRef<HTMLButtonElement>;
+  @ViewChild('resetFilterButton') set resetFilterButton(_button: ElementRef<HTMLButtonElement> | undefined) {
+    this.tutorial?.refreshHighlights();
+  }
 
   readonly live = signal(true);
   readonly lookupError = signal('');
@@ -234,6 +237,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   private gridReady = false;
   private handleTableBuilt: (() => void) | null = null;
   private feedSubscription: Subscription | null = null;
+  private pendingTutorialResume: TutorialContext | null = null;
   private activeLookupKey: string | null = null;
   private duplicateName: string | null = null;
   private renderedLanguage: PortfolioLanguage | null = null;
@@ -304,14 +308,37 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   }
 
   setCategory(category: CategoryFilter): void {
+    const context = this.tutorial?.capture() ?? null;
     this.categoryFilter.set(category);
     this.applyFilters();
+    const grid = this.grid;
+    if (context?.stepId !== 'filter' || !grid || category !== 'ETF' || this.categoryFilter() !== 'ETF' || this.live() || this.feedSubscription) return;
+    const all = grid.getData() as HoldingsRow[];
+    const active = grid.getData('active') as HoldingsRow[];
+    const expected = all.filter(this.matchesFilters);
+    const expectedIds = new Set(expected.map(positionKey));
+    if (active.every(row => row.type === 'ETF' && expectedIds.has(positionKey(row)))
+        && active.length === expected.length && this.visibleCount() === active.length && this.totalCount() === all.length) {
+      this.tutorial?.notifyFilter(context);
+    }
   }
 
   clearFilters(): void {
+    const context = this.tutorial?.capture() ?? null;
     this.searchQuery.set('');
     this.categoryFilter.set(null);
     this.applyFilters();
+    if (context?.stepId === 'resume' && context.actionIndex === 0 && this.allPositionsVisible()) this.tutorial?.notifyClear(context);
+  }
+
+  private allPositionsVisible(): boolean {
+    const grid = this.grid;
+    if (!grid || this.searchQuery() !== '' || this.categoryFilter() !== null || this.filterInstalled) return false;
+    const all = grid.getData() as HoldingsRow[];
+    const active = grid.getData('active') as HoldingsRow[];
+    const ids = new Set(all.map(positionKey));
+    return active.length === all.length && active.every(row => ids.has(positionKey(row)))
+      && this.visibleCount() === active.length && this.totalCount() === all.length;
   }
 
   private updateCounts(): void {
@@ -695,7 +722,10 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     if (host && launcher) {
       this.tutorial = createPortfolioTutorial({
         host, launcher, grid, locale: this.language(),
-        reset: () => this.resetPortfolioForTutorial(),
+        reset: () => {
+          this.pendingTutorialResume = null;
+          return this.resetPortfolioForTutorial();
+        },
         openGuide: () => this.guideOpen.set(true),
       });
     }
@@ -705,8 +735,12 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   toggleMarket(): void {
     const context = this.tutorial?.capture() ?? null;
     this.live.update((current) => !current);
-    if (this.live()) this.startFeed();
+    if (this.live()) {
+      this.startFeed();
+      this.pendingTutorialResume = context?.stepId === 'resume' && context.actionIndex === 1 ? context : null;
+    }
     else {
+      this.pendingTutorialResume = null;
       this.stopFeed();
       if (!this.live() && !this.feedSubscription) this.tutorial?.notifyPause(context);
     }
@@ -762,20 +796,34 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       (this.grid?.getData() as HoldingsRow[] | undefined)?.map((row) => row.instrumentId) ?? [],
     ).subscribe(({ instrumentIds }) => {
       if (!this.grid) return;
-      for (const row of this.grid.getData() as HoldingsRow[]) {
+      const rows = this.grid.getData() as HoldingsRow[];
+      for (const row of rows) {
         if (instrumentIds.includes(row.instrumentId)) this.refreshLiveCells(row);
       }
       this.grid.recalc();
+      const pending = this.pendingTutorialResume;
+      if (!pending) return;
+      const current = this.tutorial?.capture();
+      if (!current || current.generation !== pending.generation || current.stepId !== pending.stepId
+          || current.actionIndex !== pending.actionIndex) {
+        this.pendingTutorialResume = null;
+      } else if (this.live() && this.feedSubscription && this.allPositionsVisible()
+          && rows.some(row => instrumentIds.includes(row.instrumentId))) {
+        this.pendingTutorialResume = null;
+        this.tutorial?.notifyResume(pending);
+      }
     });
   }
 
   private stopFeed(): void {
+    if (this.resettingPortfolio) this.pendingTutorialResume = null;
     this.feedSubscription?.unsubscribe();
     this.feedSubscription = null;
   }
 
   /** Releases the feed, document listener, lookup dialog and AMB-owned grid DOM. */
   ngOnDestroy(): void {
+    this.pendingTutorialResume = null;
     this.tutorial?.destroy();
     this.tutorial = null;
     this.tutorialEdit = null;

@@ -76,13 +76,13 @@
       </div>
       <div class="portfolio-grid__chips" role="group" [attr.aria-label]="toolbarCopy[language()].categories">
         @for (filter of categoryFilters; track filter.value) {
-          <button type="button" class="portfolio-grid__chip" [class.is-active]="categoryFilter() === filter.value" [attr.aria-pressed]="categoryFilter() === filter.value" (click)="setCategory(filter.value)">{{ filter.label[language()] }}</button>
+          <button type="button" class="portfolio-grid__chip" [attr.data-portfolio-category]="filter.value" [class.is-active]="categoryFilter() === filter.value" [attr.aria-pressed]="categoryFilter() === filter.value" (click)="setCategory(filter.value)">{{ filter.label[language()] }}</button>
         }
       </div>
       @if (searchQuery().trim() || categoryFilter() !== null) {
         <div class="portfolio-grid__filter-status">
           <span class="portfolio-grid__count" aria-live="polite">{{ visibleCount() }} {{ toolbarCopy[language()].countJoin }} {{ totalCount() }} {{ toolbarCopy[language()].positions }}</span>
-          <button type="button" class="portfolio-grid__reset" (click)="clearFilters()">{{ toolbarCopy[language()].clearFilters }}</button>
+          <button #resetFilterButton type="button" class="portfolio-grid__reset" (click)="clearFilters()">{{ toolbarCopy[language()].clearFilters }}</button>
         </div>
       }
       <span class="portfolio-grid__spacer" aria-hidden="true"></span>
