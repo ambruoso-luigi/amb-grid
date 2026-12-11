@@ -235,6 +235,9 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   private editorLanguage: PortfolioLanguage | null = null;
   private createInstrumentColumn: ((language: PortfolioLanguage) => object) | null = null;
   private editingField: string | null = null;
+  private editingRowKey: string | null = null;
+  private resettingPortfolio = false;
+  private lookupGeneration = 0;
   private updatingInstrumentEditor = false;
   private readonly pendingIdentityFormats = new Set<string>();
   private filterInstalled = false;
@@ -270,7 +273,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     const grid = this.grid;
     const factory = this.createInstrumentColumn;
     const language = this.language();
-    if (!grid || !this.gridReady || !factory || this.editingField || this.updatingInstrumentEditor || this.editorLanguage === language) return;
+    if (!grid || !this.gridReady || !factory || this.resettingPortfolio || this.editingField || this.updatingInstrumentEditor || this.editorLanguage === language) return;
     const column = factory(language) as { editor: unknown };
     this.updatingInstrumentEditor = true;
     const update = grid.updateColumnDefinition('instrument', { editor: column.editor });
@@ -431,6 +434,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   ngAfterViewInit(): void {
     const instrumentDialog = {
       open: async (options: object) => {
+        if (this.resettingPortfolio || this.editingField !== 'instrument' || !this.activeLookupKey) return null;
+        const generation = this.lookupGeneration;
         const messages = PORTFOLIO_MESSAGES[this.language()];
         const dialogOptions: NonNullable<Parameters<typeof this.lookupDialog.open>[0]> & { noResultsText: string; selectText: string; cancelText: string } = {
           ...options, title: messages.select, searchPlaceholder: messages.search,
@@ -438,7 +443,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
         };
         const record = await this.lookupDialog.open(dialogOptions) as { id: string; name: string } | null;
         const key = this.activeLookupKey;
-        if (!record || !key || !this.grid) return null;
+        if (!record || !key || !this.grid || this.resettingPortfolio || generation !== this.lookupGeneration) return null;
         if (isDuplicateInstrument(this.grid.getData() as HoldingsRow[], record.id, key)) {
           this.duplicateName = record.name;
           this.lookupError.set(PORTFOLIO_MESSAGES[this.language()].duplicate(record.name));
@@ -498,7 +503,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
         dialogOptions: { destroyOnClose: true, pagination: { enabled: false }, noResultsText: PORTFOLIO_MESSAGES[language].none,
           selectText: PORTFOLIO_MESSAGES[language].choose, cancelText: PORTFOLIO_MESSAGES[language].cancel },
         applyRecord: (cell, _patch, record) => {
-          if (!this.grid) return null;
+          if (!this.grid || this.resettingPortfolio) return null;
+          const generation = this.lookupGeneration;
           const instrument = record as Instrument;
           const row = cell.getRow().getData() as HoldingsRow;
           const key = positionKey(row);
@@ -513,7 +519,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
           this.duplicateName = null;
           this.lookupError.set('');
           queueMicrotask(() => {
-            if (!this.grid) return;
+            if (!this.grid || this.resettingPortfolio || generation !== this.lookupGeneration) return;
             const current = (this.grid.getData() as HoldingsRow[]).find((item) => positionKey(item) === key);
             if (current?.instrumentId !== instrument.id) return;
             if (this.filterInstalled) {
@@ -628,11 +634,13 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     this.grid.on('cellEditing', (event: unknown) => {
       const cell = event as EditedCell;
       this.editingField = cell.getField();
+      this.editingRowKey = positionKey(cell.getRow().getData());
       if (cell.getField() === 'instrument') this.activeLookupKey = positionKey(cell.getRow().getData());
     });
     this.grid.on('cellEdited', (event: unknown) => {
       const cell = event as EditedCell;
       this.editingField = null;
+      this.editingRowKey = null;
       if (cell.getField() === 'quantity') {
         const row = cell.getRow().getData();
         this.refreshLiveCells(row);
@@ -644,6 +652,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     this.grid.on('cellEditCancelled', (event: unknown) => {
       const cell = event as EditedCell;
       this.editingField = null;
+      this.editingRowKey = null;
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
       queueMicrotask(() => this.refreshInstrumentEditor());
     });
@@ -656,8 +665,52 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     else this.stopFeed();
   }
 
+  /** Resets the portfolio to its clean teaching scenario using current simulated quotes. */
+  async resetPortfolioForTutorial(): Promise<boolean> {
+    const grid = this.grid;
+    if (!grid || !this.gridReady || this.resettingPortfolio) return false;
+
+    this.resettingPortfolio = true;
+    this.lookupGeneration++;
+    this.stopFeed();
+    try {
+      this.lookupDialog.close(null);
+      if (this.editingRowKey && this.editingField) {
+        grid.cancelCellEdit(this.editingRowKey, this.editingField);
+      }
+      this.editingRowKey = null;
+      this.editingField = null;
+      this.activeLookupKey = null;
+      this.duplicateName = null;
+      this.lookupError.set('');
+      this.pendingIdentityFormats.clear();
+
+      const replacement = grid.replaceData(initialRows());
+      if (replacement === false) return false;
+      if (await replacement === false) return false;
+      if (this.grid !== grid || !this.gridReady) return false;
+
+      grid.clearSort();
+      this.searchQuery.set('');
+      this.categoryFilter.set(null);
+      this.applyFilters();
+      grid.recalc();
+      this.live.set(true);
+      return true;
+    } catch (error) {
+      console.error('Portfolio reset failed', error);
+      return false;
+    } finally {
+      this.resettingPortfolio = false;
+      if (this.grid === grid && this.gridReady) {
+        this.refreshInstrumentEditor();
+        this.startFeed();
+      }
+    }
+  }
+
   private startFeed(): void {
-    if (this.feedSubscription || !this.grid || !this.gridReady || !this.live() || document.hidden) return;
+    if (this.resettingPortfolio || this.feedSubscription || !this.grid || !this.gridReady || !this.live() || document.hidden) return;
     this.feedSubscription = this.feed.ticks(() =>
       (this.grid?.getData() as HoldingsRow[] | undefined)?.map((row) => row.instrumentId) ?? [],
     ).subscribe(({ instrumentIds }) => {
@@ -676,6 +729,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
 
   /** Releases the feed, document listener, lookup dialog and AMB-owned grid DOM. */
   ngOnDestroy(): void {
+    this.lookupGeneration++;
     this.gridReady = false;
     this.stopFeed();
     if (this.handleTableBuilt) this.grid?.off('tableBuilt', this.handleTableBuilt);
