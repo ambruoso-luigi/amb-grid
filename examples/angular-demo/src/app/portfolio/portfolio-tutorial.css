@@ -9,6 +9,7 @@
   --demo-crud-launch-hover-box-shadow: inset 0 1px 0 rgb(255 255 255 / 42%), 0 2px 0 #63263f, 0 7px 17px rgb(120 48 77 / 27%), 0 0 16px rgb(204 135 165 / 30%);
 }
 .portfolio-tutorial-launch[hidden], .portfolio-tutorial-launch .demo-crud-tutorial-launch[hidden] { display: none; }
+.portfolio-tutorial-launch:has(> .demo-crud-tutorial-launch[hidden]) { display: none; }
 .portfolio-tutorial-launch, .portfolio-tutorial-host { font-family: var(--demo-tutorial-font-family); }
 .portfolio-tutorial-launch .demo-crud-tutorial-launch > span:first-child { display: flex; align-items: center; }
 .portfolio-tutorial-launch .demo-crud-tutorial-launch > span:first-child svg { display: block; width: 21px; height: 21px; }
@@ -28,6 +29,34 @@
 #angular-portfolio-tutorial .demo-action-tutorial__button { background: #fff; color: #873553; border-color: #dec0ce; }
 #angular-portfolio-tutorial .demo-action-tutorial__button:hover { background: #f2e0e8; border-color: #a05272; }
 #angular-portfolio-tutorial .demo-action-tutorial__button:focus-visible { outline-color: #873553; }
+#angular-portfolio-tutorial .portfolio-tutorial__continue {
+  align-items: center;
+  background: #873553;
+  border: 1px solid #873553;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+}
+#angular-portfolio-tutorial .portfolio-tutorial__continue[hidden] { display: none; }
+#angular-portfolio-tutorial .portfolio-tutorial__continue:hover { background: #78304d; }
+#angular-portfolio-tutorial .portfolio-tutorial__continue:focus-visible { outline: 2px solid #a05272; outline-offset: 2px; }
+#angular-portfolio-tutorial .portfolio-tutorial__continue svg { display: block; width: 15px; height: 15px; }
+.portfolio-grid .demo-crud-tutorial-target::after {
+  border-color: #a05272;
+  box-shadow: 0 0 0 3px rgb(204 135 165 / 35%), 0 0 12px rgb(204 135 165 / 45%);
+}
+.portfolio-grid .demo-crud-tutorial-target--pulse:not(.tabulator-cell)::after { animation-name: portfolio-tutorial-target-pulse; }
+@keyframes portfolio-tutorial-target-pulse {
+  0%, 25.4%, 53.2%, 100% { box-shadow: 0 0 0 3px rgb(204 135 165 / 35%), 0 0 12px rgb(204 135 165 / 45%); }
+  12.7%, 40.5% { box-shadow: 0 0 0 7px rgb(204 135 165 / 48%), 0 0 22px rgb(204 135 165 / 65%); }
+}
 #angular-portfolio-tutorial [data-tutorial-action="reopen"][hidden] { display: none; }
 #angular-portfolio-tutorial .demo-action-tutorial__complete-button { background: #873553; border-color: #873553; }
 #angular-portfolio-tutorial .demo-action-tutorial__complete-button--guide { background: #faf3f6; border-color: #dec0ce; color: #873553; }
@@ -48,4 +77,5 @@
   #angular-portfolio-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__complete-button[data-tutorial-action="finish"] { animation: none; }
   .portfolio-tutorial-launch.demo-example .demo-crud-tutorial-launch::before,
   #angular-portfolio-tutorial .demo-action-tutorial__complete-button[data-tutorial-action="finish"]::before { animation: none; }
+  .portfolio-grid .demo-crud-tutorial-target--pulse:not(.tabulator-cell)::after { animation: none; }
 }

@@ -1,4 +1,4 @@
-import { createDemoActionTutorial, type TutorialStep } from '../../../../../src/demo/components/demo-action-tutorial.js';
+import { createDemoActionTutorial, type TutorialContext, type TutorialState, type TutorialStep } from '../../../../../src/demo/components/demo-action-tutorial.js';
 import { demoIcon } from '../../../../../src/demo/demo-icons.js';
 import type { PortfolioLanguage } from './portfolio-i18n';
 
@@ -61,12 +61,47 @@ const steps: TutorialStep[] = [
   { id: 'resume', titleKey: 'portfolio.resume.title', actions: [action('clear', 'portfolio.clear'), action('resume', 'portfolio.resume')] },
 ];
 
-/** Creates the dormant tutorial shell; application events will be connected later. */
+/** Coordinates the initial observation and market pause with the shared tutorial. */
 export function createPortfolioTutorial(options: {
   host: HTMLElement; launcher: HTMLButtonElement; locale: PortfolioLanguage;
   reset: () => Promise<boolean>; openGuide: () => void;
 }) {
   const { host, launcher, reset, openGuide } = options;
+  const portfolio = host.closest<HTMLElement>('.portfolio-grid');
+  const highlighted = new Set<HTMLElement>();
+  let language = options.locale;
+  const continueButton = document.createElement('button');
+  continueButton.type = 'button';
+  continueButton.className = 'portfolio-tutorial__continue';
+  continueButton.hidden = true;
+  const continueLabel = document.createElement('span');
+  const continueIcon = document.createElement('span');
+  continueIcon.innerHTML = demoIcon('arrowRight', { size: 15, strokeWidth: 2 });
+  continueIcon.setAttribute('aria-hidden', 'true');
+  continueButton.append(continueLabel, continueIcon);
+  const clearHighlights = () => {
+    highlighted.forEach(element => element.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse'));
+    highlighted.clear();
+  };
+  const update = (state: TutorialState) => {
+    launcher.hidden = !state.hidden;
+    launcher.disabled = Boolean(state.beforeRestartPending);
+    launcher.setAttribute('aria-expanded', String(!state.hidden));
+    continueLabel.textContent = language === 'it' ? 'Continua' : 'Continue';
+    continueButton.hidden = state.hidden || state.complete || state.stepId !== 'observe';
+    continueButton.disabled = state.resetting || Boolean(state.beforeRestartPending) || state.restartFailed;
+    clearHighlights();
+    if (state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed) return;
+    const selectors = state.stepId === 'observe'
+      ? ['.portfolio-grid__simulated', '.portfolio-grid__table .tabulator-header']
+      : state.stepId === 'pause' ? ['.portfolio-grid__pause'] : [];
+    for (const selector of selectors) {
+      const element = portfolio?.querySelector<HTMLElement>(selector);
+      if (!element) continue;
+      element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
+      highlighted.add(element);
+    }
+  };
   const icon = launcher.querySelector<HTMLElement>('[data-tutorial-icon]');
   if (icon) icon.innerHTML = demoIcon('tutorialPlay', { size: 21, strokeWidth: 2 });
   const controller = createDemoActionTutorial({
@@ -78,17 +113,32 @@ export function createPortfolioTutorial(options: {
       launcher.setAttribute('data-demo-tutorial-finished', '');
       if (requested) openGuide();
     },
-    onStateChange: state => launcher.setAttribute('aria-expanded', String(!state.hidden)),
+    onStateChange: update,
   });
+  host.querySelector<HTMLElement>('.demo-action-tutorial__controls')?.append(continueButton);
+  const proceed = () => {
+    const context = controller.capture();
+    if (context?.stepId === 'observe') controller.notify('observe', true, context);
+  };
+  continueButton.addEventListener('click', proceed);
   const start = () => {
     launcher.removeAttribute('data-demo-tutorial-finished');
     void controller.restart();
   };
   launcher.addEventListener('click', start);
   return {
-    setLocale: controller.setLocale,
+    capture: controller.capture,
+    notifyPause(context: TutorialContext | null) {
+      if (context?.stepId === 'pause') controller.notify('pause', true, context);
+    },
+    setLocale(locale: PortfolioLanguage) {
+      language = locale;
+      controller.setLocale(locale);
+    },
     destroy() {
       launcher.removeEventListener('click', start);
+      continueButton.removeEventListener('click', proceed);
+      clearHighlights();
       controller.destroy();
     },
   };

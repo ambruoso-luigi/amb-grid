@@ -674,9 +674,13 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   }
 
   toggleMarket(): void {
+    const context = this.tutorial?.capture() ?? null;
     this.live.update((current) => !current);
     if (this.live()) this.startFeed();
-    else this.stopFeed();
+    else {
+      this.stopFeed();
+      if (!this.live() && !this.feedSubscription) this.tutorial?.notifyPause(context);
+    }
   }
 
   /** Resets the portfolio to its clean teaching scenario using current simulated quotes. */
