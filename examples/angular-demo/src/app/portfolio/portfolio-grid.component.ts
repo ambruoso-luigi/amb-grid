@@ -250,6 +250,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   private lookupGeneration = 0;
   private updatingInstrumentEditor = false;
   private readonly pendingIdentityFormats = new Set<string>();
+  private readonly progressiveTimelines = new Map<string, { instrumentId: string; visibleSamples: number }>();
   private filterInstalled = false;
   private readonly matchesFilters = (data: object): boolean => {
     const row = data as HoldingsRow;
@@ -439,7 +440,10 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       svg.setAttribute('role', 'img');
       content.append(svg);
     }
-    const history = this.feed.historyFor(row.instrumentId);
+    const fullHistory = this.feed.historyFor(row.instrumentId);
+    const progressive = this.progressiveTimelines.get(positionKey(row));
+    const history = progressive?.instrumentId === row.instrumentId
+      ? fullHistory.slice(-progressive.visibleSamples) : fullHistory;
     const previousClose = this.quoteFor(row).previousClose;
     const low = Math.min(...history);
     const high = Math.max(...history);
@@ -569,6 +573,9 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
             if (!this.grid || this.resettingPortfolio || generation !== this.lookupGeneration) return;
             const current = (this.grid.getData() as HoldingsRow[]).find((item) => positionKey(item) === key);
             if (current?.instrumentId !== instrument.id) return;
+            if (current.instrumentId !== previousInstrumentId) {
+              this.progressiveTimelines.set(key, { instrumentId: current.instrumentId, visibleSamples: 1 });
+            }
             if (this.filterInstalled) {
               this.pendingIdentityFormats.add(key);
               this.grid.refreshFilter();
@@ -787,6 +794,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       if (await replacement === false) return false;
       if (this.grid !== grid || !this.gridReady) return false;
 
+      this.progressiveTimelines.clear();
       grid.clearSort();
       this.searchQuery.set('');
       this.categoryFilter.set(null);
@@ -814,7 +822,14 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       if (!this.grid) return;
       const rows = this.grid.getData() as HoldingsRow[];
       for (const row of rows) {
-        if (instrumentIds.includes(row.instrumentId)) this.refreshLiveCells(row);
+        if (!instrumentIds.includes(row.instrumentId)) continue;
+        const key = positionKey(row);
+        const progressive = this.progressiveTimelines.get(key);
+        if (progressive?.instrumentId === row.instrumentId) {
+          progressive.visibleSamples += 1;
+          if (progressive.visibleSamples >= TIMELINE_CAPACITY) this.progressiveTimelines.delete(key);
+        }
+        this.refreshLiveCells(row);
       }
       this.grid.recalc();
       const pending = this.pendingTutorialResume;
@@ -850,6 +865,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     this.handleTableBuilt = null;
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
     this.pendingIdentityFormats.clear();
+    this.progressiveTimelines.clear();
     this.activeLookupKey = null;
     this.createInstrumentColumn = null;
     this.lookupDialog.destroy();

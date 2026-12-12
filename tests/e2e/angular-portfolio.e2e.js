@@ -736,7 +736,7 @@ test('Multifield Lookup replaces one holding, excludes duplicates and releases i
     await expect(holdings(page)).toHaveCount(14);
     await expect(cell(first, 'price')).toHaveText(/\d+,\d{2}\s*€/);
     expect(await moneyIn(cell(first, 'price'))).not.toBe(oldPrice);
-    await expect(cell(first, 'timeline').locator('svg[aria-label*="NVDA"] rect')).toHaveCount(32);
+    await expect(cell(first, 'timeline').locator('svg[aria-label*="NVDA"] rect')).toHaveCount(1);
     const newValue = await moneyIn(cell(first, 'value'));
     const newProfit = await profitMoneyIn(first);
     near(newValue, 16 * await moneyIn(cell(first, 'price')), 0.1);
@@ -750,6 +750,7 @@ test('Multifield Lookup replaces one holding, excludes duplicates and releases i
     expect(modifiedState).toBe('modified');
 
     await portfolio(page).locator('.portfolio-grid__pause').click();
+    await expect.poll(() => cell(first, 'timeline').locator('svg[aria-label*="NVDA"] rect').count(), { timeout: 12000 }).toBeGreaterThan(1);
     await instrument.focus();
     await expect(instrument).toBeFocused();
     const liveTotal = await totalCell(page, 'value').innerText();
