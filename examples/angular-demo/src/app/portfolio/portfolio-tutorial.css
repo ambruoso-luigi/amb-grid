@@ -40,9 +40,10 @@
 #angular-portfolio-tutorial .demo-action-tutorial__button:focus-visible { outline-color: #884653; }
 #angular-portfolio-tutorial .portfolio-tutorial__continue {
   align-items: center;
-  background: #884653;
-  border: 1px solid #884653;
+  background: var(--demo-crud-launch-background);
+  border: 1px solid var(--demo-crud-launch-border-color);
   border-radius: 6px;
+  box-shadow: var(--demo-crud-launch-box-shadow);
   color: #fff;
   cursor: pointer;
   display: inline-flex;
@@ -52,9 +53,11 @@
   gap: 6px;
   min-height: 38px;
   padding: 7px 11px;
+  position: relative;
 }
 #angular-portfolio-tutorial .portfolio-tutorial__continue[hidden] { display: none; }
-#angular-portfolio-tutorial .portfolio-tutorial__continue:hover { background: #a36370; }
+#angular-portfolio-tutorial .portfolio-tutorial__continue:not([hidden]):not(:disabled) { animation: portfolio-tutorial-glow 4.15s ease-in-out infinite; }
+#angular-portfolio-tutorial .portfolio-tutorial__continue:hover:not(:disabled) { background: var(--demo-crud-launch-hover-background); border-color: var(--demo-crud-launch-hover-border-color); box-shadow: var(--demo-crud-launch-hover-box-shadow); }
 #angular-portfolio-tutorial .portfolio-tutorial__continue:focus-visible { outline: 2px solid #884653; outline-offset: 2px; }
 #angular-portfolio-tutorial .portfolio-tutorial__continue svg { display: block; width: 15px; height: 15px; }
 .portfolio-grid .demo-crud-tutorial-target::after {
@@ -63,11 +66,18 @@
 }
 .portfolio-grid .demo-crud-tutorial-target--pulse:not(.tabulator-cell)::after { animation-name: portfolio-tutorial-target-pulse; }
 .portfolio-grid .tabulator-cell.demo-crud-tutorial-target::after { border-color: #e2c9ce; box-shadow: 0 0 0 2px rgb(248 235 239 / 82%), 0 0 12px rgb(233 188 200 / 75%); }
+.portfolio-grid :is(.portfolio-grid__chip, .portfolio-grid__simulated, .portfolio-grid__pause, .portfolio-grid__reset).demo-crud-tutorial-target::after { border-radius: inherit; }
+.portfolio-grid .demo-crud-tutorial-target.portfolio-tutorial-target--observe::after {
+  border-color: #e2c9ce;
+  box-shadow: 0 0 0 2px rgb(248 235 239 / 55%), 0 0 8px rgb(233 188 200 / 40%);
+  opacity: .6;
+}
 @supports (mask-composite: exclude) {
   .portfolio-grid .tabulator-cell.demo-crud-tutorial-target::after {
     background: conic-gradient(from var(--demo-crud-trace-angle, 0deg), #d39aa7, #e9bcc8 55deg, transparent 115deg 245deg, #f1dce2 305deg, #d39aa7);
     filter: drop-shadow(0 0 4px #e9bcc8);
   }
+  .portfolio-grid .tabulator-cell.demo-crud-tutorial-target.portfolio-tutorial-target--observe::after { filter: drop-shadow(0 0 2px #e9bcc8); }
 }
 @keyframes portfolio-tutorial-target-pulse {
   0%, 25.4%, 53.2%, 100% { box-shadow: 0 0 0 2px rgb(248 235 239 / 82%), 0 0 12px rgb(233 188 200 / 75%); }
@@ -83,9 +93,24 @@
 .portfolio-tutorial-launch .demo-crud-tutorial-launch:not([data-demo-tutorial-finished]),
 #angular-portfolio-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__complete-button[data-tutorial-action="finish"] { animation-name: portfolio-tutorial-glow; }
 .portfolio-tutorial-launch.demo-example .demo-crud-tutorial-launch:not([hidden]):not([data-demo-crud-rays-consumed])::before,
-#angular-portfolio-tutorial .demo-action-tutorial__complete-button[data-tutorial-action="finish"]::before {
+#angular-portfolio-tutorial .demo-action-tutorial__complete-button[data-tutorial-action="finish"]::before,
+#angular-portfolio-tutorial .portfolio-tutorial__continue:not([hidden]):not(:disabled)::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cdefs%3E%3ClinearGradient id='wine' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23A36370'/%3E%3Cstop offset='.42' stop-color='%23B57884'/%3E%3Cstop offset='.78' stop-color='%23D39AA7'/%3E%3Cstop offset='1' stop-color='%23E2C9CE' stop-opacity='.78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23wine)'%3E%3Cpath d='M0 0 C-1 -2.2 -2.8 -6.5 -2.8 -9.5 C-2.8 -12 -1.5 -13.5 0 -13.5 C1.5 -13.5 2.8 -12 2.8 -9.5 C2.8 -6.5 1 -2.2 0 0Z' transform='translate(19 16)'/%3E%3Cpath d='M0 0 C-1 -2.2 -2.8 -6.5 -2.8 -9.5 C-2.8 -12 -1.5 -13.5 0 -13.5 C1.5 -13.5 2.8 -12 2.8 -9.5 C2.8 -6.5 1 -2.2 0 0Z' transform='translate(27 18) rotate(45)'/%3E%3Cpath d='M0 0 C-1 -2.2 -2.8 -6.5 -2.8 -9.5 C-2.8 -12 -1.5 -13.5 0 -13.5 C1.5 -13.5 2.8 -12 2.8 -9.5 C2.8 -6.5 1 -2.2 0 0Z' transform='translate(28 27) rotate(90)'/%3E%3C/g%3E%3C/svg%3E");
   filter: drop-shadow(0 0 3px #d39aa7) drop-shadow(0 0 6px #a36370);
+}
+#angular-portfolio-tutorial .portfolio-tutorial__continue:not([hidden]):not(:disabled)::before {
+  content: '';
+  position: absolute;
+  right: -17px;
+  top: -17px;
+  width: 42px;
+  height: 38px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+  animation: demo-crud-rays 4.15s ease-in-out infinite;
 }
 @keyframes portfolio-tutorial-glow {
   0%, 25.4%, 53.2%, 100% { box-shadow: inset 0 1px 0 rgb(255 255 255 / 38%), inset 0 -1px 0 rgb(109 56 66 / 35%), 0 2px 0 #6d3842, 0 0 0 2px rgb(226 201 206 / 64%), 0 0 16px rgb(211 154 167 / 58%), 0 6px 14px rgb(136 70 83 / 25%); }
@@ -93,9 +118,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-tutorial-launch .demo-crud-tutorial-launch:not([data-demo-tutorial-finished]),
-  #angular-portfolio-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__complete-button[data-tutorial-action="finish"] { animation: none; }
+  #angular-portfolio-tutorial[data-tutorial-step="complete"] .demo-action-tutorial__complete-button[data-tutorial-action="finish"],
+  #angular-portfolio-tutorial .portfolio-tutorial__continue:not([hidden]):not(:disabled) { animation: none; }
   .portfolio-tutorial-launch.demo-example .demo-crud-tutorial-launch::before,
-  #angular-portfolio-tutorial .demo-action-tutorial__complete-button[data-tutorial-action="finish"]::before { animation: none; }
+  #angular-portfolio-tutorial .demo-action-tutorial__complete-button[data-tutorial-action="finish"]::before,
+  #angular-portfolio-tutorial .portfolio-tutorial__continue:not([hidden]):not(:disabled)::before { animation: none; }
   .portfolio-grid .demo-crud-tutorial-target--pulse:not(.tabulator-cell)::after { animation: none; }
   .portfolio-grid .tabulator-cell.demo-crud-tutorial-target::after { animation: none; background: none; border-color: #d39aa7; filter: none; mask: none; padding: 0; }
+  .portfolio-grid .tabulator-cell.demo-crud-tutorial-target.portfolio-tutorial-target--observe::after { border-color: #e2c9ce; }
 }

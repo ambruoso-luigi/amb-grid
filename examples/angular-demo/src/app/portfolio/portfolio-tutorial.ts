@@ -75,7 +75,8 @@ export function createPortfolioTutorial(options: {
 }) {
   const { host, launcher, grid, reset, openGuide, isQuantityResultValid } = options;
   const portfolio = host.closest<HTMLElement>('.portfolio-grid');
-  const highlighted = new Set<HTMLElement>();
+  type HighlightMode = 'observe' | 'action';
+  const highlighted = new Map<HTMLElement, HighlightMode>();
   let currentState: TutorialState | null = null;
   let activeStep: string | null = null;
   let revision = 0;
@@ -96,32 +97,44 @@ export function createPortfolioTutorial(options: {
   recovery.setAttribute('aria-live', 'polite');
   recovery.hidden = true;
   const clearHighlights = () => {
-    highlighted.forEach(element => element.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse'));
+    highlighted.forEach((_mode, element) => element.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse', 'portfolio-tutorial-target--observe'));
     highlighted.clear();
   };
   const cellTarget = (step: string | null, actionIndex: number) => step === 'quantity'
     ? { id: 'pos-001', field: actionIndex === 1 ? 'value' : 'quantity' } : step === 'instrument' ? { id: 'pos-002', field: 'instrument' } : null;
-  const addHighlight = (element: Element | false | null | undefined) => {
+  const addHighlight = (targets: Map<HTMLElement, HighlightMode>, element: Element | false | null | undefined, mode: HighlightMode) => {
     if (!(element instanceof HTMLElement)) return;
-    element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
-    highlighted.add(element);
+    targets.set(element, mode);
   };
   const refreshHighlights = () => {
-    clearHighlights();
+    const targets = new Map<HTMLElement, HighlightMode>();
     const state = currentState;
-    if (!alive || !state || state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed) return;
-    const selectors = state.stepId === 'observe'
-      ? ['.portfolio-grid__simulated']
-      : state.stepId === 'pause' ? ['.portfolio-grid__pause']
-      : state.stepId === 'filter' ? ['[data-portfolio-category="ETF"]']
-      : state.stepId === 'resume' && state.actionIndex === 0 ? ['.portfolio-grid__reset']
-      : state.stepId === 'resume' && state.actionIndex === 1 ? ['.portfolio-grid__pause'] : [];
-    for (const selector of selectors) addHighlight(portfolio?.querySelector<HTMLElement>(selector));
-    if (state.stepId === 'observe' || (state.stepId === 'quantity' && state.actionIndex === 1)) {
-      addHighlight(portfolio?.querySelector<HTMLElement>('.portfolio-grid__top-summary--value')?.closest('.tabulator-cell'));
+    if (alive && state && !state.hidden && !state.complete && !state.destroyed && !state.resetting && !state.beforeRestartPending && !state.restartFailed) {
+      const selectors = state.stepId === 'observe'
+        ? ['.portfolio-grid__simulated']
+        : state.stepId === 'pause' ? ['.portfolio-grid__pause']
+        : state.stepId === 'filter' ? ['[data-portfolio-category="ETF"]']
+        : state.stepId === 'resume' && state.actionIndex === 0 ? ['.portfolio-grid__reset']
+        : state.stepId === 'resume' && state.actionIndex === 1 ? ['.portfolio-grid__pause'] : [];
+      for (const selector of selectors) addHighlight(targets, portfolio?.querySelector<HTMLElement>(selector), state.stepId === 'observe' ? 'observe' : 'action');
+      const observingResult = state.stepId === 'quantity' && state.actionIndex === 1;
+      if (state.stepId === 'observe' || observingResult) {
+        addHighlight(targets, portfolio?.querySelector<HTMLElement>('.portfolio-grid__top-summary--value')?.closest('.tabulator-cell'), 'observe');
+      }
+      const target = cellTarget(state.stepId, state.actionIndex);
+      if (target) addHighlight(targets, grid.getCellElement(target.id, target.field), observingResult ? 'observe' : 'action');
     }
-    const target = cellTarget(state.stepId, state.actionIndex);
-    if (target) addHighlight(grid.getCellElement(target.id, target.field));
+    for (const [element] of highlighted) {
+      if (targets.has(element)) continue;
+      element.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse', 'portfolio-tutorial-target--observe');
+      highlighted.delete(element);
+    }
+    for (const [element, mode] of targets) {
+      if (highlighted.get(element) === mode) continue;
+      if (!highlighted.has(element)) element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
+      element.classList.toggle('portfolio-tutorial-target--observe', mode === 'observe');
+      highlighted.set(element, mode);
+    }
   };
   const revealCell = async (step: string, actionIndex: number, version: number) => {
     const target = cellTarget(step, actionIndex);
