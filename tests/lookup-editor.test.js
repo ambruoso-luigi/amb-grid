@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { lookup as createLookupEditor } from '../src/lib/editors/lookup-editor.js';
 import { getLookupMetadata, setLookupMetadata } from '../src/lib/lookup-metadata.js';
 import { invokeCellAuxiliaryAction } from '../src/lib/table/keyboard-auxiliary.js';
+import { registerKeyboardNavigationContext } from '../src/lib/table/keyboard-bindings.js';
 
 const records = [
     { id: 'ACTIVE', description: 'Active' },
@@ -67,6 +68,7 @@ const createHarness = ({
     let editing = dialogLifecycle.editing !== false;
     const cellElement = {
         dataset: {},
+        focus: vi.fn(),
         classList: {
             contains: className => className === 'tabulator-editing' && editing
         }
@@ -174,6 +176,7 @@ const createHarness = ({
         nextCell,
         previousCell,
         rowData,
+        row,
         applyRecord,
         success,
         table
@@ -1014,6 +1017,104 @@ describe('lookup editor blur commits', () => {
         expect(harness.cell.edit).toHaveBeenCalledOnce();
         expect(harness.table.off).toHaveBeenCalledWith('cellEdited', expect.any(Function));
         expect(harness.table.off).toHaveBeenCalledWith('cellEditCancelled', expect.any(Function));
+    });
+
+    test.each(['edit', 'unsupported'])('uses editing for %s after a dialog selection', async mode => {
+        const harness = createHarness({
+            activateAuxiliary: true,
+            dialogLifecycle: { closeOnSuccess: true, event: 'cellEdited' },
+            options: { afterDialogSelection: mode, dialog: { open: vi.fn(async () => records[1]) } }
+        });
+        await openLookupDialog(harness.cell);
+        expect(harness.cell.edit).toHaveBeenCalledOnce();
+        expect(harness.cellElement.focus).not.toHaveBeenCalled();
+        expect(harness.table.off).toHaveBeenCalledTimes(2);
+    });
+
+    test('focuses once without editing after a same-value mapped selection', async () => {
+        const harness = createHarness({
+            activateAuxiliary: true,
+            dialogLifecycle: { closeOnSuccess: true, event: 'cellEditCancelled' },
+            options: { afterDialogSelection: 'focus', mapToRow: { status: 'id' }, dialog: { open: vi.fn(async () => records[0]) } }
+        });
+        await openLookupDialog(harness.cell);
+        expect(harness.applyRecord).toHaveBeenCalledOnce();
+        expect(harness.cellElement.focus).toHaveBeenCalledOnce();
+        expect(harness.cell.edit).not.toHaveBeenCalled();
+        expect(harness.table.off).toHaveBeenCalledTimes(2);
+    });
+
+    test('passes navigation mode to the existing sequential runtime', async () => {
+        const harness = createHarness({
+            activateAuxiliary: true,
+            dialogLifecycle: { closeOnSuccess: true },
+            options: { afterDialogSelection: 'next', dialog: { open: vi.fn(async () => records[1]) } }
+        });
+        const navigateAfterClose = vi.fn();
+        const unregister = registerKeyboardNavigationContext(harness.table, { navigateAfterClose });
+        try {
+            await openLookupDialog(harness.cell);
+            expect(navigateAfterClose).toHaveBeenCalledOnce();
+            expect(navigateAfterClose).toHaveBeenCalledWith(harness.cell, 'next', 'navigation');
+            expect(harness.cell.edit).not.toHaveBeenCalled();
+        } finally { unregister(); }
+    });
+
+    test.each([undefined, false])('does not open an editor when navigation is unavailable (%s)', async enabled => {
+        const harness = createHarness({
+            activateAuxiliary: true,
+            dialogLifecycle: { closeOnSuccess: true },
+            options: { afterDialogSelection: 'next', dialog: { open: vi.fn(async () => records[1]) } }
+        });
+        const navigateAfterClose = vi.fn();
+        const unregister = enabled === false
+            ? registerKeyboardNavigationContext(harness.table, { keyboardNavigationOptions: { enabled }, navigateAfterClose })
+            : () => {};
+        try {
+            await openLookupDialog(harness.cell);
+            expect(navigateAfterClose).not.toHaveBeenCalled();
+            expect(harness.cell.edit).not.toHaveBeenCalled();
+            expect(harness.table.navigateNext).not.toHaveBeenCalled();
+        } finally { unregister(); }
+    });
+
+    test.each(['cancel', 'reject', 'validation', 'removed'])('does not focus after %s', async reason => {
+        const harness = createHarness({
+            activateAuxiliary: true,
+            dialogLifecycle: { closeOnSuccess: reason !== 'validation' },
+            options: {
+                afterDialogSelection: 'focus',
+                dialog: { open: vi.fn(async () => reason === 'cancel' ? null : records[1]) },
+                ...(reason === 'reject' ? { mapToRow: { status: 'id' }, applyRecord: () => false } : {})
+            }
+        });
+        if (reason === 'removed') harness.row.getCell = () => null;
+        await openLookupDialog(harness.cell);
+        expect(harness.cellElement.focus).not.toHaveBeenCalled();
+        expect(harness.cell.edit).not.toHaveBeenCalled();
+        if (reason === 'validation' || reason === 'removed') expect(harness.table.off).toHaveBeenCalledTimes(2);
+    });
+
+    test.each(['focus changed', 'grid destroyed'])('ignores a deferred action when %s', async reason => {
+        const frames = [];
+        const originalAnimationFrame = globalThis.requestAnimationFrame;
+        globalThis.requestAnimationFrame = callback => frames.push(callback);
+        const harness = createHarness({
+            activateAuxiliary: true,
+            dialogLifecycle: { closeOnSuccess: true },
+            options: { afterDialogSelection: 'focus', dialog: { open: vi.fn(async () => records[1]) } }
+        });
+        const unregister = registerKeyboardNavigationContext(harness.table, {});
+        try {
+            await openLookupDialog(harness.cell);
+            if (reason === 'focus changed') globalThis.document.activeElement = {};
+            else unregister();
+            frames.forEach(callback => callback());
+            expect(harness.cellElement.focus).not.toHaveBeenCalled();
+        } finally {
+            unregister();
+            globalThis.requestAnimationFrame = originalAnimationFrame;
+        }
     });
 
     test('reopens once when a same-value dialog selection closes without lifecycle events', async () => {

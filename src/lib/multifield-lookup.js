@@ -113,6 +113,7 @@ const mergeCssClass = (...classes) => {
  * @typedef {{
  *   caseSensitive?: boolean,
  *   showDescription?: boolean,
+ *   afterDialogSelection?: import('./editors/lookup-editor.js').LookupAfterDialogSelection,
  *   applyRecord?: AMBMultifieldApplyRecord,
  *   [key: string]: unknown
  * }} AMBMultifieldEditorOptions

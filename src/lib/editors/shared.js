@@ -287,12 +287,15 @@ export const navigateToCandidate = candidate => {
     return candidate.edit() !== false;
 };
 
-export const navigateEditableCellAfterClose = (cell, direction = 'next') => {
+export const navigateEditableCellAfterClose = (cell, direction = 'next', mode = 'editing') => {
     const context = getKeyboardNavigationContext(cell?.getTable?.());
     if (context?.keyboardNavigationOptions?.enabled !== false && context?.navigateAfterClose) {
-        void context.navigateAfterClose(cell, direction);
+        if (mode === 'editing') void context.navigateAfterClose(cell, direction);
+        else void context.navigateAfterClose(cell, direction, mode);
         return;
     }
+    // The legacy fallback opens editors and cannot implement navigation mode.
+    if (mode === 'navigation') return;
     globalThis.setTimeout(() => {
         const row = cell && cell.getRow && cell.getRow();
         const cells = row && typeof row.getCells === 'function'

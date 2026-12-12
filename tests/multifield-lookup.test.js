@@ -164,7 +164,8 @@ const createMultifieldLookupEditorHarness = ({
         cadastralCode: '',
         ...initialRowData
     };
-    const cellElement = { dataset: {} };
+    const cellElement = { dataset: {}, focus: vi.fn() };
+    const table = { on: vi.fn(), off: vi.fn() };
     const applyRecord = vi.fn((_cell, patch) => {
         Object.assign(rowData, patch);
         return true;
@@ -179,9 +180,11 @@ const createMultifieldLookupEditorHarness = ({
         getField: () => 'municipality',
         getRow: () => row,
         getElement: () => cellElement,
+        getTable: () => table,
         navigateNext: vi.fn(),
         navigatePrev: vi.fn()
     };
+    row.getCell = () => cell;
     const success = vi.fn(value => {
         rowData.municipality = value;
     });
@@ -199,6 +202,7 @@ const createMultifieldLookupEditorHarness = ({
         applyRecord,
         cancel,
         cell,
+        cellElement,
         column,
         container,
         input: container.children[0],
@@ -423,6 +427,22 @@ describe('AMB.multifieldLookup', () => {
 
         expect(column.editor._ambLookupConfig.showDescription).toBe(false);
         expect(column).not.toHaveProperty('editorOptions');
+    });
+
+    test('masterColumn forwards afterDialogSelection through editorOptions', async () => {
+        const originalDocument = globalThis.document;
+        globalThis.document = { createElement };
+        try {
+            const harness = createMultifieldLookupEditorHarness({ columnOptions: {
+                dialog: { open: vi.fn(async () => milanoRecord) },
+                editorOptions: { afterDialogSelection: 'focus' }
+            } });
+            await harness.container.children[1].dispatch('click');
+            await Promise.resolve();
+            expect(harness.cellElement.focus).toHaveBeenCalledOnce();
+            expect(harness.applyRecord).toHaveBeenCalledOnce();
+            expect(harness.column).not.toHaveProperty('editorOptions');
+        } finally { globalThis.document = originalDocument; }
     });
 
     test('masterColumn keeps editor overrides out of the column definition', () => {

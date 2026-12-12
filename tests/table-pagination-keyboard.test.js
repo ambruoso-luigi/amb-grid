@@ -8,7 +8,7 @@ import {
 } from '../src/lib/editors/shared.js';
 import { GRID_SHORTCUTS, matchesShortcut } from '../src/lib/table/keyboard-shortcuts.js';
 import { setAmbColumnMetadata } from '../src/lib/table/column-metadata.js';
-import { normalizeKeyboardNavigationOptions } from '../src/lib/table/keyboard-bindings.js';
+import { getKeyboardNavigationContext, normalizeKeyboardNavigationOptions } from '../src/lib/table/keyboard-bindings.js';
 
 const flush = async () => {
     for (let index = 0; index < 8; index += 1) await Promise.resolve();
@@ -1173,6 +1173,27 @@ describe('table pagination keyboard runtime', () => {
         }
         cells.forEach(cell => expect(cell.edit).not.toHaveBeenCalled());
         expect(callback).not.toHaveBeenCalled();
+        harness.runtime.destroy();
+    });
+
+    test('post-dialog navigation visits a readonly destination without editing', async () => {
+        const source = createCandidate({ field: 'source' });
+        const readonly = createCandidate({ field: 'readonly', editable: false });
+        const harness = createHarness({ cells: [source, readonly], enabled: false });
+        await getKeyboardNavigationContext(harness.table).navigateAfterClose(source, 'next', 'navigation');
+        expect(globalThis.document.activeElement).toBe(readonly.getElement());
+        expect(readonly.edit).not.toHaveBeenCalled();
+        harness.runtime.destroy();
+    });
+
+    test('post-dialog navigation at the grid boundary uses the existing outside-grid path', async () => {
+        const source = createCandidate({ field: 'source' });
+        const harness = createHarness({ cells: [source], enabled: false });
+        const blur = vi.fn();
+        globalThis.document.activeElement = { blur };
+        await getKeyboardNavigationContext(harness.table).navigateAfterClose(source, 'next', 'navigation');
+        expect(blur).toHaveBeenCalledOnce();
+        expect(source.edit).not.toHaveBeenCalled();
         harness.runtime.destroy();
     });
 

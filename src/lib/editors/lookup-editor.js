@@ -2,7 +2,9 @@ import { LookupDialog } from '../../ui/lookup-dialog.js';
 import { consumeCellAuxiliaryAction, registerCellAuxiliaryAction } from '../table/keyboard-auxiliary.js';
 import { ensureLookupMetadata, setLookupMetadata } from '../lookup-metadata.js';
 import { getKeyboardNavigationContext } from '../table/keyboard-bindings.js';
-import { containEditorSpatialNavigation, getInitialValue, getLookupOptionValue, handleEditorCommitCancelKeydown, navigateEditableCellAfterClose, navigateToCandidate } from './shared.js';
+import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValue, getLookupOptionValue, handleEditorCommitCancelKeydown, navigateEditableCellAfterClose, navigateToCandidate } from './shared.js';
+
+/** @typedef {'edit'|'focus'|'next'} LookupAfterDialogSelection */
 
 /**
  * @callback LookupSuccessHandler
@@ -97,6 +99,7 @@ import { containEditorSpatialNavigation, getInitialValue, getLookupOptionValue, 
      * @param {string} [options.searchPlaceholder='Search...'] - Placeholder shown in the lookup dialog search input.
      * @param {Object<string, string>} [options.mapToRow] - Mapping from grid row fields to lookup record fields.
      * @param {LookupApplyRecordHandler} [options.applyRecord] - Inspect a selected record and row before any update. Return a patch to merge with mapped fields, `undefined` to accept them unchanged, or `null`/`false` to reject without changing the row; rejection leaves the editor open. Not called on cancel or for invalid typed values. AMB Grid applies the accepted patch through its normal validation and CRUD cycle.
+     * @param {LookupAfterDialogSelection} [options.afterDialogSelection='edit'] - Action after a confirmed dialog selection.
      * @param {LookupOpenDialogHandler} [options.onOpenDialog] - Handle opening the lookup dialog.
      * @param {LookupInvalidCodeHandler} [options.onInvalidCode] - Handle an invalid typed lookup code.
      * @param {object} [options.dialogOptions] - Options forwarded to `LookupDialog.open`. Editor-calculated title, columns, data, and search fields take precedence.
@@ -268,7 +271,7 @@ export function lookup(lookupInstance, options = {}) {
                 closeWithSuccess(value);
             };
 
-            const reopenAfterDialogSelection = () => {
+            const completeAfterDialogSelection = () => {
                 const table = cell.getTable && cell.getTable();
                 const cellElement = cell.getElement && cell.getElement();
 
@@ -295,13 +298,32 @@ export function lookup(lookupInstance, options = {}) {
                     || editedCell?.getElement?.() === cellElement
                 );
                 const scheduleReopen = () => {
+                    const mode = ['focus', 'next'].includes(normalizedOptions.afterDialogSelection)
+                        ? normalizedOptions.afterDialogSelection : 'edit';
+                    const activeElement = globalThis.document?.activeElement;
+                    const navigationContext = getKeyboardNavigationContext(table);
                     const reopen = () => {
-                        const destinationCell = row?.getCell?.(field) || cell;
+                        if (mode !== 'edit') {
+                            const currentFocus = globalThis.document?.activeElement;
+                            if (table.element?.isConnected === false
+                                || (navigationContext && getKeyboardNavigationContext(table) !== navigationContext)) return;
+                            if (cellElement?.classList?.contains('tabulator-editing')) return;
+                            if (currentFocus && currentFocus !== activeElement
+                                && currentFocus !== globalThis.document?.body
+                                && currentFocus !== globalThis.document?.documentElement
+                                && currentFocus !== cellElement
+                                && !cellElement?.contains?.(currentFocus)) return;
+                        }
+                        const destinationCell = mode === 'edit'
+                            ? row?.getCell?.(field) || cell
+                            : typeof row?.getCell === 'function' ? row.getCell(field) : cell;
                         const destinationElement = destinationCell?.getElement?.();
 
                         if (!destinationElement || destinationElement.isConnected === false) return;
 
-                        navigateToCandidate(destinationCell);
+                        if (mode === 'focus') focusCellWithoutEditing(destinationCell);
+                        else if (mode === 'next') navigateEditableCellAfterClose(destinationCell, 'next', 'navigation');
+                        else navigateToCandidate(destinationCell);
                     };
 
                     if (typeof globalThis.requestAnimationFrame === 'function') {
@@ -836,7 +858,7 @@ export function lookup(lookupInstance, options = {}) {
                     if (normalizedOptions.mapToRow && appliedRecord === null) return;
 
                     input.value = String(committedValue ?? '');
-                    const reopen = reopenAfterDialogSelection();
+                    const reopen = completeAfterDialogSelection();
 
                     try {
                         closeWithLookupItem(String(committedValue ?? ''), selected);

@@ -99,7 +99,7 @@ export const createKeyboardNavigationRuntime = ({
     const unregisterKeyboardContext = registerKeyboardNavigationContext(table, {
         keyboardNavigationOptions: navigationOptions,
         getGrid,
-        navigateAfterClose: (cell, direction) => moveSequentially(cell, direction, 'editing')
+        navigateAfterClose: (cell, direction, mode = 'editing') => moveSequentially(cell, direction, mode)
     });
 
     if (!tableElement) {
