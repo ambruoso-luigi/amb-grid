@@ -313,7 +313,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     this.categoryFilter.set(category);
     this.applyFilters();
     const grid = this.grid;
-    if (context?.stepId !== 'filter' || !grid || category !== 'ETF' || this.categoryFilter() !== 'ETF' || this.live() || this.feedSubscription) return;
+    if (context?.stepId !== 'filter' || !grid || category !== 'ETF' || this.categoryFilter() !== 'ETF') return;
     const all = grid.getData() as HoldingsRow[];
     const active = grid.getData('active') as HoldingsRow[];
     const expected = all.filter(this.matchesFilters);
@@ -345,7 +345,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   private isTutorialQuantityResultValid(): boolean {
     const grid = this.grid;
     const initial = INITIAL_POSITIONS.find(position => position.id === 'pos-001');
-    if (!grid || !initial || this.live() || this.feedSubscription || this.editingField || this.resettingPortfolio) return false;
+    if (!grid || !initial || this.editingField || this.resettingPortfolio) return false;
     const row = (grid.getData('active') as HoldingsRow[]).find(position => positionKey(position) === initial.id);
     return Boolean(row && row.instrumentId === initial.instrumentId && Number.isFinite(row.quantity)
       && Number.isInteger(row.quantity) && row.quantity > initial.quantity);
@@ -585,8 +585,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
                 && catalogInstrument && current.instrument === catalogInstrument.name
                 && current.ticker === catalogInstrument.ticker && current.type === catalogInstrument.category
                 && current.quantity === selection.quantity && current.averageCost === selection.averageCost
-                && !isDuplicateInstrument(this.grid.getData() as HoldingsRow[], current.instrumentId, key)
-                && !this.live() && !this.feedSubscription) {
+                && !isDuplicateInstrument(this.grid.getData() as HoldingsRow[], current.instrumentId, key)) {
               this.tutorial?.notifyInstrument(context);
             }
           });
@@ -715,7 +714,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
             && tutorialEdit.key === 'pos-001' && positionKey(row) === tutorialEdit.key
             && row.instrumentId === initial.instrumentId && Number.isFinite(row.quantity)
             && Number.isInteger(row.quantity) && row.quantity > initial.quantity
-            && row.quantity !== tutorialEdit.quantity && !this.live() && !this.feedSubscription) {
+            && row.quantity !== tutorialEdit.quantity) {
           this.tutorial?.notifyQuantity(tutorialEdit.context);
         }
       }
