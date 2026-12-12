@@ -268,6 +268,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     this.tutorial?.setLocale(this.language());
     if (this.duplicateName) this.lookupError.set(PORTFOLIO_MESSAGES[this.language()].duplicate(this.duplicateName));
     if (this.grid && this.gridReady) this.refreshLanguage();
+    this.tutorial?.refreshQuantityResult();
   }
 
   private refreshLanguage(): void {
@@ -341,6 +342,15 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       && this.visibleCount() === active.length && this.totalCount() === all.length;
   }
 
+  private isTutorialQuantityResultValid(): boolean {
+    const grid = this.grid;
+    const initial = INITIAL_POSITIONS.find(position => position.id === 'pos-001');
+    if (!grid || !initial || this.live() || this.feedSubscription || this.editingField || this.resettingPortfolio) return false;
+    const row = (grid.getData('active') as HoldingsRow[]).find(position => positionKey(position) === initial.id);
+    return Boolean(row && row.instrumentId === initial.instrumentId && Number.isFinite(row.quantity)
+      && Number.isInteger(row.quantity) && row.quantity > initial.quantity);
+  }
+
   private updateCounts(): void {
     if (!this.grid) return;
     this.totalCount.set(this.grid.getData().length);
@@ -379,6 +389,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     }
     this.updateCounts();
     this.refreshVisibleRows();
+    this.tutorial?.refreshQuantityResult();
   }
 
   private derivedFor(row: HoldingsRow) {
@@ -566,6 +577,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
             this.refreshVisibleRows();
             this.grid.recalc();
             this.activeLookupKey = null;
+            this.tutorial?.refreshQuantityResult();
             const initial = INITIAL_POSITIONS.find(position => position.id === 'pos-002');
             const catalogInstrument = instrumentsById.get(instrument.id);
             if (context?.stepId === 'instrument' && key === 'pos-002' && initial
@@ -686,6 +698,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       this.tutorialEdit = cell.getField() === 'quantity'
         ? { context: this.tutorial?.capture() ?? null, key: positionKey(row), quantity: row.quantity } : null;
       if (cell.getField() === 'instrument') this.activeLookupKey = positionKey(cell.getRow().getData());
+      this.tutorial?.refreshQuantityResult();
     });
     this.grid.on('cellEdited', (event: unknown) => {
       const cell = event as EditedCell;
@@ -707,6 +720,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
         }
       }
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
+      this.tutorial?.refreshQuantityResult();
       queueMicrotask(() => this.refreshInstrumentEditor());
     });
     this.grid.on('cellEditCancelled', (event: unknown) => {
@@ -715,6 +729,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       this.editingField = null;
       this.editingRowKey = null;
       if (cell.getField() === 'instrument') this.activeLookupKey = null;
+      this.tutorial?.refreshQuantityResult();
       queueMicrotask(() => this.refreshInstrumentEditor());
     });
     const host = this.tutorialHost?.nativeElement;
@@ -722,6 +737,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     if (host && launcher) {
       this.tutorial = createPortfolioTutorial({
         host, launcher, grid, locale: this.language(),
+        isQuantityResultValid: () => this.isTutorialQuantityResultValid(),
         reset: () => {
           this.pendingTutorialResume = null;
           return this.resetPortfolioForTutorial();
@@ -744,6 +760,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       this.stopFeed();
       if (!this.live() && !this.feedSubscription) this.tutorial?.notifyPause(context);
     }
+    this.tutorial?.refreshQuantityResult();
   }
 
   /** Resets the portfolio to its clean teaching scenario using current simulated quotes. */

@@ -11,7 +11,10 @@ const translations: Record<PortfolioLanguage, Record<string, string>> = {
     'portfolio.pause.title': 'Metti in pausa il mercato',
     'portfolio.pause': 'Premi il pulsante Pausa per interrompere gli aggiornamenti delle quotazioni. Potrai così modificare il portafoglio senza che i prezzi continuino a cambiare.',
     'portfolio.quantity.title': 'Modifica una posizione',
-    'portfolio.quantity': 'Nella riga Apple modifica Quantity inserendo un numero superiore alla quantità attuale, ad esempio 30. Osserva come cambiano il valore della posizione e il valore totale del portafoglio.',
+    'portfolio.quantity': 'Nella riga Apple modifica [[Quantity]] inserendo un numero superiore alla quantità attuale, ad esempio 30.',
+    'portfolio.quantity.result.title': 'Osserva il risultato',
+    'portfolio.quantity.result': 'Aumentando la quantità sono aumentati anche il valore della posizione ([[Value]]) e il valore complessivo del portafoglio ([[TOTAL VALUE]]). Premi Continua per proseguire.',
+    'portfolio.quantity.recovery': 'Metti in pausa il mercato, mostra Apple e verifica che la quantità sia superiore a quella iniziale. Completa eventuali modifiche aperte.',
     'portfolio.instrument.title': 'Sostituisci uno strumento finanziario',
     'portfolio.instrument': 'Seleziona la cella Instrument della riga Microsoft e premi F2. Cerca NVIDIA e selezionala per sostituire lo strumento. Osserva come vengono aggiornate automaticamente le informazioni collegate.',
     'portfolio.filter.title': 'Filtra il portafoglio',
@@ -32,7 +35,10 @@ const translations: Record<PortfolioLanguage, Record<string, string>> = {
     'portfolio.pause.title': 'Pause the market',
     'portfolio.pause': 'Press Pause to stop quote updates. You can then edit the portfolio without prices continuing to change.',
     'portfolio.quantity.title': 'Edit a position',
-    'portfolio.quantity': 'In the Apple row, edit Quantity by entering a number greater than the current quantity, for example 30. Watch how the position value and the total portfolio value change.',
+    'portfolio.quantity': 'In the Apple row, edit [[Quantity]] by entering a number greater than the current quantity, for example 30.',
+    'portfolio.quantity.result.title': 'Observe the result',
+    'portfolio.quantity.result': 'Increasing the quantity has also increased the position value ([[Value]]) and the total portfolio value ([[TOTAL VALUE]]). Select Continue to proceed.',
+    'portfolio.quantity.recovery': 'Pause the market, show Apple and make sure its quantity is greater than the initial quantity. Finish any open edits.',
     'portfolio.instrument.title': 'Replace a financial instrument',
     'portfolio.instrument': 'Select the Instrument cell in the Microsoft row and press F2. Search for NVIDIA and select it to replace the instrument. Watch how the related information updates automatically.',
     'portfolio.filter.title': 'Filter the portfolio',
@@ -55,7 +61,7 @@ const action = (actionId: string, instructionKey: string) => ({
 const steps: TutorialStep[] = [
   { id: 'observe', titleKey: 'portfolio.observe.title', ...action('observe', 'portfolio.observe') },
   { id: 'pause', titleKey: 'portfolio.pause.title', ...action('pause', 'portfolio.pause') },
-  { id: 'quantity', titleKey: 'portfolio.quantity.title', ...action('quantity', 'portfolio.quantity') },
+  { id: 'quantity', titleKey: 'portfolio.quantity.title', actions: [action('quantity', 'portfolio.quantity'), action('quantity-observed', 'portfolio.quantity.result')] },
   { id: 'instrument', titleKey: 'portfolio.instrument.title', ...action('instrument', 'portfolio.instrument') },
   { id: 'filter', titleKey: 'portfolio.filter.title', ...action('filter', 'portfolio.filter') },
   { id: 'resume', titleKey: 'portfolio.resume.title', actions: [action('clear', 'portfolio.clear'), action('resume', 'portfolio.resume')] },
@@ -65,13 +71,11 @@ const steps: TutorialStep[] = [
 export function createPortfolioTutorial(options: {
   host: HTMLElement; launcher: HTMLButtonElement; locale: PortfolioLanguage;
   grid: ReturnType<typeof import('amb-grid').AMB.table>;
-  reset: () => Promise<boolean>; openGuide: () => void;
+  reset: () => Promise<boolean>; openGuide: () => void; isQuantityResultValid: () => boolean;
 }) {
-  const { host, launcher, grid, reset, openGuide } = options;
+  const { host, launcher, grid, reset, openGuide, isQuantityResultValid } = options;
   const portfolio = host.closest<HTMLElement>('.portfolio-grid');
   const highlighted = new Set<HTMLElement>();
-  const results = new Set<HTMLElement>();
-  let resultTimer: ReturnType<typeof setTimeout> | null = null;
   let currentState: TutorialState | null = null;
   let activeStep: string | null = null;
   let revision = 0;
@@ -86,18 +90,17 @@ export function createPortfolioTutorial(options: {
   continueIcon.innerHTML = demoIcon('arrowRight', { size: 15, strokeWidth: 2 });
   continueIcon.setAttribute('aria-hidden', 'true');
   continueButton.append(continueLabel, continueIcon);
+  const recovery = document.createElement('p');
+  recovery.className = 'demo-action-tutorial__result portfolio-tutorial-recovery';
+  recovery.setAttribute('role', 'status');
+  recovery.setAttribute('aria-live', 'polite');
+  recovery.hidden = true;
   const clearHighlights = () => {
     highlighted.forEach(element => element.classList.remove('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse'));
     highlighted.clear();
   };
-  const clearResults = () => {
-    if (resultTimer !== null) clearTimeout(resultTimer);
-    resultTimer = null;
-    results.forEach(element => element.classList.remove('portfolio-tutorial-result', 'demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse'));
-    results.clear();
-  };
-  const cellTarget = (step: string | null) => step === 'quantity'
-    ? { id: 'pos-001', field: 'quantity' } : step === 'instrument' ? { id: 'pos-002', field: 'instrument' } : null;
+  const cellTarget = (step: string | null, actionIndex: number) => step === 'quantity'
+    ? { id: 'pos-001', field: actionIndex === 1 ? 'value' : 'quantity' } : step === 'instrument' ? { id: 'pos-002', field: 'instrument' } : null;
   const addHighlight = (element: Element | false | null | undefined) => {
     if (!(element instanceof HTMLElement)) return;
     element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
@@ -114,15 +117,15 @@ export function createPortfolioTutorial(options: {
       : state.stepId === 'resume' && state.actionIndex === 0 ? ['.portfolio-grid__reset']
       : state.stepId === 'resume' && state.actionIndex === 1 ? ['.portfolio-grid__pause'] : [];
     for (const selector of selectors) addHighlight(portfolio?.querySelector<HTMLElement>(selector));
-    if (state.stepId === 'observe') {
+    if (state.stepId === 'observe' || (state.stepId === 'quantity' && state.actionIndex === 1)) {
       addHighlight(portfolio?.querySelector<HTMLElement>('.portfolio-grid__top-summary--value')?.closest('.tabulator-cell'));
     }
-    const target = cellTarget(state.stepId);
+    const target = cellTarget(state.stepId, state.actionIndex);
     if (target) addHighlight(grid.getCellElement(target.id, target.field));
   };
-  const revealCell = async (step: string, version: number) => {
-    const target = cellTarget(step);
-    if (!target || !alive || revision !== version || currentState?.stepId !== step || currentState.hidden
+  const revealCell = async (step: string, actionIndex: number, version: number) => {
+    const target = cellTarget(step, actionIndex);
+    if (!target || !alive || revision !== version || currentState?.stepId !== step || currentState.actionIndex !== actionIndex || currentState.hidden
         || portfolio?.querySelector('.portfolio-grid__table .tabulator-editing')) return;
     try {
       let cell = grid.getCellElement(target.id, target.field);
@@ -132,7 +135,7 @@ export function createPortfolioTutorial(options: {
           || (holderRect && (rect.bottom < holderRect.top || rect.top > holderRect.bottom))) {
         await grid.scrollToRow(target.id, 'nearest', false);
       }
-      if (!alive || revision !== version || currentState?.stepId !== step || currentState.hidden
+      if (!alive || revision !== version || currentState?.stepId !== step || currentState.actionIndex !== actionIndex || currentState.hidden
           || portfolio?.querySelector('.portfolio-grid__table .tabulator-editing')) return;
       cell = grid.getCellElement(target.id, target.field);
       if (cell instanceof HTMLElement) {
@@ -147,25 +150,38 @@ export function createPortfolioTutorial(options: {
       refreshHighlights();
     } catch { /* The row can be filtered out or the grid destroyed. */ }
   };
+  const refreshQuantityResult = () => {
+    const observing = alive && currentState?.stepId === 'quantity' && currentState.actionIndex === 1
+      && !currentState.hidden && !currentState.resetting && !currentState.beforeRestartPending && !currentState.restartFailed;
+    const busy = host.querySelector('.demo-action-tutorial')?.getAttribute('aria-busy') === 'true';
+    recovery.hidden = !observing || busy || isQuantityResultValid();
+    recovery.textContent = recovery.hidden ? '' : translations[language]['portfolio.quantity.recovery'] ?? '';
+    if (observing) refreshHighlights();
+  };
   const update = (state: TutorialState) => {
     launcher.hidden = !state.hidden;
     launcher.disabled = Boolean(state.beforeRestartPending);
     launcher.setAttribute('aria-expanded', String(!state.hidden));
     continueLabel.textContent = language === 'it' ? 'Continua' : 'Continue';
-    continueButton.hidden = state.hidden || state.complete || state.stepId !== 'observe';
+    const observingResult = state.stepId === 'quantity' && state.actionIndex === 1;
+    continueButton.hidden = state.hidden || state.complete || (state.stepId !== 'observe' && !observingResult);
     continueButton.disabled = state.resetting || Boolean(state.beforeRestartPending) || state.restartFailed;
     const nextStep = state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed ? null : state.stepId;
-    const changed = nextStep !== activeStep;
+    const stepKey = nextStep === 'quantity' ? `${nextStep}:${state.actionIndex}` : nextStep;
+    const changed = stepKey !== activeStep;
     currentState = state;
     if (changed) {
-      activeStep = nextStep;
+      activeStep = stepKey;
       revision++;
-      clearResults();
     }
+    const heading = host.querySelector<HTMLElement>('.demo-action-tutorial__title');
+    if (heading && observingResult && !state.hidden && !state.complete) heading.textContent = translations[language]['portfolio.quantity.result.title'] ?? '';
     refreshHighlights();
-    if (changed && nextStep && cellTarget(nextStep)) {
+    refreshQuantityResult();
+    if (changed && nextStep && cellTarget(nextStep, state.actionIndex)) {
       const version = revision;
-      queueMicrotask(() => { void revealCell(nextStep, version); });
+      const actionIndex = state.actionIndex;
+      queueMicrotask(() => { void revealCell(nextStep, actionIndex, version); });
     }
   };
   const icon = launcher.querySelector<HTMLElement>('[data-tutorial-icon]');
@@ -182,10 +198,15 @@ export function createPortfolioTutorial(options: {
     onStateChange: update,
   });
   host.querySelector<HTMLElement>('.demo-action-tutorial__controls')?.append(continueButton);
+  host.querySelector<HTMLElement>('.demo-action-tutorial__bar')?.append(recovery);
   grid.on('renderComplete', refreshHighlights);
   const proceed = () => {
     const context = controller.capture();
     if (context?.stepId === 'observe') controller.notify('observe', true, context);
+    else if (context?.stepId === 'quantity' && context.actionIndex === 1) {
+      if (isQuantityResultValid()) controller.notify('quantity-observed', true, context);
+      else refreshQuantityResult();
+    }
   };
   continueButton.addEventListener('click', proceed);
   const start = () => {
@@ -196,20 +217,12 @@ export function createPortfolioTutorial(options: {
   return {
     capture: controller.capture,
     refreshHighlights,
+    refreshQuantityResult,
     notifyPause(context: TutorialContext | null) {
       if (context?.stepId === 'pause') controller.notify('pause', true, context);
     },
     notifyQuantity(context: TutorialContext | null) {
-      if (context?.stepId !== 'quantity' || !controller.notify('quantity', true, context)) return;
-      clearResults();
-      const value = grid.getCellElement('pos-001', 'value');
-      const total = portfolio?.querySelector<HTMLElement>('.portfolio-grid__top-summary--value')?.closest('.tabulator-cell');
-      for (const element of [value, total]) {
-        if (!(element instanceof HTMLElement)) continue;
-        element.classList.add('portfolio-tutorial-result', 'demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
-        results.add(element);
-      }
-      resultTimer = setTimeout(clearResults, 600);
+      if (context?.stepId === 'quantity' && context.actionIndex === 0) controller.notify('quantity', true, context);
     },
     notifyInstrument(context: TutorialContext | null) {
       if (context?.stepId === 'instrument') controller.notify('instrument', true, context);
@@ -234,7 +247,6 @@ export function createPortfolioTutorial(options: {
       launcher.removeEventListener('click', start);
       continueButton.removeEventListener('click', proceed);
       clearHighlights();
-      clearResults();
       controller.destroy();
     },
   };

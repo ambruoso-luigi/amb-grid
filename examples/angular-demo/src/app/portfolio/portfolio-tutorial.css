@@ -28,6 +28,7 @@
 #angular-portfolio-tutorial .demo-action-tutorial__label, #angular-portfolio-tutorial .demo-action-tutorial__button-icon { color: #884653; }
 #angular-portfolio-tutorial .demo-action-tutorial__title { color: #10243d; font-size: 18px; font-weight: 800; }
 #angular-portfolio-tutorial .demo-action-tutorial__instruction, #angular-portfolio-tutorial .demo-action-tutorial__result { color: #334155; }
+#angular-portfolio-tutorial .demo-action-tutorial__result:not(.portfolio-tutorial-recovery):not([hidden]) ~ .portfolio-tutorial-recovery { display: none; }
 #angular-portfolio-tutorial .demo-action-tutorial__instruction { font-size: 16px; font-weight: 500; line-height: 1.45; }
 #angular-portfolio-tutorial .demo-action-tutorial__counter { color: #884653; background: #f0e0e3; border-color: #e2c9ce; font-size: 14px; font-weight: 800; }
 #angular-portfolio-tutorial .demo-action-tutorial__progress li { background: #eadce0; font-size: 0; }
