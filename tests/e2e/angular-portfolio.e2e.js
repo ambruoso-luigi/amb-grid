@@ -224,9 +224,11 @@ test('Instrument replacement keeps the full NVIDIA identity without filters', as
     await dialog.locator('.amb-lookup-dialog__row').filter({ hasText: 'NVDA' }).click();
     await dialog.locator('.amb-lookup-dialog__button--primary').click();
     await expect(dialog).toBeHidden();
-    const editor = cell(holdings(page).first(), 'instrument').locator('.amb-lookup-editor__input');
-    await expect(editor).toHaveValue('NVIDIA Corp.');
-    await editor.press('Escape');
+    const instrument = cell(holdings(page).first(), 'instrument');
+    await expect(instrument.locator('.amb-lookup-editor__input')).toHaveCount(0);
+    await expect(instrument).not.toHaveClass(/tabulator-editing/);
+    await expect(instrument.locator('.portfolio-grid__instrument')).toBeVisible();
+    await expect(instrument).toBeFocused();
     await expectNvidiaIdentity(page);
     await searchPositions(page).fill('AAPL');
     await expect(holdings(page)).toHaveCount(0);
@@ -381,11 +383,7 @@ test('Replacing an instrument reevaluates filters and hidden positions receive l
     await dialog.locator('.amb-lookup-dialog__row').filter({ hasText: 'NVDA' }).click();
     await dialog.locator('.amb-lookup-dialog__button--primary').click();
     await expect(dialog).toBeHidden();
-    const editingInput = holdings(page).first().locator('.amb-lookup-editor__input');
-    if (await editingInput.isVisible()) {
-        await expect(editingInput).toHaveValue('NVIDIA Corp.');
-        await editingInput.press('Escape');
-    }
+    await expect(table(page).locator('.amb-lookup-editor__input')).toHaveCount(0);
     await expect(holdings(page)).toHaveCount(0);
     await expect(positionCount(page)).toHaveText('0 di 14 posizioni');
     await searchPositions(page).fill('NVDA');
@@ -716,14 +714,18 @@ test('Multifield Lookup replaces one holding, excludes duplicates and releases i
     await expect(dialog).toBeHidden();
 
     const instrument = cell(first, 'instrument');
-    const reopenedInput = instrument.locator('.amb-lookup-editor__input');
-    await expect(reopenedInput).toBeVisible();
-    await expect(reopenedInput).toHaveValue('NVIDIA Corp.');
-    await expect(reopenedInput).toBeFocused();
-    await reopenedInput.press('Escape');
+    await expect(instrument.locator('.amb-lookup-editor__input')).toHaveCount(0);
     await expect(instrument).not.toHaveClass(/tabulator-editing/);
+    await expect(instrument).toBeFocused();
+    await expect(instrument.locator('.portfolio-grid__instrument')).toBeVisible();
     await expect(first.locator('.portfolio-grid__instrument strong')).toHaveText('NVIDIA Corp.');
     await expect(first.locator('.portfolio-grid__instrument small')).toHaveText('NVDA');
+    await instrument.dblclick({ delay: 100 });
+    const reopenedInput = instrument.locator('.amb-lookup-editor__input');
+    await expect(reopenedInput).toHaveValue('NVIDIA Corp.');
+    await reopenedInput.press('Escape');
+    await expect(instrument.locator('.portfolio-grid__instrument strong')).toHaveText('NVIDIA Corp.');
+    await expect(instrument.locator('.portfolio-grid__instrument small')).toHaveText('NVDA');
     await expectLoadedIcon(page, 'NVDA', 'nvidia.svg');
     await expectAlignedNames(page);
     await instrument.hover();

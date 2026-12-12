@@ -4,6 +4,10 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Added Lookup and Multifield Lookup `afterDialogSelection` modes `edit`,
+  `focus`, and `next`, preserving `edit` as the default. The Angular portfolio
+  demo uses `focus` after instrument selection.
+
 - Added per-formatter viewer classes, a measured controls-height CSS variable, and viewer context session and cell identifiers.
 
 - Added bounded relative image panning and effective movement notifications.

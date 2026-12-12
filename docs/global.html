@@ -7046,7 +7046,7 @@ row data and CRUD state.
 
 
 <div class="description">
-    Create a Multifield Lookup definition.`AMB.multifieldLookup(...)` links one editable master cell to a complete lookup record.A normal lookup answers "which value goes in this cell?"; a Multifield Lookup answers"which external record is attached to this row, and which row fields mustbe updated together?". The mapping is explicit: every `{ from, field }`pair maps `lookupRecord[from]` to `row[field]`.`masterColumn({ editorOptions: { applyRecord } })` can inspect a selected recordand the current row before any change. Return patch fields to merge with themapped fields, `undefined` to accept them unchanged, or `null`/`false` toreject and leave the editor open. The callback is not called on cancel or for invalid typed values.AMB Grid applies an accepted patch once through its validation and CRUD cycle.Keyboard behavior is inherited from the lookup editor: when the master cellis closed, `Enter` opens the lookup dialog and `Tab`/`Shift+Tab` navigatebetween cells. When the dialog is open, focus remains in the dialog,arrows move selection, `Enter` selects, and `Escape` closes.Lookup autocomplete matching also inherits `lookup.caseSensitive` unless`masterColumn({ editorOptions: { caseSensitive } })` overrides it.
+    Create a Multifield Lookup definition.`AMB.multifieldLookup(...)` links one editable master cell to a complete lookup record.A normal lookup answers "which value goes in this cell?"; a Multifield Lookup answers"which external record is attached to this row, and which row fields mustbe updated together?". The mapping is explicit: every `{ from, field }`pair maps `lookupRecord[from]` to `row[field]`.`masterColumn({ editorOptions: { applyRecord } })` can inspect a selected recordand the current row before any change. Return patch fields to merge with themapped fields, `undefined` to accept them unchanged, or `null`/`false` toreject and leave the editor open. The callback is not called on cancel or for invalid typed values.AMB Grid applies an accepted patch once through its validation and CRUD cycle.Keyboard behavior is inherited from the lookup editor: when the master cellis closed, `Enter` opens the lookup dialog and `Tab`/`Shift+Tab` navigatebetween cells. When the dialog is open, focus remains in the dialog,arrows move selection, `Enter` selects, and `Escape` closes.Lookup autocomplete matching also inherits `lookup.caseSensitive` unless`masterColumn({ editorOptions: { caseSensitive } })` overrides it.Pass `afterDialogSelection` through `masterColumn`'s `editorOptions` toconfigure the lookup editor's action after a confirmed dialog selection.
 </div>
 
 
@@ -7139,7 +7139,7 @@ row data and CRUD state.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line251">line 251</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line254">line 254</a>
     </li></ul></dd>
     
 
@@ -54581,7 +54581,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line160">line 160</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line161">line 161</a>
     </li></ul></dd>
     
 
@@ -54732,7 +54732,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line154">line 154</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line155">line 155</a>
     </li></ul></dd>
     
 
@@ -54929,7 +54929,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line185">line 185</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line186">line 186</a>
     </li></ul></dd>
     
 
@@ -55253,7 +55253,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line134">line 134</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line135">line 135</a>
     </li></ul></dd>
     
 
@@ -55853,6 +55853,43 @@ means the callback, row or operation is unavailable.
 
         <tr>
             
+                <td class="name"><code>afterDialogSelection</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">"edit"</span>
+|
+
+<span class="param-type">"focus"</span>
+|
+
+<span class="param-type">"next"</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
                 <td class="name"><code>applyRecord</code></td>
             
 
@@ -56035,7 +56072,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line166">line 166</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line167">line 167</a>
     </li></ul></dd>
     
 
@@ -56555,7 +56592,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line205">line 205</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line206">line 206</a>
     </li></ul></dd>
     
 
@@ -56896,7 +56933,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line192">line 192</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line193">line 193</a>
     </li></ul></dd>
     
 
@@ -56964,7 +57001,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line150">line 150</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line151">line 151</a>
     </li></ul></dd>
     
 
@@ -57133,7 +57170,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line146">line 146</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line147">line 147</a>
     </li></ul></dd>
     
 
@@ -57264,7 +57301,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line179">line 179</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line180">line 180</a>
     </li></ul></dd>
     
 
@@ -57622,7 +57659,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line121">line 121</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line122">line 122</a>
     </li></ul></dd>
     
 
@@ -58049,7 +58086,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line172">line 172</a>
+        <a href="lib_multifield-lookup.js.html">lib/multifield-lookup.js</a>, <a href="lib_multifield-lookup.js.html#line173">line 173</a>
     </li></ul></dd>
     
 
@@ -74679,6 +74716,80 @@ means the callback, row or operation is unavailable.
 
             
                 
+<h4 class="name" id="LookupAfterDialogSelection">LookupAfterDialogSelection</h4>
+
+
+
+
+
+
+    <h5>Type:</h5>
+    <ul>
+        <li>
+            
+<span class="param-type">'edit'</span>
+|
+
+<span class="param-type">'focus'</span>
+|
+
+<span class="param-type">'next'</span>
+
+
+        </li>
+    </ul>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line7">line 7</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+            
+                
 
     
 
@@ -74852,7 +74963,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line52">line 52</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line54">line 54</a>
     </li></ul></dd>
     
 
@@ -74967,7 +75078,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line13">line 13</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line15">line 15</a>
     </li></ul></dd>
     
 
@@ -75263,7 +75374,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line35">line 35</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line37">line 37</a>
     </li></ul></dd>
     
 
@@ -75382,7 +75493,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line46">line 46</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line48">line 48</a>
     </li></ul></dd>
     
 
@@ -76065,7 +76176,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line18">line 18</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line20">line 20</a>
     </li></ul></dd>
     
 
@@ -76184,7 +76295,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line29">line 29</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line31">line 31</a>
     </li></ul></dd>
     
 
@@ -76335,7 +76446,7 @@ means the callback, row or operation is unavailable.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line7">line 7</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line9">line 9</a>
     </li></ul></dd>
     
 

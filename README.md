@@ -1129,6 +1129,31 @@ Lookup fields with support for:
 * Hover descriptions
 * Record-based multifield mapping
 
+After a confirmed selection in the configured dialog, the optional
+`afterDialogSelection` controls the next action. The default, `edit`, returns to
+the cell and reopens the editor, preserving previous behavior. `focus` returns
+focus to the cell without reopening the editor; the cell remains editable.
+`next` uses closed-editor sequential navigation, including navigable readonly
+cells and the normal pagination and exit from the grid. If keyboard navigation
+is disabled or its context is unavailable, `next` does not force movement or
+reopen the editor. If the original cell is no longer available, focus is not
+forced. Unrecognized runtime values fall back to `edit`.
+
+```js
+AMB.editors.lookup(lookup, {
+  afterDialogSelection: 'focus'
+});
+
+multifield.masterColumn({
+  editorOptions: {
+    afterDialogSelection: 'focus'
+  }
+});
+```
+
+The option applies to the normal configured-dialog selection path. A custom
+`onOpenDialog` retains its existing contract.
+
 Record-based lookups keep dialog presentation separate from row mapping. A
 technical key may be hidden from the end user and still populate the grid row:
 

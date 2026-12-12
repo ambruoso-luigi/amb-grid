@@ -31,7 +31,9 @@
 import { consumeCellAuxiliaryAction, registerCellAuxiliaryAction } from '../table/keyboard-auxiliary.js';
 import { ensureLookupMetadata, setLookupMetadata } from '../lookup-metadata.js';
 import { getKeyboardNavigationContext } from '../table/keyboard-bindings.js';
-import { containEditorSpatialNavigation, getInitialValue, getLookupOptionValue, handleEditorCommitCancelKeydown, navigateEditableCellAfterClose, navigateToCandidate } from './shared.js';
+import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValue, getLookupOptionValue, handleEditorCommitCancelKeydown, navigateEditableCellAfterClose, navigateToCandidate } from './shared.js';
+
+/** @typedef {'edit'|'focus'|'next'} LookupAfterDialogSelection */
 
 /**
  * @callback LookupSuccessHandler
@@ -101,6 +103,20 @@ import { containEditorSpatialNavigation, getInitialValue, getLookupOptionValue, 
      * - record-based lookups can update multiple row fields through
      *   `mapToRow`.
      *
+     * After a confirmed selection in the configured dialog, the optional
+     * `afterDialogSelection` controls the next action. `edit` returns to the
+     * cell and reopens its editor, preserving the default behavior. `focus`
+     * returns focus without reopening the editor or making the cell readonly.
+     * `next` uses the closed-editor sequential navigation path, including
+     * navigable readonly cells, pagination and the normal exit from the grid.
+     * When keyboard navigation is disabled or its context is unavailable,
+     * `next` does not force movement or reopen the editor. If the original cell
+     * is no longer available, focus is not forced. Unrecognized runtime values
+     * fall back to `edit`. This option also works through Multifield Lookup
+     * `masterColumn({ editorOptions: { afterDialogSelection } })`. A custom
+     * `onOpenDialog` retains its existing contract and is not automatically
+     * governed by this option.
+     *
      * @param {object} lookupInstance - Lookup instance created with `AMB.lookup`.
      * @param {object} [options] - Lookup editor options.
      * @param {boolean} [options.allowEmpty=true] - Allow saving an empty string.
@@ -126,6 +142,7 @@ import { containEditorSpatialNavigation, getInitialValue, getLookupOptionValue, 
      * @param {string} [options.searchPlaceholder='Search...'] - Placeholder shown in the lookup dialog search input.
      * @param {Object&lt;string, string>} [options.mapToRow] - Mapping from grid row fields to lookup record fields.
      * @param {LookupApplyRecordHandler} [options.applyRecord] - Inspect a selected record and row before any update. Return a patch to merge with mapped fields, `undefined` to accept them unchanged, or `null`/`false` to reject without changing the row; rejection leaves the editor open. Not called on cancel or for invalid typed values. AMB Grid applies the accepted patch through its normal validation and CRUD cycle.
+     * @param {LookupAfterDialogSelection} [options.afterDialogSelection='edit'] - Action after a confirmed configured-dialog selection: reopen (`edit`), focus without editing (`focus`), or navigate sequentially (`next`).
      * @param {LookupOpenDialogHandler} [options.onOpenDialog] - Handle opening the lookup dialog.
      * @param {LookupInvalidCodeHandler} [options.onInvalidCode] - Handle an invalid typed lookup code.
      * @param {object} [options.dialogOptions] - Options forwarded to `LookupDialog.open`. Editor-calculated title, columns, data, and search fields take precedence.
@@ -297,7 +314,7 @@ export function lookup(lookupInstance, options = {}) {
                 closeWithSuccess(value);
             };
 
-            const reopenAfterDialogSelection = () => {
+            const completeAfterDialogSelection = () => {
                 const table = cell.getTable &amp;&amp; cell.getTable();
                 const cellElement = cell.getElement &amp;&amp; cell.getElement();
 
@@ -324,13 +341,32 @@ export function lookup(lookupInstance, options = {}) {
                     || editedCell?.getElement?.() === cellElement
                 );
                 const scheduleReopen = () => {
+                    const mode = ['focus', 'next'].includes(normalizedOptions.afterDialogSelection)
+                        ? normalizedOptions.afterDialogSelection : 'edit';
+                    const activeElement = globalThis.document?.activeElement;
+                    const navigationContext = getKeyboardNavigationContext(table);
                     const reopen = () => {
-                        const destinationCell = row?.getCell?.(field) || cell;
+                        if (mode !== 'edit') {
+                            const currentFocus = globalThis.document?.activeElement;
+                            if (table.element?.isConnected === false
+                                || (navigationContext &amp;&amp; getKeyboardNavigationContext(table) !== navigationContext)) return;
+                            if (cellElement?.classList?.contains('tabulator-editing')) return;
+                            if (currentFocus &amp;&amp; currentFocus !== activeElement
+                                &amp;&amp; currentFocus !== globalThis.document?.body
+                                &amp;&amp; currentFocus !== globalThis.document?.documentElement
+                                &amp;&amp; currentFocus !== cellElement
+                                &amp;&amp; !cellElement?.contains?.(currentFocus)) return;
+                        }
+                        const destinationCell = mode === 'edit'
+                            ? row?.getCell?.(field) || cell
+                            : typeof row?.getCell === 'function' ? row.getCell(field) : cell;
                         const destinationElement = destinationCell?.getElement?.();
 
                         if (!destinationElement || destinationElement.isConnected === false) return;
 
-                        navigateToCandidate(destinationCell);
+                        if (mode === 'focus') focusCellWithoutEditing(destinationCell);
+                        else if (mode === 'next') navigateEditableCellAfterClose(destinationCell, 'next', 'navigation');
+                        else navigateToCandidate(destinationCell);
                     };
 
                     if (typeof globalThis.requestAnimationFrame === 'function') {
@@ -865,7 +901,7 @@ export function lookup(lookupInstance, options = {}) {
                     if (normalizedOptions.mapToRow &amp;&amp; appliedRecord === null) return;
 
                     input.value = String(committedValue ?? '');
-                    const reopen = reopenAfterDialogSelection();
+                    const reopen = completeAfterDialogSelection();
 
                     try {
                         closeWithLookupItem(String(committedValue ?? ''), selected);

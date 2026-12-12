@@ -3578,7 +3578,7 @@
 
 
 <div class="description">
-    Lookup code editor with a text input and search dialog button.Keyboard behavior:- `Tab` and `Shift+Tab` commit and navigate when the lookup dialog is  closed.- `Enter` commits the manual value; `F2` opens the configured lookup dialog  when one is available.- while the lookup dialog is open, focus is trapped inside the dialog,  arrow keys move lookup selection, `Enter` selects, and `Escape`  cancels.- record-based lookups can update multiple row fields through  `mapToRow`.
+    Lookup code editor with a text input and search dialog button.Keyboard behavior:- `Tab` and `Shift+Tab` commit and navigate when the lookup dialog is  closed.- `Enter` commits the manual value; `F2` opens the configured lookup dialog  when one is available.- while the lookup dialog is open, focus is trapped inside the dialog,  arrow keys move lookup selection, `Enter` selects, and `Escape`  cancels.- record-based lookups can update multiple row fields through  `mapToRow`.After a confirmed selection in the configured dialog, the optional`afterDialogSelection` controls the next action. `edit` returns to thecell and reopens its editor, preserving the default behavior. `focus`returns focus without reopening the editor or making the cell readonly.`next` uses the closed-editor sequential navigation path, includingnavigable readonly cells, pagination and the normal exit from the grid.When keyboard navigation is disabled or its context is unavailable,`next` does not force movement or reopen the editor. If the original cellis no longer available, focus is not forced. Unrecognized runtime valuesfall back to `edit`. This option also works through Multifield Lookup`masterColumn({ editorOptions: { afterDialogSelection } })`. A custom`onOpenDialog` retains its existing contract and is not automaticallygoverned by this option.
 </div>
 
 
@@ -4580,6 +4580,45 @@
 
         <tr>
             
+                <td class="name"><code>afterDialogSelection</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type"><a href="global.html#LookupAfterDialogSelection">LookupAfterDialogSelection</a></span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    'edit'
+                
+                </td>
+            
+
+            <td class="description last">Action after a confirmed configured-dialog selection: reopen (`edit`), focus without editing (`focus`), or navigate sequentially (`next`).</td>
+        </tr>
+
+    
+
+        <tr>
+            
                 <td class="name"><code>onOpenDialog</code></td>
             
 
@@ -4732,7 +4771,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line119">line 119</a>
+        <a href="lib_editors_lookup-editor.js.html">lib/editors/lookup-editor.js</a>, <a href="lib_editors_lookup-editor.js.html#line136">line 136</a>
     </li></ul></dd>
     
 

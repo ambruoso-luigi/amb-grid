@@ -542,6 +542,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
         }),
       },
       editorOptions: {
+        afterDialogSelection: 'focus',
         buttonText: PORTFOLIO_MESSAGES[language].open,
         dialogTitle: PORTFOLIO_MESSAGES[language].select,
         searchPlaceholder: PORTFOLIO_MESSAGES[language].search,

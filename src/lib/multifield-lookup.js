@@ -113,7 +113,7 @@ const mergeCssClass = (...classes) => {
  * @typedef {{
  *   caseSensitive?: boolean,
  *   showDescription?: boolean,
- *   afterDialogSelection?: import('./editors/lookup-editor.js').LookupAfterDialogSelection,
+ *   afterDialogSelection?: 'edit'|'focus'|'next',
  *   applyRecord?: AMBMultifieldApplyRecord,
  *   [key: string]: unknown
  * }} AMBMultifieldEditorOptions
@@ -245,6 +245,8 @@ const mergeCssClass = (...classes) => {
  * arrows move selection, `Enter` selects, and `Escape` closes.
  * Lookup autocomplete matching also inherits `lookup.caseSensitive` unless
  * `masterColumn({ editorOptions: { caseSensitive } })` overrides it.
+ * Pass `afterDialogSelection` through `masterColumn`'s `editorOptions` to
+ * configure the lookup editor's action after a confirmed dialog selection.
  *
  * @param {AMBMultifieldLookupOptions} options - Multifield Lookup options.
  * @returns {AMBMultifieldLookupDefinition} Multifield Lookup definition and column helpers.

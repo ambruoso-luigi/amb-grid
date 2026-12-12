@@ -74,6 +74,20 @@ import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValu
      * - record-based lookups can update multiple row fields through
      *   `mapToRow`.
      *
+     * After a confirmed selection in the configured dialog, the optional
+     * `afterDialogSelection` controls the next action. `edit` returns to the
+     * cell and reopens its editor, preserving the default behavior. `focus`
+     * returns focus without reopening the editor or making the cell readonly.
+     * `next` uses the closed-editor sequential navigation path, including
+     * navigable readonly cells, pagination and the normal exit from the grid.
+     * When keyboard navigation is disabled or its context is unavailable,
+     * `next` does not force movement or reopen the editor. If the original cell
+     * is no longer available, focus is not forced. Unrecognized runtime values
+     * fall back to `edit`. This option also works through Multifield Lookup
+     * `masterColumn({ editorOptions: { afterDialogSelection } })`. A custom
+     * `onOpenDialog` retains its existing contract and is not automatically
+     * governed by this option.
+     *
      * @param {object} lookupInstance - Lookup instance created with `AMB.lookup`.
      * @param {object} [options] - Lookup editor options.
      * @param {boolean} [options.allowEmpty=true] - Allow saving an empty string.
@@ -99,7 +113,7 @@ import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValu
      * @param {string} [options.searchPlaceholder='Search...'] - Placeholder shown in the lookup dialog search input.
      * @param {Object<string, string>} [options.mapToRow] - Mapping from grid row fields to lookup record fields.
      * @param {LookupApplyRecordHandler} [options.applyRecord] - Inspect a selected record and row before any update. Return a patch to merge with mapped fields, `undefined` to accept them unchanged, or `null`/`false` to reject without changing the row; rejection leaves the editor open. Not called on cancel or for invalid typed values. AMB Grid applies the accepted patch through its normal validation and CRUD cycle.
-     * @param {LookupAfterDialogSelection} [options.afterDialogSelection='edit'] - Action after a confirmed dialog selection.
+     * @param {LookupAfterDialogSelection} [options.afterDialogSelection='edit'] - Action after a confirmed configured-dialog selection: reopen (`edit`), focus without editing (`focus`), or navigate sequentially (`next`).
      * @param {LookupOpenDialogHandler} [options.onOpenDialog] - Handle opening the lookup dialog.
      * @param {LookupInvalidCodeHandler} [options.onInvalidCode] - Handle an invalid typed lookup code.
      * @param {object} [options.dialogOptions] - Options forwarded to `LookupDialog.open`. Editor-calculated title, columns, data, and search fields take precedence.
