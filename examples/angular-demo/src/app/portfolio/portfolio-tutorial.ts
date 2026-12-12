@@ -93,7 +93,7 @@ export function createPortfolioTutorial(options: {
   const clearResults = () => {
     if (resultTimer !== null) clearTimeout(resultTimer);
     resultTimer = null;
-    results.forEach(element => element.classList.remove('portfolio-tutorial-result'));
+    results.forEach(element => element.classList.remove('portfolio-tutorial-result', 'demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse'));
     results.clear();
   };
   const cellTarget = (step: string | null) => step === 'quantity'
@@ -108,12 +108,15 @@ export function createPortfolioTutorial(options: {
     const state = currentState;
     if (!alive || !state || state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.restartFailed) return;
     const selectors = state.stepId === 'observe'
-      ? ['.portfolio-grid__simulated', '.portfolio-grid__table .tabulator-header']
+      ? ['.portfolio-grid__simulated']
       : state.stepId === 'pause' ? ['.portfolio-grid__pause']
       : state.stepId === 'filter' ? ['[data-portfolio-category="ETF"]']
       : state.stepId === 'resume' && state.actionIndex === 0 ? ['.portfolio-grid__reset']
       : state.stepId === 'resume' && state.actionIndex === 1 ? ['.portfolio-grid__pause'] : [];
     for (const selector of selectors) addHighlight(portfolio?.querySelector<HTMLElement>(selector));
+    if (state.stepId === 'observe') {
+      addHighlight(portfolio?.querySelector<HTMLElement>('.portfolio-grid__top-summary--value')?.closest('.tabulator-cell'));
+    }
     const target = cellTarget(state.stepId);
     if (target) addHighlight(grid.getCellElement(target.id, target.field));
   };
@@ -203,7 +206,7 @@ export function createPortfolioTutorial(options: {
       const total = portfolio?.querySelector<HTMLElement>('.portfolio-grid__top-summary--value')?.closest('.tabulator-cell');
       for (const element of [value, total]) {
         if (!(element instanceof HTMLElement)) continue;
-        element.classList.add('portfolio-tutorial-result');
+        element.classList.add('portfolio-tutorial-result', 'demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
         results.add(element);
       }
       resultTimer = setTimeout(clearResults, 600);
