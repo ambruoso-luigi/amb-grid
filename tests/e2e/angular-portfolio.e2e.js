@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { INSTRUMENT_CATALOG } from '../../examples/angular-demo/src/app/portfolio/instrument-catalog.ts';
 import { instrumentIdentity } from '../../examples/angular-demo/src/app/portfolio/instrument-identity.ts';
+import { INITIAL_POSITIONS } from '../../examples/angular-demo/src/app/portfolio/portfolio-seed.ts';
+import { setSiteLanguage } from './helpers/site-language.js';
 
 const portfolio = page => page.locator('.portfolio-grid');
 const table = page => portfolio(page).locator('.portfolio-grid__table');
@@ -79,6 +81,142 @@ const expectNvidiaIdentity = async (page, { zeroProfit = true } = {}) => {
     if (zeroProfit) near(await profitMoneyIn(nvidia), 0, 0.02);
     return price;
 };
+
+const tutorialPanel = page => page.locator('#angular-portfolio-tutorial');
+const tutorialStep = async (page, step, action = '0') => {
+    await expect(tutorialPanel(page)).toHaveAttribute('data-tutorial-step', step);
+    await expect(tutorialPanel(page)).toHaveAttribute('data-tutorial-action-index', action);
+};
+const startTutorial = async page => {
+    await portfolio(page).getByRole('button', { name: 'Avvia tutorial' }).click();
+    await tutorialStep(page, 'observe');
+    await expect(tutorialPanel(page)).toHaveAttribute('aria-busy', 'false');
+};
+const editTutorialQuantity = async page => {
+    await tutorialPanel(page).getByRole('button', { name: 'Continua' }).click();
+    await tutorialStep(page, 'quantity');
+    const quantity = cell(holding(page, 'AAPL'), 'quantity');
+    await quantity.dblclick({ delay: 100 });
+    await quantity.locator('input').fill('30');
+    await quantity.locator('input').press('Enter');
+    await expect(quantity).toHaveText('30');
+    await tutorialStep(page, 'quantity', '1');
+};
+const expectInitialPortfolio = async page => {
+    await expect(holdings(page)).toHaveCount(INITIAL_POSITIONS.length);
+    for (const position of INITIAL_POSITIONS) {
+        const instrument = INSTRUMENT_CATALOG.find(item => item.id === position.instrumentId);
+        const row = holding(page, instrument.ticker);
+        await expect(row).toHaveCount(1);
+        await expect(cell(row, 'instrument').locator('strong')).toHaveText(instrument.name);
+        await expect(cell(row, 'quantity')).toHaveText(new Intl.NumberFormat('it-IT', { maximumFractionDigits: 8 }).format(position.quantity));
+        await expect(cell(row, 'timeline').locator('rect')).toHaveCount(32);
+    }
+    await expect(portfolio(page).locator('.portfolio-grid__pause')).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni');
+};
+
+test('Angular portfolio tutorial completes the live market walkthrough', async ({ page }) => {
+    test.setTimeout(90000);
+    await openPortfolio(page);
+    await startTutorial(page);
+    const panel = tutorialPanel(page);
+    const market = portfolio(page).locator('.portfolio-grid__pause');
+    const live = portfolio(page).locator('.portfolio-grid__simulated');
+    const total = totalCell(page, 'value');
+    await expect(market).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni');
+    await expect(live).toHaveClass(/demo-crud-tutorial-target/);
+    await expect(total).toHaveClass(/demo-crud-tutorial-target/);
+
+    await editTutorialQuantity(page);
+    await expect(panel.locator('.demo-action-tutorial__counter')).toHaveText('2 di 6');
+    await expect(market).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni');
+    const appleValue = cell(holding(page, 'AAPL'), 'value');
+    await expect(appleValue).toHaveClass(/demo-crud-tutorial-target/);
+    await expect(total).toHaveClass(/demo-crud-tutorial-target/);
+    for (let tick = 0; tick < 2; tick += 1) {
+        const previousTotal = await total.elementHandle();
+        await expect.poll(() => total.evaluate((element, previous) => element !== previous, previousTotal), { timeout: 10000 }).toBe(true);
+        await previousTotal.dispose();
+        await expect(appleValue).toHaveClass(/demo-crud-tutorial-target/);
+        await expect(total).toHaveClass(/demo-crud-tutorial-target/);
+        await tutorialStep(page, 'quantity', '1');
+        await expect(panel.locator('.demo-action-tutorial__counter')).toHaveText('2 di 6');
+    }
+    await panel.getByRole('button', { name: 'Continua' }).click();
+    await tutorialStep(page, 'instrument');
+
+    const microsoft = holding(page, 'MSFT');
+    let dialog = await openInstrumentLookup(page, microsoft);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await tutorialStep(page, 'instrument');
+    await cell(microsoft, 'instrument').locator('.amb-lookup-editor__input').press('Escape');
+    await expect(holding(page, 'MSFT')).toHaveCount(1);
+    dialog = await openInstrumentLookup(page, microsoft);
+    await dialog.locator('.amb-lookup-dialog__search').fill('NVDA');
+    await dialog.locator('.amb-lookup-dialog__row').filter({ hasText: 'NVDA' }).click();
+    await dialog.locator('.amb-lookup-dialog__button--primary').click();
+    await expect(dialog).toBeHidden();
+    await tutorialStep(page, 'filter');
+    const nvidia = holding(page, 'NVDA');
+    await expect(nvidia).toHaveCount(1);
+    await expect(cell(nvidia, 'instrument').locator('.amb-lookup-editor__input')).toHaveCount(0);
+    await expect(cell(nvidia, 'instrument').locator('.portfolio-grid__instrument strong')).toHaveText('NVIDIA Corp.');
+    await expect(cell(nvidia, 'instrument').locator('.portfolio-grid__instrument')).toBeVisible();
+    const nvidiaBars = cell(nvidia, 'timeline').locator('rect');
+    const initialBars = await nvidiaBars.count();
+    expect(initialBars).toBeGreaterThanOrEqual(1);
+    expect(initialBars).toBeLessThan(32);
+    await expect.poll(() => nvidiaBars.count(), { timeout: 12000 }).toBeGreaterThan(initialBars);
+    await expect(market).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni');
+
+    await categoryChip(page, 'ETF').click();
+    await tutorialStep(page, 'pause');
+    await expect(holdings(page)).toHaveCount(3);
+    await expect(market).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni');
+    await pauseMarket(page);
+    await tutorialStep(page, 'resume');
+    const pausedBars = await cell(holding(page, 'VWCE'), 'timeline').locator('rect')
+        .evaluateAll(bars => bars.map(bar => bar.getAttribute('height')));
+    await portfolio(page).getByRole('button', { name: 'Azzera filtri' }).click();
+    await tutorialStep(page, 'resume', '1');
+    await expect(holdings(page)).toHaveCount(14);
+    expect(await cell(holding(page, 'VWCE'), 'timeline').locator('rect')
+        .evaluateAll(bars => bars.map(bar => bar.getAttribute('height')))).toEqual(pausedBars);
+    const pausedTotal = await total.elementHandle();
+    await market.click();
+    await expect(market).toHaveAttribute('aria-label', 'Metti in pausa le quotazioni');
+    await expect.poll(() => total.evaluate((element, previous) => element !== previous, pausedTotal), { timeout: 10000 }).toBe(true);
+    await pausedTotal.dispose();
+    await expect(panel).toHaveAttribute('data-tutorial-step', 'complete', { timeout: 10000 });
+    await expect(panel).toContainText('Tutorial completato');
+    await panel.getByRole('button', { name: 'Fine', exact: true }).click();
+    await expect(panel).toBeHidden();
+    await expectInitialPortfolio(page);
+    await expect(portfolio(page).locator('.demo-crud-tutorial-target')).toHaveCount(0);
+});
+
+test('Angular portfolio tutorial keeps its position across language changes and resets on restart and close', async ({ page }) => {
+    test.setTimeout(90000);
+    await openPortfolio(page);
+    await startTutorial(page);
+    await editTutorialQuantity(page);
+    await setSiteLanguage(page, 'en');
+    await tutorialStep(page, 'quantity', '1');
+    await expect(tutorialPanel(page).locator('.demo-action-tutorial__counter')).toHaveText('2 of 6');
+    await expect(tutorialPanel(page).getByRole('button', { name: 'Continue' })).toBeVisible();
+    await expect(cell(holding(page, 'AAPL'), 'quantity')).toHaveText('30');
+    await tutorialPanel(page).locator('[data-tutorial-action="restart"]').click();
+    await tutorialStep(page, 'observe');
+    await expect(tutorialPanel(page)).toHaveAttribute('aria-busy', 'false');
+    await expect(cell(holding(page, 'AAPL'), 'quantity')).toHaveText('16');
+    await expect(holding(page, 'MSFT')).toHaveCount(1);
+    await expect(holdings(page)).toHaveCount(14);
+    await tutorialPanel(page).locator('[data-tutorial-action="skip"]').click();
+    await expect(tutorialPanel(page)).toBeHidden();
+    await expect(portfolio(page).getByRole('button', { name: 'Start tutorial' })).toBeVisible();
+    await expect(portfolio(page).locator('.demo-crud-tutorial-target')).toHaveCount(0);
+});
 
 for (const filtered of [false, true]) {
     test(`Instrument name autocomplete commits with Tab ${filtered ? 'under portfolio filters' : 'without filters'}`, async ({ page }) => {
