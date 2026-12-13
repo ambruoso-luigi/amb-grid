@@ -276,10 +276,16 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     if (!this.grid || !this.gridReady) return;
     if (this.renderedLanguage !== this.language()) {
       this.refreshVisibleRows(false);
-      this.grid.recalc();
+      this.recalcPortfolio();
       this.renderedLanguage = this.language();
     }
     this.refreshInstrumentEditor();
+  }
+
+  private recalcPortfolio(): void {
+    if (!this.grid) return;
+    this.grid.recalc();
+    this.tutorial?.refreshHighlights();
   }
 
   private refreshInstrumentEditor(): void {
@@ -583,7 +589,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
             }
             this.updateCounts();
             this.refreshVisibleRows();
-            this.grid.recalc();
+            this.recalcPortfolio();
             this.activeLookupKey = null;
             this.tutorial?.refreshQuantityResult();
             const initial = INITIAL_POSITIONS.find(position => position.id === 'pos-002');
@@ -716,7 +722,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       if (cell.getField() === 'quantity') {
         const row = cell.getRow().getData();
         this.refreshLiveCells(row);
-        this.grid?.recalc();
+        this.recalcPortfolio();
         const initial = INITIAL_POSITIONS.find(position => position.id === 'pos-001');
         if (this.grid && tutorialEdit?.context?.stepId === 'quantity' && initial
             && tutorialEdit.key === 'pos-001' && positionKey(row) === tutorialEdit.key
@@ -800,7 +806,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
       this.searchQuery.set('');
       this.categoryFilter.set(null);
       this.applyFilters();
-      grid.recalc();
+      this.recalcPortfolio();
       this.live.set(true);
       return true;
     } catch (error) {
@@ -832,7 +838,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
         }
         this.refreshLiveCells(row);
       }
-      this.grid.recalc();
+      this.recalcPortfolio();
       const pending = this.pendingTutorialResume;
       if (!pending) return;
       const current = this.tutorial?.capture();

@@ -130,9 +130,11 @@ export function createPortfolioTutorial(options: {
       highlighted.delete(element);
     }
     for (const [element, mode] of targets) {
-      if (highlighted.get(element) === mode) continue;
-      if (!highlighted.has(element)) element.classList.add('demo-crud-tutorial-target', 'demo-crud-tutorial-target--pulse');
-      element.classList.toggle('portfolio-tutorial-target--observe', mode === 'observe');
+      if (!element.classList.contains('demo-crud-tutorial-target')) element.classList.add('demo-crud-tutorial-target');
+      if (!element.classList.contains('demo-crud-tutorial-target--pulse')) element.classList.add('demo-crud-tutorial-target--pulse');
+      if (element.classList.contains('portfolio-tutorial-target--observe') !== (mode === 'observe')) {
+        element.classList.toggle('portfolio-tutorial-target--observe', mode === 'observe');
+      }
       highlighted.set(element, mode);
     }
   };
