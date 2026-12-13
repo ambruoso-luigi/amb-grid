@@ -145,7 +145,8 @@ test('Angular portfolio tutorial completes the live market walkthrough', async (
     await panel.getByRole('button', { name: 'Continua' }).click();
     await tutorialStep(page, 'instrument');
 
-    const microsoft = holding(page, 'MSFT');
+    const microsoft = holdings(page).nth(1);
+    await expect(cell(microsoft, 'instrument').locator('small')).toHaveText('MSFT');
     let dialog = await openInstrumentLookup(page, microsoft);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
