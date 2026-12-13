@@ -160,15 +160,15 @@ test.describe('row controls accessibility', () => {
         await expect(page.locator('.teh-confirm-dialog--visible')).toHaveCount(0);
     });
 
-    test('main demo data cbox still supports whole-cell mouse editing', async ({ page }) => {
+    test('main demo data cbox toggles from its marked visual', async ({ page }) => {
         await openInventoryDemo(page);
 
         const cboxCell = page.locator('#inventory-table .tabulator-row:first-child .tabulator-cell[tabulator-field="requiresInspection"]');
 
-        await cboxCell.click({ position: { x: 4, y: 4 } });
+        await cboxCell.locator('[data-amb-checkbox-toggle]').click();
         await expect(cboxCell.locator('.demo-inspection-visual')).not.toHaveClass(/is-checked/);
 
-        await cboxCell.click({ position: { x: 4, y: 4 } });
+        await cboxCell.locator('[data-amb-checkbox-toggle]').click();
         await expect(cboxCell.locator('.demo-inspection-visual')).toHaveClass(/is-checked/);
     });
 

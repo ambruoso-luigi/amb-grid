@@ -411,6 +411,9 @@ export const formatters = {
 
     /**
      * Checkbox-style formatter for boolean-like values.
+     * The symbol is marked with `data-amb-checkbox-toggle` for checkbox editor
+     * mouse activation; the marker does not make a readonly cell editable.
+     * Custom formatters must provide this marker to support the default target.
      *
      * @param {object} [options] - Checkbox display options.
      * @param {*} [options.checkedValue=true] - Stored value treated as checked.
@@ -445,9 +448,10 @@ export const formatters = {
                 : normalizedOptions.uncheckedLabel;
             const hasLabel = checked ? hasCheckedLabel : hasUncheckedLabel;
 
-            if (!hasLabel) return escapeHtmlText(symbol);
+            const markup = `<span data-amb-checkbox-toggle>${escapeHtmlText(symbol)}</span>`;
+            if (!hasLabel) return markup;
 
-            return `${escapeHtmlText(symbol)} ${escapeHtmlText(label)}`;
+            return `${markup} ${escapeHtmlText(label)}`;
         };
     },
 

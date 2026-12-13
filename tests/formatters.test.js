@@ -104,8 +104,8 @@ describe('safe textual formatters', () => {
         expect(defaultUnchecked).not.toContain('No');
         expect(defaultChecked).not.toMatch(/\s$/);
         expect(defaultUnchecked).not.toMatch(/\s$/);
-        expect(customSymbols(createCell(true))).toBe('X');
-        expect(customSymbols(createCell(false))).toBe('O');
+        expect(customSymbols(createCell(true))).toBe('<span data-amb-checkbox-toggle>X</span>');
+        expect(customSymbols(createCell(false))).toBe('<span data-amb-checkbox-toggle>O</span>');
     });
 
     test('checkbox escapes explicit custom labels and symbols', () => {
@@ -116,8 +116,8 @@ describe('safe textual formatters', () => {
             uncheckedSymbol: '<o>'
         });
 
-        expect(formatter(createCell(true))).toBe('&lt;x&gt; &lt;yes&gt;');
-        expect(formatter(createCell(false))).toBe('&lt;o&gt; &lt;no&gt;');
+        expect(formatter(createCell(true))).toBe('<span data-amb-checkbox-toggle>&lt;x&gt;</span> &lt;yes&gt;');
+        expect(formatter(createCell(false))).toBe('<span data-amb-checkbox-toggle>&lt;o&gt;</span> &lt;no&gt;');
     });
 
     test('largeTextPreview truncates text before escaping output', () => {

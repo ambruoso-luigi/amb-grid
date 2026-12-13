@@ -743,7 +743,7 @@
 
 
 <div class="description">
-    Create a checkbox editor that saves `checkedValue` or `uncheckedValue`.Keyboard:- Enter: always toggles the state and keeps the checkbox active.- Space: toggles the state by default through `toggleKeys`.- 1, Y, y, S, s: set the checked state by default through `checkedKeys`.- 0, N, n: set the unchecked state by default through `uncheckedKeys`.- Tab: commits and moves to the next editable cell.- Shift+Tab: commits and moves to the previous editable cell.- Escape: cancels the edit.A normal blur commits the value without imposing navigation.The `toggleKeys`, `checkedKeys`, and `uncheckedKeys` options replacetheir respective default key lists when provided.
+    Create a checkbox editor that saves `checkedValue` or `uncheckedValue`.Keyboard:- Enter: always toggles the state and keeps the checkbox active.- Space: toggles the state by default through `toggleKeys`.- 1, Y, y, S, s: set the checked state by default through `checkedKeys`.- 0, N, n: set the unchecked state by default through `uncheckedKeys`.- Tab: commits and moves to the next editable cell.- Shift+Tab: commits and moves to the previous editable cell.- Escape: cancels the edit.A normal blur commits the value without imposing navigation.The `toggleKeys`, `checkedKeys`, and `uncheckedKeys` options replacetheir respective default key lists when provided.Mouse activation defaults to the formatter's `[data-amb-checkbox-toggle]`marker. Custom formatters without a marker support keyboard editing only;use `cell` to restore whole-cell mouse activation. This option isindependent of keyboard bindings; unrecognized values fall back to `checkbox`.
 </div>
 
 
@@ -1103,6 +1103,48 @@
         </tr>
 
     
+
+        <tr>
+            
+                <td class="name"><code>mouseToggleTarget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">'checkbox'</span>
+|
+
+<span class="param-type">'cell'</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    'checkbox'
+                
+                </td>
+            
+
+            <td class="description last">Mouse activation target.</td>
+        </tr>
+
+    
     </tbody>
 </table>
 
@@ -1147,7 +1189,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_editors_checkbox-editor.js.html">lib/editors/checkbox-editor.js</a>, <a href="lib_editors_checkbox-editor.js.html#line42">line 42</a>
+        <a href="lib_editors_checkbox-editor.js.html">lib/editors/checkbox-editor.js</a>, <a href="lib_editors_checkbox-editor.js.html#line47">line 47</a>
     </li></ul></dd>
     
 

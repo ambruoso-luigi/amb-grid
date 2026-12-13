@@ -518,6 +518,20 @@ in reverse. A validation that blocks closing keeps the current editor active.
   keyboard. Their arrow keys are the deliberate exception: they commit the
   current checkbox lifecycle and continue geometric grid navigation.
   `Tab`/`Shift+Tab` confirm and navigate without an accidental extra toggle.
+  The default `mouseToggleTarget: 'checkbox'` restricts mouse toggling to a
+  `[data-amb-checkbox-toggle]` marker; clicking elsewhere focuses the cell.
+  The standard formatter supplies the marker around the symbol. A custom
+  formatter can supply it without making a readonly cell editable. A custom
+  formatter without it remains keyboard-editable but does not toggle by mouse.
+  Use `mouseToggleTarget: 'cell'` to retain the previous whole-cell behavior.
+
+  ```js
+  AMB.editors.checkbox({ mouseToggleTarget: 'checkbox' }); // default
+  AMB.editors.checkbox({ mouseToggleTarget: 'cell' });     // previous behavior
+  const customCheckbox = cell => cell.getValue()
+    ? '<span data-amb-checkbox-toggle>☑</span> Yes'
+    : '<span data-amb-checkbox-toggle>☐</span> No';
+  ```
 * Row action buttons run their action immediately when clicked and on `Enter`
   or `Space` when focused.
 * Lookup editors use double click or `Enter` to edit or commit a manual value;

@@ -27,6 +27,10 @@ const keyMatches = (event, keys) => keys.includes(event.key);
      * A normal blur commits the value without imposing navigation.
      * The `toggleKeys`, `checkedKeys`, and `uncheckedKeys` options replace
      * their respective default key lists when provided.
+     * Mouse activation defaults to the formatter's `[data-amb-checkbox-toggle]`
+     * marker. Custom formatters without a marker support keyboard editing only;
+     * use `cell` to restore whole-cell mouse activation. This option is
+     * independent of keyboard bindings; unrecognized values fall back to `checkbox`.
      *
      * @param {object} [options] - Checkbox editor options.
      * @param {*} [options.checkedValue=true] - Value saved for checked state.
@@ -36,6 +40,7 @@ const keyMatches = (event, keys) => keys.includes(event.key);
      * @param {string[]} [options.toggleKeys=[' ']] - Keys that toggle the current state.
      * @param {string[]} [options.checkedKeys=['1','y','Y','s','S']] - Keys that set checked state.
      * @param {string[]} [options.uncheckedKeys=['0','n','N']] - Keys that set unchecked state.
+     * @param {'checkbox'|'cell'} [options.mouseToggleTarget='checkbox'] - Mouse activation target.
      * @returns {Function} Grid editor function compatible with the internal table engine.
      * @alias editors.checkbox
      */
@@ -58,6 +63,7 @@ export function checkbox(options = {}) {
             checkedKeys: normalizeKeyList(options.checkedKeys, DEFAULT_CHECKED_KEYS),
             uncheckedKeys: normalizeKeyList(options.uncheckedKeys, DEFAULT_UNCHECKED_KEYS)
         };
+        normalizedOptions.mouseToggleTarget = options.mouseToggleTarget === 'cell' ? 'cell' : 'checkbox';
 
         const editor = (cell, onRendered, success, cancel) => {
             const container = document.createElement('label');
@@ -117,6 +123,20 @@ export function checkbox(options = {}) {
             };
 
             updateLabel();
+
+            // A label activates its input on background clicks. Keep native input
+            // activation intact and prevent that implicit activation elsewhere.
+            container.addEventListener('mousedown', event => {
+                if (event.target !== input) event.preventDefault();
+            });
+            container.addEventListener('click', event => {
+                if (event.target === input) return;
+                event.preventDefault();
+                if (normalizedOptions.mouseToggleTarget === 'cell') {
+                    setChecked(!input.checked);
+                }
+                input.focus({ preventScroll: true });
+            });
 
             input.addEventListener('change', () => {
                 updateLabel();
@@ -212,6 +232,7 @@ export function checkbox(options = {}) {
         editor._ambCheckboxConfig = {
             checkedValue: normalizedOptions.checkedValue,
             uncheckedValue: normalizedOptions.uncheckedValue,
+            mouseToggleTarget: normalizedOptions.mouseToggleTarget,
             toggleKeys: keyOptions.toggleKeys,
             checkedKeys: keyOptions.checkedKeys,
             uncheckedKeys: keyOptions.uncheckedKeys

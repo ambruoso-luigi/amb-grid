@@ -4,6 +4,10 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Changed checkbox mouse activation to the marked symbol by default. Set
+  `mouseToggleTarget: 'cell'` to retain whole-cell activation; custom
+  formatters can mark their toggle with `data-amb-checkbox-toggle`.
+
 - Added Lookup and Multifield Lookup `afterDialogSelection` modes `edit`,
   `focus`, and `next`, preserving `edit` as the default. The Angular portfolio
   demo uses `focus` after instrument selection.

@@ -44,7 +44,7 @@ const stockFormatter = (cell: GridCell) => {
 const inspectionCheckboxFormatter = (cell: GridCell) => {
   const checked = Boolean(cell.getValue());
 
-  return `<span class="inventory-checkbox-visual" data-checked="${checked ? 'true' : 'false'}" aria-hidden="true"></span>`;
+  return `<span class="inventory-checkbox-visual" data-checked="${checked ? 'true' : 'false'}" data-amb-checkbox-toggle aria-hidden="true"></span>`;
 };
 
 const statusFormatter = (cell: GridCell) => {

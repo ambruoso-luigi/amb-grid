@@ -357,6 +357,7 @@ describe('checkbox editor keyboard behavior', () => {
 
         expect(editor._ambEditorType).toBe('checkbox');
         expect(editor._ambCheckboxConfig).toEqual({
+            mouseToggleTarget: 'checkbox',
             checkedValue: 'Y',
             uncheckedValue: 'N',
             toggleKeys: [' '],

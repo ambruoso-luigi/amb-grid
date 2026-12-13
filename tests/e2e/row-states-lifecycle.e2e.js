@@ -136,7 +136,7 @@ test.describe('CRUD & Row States lifecycle', () => {
         await page.locator('.teh-confirm-dialog--visible .teh-confirm-dialog__button--confirm').click();
         await expect(cell(page, 'REC-002', '_ambErrorCount')).toHaveText('0');
         await expect(row(page, 'REC-002')).not.toHaveAttribute('data-demo-server-error');
-        await cell(page, 'REC-001', 'archived').click();
+        await cell(page, 'REC-001', 'archived').locator('[data-amb-checkbox-toggle]').click();
         await expect(cell(page, 'REC-001', 'archived').locator('.demo-inspection-visual')).toHaveClass(/is-checked/);
         await action(page, 'payload').click();
         expect((await readDialog(page, 'Save payload')).changes.updated[0].after.archived).toBe('Y');

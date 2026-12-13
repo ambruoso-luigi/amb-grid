@@ -606,6 +606,7 @@ const getCheckboxConfig = column => {
         : {
             checkedValue: true,
             uncheckedValue: false,
+            mouseToggleTarget: 'checkbox',
             toggleKeys: [' '],
             checkedKeys: ['1', 'y', 'Y', 's', 'S'],
             uncheckedKeys: ['0', 'n', 'N']
@@ -624,15 +625,15 @@ const isCheckboxEditorTarget = target => {
     );
 };
 
-const isCheckboxEditorInputTarget = target => {
-    return Boolean(
-        target
-        && typeof target.closest === 'function'
-        && target.closest('.amb-checkbox-editor__input')
-    );
-};
+const checkboxKeyboardCells = new WeakMap();
 
-const checkboxKeyboardCells = new WeakSet();
+const checkboxCanEdit = (cell, column, getCrud) => {
+    if (isDeletedRow(cell, getCrud)) return false;
+    const definition = cell?.getColumn?.()?.getDefinition?.() || column;
+    if (!isCheckboxColumn(definition)) return false;
+    return typeof definition.editable === 'function'
+        ? definition.editable(cell) !== false : definition.editable !== false;
+};
 
 const getCellElement = cell => {
     return cell && typeof cell.getElement === 'function'
@@ -659,28 +660,23 @@ const stopEvent = event => {
 
 const focusCheckboxCell = cell => focusCellWithoutEditing(cell);
 
-const dispatchCheckboxChange = input => {
-    if (!input || typeof input.dispatchEvent !== 'function') return;
-
-    const changeEvent = typeof Event === 'function'
-        ? new Event('change', { bubbles: true })
-        : { type: 'change', bubbles: true };
-
-    input.dispatchEvent(changeEvent);
-};
-
 const prepareCheckboxCellKeyboard = (cell, column, getCrud) => {
     const cellElement = getCellElement(cell);
 
     if (!cellElement || typeof cellElement.addEventListener !== 'function') return;
-    if (checkboxKeyboardCells.has(cellElement)) return;
+    if (checkboxKeyboardCells.has(cellElement)) {
+        Object.assign(checkboxKeyboardCells.get(cellElement), { cell, column, getCrud });
+        return;
+    }
 
-    checkboxKeyboardCells.add(cellElement);
+    const context = { cell, column, getCrud };
+    checkboxKeyboardCells.set(cellElement, context);
     cellElement.addEventListener('keydown', event => {
         if (isCheckboxEditorTarget(event.target)) return;
-        if (isDeletedRow(cell, getCrud)) return;
+        const { cell, column, getCrud } = context;
+        if (!checkboxCanEdit(cell, column, getCrud)) return;
 
-        const config = getCheckboxConfig(column);
+        const config = getCheckboxConfig(cell?.getColumn?.()?.getDefinition?.() || column);
         let nextValue;
 
         if (event.key === 'Enter' || config.toggleKeys.includes(event.key)) {
@@ -705,79 +701,19 @@ const getTargetCell = target => {
         : null;
 };
 
-const suppressCheckboxCellClick = cell => {
-    if (
-        typeof document === 'undefined'
-        || !document
-        || typeof document.addEventListener !== 'function'
-        || typeof document.removeEventListener !== 'function'
-    ) {
-        return;
-    }
-
-    const field = cell && typeof cell.getField === 'function'
-        ? cell.getField()
-        : null;
-    const handleClick = event => {
-        document.removeEventListener('click', handleClick, true);
-
-        const targetCell = getTargetCell(event && event.target);
-
-        if (!targetCell) return;
-
-        const targetField = typeof targetCell.getAttribute === 'function'
-            ? targetCell.getAttribute('tabulator-field')
-            : null;
-
-        if (field && targetField !== field) return;
-
-        stopEvent(event);
-    };
-
-    document.addEventListener('click', handleClick, true);
-};
-
 const toggleCheckboxCellFromMouse = (event, cell, column, getCrud) => {
-    if (
-        !isPrimaryMouseEvent(event)
-        || isDeletedRow(cell, getCrud)
-        || !cell
-        || typeof cell.getValue !== 'function'
-        || typeof cell.setValue !== 'function'
-    ) {
-        return false;
+    if (!isPrimaryMouseEvent(event) || !cell || !checkboxCanEdit(cell, column, getCrud)
+        || typeof cell.getValue !== 'function' || typeof cell.setValue !== 'function') return false;
+    if (getCheckboxEditorInput(cell) || isCheckboxEditorTarget(event?.target)) return false;
+
+    const config = getCheckboxConfig(cell?.getColumn?.()?.getDefinition?.() || column);
+    if (config.mouseToggleTarget !== 'cell') {
+        const marker = event?.target?.closest?.('[data-amb-checkbox-toggle]');
+        if (!marker || getTargetCell(marker) !== getCellElement(cell)) return false;
     }
-
-    if (isCheckboxEditorInputTarget(event && event.target)) {
-        return false;
-    }
-
-    const input = getCheckboxEditorInput(cell);
-
-    if (isCheckboxEditorTarget(event && event.target) && !input) {
-        return false;
-    }
-
-    prepareCheckboxCellKeyboard(cell, column, getCrud);
-
-    if (input) {
-        stopEvent(event);
-        suppressCheckboxCellClick(cell);
-        input.checked = !input.checked;
-        dispatchCheckboxChange(input);
-        input.focus({ preventScroll: true });
-
-        return true;
-    }
-
-    const config = getCheckboxConfig(column);
     const checked = cell.getValue() === config.checkedValue;
-
-    stopEvent(event);
-    suppressCheckboxCellClick(cell);
     cell.setValue(checked ? config.uncheckedValue : config.checkedValue, true);
     focusCheckboxCell(cell);
-
     return true;
 };
 
@@ -798,20 +734,19 @@ export const prepareCheckboxColumns = (
         if (!isCheckboxColumn(nextColumn)) return nextColumn;
 
         const originalCellMouseDown = nextColumn.cellMouseDown;
-
+        const originalCellClick = nextColumn.cellClick;
         nextColumn.cellMouseDown = (event, cell) => {
-            const handled = toggleCheckboxCellFromMouse(
-                event,
-                cell,
-                nextColumn,
-                getCrud
-            );
-
-            if (!handled && typeof originalCellMouseDown === 'function') {
-                return originalCellMouseDown(event, cell);
+            if (isPrimaryMouseEvent(event) && checkboxCanEdit(cell, nextColumn, getCrud)
+                && !getCheckboxEditorInput(cell)) {
+                prepareCheckboxCellKeyboard(cell, nextColumn, getCrud);
+                focusCheckboxCell(cell);
             }
-
-            return handled;
+            return originalCellMouseDown?.(event, cell);
+        };
+        nextColumn.cellClick = (event, cell) => {
+            const result = originalCellClick?.(event, cell);
+            toggleCheckboxCellFromMouse(event, cell, nextColumn, getCrud);
+            return result;
         };
 
         return nextColumn;

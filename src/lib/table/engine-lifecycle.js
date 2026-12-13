@@ -21,6 +21,32 @@ export class LifecycleSafeTabulator extends TabulatorFull {
 
     _create() {
         if (this.destroyed) return;
+        // Tabulator 6.4 binds edit() from its DOM listeners during cell creation.
+        // Intercept only automatic checkbox activation before edit() stops the
+        // event or changes focus; explicit cell.edit() passes no DOM event.
+        const edit = this.modules?.edit;
+        if (edit && typeof edit.edit === 'function') {
+            const original = edit.edit;
+            edit.edit = function(cell, event, ...args) {
+                const editor = cell?.column?.definition?.editor;
+                if (editor?._ambEditorType === 'checkbox'
+                    && ['click', 'dblclick', 'focus'].includes(event?.type)) {
+                    this.mouseClick = false;
+                    return;
+                }
+                // In dblclick mode Tabulator's mousedown flag can outlive a
+                // completed single click. An explicit edit must not replay it.
+                if (editor?._ambEditorType === 'checkbox' && !event) this.mouseClick = false;
+                return original.call(this, cell, event, ...args);
+            };
+            // In dblclick mode the engine's mousedown flag otherwise survives
+            // a completed checkbox click and can be replayed by a later edit.
+            this.on('cellClick', (_event, cell) => {
+                if (cell?.getColumn?.()?.getDefinition?.()?.editor?._ambEditorType === 'checkbox') {
+                    edit.mouseClick = false;
+                }
+            });
+        }
         return super._create();
     }
 }

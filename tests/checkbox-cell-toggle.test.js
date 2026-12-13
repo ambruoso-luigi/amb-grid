@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { checkbox as createCheckboxEditor } from '../src/lib/editors/checkbox-editor.js';
 import { prepareCheckboxColumns } from '../src/lib/table/table-factory.js';
 
+const createLegacyCheckboxEditor = options => createCheckboxEditor({ mouseToggleTarget: 'cell', ...options });
+
 const createTarget = ({
     editorTarget = false,
     field = 'requiresInspection'
@@ -95,6 +97,77 @@ describe('AMB checkbox column cell toggle', () => {
         vi.restoreAllMocks();
     });
 
+    test.each([undefined, 'checkbox', 'invalid', true])('normalizes %s to checkbox activation', value => {
+        expect(createCheckboxEditor({ mouseToggleTarget: value })._ambCheckboxConfig.mouseToggleTarget).toBe('checkbox');
+        expect(createCheckboxEditor({ mouseToggleTarget: 'cell' })._ambCheckboxConfig.mouseToggleTarget).toBe('cell');
+    });
+
+    test.each([[true, false], [1, 0], ['Y', 'N']])('toggles only a marker in the source cell (%s/%s)', (checkedValue, uncheckedValue) => {
+        const [column] = prepareCheckboxColumns([{ field: 'requiresInspection', editor: createCheckboxEditor({ checkedValue, uncheckedValue }) }]);
+        const cell = createCell({ value: uncheckedValue });
+        const marker = { closest: selector => selector === '.tabulator-cell' ? cell.getElement() : null };
+        const target = { closest: selector => selector === '[data-amb-checkbox-toggle]' ? marker : null };
+        const event = createMouseEvent(target);
+        column.cellMouseDown(createMouseEvent(), cell);
+        column.cellClick(createMouseEvent(), cell);
+        column.cellClick(createMouseEvent(), cell);
+        expect(cell.setValue).not.toHaveBeenCalled();
+        expect(cell.getElement().focus).toHaveBeenCalled();
+        column.cellClick(event, cell);
+        expect(cell.setValue).toHaveBeenCalledOnce();
+        expect(cell.setValue).toHaveBeenCalledWith(checkedValue, true);
+        expect(event.stopPropagation).not.toHaveBeenCalled();
+    });
+
+    test('rejects a marker from a different cell and respects editable restrictions', () => {
+        const [column] = prepareCheckboxColumns([{ field: 'requiresInspection', editable: false, editor: createCheckboxEditor() }]);
+        const cell = createCell();
+        const marker = { closest: () => ({}) };
+        const event = createMouseEvent({ closest: () => marker });
+        column.cellMouseDown(event, cell);
+        column.cellClick(event, cell);
+        expect(cell.setValue).not.toHaveBeenCalled();
+    });
+
+    test('a foreign marker cannot toggle an otherwise editable cell', () => {
+        const [column] = prepareCheckboxColumns([{ field: 'requiresInspection', editor: createCheckboxEditor() }]);
+        const cell = createCell();
+        const marker = { closest: () => ({}) };
+        column.cellClick(createMouseEvent({ closest: () => marker }), cell);
+        expect(cell.setValue).not.toHaveBeenCalled();
+    });
+
+    test('rechecks conditional editability for mouse and keyboard', () => {
+        let allowed = true;
+        const [column] = prepareCheckboxColumns([{ field: 'requiresInspection', editable: () => allowed, editor: createCheckboxEditor() }]);
+        const cell = createCell();
+        const marker = { closest: () => cell.getElement() };
+        const event = createMouseEvent({ closest: selector => selector === '[data-amb-checkbox-toggle]' ? marker : null });
+        column.cellMouseDown(createMouseEvent(), cell);
+        allowed = false;
+        column.cellClick(event, cell);
+        const handler = cell.getElement().addEventListener.mock.calls.find(([name]) => name === 'keydown')[1];
+        handler(createKeyEvent(' '));
+        expect(cell.setValue).not.toHaveBeenCalled();
+        allowed = true;
+        column.cellClick(event, cell);
+        expect(cell.setValue).toHaveBeenCalledWith(true, true);
+    });
+
+    test('updates the keyboard listener configuration after column replacement', () => {
+        const cell = createCell();
+        const [first] = prepareCheckboxColumns([{ field: 'requiresInspection', editor: createCheckboxEditor({ toggleKeys: ['x'] }) }]);
+        const [second] = prepareCheckboxColumns([{ field: 'requiresInspection', editor: createCheckboxEditor({ toggleKeys: ['z'] }) }]);
+        first.cellMouseDown(createMouseEvent(), cell);
+        second.cellMouseDown(createMouseEvent(), cell);
+        const handlers = cell.getElement().addEventListener.mock.calls.filter(([name]) => name === 'keydown');
+        expect(handlers).toHaveLength(1);
+        handlers[0][1](createKeyEvent('x'));
+        expect(cell.setValue).not.toHaveBeenCalled();
+        handlers[0][1](createKeyEvent('z'));
+        expect(cell.setValue).toHaveBeenCalledWith(true, true);
+    });
+
     test('adds whole-cell mouse toggle only to AMB cbox columns', () => {
         const [plainColumn, checkboxColumn] = prepareCheckboxColumns([
             {
@@ -103,7 +176,7 @@ describe('AMB checkbox column cell toggle', () => {
             },
             {
                 field: 'requiresInspection',
-                editor: createCheckboxEditor()
+                editor: createLegacyCheckboxEditor()
             }
         ]);
 
@@ -115,14 +188,17 @@ describe('AMB checkbox column cell toggle', () => {
         const [column] = prepareCheckboxColumns([
             {
                 field: 'requiresInspection',
-                editor: createCheckboxEditor()
+                editor: createLegacyCheckboxEditor()
             }
         ]);
         const cell = createCell({ value: false });
 
         column.cellMouseDown(createMouseEvent(), cell);
+        column.cellClick(createMouseEvent(), cell);
         column.cellMouseDown(createMouseEvent(), cell);
+        column.cellClick(createMouseEvent(), cell);
         column.cellMouseDown(createMouseEvent(), cell);
+        column.cellClick(createMouseEvent(), cell);
 
         expect(cell.setValue).toHaveBeenNthCalledWith(1, true, true);
         expect(cell.setValue).toHaveBeenNthCalledWith(2, false, true);
@@ -133,7 +209,7 @@ describe('AMB checkbox column cell toggle', () => {
         const [column] = prepareCheckboxColumns([
             {
                 field: 'approved',
-                editor: createCheckboxEditor({
+                editor: createLegacyCheckboxEditor({
                     checkedValue: 'Y',
                     uncheckedValue: 'N'
                 })
@@ -145,45 +221,26 @@ describe('AMB checkbox column cell toggle', () => {
         });
 
         column.cellMouseDown(createMouseEvent(createTarget({ field: 'approved' })), cell);
+        column.cellClick(createMouseEvent(createTarget({ field: 'approved' })), cell);
         column.cellMouseDown(createMouseEvent(createTarget({ field: 'approved' })), cell);
+        column.cellClick(createMouseEvent(createTarget({ field: 'approved' })), cell);
 
         expect(cell.setValue).toHaveBeenNthCalledWith(1, 'Y', true);
         expect(cell.setValue).toHaveBeenNthCalledWith(2, 'N', true);
     });
 
-    test('suppresses the follow-up click on the same cbox cell to avoid double toggle', () => {
-        const [column] = prepareCheckboxColumns([
-            {
-                field: 'requiresInspection',
-                editor: createCheckboxEditor()
-            }
-        ]);
+    test('preserves application mouse and click callbacks without global suppression', () => {
+        const down = vi.fn(), click = vi.fn();
+        const [column] = prepareCheckboxColumns([{ field: 'requiresInspection', editor: createLegacyCheckboxEditor(), cellMouseDown: down, cellClick: click }]);
         const cell = createCell();
-        const mouseDownEvent = createMouseEvent();
-
-        column.cellMouseDown(mouseDownEvent, cell);
-
-        expect(mouseDownEvent.preventDefault).toHaveBeenCalledOnce();
-        expect(mouseDownEvent.stopPropagation).toHaveBeenCalledOnce();
-        expect(mouseDownEvent.stopImmediatePropagation).toHaveBeenCalledOnce();
-        expect(globalThis.document.addEventListener).toHaveBeenCalledWith(
-            'click',
-            expect.any(Function),
-            true
-        );
-
-        const clickEvent = createMouseEvent();
-
-        clickHandler(clickEvent);
-
-        expect(globalThis.document.removeEventListener).toHaveBeenCalledWith(
-            'click',
-            clickHandler,
-            true
-        );
-        expect(clickEvent.preventDefault).toHaveBeenCalledOnce();
-        expect(clickEvent.stopPropagation).toHaveBeenCalledOnce();
-        expect(clickEvent.stopImmediatePropagation).toHaveBeenCalledOnce();
+        const event = createMouseEvent();
+        column.cellMouseDown(event, cell);
+        column.cellClick(event, cell);
+        expect(down).toHaveBeenCalledOnce();
+        expect(click).toHaveBeenCalledOnce();
+        expect(cell.setValue).toHaveBeenCalledOnce();
+        expect(event.stopPropagation).not.toHaveBeenCalled();
+        expect(globalThis.document.addEventListener).not.toHaveBeenCalled();
     });
 
     test('does not toggle while the real cbox editor target is handling the click', () => {
@@ -191,7 +248,7 @@ describe('AMB checkbox column cell toggle', () => {
         const [column] = prepareCheckboxColumns([
             {
                 field: 'requiresInspection',
-                editor: createCheckboxEditor(),
+                editor: createLegacyCheckboxEditor(),
                 cellMouseDown: originalCellMouseDown
             }
         ]);
@@ -204,36 +261,29 @@ describe('AMB checkbox column cell toggle', () => {
         expect(originalCellMouseDown).toHaveBeenCalledWith(event, cell);
     });
 
-    test('editing mouse toggles the existing input without calling setValue', () => {
+    test('leaves an open editor to handle its own mouse interaction', () => {
         const input = createEditorInput();
-        const [column] = prepareCheckboxColumns([
-            {
-                field: 'requiresInspection',
-                editor: createCheckboxEditor()
-            }
-        ]);
+        const [column] = prepareCheckboxColumns([{ field: 'requiresInspection', editor: createLegacyCheckboxEditor() }]);
         const cell = createCell({ editorInput: input });
-
-        column.cellMouseDown(createMouseEvent(), cell);
-
+        const event = createMouseEvent();
+        column.cellMouseDown(event, cell);
+        column.cellClick(event, cell);
         expect(cell.setValue).not.toHaveBeenCalled();
-        expect(input.checked).toBe(true);
-        expect(input.dispatchEvent).toHaveBeenCalledOnce();
-        expect(input.dispatchEvent.mock.calls[0][0].type).toBe('change');
-        expect(input.focus).toHaveBeenCalledWith({ preventScroll: true });
+        expect(input.checked).toBe(false);
     });
 
     test.each([' ', 'Enter'])('focused checkbox cell handles %s without opening an editor', key => {
         const [column] = prepareCheckboxColumns([
             {
                 field: 'requiresInspection',
-                editor: createCheckboxEditor()
+                editor: createLegacyCheckboxEditor()
             }
         ]);
         const cell = createCell({ value: true });
         const cellElement = cell.getElement();
 
         column.cellMouseDown(createMouseEvent(), cell);
+        column.cellClick(createMouseEvent(), cell);
         cell.setValue.mockClear();
 
         const keydownHandler = cellElement.addEventListener.mock.calls
@@ -249,11 +299,12 @@ describe('AMB checkbox column cell toggle', () => {
         expect(event.stopImmediatePropagation).toHaveBeenCalledOnce();
     });
 
+
     test.each(['1', 'y', 'Y', 's', 'S'])('focused checkbox cell handles checked key %s', key => {
         const [column] = prepareCheckboxColumns([
             {
                 field: 'requiresInspection',
-                editor: createCheckboxEditor()
+                editor: createLegacyCheckboxEditor()
             }
         ]);
         const cell = createCell({ value: false });
@@ -278,7 +329,7 @@ describe('AMB checkbox column cell toggle', () => {
         const [column] = prepareCheckboxColumns([
             {
                 field: 'requiresInspection',
-                editor: createCheckboxEditor()
+                editor: createLegacyCheckboxEditor()
             }
         ]);
         const cell = createCell({ value: true });
@@ -303,7 +354,7 @@ describe('AMB checkbox column cell toggle', () => {
         const [column] = prepareCheckboxColumns([
             {
                 field: 'requiresInspection',
-                editor: createCheckboxEditor({
+                editor: createLegacyCheckboxEditor({
                     checkedKeys: ['+'],
                     uncheckedKeys: ['-'],
                     toggleKeys: ['x']
@@ -333,7 +384,7 @@ describe('AMB checkbox column cell toggle', () => {
             [
                 {
                     field: 'requiresInspection',
-                    editor: createCheckboxEditor()
+                    editor: createLegacyCheckboxEditor()
                 }
             ],
             () => ({

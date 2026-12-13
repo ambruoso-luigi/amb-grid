@@ -600,6 +600,7 @@ describe('AMB Grid column preparation pipeline', () => {
                         field: 'enabled',
                         editor: createEditor('checkbox', {
                             _ambCheckboxConfig: {
+                                mouseToggleTarget: 'cell',
                                 checkedValue: 'Y',
                                 uncheckedValue: 'N'
                             }
@@ -695,9 +696,10 @@ describe('AMB Grid column preparation pipeline', () => {
         expect(originalCellMouseDown).toHaveBeenCalledOnce();
 
         secondCheckboxMouseDown(createEvent(), checkboxCell);
+        findPreparedColumn(second, 'enabled').cellClick(createEvent(), checkboxCell);
         expect(checkboxCell.setValue).toHaveBeenCalledOnce();
         expect(checkboxCell.setValue).toHaveBeenCalledWith('Y', true);
-        expect(originalCellMouseDown).toHaveBeenCalledOnce();
+        expect(originalCellMouseDown).toHaveBeenCalledTimes(2);
         expect(columns[0].columns[0].editable).toBe(editable);
         expect(columns[0].columns[1].formatter).toBe(originalFormatter);
         expect(columns[0].columns[2].cellMouseDown)
