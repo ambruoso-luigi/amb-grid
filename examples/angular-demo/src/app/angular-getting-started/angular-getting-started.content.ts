@@ -6,34 +6,35 @@ export const snippets = {
   // selector, template and styles omitted
 })
 export class PortfolioGridComponent implements AfterViewInit, OnDestroy {
-@ViewChild('gridHost', { static: true })
-private gridHost!: ElementRef<HTMLElement>;
-private grid: ReturnType<typeof AMB.table> | null = null;
-private gridReady = false;
-private handleTableBuilt: (() => void) | null = null;
+  @ViewChild('gridHost', { static: true })
+  private gridHost!: ElementRef<HTMLElement>;
+  private grid: ReturnType<typeof AMB.table> | null = null;
+  private gridReady = false;
+  private handleTableBuilt: (() => void) | null = null;
 
-ngAfterViewInit(): void {
-  const initialHoldings = initialRows();
-  this.grid = AMB.table({
-    selector: this.gridHost.nativeElement,
-    data: initialHoldings, index: 'id', layout: 'fitColumns',
-    toolbar: false, rowActionColumn: { enabled: false },
-    columns: [{
-      title: 'Price', field: 'price', minWidth: 118, widthGrow: 1,
-      hozAlign: 'right', headerHozAlign: 'right', headerSort: false,
-      formatter: (cell: { getRow(): { getData(): HoldingsRow } }) =>
-        this.liveCell(cell.getRow().getData(), 'price'),
-    }],
-  });
-  const grid = this.grid;
-  this.handleTableBuilt = () => {
-    if (this.grid !== grid) return;
-    this.gridReady = true;
-    this.startFeed();
-  };
-  grid.on('tableBuilt', this.handleTableBuilt);
-  document.addEventListener('visibilitychange', this.onVisibilityChange);
-}
+  ngAfterViewInit(): void {
+    const initialHoldings = initialRows();
+    this.grid = AMB.table({
+      selector: this.gridHost.nativeElement,
+      data: initialHoldings, index: 'id', layout: 'fitColumns',
+      toolbar: false, rowActionColumn: { enabled: false },
+      columns: [{
+        title: 'Price', field: 'price', minWidth: 118, widthGrow: 1,
+        hozAlign: 'right', headerHozAlign: 'right', headerSort: false,
+        formatter: (cell: { getRow(): { getData(): HoldingsRow } }) =>
+          this.liveCell(cell.getRow().getData(), 'price'),
+      }],
+    });
+    const grid = this.grid;
+    this.handleTableBuilt = () => {
+      if (this.grid !== grid) return;
+      this.gridReady = true;
+      // Language refresh when needed is omitted.
+      this.startFeed();
+    };
+    grid.on('tableBuilt', this.handleTableBuilt);
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
+  }
 }`,
   cleanup: `private stopFeed(): void {
   this.feedSubscription?.unsubscribe();
@@ -305,21 +306,21 @@ export const steps = [
     it: { title: 'Integra AMB Grid nel lifecycle Angular', paragraphs: [
       'Il componente standalone integra AMB Grid direttamente, senza un wrapper dedicato. Angular gestisce il contenitore: @ViewChild ed ElementRef lo rendono disponibile in ngAfterViewInit, dove AMB.table crea il controller tipizzato con index: id e toolbar disabilitata.',
       'Il listener tableBuilt controlla che la griglia sia ancora quella corrente, imposta gridReady e avvia il feed. In ngOnDestroy Angular coordina la disiscrizione RxJS, la rimozione dei listener e la distruzione del Lookup e del controller.'
-    ], note: 'Estratti parziali: sono omessi import, helper, altre colonne e operazioni specifiche del tutorial. Le configurazioni e gli eventi appartengono alla griglia; il loro ciclo di vita è coordinato dal componente Angular.' },
+    ], note: 'Estratti parziali: sono omessi import, helper, altre colonne e operazioni specifiche del tutorial; nel callback tableBuilt sono omessi il controllo e l’aggiornamento della lingua. Le configurazioni e gli eventi appartengono alla griglia; il loro ciclo di vita è coordinato dal componente Angular.' },
     en: { title: 'Integrate AMB Grid into the Angular lifecycle', paragraphs: [
       'The standalone component integrates AMB Grid directly, without a dedicated wrapper. Angular owns the container: @ViewChild and ElementRef make it available in ngAfterViewInit, where AMB.table creates the typed controller with index: id and the toolbar disabled.',
       'The tableBuilt listener checks that the grid is still current, sets gridReady and starts the feed. In ngOnDestroy Angular coordinates RxJS unsubscription, listener removal and destruction of the Lookup and controller.'
-    ], note: 'Partial excerpts omit imports, helpers, other columns and tutorial-specific operations. The grid owns its configuration and events; the Angular component coordinates their lifecycle.' },
+    ], note: 'Partial excerpts omit imports, helpers, other columns and tutorial-specific operations; the tableBuilt callback omits its language check and refresh. The grid owns its configuration and events; the Angular component coordinates their lifecycle.' },
     panels: [panel('Inizializzazione del componente', 'Component initialization', snippets.lifecycle), panel('Rilascio delle risorse', 'Resource cleanup', snippets.cleanup)],
   },
   {
     it: { title: 'Simula un feed WebSocket con RxJS', paragraphs: [
       'SimulatedMarketFeed espone Observable<MarketTickEvent>: interval(900), pipe(), map() e filter() producono eventi con gli identificativi degli strumenti aggiornati. A ogni evento il servizio ruota fino a quattro strumenti effettivamente detenuti; quoteFor() e historyFor() restituiscono quotazioni e storico su richiesta.',
-      'Gli eventi non contengono necessariamente prezzi e storici. La simulazione è locale: non usa una connessione WebSocket reale, un server o quotazioni di mercato reali. Il servizio applicativo può essere adattato a una sorgente reale.'
+      'Gli eventi contengono esclusivamente gli identificativi degli strumenti aggiornati; quotazioni e storico vengono recuperati separatamente tramite il servizio. La simulazione è locale: non usa una connessione WebSocket reale, un server o quotazioni di mercato reali. Il servizio applicativo può essere adattato a una sorgente reale.'
     ], note: 'Sono omessi gli import del catalogo, delle quotazioni iniziali e di MarketSimulator; il metodo ticks è riportato integralmente. Il simulatore e il suo algoritmo sono applicativi.' },
     en: { title: 'Simulate a WebSocket feed with RxJS', paragraphs: [
       'SimulatedMarketFeed exposes Observable<MarketTickEvent>: interval(900), pipe(), map() and filter() produce events containing updated instrument identifiers. Each event rotates through up to four instruments actually held; quoteFor() and historyFor() provide quotes and history on demand.',
-      'Events do not necessarily contain prices and histories. This is a local simulation: it uses no real WebSocket connection, server or market quotes. The application service can be adapted to a real source.'
+      'Events contain only updated instrument identifiers; quotes and history are retrieved separately through the service. This is a local simulation: it uses no real WebSocket connection, server or market quotes. The application service can be adapted to a real source.'
     ], note: 'Imports for the catalogue, initial quotes and MarketSimulator are omitted; ticks is shown in full. The simulator and its algorithm belong to the application.' },
     panels: [panel('Servizio RxJS e feed simulato', 'RxJS service and simulated feed', snippets.feed)],
   },
@@ -337,12 +338,12 @@ export const steps = [
   {
     it: { title: 'Modifica i dati senza interrompere il feed', paragraphs: [
       'Instrument e Quantity sono modificabili mentre il feed continua; Timeline, Price, Value e Daily Change · P/L mostrano informazioni dinamiche. Il Lookup supporta autocomplete e dialogo con F2; Multifield Lookup collega nome, instrumentId, ticker e type.',
-      'applyRecord usa instrumentSelectionPatch per rifiutare i duplicati e preparare i dati collegati. Dopo una selezione confermata, focus chiude l’editor, mostra il formatter e mantiene il focus sulla cella disponibile, senza renderla readonly. La nuova Timeline riparte progressivamente.',
+      'applyRecord usa instrumentSelectionPatch per rifiutare i duplicati e preparare i dati collegati. Dopo una selezione confermata, afterDialogSelection: \'focus\' chiude l’editor, mostra il formatter e mantiene il focus sulla cella disponibile, senza renderla readonly. La nuova Timeline riparte progressivamente.',
       'Quantity seleziona integer per gli strumenti ordinari e decimal per le criptovalute, con limiti e separatore localizzato configurati dal componente.'
     ], note: 'Gli estratti omettono import, configurazione del dialogo, parti di applyRecord, invocazione dell’editor Quantity e validazione completa. Il controllo duplicati è applicativo; le colonne dipendenti hanno ulteriori opzioni omesse.' },
     en: { title: 'Edit data without interrupting the feed', paragraphs: [
       'Instrument and Quantity remain editable while the feed runs; Timeline, Price, Value and Daily Change · P/L show dynamic information. Lookup supports autocomplete and an F2 dialog; Multifield Lookup connects the name to instrumentId, ticker and type.',
-      'applyRecord uses instrumentSelectionPatch to reject duplicates and prepare linked data. After a confirmed selection, focus closes the editor, shows the formatter and keeps focus on the available cell without making it readonly. The new Timeline starts growing progressively.',
+      'applyRecord uses instrumentSelectionPatch to reject duplicates and prepare linked data. After a confirmed selection, afterDialogSelection: \'focus\' closes the editor, shows the formatter and keeps focus on the available cell without making it readonly. The new Timeline starts growing progressively.',
       'Quantity selects integer for ordinary instruments and decimal for cryptocurrencies, with component-configured limits and localized decimal separator.'
     ], note: 'Excerpts omit imports, dialog configuration, parts of applyRecord, the Quantity editor invocation and full validation. Duplicate checks are application logic; additional dependent-column options are omitted.' },
     panels: [panel('Lookup degli strumenti', 'Instrument lookup', snippets.lookup), panel('Mapping Multifield Lookup', 'Multifield Lookup mapping', snippets.multifield), panel('Colonne e selezione confermata', 'Columns and confirmed selection', snippets.instrumentColumn), panel('Scelta dell’editor Quantity', 'Choosing the Quantity editor', snippets.quantity)],

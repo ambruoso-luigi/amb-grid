@@ -1,4 +1,4 @@
-﻿:host { display: block; min-width: 0; }
+:host { display: block; min-width: 0; }
 .angular-start-guide { background: transparent; border-top: 1px solid #dbe5ef; box-sizing: border-box; color: #142033; font-family: Inter, "Segoe UI", Arial, sans-serif; margin: 32px auto 20px; min-width: 0; padding: clamp(34px, 5vw, 68px) clamp(4px, 1.4vw, 18px) clamp(18px, 3vw, 36px); width: 100%; }
 .guide-intro { margin-bottom: 28px; }
 .guide-intro p { color: #50677c; font-size: 16px; line-height: 1.65; margin: 0 0 12px; max-width: 920px; }
@@ -15,7 +15,7 @@ li:last-child { border-bottom: 1px solid #dbe5ef; }
 .number { align-items: center; background: #a73555; border-radius: 50%; color: #fff; display: flex; flex: 0 0 34px; font-size: 15px; font-weight: 750; height: 34px; justify-content: center; width: 34px; }
 h3 { font-size: 19px; font-weight: 750; line-height: 1.35; margin: 0; min-width: 0; }
 .step-description p { color: #50677c; font-size: 15px; font-weight: 400; line-height: 1.65; margin: 10px 0 0; overflow-wrap: anywhere; }
-.step-description code { font-family: Consolas, 'Courier New', monospace; overflow-wrap: anywhere; }
+.step-description code { font-family: Consolas, 'Courier New', monospace; font-size: .92em; overflow-wrap: anywhere; }
 .code-panels { display: grid; gap: 16px; }
 .code-panel { background: #0d1420; border: 1px solid #25344a; border-radius: 10px; box-sizing: border-box; min-width: 0; overflow: hidden; width: 100%; }
 .panel-header { align-items: center; background: #151f2e; border-bottom: 1px solid #25344a; box-sizing: border-box; display: flex; gap: 10px; justify-content: space-between; min-height: 38px; padding: 7px 14px; }

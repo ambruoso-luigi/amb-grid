@@ -1,4 +1,4 @@
-﻿import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { copy, steps } from './angular-getting-started.content';
 import { demoIcons } from '../../../../../src/demo/demo-icons.js';
 
@@ -26,7 +26,7 @@ function highlight(source: string): Token[] {
 }
 
 function inlineText(text: string) {
-  const technical = /(@ViewChild|ElementRef|ngAfterViewInit|ngOnDestroy|AMB\.formatters\.calculation\(\)|AMB\.table|Observable<MarketTickEvent>|[A-Za-z_$][\w$]*(?:\([^()]*\)|(?=[A-Z][a-z]+)|[A-Z][\w$]*)|\b(?:topCalc|gridReady|tableBuilt|applyRecord|formatter|integer|decimal|focus|readonly)\b)/g;
+  const technical = /((?<![\w$])(?:AMB\.formatters\.calculation\(\)|Observable<MarketTickEvent>|calculatePortfolioTotals\(\)|instrumentSelectionPatch|getDataCount\('active'\)|PortfolioGridComponent|afterDialogSelection|AMB\.multifieldLookup|SimulatedMarketFeed|refreshLiveCells\(\)|recalcPortfolio\(\)|dependentColumn\(\)|getCellElement\(\)|ngAfterViewInit|MarketTickEvent|MarketSimulator|paintLiveCell\(\)|paintTimeline\(\)|refreshFilter\(\)|masterColumn\(\)|applyFilters\(\)|matchesFilters|interval\(900\)|profitSummary|allHoldings\(\)|clearFilter\(\)|Subscription|historyFor\(\)|instrumentId|ngOnDestroy|startFeed\(\)|applyRecord|setFilter\(\)|@ViewChild|AMB\.lookup|ElementRef|tableBuilt|stopFeed\(\)|quoteFor\(\)|AMB\.table|gridReady|getData\(\)|formatter|recalc\(\)|filter\(\)|topCalc|pipe\(\)|ticker|map\(\))(?![\w$]))/g;
   return text.split(technical).map((part, index) => ({ text: part, code: index % 2 === 1 })).filter(part => part.text);
 }
 
