@@ -518,19 +518,46 @@ in reverse. A validation that blocks closing keeps the current editor active.
   keyboard. Their arrow keys are the deliberate exception: they commit the
   current checkbox lifecycle and continue geometric grid navigation.
   `Tab`/`Shift+Tab` confirm and navigate without an accidental extra toggle.
-  The default `mouseToggleTarget: 'checkbox'` restricts mouse toggling to a
-  `[data-amb-checkbox-toggle]` marker; clicking elsewhere focuses the cell.
-  The standard formatter supplies the marker around the symbol. A custom
-  formatter can supply it without making a readonly cell editable. A custom
-  formatter without it remains keyboard-editable but does not toggle by mouse.
-  Use `mouseToggleTarget: 'cell'` to retain the previous whole-cell behavior.
+  The optional `mouseToggleTarget` defaults to `'checkbox'`: clicking the symbol
+  identified by `[data-amb-checkbox-toggle]` changes the value, while clicking
+  empty cell space only focuses the cell, without changing its value or opening
+  the editor automatically. The built-in formatter marks the symbol. A custom
+  formatter must mark its interactive area (including any descendants) to allow
+  mouse toggling in this mode. The marker alone does not make a readonly cell
+  editable. Use `'cell'` for the previous whole-cell behavior, where no marker is
+  needed. Keyboard functionality and editability restrictions apply in both
+  modes; unrecognized runtime values fall back to `'checkbox'`.
 
   ```js
-  AMB.editors.checkbox({ mouseToggleTarget: 'checkbox' }); // default
-  AMB.editors.checkbox({ mouseToggleTarget: 'cell' });     // previous behavior
-  const customCheckbox = cell => cell.getValue()
-    ? '<span data-amb-checkbox-toggle>☑</span> Yes'
-    : '<span data-amb-checkbox-toggle>☐</span> No';
+  const columns = [
+  // Default behavior
+  {
+      title: 'Approved',
+      field: 'approved',
+      editor: AMB.editors.checkbox(),
+      formatter: AMB.formatters.checkbox()
+  },
+
+  // Previous whole-cell behavior
+  {
+      title: 'Approved',
+      field: 'approved',
+      editor: AMB.editors.checkbox({ mouseToggleTarget: 'cell' }),
+      formatter: AMB.formatters.checkbox()
+  },
+
+  // Custom formatter
+  {
+      title: 'Approved',
+      field: 'approved',
+      editor: AMB.editors.checkbox(),
+      formatter: cell => {
+          const symbol = cell.getValue() ? '☑' : '☐';
+
+          return `<span data-amb-checkbox-toggle>${symbol}</span>`;
+      }
+  }
+  ];
   ```
 * Row action buttons run their action immediately when clicked and on `Enter`
   or `Space` when focused.

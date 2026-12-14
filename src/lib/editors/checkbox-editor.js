@@ -27,10 +27,13 @@ const keyMatches = (event, keys) => keys.includes(event.key);
      * A normal blur commits the value without imposing navigation.
      * The `toggleKeys`, `checkedKeys`, and `uncheckedKeys` options replace
      * their respective default key lists when provided.
-     * Mouse activation defaults to the formatter's `[data-amb-checkbox-toggle]`
-     * marker. Custom formatters without a marker support keyboard editing only;
-     * use `cell` to restore whole-cell mouse activation. This option is
-     * independent of keyboard bindings; unrecognized values fall back to `checkbox`.
+     * The optional `mouseToggleTarget` defaults to `checkbox`: clicking the
+     * formatter's `[data-amb-checkbox-toggle]` marker changes the value, while
+     * clicking elsewhere focuses the cell without changing its value or opening
+     * the editor automatically. In this mode a custom formatter without the marker
+     * cannot toggle by mouse. Use `cell` to restore whole-cell mouse activation
+     * without a marker. Keyboard bindings and editability restrictions remain
+     * unchanged; unrecognized values fall back to `checkbox`.
      *
      * @param {object} [options] - Checkbox editor options.
      * @param {*} [options.checkedValue=true] - Value saved for checked state.

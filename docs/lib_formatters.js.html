@@ -440,9 +440,10 @@ export const formatters = {
 
     /**
      * Checkbox-style formatter for boolean-like values.
-     * The symbol is marked with `data-amb-checkbox-toggle` for checkbox editor
-     * mouse activation; the marker does not make a readonly cell editable.
-     * Custom formatters must provide this marker to support the default target.
+     * The built-in formatter automatically marks the symbol with
+     * `data-amb-checkbox-toggle`. Custom formatters need this marker for mouse
+     * toggling in `checkbox` mode, but not in `cell` mode. The marker does not
+     * make a readonly column editable.
      *
      * @param {object} [options] - Checkbox display options.
      * @param {*} [options.checkedValue=true] - Stored value treated as checked.

@@ -56,7 +56,8 @@ export const commandGuideCopy: Record<DemoCommandGuideLocale, GuideCopy> = {
                 label: 'Checkbox e selezione',
                 groups: [
                     { title: 'Checkbox dati', items: [
-                        { tokens: [action('Click nella cella')], text: 'Cambia il valore della checkbox. Puoi cliccare in qualsiasi punto della cella, non soltanto sul quadratino.' }
+                        { tokens: [action('Click sulla checkbox')], text: 'Inverte il valore della checkbox.' },
+                        { tokens: [action('Click sullo spazio libero della cella')], text: 'Assegna il focus senza modificare il valore.' }
                     ] },
                     { title: 'Selezione riga', items: [
                         { tokens: [action('Click sulla checkbox di selezione')], text: 'Seleziona o deseleziona la riga.' }
@@ -137,7 +138,8 @@ export const commandGuideCopy: Record<DemoCommandGuideLocale, GuideCopy> = {
                 label: 'Checkboxes & selection',
                 groups: [
                     { title: 'Data checkboxes', items: [
-                        { tokens: [action('Click the cell')], text: 'Changes the checkbox value. You can click anywhere in the cell, not only the box.' }
+                        { tokens: [action('Click the checkbox')], text: 'Toggles the checkbox value.' },
+                        { tokens: [action('Click the empty area of the cell')], text: 'Focuses the cell without changing its value.' }
                     ] },
                     { title: 'Row selection', items: [
                         { tokens: [action('Click the selection checkbox')], text: 'Selects or deselects the row.' }

@@ -21,7 +21,7 @@ const rows = [
 const columns = [
   { title: 'ID', field: 'id' },
   { title: 'Name', field: 'name', editor: AMB.editors.text() },
-  { title: 'Active', field: 'active', editor: AMB.editors.checkbox() }
+  { title: 'Active', field: 'active', editor: AMB.editors.checkbox(), formatter: AMB.formatters.checkbox() }
 ];
 
 export function PeopleGrid() {

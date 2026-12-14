@@ -38,7 +38,7 @@ export class PeopleGridComponent implements AfterViewInit, OnDestroy {
     const columns = [
       { title: 'ID', field: 'id' },
       { title: 'Name', field: 'name', editor: AMB.editors.text() },
-      { title: 'Active', field: 'active', editor: AMB.editors.checkbox() }
+      { title: 'Active', field: 'active', editor: AMB.editors.checkbox(), formatter: AMB.formatters.checkbox() }
     ];
 
     this.grid = AMB.table({
