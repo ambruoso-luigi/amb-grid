@@ -6,12 +6,24 @@ import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 
 const isIntegratedSiteDev = command => command === 'serve' && process.env.npm_lifecycle_event === 'dev:site';
 
-// Both framework demos are built sites, rather than Vite source entry points.
+// Framework demos and documentation are built sites, rather than Vite entry points.
 // Keep one build in flight, and wait for a quiet period after the latest write.
-const watchFrameworkDemos = server => {
-    const sources = ['angular', 'vue'].map(name => ({
-        name, root: resolve(import.meta.dirname, `examples/${name}-demo/src`),
-    }));
+const watchBuiltSites = server => {
+    const root = import.meta.dirname;
+    const sources = [
+        ...['angular', 'vue'].map(name => ({
+            name, label: name === 'vue' ? 'Vue' : 'Angular', script: `site:${name}`,
+            roots: [`examples/${name}-demo/src`],
+        })),
+        {
+            name: 'docs', label: 'Documentation', script: 'docs:preview:build',
+            roots: ['documentation/it', 'documentation/en', 'documentation/.vitepress/theme',
+                'documentation/.vitepress/config.mts', 'documentation/translations',
+                'documentation/scripts', 'src/lib', 'jsdoc.json', 'scripts/jsdoc-typescript-compat.cjs'],
+            accepts: path => !/^documentation\/(?:it|en)\/api\/grid-controller\.md$/.test(path) &&
+                /\.(?:md|json|[cm]?[jt]s|css|vue)$/.test(path),
+        },
+    ].map(source => ({ ...source, roots: source.roots.map(path => resolve(root, path)) }));
     const pending = new Map();
     const revisions = new Map();
     const npmCli = process.env.npm_execpath;
@@ -33,22 +45,24 @@ const watchFrameworkDemos = server => {
         pending.delete(name);
         const revision = revisions.get(name);
         building = true;
-        server.config.logger.info(`${name === 'vue' ? 'Vue' : 'Angular'} source changed; rebuilding /${name}/...`);
+        const source = sources.find(entry => entry.name === name);
+        server.config.logger.info(`${source.label} source changed; starting ${source.script}...`);
         try {
             if (!npmCli) throw new Error('npm CLI path is unavailable');
             const result = await new Promise((resolveBuild, rejectBuild) => {
-                const child = spawn(process.execPath, [npmCli, 'run', `site:${name}`], {
+                const child = spawn(process.execPath, [npmCli, 'run', source.script], {
                     cwd: import.meta.dirname,
                     stdio: 'inherit',
                 });
                 child.once('error', rejectBuild);
                 child.once('close', code => resolveBuild(code));
             });
-            if (result !== 0) throw new Error(`site:${name} exited with code ${result}`);
+            if (result !== 0) throw new Error(`${source.script} exited with code ${result}`);
             // A newer source edit needs another build before this page reloads.
             if (!shuttingDown && revisions.get(name) === revision) {
-                server.ws.send({ type: 'full-reload', path: `/${name}/index.html` });
-                server.config.logger.info(`/${name}/ build ready; browser reload sent.`);
+                if (name === 'docs') server.ws.send({ type: 'custom', event: 'amb:docs-reload', data: {} });
+                else server.ws.send({ type: 'full-reload', path: `/${name}/index.html` });
+                server.config.logger.info(`${source.label} build complete; browser reload sent.`);
             }
         } catch (error) {
             server.config.logger.error(`${name} rebuild failed: ${error.message}`);
@@ -61,8 +75,12 @@ const watchFrameworkDemos = server => {
     const onWatchEvent = (event, path) => {
         if (shuttingDown || !['add', 'change', 'unlink'].includes(event)) return;
         for (const source of sources) {
-            const within = relative(source.root, resolve(path));
-            if (!within || within === '..' || within.startsWith(`..${sep}`) || isAbsolute(within)) continue;
+            const absolute = resolve(path);
+            const matches = source.roots.some(sourceRoot => {
+                const within = relative(sourceRoot, absolute);
+                return within !== '..' && !within.startsWith(`..${sep}`) && !isAbsolute(within);
+            });
+            if (!matches || (source.accepts && !source.accepts(relative(root, absolute).split(sep).join('/')))) continue;
             revisions.set(source.name, (revisions.get(source.name) ?? 0) + 1);
             pending.set(source.name, Date.now());
             schedule();
@@ -70,7 +88,7 @@ const watchFrameworkDemos = server => {
         }
     };
 
-    server.watcher.add(sources.map(source => source.root));
+    server.watcher.add(sources.flatMap(source => source.roots));
     server.watcher.on('all', onWatchEvent);
     server.httpServer?.once('close', () => {
         shuttingDown = true;
@@ -147,8 +165,18 @@ export default defineConfig(({ command }) => ({
                     const within = relative(realRoot, realFile);
                     if (!within || within === '..' || within.startsWith(`..${sep}`) || isAbsolute(within) || !statSync(realFile).isFile()) throw new Error('Not found');
                     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
-                    response.writeHead(200, { 'Content-Type': types[extname(realFile)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
-                    createReadStream(realFile).pipe(response);
+                    if (isIntegratedSiteDev(command) && extname(realFile) === '.html') {
+                        void readFile(realFile, 'utf8').then(html => {
+                            response.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-cache' });
+                            response.end(html.replace('<head>', `<head>\n<script type="module">import { createHotContext } from '/@vite/client'; createHotContext('/docs-preview/').on('amb:docs-reload', () => location.reload());</script>`));
+                        }).catch(error => {
+                            server.config.logger.error(`Cannot serve documentation: ${error.message}`);
+                            response.writeHead(503).end('The documentation is temporarily unavailable.');
+                        });
+                    } else {
+                        response.writeHead(200, { 'Content-Type': types[extname(realFile)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
+                        createReadStream(realFile).pipe(response);
+                    }
                 } catch {
                     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
                 }
@@ -207,11 +235,11 @@ export default defineConfig(({ command }) => ({
 
             if (!integratedDev) return;
 
-            watchFrameworkDemos(server);
+            watchBuiltSites(server);
         }
     }],
     server: isIntegratedSiteDev(command) ? {
-        watch: { ignored: ['**/public/angular/**', '**/examples/angular-demo/dist/**', '**/public/vue/**', '**/examples/vue-demo/dist/**'] }
+        watch: { ignored: ['**/public/angular/**', '**/examples/angular-demo/dist/**', '**/public/vue/**', '**/examples/vue-demo/dist/**', '**/documentation/.vitepress/dist/**', '**/documentation/.vitepress/cache/**', '**/documentation/.vitepress/.temp/**', '**/documentation/{it,en}/api/grid-controller.md'] }
     } : undefined,
     build: {
         rollupOptions: {

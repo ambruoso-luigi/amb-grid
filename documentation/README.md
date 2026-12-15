@@ -21,11 +21,16 @@ From the repository root:
 npm run docs:api:generate
 npm run docs:test
 npm run docs:preview:build
-npm run dev
+npm run dev:site
 ```
 
-The preview build first generates the API pages, then builds VitePress. With
-the site development server running, open `http://localhost:5173/docs-preview/`
+The preview build first generates the API pages, then builds VitePress.
+`npm run dev:site` builds the library, both framework demos and the documentation
+before starting the development server. It watches the documentation sources,
+translations, generator and relevant JSDoc sources; after a successful rebuild
+the documentation preview reloads automatically. Rebuild failures are logged
+without stopping the server. `npm run dev` remains the isolated library workflow.
+With the site development server running, open `http://localhost:5173/docs-preview/`
 (or the URL reported by Vite if the port differs). `npm run docs` continues to
 build the traditional JSDoc documentation independently.
 

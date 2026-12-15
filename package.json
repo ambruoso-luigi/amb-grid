@@ -47,7 +47,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "dev:site": "npm run build:dist && npm run site:angular && npm run site:vue && vite",
+    "dev:site": "npm run build:dist && npm run site:angular && npm run site:vue && npm run docs:preview:build && vite",
     "build": "vite build",
     "build:site": "npm run build:dist && npm run site:angular && npm run site:vue && vite build",
     "site:vue": "node scripts/build-vue-site.mjs",
