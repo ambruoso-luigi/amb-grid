@@ -327,14 +327,22 @@ describe('demo command guide', () => {
         expect(englishEditing[1].text).toContain('confirms the value');
         expect(italianEditing[3].tokens[0].label).toBe('Esc');
         expect(commandGuideCopy.it.tabs.checkbox.groups[0].items[0].tokens[0].kind).toBe('action');
-        expect(commandGuideCopy.it.tabs.checkbox.groups[0].items[0].text)
-            .toContain('qualsiasi punto della cella');
         const italianCheckboxGroups = commandGuideCopy.it.tabs.checkbox.groups;
         const englishCheckboxGroups = commandGuideCopy.en.tabs.checkbox.groups;
         expect(italianCheckboxGroups.map(group => group.title))
             .toEqual(['Checkbox dati', 'Selezione riga', 'Comandi da tastiera']);
         expect(englishCheckboxGroups.map(group => group.title))
             .toEqual(['Data checkboxes', 'Row selection', 'Keyboard commands']);
+        expect(italianCheckboxGroups[0].items.map(item => [item.tokens[0].kind, item.tokens[0].label, item.text]))
+            .toEqual([
+                ['action', 'Click sulla checkbox', 'Inverte il valore della checkbox.'],
+                ['action', 'Click sullo spazio libero della cella', 'Assegna il focus senza modificare il valore.']
+            ]);
+        expect(englishCheckboxGroups[0].items.map(item => [item.tokens[0].kind, item.tokens[0].label, item.text]))
+            .toEqual([
+                ['action', 'Click the checkbox', 'Toggles the checkbox value.'],
+                ['action', 'Click the empty area of the cell', 'Focuses the cell without changing its value.']
+            ]);
         const italianKeyboardItems = italianCheckboxGroups[2].items;
         const englishKeyboardItems = englishCheckboxGroups[2].items;
         const expectedCheckboxKeycaps = [['Space', 'Enter'], ['1', 'S', 'Y'], ['0', 'N']];

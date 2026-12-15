@@ -57,6 +57,16 @@ const Layout = defineComponent({
         }
       });
       cleanupFooter = mountDemoFooter(footer.value);
+      // VitePress leaves links with an explicit target to the browser.
+      for (const host of [navbar.value, footer.value]) {
+        host?.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+          const destination = new URL(link.href, window.location.href);
+          if (destination.origin === window.location.origin &&
+              ['/', '/vue/', '/angular/', '/install/'].includes(destination.pathname)) {
+            link.target = '_self';
+          }
+        });
+      }
       if (neutral) void router.go(`/docs-preview/${initial}/`);
       else syncRoute();
     });

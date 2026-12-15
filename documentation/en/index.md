@@ -21,11 +21,14 @@ const grid = AMB.table({
   data: [{ id: 1, name: 'Ada Lovelace' }],
   columns: [{ title: 'Name', field: 'name', editor: AMB.editors.text() }]
 });
+```
 
-// When disposing the view:
+When the view that owns the grid is disposed, release the controller:
+
+```js
 grid.destroy();
 ```
 
 ## Next steps
 
-Read the [CRUD & Row States guide](./guides/crud-row-states), the [installation guide](./getting-started/installation) and the <a href="/#feature-examples" data-no-router>feature examples</a>. Explore the <a href="/#getting-started-javascript" data-no-router>JavaScript</a>, <a href="/#getting-started-react" data-no-router>React</a>, <a href="/vue/" data-no-router>Vue</a> and <a href="/angular/" data-no-router>Angular</a> demos.
+Read the [CRUD & Row States guide](./guides/crud-row-states), the [installation guide](./getting-started/installation) and the <a href="/#feature-examples" target="_self">feature examples</a>. Explore the <a href="/#getting-started-javascript" target="_self">JavaScript</a>, <a href="/#getting-started-react" target="_self">React</a>, <a href="/vue/" target="_self">Vue</a> and <a href="/angular/" target="_self">Angular</a> demos.

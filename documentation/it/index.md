@@ -21,11 +21,14 @@ const grid = AMB.table({
   data: [{ id: 1, name: 'Ada Lovelace' }],
   columns: [{ title: 'Name', field: 'name', editor: AMB.editors.text() }]
 });
+```
 
-// Alla distruzione della vista:
+Quando la vista che ospita la griglia viene rimossa, libera il controller:
+
+```js
 grid.destroy();
 ```
 
 ## Prossimi passi
 
-Consulta la [guida CRUD & Row States](./guides/crud-row-states), la guida all'[installazione](./getting-started/installation) e gli <a href="/#feature-examples" data-no-router>esempi funzionali</a>. Sono disponibili demo <a href="/#getting-started-javascript" data-no-router>JavaScript</a>, <a href="/#getting-started-react" data-no-router>React</a>, <a href="/vue/" data-no-router>Vue</a> e <a href="/angular/" data-no-router>Angular</a>.
+Consulta la [guida CRUD & Row States](./guides/crud-row-states), la guida all'[installazione](./getting-started/installation) e gli <a href="/#feature-examples" target="_self">esempi funzionali</a>. Sono disponibili demo <a href="/#getting-started-javascript" target="_self">JavaScript</a>, <a href="/#getting-started-react" target="_self">React</a>, <a href="/vue/" target="_self">Vue</a> e <a href="/angular/" target="_self">Angular</a>.

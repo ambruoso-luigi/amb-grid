@@ -1,6 +1,6 @@
 # Installation
 
-Choose npm for an application with a module bundler, or the standalone bundle for a browser page without one. The existing <a href="/install/" data-no-router>installation page</a> is the operational reference for distribution details and complete instructions.
+Choose npm for an application with a module bundler, or the standalone bundle for a browser page without one. The existing <a href="/install/" target="_self">installation page</a> is the operational reference for distribution details and complete instructions.
 
 ## npm and ES modules {#npm}
 
@@ -26,7 +26,7 @@ For a page without a bundler, use the standalone JavaScript bundle and styleshee
 <script src="./vendor/amb-grid/amb-grid.umd.js"></script>
 ```
 
-The bundle exposes the global `AMB`. See the <a href="/install/" data-no-router>installation page</a> for the available distribution, download and placement instructions; releases are also listed on [GitHub](https://github.com/ambruoso-luigi/amb-grid/releases).
+The bundle exposes the global `AMB`. See the <a href="/install/" target="_self">installation page</a> for the available distribution, download and placement instructions; releases are also listed on [GitHub](https://github.com/ambruoso-luigi/amb-grid/releases).
 
 ## Next step {#next-step}
 
