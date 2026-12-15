@@ -14,6 +14,14 @@ const sidebar = (lang: 'it' | 'en') => [
       { text: lang === 'it' ? 'Creazione, modifica, eliminazione e rollback' : 'Create, Update, Delete & Rollback', link: `/${lang}/guides/crud-operations` },
       { text: lang === 'it' ? 'Modifiche e payload di salvataggio' : 'Changes & Save Payload', link: `/${lang}/guides/changes-save-payload` },
       { text: lang === 'it' ? 'Integrazione backend e salvataggio parziale' : 'Backend Integration & Partial Save', link: `/${lang}/guides/backend-partial-save` }
+    ] },
+    { text: lang === 'it' ? 'Gestione dei dati' : 'Data Management', collapsed: false, items: [
+      { text: lang === 'it' ? 'Lettura e caricamento dei dati' : 'Reading & Loading Data', link: `/${lang}/guides/reading-loading-data` },
+      { text: lang === 'it' ? 'Operazioni massive sui dati' : 'Batch Data Operations', link: `/${lang}/guides/batch-data-operations` }
+    ] },
+    { text: lang === 'it' ? 'Colonne e layout' : 'Columns & Layout', collapsed: false, items: [
+      { text: lang === 'it' ? 'Definizioni e colonne dinamiche' : 'Column Definitions & Dynamic Columns', link: `/${lang}/guides/column-definitions` },
+      { text: lang === 'it' ? 'Layout e visibilità delle colonne' : 'Column Layout & Visibility', link: `/${lang}/guides/column-layout` }
     ] }
   ] },
   { text: 'API Reference', items: [{ text: 'Grid Controller', link: `/${lang}/api/grid-controller` }] },
