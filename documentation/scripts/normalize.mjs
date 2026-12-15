@@ -81,24 +81,24 @@ export function normalize(root, docs) {
     const doc = unique(docs, root, name, `src/lib/table/controller/${group.file}`);
     const method = annotate(root, doc);
     if (doc.kind !== 'function' || doc.ignore || doc.undocumented || ['private', 'protected'].includes(doc.access)) throw new Error(`Selected method is not public: ${name}`);
-    if (!method.description.trim()) warnings.push({ method: name, text: 'Missing JSDoc description.' });
+    if (!method.description.trim()) warnings.push({ method: name, code: 'missingDescription', text: 'Missing JSDoc description.' });
     const publicContract = resolveContract(root, docs, property.originalType);
     method.publicContract = publicContract;
     method.implementation = { params: method.params, returns: method.returns, source: method.source, line: method.line };
     if (publicContract.status === 'resolved') {
       for (const p of method.params.filter(p => !p.name.includes('.'))) {
         const declared = publicContract.params.find(c => c.name === p.name);
-        if (!declared) warnings.push({ method: name, text: `Implementation parameter ${p.name} is absent from public contract ${property.originalType}.` });
+        if (!declared) warnings.push({ method: name, code: 'implementationParameter', args: [p.name, property.originalType], text: `Implementation parameter ${p.name} is absent from public contract ${property.originalType}.` });
         else {
-          if (p.originalType !== declared.originalType && !['Function', 'function', 'object', 'Object'].includes(p.originalType)) warnings.push({ method: name, text: `Parameter ${p.name}: public type ${declared.originalType}; implementation JSDoc type ${p.originalType}.` });
-          if (!!p.optional !== !!declared.optional) warnings.push({ method: name, text: `Parameter ${p.name} has different optionality in public and implementation documentation.` });
+          if (p.originalType !== declared.originalType && !['Function', 'function', 'object', 'Object'].includes(p.originalType)) warnings.push({ method: name, code: 'parameterType', args: [p.name, declared.originalType, p.originalType], text: `Parameter ${p.name}: public type ${declared.originalType}; implementation JSDoc type ${p.originalType}.` });
+          if (!!p.optional !== !!declared.optional) warnings.push({ method: name, code: 'parameterOptionality', args: [p.name], text: `Parameter ${p.name} has different optionality in public and implementation documentation.` });
         }
       }
-      for (const p of publicContract.params) if (!method.params.some(entry => entry.name === p.name)) warnings.push({ method: name, text: `Public parameter ${p.name} is absent from implementation documentation.` });
-      if (publicContract.returns[0] && method.returns[0] && publicContract.returns[0].originalType !== method.returns[0].originalType && !['Function', 'function', 'undefined'].includes(method.returns[0].originalType)) warnings.push({ method: name, text: `Return types differ between public and implementation documentation.` });
+      for (const p of publicContract.params) if (!method.params.some(entry => entry.name === p.name)) warnings.push({ method: name, code: 'publicParameter', args: [p.name], text: `Public parameter ${p.name} is absent from implementation documentation.` });
+      if (publicContract.returns[0] && method.returns[0] && publicContract.returns[0].originalType !== method.returns[0].originalType && !['Function', 'function', 'undefined'].includes(method.returns[0].originalType)) warnings.push({ method: name, code: 'returnType', text: `Return types differ between public and implementation documentation.` });
       method.params = [...publicContract.params.map(p => ({ ...p, description: method.params.find(entry => entry.name === p.name)?.description ?? p.description })), ...method.params.filter(p => p.name.includes('.'))];
       method.returns = publicContract.returns.map(p => ({ ...p, description: method.returns[0]?.description ?? p.description }));
-    } else warnings.push({ method: name, text: `Public contract ${property.originalType} is ${publicContract.status}; signature details below come from implementation documentation.` });
+    } else warnings.push({ method: name, code: 'unresolvedContract', args: [property.originalType, publicContract.status], text: `Public contract ${property.originalType} is ${publicContract.status}; signature details below come from implementation documentation.` });
     return method;
   }) }));
   const types = Object.entries(relatedTypes).flatMap(([file, names]) => names.map(name => annotate(root, unique(docs, root, name, file))));
@@ -116,12 +116,12 @@ export function normalize(root, docs) {
     if (!added.length) break;
     references = added.flatMap(type => [...type.params, ...type.properties, ...type.returns].map(entry => entry.originalType)).join(' ');
   }
-  for (const type of types) if (!type.description.trim()) warnings.push({ method: type.name, text: 'Missing JSDoc description.' });
+  for (const type of types) if (!type.description.trim()) warnings.push({ method: type.name, code: 'missingDescription', text: 'Missing JSDoc description.' });
   for (const group of categories) for (const method of group.methods) {
     for (const param of method.params) {
       const callback = types.find(type => type.name === param.originalType && type.returns.length);
       if (callback && callback.returns[0].originalType === 'boolean' && /(?:boolean\s+or[^.]*object|object[^.]*or[^.]*boolean)/i.test(method.description)) {
-        warnings.push({ method: method.name, text: `Public callback ${callback.name} returns boolean; implementation JSDoc also describes object results. The public typed contract does not declare those object results.` });
+        warnings.push({ method: method.name, code: 'callbackResult', args: [callback.name], text: `Public callback ${callback.name} returns boolean; implementation JSDoc also describes object results. The public typed contract does not declare those object results.` });
       }
     }
   }

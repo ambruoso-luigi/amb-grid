@@ -4,7 +4,7 @@ Questi concetti chiariscono il confine tra le responsabilità di AMB Grid e quel
 
 ## Griglia e controller {#grid-controller}
 
-`AMB.table(options)` inizializza una griglia a partire da una configurazione e restituisce il controller pubblico. Conservalo per interagire con la griglia dopo la creazione; consulta il [riferimento Grid Controller](../api/grid-controller).
+`AMB.table(options)` inizializza una griglia a partire da una configurazione e restituisce il controller pubblico. Conservalo per interagire con la griglia dopo la creazione; consulta il [riferimento del controller della griglia](../api/grid-controller).
 
 ## Dati e colonne {#data-columns}
 
@@ -20,7 +20,7 @@ Un editor gestisce l'interazione e produce un valore. Un formatter ne controlla 
 
 ## CRUD e stati delle righe {#crud-states}
 
-AMB Grid tiene traccia degli stati `clean`, `new`, `modified`, `deleted` e `saved`. Descrivono il ciclo CRUD locale; la [guida CRUD & Row States](../guides/crud-row-states) approfondisce report e rollback.
+AMB Grid tiene traccia degli stati `clean`, `new`, `modified`, `deleted` e `saved`. Descrivono il ciclo CRUD locale; la [guida CRUD e stati delle righe](../guides/crud-row-states) approfondisce report e rollback.
 
 ## Comunicazione con il backend {#backend}
 

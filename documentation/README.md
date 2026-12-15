@@ -78,8 +78,24 @@ not executable TypeScript, to preserve JSDoc types such as `*` faithfully.
 Related typedefs are included when uniquely referenced by selected signatures;
 this does not extend the selected method catalog.
 
-Both API pages use one normalized model, stable matching anchors, localized
-editorial headings and canonical English technical descriptions. Source links
+Both API pages use one normalized model and stable matching anchors. English
+JSDoc remains the canonical technical source; `translations/it/grid-controller.json`
+stores Italian text by symbol and field, with a SHA-256 fingerprint of the
+normalized English description. The generator rejects missing, stale, duplicate
+or orphan entries and altered technical identifiers. Structured warning codes
+are localized by reusable templates; signatures and executable examples remain
+unchanged. Seven undocumented typedef descriptions are intentionally absent.
+
+When JSDoc changes, run `DOCS_TRANSLATION_INVENTORY=1 npm run docs:api:generate`
+(in PowerShell, set `$env:DOCS_TRANSLATION_INVENTORY='1'` first) to produce
+`documentation/translation-inventory.json`. Review its source and fingerprint,
+update the corresponding catalog entries and regenerate both pages normally;
+remove the temporary inventory afterwards. To inspect a work in progress, set
+`DOCS_TRANSLATIONS_PENDING=1` explicitly: missing or stale descriptions are
+reported and the Italian page visibly identifies the incomplete translation.
+Unset the variable and run normal generation before committing.
+
+Source links
 target repository-relative files and line numbers on GitHub's `main` branch;
 that branch may not yet contain local changes or matching line numbers. No
 Git revision, timestamp or local absolute path is embedded. The generator is a

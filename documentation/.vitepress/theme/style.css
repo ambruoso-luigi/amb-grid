@@ -1,4 +1,5 @@
 :root { --vp-font-family-base: Inter, "Segoe UI", Arial, sans-serif; --vp-c-brand-1: #164a78; --vp-c-brand-2: #1d5f99; --vp-c-brand-3: #1d5f99; --vp-c-text-1: #10233f; --vp-c-text-2: #40566f; --vp-c-bg: #fff; --vp-c-bg-soft: #f8fbff; --vp-sidebar-bg-color: #f1f7fc; --vp-c-divider: #c7d6e6; --vp-code-block-bg: #0d1420; --vp-layout-max-width: 1824px; --vp-sidebar-width: 264px; --vp-layout-top-height: 69px; }
+:root:lang(it) { --vp-code-copy-copied-text-content: 'Copiato'; }
 .amb-docs-navbar { position: sticky; top: 0; z-index: 50; }
 .amb-docs-navbar .site-navbar { position: relative; }
 .VPLocalNav { padding-top: 0; top: var(--vp-layout-top-height); }
@@ -6,7 +7,10 @@
 .VPNavBar .container { max-width: 1824px; }
 .VPNavBarSearch { padding-left: 0 !important; }
 .VPSidebar { border-right: 1px solid #c7d6e6; }
-.VPSidebarItem.is-active > .item { background: #e5f1fb; border-left: 3px solid #1d5f99; border-radius: 4px; }
+.VPSidebarItem.is-link > .item { border-left: 2px solid transparent; padding-left: 11px; border-radius: 4px; }
+.VPSidebarItem.is-link.is-active > .item { background: #e5f1fb; border-left-color: #1d5f99; }
+.VPSidebarItem.is-link > .item > .indicator { display: none; }
+.VPSidebarItem.is-link > .item > .link:focus-visible { outline: 2px solid #1d5f99; outline-offset: 2px; }
 .VPDoc .container { max-width: 1220px !important; }
 .VPDoc .content-container { max-width: 960px !important; }
 .vp-doc { font-size: 16px; line-height: 1.65; }
@@ -16,7 +20,10 @@
 .vp-doc h2, .vp-doc h3 { scroll-margin-top: 145px; }
 .vp-doc div[class*='language-'] { border: 1px solid #25344a; border-radius: 9px; }
 .vp-doc div[class*='language-'] pre { overflow-x: auto; }
+.vp-doc div[class*='language-'] pre, .vp-doc div[class*='language-'] code { color: #e2e8f0; }
 .vp-doc div[class*='language-'] code { font-size: 14px; line-height: 1.6; }
+.vp-doc div[class*='language-'] > span.lang, .vp-doc div[class*='language-'] .line-numbers-wrapper { color: #a8b5c7; }
+.vp-doc div[class*='language-'] ::selection { color: #fff; background: #1d5f99; }
 .vp-doc table { display: block; overflow-x: auto; }
 .amb-docs-footer { position: relative; z-index: 30; }
 .VPDocOutlineItem .outline-link { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; padding: 6px 0; overflow-wrap: anywhere; }

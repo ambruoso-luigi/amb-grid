@@ -7,6 +7,7 @@ import { readTags, matchTags, sourceComment } from './source.mjs';
 import { resolveContract } from './normalize.mjs';
 import { description, formatType } from './render.mjs';
 import { checkPages } from './check.mjs';
+import { descriptions, fingerprint, translate } from './translate.mjs';
 
 test('associates named nested and optional annotations independently of order', () => {
   const tags = readTags(`* @param {{x: {y: string}, z: number}|null} [options] - config\n * @param {string[]} [options.values=[]] - values\n * @param {*} mappings[].tempId - id`);
@@ -44,4 +45,20 @@ test('preserves nested types, paragraphs and localized anchor parity', () => {
   checkPages({ it: page, en: page });
   assert.throws(() => checkPages({ it: page, en: '## Other {#other}' }), /differ/);
   assert.throws(() => checkPages({ it: page + '\n\n[Missing](#missing)' }), /Unresolved/);
+});
+
+test('requires current, unique translations and preserves technical identifiers', () => {
+  const model = () => ({ categories: [{ methods: [{ name: 'read', description: 'Read `grid.read()` and table.element.', params: [], returns: [] }] }], types: [] });
+  const source = model();
+  const entry = [...descriptions(source)][0];
+  const good = { id: entry[0], hash: fingerprint(entry[1].text), text: 'Legge `grid.read()` e table.element.' };
+  assert.deepEqual(translate(source, [good]), { total: 1, pending: 0 });
+  assert.match(description(source.categories[0].methods[0].description), /Legge <code>grid\.read\(\)<\/code> e table\.element\./);
+  assert.throws(() => translate(model(), []), /missing or stale/);
+  assert.throws(() => translate(model(), [{ ...good, hash: fingerprint('changed') }]), /missing or stale/);
+  assert.throws(() => translate(model(), [good, good]), /Duplicate/);
+  assert.throws(() => translate(model(), [{ ...good, id: 'method.absent.description' }]), /Orphan/);
+  assert.throws(() => translate(model(), [{ ...good, text: 'Legge `grid.write()` e table.element.' }]), /identifiers/);
+  assert.throws(() => translate(model(), [{ ...good, text: 'Legge `grid.read()`.' }]), /identifiers/);
+  assert.equal(translate(model(), [], { pending: true }).pending, 1);
 });

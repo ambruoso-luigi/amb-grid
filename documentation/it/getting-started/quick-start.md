@@ -59,7 +59,7 @@ const changes = grid.getChanges();
 console.log(changes);
 ```
 
-Il [riferimento Grid Controller](../api/grid-controller#getchanges) descrive i gruppi restituiti.
+Il [riferimento del controller della griglia](../api/grid-controller#getchanges) descrive i gruppi restituiti.
 
 ## 7. Rilascia le risorse {#cleanup}
 
