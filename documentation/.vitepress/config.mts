@@ -1,0 +1,35 @@
+import { defineConfig } from 'vitepress';
+
+const sidebar = (lang: 'it' | 'en') => [
+  { text: 'Getting Started', items: [
+    { text: lang === 'it' ? 'Introduzione' : 'Introduction', link: `/${lang}/` },
+    { text: lang === 'it' ? 'Installazione' : 'Installation', link: `/${lang}/getting-started/installation` },
+    { text: lang === 'it' ? 'Avvio rapido' : 'Quick Start', link: `/${lang}/getting-started/quick-start` },
+    { text: lang === 'it' ? 'Concetti fondamentali' : 'Core Concepts', link: `/${lang}/getting-started/core-concepts` },
+    { text: lang === 'it' ? 'Configurazione della griglia' : 'Grid Configuration', link: `/${lang}/getting-started/grid-configuration` }
+  ] },
+  { text: lang === 'it' ? 'Guide' : 'Guides', items: [
+    { text: 'CRUD & Row States', collapsed: false, items: [
+      { text: lang === 'it' ? 'Ciclo CRUD e stati delle righe' : 'CRUD Lifecycle & Row States', link: `/${lang}/guides/crud-row-states` },
+      { text: lang === 'it' ? 'Creazione, modifica, eliminazione e rollback' : 'Create, Update, Delete & Rollback', link: `/${lang}/guides/crud-operations` },
+      { text: lang === 'it' ? 'Modifiche e payload di salvataggio' : 'Changes & Save Payload', link: `/${lang}/guides/changes-save-payload` },
+      { text: lang === 'it' ? 'Integrazione backend e salvataggio parziale' : 'Backend Integration & Partial Save', link: `/${lang}/guides/backend-partial-save` }
+    ] }
+  ] },
+  { text: 'API Reference', items: [{ text: 'Grid Controller', link: `/${lang}/api/grid-controller` }] },
+];
+// Future areas: Integrations, Resources & Releases.
+export default defineConfig({
+  title: 'AMB Grid', description: 'AMB Grid documentation', base: '/docs-preview/', cleanUrls: true, appearance: false,
+  srcExclude: ['README.md'],
+  markdown: { theme: 'github-dark' },
+  themeConfig: { search: { provider: 'local', options: { locales: {
+    it: { translations: { button: { buttonText: 'Cerca', buttonAriaLabel: 'Cerca nella documentazione' }, modal: { noResultsText: 'Nessun risultato', resetButtonTitle: 'Cancella ricerca', footer: { selectText: 'seleziona', navigateText: 'naviga', closeText: 'chiudi' } } } },
+    en: { translations: { button: { buttonText: 'Search', buttonAriaLabel: 'Search documentation' }, modal: { noResultsText: 'No results', resetButtonTitle: 'Clear search', footer: { selectText: 'select', navigateText: 'navigate', closeText: 'close' } } } }
+  } } } },
+  locales: {
+    root: { label: 'Italiano', lang: 'it-IT', themeConfig: { sidebar: sidebar('it') } },
+    it: { label: 'Italiano', lang: 'it-IT', themeConfig: { sidebar: sidebar('it'), outline: { label: 'In questa pagina' }, docFooter: { prev: 'Pagina precedente', next: 'Pagina successiva' }, sidebarMenuLabel: 'Menu', returnToTopLabel: 'Torna su' } },
+    en: { label: 'English', lang: 'en-US', themeConfig: { sidebar: sidebar('en'), outline: { label: 'On this page' }, docFooter: { prev: 'Previous page', next: 'Next page' } } }
+  }
+});

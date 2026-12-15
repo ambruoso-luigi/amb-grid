@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { spawn } from 'node:child_process';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, statSync, realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 
@@ -126,6 +126,35 @@ const serveDemoAsset = (name, path, response, next) => {
 
 export default defineConfig(({ command }) => ({
     plugins: [{
+        name: 'documentation-preview-route',
+        configureServer(server) {
+            const root = resolve(import.meta.dirname, 'documentation/.vitepress/dist');
+            server.middlewares.use((request, response, next) => {
+                const rawPath = (request.url || '').split('?')[0];
+                if (rawPath === '/docs-preview') {
+                    response.writeHead(308, { Location: '/docs-preview/' }).end();
+                    return;
+                }
+                if (!rawPath.startsWith('/docs-preview/')) return next();
+                try {
+                    const path = decodeURIComponent(rawPath.slice('/docs-preview/'.length));
+                    if (path.includes('\\') || path.split('/').includes('..')) throw new Error('Invalid path');
+                    let file = resolve(root, path || 'index.html');
+                    if (existsSync(file) && statSync(file).isDirectory()) file = resolve(file, 'index.html');
+                    if (!existsSync(file) && !extname(file)) file += '.html';
+                    const realRoot = realpathSync(root);
+                    const realFile = realpathSync(file);
+                    const within = relative(realRoot, realFile);
+                    if (!within || within === '..' || within.startsWith(`..${sep}`) || isAbsolute(within) || !statSync(realFile).isFile()) throw new Error('Not found');
+                    const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
+                    response.writeHead(200, { 'Content-Type': types[extname(realFile)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
+                    createReadStream(realFile).pipe(response);
+                } catch {
+                    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+                }
+            });
+        }
+    }, {
         name: 'vue-demo-route',
         configureServer(server) {
             const integratedDev = isIntegratedSiteDev(command);

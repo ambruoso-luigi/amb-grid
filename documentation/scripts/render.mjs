@@ -1,0 +1,61 @@
+const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('|', '&#124;');
+const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
+const description = text => String(text ?? '').replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim()
+  .split(/(`[^`]+`)/g).map(part => part.startsWith('`') && part.endsWith('`') ? code(part.slice(1, -1)) : escape(part)).join('');
+const source = item => `https://github.com/ambruoso-luigi/amb-grid/blob/main/${item.source}#L${item.line}`;
+const fence = text => {
+  const runs = [...text.matchAll(/`+/g)].map(m => m[0].length);
+  const marker = '`'.repeat(Math.max(3, ...runs.map(n => n + 1)));
+  return `${marker}ts\n${text}\n${marker}`;
+};
+const signature = (name, params, returns) => {
+  const args = params.filter(p => !p.name.includes('.')).map(p => `${p.name}${p.optional ? '?' : ''}${p.originalType ? `: ${p.originalType}` : ''}`).join(', ');
+  return `grid.${name}(${args})${returns[0]?.originalType ? `: ${returns[0].originalType}` : ''}`;
+};
+const callbackParameter = p => p.originalType.startsWith('...')
+  ? `...${p.name}: ${p.originalType.slice(3)}`
+  : `${p.name}${p.optional ? '?' : ''}: ${p.originalType}`;
+const typeReference = (text, types) => types.has(text) ? `[${code(text)}](#type-${text.toLowerCase()})` : code(text);
+function table(items, locale, types) {
+  if (!items.length) return '';
+  const hasDefault = items.some(p => p.defaultvalue !== undefined);
+  const headers = locale === 'it' ? ['Parametro', 'Tipo', 'Obbligatorio', 'Predefinito', 'Descrizione'] : ['Parameter', 'Type', 'Required', 'Default', 'Description'];
+  if (!hasDefault) headers.splice(3, 1);
+  const rows = items.map(p => {
+    const row = [code(p.name), typeReference(p.originalType || '', types), p.optional ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
+    if (hasDefault) row.push(p.defaultvalue === undefined ? '—' : code(p.defaultvalue));
+    row.push(description(p.description));
+    return `| ${row.join(' | ')} |`;
+  });
+  return [`| ${headers.join(' | ')} |`, `| ${headers.map(() => '---').join(' | ')} |`, ...rows].join('\n');
+}
+function block(item, locale, types, warnings) {
+  const out = [`### ${item.name} {#${item.name.toLowerCase()}}`, '', fence(signature(item.name, item.params, item.returns)), ''];
+  if (item.description) out.push(description(item.description), '');
+  for (const warning of warnings.filter(w => w.method === item.name)) out.push(`> ${locale === 'it' ? 'Nota sul contratto' : 'Contract note'}: ${description(warning.text)}`, '');
+  if (item.params.length) out.push(`#### ${locale === 'it' ? 'Parametri' : 'Parameters'}`, '', table(item.params, locale, types), '');
+  if (item.returns.length) out.push(`#### ${locale === 'it' ? 'Valore restituito' : 'Returns'}`, '', ...item.returns.map(r => `${typeReference(r.originalType, types)}${r.description ? ` — ${description(r.description)}` : ''}`), '');
+  if (item.examples.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(e => [fence(e), '']));
+  out.push(`[${locale === 'it' ? 'Sorgente' : 'Source'}](${source(item)})`, '');
+  return out.join('\n');
+}
+function renderType(item, locale, types) {
+  const out = [`### ${item.name} {#type-${item.name.toLowerCase()}}`, ''];
+  if (item.description) out.push(description(item.description), '');
+  if (item.params.length || item.returns.length) {
+    const args = item.params.map(callbackParameter).join(', ');
+    out.push(fence(`type ${item.name} = (${args}) => ${item.returns[0]?.originalType || 'void'};`), '');
+    if (item.params.length) out.push(table(item.params, locale, types), '');
+    if (item.returns[0]?.description) out.push(`${typeReference(item.returns[0].originalType, types)} — ${description(item.returns[0].description)}`, '');
+  } else if (item.type && item.type !== 'object') out.push(fence(`type ${item.name} = ${item.type};`), '');
+  if (item.properties.length) out.push(table(item.properties, locale, types), '');
+  out.push(`[${locale === 'it' ? 'Sorgente' : 'Source'}](${source(item)})`, '');
+  return out.join('\n');
+}
+export function render(model, locale) {
+  const it = locale === 'it';
+  const types = new Set(model.types.map(type => type.name));
+  const intro = it ? 'Il controller restituito da `AMB.table()` espone le operazioni pubbliche della griglia. Le descrizioni tecniche seguenti provengono dalle sorgenti JSDoc.' : 'The controller returned by `AMB.table()` exposes the public grid operations. The technical descriptions below are generated from the JSDoc sources.';
+  const notice = it ? 'I collegamenti sorgente puntano al ramo main su GitHub; eventuali modifiche locali potrebbero non essere ancora presenti online.' : 'Source links point to the main branch on GitHub; local changes may not yet be available there.';
+  return ['---', 'outline: [2, 3]', '---', '<!-- Generated by documentation/scripts/generate.mjs. Do not edit manually. -->', '', '# Grid Controller', '', intro, '', notice, '', `## ${it ? 'Gruppi' : 'Groups'}`, '', ...model.categories.map(g => `- [${it ? g.titleIt : g.title}](#${g.id})`), '', ...model.categories.flatMap(g => [`## ${it ? g.titleIt : g.title} {#${g.id}}`, '', ...g.methods.map(m => block(m, locale, types, model.warnings))]), `## ${it ? 'Tipi correlati' : 'Related types'} {#related-types}`, '', ...model.types.map(t => renderType(t, locale, types))].join('\n') + '\n';
+}

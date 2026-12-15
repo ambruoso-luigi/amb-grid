@@ -528,25 +528,33 @@ in reverse. A validation that blocks closing keeps the current editor active.
   needed. Keyboard functionality and editability restrictions apply in both
   modes; unrecognized runtime values fall back to `'checkbox'`.
 
-  ```js
-  const columns = [
-  // Default behavior
+  **Default behavior**
+
+  ```javascript
   {
       title: 'Approved',
       field: 'approved',
       editor: AMB.editors.checkbox(),
       formatter: AMB.formatters.checkbox()
-  },
+  }
+  ```
 
-  // Previous whole-cell behavior
+  **Previous whole-cell behavior**
+
+  ```javascript
   {
       title: 'Approved',
       field: 'approved',
-      editor: AMB.editors.checkbox({ mouseToggleTarget: 'cell' }),
+      editor: AMB.editors.checkbox({
+          mouseToggleTarget: 'cell'
+      }),
       formatter: AMB.formatters.checkbox()
-  },
+  }
+  ```
 
-  // Custom formatter
+  **Custom formatter**
+
+  ```javascript
   {
       title: 'Approved',
       field: 'approved',
@@ -557,7 +565,6 @@ in reverse. A validation that blocks closing keeps the current editor active.
           return `<span data-amb-checkbox-toggle>${symbol}</span>`;
       }
   }
-  ];
   ```
 * Row action buttons run their action immediately when clicked and on `Enter`
   or `Space` when focused.

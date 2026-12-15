@@ -24,7 +24,7 @@ const renderDemoChevron = () => '<svg class="site-navbar__demo-chevron" viewBox=
 
 const renderGithubIcon = () => '<span class="site-navbar__github-icon" aria-hidden="true"><svg class="site-navbar__github-mark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><svg class="site-navbar__github-ring" viewBox="0 0 44 44"><path class="site-navbar__github-ring-arc" d="M22 42 A20 20 0 0 0 22 2"/><path class="site-navbar__github-ring-arc" d="M22 42 A20 20 0 0 1 22 2"/></svg></span>';
 
-export const mountSiteNavbar = (container, { onLanguageChange } = {}) => {
+export const mountSiteNavbar = (container, { onLanguageChange, documentationHref } = {}) => {
     if (!container) return null;
     container.innerHTML = `<nav class="site-navbar" aria-label="AMB Grid"><div class="site-navbar__inner">${renderDemoBrand({ href: '/#top' })}<button class="site-navbar__menu-toggle" type="button" aria-expanded="false" aria-controls="site-navbar-menu"><span aria-hidden="true">☰</span><span class="sr-only" data-navbar-menu-label></span></button><div class="site-navbar__menu" id="site-navbar-menu"><div class="site-navbar__main-nav"><a href="/#top" data-navbar-route="#top"><span data-navbar-label="home">Home</span></a><div class="site-navbar__demo"><button type="button" aria-expanded="false" aria-controls="site-navbar-demo-menu"><span data-navbar-label="demo">Demo</span>${renderDemoChevron()}</button><div class="site-navbar__dropdown" id="site-navbar-demo-menu"><a href="/#feature-examples" data-navbar-route="#feature-examples"><span class="site-navbar__dropdown-icon" aria-hidden="true">${demoIcon('framework', { className: 'site-navbar__dropdown-svg', size: 17 })}</span><span class="site-navbar__dropdown-label" data-demo-label="examples">Esempi funzionali</span></a><a href="/#getting-started-javascript" data-navbar-route="#getting-started-javascript"><span class="site-navbar__dropdown-icon" aria-hidden="true">${renderNavbarDemoIcon('javascript')}</span><span class="site-navbar__dropdown-label" data-demo-label="javascript">JavaScript</span></a><a href="/#getting-started-react" data-navbar-route="#getting-started-react"><span class="site-navbar__dropdown-icon" aria-hidden="true">${renderNavbarDemoIcon('react')}</span><span class="site-navbar__dropdown-label" data-demo-label="react">React</span></a><a href="/vue/" data-navbar-route="vue"><span class="site-navbar__dropdown-icon" aria-hidden="true">${renderNavbarDemoIcon('vue')}</span><span class="site-navbar__dropdown-label" data-demo-label="vue">Vue</span></a><a href="/angular/" data-navbar-route="angular"><span class="site-navbar__dropdown-icon" aria-hidden="true">${renderNavbarDemoIcon('angular')}</span><span class="site-navbar__dropdown-label" data-demo-label="angular">Angular</span></a></div></div><a href="/docs/index.html"><span data-navbar-label="documentation">Documentazione</span></a><a href="/#video" data-navbar-route="#video"><span data-navbar-label="video">Video</span></a><a href="/install/" data-navbar-route="install"><span data-navbar-label="install">Installazione</span></a><a class="site-navbar__github" href="https://github.com/ambruoso-luigi/amb-grid" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">${renderGithubIcon()}</a></div><div class="site-navbar__utilities">${renderDemoLanguageSwitch()}</div></div></div></nav>`;
     const menu = container.querySelector('.site-navbar__menu');
@@ -33,11 +33,19 @@ export const mountSiteNavbar = (container, { onLanguageChange } = {}) => {
     const dropdown = container.querySelector('.site-navbar__dropdown');
     const demoToggle = container.querySelector('.site-navbar__demo > button');
     const utilities = container.querySelector('.site-navbar__utilities');
+    const documentation = container.querySelector('[data-navbar-label="documentation"]').closest('a');
+    if (documentationHref) {
+        documentation.href = documentationHref;
+        documentation.classList.add('is-active');
+        documentation.setAttribute('aria-current', 'page');
+    }
+    const controller = new AbortController();
+    const signal = controller.signal;
     const setMenuOpen = open => { menu.classList.toggle('is-open', open); menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.querySelector('[data-navbar-menu-label]').textContent = labels[readDemoLanguage()][open ? 'closeMenu' : 'menu']; };
     const setDemoOpen = open => { demo.classList.toggle('is-open', open); demoToggle.setAttribute('aria-expanded', String(open)); };
     const sync = language => {
         const copy = labels[language];
-        const route = currentRoute();
+        const route = documentationHref ? 'documentation' : currentRoute();
         container.querySelectorAll('[data-navbar-route]').forEach(link => link.classList.toggle('is-active', link.dataset.navbarRoute === route));
         demo.classList.toggle('is-active', ['#feature-examples', '#getting-started-javascript', '#getting-started-react', 'vue', 'angular'].includes(route));
         container.querySelector('[data-navbar-label="home"]').textContent = copy.home;
@@ -55,19 +63,19 @@ export const mountSiteNavbar = (container, { onLanguageChange } = {}) => {
     const changeLanguage = language => { const next = writeDemoLanguage(language); document.documentElement.lang = next; sync(next); onLanguageChange?.(next); window.dispatchEvent(new CustomEvent('amb-demo-language-change', { detail: { language: next } })); };
     menuToggle.addEventListener('click', () => setMenuOpen(!menu.classList.contains('is-open')));
     demoToggle.addEventListener('click', () => setDemoOpen(!demo.classList.contains('is-open')));
-    document.addEventListener('pointerdown', event => { if (!demo.contains(event.target) && !utilities.contains(event.target)) setDemoOpen(false); });
+    document.addEventListener('pointerdown', event => { if (!demo.contains(event.target) && !utilities.contains(event.target)) setDemoOpen(false); }, { signal });
     container.querySelectorAll('[data-language-set]').forEach(button => button.addEventListener('click', () => changeLanguage(button.dataset.languageSet)));
     container.querySelector('[data-language-toggle]').addEventListener('click', () => changeLanguage(readDemoLanguage() === 'it' ? 'en' : 'it'));
     container.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { setMenuOpen(false); setDemoOpen(false); }));
-    window.addEventListener('hashchange', () => sync(readDemoLanguage()));
+    window.addEventListener('hashchange', () => sync(readDemoLanguage()), { signal });
     window.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
             const restoreDemoFocus = demo.classList.contains('is-open') && dropdown.contains(document.activeElement);
             setMenuOpen(false); setDemoOpen(false);
             if (restoreDemoFocus) demoToggle.focus();
         }
-    });
-    window.addEventListener('scroll', () => container.querySelector('.site-navbar').classList.toggle('is-scrolled', window.scrollY > 4), { passive: true });
+    }, { signal });
+    window.addEventListener('scroll', () => container.querySelector('.site-navbar').classList.toggle('is-scrolled', window.scrollY > 4), { passive: true, signal });
     sync(readDemoLanguage());
-    return { sync };
+    return { sync, destroy: () => { controller.abort(); container.replaceChildren(); } };
 };

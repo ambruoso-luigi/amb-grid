@@ -1,0 +1,63 @@
+# AMB Grid documentation prototype
+
+This private VitePress subproject contains the documentation preview at
+`/docs-preview/`. It does not replace the existing JSDoc site at `/docs/`.
+Its pinned VitePress and Vue dependencies are separate from the library's
+runtime dependencies; JSDoc and its TypeScript compatibility adapter come from
+the root project. Install the root and documentation packages before building.
+
+## Structure and commands
+
+- `.vitepress/` contains the configuration and theme integration.
+- `it/` and `en/` contain localized editorial guides and generated API pages.
+- `scripts/` contains the API extraction, catalog, normalization, rendering
+  and document checks. Files under each locale's `api/` directory are generated;
+  do not edit them manually.
+
+From the repository root:
+
+```bash
+npm run docs:api:generate
+npm run docs:preview:build
+npm run dev
+```
+
+The preview build first generates the API pages, then builds VitePress. With
+the site development server running, open `http://localhost:5173/docs-preview/`
+(or the URL reported by Vite if the port differs). `npm run docs` continues to
+build the traditional JSDoc documentation independently.
+
+## API generator
+
+`extract.mjs` invokes JSDoc's JSON output with the existing compatibility
+adapter. `catalog.mjs` selects and orders a small explicit public sample and
+the related typedefs. `normalize.mjs` matches each selection against
+`AMBTableController` and its controller-module doclet, restores original
+balanced type annotations from source comments and creates a shared model.
+`render.mjs` renders that model in both locales. `check.mjs` checks generated
+anchors, links and parity before files are written; `generate.mjs` orchestrates
+the steps.
+
+To add a method, confirm its public controller property and implementation
+doclet, add its name to the appropriate group and source file in `catalog.mjs`,
+and add the related typedefs there when needed. Do not copy signatures or
+descriptions into the catalog. Review the generated result and any warnings.
+Selected missing, inaccessible or ambiguous symbols, lost type annotations,
+duplicate anchors and unresolved generated internal links stop generation.
+Missing descriptions and detected contract disagreements produce warnings;
+intentionally deferred controller properties are counted without individual
+warnings. VitePress additionally checks links during its build.
+
+Public callback annotations remain distinct from implementation JSDoc. The
+current validator callback return and message type disagreements are reported
+by the generator and shown beside the method rather than silently reconciled.
+Resolve the source contract separately; do not edit generated output to hide a
+disagreement. The comparison covers the selected callback-based contracts and
+known documented return-shape pattern, not arbitrary semantic contradictions.
+
+Both API pages use one normalized model, stable matching anchors, localized
+editorial headings and canonical English technical descriptions. Source links
+target repository-relative files and line numbers on GitHub's `main` branch;
+that branch may not yet contain local changes or matching line numbers. No
+Git revision, timestamp or local absolute path is embedded. The generator is a
+prototype covering the catalogued sample, not the complete public API.
