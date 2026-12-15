@@ -21,15 +21,37 @@ Source links point to the main branch on GitHub; local changes may not yet be av
 
 ### destroy {#destroy}
 
-```ts
+Documentation signature (not executable):
+
+```text
 grid.destroy(): void
 ```
 
-Releases the complete AMB Grid controller. Lifecycle cleanup destroys owned AMB Grid resources first: history coordination, toolbar, column and binder subscriptions, search, feedback, cell messages, floating messages and dialogs. History listeners and pending waits are released before CRUD event bindings are disconnected. The internal table engine is then destroyed, followed by release of any remaining tracked application event subscriptions. The instance is invalidated before cleanup; repeated or reentrant calls do no further work. Cleanup attempts all owned resources. A single error is rethrown unchanged, or multiple errors are collected in AggregateError. The controller remains terminal even after failure; destruction is not retried automatically and the controller must not be reused. Successful destruction permits a new grid on the same application-owned host. During tableDestroyed the engine still refers to that host; after successful engine cleanup, table.element may refer to a detached element. This does not cancel HTTP requests or all internal engine work.
+Releases the complete AMB Grid controller.
+
+Lifecycle cleanup destroys owned AMB Grid resources first: history
+coordination, toolbar, column and binder subscriptions, search,
+feedback, cell messages, floating messages and dialogs. History
+listeners and pending waits are released before CRUD event bindings are
+disconnected. The internal table engine is then destroyed, followed by
+release of any remaining tracked application event subscriptions.
+
+The instance is invalidated before cleanup; repeated or reentrant calls
+do no further work. Cleanup attempts all owned resources. A single error
+is rethrown unchanged, or multiple errors are collected in AggregateError.
+The controller remains terminal even after failure; destruction is not
+retried automatically and the controller must not be reused.
+
+Successful destruction permits a new grid on the same application-owned
+host. During tableDestroyed the engine still refers to that host; after
+successful engine cleanup, table.element may refer to a detached element.
+This does not cancel HTTP requests or all internal engine work.
 
 #### Returns
 
 <code>void</code>
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L264)
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/lifecycle-methods.js#L52)
 
@@ -37,39 +59,107 @@ Releases the complete AMB Grid controller. Lifecycle cleanup destroys owned AMB 
 
 ### getChanges {#getchanges}
 
-```ts
-grid.getChanges(): {inserted: object[], updated: object[], deleted: object[]}
+Documentation signature (not executable):
+
+```text
+grid.getChanges(): {
+  inserted: object[],
+  updated: object[],
+  deleted: object[],
+}
 ```
 
-Reads changes currently classified by the AMB CRUD lifecycle. Unlike <code>getStateReport()</code>, this returns only inserted, updated and deleted changes. It does not exclude invalid changes automatically or perform validation. The result is returned directly from <code>CrudHelper</code>; treat it as a read snapshot and do not mutate it expecting to update AMB Grid state.
+Reads changes currently classified by the AMB CRUD lifecycle.
+
+Unlike <code>getStateReport()</code>, this returns only inserted, updated and
+deleted changes. It does not exclude invalid changes automatically or
+perform validation. The result is returned directly from <code>CrudHelper</code>;
+treat it as a read snapshot and do not mutate it expecting to update AMB
+Grid state.
 
 #### Returns
 
 <code>&#123;inserted: object[], updated: object[], deleted: object[]&#125;</code> — Current grouped change set.
 
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3588)
+
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L29)
 
 ### getStateReport {#getstatereport}
 
-```ts
-grid.getStateReport(): {   hasChanges: boolean,   hasErrors: boolean,   totalRows: number,   changedRowsCount: number,   errorRowsCount: number,   validChangedRowsCount: number,   invalidChangedRowsCount: number,   rows: object[],   changedRows: object[],   validChangedRows: object[],   invalidChangedRows: object[],   changes: {inserted: object[], updated: object[], deleted: object[]},   validChanges: {inserted: object[], updated: object[], deleted: object[]},   errors: {hasErrors: boolean, rows: object[], cells: object[]} }
+Documentation signature (not executable):
+
+```text
+grid.getStateReport(): {
+  hasChanges: boolean,
+  hasErrors: boolean,
+  totalRows: number,
+  changedRowsCount: number,
+  errorRowsCount: number,
+  validChangedRowsCount: number,
+  invalidChangedRowsCount: number,
+  rows: StateReportRow[],
+  changedRows: StateReportRow[],
+  validChangedRows: StateReportRow[],
+  invalidChangedRows: StateReportRow[],
+  changes: {
+    inserted: object[],
+    updated: object[],
+    deleted: object[],
+  },
+  validChanges: {
+    inserted: object[],
+    updated: object[],
+    deleted: object[],
+  },
+  errors: {
+    hasErrors: boolean,
+    rows: object[],
+    cells: object[],
+  },
+}
 ```
 
-Reads the complete AMB CRUD state report. The report is a broader snapshot than <code>getChanges()</code>: it describes rows, lifecycle state, errors, all changes and valid save candidates. It does not run <code>validate()</code> and does not convert the report into the focused structure returned by <code>getSavePayload()</code>. The result is returned directly from <code>CrudHelper</code>; treat it as a read snapshot and do not mutate it expecting to update AMB Grid state.
+Reads the complete AMB CRUD state report.
+
+The report is a broader snapshot than <code>getChanges()</code>: it describes rows,
+lifecycle state, errors, all changes and valid save candidates. It does
+not run <code>validate()</code> and does not convert the report into the focused
+structure returned by <code>getSavePayload()</code>. The result is returned directly
+from <code>CrudHelper</code>; treat it as a read snapshot and do not mutate it
+expecting to update AMB Grid state.
+
+> Contract note: Return types differ between public and implementation documentation.
 
 #### Returns
 
-<code>&#123;   hasChanges: boolean,   hasErrors: boolean,   totalRows: number,   changedRowsCount: number,   errorRowsCount: number,   validChangedRowsCount: number,   invalidChangedRowsCount: number,   rows: object[],   changedRows: object[],   validChangedRows: object[],   invalidChangedRows: object[],   changes: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   validChanges: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   errors: &#123;hasErrors: boolean, rows: object[], cells: object[]&#125; &#125;</code> — Complete AMB Grid state report.
+<code>&#123;   hasChanges: boolean,   hasErrors: boolean,   totalRows: number,   changedRowsCount: number,   errorRowsCount: number,   validChangedRowsCount: number,   invalidChangedRowsCount: number,   rows: StateReportRow[],   changedRows: StateReportRow[],   validChangedRows: StateReportRow[],   invalidChangedRows: StateReportRow[],   changes: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   validChanges: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   errors: &#123;hasErrors: boolean, rows: object[], cells: object[]&#125; &#125;</code> — Complete AMB Grid state report.
+
+Implementation JSDoc return type: <code>&#123;   hasChanges: boolean,   hasErrors: boolean,   totalRows: number,   changedRowsCount: number,   errorRowsCount: number,   validChangedRowsCount: number,   invalidChangedRowsCount: number,   rows: object[],   changedRows: object[],   validChangedRows: object[],   invalidChangedRows: object[],   changes: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   validChanges: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   errors: &#123;hasErrors: boolean, rows: object[], cells: object[]&#125; &#125;</code>
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3661)
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L60)
 
 ### getSavePayload {#getsavepayload}
 
-```ts
+Documentation signature (not executable):
+
+```text
 grid.getSavePayload(options?: SavePayloadOptions): SavePayload
 ```
 
-Builds the AMB save payload using the options supported by <code>CrudHelper</code>. The supplied options object is forwarded unchanged. Defaults, filtering and payload structure remain owned by <code>CrudHelper</code>. This operation does not send the payload, validate rows or mark them as saved. The result is returned directly; treat it as a generated read result and do not mutate it expecting to update AMB Grid state. <code>canSave</code> reports whether the changes are savable under <code>savePolicy</code>, not whether the complete grid is free of errors. <code>isPartialSave</code> identifies a mixed valid/invalid <code>valid-only</code> candidate; it does not perform a save.
+Builds the AMB save payload using the options supported by <code>CrudHelper</code>.
+
+The supplied options object is forwarded unchanged. Defaults, filtering
+and payload structure remain owned by <code>CrudHelper</code>. This operation does
+not send the payload, validate rows or mark them as saved. The result is
+returned directly; treat it as a generated read result and do not mutate
+it expecting to update AMB Grid state.
+
+<code>canSave</code> reports whether the changes are savable under <code>savePolicy</code>, not
+whether the complete grid is free of errors. <code>isPartialSave</code> identifies
+a mixed valid/invalid <code>valid-only</code> candidate; it does not perform a save.
 
 #### Parameters
 
@@ -81,15 +171,26 @@ Builds the AMB save payload using the options supported by <code>CrudHelper</cod
 
 [<code>SavePayload</code>](#type-savepayload) — Save payload generated by the current CRUD layer.
 
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3783)
+
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L82)
 
 ### addRow {#addrow}
 
-```ts
+Documentation signature (not executable):
+
+```text
 grid.addRow(data: object): object|Promise<object>
 ```
 
-Adds a row managed by the AMB CRUD lifecycle. <code>CrudHelper</code> assigns the new state and temporary identifier, adds the technical fields, and attempts to reveal and focus the new row. Data is forwarded unchanged and no request is sent to the backend. The flat API intentionally does not support the engine's positioning arguments; use <code>grid.table.addRow(...)</code> only for advanced direct engine access, which can bypass AMB tracking.
+Adds a row managed by the AMB CRUD lifecycle.
+
+<code>CrudHelper</code> assigns the new state and temporary identifier, adds the
+technical fields, and attempts to reveal and focus the new row. Data is
+forwarded unchanged and no request is sent to the backend. The flat API
+intentionally does not support the engine's positioning arguments; use
+<code>grid.table.addRow(...)</code> only for advanced direct engine access, which
+can bypass AMB tracking.
 
 #### Parameters
 
@@ -99,19 +200,41 @@ Adds a row managed by the AMB CRUD lifecycle. <code>CrudHelper</code> assigns th
 
 #### Returns
 
-<code>object&#124;Promise&lt;object&gt;</code> — Row Component or Promise returned directly by <code>CrudHelper</code>.
+<code>object&#124;Promise&lt;object&gt;</code> — Row Component or Promise returned
+  directly by <code>CrudHelper</code>.
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2536)
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L100)
 
 ### updateRow {#updaterow}
 
-```ts
-grid.updateRow(identifier: *, patch: object): object|null
+Documentation signature (not executable):
+
+```text
+grid.updateRow(identifier: *, data: object): object|null
 ```
 
-Applies a partial patch through the AMB CRUD lifecycle. The identifier can be a backend id or <code>_ambTempId</code>. <code>CrudHelper</code> updates modification tracking and revalidates each patched field, while deleted rows are not updated. This AMB-aware method intentionally overrides the similarly named engine operation. <code>grid.table.updateRow(...)</code> is advanced direct access and can bypass AMB lifecycle tracking.
+Applies a partial patch through the AMB CRUD lifecycle.
+
+The identifier can be a backend id or <code>_ambTempId</code>. <code>CrudHelper</code> updates
+modification tracking and revalidates each patched field, while deleted
+rows are not updated. This AMB-aware method intentionally overrides the
+similarly named engine operation. <code>grid.table.updateRow(...)</code> is advanced
+direct access and can bypass AMB lifecycle tracking.
+
+> Contract note: Implementation parameter patch is absent from public contract CrudHelper['updateRowFields'].
+
+> Contract note: Public parameter data is absent from implementation documentation.
 
 #### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>*</code> | Yes | Backend id or AMB temporary row id. |
+| <code>data</code> | <code>object</code> | Yes | Partial row data to apply. |
+
+#### Implementation JSDoc parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -122,17 +245,37 @@ Applies a partial patch through the AMB CRUD lifecycle. The identifier can be a 
 
 <code>object&#124;null</code> — Row Component, or <code>null</code> when it cannot be updated.
 
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2946)
+
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L148)
 
 ### deleteRow {#deleterow}
 
-```ts
-grid.deleteRow(identifier: *): boolean
+Documentation signature (not executable):
+
+```text
+grid.deleteRow(id: *): boolean
 ```
 
-Applies a local deletion through the AMB CRUD lifecycle. A new row is physically removed; a persisted row is cleared of errors and markers and remains tracked as <code>deleted</code> until backend confirmation through a save-confirmation method. This method accepts one backend id or <code>_ambTempId</code>, sends no backend request, and intentionally overrides the engine's similarly named operation.
+Applies a local deletion through the AMB CRUD lifecycle.
+
+A new row is physically removed; a persisted row is cleared of errors
+and markers and remains tracked as <code>deleted</code> until backend confirmation
+through a save-confirmation method. This method accepts one backend id or
+<code>_ambTempId</code>, sends no backend request, and intentionally overrides the
+engine's similarly named operation.
+
+> Contract note: Implementation parameter identifier is absent from public contract CrudHelper['deleteRow'].
+
+> Contract note: Public parameter id is absent from implementation documentation.
 
 #### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>id</code> | <code>*</code> | Yes | Row identifier. |
+
+#### Implementation JSDoc parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -142,17 +285,36 @@ Applies a local deletion through the AMB CRUD lifecycle. A new row is physically
 
 <code>boolean</code> — Boolean returned directly by <code>CrudHelper</code>.
 
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3304)
+
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L167)
 
 ### rollbackRow {#rollbackrow}
 
-```ts
-grid.rollbackRow(identifier: *): boolean
+Documentation signature (not executable):
+
+```text
+grid.rollbackRow(id: *): boolean
 ```
 
-Rolls back the local CRUD changes for one row. A new row is removed, while modified or deleted rows are restored. Snapshot data, lookup metadata, errors, markers and clean state remain owned by <code>CrudHelper</code>. The identifier is forwarded unchanged and this method sends no request to the backend.
+Rolls back the local CRUD changes for one row.
+
+A new row is removed, while modified or deleted rows are restored.
+Snapshot data, lookup metadata, errors, markers and clean state remain
+owned by <code>CrudHelper</code>. The identifier is forwarded unchanged and this
+method sends no request to the backend.
+
+> Contract note: Implementation parameter identifier is absent from public contract CrudHelper['rollbackRow'].
+
+> Contract note: Public parameter id is absent from implementation documentation.
 
 #### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>id</code> | <code>*</code> | Yes | Row identifier. |
+
+#### Implementation JSDoc parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -162,17 +324,32 @@ Rolls back the local CRUD changes for one row. A new row is removed, while modif
 
 <code>boolean</code> — Boolean returned directly by <code>CrudHelper</code>.
 
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3344)
+
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L182)
 
 ## Backend Integration {#backend-integration}
 
 ### applyBackendIds {#applybackendids}
 
-```ts
-grid.applyBackendIds(mappings: object[], options?: object): {applied: object[], notFound: object[], invalid: object[], duplicates: object[]}
+Documentation signature (not executable):
+
+```text
+grid.applyBackendIds(mappings: object[], options?: object): {
+  applied: object[],
+  notFound: object[],
+  invalid: object[],
+  duplicates: object[],
+}
 ```
 
-Reconciles AMB temporary row ids with ids assigned by the backend. Mappings and options are forwarded unchanged to <code>CrudHelper</code>, which owns row resolution, duplicate detection, data and snapshot updates, and internal map reconciliation. This method does not send a backend request. A normal application flow is:
+Reconciles AMB temporary row ids with ids assigned by the backend.
+
+Mappings and options are forwarded unchanged to <code>CrudHelper</code>, which owns
+row resolution, duplicate detection, data and snapshot updates, and
+internal map reconciliation. This method does not send a backend request.
+
+A normal application flow is:
 
 #### Parameters
 
@@ -183,6 +360,9 @@ Reconciles AMB temporary row ids with ids assigned by the backend. Mappings and 
 | <code>mappings[].id</code> | <code>*</code> | Yes | — | Backend id assigned to the row. |
 | <code>options</code> | <code>object</code> | No | — | Reconciliation options forwarded unchanged. |
 | <code>options.keepTempIdAfterBackendId</code> | <code>boolean</code> | No | <code>false</code> | Keep the temporary id after assigning the backend id. |
+| <code>mappings[].tempId</code> | <code>*</code> | Yes | — | AMB temporary id. |
+| <code>mappings[].id</code> | <code>*</code> | Yes | — | Backend id assigned to the row. |
+| <code>options.keepTempIdAfterBackendId</code> | <code>boolean</code> | No | <code>false</code> | Keep the temporary id after assigning the backend id. |
 
 #### Returns
 
@@ -190,7 +370,7 @@ Reconciles AMB temporary row ids with ids assigned by the backend. Mappings and 
 
 #### Example
 
-```ts
+```js
 const payload = grid.getSavePayload();
 
 const response = await saveRows(payload.changes);
@@ -199,15 +379,26 @@ grid.applyBackendIds(response.insertedIds);
 const result = grid.markValidChangesSaved();
 ```
 
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2806)
+
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L212)
 
 ### markRowSaved {#markrowsaved}
 
-```ts
+Documentation signature (not executable):
+
+```text
 grid.markRowSaved(identifier: *): boolean
 ```
 
-Confirms one row as saved after a positive backend response. New and modified rows are consolidated; a confirmed deleted row can be physically removed. A new row must receive its backend id before it can be confirmed. The identifier is forwarded unchanged and can be a backend id or <code>_ambTempId</code>. This method changes CRUD state but sends no request.
+Confirms one row as saved after a positive backend response.
+
+New and modified rows are consolidated; a confirmed deleted row can be
+physically removed. A new row must receive its backend id before it can
+be confirmed. The identifier is forwarded unchanged and can be a backend
+id or <code>_ambTempId</code>. This method changes CRUD state but sends no request.
+
+> Contract note: Public contract CrudHelper['markRowSaved'] is unresolved; signature details below come from implementation documentation.
 
 #### Parameters
 
@@ -225,25 +416,65 @@ Confirms one row as saved after a positive backend response. New and modified ro
 
 ### validateChanges {#validatechanges}
 
-```ts
-grid.validateChanges(): {isValid: boolean, rows: object[], errors: object[]}
+Documentation signature (not executable):
+
+```text
+grid.validateChanges(): {
+  isValid: boolean,
+  rows: object[],
+  errors: object[],
+}
 ```
 
-Validates rows with pending insert or update changes. Only AMB Grid rows in the <code>new</code> or <code>modified</code> lifecycle states are included in the returned validation report. Clean, saved and deleted rows are not validated or marked by this operation, although cross-row validators can still inspect them when required. The operation can update AMB Grid validation errors and visual markers, but it does not change row lifecycle state, original snapshots or save-payload classification.
+Validates rows with pending insert or update changes.
+
+Only AMB Grid rows in the <code>new</code> or <code>modified</code> lifecycle states are
+included in the returned validation report. Clean, saved and deleted rows
+are not validated or marked by this operation, although cross-row
+validators can still inspect them when required.
+
+The operation can update AMB Grid validation errors and visual markers,
+but it does not change row lifecycle state, original snapshots or
+save-payload classification.
 
 #### Returns
 
 <code>&#123;isValid: boolean, rows: object[], errors: object[]&#125;</code> — Validation report for pending insert and update changes.
 
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2039)
+
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L113)
 
 ### addCellValidator {#addcellvalidator}
 
-```ts
-grid.addCellValidator(field: string, message: string, validateFn: AMBGridCellValidator, options?: AMBValidatorRegistrationOptions): void
+Documentation signature (not executable):
+
+```text
+grid.addCellValidator(
+  field: string,
+  message: string,
+  validateFn: AMBGridCellValidator,
+  options?: AMBValidatorRegistrationOptions
+): void
 ```
 
-Appends a runtime AMB validator for a field. The callback receives <code>(value, rowData, cell, helper)</code> and may return a boolean or an AMB-compatible object such as <code>&#123; isValid: false, message: 'Specific message', code: 'optional-code' &#125;</code>. The registration message is the fallback when the callback does not provide a more specific message. Registration does not validate existing data or change current errors and markers. The rule is used by later AMB flows such as cell editing, <code>grid.updateRow(...)</code>, <code>grid.validateRow(...)</code>, <code>grid.validateChanges()</code> and <code>grid.validate()</code>. This configures AMB CRUD validators, not the native validator definition of an existing column. <code>cell</code> depends on the current cell; <code>row</code> may use fields in its row; <code>field</code> may use the same field across rows; and <code>grid</code> may use grid context. <code>dependsOn</code> refines field-value changes that invalidate a validator; <code>'*'</code> covers every application field.
+Appends a runtime AMB validator for a field.
+
+The callback receives <code>(value, rowData, cell, helper)</code> and may return a
+boolean or an AMB-compatible object such as
+<code>&#123; isValid: false, message: 'Specific message', code: 'optional-code' &#125;</code>.
+The registration message is the fallback when the callback does not
+provide a more specific message.
+
+Registration does not validate existing data or change current errors
+and markers. The rule is used by later AMB flows such as cell editing,
+<code>grid.updateRow(...)</code>, <code>grid.validateRow(...)</code>,
+<code>grid.validateChanges()</code> and <code>grid.validate()</code>. This configures AMB CRUD
+validators, not the native validator definition of an existing column.
+<code>cell</code> depends on the current cell; <code>row</code> may use fields in its row;
+<code>field</code> may use the same field across rows; and <code>grid</code> may use grid context.
+<code>dependsOn</code> refines field-value changes that invalidate a validator; <code>'*'</code>
+covers every application field.
 
 > Contract note: Parameter message: public type string; implementation JSDoc type *.
 
@@ -260,9 +491,24 @@ Appends a runtime AMB validator for a field. The callback receives <code>(value,
 | <code>options.scope</code> | <code>'cell'&#124;'row'&#124;'field'&#124;'grid'</code> | No | <code>'cell'</code> | Validation scope. |
 | <code>options.dependsOn</code> | <code>string[]&#124;'*'</code> | No | — | Fields whose value changes may invalidate the validator. |
 
+#### Implementation JSDoc parameters
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| <code>field</code> | <code>string</code> | Yes | — | Field whose AMB validator collection is extended. |
+| <code>message</code> | <code>*</code> | Yes | — | Fallback validation message forwarded unchanged. |
+| <code>validateFn</code> | <code>Function</code> | Yes | — | Validator callback forwarded by identity. |
+| <code>options</code> | <code>object</code> | No | — | Automatic validation dependency options. |
+| <code>options.scope</code> | <code>'cell'&#124;'row'&#124;'field'&#124;'grid'</code> | No | <code>'cell'</code> | Validation scope. |
+| <code>options.dependsOn</code> | <code>string[]&#124;'*'</code> | No | — | Fields whose value changes may invalidate the validator. |
+
 #### Returns
 
 <code>void</code> — Result returned directly by <code>CrudHelper</code>.
+
+Implementation JSDoc return type: <code>undefined</code>
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L44)
 
@@ -270,11 +516,23 @@ Appends a runtime AMB validator for a field. The callback receives <code>(value,
 
 ### onCrud {#oncrud}
 
-```ts
+Documentation signature (not executable):
+
+```text
 grid.onCrud(eventName: string, callback: AMBGridEventCallback): AMBGridCrudUnsubscribe
 ```
 
-Subscribes to an AMB CRUD application event. Current events include <code>row-state-changed</code>, <code>row-saved</code>, <code>cell-error</code>, <code>cell-error-cleared</code>, <code>row-error</code> and <code>row-error-cleared</code>; this is not a whitelist and later versions may add more. The event name and callback are forwarded unchanged. Event-specific payloads can contain row or cell components, identifiers, fields, messages and state details. This is distinct from <code>grid.on('cellEdited', callback)</code>, which subscribes to an engine runtime event. CRUD events describe tracked updates, state changes, application errors and save confirmations.
+Subscribes to an AMB CRUD application event.
+
+Current events include <code>row-state-changed</code>, <code>row-saved</code>, <code>cell-error</code>,
+<code>cell-error-cleared</code>, <code>row-error</code> and <code>row-error-cleared</code>; this is not a
+whitelist and later versions may add more. The event name and callback
+are forwarded unchanged. Event-specific payloads can contain row or cell
+components, identifiers, fields, messages and state details.
+
+This is distinct from <code>grid.on('cellEdited', callback)</code>, which subscribes
+to an engine runtime event. CRUD events describe tracked updates, state
+changes, application errors and save confirmations.
 
 #### Parameters
 
@@ -283,13 +541,22 @@ Subscribes to an AMB CRUD application event. Current events include <code>row-st
 | <code>eventName</code> | <code>string</code> | Yes | CRUD event name forwarded unchanged. |
 | <code>callback</code> | [<code>AMBGridEventCallback</code>](#type-ambgrideventcallback) | Yes | Callback forwarded by identity. |
 
+#### Implementation JSDoc parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>eventName</code> | <code>string</code> | Yes | CRUD event name forwarded unchanged. |
+| <code>callback</code> | <code>Function</code> | Yes | Callback forwarded by identity. |
+
 #### Returns
 
 [<code>AMBGridCrudUnsubscribe</code>](#type-ambgridcrudunsubscribe) — Unsubscribe function returned directly by <code>CrudHelper</code>.
 
+Implementation JSDoc return type: <code>Function</code>
+
 #### Example
 
-```ts
+```js
 const unsubscribe = grid.onCrud(
   'row-state-changed',
   callback
@@ -297,6 +564,8 @@ const unsubscribe = grid.onCrud(
 
 unsubscribe();
 ```
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257)
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L488)
 
@@ -306,7 +575,7 @@ unsubscribe();
 
 Policy used to decide whether pending CRUD changes form a save candidate.
 
-```ts
+```text
 type SavePolicy = 'all-or-nothing'|'valid-only';
 ```
 
@@ -326,7 +595,16 @@ Options used to compose an AMB Grid save payload.
 
 ### SavePayload {#type-savepayload}
 
-Read-only save candidate generated from the current CRUD state. <code>canSave</code> means that the payload contains a savable set of changes under the requested policy; it does not mean that the whole grid has no errors. With <code>all-or-nothing</code>, every pending CRUD change must be valid. With <code>valid-only</code>, at least one valid change must exist and <code>changes</code> contains only valid changes. <code>isPartialSave</code> identifies a <code>valid-only</code> candidate that has both valid and invalid pending changes. It does not mean that AMB Grid performed a save.
+Read-only save candidate generated from the current CRUD state.
+
+<code>canSave</code> means that the payload contains a savable set of changes under
+the requested policy; it does not mean that the whole grid has no errors.
+With <code>all-or-nothing</code>, every pending CRUD change must be valid. With
+<code>valid-only</code>, at least one valid change must exist and <code>changes</code> contains
+only valid changes.
+
+<code>isPartialSave</code> identifies a <code>valid-only</code> candidate that has both valid and
+invalid pending changes. It does not mean that AMB Grid performed a save.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -345,7 +623,7 @@ Read-only save candidate generated from the current CRUD state. <code>canSave</c
 
 ### AMBGridEventCallback {#type-ambgrideventcallback}
 
-```ts
+```text
 type AMBGridEventCallback = (...args: unknown[]) => void;
 ```
 
@@ -357,7 +635,7 @@ type AMBGridEventCallback = (...args: unknown[]) => void;
 
 ### AMBGridCrudUnsubscribe {#type-ambgridcrudunsubscribe}
 
-```ts
+```text
 type AMBGridCrudUnsubscribe = () => void;
 ```
 
@@ -365,7 +643,7 @@ type AMBGridCrudUnsubscribe = () => void;
 
 ### AMBGridOnCrud {#type-ambgridoncrud}
 
-```ts
+```text
 type AMBGridOnCrud = (eventName: string, callback: AMBGridEventCallback) => AMBGridCrudUnsubscribe;
 ```
 
@@ -380,7 +658,7 @@ type AMBGridOnCrud = (eventName: string, callback: AMBGridEventCallback) => AMBG
 
 ### AMBValidationScope {#type-ambvalidationscope}
 
-```ts
+```text
 type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 ```
 
@@ -397,7 +675,7 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 ### AMBGridCellValidator {#type-ambgridcellvalidator}
 
-```ts
+```text
 type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => boolean;
 ```
 
@@ -414,7 +692,7 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 
 ### AMBGridAddCellValidator {#type-ambgridaddcellvalidator}
 
-```ts
+```text
 type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBGridCellValidator, options?: AMBValidatorRegistrationOptions) => void;
 ```
 
@@ -426,4 +704,38 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 | <code>options</code> | [<code>AMBValidatorRegistrationOptions</code>](#type-ambvalidatorregistrationoptions) | No | Automatic validation dependency metadata. |
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
+
+### StateReportRow {#type-statereportrow}
+
+Read-only row snapshot included in a CRUD state report.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>key</code> | <code>unknown</code> | Yes | Current AMB row key, resolved from backend id or temporary id. |
+| <code>id</code> | <code>unknown</code> | Yes | Current backend identifier value. |
+| <code>tempId</code> | <code>string&#124;undefined</code> | Yes | AMB temporary identifier when present. |
+| <code>rowNumber</code> | <code>number&#124;null</code> | Yes | Current AMB row number, or <code>null</code> when row numbering is disabled. |
+| <code>state</code> | <code>'clean'&#124;'new'&#124;'modified'&#124;'deleted'&#124;'saved'</code> | Yes | Current CRUD lifecycle state. |
+| <code>hasChanges</code> | <code>boolean</code> | Yes | Whether the row is pending insert, update, or deletion. |
+| <code>hasErrors</code> | <code>boolean</code> | Yes | Whether the row has row-level or cell-level errors. |
+| <code>isValid</code> | <code>boolean</code> | Yes | Whether the row has no tracked errors. |
+| <code>isSaveCandidate</code> | <code>boolean</code> | Yes | Whether the row is changed and valid. |
+| <code>rowError</code> | <code>string&#124;null</code> | Yes | Current row-level error message. |
+| <code>cellErrors</code> | [<code>StateReportCellError</code>](#type-statereportcellerror)[] | Yes | Current field-level errors. |
+| <code>changedFields</code> | <code>string[]</code> | Yes | Changed application fields relative to <code>before</code>. |
+| <code>before</code> | <code>object&#124;null</code> | Yes | Clean original application data, or <code>null</code> for new rows. |
+| <code>after</code> | <code>object</code> | Yes | Clean current application data. |
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L91)
+
+### StateReportCellError {#type-statereportcellerror}
+
+One cell-level validation error included in a state report row.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>field</code> | <code>string</code> | Yes | Application field with an error. |
+| <code>message</code> | <code>string</code> | Yes | Error message. |
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L83)
 

@@ -32,8 +32,15 @@ build the traditional JSDoc documentation independently.
 `extract.mjs` invokes JSDoc's JSON output with the existing compatibility
 adapter. `catalog.mjs` selects and orders a small explicit public sample and
 the related typedefs. `normalize.mjs` matches each selection against
-`AMBTableController` and its controller-module doclet, restores original
-balanced type annotations from source comments and creates a shared model.
+`AMBTableController` and its controller-module doclet. `source.mjs` uses the
+existing Babel parser to associate declarations and comments, then matches
+balanced original type annotations by tag and full parameter/property name.
+The normalizer resolves named callbacks, direct function types, indexed or
+qualified member references and typedef aliases where their declarations are
+unambiguous, and creates a shared model. Public and implementation contracts
+retain separate types, descriptions and provenance. Generic `Function`, missing
+or ambiguous declarations and unsupported forms produce explicit warnings
+instead of invented public signatures.
 `render.mjs` renders that model in both locales. `check.mjs` checks generated
 anchors, links and parity before files are written; `generate.mjs` orchestrates
 the steps.
@@ -54,6 +61,13 @@ by the generator and shown beside the method rather than silently reconciled.
 Resolve the source contract separately; do not edit generated output to hide a
 disagreement. The comparison covers the selected callback-based contracts and
 known documented return-shape pattern, not arbitrary semantic contradictions.
+Some referenced implementation members lack their own JSDoc; those contracts
+remain unresolved and are labelled as implementation-derived. Parameter names
+may differ across a public member reference and its controller facade; both
+are retained and reported for review. Documentation signatures use text blocks,
+not executable TypeScript, to preserve JSDoc types such as `*` faithfully.
+Related typedefs are included when uniquely referenced by selected signatures;
+this does not extend the selected method catalog.
 
 Both API pages use one normalized model, stable matching anchors, localized
 editorial headings and canonical English technical descriptions. Source links

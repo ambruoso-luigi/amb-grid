@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { readTags, matchTags, sourceComment } from './source.mjs';
+import { resolveContract } from './normalize.mjs';
+import { description, formatType } from './render.mjs';
+import { checkPages } from './check.mjs';
+
+test('associates named nested and optional annotations independently of order', () => {
+  const tags = readTags(`* @param {{x: {y: string}, z: number}|null} [options] - config\n * @param {string[]} [options.values=[]] - values\n * @param {*} mappings[].tempId - id`);
+  const entries = [{ name: 'mappings[].tempId' }, { name: 'options.values' }, { name: 'options' }];
+  const result = matchTags(entries, tags, ['param'], 'example');
+  assert.deepEqual(result.map(p => p.originalType), ['*', 'string[]', '{x: {y: string}, z: number}|null']);
+  assert.throws(() => matchTags([{ name: 'options' }], [...tags, tags[0]], ['param'], 'example'), /ambiguous/);
+});
+
+test('resolves callbacks by declaration rather than name and rejects mismatched comments', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'amb-docs-'));
+  try {
+    writeFileSync(join(dir, 'fixture.js'), '/**\n * @callback ArbitraryCallback\n * @param {string} value - value\n * @returns {boolean} result\n */\nexport const marker = true;\n');
+    const doc = { kind: 'typedef', name: 'ArbitraryCallback', meta: { path: dir, filename: 'fixture.js', lineno: 1 }, params: [{ name: 'value' }], returns: [{}] };
+    const contract = resolveContract(dir, [doc], 'ArbitraryCallback');
+    assert.equal(contract.status, 'resolved');
+    assert.equal(contract.params[0].originalType, 'string');
+    assert.equal(contract.returns[0].originalType, 'boolean');
+    assert.equal(resolveContract(dir, [], '(value: string) => boolean').status, 'resolved');
+    assert.equal(resolveContract(dir, [], 'MissingCallback').status, 'unresolved');
+    assert.throws(() => sourceComment({ ...doc, name: 'WrongCallback' }), /uniquely associate/);
+    writeFileSync(join(dir, 'other.js'), '/**\n * @typedef {object} OtherContract\n * @property {ArbitraryCallback} execute\n */\nexport const other = true;\n');
+    const other = { kind: 'typedef', name: 'OtherContract', meta: { path: dir, filename: 'other.js', lineno: 1 }, properties: [{ name: 'execute' }] };
+    assert.equal(resolveContract(dir, [doc, other], "OtherContract['execute']").status, 'resolved');
+    assert.equal(resolveContract(dir, [doc, other], 'OtherContract.execute').status, 'resolved');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('preserves nested types, paragraphs and localized anchor parity', () => {
+  const formatted = formatType('{a: string, nested: {x: number, y: string|boolean}}');
+  assert.match(formatted, /\n\s+nested: \{\n\s+x: number,/);
+  assert.match(formatted, /y: string\|boolean/);
+  assert.match(description('First paragraph.\n\nSecond `value`.'), /First paragraph\.\n\nSecond <code>value<\/code>/);
+  const page = '## Group {#group}\n\n[Link](#group)';
+  checkPages({ it: page, en: page });
+  assert.throws(() => checkPages({ it: page, en: '## Other {#other}' }), /differ/);
+  assert.throws(() => checkPages({ it: page + '\n\n[Missing](#missing)' }), /Unresolved/);
+});

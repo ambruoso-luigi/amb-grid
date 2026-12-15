@@ -1,21 +1,52 @@
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('|', '&#124;');
 const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
-const description = text => String(text ?? '').replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim()
-  .split(/(`[^`]+`)/g).map(part => part.startsWith('`') && part.endsWith('`') ? code(part.slice(1, -1)) : escape(part)).join('');
+export const description = text => String(text ?? '').replace(/\r\n?/g, '\n').trim()
+  .split(/(`[^`\n]+`)/g).map(part => part.startsWith('`') && part.endsWith('`') ? code(part.slice(1, -1)) : escape(part)).join('');
 const source = item => `https://github.com/ambruoso-luigi/amb-grid/blob/main/${item.source}#L${item.line}`;
-const fence = text => {
+const fence = (text, language = 'text') => {
   const runs = [...text.matchAll(/`+/g)].map(m => m[0].length);
   const marker = '`'.repeat(Math.max(3, ...runs.map(n => n + 1)));
-  return `${marker}ts\n${text}\n${marker}`;
+  return `${marker}${language}\n${text}\n${marker}`;
 };
+// Split only at the outer level, preserving nested records, generics and quotes.
+function outerParts(text, delimiter) {
+  const result = []; let start = 0, quote = '', stack = [];
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) { if (ch === '\\') i++; else if (ch === quote) quote = ''; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+    if ('{[<('.includes(ch)) stack.push(ch);
+    else if ('}]>)'.includes(ch)) { if (ch !== '>' || text[i - 1] !== '=') stack.pop(); }
+    else if (ch === delimiter && stack.length === 0) { result.push(text.slice(start, i).trim()); start = i + 1; }
+  }
+  result.push(text.slice(start).trim());
+  return result;
+}
+export function formatType(value, indent = '') {
+  const text = value.trim();
+  if (!text.startsWith('{') || !text.endsWith('}')) return text;
+  const fields = outerParts(text.slice(1, -1), ',').filter(Boolean);
+  if (fields.length < 2 && text.length < 90) return text;
+  return `{\n${fields.map(field => {
+    const parts = outerParts(field, ':');
+    const formatted = parts.length === 2 ? `${parts[0]}: ${formatType(parts[1], indent + '  ')}` : field;
+    return `${indent}  ${formatted},`;
+  }).join('\n')}\n${indent}}`;
+}
 const signature = (name, params, returns) => {
-  const args = params.filter(p => !p.name.includes('.')).map(p => `${p.name}${p.optional ? '?' : ''}${p.originalType ? `: ${p.originalType}` : ''}`).join(', ');
-  return `grid.${name}(${args})${returns[0]?.originalType ? `: ${returns[0].originalType}` : ''}`;
+  const entries = params.filter(p => !p.name.includes('.')).map(p => `${p.name}${p.optional ? '?' : ''}${p.originalType ? `: ${p.originalType}` : ''}`);
+  const joined = entries.join(', ');
+  const args = joined.length > 78 || entries.length > 3 ? `\n  ${entries.join(',\n  ')}\n` : joined;
+  return `grid.${name}(${args})${returns[0]?.originalType ? `: ${formatType(returns[0].originalType)}` : ''}`;
 };
 const callbackParameter = p => p.originalType.startsWith('...')
   ? `...${p.name}: ${p.originalType.slice(3)}`
   : `${p.name}${p.optional ? '?' : ''}: ${p.originalType}`;
-const typeReference = (text, types) => types.has(text) ? `[${code(text)}](#type-${text.toLowerCase()})` : code(text);
+const typeReference = (text, types) => {
+  const array = text.endsWith('[]');
+  const name = array ? text.slice(0, -2) : text;
+  return types.has(name) ? `[${code(name)}](#type-${name.toLowerCase()})${array ? '[]' : ''}` : code(text);
+};
 function table(items, locale, types) {
   if (!items.length) return '';
   const hasDefault = items.some(p => p.defaultvalue !== undefined);
@@ -24,18 +55,26 @@ function table(items, locale, types) {
   const rows = items.map(p => {
     const row = [code(p.name), typeReference(p.originalType || '', types), p.optional ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
     if (hasDefault) row.push(p.defaultvalue === undefined ? '—' : code(p.defaultvalue));
-    row.push(description(p.description));
+    row.push(description(p.description).replace(/\n+/g, '<br>'));
     return `| ${row.join(' | ')} |`;
   });
   return [`| ${headers.join(' | ')} |`, `| ${headers.map(() => '---').join(' | ')} |`, ...rows].join('\n');
 }
 function block(item, locale, types, warnings) {
-  const out = [`### ${item.name} {#${item.name.toLowerCase()}}`, '', fence(signature(item.name, item.params, item.returns)), ''];
+  const out = [`### ${item.name} {#${item.name.toLowerCase()}}`, '', locale === 'it' ? 'Firma documentale (non eseguibile):' : 'Documentation signature (not executable):', '', fence(signature(item.name, item.params, item.returns)), ''];
   if (item.description) out.push(description(item.description), '');
   for (const warning of warnings.filter(w => w.method === item.name)) out.push(`> ${locale === 'it' ? 'Nota sul contratto' : 'Contract note'}: ${description(warning.text)}`, '');
   if (item.params.length) out.push(`#### ${locale === 'it' ? 'Parametri' : 'Parameters'}`, '', table(item.params, locale, types), '');
+  const publicParams = item.params.filter(p => !p.name.includes('.'));
+  const implParams = item.implementation?.params.filter(p => !p.name.includes('.')) || [];
+  if (item.publicContract?.status === 'resolved' && implParams.some(p => !publicParams.some(q => q.name === p.name && q.originalType === p.originalType && !!q.optional === !!p.optional))) {
+    out.push(`#### ${locale === 'it' ? 'Parametri JSDoc dell’implementazione' : 'Implementation JSDoc parameters'}`, '', table(item.implementation.params, locale, types), '');
+  }
   if (item.returns.length) out.push(`#### ${locale === 'it' ? 'Valore restituito' : 'Returns'}`, '', ...item.returns.map(r => `${typeReference(r.originalType, types)}${r.description ? ` — ${description(r.description)}` : ''}`), '');
-  if (item.examples.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(e => [fence(e), '']));
+  const implementationReturn = item.implementation?.returns[0]?.originalType;
+  if (implementationReturn && implementationReturn !== item.returns[0]?.originalType) out.push(`${locale === 'it' ? 'Tipo JSDoc dell’implementazione' : 'Implementation JSDoc return type'}: ${code(implementationReturn)}`, '');
+  if (item.examples.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(e => [fence(e, 'js'), '']));
+  if (item.publicContract?.line) out.push(`[${locale === 'it' ? 'Sorgente del contratto' : 'Contract source'}](${source(item.publicContract)})`, '');
   out.push(`[${locale === 'it' ? 'Sorgente' : 'Source'}](${source(item)})`, '');
   return out.join('\n');
 }
