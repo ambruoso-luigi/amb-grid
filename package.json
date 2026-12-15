@@ -72,6 +72,7 @@
     "preview": "vite preview",
     "docs": "node scripts/clean-jsdoc-docs.mjs && jsdoc -c jsdoc.json && node scripts/integrate-jsdoc-footer.mjs",
     "docs:api:generate": "node documentation/scripts/generate.mjs",
+    "docs:test": "node --test documentation/scripts/documentation.check.mjs",
     "docs:preview:build": "npm run docs:api:generate && npm --prefix documentation run build"
   },
   "devDependencies": {

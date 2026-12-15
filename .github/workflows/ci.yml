@@ -5,6 +5,38 @@ on:
   pull_request:
 
 jobs:
+  documentation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            documentation/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install documentation dependencies
+        run: npm ci --prefix documentation
+
+      - name: Run documentation checks
+        run: npm run docs:test
+
+      - name: Generate and build documentation
+        run: npm run docs:preview:build
+
+      - name: Verify generated API documentation
+        run: |
+          git diff --exit-code -- documentation/it/api/grid-controller.md documentation/en/api/grid-controller.md
+
   test-and-build:
     runs-on: ubuntu-latest
     strategy:

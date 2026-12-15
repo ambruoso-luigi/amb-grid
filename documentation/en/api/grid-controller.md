@@ -398,8 +398,6 @@ physically removed. A new row must receive its backend id before it can
 be confirmed. The identifier is forwarded unchanged and can be a backend
 id or <code>_ambTempId</code>. This method changes CRUD state but sends no request.
 
-> Contract note: Public contract CrudHelper['markRowSaved'] is unresolved; signature details below come from implementation documentation.
-
 #### Parameters
 
 | Parameter | Type | Required | Description |
@@ -409,6 +407,8 @@ id or <code>_ambTempId</code>. This method changes CRUD state but sends no reque
 #### Returns
 
 <code>boolean</code> — Boolean returned directly by <code>CrudHelper</code>.
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3496)
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L230)
 

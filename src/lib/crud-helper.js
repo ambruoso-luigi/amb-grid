@@ -3408,12 +3408,6 @@ export class CrudHelper {
         return true;
     }
 
-    /**
-     * Mark a pending row as saved after a successful backend confirmation.
-     *
-     * @param {*} id - Row identifier.
-     * @returns {boolean} True when the row was found and the saved marker was applied or no-op was valid.
-     */
     _createSaveValidationReconciliationContext() {
         return {
             requiresReconciliation: false,
@@ -3493,6 +3487,12 @@ export class CrudHelper {
         return true;
     }
 
+    /**
+     * Mark a pending row as saved after a successful backend confirmation.
+     *
+     * @param {*} identifier - Row identifier.
+     * @returns {boolean} True when the row was found and the saved marker was applied or no-op was valid.
+     */
     markRowSaved(identifier) {
         const reconciliationContext = this._createSaveValidationReconciliationContext();
         const result = this._markRowSaved(identifier, reconciliationContext);

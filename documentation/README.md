@@ -4,7 +4,8 @@ This private VitePress subproject contains the documentation preview at
 `/docs-preview/`. It does not replace the existing JSDoc site at `/docs/`.
 Its pinned VitePress and Vue dependencies are separate from the library's
 runtime dependencies; JSDoc and its TypeScript compatibility adapter come from
-the root project. Install the root and documentation packages before building.
+the root project. Install from the lockfiles with `npm ci` and
+`npm ci --prefix documentation` before building.
 
 ## Structure and commands
 
@@ -18,6 +19,7 @@ From the repository root:
 
 ```bash
 npm run docs:api:generate
+npm run docs:test
 npm run docs:preview:build
 npm run dev
 ```
@@ -26,6 +28,13 @@ The preview build first generates the API pages, then builds VitePress. With
 the site development server running, open `http://localhost:5173/docs-preview/`
 (or the URL reported by Vite if the port differs). `npm run docs` continues to
 build the traditional JSDoc documentation independently.
+
+`docs:test` runs the focused `node:test` checks separately from the library's
+Vitest discovery. The independent GitHub Actions `documentation` job installs
+both lockfiles, runs those checks and the preview build, then compares the two
+versioned API pages with the generated output. If that comparison fails,
+regenerate the pages locally, review the differences and commit the updated
+Markdown with the source change; the job does not commit or push.
 
 ## API generator
 
