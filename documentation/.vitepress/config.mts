@@ -47,6 +47,7 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Calcoli delle colonne' : 'Column Calculations', collapsed: false, items: [
       { text: lang === 'it' ? 'Calcoli delle colonne e aggregazioni personalizzate' : 'Column Calculations & Custom Aggregates', link: `/${lang}/guides/column-calculations` }
     ] },
+    { text: lang === 'it' ? 'Sicurezza' : 'Security', items: [{ text: lang === 'it' ? 'Note sulla sicurezza' : 'Security Notes', link: `/${lang}/guides/security` }] },
     { text: lang === 'it' ? 'Interazione' : 'Interaction', collapsed: false, items: [
       { text: lang === 'it' ? 'Navigazione da tastiera e focus' : 'Keyboard Navigation & Focus', link: `/${lang}/guides/keyboard-navigation-focus` },
       { text: lang === 'it' ? 'Selezione e intervalli' : 'Selection & Ranges', link: `/${lang}/guides/selection-ranges` },
@@ -57,7 +58,7 @@ const sidebar = (lang: 'it' | 'en') => [
 ];
 // Future areas: Integrations, Resources & Releases.
 export default defineConfig({
-  title: 'AMB Grid', description: 'AMB Grid documentation', base: '/docs-preview/', cleanUrls: true, appearance: false,
+  title: 'AMB Grid', description: 'AMB Grid documentation', base: '/docs/', cleanUrls: true, appearance: false,
   srcExclude: ['README.md'],
   markdown: {
     theme: 'github-dark',

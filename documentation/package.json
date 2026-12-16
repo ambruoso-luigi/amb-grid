@@ -1,7 +1,7 @@
 {
-  "name": "amb-grid-documentation-preview",
+  "name": "amb-grid-documentation",
   "private": true,
   "type": "module",
-  "scripts": { "build": "vitepress build" },
+  "scripts": { "build": "vitepress build --outDir .vitepress/build-staging" },
   "devDependencies": { "vitepress": "1.6.4", "vue": "3.5.21" }
 }

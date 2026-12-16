@@ -31,7 +31,7 @@ jobs:
         run: npm run docs:test
 
       - name: Generate and build documentation
-        run: npm run docs:preview:build
+        run: npm run docs:build
 
       - name: Verify generated API documentation
         run: |

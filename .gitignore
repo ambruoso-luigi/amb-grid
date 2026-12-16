@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 documentation/.vitepress/cache/
 documentation/.vitepress/dist/
+documentation/.vitepress/build-staging/
 documentation/.vitepress/.temp/
 dist
 dist-lib

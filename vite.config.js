@@ -16,11 +16,12 @@ const watchBuiltSites = server => {
             roots: [`examples/${name}-demo/src`],
         })),
         {
-            name: 'docs', label: 'Documentation', script: 'docs:preview:build',
+            name: 'docs', label: 'Documentation', script: 'docs:build',
             roots: ['documentation/it', 'documentation/en', 'documentation/.vitepress/theme',
                 'documentation/.vitepress/config.mts', 'documentation/translations',
-                'documentation/scripts', 'src/lib', 'jsdoc.json', 'scripts/jsdoc-typescript-compat.cjs'],
+                'documentation/scripts', 'src/lib', 'jsdoc-extract.json', 'scripts/jsdoc-typescript-compat.cjs'],
             accepts: path => !/^documentation\/(?:it|en)\/api\/grid-controller\.md$/.test(path) &&
+                !/^documentation\/\.vitepress\/build-staging\//.test(path) &&
                 /\.(?:md|json|[cm]?[jt]s|css|vue)$/.test(path),
         },
     ].map(source => ({ ...source, roots: source.roots.map(path => resolve(root, path)) }));
@@ -144,18 +145,46 @@ const serveDemoAsset = (name, path, response, next) => {
 
 export default defineConfig(({ command }) => ({
     plugins: [{
-        name: 'documentation-preview-route',
+        name: 'documentation-route',
         configureServer(server) {
             const root = resolve(import.meta.dirname, 'documentation/.vitepress/dist');
             server.middlewares.use((request, response, next) => {
                 const rawPath = (request.url || '').split('?')[0];
-                if (rawPath === '/docs-preview') {
-                    response.writeHead(308, { Location: '/docs-preview/' }).end();
+                const legacyPreview = rawPath === '/docs-preview' || rawPath.startsWith('/docs-preview/');
+                const legacyPages = new Map([
+                    ['/docs/index.html', '/'],
+                    ['/docs/security.md', '/it/guides/security'],
+                    ...['AMB.html', 'AMB.date.html', 'editors.html', 'formatters.html', 'parsers.html', 'validators.html', 'LookupDialog.html', 'SearchFiltersDialog.html', 'ConfirmDialog.html', 'FeedbackRegion.html', 'CrudHelper.html'].map(page => [`/docs/${page}`, '/it/api/grid-controller']),
+                ]);
+                const legacyTarget = legacyPages.get(rawPath);
+                if (!legacyPreview && !legacyTarget && rawPath !== '/docs' && !rawPath.startsWith('/docs/')) return next();
+                if (legacyPreview || legacyTarget || rawPath === '/docs') {
+                    const oldPath = legacyTarget ?? (legacyPreview ? rawPath.slice('/docs-preview'.length) : rawPath.slice('/docs'.length));
+                    const requestPath = oldPath || '/';
+                    const requested = decodeURIComponent(requestPath).replace(/^\/+/, '');
+                    const candidates = requested.endsWith('/')
+                        ? [resolve(root, requested, 'index.html')]
+                        : [resolve(root, requested), resolve(root, `${requested}.html`), resolve(root, requested, 'index.html')];
+                    const realRoot = realpathSync(root);
+                    const destination = candidates.find(candidate => {
+                        try {
+                            const realFile = realpathSync(candidate);
+                            const within = relative(realRoot, realFile);
+                            return within && within !== '..' && !within.startsWith(`..${sep}`) && !isAbsolute(within) && statSync(realFile).isFile();
+                        } catch { return false; }
+                    });
+                    if (!destination) {
+                        response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+                        return;
+                    }
+                    const relativePath = relative(realRoot, realpathSync(destination)).split(sep).join('/');
+                    const target = `/docs/${relativePath.replace(/index\.html$/, '').replace(/\.html$/, '')}`;
+                    response.writeHead(308, { Location: `${target}${request.url?.includes('?') ? `?${request.url.split('?').slice(1).join('?')}` : ''}` }).end();
                     return;
                 }
-                if (!rawPath.startsWith('/docs-preview/')) return next();
+                if (!rawPath.startsWith('/docs/')) return next();
                 try {
-                    const path = decodeURIComponent(rawPath.slice('/docs-preview/'.length));
+                    const path = decodeURIComponent(rawPath.slice('/docs/'.length));
                     if (path.includes('\\') || path.split('/').includes('..')) throw new Error('Invalid path');
                     let file = resolve(root, path || 'index.html');
                     if (existsSync(file) && statSync(file).isDirectory()) file = resolve(file, 'index.html');
@@ -168,7 +197,7 @@ export default defineConfig(({ command }) => ({
                     if (isIntegratedSiteDev(command) && extname(realFile) === '.html') {
                         void readFile(realFile, 'utf8').then(html => {
                             response.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-cache' });
-                            response.end(html.replace('<head>', `<head>\n<script type="module">import { createHotContext } from '/@vite/client'; createHotContext('/docs-preview/').on('amb:docs-reload', () => location.reload());</script>`));
+                            response.end(html.replace('<head>', `<head>\n<script type="module">import { createHotContext } from '/@vite/client'; createHotContext('/docs/').on('amb:docs-reload', () => location.reload());</script>`));
                         }).catch(error => {
                             server.config.logger.error(`Cannot serve documentation: ${error.message}`);
                             response.writeHead(503).end('The documentation is temporarily unavailable.');
@@ -239,9 +268,11 @@ export default defineConfig(({ command }) => ({
         }
     }],
     server: isIntegratedSiteDev(command) ? {
-        watch: { ignored: ['**/public/angular/**', '**/examples/angular-demo/dist/**', '**/public/vue/**', '**/examples/vue-demo/dist/**', '**/documentation/.vitepress/dist/**', '**/documentation/.vitepress/cache/**', '**/documentation/.vitepress/.temp/**', '**/documentation/{it,en}/api/grid-controller.md'] }
+        watch: { ignored: ['**/public/angular/**', '**/examples/angular-demo/dist/**', '**/public/vue/**', '**/examples/vue-demo/dist/**', '**/documentation/.vitepress/dist/**', '**/documentation/.vitepress/build-staging/**', '**/documentation/.vitepress/cache/**', '**/documentation/.vitepress/.temp/**', '**/documentation/{it,en}/api/grid-controller.md'] }
     } : undefined,
     build: {
+        outDir: 'dist',
+        emptyOutDir: true,
         rollupOptions: {
             input: {
                 main: resolve(import.meta.dirname, 'index.html'),

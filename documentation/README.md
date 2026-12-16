@@ -1,10 +1,9 @@
-# AMB Grid documentation prototype
+# AMB Grid documentation
 
-This private VitePress subproject contains the documentation preview at
-`/docs-preview/`. It does not replace the existing JSDoc site at `/docs/`.
-Its pinned VitePress and Vue dependencies are separate from the library's
-runtime dependencies; JSDoc and its TypeScript compatibility adapter come from
-the root project. Install from the lockfiles with `npm ci` and
+VitePress is the official AMB Grid documentation portal at `/docs/`. Its pinned
+VitePress and Vue dependencies are separate from the library's runtime
+dependencies; JSDoc and its TypeScript compatibility adapter provide structured
+source extraction. Install from the lockfiles with `npm ci` and
 `npm ci --prefix documentation` before building.
 
 ## Structure and commands
@@ -20,23 +19,26 @@ From the repository root:
 ```bash
 npm run docs:api:generate
 npm run docs:test
-npm run docs:preview:build
+npm run docs:build
 npm run dev:site
+npm run build:site
 ```
 
-The preview build first generates the API pages, then builds VitePress.
-`npm run dev:site` builds the library, both framework demos and the documentation
-before starting the development server. It watches the documentation sources,
-translations, generator and relevant JSDoc sources; after a successful rebuild
-the documentation preview reloads automatically. Rebuild failures are logged
-without stopping the server. `npm run dev` remains the isolated library workflow.
-With the site development server running, open `http://localhost:5173/docs-preview/`
-(or the URL reported by Vite if the port differs). `npm run docs` continues to
-build the traditional JSDoc documentation independently.
+`docs:build` generates API pages and builds VitePress. `build:site` also stages
+the portal under `dist/docs` alongside the production site. `dev:site` builds
+the library, framework demos and documentation before starting the server. It
+watches documentation sources, translations, generator and relevant JSDoc
+sources; after a successful rebuild the portal reloads automatically. Rebuild
+failures are logged without stopping the server. `npm run dev` remains the
+isolated library workflow. Open `http://localhost:5173/docs/` while developing.
+Production staging writes the portal to `dist/docs`, creates small redirects
+for generated `/docs-preview/` routes, and emits `dist/_redirects` for static
+hosts that support that format. `/docs/index.html` leads to the Italian portal;
+the site navigation links to the selected language.
 
 `docs:test` runs the focused `node:test` checks separately from the library's
 Vitest discovery. The independent GitHub Actions `documentation` job installs
-both lockfiles, runs those checks and the preview build, then compares the two
+both lockfiles, runs those checks and the documentation build, then compares the two
 versioned API pages with the generated output. If that comparison fails,
 regenerate the pages locally, review the differences and commit the updated
 Markdown with the source change; the job does not commit or push.

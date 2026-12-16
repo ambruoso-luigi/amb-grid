@@ -6,8 +6,6 @@
   },
   "plugins": ["./scripts/jsdoc-typescript-compat.cjs"],
   "opts": {
-    "destination": "docs",
-    "recurse": true,
-    "readme": "docs/api-home.md"
+    "recurse": true
   }
 }

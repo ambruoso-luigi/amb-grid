@@ -13,11 +13,11 @@ describe('shared site navbar', () => {
         expect(navbar).toContain('href="/#getting-started-react"');
         expect(navbar).toContain('href="/angular/" data-navbar-route="angular"');
         expect(navbar).toContain('href="/#feature-examples"');
-        expect(navbar).toContain('href="/docs/index.html"');
+        expect(navbar).toContain('href="/docs/it/"');
         expect(navbar).toContain('href="/#video"');
         expect(navbar).toContain('href="/install/"');
         expect(navbar).toContain('https://github.com/ambruoso-luigi/amb-grid');
-        const dropdown = navbar.slice(navbar.indexOf('id="site-navbar-demo-menu"'), navbar.indexOf('</div></div><a href="/docs/index.html"'));
+        const dropdown = navbar.slice(navbar.indexOf('id="site-navbar-demo-menu"'), navbar.indexOf('</div></div><a data-docs-link'));
 
         expect(dropdown.indexOf('data-demo-label="examples"')).toBeLessThan(dropdown.indexOf('data-demo-label="javascript"'));
         expect(dropdown.indexOf('data-demo-label="javascript"')).toBeLessThan(dropdown.indexOf('data-demo-label="react"'));

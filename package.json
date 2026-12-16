@@ -47,9 +47,9 @@
   ],
   "scripts": {
     "dev": "vite",
-    "dev:site": "npm run build:dist && npm run site:angular && npm run site:vue && npm run docs:preview:build && vite",
+    "dev:site": "npm run build:dist && npm run site:angular && npm run site:vue && npm run docs:build && vite",
     "build": "vite build",
-    "build:site": "npm run build:dist && npm run site:angular && npm run site:vue && vite build",
+    "build:site": "npm run build:dist && npm run site:angular && npm run site:vue && npm run docs:build && vite build && node scripts/stage-documentation.mjs",
     "site:vue": "node scripts/build-vue-site.mjs",
     "site:angular": "node scripts/build-angular-site.mjs",
     "site:angular:check": "node scripts/verify-angular-site.mjs",
@@ -70,10 +70,9 @@
     "examples:frameworks:check": "node scripts/verify-framework-examples.mjs",
     "demo:data:municipalities": "node scripts/generate-italian-municipalities-demo.mjs",
     "preview": "vite preview",
-    "docs": "node scripts/clean-jsdoc-docs.mjs && jsdoc -c jsdoc.json && node scripts/integrate-jsdoc-footer.mjs",
     "docs:api:generate": "node documentation/scripts/generate.mjs",
     "docs:test": "node --test documentation/scripts/documentation.check.mjs",
-    "docs:preview:build": "npm run docs:api:generate && npm --prefix documentation run build"
+    "docs:build": "npm run docs:api:generate && npm --prefix documentation run build && node scripts/sync-documentation.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",

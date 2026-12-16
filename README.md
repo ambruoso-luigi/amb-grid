@@ -1534,7 +1534,8 @@ npm test
 npm run build
 npm run build:lib
 npm run pack:check
-npm run docs
+npm run docs:build
+npm run build:site
 ```
 
 ## Documentation
@@ -1543,10 +1544,10 @@ Use the current documentation for the level of detail appropriate to the task:
 
 - [Architecture](ARCHITECTURE.md) explains internal responsibilities, ownership,
   lifecycle boundaries, and distribution layers.
-- [Generated API documentation](docs/index.html) lists the public API generated
-  from source JSDoc.
-- [Security notes](docs/security.md) explains client-side safety boundaries and
-  backend responsibilities.
+- [Documentation](documentation/it/) is the official VitePress portal, with
+  Italian and English guides and API reference.
+- [Security notes](documentation/it/guides/security.md) explains client-side
+  safety boundaries and backend responsibilities.
 - [Changelog](CHANGELOG.md) records released and unreleased changes.
 - [Releasing](RELEASING.md) describes the verified release process.
 
@@ -1572,7 +1573,7 @@ AMB Grid escapes textual formatter output by default and generates structured CR
 
 Backend applications receiving AMB Grid payloads must still perform server-side validation, authorization checks and SQL injection prevention using parameterized queries, prepared statements, safe ORM methods or properly constructed stored procedures.
 
-See [Security notes](docs/security.md).
+See [Security notes](documentation/it/guides/security.md).
 
 ## Lifecycle and cleanup
 

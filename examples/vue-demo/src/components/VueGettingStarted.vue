@@ -270,7 +270,7 @@ const CodePanel = defineComponent({
         <div class="vue-start-step__body">
           <div class="vue-start-step__heading"><span class="vue-start-step__number" aria-hidden="true">{{ index + 1 }}</span><h3>{{ step.title }}</h3></div>
           <GuideParagraph v-for="paragraph in step.paragraphs" :key="paragraph" :text="paragraph" />
-          <p v-if="index === 2"><a href="/docs/index.html">{{ text.docs }}</a></p>
+          <p v-if="index === 2"><a :href="`/docs/${language}/`">{{ text.docs }}</a></p>
         </div>
         <div class="vue-start-step__code">
           <CodePanel v-for="(block, number) in stepCode[index]" :key="number" :code="block.code" :syntax="block.syntax" :language="language" :label="`${step.title} — ${text.code} ${number + 1}`" />
