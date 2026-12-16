@@ -17,6 +17,8 @@ I dati runtime non equivalgono a uno snapshot CRUD o a un payload di salvataggio
 
 Per presentazione o esportazione, `getHtml()` restituisce una stringa HTML della tabella e `download()` avvia un download usando un downloader runtime configurato. Queste operazioni sono separate dai payload di salvataggio CRUD.
 
+Per ordinare o limitare le righe visualizzate senza sostituire i dati, consulta [Ordinamento, paginazione e filtri](./sorting-pagination-filtering).
+
 ## Sostituzione del dataset {#replace}
 
 `setData()` carica dati sostitutivi; `replaceData()` esegue la sostituzione silenziosa del runtime. Dopo il completamento riuscito, entrambi registrano le righe caricate come nuova baseline CRUD pulita. Le modifiche pendenti e gli errori applicativi del dataset precedente vengono scartati; validator e sottoscrizioni CRUD restano attivi.

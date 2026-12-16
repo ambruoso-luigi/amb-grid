@@ -17,11 +17,13 @@ const sidebar = (lang: 'it' | 'en') => [
     ] },
     { text: lang === 'it' ? 'Gestione dei dati' : 'Data Management', collapsed: false, items: [
       { text: lang === 'it' ? 'Lettura e caricamento dei dati' : 'Reading & Loading Data', link: `/${lang}/guides/reading-loading-data` },
-      { text: lang === 'it' ? 'Operazioni massive sui dati' : 'Batch Data Operations', link: `/${lang}/guides/batch-data-operations` }
+      { text: lang === 'it' ? 'Operazioni massive sui dati' : 'Batch Data Operations', link: `/${lang}/guides/batch-data-operations` },
+      { text: lang === 'it' ? 'Ordinamento, paginazione e filtri' : 'Sorting, Pagination & Filters', link: `/${lang}/guides/sorting-pagination-filtering` }
     ] },
     { text: lang === 'it' ? 'Colonne e layout' : 'Columns & Layout', collapsed: false, items: [
       { text: lang === 'it' ? 'Definizioni e colonne dinamiche' : 'Column Definitions & Dynamic Columns', link: `/${lang}/guides/column-definitions` },
-      { text: lang === 'it' ? 'Layout e visibilità delle colonne' : 'Column Layout & Visibility', link: `/${lang}/guides/column-layout` }
+      { text: lang === 'it' ? 'Layout e visibilità delle colonne' : 'Column Layout & Visibility', link: `/${lang}/guides/column-layout` },
+      { text: lang === 'it' ? 'Dimensionamento, stile e responsive' : 'Sizing, Styling & Responsive Layout', link: `/${lang}/guides/column-sizing-responsive` }
     ] }
   ] },
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [{ text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` }] },

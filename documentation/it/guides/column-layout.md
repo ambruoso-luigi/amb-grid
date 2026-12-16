@@ -47,3 +47,5 @@ if (stored) {
 ```
 
 Persistenza e gestione degli errori sono responsabilità dell'applicazione. Il layout descrive ordine, dimensioni, visibilità, gruppi e proprietà configurate per la persistenza; non è un insieme completo di definizioni delle colonne. L'applicazione del layout lo unisce alle definizioni correnti e può ricostruire i componenti: acquisisci nuovamente i riferimenti. È distinto dal tracking CRUD e dal salvataggio dei dati sul backend.
+
+Per larghezze iniziali, classi CSS e adattamento agli schermi ridotti consulta [Dimensionamento, stile e responsive](./column-sizing-responsive).

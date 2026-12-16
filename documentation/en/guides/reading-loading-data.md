@@ -17,6 +17,8 @@ Runtime data is not a CRUD snapshot or a save payload. Use `getStateReport()` fo
 
 For presentation or export, `getHtml()` returns an HTML table string and `download()` starts a download using a configured runtime downloader. These operations are separate from CRUD save payloads.
 
+For ordering or limiting displayed rows without replacing data, see [Sorting, Pagination & Filters](./sorting-pagination-filtering).
+
 ## Replace the dataset {#replace}
 
 `setData()` loads replacement data; `replaceData()` performs the runtime's silent replacement. After successful completion, both establish the loaded rows as a new clean CRUD baseline. Pending changes and application errors from the previous dataset are discarded; validators and CRUD subscriptions remain active.

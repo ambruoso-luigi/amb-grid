@@ -47,3 +47,5 @@ if (stored) {
 ```
 
 Persistence and error handling are application responsibilities. The layout describes runtime order, dimensions, visibility, groups and configured persistence properties; it is not a full set of column definitions. Applying it merges with current definitions and can rebuild components, so reacquire references. It is separate from CRUD tracking and backend data persistence.
+
+For initial widths, CSS classes and narrow-screen behavior, see [Sizing, Styling & Responsive Layout](./column-sizing-responsive).
