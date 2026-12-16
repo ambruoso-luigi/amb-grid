@@ -43,6 +43,14 @@ const sidebar = (lang: 'it' | 'en') => [
       { text: lang === 'it' ? 'Formatter e formattazione personalizzata' : 'Formatters & Custom Formatting', link: `/${lang}/guides/formatters-custom` },
       { text: lang === 'it' ? 'Parser e conversione dei valori' : 'Parsers & Value Conversion', link: `/${lang}/guides/parsers-value-conversion` },
       { text: lang === 'it' ? 'Anteprima di immagini e testi estesi' : 'Image & Large Text Preview', link: `/${lang}/guides/image-large-text-preview` }
+    ] },
+    { text: lang === 'it' ? 'Calcoli delle colonne' : 'Column Calculations', collapsed: false, items: [
+      { text: lang === 'it' ? 'Calcoli delle colonne e aggregazioni personalizzate' : 'Column Calculations & Custom Aggregates', link: `/${lang}/guides/column-calculations` }
+    ] },
+    { text: lang === 'it' ? 'Interazione' : 'Interaction', collapsed: false, items: [
+      { text: lang === 'it' ? 'Navigazione da tastiera e focus' : 'Keyboard Navigation & Focus', link: `/${lang}/guides/keyboard-navigation-focus` },
+      { text: lang === 'it' ? 'Selezione e intervalli' : 'Selection & Ranges', link: `/${lang}/guides/selection-ranges` },
+      { text: lang === 'it' ? 'Eventi e interazione applicativa' : 'Events & Application Interaction', link: `/${lang}/guides/events-application-interaction` }
     ] }
   ] },
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [{ text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` }] },
