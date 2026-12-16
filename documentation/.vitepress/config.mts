@@ -33,6 +33,16 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Validazione' : 'Validation', collapsed: false, items: [
       { text: lang === 'it' ? 'Regole di validazione e validatori personalizzati' : 'Validation Rules & Custom Validators', link: `/${lang}/guides/validation-rules-custom-validators` },
       { text: lang === 'it' ? 'Ciclo di validazione e gestione degli errori' : 'Validation Lifecycle & Error Management', link: `/${lang}/guides/validation-lifecycle-errors` }
+    ] },
+    { text: lang === 'it' ? 'Lookup e completamento automatico' : 'Lookup & Autocomplete', collapsed: false, items: [
+      { text: lang === 'it' ? 'Lookup e lookup multicampo' : 'Lookup & Multifield Lookup', link: `/${lang}/guides/lookup-multifield` },
+      { text: lang === 'it' ? 'Completamento automatico' : 'Autocomplete', link: `/${lang}/guides/autocomplete` },
+      { text: lang === 'it' ? 'Finestra di lookup e mappatura dei dati' : 'Lookup Dialog & Data Mapping', link: `/${lang}/guides/lookup-dialog-mapping` }
+    ] },
+    { text: lang === 'it' ? 'Formattazione e parsing' : 'Formatting & Parsing', collapsed: false, items: [
+      { text: lang === 'it' ? 'Formatter e formattazione personalizzata' : 'Formatters & Custom Formatting', link: `/${lang}/guides/formatters-custom` },
+      { text: lang === 'it' ? 'Parser e conversione dei valori' : 'Parsers & Value Conversion', link: `/${lang}/guides/parsers-value-conversion` },
+      { text: lang === 'it' ? 'Anteprima di immagini e testi estesi' : 'Image & Large Text Preview', link: `/${lang}/guides/image-large-text-preview` }
     ] }
   ] },
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [{ text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` }] },
