@@ -1,8 +1,8 @@
 ﻿import { readFileSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parse } from '@babel/parser';
 import { extract } from './extract.mjs';
+import { createSourceReader } from './inventory-source.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const inventoryPath = resolve(root, 'documentation/inventory/configuration.json');
@@ -10,16 +10,15 @@ const classes = new Set(['PUBLIC','ADVANCED','RUNTIME_REFERENCE','LEGACY','INTER
 const source = 'src/lib/table/table-factory.js';
 const namespaceFiles = { editors:'src/lib/editors/index.js', formatters:'src/lib/formatters.js', validators:'src/lib/validators.js', parsers:'src/lib/parsers.js', date:'src/lib/date.js' };
 const normalized = p => p.replaceAll('\\', '/');
-function ast(path) { return parse(readFileSync(resolve(root,path),'utf8'), {sourceType:'module'}); }
-function objectKeys(path, variable) {
-  const declaration = ast(path).program.body.flatMap(n => n.type === 'ExportNamedDeclaration' && n.declaration?.type === 'VariableDeclaration' ? n.declaration.declarations : []).find(d => d.id.name === variable);
+function objectKeys(path, variable, reader) {
+  const declaration = reader.ast(path).program.body.flatMap(n => n.type === 'ExportNamedDeclaration' && n.declaration?.type === 'VariableDeclaration' ? n.declaration.declarations : []).find(d => d.id.name === variable);
   if (declaration?.init?.type !== 'ObjectExpression') throw Error('Missing object ' + path + '#' + variable);
   return declaration.init.properties.map(p => { if (!p.key || p.computed) throw Error('Unsupported object member in ' + variable); return p.key.name || p.key.value; });
 }
-function exportsOf(path) {
+function exportsOf(path, reader) {
   const result = [];
-  for(const node of ast(path).program.body) {
-    if(node.type === 'ExportAllDeclaration') { const target = normalized(relative(root, resolve(root, path, '..', node.source.value))); result.push(...exportsOf(target)); }
+  for(const node of reader.ast(path).program.body) {
+    if(node.type === 'ExportAllDeclaration') { const target = normalized(relative(root, resolve(root, path, '..', node.source.value))); result.push(...exportsOf(target,reader)); }
     if(node.type !== 'ExportNamedDeclaration') continue;
     if(node.source) { const target = normalized(relative(root, resolve(root, path, '..', node.source.value))); for(const spec of node.specifiers) result.push({name:spec.exported.name, target:spec.local.name, path:target}); }
     else if(node.declaration) { const d = node.declaration; const names = d.type === 'VariableDeclaration' ? d.declarations.map(x => x.id.name) : [d.id.name]; for(const name of names) result.push({name,target:name,path}); }
@@ -27,20 +26,19 @@ function exportsOf(path) {
   }
   return result;
 }
-export function candidates() {
-  const docs = extract(root);
+export function candidates(docs = extract(root), reader = createSourceReader(root)) {
   const decl = name => { const matches = docs.filter(d => d.kind === 'typedef' && d.name === name && d.meta?.filename === 'table-factory.js'); if(matches.length !== 1 || !matches[0].properties) throw Error(`Missing unique typedef ${name}`); return matches[0]; };
   const out = [];
   const add = (id,name,family,category,kind,ref) => out.push({id,name,family,category,kind,source:ref});
   const ns = docs.filter(d => d.kind === 'namespace' && d.name === 'AMB' && d.meta?.filename === 'amb.js');
   if(ns.length !== 1) throw Error('Missing AMB namespace');
-  const actual = objectKeys('src/lib/amb.js','AMB');
+  const actual = objectKeys('src/lib/amb.js','AMB',reader);
   const declared = ns[0].properties.map(p => p.name);
   if (actual.length !== declared.length || actual.some(n => !declared.includes(n))) throw Error('AMB namespace declaration and runtime differ');
   for(const name of actual) add(`namespace.${name}`,name,'AMB Namespace', namespaceFiles[name] ? 'Factory groups and date' : ['table','lookup','multifieldLookup'].includes(name) ? 'Factories' : 'UI classes','member',`src/lib/amb.js#AMB`);
-  for(const [group,path] of Object.entries(namespaceFiles)) for(const name of objectKeys(path,group)) add(`namespace.${group}.${name}`,`${group}.${name}`,'AMB Namespace',group === 'date' ? 'Date' : 'Factories','member',`${path}#${group}`);
-  for(const item of exportsOf('src/index.js')) {
-    if (!exportsOf(item.path).some(e => e.name === item.target)) throw Error(`Missing export reference ${item.path}#${item.target}`);
+  for(const [group,path] of Object.entries(namespaceFiles)) for(const name of objectKeys(path,group,reader)) add(`namespace.${group}.${name}`,`${group}.${name}`,'AMB Namespace',group === 'date' ? 'Date' : 'Factories','member',`${path}#${group}`);
+  for(const item of exportsOf('src/index.js',reader)) {
+    if (!exportsOf(item.path,reader).some(e => e.name === item.target)) throw Error(`Missing export reference ${item.path}#${item.target}`);
     add(`export.${item.name}`,item.name,'Package Exports','Package entry','export',`${item.path}#${item.target}`);
   }
   function walk(type,prefix,family,stack=[]) {

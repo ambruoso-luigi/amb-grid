@@ -51,7 +51,7 @@ When a declaration or implementation changes, review the contract and update
 the corresponding inventory entry; do not generate classifications from the
 implementation filename alone. `npm run docs:test` also checks representative
 failure cases. The snapshot contains no timestamps or machine-specific paths.
-Other API families, options, callbacks and types remain outside this phase.
+The other families are maintained in the inventories described below.
 
 ## Known source discrepancies
 
@@ -142,8 +142,7 @@ classifications, previous-inventory and source references, shared links and
 known unresolved decisions. It does not introspect arbitrary runtime keys or
 revisit controller/configuration counts. TypeScript declarations emitted by
 `tsconfig.types.json` were inspected alongside the source; they are generated
-from it and are not duplicated in this inventory. `npm run docs:test` tests
-representative validator failures without integrating the full validator into CI.
+from it and are not duplicated in this inventory. `npm run docs:test` runs both the synthetic tests and the consolidated validation of the real inventories.
 
 ### Observed contract gaps
 
@@ -198,20 +197,20 @@ Named callables include controller method contract typedefs and callbacks used
 by options, validation, editors, parsers, lookup, UI and image viewer. A named
 callable is counted once even when reused; its uses point to existing inventory
 entries or other named types. Generic `Function` contracts remain generic and
-no signature has been inferred from their implementation. Calculation callback
-entries refer to the existing public guide because the open column option type
-does not enumerate those engine-compatible properties. Open-ended object and
+no signature has been inferred from their implementation. Calculation callback entries point to the public column type as context, not as a
+formal callback signature. The implementation and existing guide are recorded
+separately as technical and editorial evidence. Open-ended object and
 engine option signatures do not imply an inventory of every external type.
 
 Run `node documentation/scripts/events-callbacks-types-inventory.mjs` for the
 focused check. It derives roots from the three previous inventories, follows
-named references with a visited set, extracts documented event names and
-checks CRUD emit literals, and checks identifiers, classifications, source and
+named references with a visited set, checks the curated documented CRUD events
+against emitted literals, and checks identifiers, classifications, source and
 cross-inventory relationships, payload and callback references, documentation
 status and recursive type links. Inline slots are derived from annotations;
 unsupported JSDoc-only type syntax remains at its canonical source rather than
-being assigned an invented inline structure. The check is not integrated into
-CI here. The public declaration entry and referenced declaration modules were
+being assigned an invented inline structure. The focused check is also run by the consolidated validation in `docs:test`.
+The public declaration entry and referenced declaration modules were
 also inspected without rebuilding them.
 
 No new unresolved public-status decision is recorded in this inventory. Generic
@@ -220,3 +219,59 @@ limitations of the declared contract rather than inferred types. The eight
 UNRESOLVED factory entries, numeric formatter option typing, undocumented
 `getByKey` parameter, controller warnings and missing typedef descriptions
 remain recorded in the preceding sections and were not altered.
+
+## Consolidated inventory system
+
+`inventory-system.mjs` loads the four files separately and builds a single
+index. `createInventorySystem()` calls JSDoc extraction once, normalizes that
+same snapshot once and supplies both to the existing family validators. It
+shares a per-run JavaScript AST reader; parsed source comments are cleared
+between independent runs. No cache is persisted. `npm run docs:test` executes
+this real validation as well as the synthetic failure tests. The standalone
+family scripts remain available for focused work; the consolidated test does
+not launch them as subprocesses.
+
+The global index validates identifiers, classifications, parent and named
+references, source file existence, aliases, scoped semantic uniqueness and
+shared links. The family checks establish source-specific membership, category
+and documentation consistency; recursive references are traversed with a
+visited set and are not expanded indefinitely. Namespace and package exports,
+shared types and distinct option contexts may legitimately refer to the same
+contract. The API exposes `get(id)`, `resolve(id)`, `list({family, category,
+classification})`, `issues`, `publication` and `summary`. Returned records
+include publication state and associated issue identifiers. This interface is
+inventory data, not a rendering catalog and does not copy signatures.
+
+`publication.json` is the recorded publication manifest. Selection comes from
+the current rendering catalog and its normalized related-type closure;
+publication comes from the manifest, not from parsing generated Markdown.
+`publicationForEntry` reports `inventoried`, `classified`, `selected` and
+`published` separately. The manifest is checked against the selected catalog;
+its published state records the last verified generated pages, not an online
+hosting check. When deliberately publishing a new catalog selection, update the
+manifest and verify the generated pages in the same change. The 13 existing
+methods and their related types remain unchanged here.
+
+`issuesFor` assembles the issue registry from the classified UNRESOLVED entries
+and normalizer warnings, plus references to the formatter, lookup and two
+calculation contract gaps. It reports source identifiers and categories without
+copying the existing per-entry reasons or warnings into another inventory file.
+The two calculation entries retain PUBLIC because their use is publicly
+documented, but `canonicalStatus: unformalized` explicitly records that the
+public column typedef does not provide their signatures. Implementation is
+technical evidence and the guide is secondary editorial evidence, neither a
+replacement public signature. The registry remains advisory; explicit and
+motivated UNRESOLVED entries do not fail validation.
+
+To add a public API, update its canonical source and relevant family inventory
+in the authorized change, preserve stable identifiers and link existing types
+and aliases. Review classification and document each non-ordinary reason. Add
+or update related issue references when warranted, then run `npm run docs:test`.
+Only update the rendering catalog and publication manifest when publication is
+separately intended. Review new names in the non-exhaustive CRUD and engine event
+channels: their known examples are curated metadata checked against runtime
+emissions where applicable, not a promise that every future event is enumerated.
+The type-reference scanner handles the documented type syntax and retains a
+conservative token fallback for JSDoc-only forms; it is not a general static
+analysis of arbitrary third-party types. Canonical-source changes and ambiguous
+new references still require review.

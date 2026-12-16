@@ -126,3 +126,47 @@ test('event and type inventory checks coverage, classifications and recursive re
   assert.throws(() => validate([{ ...entry, references: ['Missing'] }]), /reference/);
   assert.throws(() => check({ status: 'classified-events-callbacks-types', entries: [entry] }, [candidate], [{ entries: [] }]), /previous relationship/);
 });
+
+test('global inventory index rejects collisions and exposes explicit publication metadata', async () => {
+  const { indexInventories } = await import('./inventory-system.mjs');
+  const { publicationForEntry } = await import('./publication.mjs');
+  const entry = { id: 'one.a', name: 'a', family: 'fixture', category: 'fixture', kind: 'option', source: 'src/fixture.js#fixture', classification: 'PUBLIC' };
+  assert.equal(indexInventories({ first: { entries: [entry] } }).get('one.a').inventory, 'first');
+  assert.throws(() => indexInventories({ first: { entries: [entry] }, second: { entries: [entry] } }), /Duplicate global/);
+  assert.throws(() => indexInventories({ first: { entries: [entry, { ...entry, id: 'one.b' }] } }), /Duplicate semantic/);
+  assert.throws(() => indexInventories({ first: { entries: [{ ...entry, classification: 'WRONG' }] } }), /classification/);
+  const state = { selectedMethods: new Set(['read']), publishedMethods: new Set(), selectedTypes: new Set(), publishedTypes: new Set() };
+  assert.deepEqual(publicationForEntry({ name: 'read', family: 'Grid Controller', kind: 'method', classification: 'PUBLIC' }, state), { inventoried: true, classified: true, selected: true, published: false });
+});
+
+test('validates all real public inventories using one shared extraction', async t => {
+  const { createInventorySystem } = await import('./inventory-system.mjs');
+  const { extract } = await import('./extract.mjs');
+  let extractions = 0;
+  const system = createInventorySystem({ extractor: root => { extractions++; return extract(root); } });
+  assert.equal(extractions, 1);
+  for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
+  assert.equal(system.get('controller.onCrud').publication.published, true);
+  assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
+  assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
+  t.diagnostic(JSON.stringify(system.summary));
+  for(const issue of system.issues) t.diagnostic(JSON.stringify(issue));
+});
+
+test('AST checks accept equivalent member and destructuring syntax', async () => {
+  const { parse } = await import('@babel/parser');
+  const { hasMember, hasPatternKeyInMethod } = await import('./inventory-source.mjs');
+  const ast = parse("const f = { decimal(options) { const { ['locale']: lang } = options; return column['visible']; } };", { sourceType: 'module' });
+  assert.ok(hasMember(ast, 'column', 'visible'));
+  assert.ok(hasPatternKeyInMethod(ast, 'decimal', 'locale'));
+  assert.equal(hasPatternKeyInMethod(ast, 'decimal', 'currency'), false);
+});
+
+test('global relation validation detects dangling parents and callbacks', async () => {
+  const { indexInventories, validateRelations } = await import('./inventory-system.mjs');
+  const entry = { id: 'one.a', name: 'a', family: 'fixture', category: 'fixture', kind: 'option', source: 'src/lib/amb.js#AMB', classification: 'PUBLIC', parent: 'missing.parent' };
+  const fixture = { 'factory-helpers': { entries: [entry], links: [] } };
+  assert.throws(() => validateRelations(indexInventories(fixture), fixture), /Missing parent/);
+  entry.parent = undefined; entry.callback = 'callback.missing';
+  assert.throws(() => validateRelations(indexInventories(fixture), fixture), /Missing global reference/);
+});

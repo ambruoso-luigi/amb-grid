@@ -768,7 +768,7 @@
       "family": "Callbacks",
       "category": "Calculation",
       "kind": "inline-callback",
-      "source": "documentation/en/guides/column-calculations.md#custom",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "accessPaths": [
         "topCalc",
         "bottomCalc"
@@ -777,7 +777,10 @@
         "table.columns"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "canonicalStatus": "unformalized",
+      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
+      "editorialEvidence": "documentation/en/guides/column-calculations.md#custom"
     },
     {
       "id": "callback.calculation.parameters",
@@ -785,7 +788,7 @@
       "family": "Callbacks",
       "category": "Calculation",
       "kind": "inline-callback",
-      "source": "documentation/en/guides/column-calculations.md#configuration",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "accessPaths": [
         "topCalcParams",
         "bottomCalcParams"
@@ -794,7 +797,10 @@
         "table.columns"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "canonicalStatus": "unformalized",
+      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
+      "editorialEvidence": "documentation/en/guides/column-calculations.md#configuration"
     },
     {
       "id": "callback.ImageViewerCallback",

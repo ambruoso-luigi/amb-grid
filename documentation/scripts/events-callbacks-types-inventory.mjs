@@ -1,9 +1,11 @@
 ﻿import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parse } from '@babel/parser';
 import { extract } from './extract.mjs';
+import { normalize } from './normalize.mjs';
+import { publication } from './publication.mjs';
 import { readTags, sourceComment, parsePublicType } from './source.mjs';
+import { createSourceReader, hasVariable } from './inventory-source.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const at = path => resolve(root, path);
@@ -48,9 +50,9 @@ function findDoc(docs, source) {
   const preferred = matches.filter(d => ['typedef','function','class'].includes(d.kind));
   return preferred.length === 1 ? preferred[0] : null;
 }
-function extractEmissions() {
+function extractEmissions(reader) {
   const path = 'src/lib/crud-helper.js';
-  const ast = parse(readFileSync(at(path),'utf8'),{sourceType:'module'});
+  const ast = reader.ast(path);
   const result = new Map();
   function visit(n, owner = null) {
     if(!n || typeof n !== 'object') return;
@@ -65,7 +67,7 @@ function extractEmissions() {
   }
   visit(ast.program); return result;
 }
-export function derive(docs, inventories) {
+export function derive(docs, inventories, reader = createSourceReader(root)) {
   const refs = sources(inventories);
   const allPrevious = new Set(inventories.flatMap(i=>i.entries.map(e=>e.id)));
   const typedefs = docs.filter(d => d.kind === 'typedef' && !d.undocumented && d.meta?.path);
@@ -182,17 +184,19 @@ export function derive(docs, inventories) {
   }
   for(const item of inline.values()) entries.push({...item,uses:[...item.uses].sort()});
   for(const item of inlineTypes.values()) entries.push({...item,uses:[...item.uses].sort()});
-  const calcGuide = readFileSync(at('documentation/en/guides/column-calculations.md'),'utf8');
-  if(!calcGuide.includes('{#custom}') || !calcGuide.includes('topCalcParams') || !calcGuide.includes('bottomCalcParams')) throw Error('Missing public calculation callback contract');
-  entries.push({id:'callback.calculation.aggregate',name:'custom column calculation',family:'Callbacks',category:'Calculation',kind:'inline-callback',source:'documentation/en/guides/column-calculations.md#custom',accessPaths:['topCalc','bottomCalc'],uses:['table.columns']});
-  entries.push({id:'callback.calculation.parameters',name:'dynamic calculation parameters',family:'Callbacks',category:'Calculation',kind:'inline-callback',source:'documentation/en/guides/column-calculations.md#configuration',accessPaths:['topCalcParams','bottomCalcParams'],uses:['table.columns']});
+  const calcSource = reader.ast('src/lib/table/column-calculation-runtime.js');
+  for(const name of ['prepareColumnCalculations','wrapCalculation','wrapCalculationParams']) if(!hasVariable(calcSource,name)) throw Error(`Missing calculation implementation ${name}`);
+  const context = {source:'src/lib/table/table-factory.js#AMBColumnOptions',canonicalStatus:'unformalized',technicalEvidence:'src/lib/table/column-calculation-runtime.js#prepareColumnCalculations'};
+  entries.push({id:'callback.calculation.aggregate',name:'custom column calculation',family:'Callbacks',category:'Calculation',kind:'inline-callback',...context,editorialEvidence:'documentation/en/guides/column-calculations.md#custom',accessPaths:['topCalc','bottomCalc'],uses:['table.columns']});
+  entries.push({id:'callback.calculation.parameters',name:'dynamic calculation parameters',family:'Callbacks',category:'Calculation',kind:'inline-callback',...context,editorialEvidence:'documentation/en/guides/column-calculations.md#configuration',accessPaths:['topCalcParams','bottomCalcParams'],uses:['table.columns']});
   const rowState = docs.find(d => d.kind === 'constant' && d.name === 'ROW_STATE' && !d.undocumented && rel(d) === 'src/lib/crud-helper.js');
   if(!rowState) throw Error('Missing public ROW_STATE enum');
   entries.push({id:'type.ROW_STATE',name:'ROW_STATE',family:'Public Types',category:'Exported runtime enum',kind:'enum-type',source:loc(rowState),uses:['export.ROW_STATE']});
   const crudDoc = docs.find(d=>d.name==='onCrud' && rel(d)==='src/lib/table/controller/crud-methods.js' && !d.undocumented);
   if(!crudDoc) throw Error('Missing CRUD event contract');
-  const crudNames = [...crudDoc.description.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)].map(m=>m[1]);
-  const emissions = extractEmissions();
+  // Curated public examples, not an exhaustive whitelist of dynamic names.
+  const crudNames = ['row-state-changed','row-saved','cell-error','cell-error-cleared','row-error','row-error-cleared'];
+  const emissions = extractEmissions(reader);
   for(const name of crudNames) {
     if(!emissions.has(name)) throw Error(`Missing CRUD event emitter ${name}`);
     entries.push({id:`event.crud.${name}`,name,family:'Events',category:'CRUD',kind:'event',source:loc(crudDoc),payloadSources:[...emissions.get(name)].sort(),callback:'callback.AMBGridEventCallback',uses:['controller.onCrud','controller.offCrud']});
@@ -209,18 +213,17 @@ export function derive(docs, inventories) {
   entries.push({id:'event.crud.dynamic',name:'dynamic CRUD event names',family:'Events',category:'CRUD',kind:'event-channel',source:loc(crudDoc),callback:'callback.AMBGridEventCallback',uses:['controller.onCrud','controller.offCrud']});
   entries.push({id:'event.engine.direct',name:'direct underlying engine events',family:'Events',category:'Advanced runtime',kind:'event-channel',source:'src/lib/table/table-factory.js#AMBTableController',uses:['controller.table']});
   const engineDoc = docs.find(d=>d.name==='on' && d.kind==='function' && d.meta?.path && rel(d)==='src/lib/table/controller/event-methods.js');
-  if(!engineDoc || !engineDoc.description.includes('tableDestroyed') || !crudDoc.description.includes('cellEdited')) throw Error('Missing documented engine event examples');
+  if(!engineDoc) throw Error('Missing engine event contract');
   for(const name of ['cellEdited','tableDestroyed']) entries.push({id:`event.engine.${name}`,name,family:'Events',category:'Engine forwarding',kind:'event-example',source:name==='cellEdited'?loc(crudDoc):loc(engineDoc),callback:'callback.AMBGridEventCallback',uses:['controller.on','controller.off']});
   entries.sort((a,b)=>a.id.localeCompare(b.id,'en'));
   for(const entry of entries) for(const use of entry.uses) if(!allPrevious.has(use) && !/^type\./.test(use)) throw Error(`Unknown prior reference ${use}`);
   return entries;
 }
-export function checkInventory(inventory, candidates, inventories) {
+export function checkInventory(inventory, candidates, inventories, published = new Set()) {
   if(inventory.status !== 'classified-events-callbacks-types' || !Array.isArray(inventory.entries)) throw Error('Invalid inventory');
   const expected = new Map(candidates.map(e=>[e.id,e])), seen = new Set();
   if(expected.size !== candidates.length) throw Error('Duplicate candidate');
   const prev = new Set(inventories.flatMap(i=>i.entries.map(e=>e.id)));
-  const published = new Set([...readFileSync(at('documentation/en/api/grid-controller.md'),'utf8').matchAll(/^### ([A-Za-z_$][\w$]*) \{#type-/gm)].map(m=>m[1]));
   for(const e of inventory.entries) {
     if(seen.has(e.id)) throw Error(`Duplicate identifier ${e.id}`); seen.add(e.id);
     const c=expected.get(e.id); if(!c) throw Error(`Unknown identifier ${e.id}`);
@@ -242,8 +245,8 @@ export function checkInventory(inventory, candidates, inventories) {
   return inventory.entries.filter(e=>e.classification==='UNRESOLVED');
 }
 function run() {
- const inventories=previous(), candidates=derive(extract(root),inventories), inventory=load('documentation/inventory/events-callbacks-types.json');
- const unresolved=checkInventory(inventory,candidates,inventories);
+ const inventories=previous(), docs=extract(root), candidates=derive(docs,inventories), inventory=load('documentation/inventory/events-callbacks-types.json');
+ const unresolved=checkInventory(inventory,candidates,inventories,publication(normalize(root,docs)).publishedTypes);
  const count=key=>Object.fromEntries([...new Set(inventory.entries.map(e=>e[key]))].sort().map(k=>[k,inventory.entries.filter(e=>e[key]===k).length]));
  console.log(JSON.stringify({total:inventory.entries.length,families:count('family'),classifications:count('classification'),categories:count('category'),unresolved},null,2));
 }

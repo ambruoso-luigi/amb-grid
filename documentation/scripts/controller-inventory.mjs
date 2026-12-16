@@ -3,7 +3,7 @@ import { relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { extract } from './extract.mjs';
 import { normalize } from './normalize.mjs';
-import { groups } from './catalog.mjs';
+import { publication } from './publication.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const canonicalSource = 'src/lib/table/table-factory.js#AMBTableController';
@@ -43,11 +43,10 @@ export function checkInventory(inventory, candidates, sample, warnings) {
   return inventory.entries.filter(entry => entry.classification === 'UNRESOLVED');
 }
 
-function run() {
-  const docs = extract(root);
+export function candidates(docs) {
   const declarations = docs.filter(doc => doc.kind === 'typedef' && doc.name === 'AMBTableController' && doc.meta?.filename === 'table-factory.js');
   if (declarations.length !== 1) throw new Error('Expected one AMBTableController declaration');
-  const candidates = declarations[0].properties.map(property => {
+  return declarations[0].properties.map(property => {
     const matches = docs.filter(doc => doc.kind === 'function' && doc.name === property.name && doc.meta?.path && /[\\/]table[\\/]controller$/.test(doc.meta.path));
     if (references.has(property.name)) {
       if (matches.length) throw new Error(`Unexpected method implementation: ${property.name}`);
@@ -57,10 +56,16 @@ function run() {
     const doc = matches[0];
     return { name: property.name, kind: 'method', implementation: `${relative(root, resolve(doc.meta.path, doc.meta.filename)).replaceAll('\\', '/')}#${property.name}` };
   });
-  const sample = new Set(groups.flatMap(group => group.methods));
-  const warnings = normalize(root, docs).warnings;
+}
+
+function run() {
+  const docs = extract(root);
+  const items = candidates(docs);
+  const model = normalize(root, docs);
+  const sample = publication(model).publishedMethods;
+  const warnings = model.warnings;
   const inventory = JSON.parse(readFileSync(resolve(root, 'documentation/inventory/controller.json'), 'utf8'));
-  const unresolved = checkInventory(inventory, candidates, sample, warnings);
+  const unresolved = checkInventory(inventory, items, sample, warnings);
   const summarize = key => Object.fromEntries([...new Set(inventory.entries.map(item => item[key]))].sort().map(value => [value, inventory.entries.filter(item => item[key] === value).length]));
   console.log(JSON.stringify({ total: inventory.entries.length, classifications: summarize('classification'), categories: summarize('category'), documentation: summarize('documentation'), unresolved: unresolved.map(({ name, reason }) => ({ name, reason })) }, null, 2));
 }

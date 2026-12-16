@@ -6,6 +6,8 @@ const require = createRequire(import.meta.url);
 const jsdocRequire = createRequire(require.resolve('jsdoc/package.json'));
 const { parse } = jsdocRequire('@babel/parser');
 const cache = new Map();
+// Clear between independent validation runs so edited sources are never reused.
+export function clearSourceCache() { cache.clear(); }
 
 function parsedFile(file) {
   if (!cache.has(file)) {

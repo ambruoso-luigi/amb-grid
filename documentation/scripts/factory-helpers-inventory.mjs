@@ -3,6 +3,7 @@ import { relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { extract } from './extract.mjs';
 import { sourceComment, readTags, parsePublicType } from './source.mjs';
+import { createSourceReader, hasMember, hasKey, hasPatternKeyInMethod } from './inventory-source.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const file = path => resolve(root, path);
@@ -23,7 +24,7 @@ const links = [
   {from:'detail.date.createConfig.option.options.messages', to:'detail.validators.date.option.options.messages', relation:'forwarded validator messages'}
 ];
 
-export function derive(docs, previous) {
+export function derive(docs, previous, reader = createSourceReader(root)) {
   const out = [], contracts = [];
   const known = new Set(previous.entries.map(e => e.id));
   const unique = (name, kind, filename) => {
@@ -92,7 +93,7 @@ export function derive(docs, previous) {
   }
   // getByKey is declared in the factory return contract; its parameter is not documented.
   const lookupDoc = unique('createLookup', 'function', 'lookup.js');
-  if(!readFileSync(file('src/lib/lookup.js'),'utf8').includes('getByKey(key)')) throw Error('Lookup getByKey runtime reference missing');
+  if(!hasKey(reader.ast('src/lib/lookup.js'),'ObjectMethod','getByKey')) throw Error('Lookup getByKey runtime reference missing');
   add(lookupParent, 'lookup', 'getByKey', 'method', sourceOf(lookupDoc));
   const multiParent = 'namespace.multifieldLookup';
   const definition = typeDoc('AMBMultifieldLookupDefinition');
@@ -111,26 +112,27 @@ export function derive(docs, previous) {
       }
     }
   }
-  const formatterSource = readFileSync(file('src/lib/formatters.js'), 'utf8');
-  if(!formatterSource.includes("locale = 'it-IT'") || !formatterSource.includes("currency = 'EUR'")) throw Error('Formatter option references changed');
+  const formatterSource = reader.ast('src/lib/formatters.js');
+  for(const name of ['decimal','percent','currency']) if(!hasPatternKeyInMethod(formatterSource,name,'locale')) throw Error(`Missing locale option in ${name}`);
+  if(!hasPatternKeyInMethod(formatterSource,'currency','currency') || !hasMember(formatterSource,'formatters','decimal') || !hasMember(formatterSource,'formatters','percent')) throw Error('Formatter option references changed');
   for(const name of ['decimal','integer','currency','percent','percentFromRatio']) {
     const doc = unique(`formatters.${name}`, 'function');
     add(`namespace.formatters.${name}`, 'formatters', 'options.locale', 'option', sourceOf(doc));
     if(name === 'currency') add('namespace.formatters.currency', 'formatters', 'options.currency', 'option', sourceOf(doc));
   }
-  const dialogSource = readFileSync(file('src/ui/lookup-dialog.js'), 'utf8');
+  const dialogSource = reader.ast('src/ui/lookup-dialog.js');
   const dialogDoc = unique('LookupDialog#open', 'function');
   for(const name of ['visible','formatter']) {
-    if(!dialogSource.includes(`column.${name}`)) throw Error(`Missing runtime column reference ${name}`);
+    if(!hasMember(dialogSource,'column',name)) throw Error(`Missing runtime column reference ${name}`);
     add('namespace.LookupDialog', 'UI', `open.options.columns[].${name}`, 'option', sourceOf(dialogDoc));
   }
-  const multiSource = readFileSync(file('src/lib/multifield-lookup.js'), 'utf8');
+  const multiSource = reader.ast('src/lib/multifield-lookup.js');
   const multiDoc = unique('createMultifieldLookup', 'function', 'multifield-lookup.js');
   for(const name of ['autoCompleteMinChars','autoCompleteOnTab']) {
-    if(!multiSource.includes(`masterField.${name}`)) throw Error(`Missing runtime master field reference ${name}`);
+    if(!hasMember(multiSource,'masterField',name)) throw Error(`Missing runtime master field reference ${name}`);
     add(multiParent, 'multifieldLookup', `options.masterField.${name}`, 'option', sourceOf(multiDoc));
   }
-  if(!multiSource.includes('source.lookupWidth || source.width')) throw Error('Missing multifield lookup width references');
+  if(!hasMember(multiSource,'source','lookupWidth') || !hasMember(multiSource,'source','width')) throw Error('Missing multifield lookup width references');
   for(const field of ['masterField', 'dependentFields[]']) for(const name of ['lookupWidth', 'width']) {
     add(multiParent, 'multifieldLookup', `options.${field}.${name}`, 'option', sourceOf(multiDoc));
   }
