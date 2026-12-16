@@ -24,6 +24,15 @@ const sidebar = (lang: 'it' | 'en') => [
       { text: lang === 'it' ? 'Definizioni e colonne dinamiche' : 'Column Definitions & Dynamic Columns', link: `/${lang}/guides/column-definitions` },
       { text: lang === 'it' ? 'Layout e visibilità delle colonne' : 'Column Layout & Visibility', link: `/${lang}/guides/column-layout` },
       { text: lang === 'it' ? 'Dimensionamento, stile e responsive' : 'Sizing, Styling & Responsive Layout', link: `/${lang}/guides/column-sizing-responsive` }
+    ] },
+    { text: lang === 'it' ? 'Modifica dei dati' : 'Editing', collapsed: false, items: [
+      { text: lang === 'it' ? "Configurazione e ciclo di vita dell'editing" : 'Editing Configuration & Lifecycle', link: `/${lang}/guides/editing-configuration-lifecycle` },
+      { text: lang === 'it' ? 'Editor integrati' : 'Built-in Editors', link: `/${lang}/guides/built-in-editors` },
+      { text: lang === 'it' ? 'Editor personalizzati' : 'Custom Editors', link: `/${lang}/guides/custom-editors` }
+    ] },
+    { text: lang === 'it' ? 'Validazione' : 'Validation', collapsed: false, items: [
+      { text: lang === 'it' ? 'Regole di validazione e validatori personalizzati' : 'Validation Rules & Custom Validators', link: `/${lang}/guides/validation-rules-custom-validators` },
+      { text: lang === 'it' ? 'Ciclo di validazione e gestione degli errori' : 'Validation Lifecycle & Error Management', link: `/${lang}/guides/validation-lifecycle-errors` }
     ] }
   ] },
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [{ text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` }] },
