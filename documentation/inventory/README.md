@@ -165,3 +165,58 @@ representative validator failures without integrating the full validator into CI
   inventing a documented parameter contract.
 
 These observations do not change runtime behavior or public contracts.
+
+## Events, callbacks and public types
+
+`events-callbacks-types.json` completes the family inventories. It refers to
+controller, configuration, namespace and factory entries by their existing
+identifiers; it does not duplicate their methods or option properties. A named
+AMB typedef or callable is counted once, with incoming `uses` and outgoing
+`references` recording shared and recursive relationships. Aliases retain their
+own public names and link to their underlying types. A structured or literal
+inline type and an inline or generic callback are counted per documented source
+slot, without copying their signatures or members. Shared custom calculation
+and dynamic-parameter callbacks each have one entry covering both column
+positions. External types are identified by name, not expanded. Runtime class
+and enum entries refer back to their package exports. `documentation` describes
+the existing generated controller sample only.
+
+Event entries distinguish six documented CRUD notifications, eight image
+viewer notifications, and the open-ended engine and CRUD channels. The engine
+examples `cellEdited` and `tableDestroyed` are documented examples rather than
+an exhaustive engine-event list. Image viewer entries link to the discriminated
+payload types and callback; CRUD entries point to the documented channel and
+the emitting source because there is no named event payload typedef. The
+controller subscriptions, removals and returned unsubscribe functions are
+referenced rather than inventoried again. Direct underlying-engine event access
+is ADVANCED and has different lifecycle ownership. Toolbar hooks and other
+configuration callbacks are catalogued as callbacks, not asserted to be named
+events. Internal emissions and internal listeners do not become public events
+merely because they occur at runtime.
+
+Named callables include controller method contract typedefs and callbacks used
+by options, validation, editors, parsers, lookup, UI and image viewer. A named
+callable is counted once even when reused; its uses point to existing inventory
+entries or other named types. Generic `Function` contracts remain generic and
+no signature has been inferred from their implementation. Calculation callback
+entries refer to the existing public guide because the open column option type
+does not enumerate those engine-compatible properties. Open-ended object and
+engine option signatures do not imply an inventory of every external type.
+
+Run `node documentation/scripts/events-callbacks-types-inventory.mjs` for the
+focused check. It derives roots from the three previous inventories, follows
+named references with a visited set, extracts documented event names and
+checks CRUD emit literals, and checks identifiers, classifications, source and
+cross-inventory relationships, payload and callback references, documentation
+status and recursive type links. Inline slots are derived from annotations;
+unsupported JSDoc-only type syntax remains at its canonical source rather than
+being assigned an invented inline structure. The check is not integrated into
+CI here. The public declaration entry and referenced declaration modules were
+also inspected without rebuilding them.
+
+No new unresolved public-status decision is recorded in this inventory. Generic
+callback shapes, dynamic engine event names and unnamed CRUD payloads are
+limitations of the declared contract rather than inferred types. The eight
+UNRESOLVED factory entries, numeric formatter option typing, undocumented
+`getByKey` parameter, controller warnings and missing typedef descriptions
+remain recorded in the preceding sections and were not altered.

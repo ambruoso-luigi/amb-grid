@@ -110,3 +110,19 @@ test('factory inventory detects omissions, duplicates and invalid classification
   assert.throws(() => validate([entry], { links: [{ from: 'missing', to: parent }] }), /shared configuration links/);
   assert.throws(() => validate([entry], { contracts: [] }), /factory contract reference/);
 });
+
+test('event and type inventory checks coverage, classifications and recursive references', async () => {
+  const { checkInventory: check } = await import('./events-callbacks-types-inventory.mjs');
+  const candidate = { id: 'type.Fixture', name: 'Fixture', family: 'Public Types', category: 'Named AMB type', kind: 'typedef', source: 'src/example.js#Fixture', uses: ['export.CrudHelper'], references: ['Fixture'] };
+  const entry = { ...candidate, classification: 'PUBLIC', documentation: 'not-published' };
+  const previous = [{ entries: [{ id: 'export.CrudHelper' }] }];
+  const validate = entries => check({ status: 'classified-events-callbacks-types', entries }, [candidate], previous);
+  assert.deepEqual(validate([entry]), []);
+  assert.throws(() => validate([]), /Missing identifier/);
+  assert.throws(() => validate([entry, entry]), /Duplicate/);
+  assert.throws(() => validate([{ ...entry, classification: 'INVALID' }]), /Invalid classification/);
+  assert.throws(() => validate([{ ...entry, classification: 'UNRESOLVED' }]), /Missing reason/);
+  assert.throws(() => validate([{ ...entry, source: 'missing.js#Fixture' }]), /reference/);
+  assert.throws(() => validate([{ ...entry, references: ['Missing'] }]), /reference/);
+  assert.throws(() => check({ status: 'classified-events-callbacks-types', entries: [entry] }, [candidate], [{ entries: [] }]), /previous relationship/);
+});
