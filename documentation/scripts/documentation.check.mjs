@@ -8,6 +8,7 @@ import { resolveContract } from './normalize.mjs';
 import { description, formatType } from './render.mjs';
 import { checkPages } from './check.mjs';
 import { descriptions, fingerprint, translate } from './translate.mjs';
+import { checkInventory } from './controller-inventory.mjs';
 
 test('associates named nested and optional annotations independently of order', () => {
   const tags = readTags(`* @param {{x: {y: string}, z: number}|null} [options] - config\n * @param {string[]} [options.values=[]] - values\n * @param {*} mappings[].tempId - id`);
@@ -61,4 +62,19 @@ test('requires current, unique translations and preserves technical identifiers'
   assert.throws(() => translate(model(), [{ ...good, text: 'Legge `grid.write()` e table.element.' }]), /identifiers/);
   assert.throws(() => translate(model(), [{ ...good, text: 'Legge `grid.read()`.' }]), /identifiers/);
   assert.equal(translate(model(), [], { pending: true }).pending, 1);
+});
+
+test('controller inventory detects missing, duplicate and invalid classifications', () => {
+  const candidate = { name: 'example', kind: 'method', implementation: 'src/lib/table/controller/example-methods.js#example' };
+  const entry = { id: 'controller.example', name: 'example', family: 'Grid Controller', category: 'Lifecycle', kind: 'method', classification: 'PUBLIC', source: 'src/lib/table/table-factory.js#AMBTableController', implementation: candidate.implementation, documentation: 'not-published' };
+  const check = entries => checkInventory({ status: 'classified-controller', entries }, [candidate], new Set(), []);
+  assert.deepEqual(check([entry]), []);
+  assert.throws(() => check([]), /Unclassified/);
+  assert.throws(() => check([entry, entry]), /Duplicate/);
+  assert.throws(() => check([{ ...entry, id: 'controller.unknown' }]), /Unknown/);
+  assert.throws(() => check([{ ...entry, category: 'Invented' }]), /Invalid category/);
+  assert.throws(() => check([{ ...entry, classification: 'OTHER' }]), /Invalid classification/);
+  assert.throws(() => check([{ ...entry, classification: 'UNRESOLVED' }]), /Missing classification reason/);
+  assert.throws(() => check([{ ...entry, classification: 'INTERNAL', reason: 'Excluded' }]), /cannot be silently excluded/);
+  assert.throws(() => check([{ ...entry, implementation: 'missing.js#example' }]), /Incorrect source/);
 });
