@@ -78,3 +78,17 @@ test('controller inventory detects missing, duplicate and invalid classification
   assert.throws(() => check([{ ...entry, classification: 'INTERNAL', reason: 'Excluded' }]), /cannot be silently excluded/);
   assert.throws(() => check([{ ...entry, implementation: 'missing.js#example' }]), /Incorrect source/);
 });
+
+test('configuration inventory rejects missing, duplicate, invalid and stale references', async () => {
+  const { checkInventory: check } = await import('./configuration-inventory.mjs');
+  const candidate = { id: 'table.example', name: 'example', family: 'Table Options', category: 'example', kind: 'option', source: 'src/example.js#Options' };
+  const entry = { ...candidate, classification: 'PUBLIC', documentation: 'not-published' };
+  const validate = entries => check({ status: 'classified-configuration', entries }, [candidate]);
+  assert.deepEqual(validate([entry]), []);
+  assert.throws(() => validate([]), /Missing identifier/);
+  assert.throws(() => validate([entry, entry]), /Duplicate/);
+  assert.throws(() => validate([{ ...entry, id: 'table.unknown' }]), /Unknown/);
+  assert.throws(() => validate([{ ...entry, classification: 'INVALID' }]), /Invalid classification/);
+  assert.throws(() => validate([{ ...entry, classification: 'UNRESOLVED' }]), /Missing reason/);
+  assert.throws(() => validate([{ ...entry, source: 'missing.js#Options' }]), /reference/);
+ });

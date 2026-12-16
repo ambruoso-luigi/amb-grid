@@ -1,0 +1,1845 @@
+{
+  "status": "classified-configuration",
+  "entries": [
+    {
+      "id": "namespace.validators",
+      "name": "validators",
+      "family": "AMB Namespace",
+      "category": "Factory groups and date",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters",
+      "name": "formatters",
+      "family": "AMB Namespace",
+      "category": "Factory groups and date",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors",
+      "name": "editors",
+      "family": "AMB Namespace",
+      "category": "Factory groups and date",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers",
+      "name": "parsers",
+      "family": "AMB Namespace",
+      "category": "Factory groups and date",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.date",
+      "name": "date",
+      "family": "AMB Namespace",
+      "category": "Factory groups and date",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.lookup",
+      "name": "lookup",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.multifieldLookup",
+      "name": "multifieldLookup",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.LookupDialog",
+      "name": "LookupDialog",
+      "family": "AMB Namespace",
+      "category": "UI classes",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.FeedbackRegion",
+      "name": "FeedbackRegion",
+      "family": "AMB Namespace",
+      "category": "UI classes",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.ConfirmDialog",
+      "name": "ConfirmDialog",
+      "family": "AMB Namespace",
+      "category": "UI classes",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.SearchFiltersDialog",
+      "name": "SearchFiltersDialog",
+      "family": "AMB Namespace",
+      "category": "UI classes",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.table",
+      "name": "table",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.text",
+      "name": "editors.text",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.integer",
+      "name": "editors.integer",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.decimal",
+      "name": "editors.decimal",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.date",
+      "name": "editors.date",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.checkbox",
+      "name": "editors.checkbox",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.select",
+      "name": "editors.select",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.autocomplete",
+      "name": "editors.autocomplete",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.lookup",
+      "name": "editors.lookup",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.editors.largeText",
+      "name": "editors.largeText",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/editors/index.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.image",
+      "name": "formatters.image",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.text",
+      "name": "formatters.text",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.uppercase",
+      "name": "formatters.uppercase",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.lowercase",
+      "name": "formatters.lowercase",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.decimal",
+      "name": "formatters.decimal",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.integer",
+      "name": "formatters.integer",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.currency",
+      "name": "formatters.currency",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.date",
+      "name": "formatters.date",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.percent",
+      "name": "formatters.percent",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.percentFromRatio",
+      "name": "formatters.percentFromRatio",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.calculation",
+      "name": "formatters.calculation",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.emptyPlaceholder",
+      "name": "formatters.emptyPlaceholder",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.checkbox",
+      "name": "formatters.checkbox",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.formatters.largeTextPreview",
+      "name": "formatters.largeTextPreview",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.required",
+      "name": "validators.required",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.pattern",
+      "name": "validators.pattern",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.email",
+      "name": "validators.email",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.iban",
+      "name": "validators.iban",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.italianIban",
+      "name": "validators.italianIban",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.codiceFiscale",
+      "name": "validators.codiceFiscale",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.number",
+      "name": "validators.number",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.integer",
+      "name": "validators.integer",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.decimal",
+      "name": "validators.decimal",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.date",
+      "name": "validators.date",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.range",
+      "name": "validators.range",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.min",
+      "name": "validators.min",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.max",
+      "name": "validators.max",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.minLength",
+      "name": "validators.minLength",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.maxLength",
+      "name": "validators.maxLength",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.unique",
+      "name": "validators.unique",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.allowedValues",
+      "name": "validators.allowedValues",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.custom",
+      "name": "validators.custom",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.anyOf",
+      "name": "validators.anyOf",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.validators.allOf",
+      "name": "validators.allOf",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.date",
+      "name": "parsers.date",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.decimalToPayload",
+      "name": "parsers.decimalToPayload",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.integerToPayload",
+      "name": "parsers.integerToPayload",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.dateToPayload",
+      "name": "parsers.dateToPayload",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.dateTimeToPayload",
+      "name": "parsers.dateTimeToPayload",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.timeToPayload",
+      "name": "parsers.timeToPayload",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.booleanToPayload",
+      "name": "parsers.booleanToPayload",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.custom",
+      "name": "parsers.custom",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.parsers.emptyToNull",
+      "name": "parsers.emptyToNull",
+      "family": "AMB Namespace",
+      "category": "Factories",
+      "kind": "member",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "namespace.date.createConfig",
+      "name": "date.createConfig",
+      "family": "AMB Namespace",
+      "category": "Date",
+      "kind": "member",
+      "source": "src/lib/date.js#date",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.AMB",
+      "name": "AMB",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/amb.js#AMB",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.ROW_STATE",
+      "name": "ROW_STATE",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/crud-helper.js#ROW_STATE",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.CrudHelper",
+      "name": "CrudHelper",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/crud-helper.js#CrudHelper",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.validators",
+      "name": "validators",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/validators.js#validators",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.formatters",
+      "name": "formatters",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/formatters.js#formatters",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.editors",
+      "name": "editors",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/editors.js#editors",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.parsers",
+      "name": "parsers",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/parsers.js#parsers",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.date",
+      "name": "date",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/date.js#date",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.createLookup",
+      "name": "createLookup",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/lookup.js#createLookup",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.createMultifieldLookup",
+      "name": "createMultifieldLookup",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/multifield-lookup.js#createMultifieldLookup",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.multifieldLookup",
+      "name": "multifieldLookup",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/lib/multifield-lookup.js#multifieldLookup",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.ConfirmDialog",
+      "name": "ConfirmDialog",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/ui/confirm-dialog.js#ConfirmDialog",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.LookupDialog",
+      "name": "LookupDialog",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/ui/lookup-dialog.js#LookupDialog",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.SearchFiltersDialog",
+      "name": "SearchFiltersDialog",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "export.FeedbackRegion",
+      "name": "FeedbackRegion",
+      "family": "Package Exports",
+      "category": "Package entry",
+      "kind": "export",
+      "source": "src/ui/feedback-region.js#FeedbackRegion",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.selector",
+      "name": "selector",
+      "family": "Table Options",
+      "category": "selector",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.data",
+      "name": "data",
+      "family": "Table Options",
+      "category": "data",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.columns",
+      "name": "columns",
+      "family": "Table Options",
+      "category": "Columns",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.pagination",
+      "name": "pagination",
+      "family": "Table Options",
+      "category": "pagination",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.pagination.enabled",
+      "name": "pagination.enabled",
+      "family": "Table Options",
+      "category": "pagination",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBPaginationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.pagination.mode",
+      "name": "pagination.mode",
+      "family": "Table Options",
+      "category": "pagination",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBPaginationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.pagination.pageSize",
+      "name": "pagination.pageSize",
+      "family": "Table Options",
+      "category": "pagination",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBPaginationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.pagination.pageSizeSelector",
+      "name": "pagination.pageSizeSelector",
+      "family": "Table Options",
+      "category": "pagination",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBPaginationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation",
+      "name": "keyboardNavigation",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.enabled",
+      "name": "keyboardNavigation.enabled",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings",
+      "name": "keyboardNavigation.bindings",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.up",
+      "name": "keyboardNavigation.bindings.up",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.down",
+      "name": "keyboardNavigation.bindings.down",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.left",
+      "name": "keyboardNavigation.bindings.left",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.right",
+      "name": "keyboardNavigation.bindings.right",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.edit",
+      "name": "keyboardNavigation.bindings.edit",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.commit",
+      "name": "keyboardNavigation.bindings.commit",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.cancel",
+      "name": "keyboardNavigation.bindings.cancel",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.auxiliary",
+      "name": "keyboardNavigation.bindings.auxiliary",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.next",
+      "name": "keyboardNavigation.bindings.next",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.bindings.previous",
+      "name": "keyboardNavigation.bindings.previous",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationBindings",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.shouldHandle",
+      "name": "keyboardNavigation.shouldHandle",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.keyboardNavigation.resolveNavigation",
+      "name": "keyboardNavigation.resolveNavigation",
+      "family": "Table Options",
+      "category": "keyboardNavigation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBKeyboardNavigationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.cellEditing",
+      "name": "cellEditing",
+      "family": "Table Options",
+      "category": "Editing",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn",
+      "name": "rowActionColumn",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.enabled",
+      "name": "rowActionColumn.enabled",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.width",
+      "name": "rowActionColumn.width",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.actions",
+      "name": "rowActionColumn.actions",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.actions.delete",
+      "name": "rowActionColumn.actions.delete",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnActions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.actions.rollback",
+      "name": "rowActionColumn.actions.rollback",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnActions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.actions.removeNew",
+      "name": "rowActionColumn.actions.removeNew",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnActions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.icons",
+      "name": "rowActionColumn.icons",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.icons.delete",
+      "name": "rowActionColumn.icons.delete",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnIcons",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.icons.rollback",
+      "name": "rowActionColumn.icons.rollback",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnIcons",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.icons.removeNew",
+      "name": "rowActionColumn.icons.removeNew",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnIcons",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.labels",
+      "name": "rowActionColumn.labels",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.labels.delete",
+      "name": "rowActionColumn.labels.delete",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnLabels",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.labels.rollback",
+      "name": "rowActionColumn.labels.rollback",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnLabels",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.labels.removeNew",
+      "name": "rowActionColumn.labels.removeNew",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnLabels",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.confirmDeleteMessage",
+      "name": "rowActionColumn.confirmDeleteMessage",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.confirmRollbackMessage",
+      "name": "rowActionColumn.confirmRollbackMessage",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.confirmRemoveNewMessage",
+      "name": "rowActionColumn.confirmRemoveNewMessage",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.rowActionColumn.confirmProvider",
+      "name": "rowActionColumn.confirmProvider",
+      "family": "Table Options",
+      "category": "rowActionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBRowActionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.selectionColumn",
+      "name": "selectionColumn",
+      "family": "Table Options",
+      "category": "selectionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.selectionColumn.enabled",
+      "name": "selectionColumn.enabled",
+      "family": "Table Options",
+      "category": "selectionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSelectionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.selectionColumn.mode",
+      "name": "selectionColumn.mode",
+      "family": "Table Options",
+      "category": "selectionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSelectionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.selectionColumn.width",
+      "name": "selectionColumn.width",
+      "family": "Table Options",
+      "category": "selectionColumn",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSelectionColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.search",
+      "name": "search",
+      "family": "Table Options",
+      "category": "search",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.search.enabled",
+      "name": "search.enabled",
+      "family": "Table Options",
+      "category": "search",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSearchOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.search.placeholder",
+      "name": "search.placeholder",
+      "family": "Table Options",
+      "category": "search",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSearchOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.search.caseSensitive",
+      "name": "search.caseSensitive",
+      "family": "Table Options",
+      "category": "search",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSearchOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.search.wholeWord",
+      "name": "search.wholeWord",
+      "family": "Table Options",
+      "category": "search",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSearchOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.search.filters",
+      "name": "search.filters",
+      "family": "Table Options",
+      "category": "search",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSearchOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.search.filters.enabled",
+      "name": "search.filters.enabled",
+      "family": "Table Options",
+      "category": "search",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBSearchFilterOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.floatingMessages",
+      "name": "floatingMessages",
+      "family": "Table Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.floatingMessages.enabled",
+      "name": "floatingMessages.enabled",
+      "family": "Table Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.floatingMessages.lookupDescriptions",
+      "name": "floatingMessages.lookupDescriptions",
+      "family": "Table Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.floatingMessages.validationErrors",
+      "name": "floatingMessages.validationErrors",
+      "family": "Table Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.floatingMessages.largeTextPreviews",
+      "name": "floatingMessages.largeTextPreviews",
+      "family": "Table Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.floatingMessages.searchFilterStatus",
+      "name": "floatingMessages.searchFilterStatus",
+      "family": "Table Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar",
+      "name": "toolbar",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar.enabled",
+      "name": "toolbar.enabled",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBToolbarOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar.buttons",
+      "name": "toolbar.buttons",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBToolbarOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar.onAdd",
+      "name": "toolbar.onAdd",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBToolbarOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar.onSave",
+      "name": "toolbar.onSave",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBToolbarOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar.onReload",
+      "name": "toolbar.onReload",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBToolbarOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar.onValidate",
+      "name": "toolbar.onValidate",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBToolbarOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.toolbar.onPayload",
+      "name": "toolbar.onPayload",
+      "family": "Table Options",
+      "category": "toolbar",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBToolbarOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.messages",
+      "name": "messages",
+      "family": "Table Options",
+      "category": "messages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.messages.required",
+      "name": "messages.required",
+      "family": "Table Options",
+      "category": "messages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableMessages",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.errorStyle",
+      "name": "errorStyle",
+      "family": "Table Options",
+      "category": "errorStyle",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.errorStyle.highlightRowOnCellError",
+      "name": "errorStyle.highlightRowOnCellError",
+      "family": "Table Options",
+      "category": "errorStyle",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBErrorStyleOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.layout",
+      "name": "layout",
+      "family": "Table Options",
+      "category": "layout",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.height",
+      "name": "height",
+      "family": "Table Options",
+      "category": "height",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.history",
+      "name": "history",
+      "family": "Table Options",
+      "category": "history",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.groupBy",
+      "name": "groupBy",
+      "family": "Table Options",
+      "category": "groupBy",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.responsiveLayout",
+      "name": "responsiveLayout",
+      "family": "Table Options",
+      "category": "responsiveLayout",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.movableColumns",
+      "name": "movableColumns",
+      "family": "Table Options",
+      "category": "movableColumns",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.paginationMode",
+      "name": "paginationMode",
+      "family": "Table Options",
+      "category": "paginationMode",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.paginationSize",
+      "name": "paginationSize",
+      "family": "Table Options",
+      "category": "paginationSize",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "table.paginationSizeSelector",
+      "name": "paginationSizeSelector",
+      "family": "Table Options",
+      "category": "paginationSizeSelector",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBTableOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.field",
+      "name": "field",
+      "family": "Column Options",
+      "category": "field",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.validation",
+      "name": "validation",
+      "family": "Column Options",
+      "category": "validation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.validation.custom",
+      "name": "validation.custom",
+      "family": "Column Options",
+      "category": "validation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnValidationOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.validation.custom.message",
+      "name": "validation.custom.message",
+      "family": "Column Options",
+      "category": "validation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.validation.custom.validate",
+      "name": "validation.custom.validate",
+      "family": "Column Options",
+      "category": "validation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.validation.custom.scope",
+      "name": "validation.custom.scope",
+      "family": "Column Options",
+      "category": "validation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.validation.custom.dependsOn",
+      "name": "validation.custom.dependsOn",
+      "family": "Column Options",
+      "category": "validation",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages",
+      "name": "floatingMessages",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.validationErrors",
+      "name": "floatingMessages.validationErrors",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.validationErrors.enabled",
+      "name": "floatingMessages.validationErrors.enabled",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.validationErrors.title",
+      "name": "floatingMessages.validationErrors.title",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.validationErrors.className",
+      "name": "floatingMessages.validationErrors.className",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.lookupDescriptions",
+      "name": "floatingMessages.lookupDescriptions",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.lookupDescriptions.enabled",
+      "name": "floatingMessages.lookupDescriptions.enabled",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.lookupDescriptions.title",
+      "name": "floatingMessages.lookupDescriptions.title",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.lookupDescriptions.className",
+      "name": "floatingMessages.lookupDescriptions.className",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.largeTextPreviews",
+      "name": "floatingMessages.largeTextPreviews",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessagesOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.largeTextPreviews.enabled",
+      "name": "floatingMessages.largeTextPreviews.enabled",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.largeTextPreviews.title",
+      "name": "floatingMessages.largeTextPreviews.title",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.largeTextPreviews.className",
+      "name": "floatingMessages.largeTextPreviews.className",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.floatingMessages.largeTextPreviews.maxLength",
+      "name": "floatingMessages.largeTextPreviews.maxLength",
+      "family": "Column Options",
+      "category": "floatingMessages",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.columns",
+      "name": "columns",
+      "family": "Column Options",
+      "category": "columns",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "editing.mouseTrigger",
+      "name": "mouseTrigger",
+      "family": "Editing Options",
+      "category": "mouseTrigger",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBCellEditingOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    }
+  ]
+}

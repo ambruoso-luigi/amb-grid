@@ -62,3 +62,49 @@ callback/message-type differences. Seven related typedefs in the current API
 sample lack descriptions; they are types, not controller properties, and are
 not counted as inventory entries. Their existing generator warnings are not
 suppressed or changed here.
+
+## Namespace and configuration inventory
+
+`configuration.json` covers the AMB namespace and its factory-group members,
+the package's JavaScript exports, and the explicitly named table, column and
+cell-editing options. Identifiers use `namespace.`, `export.`, `table.`,
+`column.` and `editing.` prefixes. Namespace members and package exports are
+separate public access paths, not separate implementations. The namespace
+factory entries identify the exposed factories only; their own options and
+other callback, helper and type inventories are deferred.
+
+Options are grouped by their root responsibility. Nested properties use their
+actual option path and point to the typedef declaring that property. The
+shared column floating-message typedef occurs under both channel paths;
+recursive `column.columns` is recorded once and does not expand indefinitely.
+`table.columns` and `table.cellEditing` identify the entry points to the
+separate column and editing families. Open index signatures in table and
+column options permit additional engine options but do not enumerate a finite
+set of named AMB options. They are not represented as invented entries.
+
+All entries are PUBLIC: the source declares them as public and does not mark
+these access paths deprecated. This is a documentation classification, not a
+new guarantee. `not-published` means absent from the current generated
+controller API sample, not absent from every guide or source. The direct
+`multifieldLookup` export aliases `createMultifieldLookup`; namespace `lookup`,
+`multifieldLookup` and `table` expose their corresponding factories. Object
+pagination options normalize to `paginationMode`, `paginationSize` and
+`paginationSizeSelector`, with the documented object form taking precedence;
+they are distinct accepted paths, not duplicated properties. Column validation
+and floating-message options refer to shared typedefs rather than copies of
+their signatures.
+
+Run `node documentation/scripts/configuration-inventory.mjs`. It compares
+namespace object members with its JSDoc declaration, checks factory-group
+objects, follows package entry exports and checks their referenced exports,
+and walks the explicitly declared option typedefs. It rejects missing,
+duplicate or unknown identifiers, incorrect references, invalid categories or
+classifications, missing reasons for non-PUBLIC decisions and stale document
+status. The declaration output from `tsconfig.types.json` mirrors these entry
+exports and option typedefs; the JSDoc source is the maintained authority.
+The checks do not claim to enumerate arbitrary pass-through engine options.
+
+No new source-contract discrepancy was established in this scope. The
+pagination precedence and open index signatures are intentional documented
+behavior. Existing controller warnings remain recorded above and were not
+re-audited here.
