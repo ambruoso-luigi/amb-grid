@@ -92,3 +92,21 @@ test('configuration inventory rejects missing, duplicate, invalid and stale refe
   assert.throws(() => validate([{ ...entry, classification: 'UNRESOLVED' }]), /Missing reason/);
   assert.throws(() => validate([{ ...entry, source: 'missing.js#Options' }]), /reference/);
  });
+
+test('factory inventory detects omissions, duplicates and invalid classifications or references', async () => {
+  const { checkInventory: check } = await import('./factory-helpers-inventory.mjs');
+  const parent = 'namespace.editors.text';
+  const candidate = { id: 'detail.editors.text.option.options.trim', name: 'options.trim', family: 'editors', category: 'editors.text', kind: 'option', parent, source: 'src/example.js#editors.text' };
+  const entry = { ...candidate, classification: 'PUBLIC', documentation: 'not-published' };
+  const expected = { contracts: [{ parent, source: candidate.source }], entries: [candidate] };
+  const previous = { entries: [{ id: parent }] };
+  const validate = (entries, changes = {}) => check({ status: 'classified-factory-helpers', contracts: expected.contracts, links: [], entries, ...changes }, expected, previous, []);
+  assert.deepEqual(validate([entry]), []);
+  assert.throws(() => validate([]), /Missing identifier/);
+  assert.throws(() => validate([entry, entry]), /Duplicate/);
+  assert.throws(() => validate([{ ...entry, classification: 'INVALID' }]), /Invalid classification/);
+  assert.throws(() => validate([{ ...entry, classification: 'UNRESOLVED' }]), /Missing reason/);
+  assert.throws(() => validate([{ ...entry, source: 'missing.js#text' }]), /reference/);
+  assert.throws(() => validate([entry], { links: [{ from: 'missing', to: parent }] }), /shared configuration links/);
+  assert.throws(() => validate([entry], { contracts: [] }), /factory contract reference/);
+});

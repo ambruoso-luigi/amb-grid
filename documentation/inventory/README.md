@@ -108,3 +108,60 @@ No new source-contract discrepancy was established in this scope. The
 pagination precedence and open index signatures are intentional documented
 behavior. Existing controller warnings remain recorded above and were not
 re-audited here.
+
+## Factory and helper inventory
+
+`factory-helpers.json` extends, without repeating, the namespace entries in
+`configuration.json`. Its `contracts` associate each factory or UI constructor
+with its canonical callable declaration, including callables with no parameters.
+Detailed `detail.<namespace member>.<kind>.<path>` entries cover named
+parameters and options, nested option fields, documented UI methods, and the
+public methods of lookup and multifield lookup results. Each has a `parent`
+pointing to the previous inventory. The `links` identify forwarded or shared
+configuration; aliases and the namespace factory entries are not counted again.
+The helper method types are followed only to inventory their own parameters and
+configuration, not to catalogue callback contracts generally. Arbitrary
+pass-through keys, generated return data, runtime object state, implementation
+methods and externally defined Intl options are not enumerated.
+
+The named JSDoc properties are expanded by their declaring typedef, including
+array element paths, and an inline clear-patch options literal. Open index
+signatures remain open. `dialogOptions` refers to `LookupDialog`, multifield
+`editorOptions` to the lookup editor, and date messages to the validator;
+these references avoid copying whole shared configurations. Formatter locale
+and currency fields are public options identified by the JSDoc prose and
+runtime, while additional Intl keys are delegated to that external contract.
+`LookupDialog.open`'s `initialRenderLimit` is LEGACY because its source says
+so. `not-published` refers only to the generated controller API sample.
+
+Run `node documentation/scripts/factory-helpers-inventory.mjs`. It derives
+factory parameters from the namespace inventory and JSDoc, walks named option
+typedefs, checks documented public UI methods, lookup helpers and selected
+runtime observations, then checks identifier uniqueness and completeness,
+classifications, previous-inventory and source references, shared links and
+known unresolved decisions. It does not introspect arbitrary runtime keys or
+revisit controller/configuration counts. TypeScript declarations emitted by
+`tsconfig.types.json` were inspected alongside the source; they are generated
+from it and are not duplicated in this inventory. `npm run docs:test` tests
+representative validator failures without integrating the full validator into CI.
+
+### Observed contract gaps
+
+- `LookupDialog.open` reads `columns[].visible` and `columns[].formatter`, but
+  neither is named in its public JSDoc or emitted TypeScript column type; both
+  are UNRESOLVED pending a public-contract decision.
+- Multifield lookup reads `masterField.autoCompleteMinChars` and
+  `masterField.autoCompleteOnTab`, but the named properties of
+  `AMBMultifieldMasterField` omit both. Its index signature allows arbitrary
+  unknown keys, so their public status is UNRESOLVED. Runtime also reads
+  `lookupWidth` and `width` on master and dependent fields for lookup column
+  widths; these four unnamed fields have the same unresolved status.
+- Numeric formatter JSDoc describes locale and currency options and runtime
+  consumes them, while emitted TypeScript uses a generic `object` for the
+  options. Other Intl properties remain an external pass-through contract.
+- Lookup's returned `getByKey` is named in the JSDoc return contract, but its
+  key parameter is not documented and the declared return property is only
+  `Function`; the runtime method accepts a key. The helper is included without
+  inventing a documented parameter contract.
+
+These observations do not change runtime behavior or public contracts.
