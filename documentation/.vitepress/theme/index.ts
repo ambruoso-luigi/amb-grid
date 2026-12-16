@@ -76,7 +76,7 @@ const Layout = defineComponent({
     return () => h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { ref: navbar, class: 'amb-docs-navbar' }),
       'sidebar-nav-before': () => h('div', { ref: sidebarSearch, class: 'amb-docs-sidebar-search' }),
-      'doc-bottom': () => h('div', { ref: footer, class: 'amb-docs-footer' })
+      'layout-bottom': () => h('div', { ref: footer, class: 'amb-docs-footer' })
     });
   }
 });

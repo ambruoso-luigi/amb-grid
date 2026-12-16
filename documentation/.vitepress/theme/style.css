@@ -46,12 +46,16 @@
   .VPNavBarSearch .DocSearch-Button:hover { border-color: #1d5f99; background: #fff; }
   .VPSidebar.VPSidebar { padding-top: 20px; }
   .VPSidebar .curtain { display: none; }
+  .Layout:has(> .VPContent.has-sidebar) > .amb-docs-footer { padding-left: var(--vp-sidebar-width); }
   .VPLocalNav { top: var(--vp-layout-top-height); }
   .VPDoc { padding: 0; }
   .VPDoc > .container { padding: 40px 32px 0; }
   .VPDoc > .container > .content { padding: 0 0 48px; min-width: 0; }
   .VPDoc .aside { max-width: 240px; padding-left: 24px; }
   .VPDoc .aside-container { width: 216px; padding-top: calc(var(--vp-layout-top-height) + 40px); }
+}
+@media (min-width: 1440px) {
+  .Layout:has(> .VPContent.has-sidebar) > .amb-docs-footer { padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)); }
 }
 @media (max-width: 959px) { :root { --vp-layout-top-height: 64px; } }
 @media (max-width: 639px) { .vp-doc h1 { font-size: 32px; } }
