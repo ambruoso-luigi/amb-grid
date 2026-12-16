@@ -25,7 +25,15 @@
 .vp-doc div[class*='language-'] > span.lang, .vp-doc div[class*='language-'] .line-numbers-wrapper { color: #a8b5c7; }
 .vp-doc div[class*='language-'] ::selection { color: #fff; background: #1d5f99; }
 .vp-doc table { display: block; overflow-x: auto; }
-.amb-docs-footer { position: relative; z-index: 30; }
+.VPDoc { padding: 0; }
+.VPDoc > .container { padding: 32px 24px 96px; }
+.amb-docs-footer { container-type: inline-size; }
+.amb-docs-footer .demo-footer { margin-top: 0; }
+.amb-docs-footer .demo-footer__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.amb-docs-footer .demo-footer__brand { grid-column: auto; }
+@media (min-width: 768px) {
+  .VPDoc > .container { padding: 48px 32px 128px; }
+}
 .VPDocOutlineItem .outline-link { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; padding: 6px 0; overflow-wrap: anywhere; }
 @media (min-width: 960px) {
   :root { --vp-nav-height: 0px; }
@@ -39,7 +47,8 @@
   .VPSidebar.VPSidebar { padding-top: 20px; }
   .VPSidebar .curtain { display: none; }
   .VPLocalNav { top: var(--vp-layout-top-height); }
-  .VPDoc { padding: 40px 32px 0; }
+  .VPDoc { padding: 0; }
+  .VPDoc > .container { padding: 40px 32px 0; }
   .VPDoc > .container > .content { padding: 0 0 48px; min-width: 0; }
   .VPDoc .aside { max-width: 240px; padding-left: 24px; }
   .VPDoc .aside-container { width: 216px; padding-top: calc(var(--vp-layout-top-height) + 40px); }

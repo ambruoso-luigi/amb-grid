@@ -16,14 +16,14 @@ const Layout = defineComponent({
     let nav: ReturnType<typeof mountSiteNavbar> = null;
     let cleanupFooter = () => {};
     let cleanupSearch = () => {};
-    const languageForPath = (path: string) => path.startsWith('/docs-preview/en/') ? 'en' : 'it';
+    const languageForPath = (path: string) => path.startsWith('/docs/en/') ? 'en' : 'it';
     const syncRoute = () => {
       const language = languageForPath(route.path);
       writeDemoLanguage(language);
       document.documentElement.lang = language;
       nav?.sync(language);
       if (footer.value) syncDemoFooter(footer.value, language);
-      navbar.value?.querySelector('[data-navbar-label="documentation"]')?.closest('a')?.setAttribute('href', `/docs-preview/${language}/`);
+      navbar.value?.querySelector('[data-navbar-label="documentation"]')?.closest('a')?.setAttribute('href', `/docs/${language}/`);
     };
     onMounted(() => {
       // Move the existing VitePress component, retaining its state and hotkeys.
@@ -46,14 +46,14 @@ const Layout = defineComponent({
           placeholder.remove();
         };
       }
-      const neutral = route.path === '/docs-preview/' || route.path === '/docs-preview/index.html';
+      const neutral = route.path === '/docs/' || route.path === '/docs/index.html';
       const initial = neutral ? readDemoLanguage() : languageForPath(route.path);
       writeDemoLanguage(initial);
       nav = mountSiteNavbar(navbar.value, {
-        documentationHref: `/docs-preview/${initial}/`,
+        documentationHref: `/docs/${initial}/`,
         onLanguageChange: (language: string) => {
-          const suffix = route.path.replace(/^\/docs-preview\/(?:it|en)\//, '');
-          void router.go(`/docs-preview/${language}/${suffix}${window.location.hash}`);
+          const suffix = route.path.replace(/^\/docs\/(?:it|en)\//, '');
+          void router.go(`/docs/${language}/${suffix}${window.location.hash}`);
         }
       });
       cleanupFooter = mountDemoFooter(footer.value);
@@ -67,7 +67,7 @@ const Layout = defineComponent({
           }
         });
       }
-      if (neutral) void router.go(`/docs-preview/${initial}/`);
+      if (neutral) void router.go(`/docs/${initial}/`);
       else syncRoute();
     });
     watch(() => route.path, () => { if (typeof document !== 'undefined') syncRoute(); });
@@ -76,7 +76,7 @@ const Layout = defineComponent({
     return () => h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { ref: navbar, class: 'amb-docs-navbar' }),
       'sidebar-nav-before': () => h('div', { ref: sidebarSearch, class: 'amb-docs-sidebar-search' }),
-      'layout-bottom': () => h('div', { ref: footer, class: 'amb-docs-footer' })
+      'doc-bottom': () => h('div', { ref: footer, class: 'amb-docs-footer' })
     });
   }
 });
