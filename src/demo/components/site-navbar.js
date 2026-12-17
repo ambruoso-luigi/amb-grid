@@ -72,8 +72,10 @@ export const mountSiteNavbar = (container, { onLanguageChange, documentationHref
     window.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
             const restoreDemoFocus = demo.classList.contains('is-open') && dropdown.contains(document.activeElement);
+            const restoreMenuFocus = menu.classList.contains('is-open') && menu.contains(document.activeElement);
             setMenuOpen(false); setDemoOpen(false);
-            if (restoreDemoFocus) demoToggle.focus();
+            if (restoreMenuFocus) menuToggle.focus();
+            else if (restoreDemoFocus) demoToggle.focus();
         }
     }, { signal });
     window.addEventListener('scroll', () => container.querySelector('.site-navbar').classList.toggle('is-scrolled', window.scrollY > 4), { passive: true, signal });

@@ -4,6 +4,8 @@ import { defineComponent, h, onBeforeUnmount, onMounted, onUnmounted, ref, watch
 import { mountSiteNavbar } from '../../../src/demo/components/site-navbar.js';
 import { mountDemoFooter, syncDemoFooter } from '../../../src/demo/demo-footer.js';
 import { readDemoLanguage, writeDemoLanguage } from '../../../src/demo/demo-language-switch.js';
+import { data as pages } from './pages.data';
+import { languageDestination } from './language-navigation.mjs';
 import './style.css';
 
 const Layout = defineComponent({
@@ -87,8 +89,7 @@ const Layout = defineComponent({
       nav = mountSiteNavbar(navbar.value, {
         documentationHref: `/docs/${initial}/`,
         onLanguageChange: (language: string) => {
-          const suffix = route.path.replace(/^\/docs\/(?:it|en)\//, '');
-          void router.go(`/docs/${language}/${suffix}${window.location.hash}`);
+          void router.go(languageDestination(pages, route.path, language, window.location.hash));
         }
       });
       cleanupFooter = mountDemoFooter(footer.value);

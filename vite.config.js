@@ -22,6 +22,7 @@ const watchBuiltSites = server => {
                 'documentation/scripts', 'src/lib', 'jsdoc-extract.json', 'scripts/jsdoc-typescript-compat.cjs'],
             accepts: path => !/^documentation\/(?:it|en)\/api\/grid-controller\.md$/.test(path) &&
                 !/^documentation\/\.vitepress\/build-staging\//.test(path) &&
+                !/^documentation\/\.vitepress\/theme\/.*\.timestamp-\d+-[a-f\d]+\.mjs$/.test(path) &&
                 /\.(?:md|json|[cm]?[jt]s|css|vue)$/.test(path),
         },
     ].map(source => ({ ...source, roots: source.roots.map(path => resolve(root, path)) }));
