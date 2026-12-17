@@ -87,7 +87,15 @@
     padding-right: max(0px, (100vw - var(--vp-layout-max-width)) / 2);
   }
 }
-@media (max-width: 959px) { :root { --vp-layout-top-height: 64px; } }
+@media (max-width: 959px) {
+  :root { --vp-layout-top-height: 64px; --vp-nav-height: 48px; }
+  /* The shared navbar provides the site menu and language selector. Keep
+     VitePress's search in its existing navbar until its final placement. */
+  .VPNav { top: 0; }
+  .VPNavBarHamburger, .VPNavScreen { display: none !important; }
+  .VPNavBar:not(.home) { background: var(--vp-sidebar-bg-color); }
+  .VPNavBarSearch .DocSearch-Button { height: 48px; }
+}
 @media (max-width: 639px) { .vp-doc h1 { font-size: 32px; } }
 @media (prefers-reduced-motion: reduce) {
   .VPSidebar, .VPSidebar .caret-icon, .VPSidebar .text { transition: none; }
