@@ -9,46 +9,46 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Configurazione della griglia' : 'Grid Configuration', link: `/${lang}/getting-started/grid-configuration` }
   ] },
   { text: lang === 'it' ? 'Guide' : 'Guides', items: [
-    { text: lang === 'it' ? 'CRUD e stati delle righe' : 'CRUD & Row States', collapsed: false, items: [
+    { text: lang === 'it' ? 'CRUD e stati delle righe' : 'CRUD & Row States', collapsed: true, items: [
       { text: lang === 'it' ? 'Ciclo CRUD e stati delle righe' : 'CRUD Lifecycle & Row States', link: `/${lang}/guides/crud-row-states` },
       { text: lang === 'it' ? 'Creazione, modifica, eliminazione e rollback' : 'Create, Update, Delete & Rollback', link: `/${lang}/guides/crud-operations` },
       { text: lang === 'it' ? 'Modifiche e payload di salvataggio' : 'Changes & Save Payload', link: `/${lang}/guides/changes-save-payload` },
       { text: lang === 'it' ? 'Integrazione backend e salvataggio parziale' : 'Backend Integration & Partial Save', link: `/${lang}/guides/backend-partial-save` }
     ] },
-    { text: lang === 'it' ? 'Gestione dei dati' : 'Data Management', collapsed: false, items: [
+    { text: lang === 'it' ? 'Gestione dei dati' : 'Data Management', collapsed: true, items: [
       { text: lang === 'it' ? 'Lettura e caricamento dei dati' : 'Reading & Loading Data', link: `/${lang}/guides/reading-loading-data` },
       { text: lang === 'it' ? 'Operazioni massive sui dati' : 'Batch Data Operations', link: `/${lang}/guides/batch-data-operations` },
       { text: lang === 'it' ? 'Ordinamento, paginazione e filtri' : 'Sorting, Pagination & Filters', link: `/${lang}/guides/sorting-pagination-filtering` }
     ] },
-    { text: lang === 'it' ? 'Colonne e layout' : 'Columns & Layout', collapsed: false, items: [
+    { text: lang === 'it' ? 'Colonne e layout' : 'Columns & Layout', collapsed: true, items: [
       { text: lang === 'it' ? 'Definizioni e colonne dinamiche' : 'Column Definitions & Dynamic Columns', link: `/${lang}/guides/column-definitions` },
       { text: lang === 'it' ? 'Layout e visibilità delle colonne' : 'Column Layout & Visibility', link: `/${lang}/guides/column-layout` },
       { text: lang === 'it' ? 'Dimensionamento, stile e responsive' : 'Sizing, Styling & Responsive Layout', link: `/${lang}/guides/column-sizing-responsive` }
     ] },
-    { text: lang === 'it' ? 'Modifica dei dati' : 'Editing', collapsed: false, items: [
+    { text: lang === 'it' ? 'Modifica dei dati' : 'Editing', collapsed: true, items: [
       { text: lang === 'it' ? "Configurazione e ciclo di vita dell'editing" : 'Editing Configuration & Lifecycle', link: `/${lang}/guides/editing-configuration-lifecycle` },
       { text: lang === 'it' ? 'Editor integrati' : 'Built-in Editors', link: `/${lang}/guides/built-in-editors` },
       { text: lang === 'it' ? 'Editor personalizzati' : 'Custom Editors', link: `/${lang}/guides/custom-editors` }
     ] },
-    { text: lang === 'it' ? 'Validazione' : 'Validation', collapsed: false, items: [
+    { text: lang === 'it' ? 'Validazione' : 'Validation', collapsed: true, items: [
       { text: lang === 'it' ? 'Regole di validazione e validatori personalizzati' : 'Validation Rules & Custom Validators', link: `/${lang}/guides/validation-rules-custom-validators` },
       { text: lang === 'it' ? 'Ciclo di validazione e gestione degli errori' : 'Validation Lifecycle & Error Management', link: `/${lang}/guides/validation-lifecycle-errors` }
     ] },
-    { text: lang === 'it' ? 'Lookup e completamento automatico' : 'Lookup & Autocomplete', collapsed: false, items: [
+    { text: lang === 'it' ? 'Lookup e completamento automatico' : 'Lookup & Autocomplete', collapsed: true, items: [
       { text: lang === 'it' ? 'Lookup e lookup multicampo' : 'Lookup & Multifield Lookup', link: `/${lang}/guides/lookup-multifield` },
       { text: lang === 'it' ? 'Completamento automatico' : 'Autocomplete', link: `/${lang}/guides/autocomplete` },
       { text: lang === 'it' ? 'Finestra di lookup e mappatura dei dati' : 'Lookup Dialog & Data Mapping', link: `/${lang}/guides/lookup-dialog-mapping` }
     ] },
-    { text: lang === 'it' ? 'Formattazione e parsing' : 'Formatting & Parsing', collapsed: false, items: [
+    { text: lang === 'it' ? 'Formattazione e parsing' : 'Formatting & Parsing', collapsed: true, items: [
       { text: lang === 'it' ? 'Formatter e formattazione personalizzata' : 'Formatters & Custom Formatting', link: `/${lang}/guides/formatters-custom` },
       { text: lang === 'it' ? 'Parser e conversione dei valori' : 'Parsers & Value Conversion', link: `/${lang}/guides/parsers-value-conversion` },
       { text: lang === 'it' ? 'Anteprima di immagini e testi estesi' : 'Image & Large Text Preview', link: `/${lang}/guides/image-large-text-preview` }
     ] },
-    { text: lang === 'it' ? 'Calcoli delle colonne' : 'Column Calculations', collapsed: false, items: [
+    { text: lang === 'it' ? 'Calcoli delle colonne' : 'Column Calculations', collapsed: true, items: [
       { text: lang === 'it' ? 'Calcoli delle colonne e aggregazioni personalizzate' : 'Column Calculations & Custom Aggregates', link: `/${lang}/guides/column-calculations` }
     ] },
-    { text: lang === 'it' ? 'Sicurezza' : 'Security', items: [{ text: lang === 'it' ? 'Note sulla sicurezza' : 'Security Notes', link: `/${lang}/guides/security` }] },
-    { text: lang === 'it' ? 'Interazione' : 'Interaction', collapsed: false, items: [
+    { text: lang === 'it' ? 'Sicurezza' : 'Security', collapsed: true, items: [{ text: lang === 'it' ? 'Note sulla sicurezza' : 'Security Notes', link: `/${lang}/guides/security` }] },
+    { text: lang === 'it' ? 'Interazione' : 'Interaction', collapsed: true, items: [
       { text: lang === 'it' ? 'Navigazione da tastiera e focus' : 'Keyboard Navigation & Focus', link: `/${lang}/guides/keyboard-navigation-focus` },
       { text: lang === 'it' ? 'Selezione e intervalli' : 'Selection & Ranges', link: `/${lang}/guides/selection-ranges` },
       { text: lang === 'it' ? 'Eventi e interazione applicativa' : 'Events & Application Interaction', link: `/${lang}/guides/events-application-interaction` }

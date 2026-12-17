@@ -16,6 +16,7 @@ const Layout = defineComponent({
     let nav: ReturnType<typeof mountSiteNavbar> = null;
     let cleanupFooter = () => {};
     let cleanupSearch = () => {};
+    let cleanupSidebar = () => {};
     const languageForPath = (path: string) => path.startsWith('/docs/en/') ? 'en' : 'it';
     const syncRoute = () => {
       const language = languageForPath(route.path);
@@ -26,6 +27,40 @@ const Layout = defineComponent({
       navbar.value?.querySelector('[data-navbar-label="documentation"]')?.closest('a')?.setAttribute('href', `/docs/${language}/`);
     };
     onMounted(() => {
+      const sidebar = document.querySelector<HTMLElement>('.VPSidebar');
+      if (sidebar) {
+        // VitePress owns expansion state; expose that state to assistive technology.
+        const syncControls = () => {
+          sidebar.querySelectorAll<HTMLElement>('.VPSidebarItem').forEach(section => {
+            const control = section.querySelector<HTMLElement>(':scope > .item');
+            if (!control) return;
+            if (section.classList.contains('collapsible')) {
+              control.setAttribute('aria-expanded', String(!section.classList.contains('collapsed')));
+              const caret = control.querySelector<HTMLElement>(':scope > .caret');
+              if (!section.classList.contains('is-link') && caret) {
+                caret.removeAttribute('role');
+                caret.removeAttribute('tabindex');
+                caret.setAttribute('aria-hidden', 'true');
+              }
+            } else if (!section.classList.contains('is-link')) {
+              control.removeAttribute('role');
+              control.removeAttribute('tabindex');
+            }
+          });
+        };
+        const onSpace = (event: KeyboardEvent) => {
+          if (event.key !== ' ' || !(event.target instanceof HTMLElement)) return;
+          const control = event.target;
+          if (!control.matches('.VPSidebarItem.collapsible:not(.is-link) > .item')) return;
+          event.preventDefault();
+          control.click();
+        };
+        const observer = new MutationObserver(syncControls);
+        observer.observe(sidebar, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+        sidebar.addEventListener('keydown', onSpace);
+        syncControls();
+        cleanupSidebar = () => { observer.disconnect(); sidebar.removeEventListener('keydown', onSpace); };
+      }
       // Move the existing VitePress component, retaining its state and hotkeys.
       const search = document.querySelector<HTMLElement>('.VPNavBarSearch');
       if (search?.parentNode) {
@@ -71,7 +106,7 @@ const Layout = defineComponent({
       else syncRoute();
     });
     watch(() => route.path, () => { if (typeof document !== 'undefined') syncRoute(); });
-    onBeforeUnmount(() => cleanupSearch());
+    onBeforeUnmount(() => { cleanupSearch(); cleanupSidebar(); });
     onUnmounted(() => { nav?.destroy(); cleanupFooter(); });
     return () => h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { ref: navbar, class: 'amb-docs-navbar' }),

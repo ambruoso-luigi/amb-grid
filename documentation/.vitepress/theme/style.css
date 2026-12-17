@@ -6,7 +6,18 @@
 .VPNavBarTitle, .VPNavBarMenu, .VPNavBarExtra, .VPNavBarAppearance, .VPNavBarTranslations { display: none !important; }
 .VPNavBar .container { max-width: 1824px; }
 .VPNavBarSearch { padding-left: 0 !important; }
-.VPSidebar { border-right: 1px solid #c7d6e6; }
+.VPSidebar { border-right: 1px solid #c7d6e6; scrollbar-width: thin; scrollbar-color: #9eb4c9 transparent; }
+.VPSidebar::-webkit-scrollbar { width: 7px; }
+.VPSidebar::-webkit-scrollbar-thumb { background: #9eb4c9; border-radius: 4px; }
+.VPSidebarItem > .item { align-items: flex-start; min-width: 0; }
+.VPSidebarItem > .item > .text, .VPSidebarItem > .item > .link { min-width: 0; }
+.VPSidebarItem > .item .text { line-height: 1.45; overflow-wrap: anywhere; padding-top: 6px; padding-bottom: 6px; }
+.VPSidebarItem.level-0 > .item > .text { color: #102b4e; font-weight: 700; }
+.VPSidebarItem.level-1.collapsible > .item > .text { color: #274c70; font-weight: 600; }
+.VPSidebarItem.collapsible > .item { border-radius: 4px; }
+.VPSidebarItem.collapsible > .item:focus-visible { outline: 2px solid #1d5f99; outline-offset: 2px; }
+.VPSidebarItem > .item > .caret { align-self: flex-start; }
+.VPSidebarItem.level-1 > .items { padding-left: 12px; }
 .VPSidebarItem.is-link > .item { border-left: 2px solid transparent; padding-left: 11px; border-radius: 4px; }
 .VPSidebarItem.is-link.is-active > .item { background: #e5f1fb; border-left-color: #1d5f99; }
 .VPSidebarItem.is-link > .item > .indicator { display: none; }
@@ -59,3 +70,6 @@
 }
 @media (max-width: 959px) { :root { --vp-layout-top-height: 64px; } }
 @media (max-width: 639px) { .vp-doc h1 { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .VPSidebar, .VPSidebar .caret-icon, .VPSidebar .text { transition: none; }
+}
