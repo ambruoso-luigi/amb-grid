@@ -57,16 +57,35 @@
   .VPNavBarSearch .DocSearch-Button:hover { border-color: #1d5f99; background: #fff; }
   .VPSidebar.VPSidebar { padding-top: 20px; }
   .VPSidebar .curtain { display: none; }
-  .Layout:has(> .VPContent.has-sidebar) > .amb-docs-footer { padding-left: var(--vp-sidebar-width); }
+  .Layout:has(> .VPContent.has-sidebar) > .amb-docs-footer { padding-left: calc(var(--vp-sidebar-width) + max(0px, (100vw - var(--vp-layout-max-width)) / 2)); }
   .VPLocalNav { top: var(--vp-layout-top-height); }
   .VPDoc { padding: 0; }
   .VPDoc > .container { padding: 40px 32px 0; }
   .VPDoc > .container > .content { padding: 0 0 48px; min-width: 0; }
   .VPDoc .aside { max-width: 240px; padding-left: 24px; }
-  .VPDoc .aside-container { width: 216px; padding-top: calc(var(--vp-layout-top-height) + 40px); }
+  .VPDoc .aside-container { width: 216px; }
+}
+@media (min-width: 1280px) {
+  .VPDoc .aside-container {
+    position: sticky;
+    top: calc(var(--vp-layout-top-height) + 40px);
+    height: auto;
+    max-height: calc(100vh - var(--vp-layout-top-height) - 40px);
+    padding-top: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #9eb4c9 transparent;
+  }
+  .VPDoc .aside-container::-webkit-scrollbar { display: block; width: 7px; }
+  .VPDoc .aside-container::-webkit-scrollbar-thumb { background: #9eb4c9; border-radius: 4px; }
+  .VPDoc .aside-content { min-height: 0; }
+  .VPDoc .aside-curtain { display: none; }
 }
 @media (min-width: 1440px) {
-  .Layout:has(> .VPContent.has-sidebar) > .amb-docs-footer { padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)); }
+  .VPSidebar.VPSidebar { width: calc(var(--vp-sidebar-width) + max(0px, (100vw - var(--vp-layout-max-width)) / 2)); }
+  .VPContent.VPContent.has-sidebar {
+    padding-left: calc(var(--vp-sidebar-width) + max(0px, (100vw - var(--vp-layout-max-width)) / 2));
+    padding-right: max(0px, (100vw - var(--vp-layout-max-width)) / 2);
+  }
 }
 @media (max-width: 959px) { :root { --vp-layout-top-height: 64px; } }
 @media (max-width: 639px) { .vp-doc h1 { font-size: 32px; } }
