@@ -214,6 +214,39 @@ describe('table pagination keyboard runtime', () => {
         expect(candidate.edit).toHaveBeenCalledOnce();
     });
 
+    test('Escape cancels page activation recovery while the new editor is settling', async () => {
+        const frames = [];
+        globalThis.requestAnimationFrame = callback => { frames.push(callback); return frames.length; };
+        const destination = createCandidate({ field: 'name' });
+        const other = createCandidate({ field: 'other' });
+        const harness = createHarness({ cells: [destination, other] });
+        destination.edit.mockImplementation(() => {
+            harness.setEditing(true, destination);
+            globalThis.document.activeElement = destination.getElement().editor;
+            return true;
+        });
+        const transition = harness.runtime.transitionPage({ direction: 'next', destination: 'first' });
+        await flush();
+        harness.table.emit('renderComplete');
+        await flush();
+        frames.shift()();
+        await flush();
+        expect(destination.edit).toHaveBeenCalledOnce();
+        harness.tableElement.dispatch({ key: 'Escape', target: destination.getElement().editor });
+        harness.setEditing(false, destination);
+        globalThis.document.activeElement = destination.getElement();
+        frames.shift()();
+        await flush();
+        frames.shift()();
+        await flush();
+        expect(await transition).toBe(false);
+        expect(destination.edit).toHaveBeenCalledOnce();
+        expect(other.edit).not.toHaveBeenCalled();
+        expect(globalThis.document.activeElement).toBe(destination.getElement());
+        expect(harness.listenerCount('renderComplete')).toBe(1);
+        harness.runtime.destroy();
+    });
+
     test.each(['cellEdited', 'cellEditCancelled'])(
         'waits for async editor closure through %s and ignores other cells',
         async editEvent => {

@@ -110,6 +110,7 @@ export const createKeyboardNavigationRuntime = ({
     let sequentialInProgress = false;
     let sequentialSource = null;
     let pendingSequentialMove = null;
+    let navigationVersion = 0;
     let verticalNavigationVersion = 0;
     let pointerNavigationVersion = 0;
     let activeFinalizer = null;
@@ -197,7 +198,7 @@ export const createKeyboardNavigationRuntime = ({
         });
     };
 
-    const activateCandidate = async (candidate, destination) => {
+    const activateCandidate = async (candidate, destination, isCurrent) => {
         const focusOnly = normalizeDestination(destination).activation === 'focus';
         const result = focusOnly ? focusNavigationCandidate(candidate) : navigateCandidate(candidate);
         const activeImmediately = isCandidateActuallyActive(candidate, focusOnly);
@@ -208,27 +209,29 @@ export const createKeyboardNavigationRuntime = ({
         await nextFrame();
 
         return {
-            active: isCandidateActuallyActive(candidate, focusOnly),
+            active: isCurrent() && isCandidateActuallyActive(candidate, focusOnly),
             activeImmediately
         };
     };
 
-    const activateRenderedCandidate = async (destination, allowRenderRecovery) => {
+    const activateRenderedCandidate = async (destination, allowRenderRecovery, isCurrent) => {
         for (const candidate of getDestinationCandidates(destination)) {
-            const { active, activeImmediately } = await activateCandidate(candidate, destination);
+            if (!isCurrent()) return false;
+            const { active, activeImmediately } = await activateCandidate(candidate, destination, isCurrent);
 
             if (active) return true;
+            if (!isCurrent()) return false;
             if (activeImmediately && allowRenderRecovery) {
                 // A partial final page can realign its virtual rows after
                 // the first edit. Reacquire the replaced component once.
-                return activateRenderedCandidate(destination, false);
+                return activateRenderedCandidate(destination, false, isCurrent);
             }
         }
 
         return false;
     };
 
-    const activateDestination = async destination => {
+    const activateDestination = async (destination, isCurrent) => {
         const { edge } = normalizeDestination(destination);
         const destinationRow = edge === 'last'
             ? getLastPageRow() || getRenderedRows(edge)[0]
@@ -238,10 +241,10 @@ export const createKeyboardNavigationRuntime = ({
             await destinationRow.scrollTo(edge === 'last' ? 'bottom' : 'top', true);
         }
 
-        if (destroyed) return false;
+        if (!isCurrent()) return false;
 
         await nextFrame();
-        return activateRenderedCandidate(destination, true);
+        return isCurrent() && activateRenderedCandidate(destination, true, isCurrent);
     };
 
     const getCurrentPageRows = () => {
@@ -448,7 +451,7 @@ export const createKeyboardNavigationRuntime = ({
         sequentialSource = source;
         cancelScheduledNavigationFocusRestore(source);
         try {
-            await performSequentialMove(source, direction, mode);
+            await performSequentialMove(source, direction, mode, navigationVersion);
         } finally {
             sequentialInProgress = false;
             sequentialSource = null;
@@ -456,13 +459,13 @@ export const createKeyboardNavigationRuntime = ({
         }
     };
 
-    const performSequentialMove = async (source, direction, mode) => {
+    const performSequentialMove = async (source, direction, mode, version) => {
         if (destroyed || transitionInProgress) return;
         const sourceRow = source?.getRow?.();
         const sourceField = source?.getField?.();
         const sourceColumn = source?.getColumn?.();
         if (mode === 'editing' && !await closeActiveEditorAndWait(source)) return;
-        if (destroyed) return;
+        if (destroyed || version !== navigationVersion) return;
 
         const cells = getCurrentPageRows().flatMap(row => row.getCells());
         const origin = cells.findIndex(cell => cell === source || (
@@ -480,7 +483,7 @@ export const createKeyboardNavigationRuntime = ({
             if (row !== sourceRow && typeof row?.scrollTo === 'function') {
                 await row.scrollTo('nearest', false);
                 await nextFrame();
-                if (destroyed) return;
+                if (destroyed || version !== navigationVersion) return;
                 candidate = row.getCell?.(field) || candidate;
                 if (!canVisit(candidate)) continue;
             }
@@ -498,10 +501,10 @@ export const createKeyboardNavigationRuntime = ({
                 edge: direction === 'prev' ? 'last' : 'first',
                 activation: mode === 'navigation' ? 'focus' : 'edit'
             } });
-            if (activated || destroyed) return;
+            if (activated || destroyed || version !== navigationVersion) return;
             if (paginationMethods.getPage() === pageBefore) break;
         }
-        if (destroyed) return;
+        if (destroyed || version !== navigationVersion) return;
         if (!focusAdjacentOutsideGrid(tableElement, direction)) {
             globalThis.document?.activeElement?.blur?.();
         }
@@ -520,6 +523,8 @@ export const createKeyboardNavigationRuntime = ({
      * @internal
      */
     const transitionPage = ({ direction, destination }) => {
+        const version = navigationVersion;
+        const isCurrent = () => !destroyed && version === navigationVersion;
         const pageBefore = paginationMethods.getPage();
         const pageMax = paginationMethods.getPageMax();
         const canChangePage = direction === 'prev'
@@ -535,7 +540,7 @@ export const createKeyboardNavigationRuntime = ({
         const currentCell = getEditingCell(editingElement);
         const transition = (editingElement
             ? closeActiveEditorAndWait(currentCell).then(closed => (
-                closed && !destroyed ? changePageAndActivate() : false
+                closed && isCurrent() ? changePageAndActivate() : false
             ))
             : changePageAndActivate()
         ).finally(() => {
@@ -562,6 +567,7 @@ export const createKeyboardNavigationRuntime = ({
                 resolveTransition(result);
             };
             const tryActivate = () => {
+                if (!isCurrent()) { finalize(false); return; }
                 if (
                     settled
                     || activationStarted
@@ -575,7 +581,7 @@ export const createKeyboardNavigationRuntime = ({
                 }
 
                 activationStarted = true;
-                activateDestination(destination).then(finalize, () => finalize(false));
+                activateDestination(destination, isCurrent).then(finalize, () => finalize(false));
             };
             function handleRenderComplete() {
                 if (paginationMethods.getPage() === pageBefore) return;
@@ -724,6 +730,11 @@ export const createKeyboardNavigationRuntime = ({
     const handleKeydown = event => {
         const isInsideTable = event.target === tableElement
             || tableElement.contains?.(event.target);
+        if (isInsideTable && tableElement.querySelector?.('.tabulator-cell.tabulator-editing')
+            && matchesKeyboardBinding(event, navigationOptions.bindings.cancel)) {
+            navigationVersion += 1;
+            pendingSequentialMove = null;
+        }
         const previous = matchesShortcut(event, GRID_SHORTCUTS.previousPage);
         const next = matchesShortcut(event, GRID_SHORTCUTS.nextPage);
         const configuredAction = navigationEnabled

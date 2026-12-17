@@ -149,7 +149,12 @@ jobs:
         run: npm run site:angular
 
       - name: Install Playwright browser
-        run: npx playwright install --with-deps chrome
+        run: |
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chrome; then exit 0; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 5
+          done
 
       - name: Run Playwright E2E tests
         run: npm run test:e2e -- --workers=1
