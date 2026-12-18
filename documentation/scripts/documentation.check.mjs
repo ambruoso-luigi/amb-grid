@@ -66,12 +66,16 @@ test('applyBackendIds has five distinct normalized parameters in both generated 
   const expected = ['mappings', 'mappings[].tempId', 'mappings[].id', 'options', 'options.keepTempIdAfterBackendId'];
   assert.deepEqual(method.params.map(param => param.name), expected);
   assertUniqueParameterPaths(method.params, 'applyBackendIds');
+  const example = method.examples.join('\n');
+  for (const fragment of ['validateChanges()', 'payload.canSave', 'payload.changes', 'verifySaveResponse', 'acceptedInsertedTempIds', 'mapped.applied', 'mapped.notFound', 'mapped.invalid', 'mapped.duplicates', 'acceptedExistingIds', 'markRowSaved', 'response.rejected', 'lockChanges()', 'unlockChanges()']) assert.ok(example.includes(fragment), fragment);
+  assert.doesNotMatch(example, /markValidChangesSaved/);
   const italian = structuredClone(model);
   translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
   for (const [locale, data] of [['en', model], ['it', italian]]) {
     const section = render(data, locale).split('### applyBackendIds {#applybackendids}')[1].split('\n### ')[0];
     const rows = [...section.matchAll(/^\| <code>([^<]+)<\/code> \|/gm)].map(match => match[1]);
     assert.deepEqual(rows, expected);
+    assert.ok(section.includes(example));
   }
 });
 

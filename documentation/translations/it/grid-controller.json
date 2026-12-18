@@ -171,8 +171,8 @@
     },
     {
         "id":  "method.applyBackendIds.description",
-        "hash":  "e7d3ebd3929a7475d9fb4002858c3f82c598d920e20fd330a689da15fab859b9",
-        "text":  "Riconcilia gli id temporanei delle righe AMB con quelli assegnati dal backend.\n\nLe associazioni e le opzioni vengono inoltrate senza modifiche a `CrudHelper`, che gestisce l\u0027individuazione delle righe, il rilevamento dei duplicati, l\u0027aggiornamento dei dati e degli snapshot e la riconciliazione delle mappe interne. Il metodo non invia richieste al backend.\n\nUn normale flusso applicativo è:"
+        "hash":  "7444c2ab881513486e6711411e532e630fac908ad85c72e99272eccff31dbe7a",
+        "text":  "Riconcilia gli id temporanei delle righe AMB con quelli assegnati dal backend.\n\nLe associazioni e le opzioni vengono inoltrate senza modifiche a `CrudHelper`, che gestisce l'individuazione delle righe, il rilevamento dei duplicati, l'aggiornamento dei dati e degli snapshot e la riconciliazione delle mappe interne. Il metodo non invia richieste al backend.\n\nL'applicazione deve associare le operazioni accettate al payload inviato e impedire modifiche concorrenti durante il salvataggio, oppure usare una propria strategia di versionamento e riconciliazione. La riconciliazione non conferma il salvataggio: le righe accettate vanno confermate esplicitamente. Il backend decide quali operazioni accettare e assegna gli id.\n\nUn normale flusso applicativo è:"
     },
     {
         "id":  "method.applyBackendIds.params.mappings",

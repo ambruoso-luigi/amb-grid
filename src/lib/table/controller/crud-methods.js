@@ -190,15 +190,50 @@ export const createCrudMethods = ({ crud }) => ({
      * row resolution, duplicate detection, data and snapshot updates, and
      * internal map reconciliation. This method does not send a backend request.
      *
+     * The application must match accepted operations to the submitted payload
+     * and prevent concurrent mutations while saving, or use its own versioning
+     * and reconciliation strategy. Reconciliation does not confirm a save;
+     * confirm accepted rows explicitly. The backend decides which operations to
+     * accept and assigns ids.
+     *
      * A normal application flow is:
      *
      * @example
-     * const payload = grid.getSavePayload();
-     *
-     * const response = await saveRows(payload.changes);
-     *
-     * grid.applyBackendIds(response.insertedIds);
-     * const result = grid.markValidChangesSaved();
+     * // All helper functions below belong to the application, not AMB Grid.
+     * async function saveChanges(grid) {
+     *   await finishActiveEditing();
+     *   lockChanges(); // prevent edits and other mutations until confirmation
+     *   try {
+     *     grid.validateChanges();
+     *     const payload = grid.getSavePayload({ savePolicy: 'valid-only' });
+     *     if (!payload.canSave) return;
+     *     // Verify that the backend response matches the submitted operations.
+     *     const response = verifySaveResponse(await saveRows(payload.changes), payload.changes);
+     *     // Response: acceptedInsertedTempIds, insertedIds, acceptedExistingIds, rejected.
+     *     const accepted = new Set(response.acceptedInsertedTempIds);
+     *     const mappings = response.insertedIds.filter(({ tempId }) => accepted.has(tempId));
+     *     const mapped = grid.applyBackendIds(mappings);
+     *     if (mapped.notFound.length || mapped.invalid.length || mapped.duplicates.length) {
+     *       reportProblem(mapped);
+     *     }
+     *     const applied = new Set(mapped.applied.map(({ tempId }) => tempId));
+     *     for (const tempId of accepted) {
+     *       if (!applied.has(tempId)) reportProblem({ tempId, reason: 'Unreconciled insert' });
+     *     }
+     *     for (const { id } of mapped.applied) {
+     *       if (!grid.markRowSaved(id)) reportProblem({ id, reason: 'Confirmation failed' });
+     *     }
+     *     for (const id of response.acceptedExistingIds) {
+     *       if (!grid.markRowSaved(id)) reportProblem({ id, reason: 'Confirmation failed' });
+     *     }
+     *     if (response.rejected.length) reportProblem(response.rejected);
+     *     // Rejected rows and inserts without successful mappings remain pending.
+     *   } catch (error) {
+     *     reportProblem(error);
+     *   } finally {
+     *     unlockChanges();
+     *   }
+     * }
      *
      * @param {object[]} mappings - Backend id mappings keyed by temporary id.
      * @param {*} mappings[].tempId - AMB temporary id.

@@ -319,6 +319,8 @@ Riconcilia gli id temporanei delle righe AMB con quelli assegnati dal backend.
 
 Le associazioni e le opzioni vengono inoltrate senza modifiche a <code>CrudHelper</code>, che gestisce l'individuazione delle righe, il rilevamento dei duplicati, l'aggiornamento dei dati e degli snapshot e la riconciliazione delle mappe interne. Il metodo non invia richieste al backend.
 
+L'applicazione deve associare le operazioni accettate al payload inviato e impedire modifiche concorrenti durante il salvataggio, oppure usare una propria strategia di versionamento e riconciliazione. La riconciliazione non conferma il salvataggio: le righe accettate vanno confermate esplicitamente. Il backend decide quali operazioni accettare e assegna gli id.
+
 Un normale flusso applicativo è:
 
 #### Parametri
@@ -338,17 +340,46 @@ Un normale flusso applicativo è:
 #### Esempio
 
 ```js
-const payload = grid.getSavePayload();
-
-const response = await saveRows(payload.changes);
-
-grid.applyBackendIds(response.insertedIds);
-const result = grid.markValidChangesSaved();
+// All helper functions below belong to the application, not AMB Grid.
+async function saveChanges(grid) {
+  await finishActiveEditing();
+  lockChanges(); // prevent edits and other mutations until confirmation
+  try {
+    grid.validateChanges();
+    const payload = grid.getSavePayload({ savePolicy: 'valid-only' });
+    if (!payload.canSave) return;
+    // Verify that the backend response matches the submitted operations.
+    const response = verifySaveResponse(await saveRows(payload.changes), payload.changes);
+    // Response: acceptedInsertedTempIds, insertedIds, acceptedExistingIds, rejected.
+    const accepted = new Set(response.acceptedInsertedTempIds);
+    const mappings = response.insertedIds.filter(({ tempId }) => accepted.has(tempId));
+    const mapped = grid.applyBackendIds(mappings);
+    if (mapped.notFound.length || mapped.invalid.length || mapped.duplicates.length) {
+      reportProblem(mapped);
+    }
+    const applied = new Set(mapped.applied.map(({ tempId }) => tempId));
+    for (const tempId of accepted) {
+      if (!applied.has(tempId)) reportProblem({ tempId, reason: 'Unreconciled insert' });
+    }
+    for (const { id } of mapped.applied) {
+      if (!grid.markRowSaved(id)) reportProblem({ id, reason: 'Confirmation failed' });
+    }
+    for (const id of response.acceptedExistingIds) {
+      if (!grid.markRowSaved(id)) reportProblem({ id, reason: 'Confirmation failed' });
+    }
+    if (response.rejected.length) reportProblem(response.rejected);
+    // Rejected rows and inserts without successful mappings remain pending.
+  } catch (error) {
+    reportProblem(error);
+  } finally {
+    unlockChanges();
+  }
+}
 ```
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2806) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L212)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2806) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L247)
 
 </div>
 
@@ -376,7 +407,7 @@ Le righe nuove e modificate vengono consolidate; una riga eliminata confermata p
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3496) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L230)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3496) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L265)
 
 </div>
 
@@ -516,7 +547,7 @@ unsubscribe();
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L488)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L523)
 
 </div>
 
