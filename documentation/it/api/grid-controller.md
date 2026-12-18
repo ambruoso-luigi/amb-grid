@@ -330,9 +330,6 @@ Un normale flusso applicativo è:
 | <code>mappings[].id</code> | <code>*</code> | Sì | — | Id del backend assegnato alla riga. |
 | <code>options</code> | <code>object</code> | No | — | Opzioni di riconciliazione inoltrate senza modifiche. |
 | <code>options.keepTempIdAfterBackendId</code> | <code>boolean</code> | No | <code>false</code> | Mantiene l'id temporaneo dopo l'assegnazione dell'id del backend. |
-| <code>mappings[].tempId</code> | <code>*</code> | Sì | — | Id temporaneo AMB. |
-| <code>mappings[].id</code> | <code>*</code> | Sì | — | Id del backend assegnato alla riga. |
-| <code>options.keepTempIdAfterBackendId</code> | <code>boolean</code> | No | <code>false</code> | Mantiene l'id temporaneo dopo l'assegnazione dell'id del backend. |
 
 #### Valore restituito
 

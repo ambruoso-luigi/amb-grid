@@ -376,9 +376,6 @@ A normal application flow is:
 | <code>mappings[].id</code> | <code>*</code> | Yes | — | Backend id assigned to the row. |
 | <code>options</code> | <code>object</code> | No | — | Reconciliation options forwarded unchanged. |
 | <code>options.keepTempIdAfterBackendId</code> | <code>boolean</code> | No | <code>false</code> | Keep the temporary id after assigning the backend id. |
-| <code>mappings[].tempId</code> | <code>*</code> | Yes | — | AMB temporary id. |
-| <code>mappings[].id</code> | <code>*</code> | Yes | — | Backend id assigned to the row. |
-| <code>options.keepTempIdAfterBackendId</code> | <code>boolean</code> | No | <code>false</code> | Keep the temporary id after assigning the backend id. |
 
 #### Returns
 

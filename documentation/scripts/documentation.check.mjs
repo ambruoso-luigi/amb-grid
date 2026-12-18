@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readTags, matchTags, sourceComment } from './source.mjs';
-import { resolveContract } from './normalize.mjs';
-import { description, formatType } from './render.mjs';
+import { resolveContract, normalize, mergeParameterLists, assertUniqueParameterPaths } from './normalize.mjs';
+import { description, formatType, render } from './render.mjs';
 import { checkPages } from './check.mjs';
 import { descriptions, fingerprint, translate } from './translate.mjs';
 import { checkInventory } from './controller-inventory.mjs';
@@ -16,6 +16,63 @@ test('associates named nested and optional annotations independently of order', 
   const result = matchTags(entries, tags, ['param'], 'example');
   assert.deepEqual(result.map(p => p.originalType), ['*', 'string[]', '{x: {y: string}, z: number}|null']);
   assert.throws(() => matchTags([{ name: 'options' }], [...tags, tags[0]], ['param'], 'example'), /ambiguous/);
+});
+
+test('reconciles parameter paths within each contract without hiding conflicts', () => {
+  const pub = [
+    { name: 'items', originalType: 'object[]' },
+    { name: 'items[].id', originalType: 'string', description: 'Public id' },
+    { name: 'options', originalType: 'object', optional: true },
+    { name: 'options.enabled', originalType: 'boolean', optional: true, defaultvalue: 'false' }
+  ];
+  const impl = [
+    { name: 'items', originalType: 'object[]' },
+    { name: 'items[].id', originalType: 'string', description: 'Implementation id' },
+    { name: 'items[].label', originalType: 'string' },
+    { name: 'options', originalType: 'object', optional: true },
+    { name: 'options.enabled', originalType: 'number', optional: false, defaultvalue: 'true' }
+  ];
+  const issues = [];
+  const merged = mergeParameterLists(pub, impl, (...issue) => issues.push(issue));
+  assert.deepEqual(merged.map(p => p.name), ['items', 'items[].id', 'items[].label', 'options', 'options.enabled']);
+  assert.equal(merged[1].description, 'Implementation id');
+  assert.equal(merged[1].provenance.public.description, 'Public id');
+  assert.equal(merged[1].provenance.implementation.description, 'Implementation id');
+  assert.equal(merged[4].originalType, 'boolean');
+  assert.equal(merged[4].optional, true);
+  assert.equal(merged[4].defaultvalue, 'false');
+  assert.deepEqual(issues.map(issue => issue[1]), ['originalType', 'optional', 'defaultvalue']);
+  assert.throws(() => assertUniqueParameterPaths([{ name: 'x' }, { name: 'x' }], 'fixture'), /Duplicate parameter/);
+  assert.throws(() => mergeParameterLists([{ name: 'x.y' }, { name: 'x.y' }], []), /Duplicate parameter/);
+  assert.throws(() => mergeParameterLists([], [{ name: 'x[].y' }, { name: 'x[].y' }]), /Duplicate parameter/);
+  assert.throws(() => mergeParameterLists([{ name: 'x', originalType: 'string' }, { name: 'x', originalType: 'number' }], []), /Duplicate parameter/);
+  assert.throws(() => mergeParameterLists([{ name: 'x', originalType: 'string' }], [{ name: 'x', originalType: 'number' }]), /Conflicting parameter/);
+  const equivalent = mergeParameterLists([{ name: 'x', originalType: 'string' }], [{ name: 'x', originalType: 'string' }]);
+  assert.equal(equivalent.length, 1);
+  assert.equal(equivalent[0].provenance.public.originalType, equivalent[0].provenance.implementation.originalType);
+  assert.doesNotThrow(() => { assertUniqueParameterPaths([{ name: 'x' }], 'first'); assertUniqueParameterPaths([{ name: 'x' }], 'second'); });
+  const complementary = mergeParameterLists([{ name: 'x', optional: true }], [{ name: 'x', optional: true, originalType: 'string', defaultvalue: 'a' }]);
+  assert.equal(complementary[0].originalType, 'string');
+  assert.equal(complementary[0].defaultvalue, 'a');
+  const nested = mergeParameterLists([{ name: 'x' }, { name: 'x.a' }, { name: 'x.b' }], [{ name: 'x.a.child' }]);
+  assert.deepEqual(nested.map(p => p.name), ['x', 'x.a', 'x.a.child', 'x.b']);
+});
+
+test('applyBackendIds has five distinct normalized parameters in both generated locales', async () => {
+  const { root } = await import('./inventory-system.mjs');
+  const { extract } = await import('./extract.mjs');
+  const model = normalize(root, extract(root));
+  const method = model.categories.flatMap(group => group.methods).find(item => item.name === 'applyBackendIds');
+  const expected = ['mappings', 'mappings[].tempId', 'mappings[].id', 'options', 'options.keepTempIdAfterBackendId'];
+  assert.deepEqual(method.params.map(param => param.name), expected);
+  assertUniqueParameterPaths(method.params, 'applyBackendIds');
+  const italian = structuredClone(model);
+  translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+  for (const [locale, data] of [['en', model], ['it', italian]]) {
+    const section = render(data, locale).split('### applyBackendIds {#applybackendids}')[1].split('\n### ')[0];
+    const rows = [...section.matchAll(/^\| <code>([^<]+)<\/code> \|/gm)].map(match => match[1]);
+    assert.deepEqual(rows, expected);
+  }
 });
 
 test('resolves callbacks by declaration rather than name and rejects mismatched comments', () => {

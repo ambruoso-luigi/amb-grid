@@ -14,6 +14,7 @@ const warningIt = {
   implementationParameter: (name, contract) => `Il parametro ${name} dell'implementazione è assente dal contratto pubblico ${contract}.`,
   parameterType: (name, publicType, implementationType) => `Parametro ${name}: tipo pubblico ${publicType}; tipo JSDoc dell'implementazione ${implementationType}.`,
   parameterOptionality: name => `Il parametro ${name} ha obbligatorietà diversa nella documentazione pubblica e in quella dell'implementazione.`,
+  parameterDefault: (name, declared, implementation) => `Parametro ${name}: valore predefinito pubblico ${declared}; valore predefinito JSDoc dell'implementazione ${implementation}.`,
   publicParameter: name => `Il parametro pubblico ${name} è assente dalla documentazione dell'implementazione.`,
   returnType: () => 'I tipi restituiti differiscono tra la documentazione pubblica e quella dell’implementazione.',
   unresolvedContract: (contract, status) => `Il contratto pubblico ${contract} è ${status}; i dettagli della firma seguente provengono dalla documentazione dell'implementazione.`,
