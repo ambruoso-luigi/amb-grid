@@ -29,8 +29,12 @@
 .vp-doc h2 { font-size: 25px; }
 .vp-doc h3 { font-size: 19px; }
 .vp-doc h2, .vp-doc h3 { scroll-margin-top: 145px; }
-.vp-doc div[class*='language-'] { border: 1px solid #25344a; border-radius: 9px; }
-.vp-doc div[class*='language-'] pre { overflow-x: auto; }
+.vp-doc :is(h1, h2, h3, h4, h5, h6), .vp-doc :not(pre) > code { overflow-wrap: anywhere; }
+.vp-doc div[class*='language-'] { border: 1px solid #25344a; border-radius: 9px; overflow-x: hidden; }
+.vp-doc div[class*='language-'] pre { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #8398ae transparent; }
+.vp-doc div[class*='language-'] pre::-webkit-scrollbar { height: 8px; }
+.vp-doc div[class*='language-'] pre::-webkit-scrollbar-thumb { background: #8398ae; border-radius: 4px; }
+.vp-doc div[class*='language-'] pre:focus-visible, .vp-doc div[class*='language-'] > button.copy:focus-visible { outline: 2px solid #9ec9ec; outline-offset: -2px; }
 .vp-doc div[class*='language-'] pre, .vp-doc div[class*='language-'] code { color: #e2e8f0; }
 .vp-doc div[class*='language-'] code { font-size: 14px; line-height: 1.6; }
 .vp-doc div[class*='language-'] > span.lang, .vp-doc div[class*='language-'] .line-numbers-wrapper { color: #a8b5c7; }
@@ -87,6 +91,7 @@
   .VPDoc .aside-container { width: 216px; }
 }
 @media (min-width: 1280px) {
+  .VPDoc .aside .VPDocOutlineItem .outline-link { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
   .VPDoc .aside-container {
     position: sticky;
     top: calc(var(--vp-layout-top-height) + 40px);
@@ -152,6 +157,10 @@
   .VPLocalNav .VPLocalNavOutlineDropdown > button { min-height: 48px; }
 }
 @media (max-width: 639px) { .vp-doc h1 { font-size: 32px; } }
+@media (hover: none) {
+  .vp-doc div[class*='language-'] > button.copy { opacity: 1; }
+  .vp-doc div[class*='language-'] > span.lang { right: 60px; top: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .VPSidebar, .VPSidebar .caret-icon, .VPSidebar .text { transition: none; }
   .VPLocalNavOutlineDropdown .items { transition: none; }
