@@ -7,6 +7,7 @@ import { readDemoLanguage, writeDemoLanguage } from '../../../src/demo/demo-lang
 import { data as pages } from './pages.data';
 import { languageDestination } from './language-navigation.mjs';
 import { enhanceMobileOutline } from './mobile-outline';
+import { coordinateMobilePanels } from './mobile-panels';
 import './style.css';
 
 const Layout = defineComponent({
@@ -21,6 +22,7 @@ const Layout = defineComponent({
     let cleanupSearch = () => {};
     let cleanupSidebar = () => {};
     let cleanupOutline = () => {};
+    let cleanupPanels = () => {};
     const languageForPath = (path: string) => path.startsWith('/docs/en/') ? 'en' : 'it';
     const syncRoute = () => {
       const language = languageForPath(route.path);
@@ -32,7 +34,10 @@ const Layout = defineComponent({
     };
     onMounted(() => {
       const layout = navbar.value?.closest('.Layout');
-      if (layout) cleanupOutline = enhanceMobileOutline(layout);
+      if (layout) {
+        cleanupOutline = enhanceMobileOutline(layout);
+        cleanupPanels = coordinateMobilePanels(layout);
+      }
       const sidebar = document.querySelector<HTMLElement>('.VPSidebar');
       if (sidebar) {
         // VitePress owns expansion state; expose that state to assistive technology.
@@ -124,7 +129,7 @@ const Layout = defineComponent({
       else syncRoute();
     });
     watch(() => route.path, () => { if (typeof document !== 'undefined') syncRoute(); });
-    onBeforeUnmount(() => { cleanupSearch(); cleanupSidebar(); cleanupOutline(); });
+    onBeforeUnmount(() => { cleanupSearch(); cleanupSidebar(); cleanupOutline(); cleanupPanels(); });
     onUnmounted(() => { nav?.destroy(); cleanupFooter(); });
     return () => h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { ref: navbar, class: 'amb-docs-navbar' }),

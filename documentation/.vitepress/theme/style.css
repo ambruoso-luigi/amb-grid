@@ -112,6 +112,8 @@
 }
 @media (max-width: 959px) {
   :root { --vp-layout-top-height: 64px; --vp-nav-height: 0px; }
+  /* Override VitePress's scoped top padding; the shared navbar is in flow. */
+  .VPLocalNav.VPLocalNav.VPLocalNav { padding-top: 0; top: var(--vp-layout-top-height); }
   .VPNav { top: 0; }
   /* Keep the native search accessible on pages without a local navigation. */
   .VPNav:has(.VPNavBarSearch) { --vp-nav-height: 48px; }
