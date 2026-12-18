@@ -36,6 +36,27 @@
 .vp-doc div[class*='language-'] > span.lang, .vp-doc div[class*='language-'] .line-numbers-wrapper { color: #a8b5c7; }
 .vp-doc div[class*='language-'] ::selection { color: #fff; background: #1d5f99; }
 .vp-doc table { display: block; overflow-x: auto; }
+/* API tables keep native table layout inside an independently scrollable region. */
+.vp-doc .amb-api-table-scroll { width: 100%; max-width: 100%; margin: 20px 0; overflow-x: auto; }
+.vp-doc .amb-api-table-scroll table:focus-visible { outline: 2px solid #1d5f99; outline-offset: -2px; }
+.vp-doc .amb-api-table-scroll table { display: table; width: 100%; margin: 0; border-collapse: collapse; table-layout: auto; }
+.vp-doc .amb-api-table-scroll :is(th, td) { padding: 10px 12px; border: 1px solid var(--vp-c-divider); vertical-align: top; overflow-wrap: anywhere; }
+.vp-doc .amb-api-table-scroll th { background: #eaf3fb; color: #102b4e; font-weight: 600; }
+.vp-doc .amb-api-table-scroll tbody tr { background: #fff; }
+.vp-doc .amb-api-table-scroll tbody tr:nth-child(even) { background: #f8fbff; }
+.vp-doc .amb-api-table-scroll code { white-space: normal; overflow-wrap: anywhere; color: #173c60; }
+.vp-doc .amb-api-table-scroll a { color: #164a78; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(4):last-child) { min-width: 40rem; table-layout: fixed; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(4):last-child) th:nth-child(1) { width: 20%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(4):last-child) th:nth-child(2) { width: 25%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(4):last-child) th:nth-child(3) { width: 15%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(4):last-child) th:nth-child(4) { width: 40%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(5):last-child) { min-width: 44rem; table-layout: fixed; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(5):last-child) th:nth-child(1) { width: 20%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(5):last-child) th:nth-child(2) { width: 20%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(5):last-child) th:nth-child(3) { width: 13%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(5):last-child) th:nth-child(4) { width: 14%; }
+.vp-doc .amb-api-table-scroll table:has(> thead > tr > th:nth-child(5):last-child) th:nth-child(5) { width: 33%; }
 .VPDoc { padding: 0; }
 .VPDoc > .container { padding: 32px 24px 96px; }
 .amb-docs-footer { container-type: inline-size; }

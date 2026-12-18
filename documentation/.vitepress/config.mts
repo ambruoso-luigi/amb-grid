@@ -68,6 +68,19 @@ export default defineConfig({
         const html = fence(tokens, index, options, env, renderer);
         return env.relativePath?.startsWith('it/') ? html.replace('title="Copy Code"', 'title="Copia codice"') : html;
       };
+      const isApiPage = (env: { relativePath?: string }) => /^(?:it|en)\/api\//.test(env.relativePath ?? '');
+      const tableOpen = md.renderer.rules.table_open;
+      const tableClose = md.renderer.rules.table_close;
+      md.renderer.rules.table_open = (tokens, index, options, env, renderer) => {
+        const table = tableOpen ? tableOpen(tokens, index, options, env, renderer) : renderer.renderToken(tokens, index, options);
+        if (!isApiPage(env)) return table;
+        const label = env.relativePath.startsWith('it/') ? 'Tabella API scorrevole' : 'Scrollable API table';
+        return `<div class="amb-api-table-scroll" role="region" aria-label="${label}">\n${table}`;
+      };
+      md.renderer.rules.table_close = (tokens, index, options, env, renderer) => {
+        const table = tableClose ? tableClose(tokens, index, options, env, renderer) : renderer.renderToken(tokens, index, options);
+        return isApiPage(env) ? `${table}</div>\n` : table;
+      };
     }
   },
   themeConfig: { search: { provider: 'local', options: { locales: {
