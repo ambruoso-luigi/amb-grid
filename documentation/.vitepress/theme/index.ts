@@ -6,6 +6,7 @@ import { mountDemoFooter, syncDemoFooter } from '../../../src/demo/demo-footer.j
 import { readDemoLanguage, writeDemoLanguage } from '../../../src/demo/demo-language-switch.js';
 import { data as pages } from './pages.data';
 import { languageDestination } from './language-navigation.mjs';
+import { enhanceMobileOutline } from './mobile-outline';
 import './style.css';
 
 const Layout = defineComponent({
@@ -19,6 +20,7 @@ const Layout = defineComponent({
     let cleanupFooter = () => {};
     let cleanupSearch = () => {};
     let cleanupSidebar = () => {};
+    let cleanupOutline = () => {};
     const languageForPath = (path: string) => path.startsWith('/docs/en/') ? 'en' : 'it';
     const syncRoute = () => {
       const language = languageForPath(route.path);
@@ -29,6 +31,8 @@ const Layout = defineComponent({
       navbar.value?.querySelector('[data-navbar-label="documentation"]')?.closest('a')?.setAttribute('href', `/docs/${language}/`);
     };
     onMounted(() => {
+      const layout = navbar.value?.closest('.Layout');
+      if (layout) cleanupOutline = enhanceMobileOutline(layout);
       const sidebar = document.querySelector<HTMLElement>('.VPSidebar');
       if (sidebar) {
         // VitePress owns expansion state; expose that state to assistive technology.
@@ -120,7 +124,7 @@ const Layout = defineComponent({
       else syncRoute();
     });
     watch(() => route.path, () => { if (typeof document !== 'undefined') syncRoute(); });
-    onBeforeUnmount(() => { cleanupSearch(); cleanupSidebar(); });
+    onBeforeUnmount(() => { cleanupSearch(); cleanupSidebar(); cleanupOutline(); });
     onUnmounted(() => { nav?.destroy(); cleanupFooter(); });
     return () => h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { ref: navbar, class: 'amb-docs-navbar' }),

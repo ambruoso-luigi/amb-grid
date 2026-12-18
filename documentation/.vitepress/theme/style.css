@@ -87,6 +87,29 @@
     padding-right: max(0px, (100vw - var(--vp-layout-max-width)) / 2);
   }
 }
+@media (max-width: 1279px) {
+  .VPLocalNav { min-height: 48px; }
+  .VPLocalNav .VPLocalNavOutlineDropdown .items {
+    top: 100%;
+    right: 16px;
+    left: 16px;
+    width: auto;
+    max-height: calc(100vh - var(--vp-layout-top-height) - 48px - 16px);
+    max-height: calc(100dvh - var(--vp-layout-top-height) - 48px - 16px);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    border-color: var(--vp-c-divider);
+    background: var(--vp-sidebar-bg-color);
+    scrollbar-width: thin;
+    scrollbar-color: #9eb4c9 transparent;
+  }
+  .VPLocalNav .VPLocalNavOutlineDropdown .items::-webkit-scrollbar { width: 7px; }
+  .VPLocalNav .VPLocalNavOutlineDropdown .items::-webkit-scrollbar-thumb { background: #9eb4c9; border-radius: 4px; }
+  .VPLocalNavOutlineDropdown .header, .VPLocalNavOutlineDropdown .outline { background: var(--vp-sidebar-bg-color); }
+  .VPLocalNavOutlineDropdown .outline-link { padding-right: 16px; padding-left: 16px; }
+  .VPLocalNavOutlineDropdown .outline-link.is-current { color: var(--vp-c-brand-1); background: #e5f1fb; font-weight: 600; }
+  .VPLocalNavOutlineDropdown button:focus-visible, .VPLocalNavOutlineDropdown a:focus-visible { outline: 2px solid #1d5f99; outline-offset: -2px; }
+}
 @media (max-width: 959px) {
   :root { --vp-layout-top-height: 64px; --vp-nav-height: 0px; }
   .VPNav { top: 0; }
@@ -108,4 +131,5 @@
 @media (max-width: 639px) { .vp-doc h1 { font-size: 32px; } }
 @media (prefers-reduced-motion: reduce) {
   .VPSidebar, .VPSidebar .caret-icon, .VPSidebar .text { transition: none; }
+  .VPLocalNavOutlineDropdown .items { transition: none; }
 }
