@@ -39,9 +39,11 @@ Una distruzione riuscita consente di creare una nuova griglia nello stesso conte
 
 <code>void</code>
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L264)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/lifecycle-methods.js#L52)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L264) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/lifecycle-methods.js#L52)
+
+</div>
 
 ## CRUD e stati delle righe {#crud-row-states}
 
@@ -65,9 +67,11 @@ A differenza di <code>getStateReport()</code>, restituisce soltanto inserimenti,
 
 <code>&#123;inserted: object[], updated: object[], deleted: object[]&#125;</code> — Insieme corrente delle modifiche raggruppate.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3588)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L29)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3588) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L29)
+
+</div>
 
 ### getStateReport {#getstatereport}
 
@@ -116,9 +120,11 @@ Il report è uno snapshot più ampio di <code>getChanges()</code>: descrive righ
 
 Tipo JSDoc dell’implementazione: <code>&#123;   hasChanges: boolean,   hasErrors: boolean,   totalRows: number,   changedRowsCount: number,   errorRowsCount: number,   validChangedRowsCount: number,   invalidChangedRowsCount: number,   rows: object[],   changedRows: object[],   validChangedRows: object[],   invalidChangedRows: object[],   changes: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   validChanges: &#123;inserted: object[], updated: object[], deleted: object[]&#125;,   errors: &#123;hasErrors: boolean, rows: object[], cells: object[]&#125; &#125;</code>
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3661)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L60)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3661) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L60)
+
+</div>
 
 ### getSavePayload {#getsavepayload}
 
@@ -144,9 +150,11 @@ L'oggetto delle opzioni fornito viene inoltrato senza modifiche. Valori predefin
 
 [<code>SavePayload</code>](#type-savepayload) — Payload di salvataggio generato dal livello CRUD corrente.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3783)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L82)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3783) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L82)
+
+</div>
 
 ### addRow {#addrow}
 
@@ -170,9 +178,11 @@ Aggiunge una riga gestita dal ciclo di vita CRUD di AMB.
 
 <code>object&#124;Promise&lt;object&gt;</code> — Row Component o Promise restituiti direttamente da <code>CrudHelper</code>.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2536)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L100)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2536) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L100)
+
+</div>
 
 ### updateRow {#updaterow}
 
@@ -208,9 +218,11 @@ L'identificativo può essere un id del backend o <code>_ambTempId</code>. <code>
 
 <code>object&#124;null</code> — Row Component, oppure <code>null</code> quando non è possibile aggiornare la riga.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2946)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L148)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2946) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L148)
+
+</div>
 
 ### deleteRow {#deleterow}
 
@@ -244,9 +256,11 @@ Una nuova riga viene rimossa fisicamente; una riga già persistita viene ripulit
 
 <code>boolean</code> — Boolean restituito direttamente da <code>CrudHelper</code>.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3304)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L167)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3304) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L167)
+
+</div>
 
 ### rollbackRow {#rollbackrow}
 
@@ -280,9 +294,11 @@ Una nuova riga viene rimossa, mentre le righe modificate o eliminate vengono rip
 
 <code>boolean</code> — Boolean restituito direttamente da <code>CrudHelper</code>.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3344)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L182)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3344) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L182)
+
+</div>
 
 ## Integrazione backend {#backend-integration}
 
@@ -333,9 +349,11 @@ grid.applyBackendIds(response.insertedIds);
 const result = grid.markValidChangesSaved();
 ```
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2806)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L212)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2806) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L212)
+
+</div>
 
 ### markRowSaved {#markrowsaved}
 
@@ -359,9 +377,11 @@ Le righe nuove e modificate vengono consolidate; una riga eliminata confermata p
 
 <code>boolean</code> — Boolean restituito direttamente da <code>CrudHelper</code>.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3496)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L230)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3496) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L230)
+
+</div>
 
 ## Validazione {#validation}
 
@@ -387,9 +407,11 @@ L'operazione può aggiornare gli errori di validazione e gli indicatori visivi d
 
 <code>&#123;isValid: boolean, rows: object[], errors: object[]&#125;</code> — Report di validazione degli inserimenti e aggiornamenti pendenti.
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2039)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L113)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2039) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L113)
+
+</div>
 
 ### addCellValidator {#addcellvalidator}
 
@@ -442,9 +464,11 @@ La registrazione non valida i dati esistenti né modifica gli errori e gli indic
 
 Tipo JSDoc dell’implementazione: <code>undefined</code>
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L44)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L44)
+
+</div>
 
 ## Eventi {#events}
 
@@ -493,9 +517,11 @@ const unsubscribe = grid.onCrud(
 unsubscribe();
 ```
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257)
+<div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L488)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L488)
+
+</div>
 
 ## Tipi correlati {#related-types}
 
@@ -507,7 +533,11 @@ Politica usata per decidere se le modifiche CRUD pendenti costituiscono un candi
 type SavePolicy = 'all-or-nothing'|'valid-only';
 ```
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L43)
+
+</div>
 
 ### SavePayloadOptions {#type-savepayloadoptions}
 
@@ -519,7 +549,11 @@ Opzioni usate per comporre un payload di salvataggio AMB Grid.
 | <code>onlyValid</code> | <code>boolean</code> | No | <code>true</code> | Usa soltanto le modifiche valide. <code>false</code> rimane supportato con <code>all-or-nothing</code>. |
 | <code>includeInvalid</code> | <code>boolean</code> | No | <code>false</code> | Espone come metadati diagnostici le righe modificate non valide. |
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L49)
+
+</div>
 
 ### SavePayload {#type-savepayload}
 
@@ -542,7 +576,11 @@ Candidato al salvataggio in sola lettura generato dallo stato CRUD corrente.
 | <code>changes</code> | <code>&#123;inserted: object[], updated: object[], deleted: object[]&#125;</code> | Sì | Modifiche composte secondo la politica richiesta e le opzioni legacy. |
 | <code>invalidChangedRows</code> | <code>object[]</code> | Sì | Dettagli diagnostici facoltativi sulle modifiche non valide. |
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L58)
+
+</div>
 
 ### AMBGridEventCallback {#type-ambgrideventcallback}
 
@@ -554,7 +592,11 @@ type AMBGridEventCallback = (...args: unknown[]) => void;
 | --- | --- | --- | --- |
 | <code>args</code> | <code>...unknown[]</code> | Sì | Payload specifico dell'evento. |
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L232)
+
+</div>
 
 ### AMBGridCrudUnsubscribe {#type-ambgridcrudunsubscribe}
 
@@ -562,7 +604,11 @@ type AMBGridEventCallback = (...args: unknown[]) => void;
 type AMBGridCrudUnsubscribe = () => void;
 ```
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L252)
+
+</div>
 
 ### AMBGridOnCrud {#type-ambgridoncrud}
 
@@ -577,7 +623,11 @@ type AMBGridOnCrud = (eventName: string, callback: AMBGridEventCallback) => AMBG
 
 [<code>AMBGridCrudUnsubscribe</code>](#type-ambgridcrudunsubscribe) — Funzione di annullamento della sottoscrizione.
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257)
+
+</div>
 
 ### AMBValidationScope {#type-ambvalidationscope}
 
@@ -585,7 +635,11 @@ type AMBGridOnCrud = (eventName: string, callback: AMBGridEventCallback) => AMBG
 type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 ```
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L450)
+
+</div>
 
 ### AMBValidatorRegistrationOptions {#type-ambvalidatorregistrationoptions}
 
@@ -594,7 +648,11 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 | <code>scope</code> | [<code>AMBValidationScope</code>](#type-ambvalidationscope) | No | <code>'cell'</code> | Ambito usato per la riconciliazione automatica. |
 | <code>dependsOn</code> | <code>string[]&#124;'*'</code> | No | — | Modifiche ai campi che possono invalidare il validatore. |
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L454)
+
+</div>
 
 ### AMBGridCellValidator {#type-ambgridcellvalidator}
 
@@ -611,7 +669,11 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 
 <code>boolean</code> — Indica se il valore è valido.
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L441)
+
+</div>
 
 ### AMBGridAddCellValidator {#type-ambgridaddcellvalidator}
 
@@ -626,7 +688,11 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 | <code>validateFn</code> | [<code>AMBGridCellValidator</code>](#type-ambgridcellvalidator) | Sì | Callback del validatore. |
 | <code>options</code> | [<code>AMBValidatorRegistrationOptions</code>](#type-ambvalidatorregistrationoptions) | No | Metadati delle dipendenze per la validazione automatica. |
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
+
+</div>
 
 ### StateReportRow {#type-statereportrow}
 
@@ -649,7 +715,11 @@ Snapshot di sola lettura della riga incluso in un report dello stato CRUD.
 | <code>before</code> | <code>object&#124;null</code> | Sì | Dati applicativi originali puliti, oppure <code>null</code> per le nuove righe. |
 | <code>after</code> | <code>object</code> | Sì | Dati applicativi correnti puliti. |
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L91)
+
+</div>
 
 ### StateReportCellError {#type-statereportcellerror}
 
@@ -660,5 +730,9 @@ Un errore di validazione a livello di cella incluso nella riga di un report di s
 | <code>field</code> | <code>string</code> | Sì | Campo applicativo con un errore. |
 | <code>message</code> | <code>string</code> | Sì | Messaggio di errore. |
 
+<div class="amb-api-sources">
+
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L83)
+
+</div>
 

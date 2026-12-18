@@ -3,6 +3,12 @@ const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
 export const description = text => String(text ?? '').replace(/\r\n?/g, '\n').trim()
   .split(/(`[^`\n]+`)/g).map(part => part.startsWith('`') && part.endsWith('`') ? code(part.slice(1, -1)) : escape(part)).join('');
 const source = item => `https://github.com/ambruoso-luigi/amb-grid/blob/main/${item.source}#L${item.line}`;
+const sourceLinks = (item, locale, contract) => {
+  const links = [];
+  if (contract?.line) links.push(`[${locale === 'it' ? 'Sorgente del contratto' : 'Contract source'}](${source(contract)})`);
+  links.push(`[${locale === 'it' ? 'Sorgente' : 'Source'}](${source(item)})`);
+  return ['<div class="amb-api-sources">', '', links.join(' '), '', '</div>', ''];
+};
 const warningIt = {
   missingDescription: () => 'Descrizione JSDoc assente.',
   implementationParameter: (name, contract) => `Il parametro ${name} dell'implementazione è assente dal contratto pubblico ${contract}.`,
@@ -87,8 +93,7 @@ function block(item, locale, types, warnings) {
   const implementationReturn = item.implementation?.returns[0]?.originalType;
   if (implementationReturn && implementationReturn !== item.returns[0]?.originalType) out.push(`${locale === 'it' ? 'Tipo JSDoc dell’implementazione' : 'Implementation JSDoc return type'}: ${code(implementationReturn)}`, '');
   if (item.examples.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(e => [fence(e, 'js'), '']));
-  if (item.publicContract?.line) out.push(`[${locale === 'it' ? 'Sorgente del contratto' : 'Contract source'}](${source(item.publicContract)})`, '');
-  out.push(`[${locale === 'it' ? 'Sorgente' : 'Source'}](${source(item)})`, '');
+  out.push(...sourceLinks(item, locale, item.publicContract));
   return out.join('\n');
 }
 function renderType(item, locale, types) {
@@ -101,7 +106,7 @@ function renderType(item, locale, types) {
     if (item.returns[0]?.description) out.push(`${typeReference(item.returns[0].originalType, types)} — ${description(item.returns[0].description)}`, '');
   } else if (item.type && item.type !== 'object') out.push(fence(`type ${item.name} = ${item.type};`), '');
   if (item.properties.length) out.push(table(item.properties, locale, types), '');
-  out.push(`[${locale === 'it' ? 'Sorgente' : 'Source'}](${source(item)})`, '');
+  out.push(...sourceLinks(item, locale));
   return out.join('\n');
 }
 export function render(model, locale) {
