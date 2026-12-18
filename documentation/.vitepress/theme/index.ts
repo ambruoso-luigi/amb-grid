@@ -70,14 +70,27 @@ const Layout = defineComponent({
         search.before(placeholder);
         const desktop = window.matchMedia('(min-width: 960px)');
         const placeSearch = () => {
-          if (desktop.matches && sidebarSearch.value) sidebarSearch.value.appendChild(search);
-          else placeholder.before(search);
+          if (desktop.matches && sidebarSearch.value) {
+            sidebarSearch.value.appendChild(search);
+          } else if (!desktop.matches) {
+            const container = document.querySelector<HTMLElement>('.VPLocalNav > .container');
+            const outline = container?.querySelector<HTMLElement>('.VPLocalNavOutlineDropdown');
+            if (container && outline) container.insertBefore(search, outline);
+            else placeholder.before(search);
+          } else {
+            placeholder.before(search);
+          }
         };
         const stopWatching = watch(sidebarSearch, placeSearch, { flush: 'sync' });
+        // VitePress may replace the local navigation when the route changes.
+        const layout = navbar.value?.closest('.Layout');
+        const observer = new MutationObserver(placeSearch);
+        if (layout) observer.observe(layout, { childList: true });
         desktop.addEventListener('change', placeSearch);
         placeSearch();
         cleanupSearch = () => {
           stopWatching();
+          observer.disconnect();
           desktop.removeEventListener('change', placeSearch);
           placeholder.before(search);
           placeholder.remove();

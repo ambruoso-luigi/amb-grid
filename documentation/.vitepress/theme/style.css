@@ -88,13 +88,22 @@
   }
 }
 @media (max-width: 959px) {
-  :root { --vp-layout-top-height: 64px; --vp-nav-height: 48px; }
-  /* The shared navbar provides the site menu and language selector. Keep
-     VitePress's search in its existing navbar until its final placement. */
+  :root { --vp-layout-top-height: 64px; --vp-nav-height: 0px; }
   .VPNav { top: 0; }
+  /* Keep the native search accessible on pages without a local navigation. */
+  .VPNav:has(.VPNavBarSearch) { --vp-nav-height: 48px; }
+  .VPNav:not(:has(.VPNavBarSearch)) { display: none; }
   .VPNavBarHamburger, .VPNavScreen { display: none !important; }
   .VPNavBar:not(.home) { background: var(--vp-sidebar-bg-color); }
-  .VPNavBarSearch .DocSearch-Button { height: 48px; }
+  .VPLocalNav { background: var(--vp-sidebar-bg-color); }
+  .VPLocalNav > .container { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 48px; }
+  .VPLocalNav .menu { justify-self: start; min-height: 48px; padding: 0 12px; }
+  .VPLocalNav .VPNavBarSearch { grid-column: 2; justify-content: center; }
+  .VPLocalNav .DocSearch-Button { justify-content: center; width: 48px; height: 48px; padding: 0; background: transparent; }
+  .VPLocalNav .DocSearch-Search-Icon { margin: 0; }
+  .VPLocalNav .DocSearch-Button-Placeholder, .VPLocalNav .DocSearch-Button-Keys { display: none; }
+  .VPLocalNav .VPLocalNavOutlineDropdown { grid-column: 3; justify-self: end; padding: 0 12px; }
+  .VPLocalNav .VPLocalNavOutlineDropdown > button { min-height: 48px; }
 }
 @media (max-width: 639px) { .vp-doc h1 { font-size: 32px; } }
 @media (prefers-reduced-motion: reduce) {
