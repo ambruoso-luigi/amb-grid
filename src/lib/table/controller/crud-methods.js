@@ -1,3 +1,5 @@
+/** @import { StateReport } from '../../crud-helper.js' */
+
 /**
  * Creates the AMB-owned CRUD facade methods exposed by the public controller.
  *
@@ -40,22 +42,7 @@ export const createCrudMethods = ({ crud }) => ({
      * from `CrudHelper`; treat it as a read snapshot and do not mutate it
      * expecting to update AMB Grid state.
      *
-     * @returns {{
-     *   hasChanges: boolean,
-     *   hasErrors: boolean,
-     *   totalRows: number,
-     *   changedRowsCount: number,
-     *   errorRowsCount: number,
-     *   validChangedRowsCount: number,
-     *   invalidChangedRowsCount: number,
-     *   rows: object[],
-     *   changedRows: object[],
-     *   validChangedRows: object[],
-     *   invalidChangedRows: object[],
-     *   changes: {inserted: object[], updated: object[], deleted: object[]},
-     *   validChanges: {inserted: object[], updated: object[], deleted: object[]},
-     *   errors: {hasErrors: boolean, rows: object[], cells: object[]}
-     * }} Complete AMB Grid state report.
+     * @returns {StateReport} Complete AMB Grid state report.
      */
     getStateReport() {
         return crud.getStateReport();

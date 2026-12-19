@@ -648,5 +648,80 @@
         "id":  "type.StateReportCellError.properties.message",
         "hash":  "d0e4554d43496712d28dd2fcfd27b76cd7a6decd183a8bebe42a49d6e953f3bc",
         "text":  "Messaggio di errore."
+    },
+    {
+        "id": "type.StateReport.description",
+        "hash": "f1bdd1d871547f02c5e513c25122a7f90a6620544347ccac0e3264081b44a480",
+        "text": "Snapshot completo dello stato CRUD delle righe, degli errori e delle modifiche."
+    },
+    {
+        "id": "type.StateReport.properties.hasChanges",
+        "hash": "da99c90c8b0ab8a0e58767e79bfd9c5271edecfb0d2f38bbc479790ff570476f",
+        "text": "Indica se almeno una riga presenta modifiche in sospeso."
+    },
+    {
+        "id": "type.StateReport.properties.hasErrors",
+        "hash": "8d3f605dbc006798fd812f3287b3e48fde410ef5ad50e9a78f84fa75d57d5ec8",
+        "text": "Indica se almeno una riga presenta errori registrati."
+    },
+    {
+        "id": "type.StateReport.properties.totalRows",
+        "hash": "ec23a258deb434105c6fcd6e71d95908a8e256109e21677eacb985b4549e697e",
+        "text": "Numero di righe gestite."
+    },
+    {
+        "id": "type.StateReport.properties.changedRowsCount",
+        "hash": "3bf3c57630a36c6ac8b6351047eb5c894b4bbeb4e182d61850b3a71c4d432c67",
+        "text": "Numero di righe modificate."
+    },
+    {
+        "id": "type.StateReport.properties.errorRowsCount",
+        "hash": "52eba0f4ef1dfed2de5695d337fd7efa5adb0f0cc524373706e35377b903b335",
+        "text": "Numero di righe con errori."
+    },
+    {
+        "id": "type.StateReport.properties.validChangedRowsCount",
+        "hash": "685f8b2d92eda0b85e8c9bf48d925e7c6c63d4886b95dcf5a7a53950499c16d6",
+        "text": "Numero di righe modificate valide."
+    },
+    {
+        "id": "type.StateReport.properties.invalidChangedRowsCount",
+        "hash": "49d8c8104053e06a1e84341d16cbcee6c8514a17ba9cad3970032c91fc0d1805",
+        "text": "Numero di righe modificate non valide."
+    },
+    {
+        "id": "type.StateReport.properties.rows",
+        "hash": "01cb7ad92c1490a4374a36da998874f22189255dbe8032836d0ed063c798f771",
+        "text": "Snapshot di tutte le righe gestite."
+    },
+    {
+        "id": "type.StateReport.properties.changedRows",
+        "hash": "858181039521d8683a4a4da7442f8b09924ffa795ed961f6a2f18d96064597de",
+        "text": "Snapshot delle righe modificate."
+    },
+    {
+        "id": "type.StateReport.properties.validChangedRows",
+        "hash": "be01233000f12295e937618fa55c56b65affaaccba4cb05cc752115826005e9b",
+        "text": "Snapshot delle righe modificate valide."
+    },
+    {
+        "id": "type.StateReport.properties.invalidChangedRows",
+        "hash": "d2ebcbbd6ad7e92651723e15ae1022bcffe9984aaaaa1cde95d3f6fab2e2a8c0",
+        "text": "Snapshot delle righe modificate non valide."
+    },
+    {
+        "id": "type.StateReport.properties.changes",
+        "hash": "261b15106531f6c5ec0d7beb6401e1412a4355788cf81a8c509942b1bdf33b5f",
+        "text": "Tutte le modifiche in sospeso raggruppate per operazione."
+    },
+    {
+        "id": "type.StateReport.properties.validChanges",
+        "hash": "51969d0d0bc10b17998cbe06646b328dd29a3d630acaa8003ed1af4a6ffe2d5a",
+        "text": "Modifiche valide in sospeso raggruppate per operazione."
+    },
+    {
+        "id": "type.StateReport.properties.errors",
+        "hash": "da27c5f9dfe9685fef26a0d16a906f68b6cbcd0ffd59ee71738c5af85d6346cb",
+        "text": "Errori registrati di righe e celle."
     }
 ]

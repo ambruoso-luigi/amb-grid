@@ -108,6 +108,25 @@ const normalizeCellValidatorDescriptor = validator => {
  * @property {object} after - Clean current application data.
  */
 
+/**
+ * Complete snapshot of CRUD row state, errors and changes.
+ * @typedef {object} StateReport
+ * @property {boolean} hasChanges - Whether any row has pending changes.
+ * @property {boolean} hasErrors - Whether any row has tracked errors.
+ * @property {number} totalRows - Number of managed rows.
+ * @property {number} changedRowsCount - Number of changed rows.
+ * @property {number} errorRowsCount - Number of rows with errors.
+ * @property {number} validChangedRowsCount - Number of valid changed rows.
+ * @property {number} invalidChangedRowsCount - Number of invalid changed rows.
+ * @property {StateReportRow[]} rows - Snapshots of all managed rows.
+ * @property {StateReportRow[]} changedRows - Snapshots of changed rows.
+ * @property {StateReportRow[]} validChangedRows - Snapshots of valid changed rows.
+ * @property {StateReportRow[]} invalidChangedRows - Snapshots of invalid changed rows.
+ * @property {{inserted: object[], updated: object[], deleted: object[]}} changes - All pending changes grouped by operation.
+ * @property {{inserted: object[], updated: object[], deleted: object[]}} validChanges - Valid pending changes grouped by operation.
+ * @property {{hasErrors: boolean, rows: object[], cells: object[]}} errors - Tracked row and cell errors.
+ */
+
 const cloneData = (data) => {
     if (typeof structuredClone === 'function') {
         return structuredClone(data);
@@ -3641,22 +3660,7 @@ export class CrudHelper {
     /**
      * Return a complete read-only snapshot of row state, errors, and save-ready changes.
      *
-     * @returns {{
-     *   hasChanges: boolean,
-     *   hasErrors: boolean,
-     *   totalRows: number,
-     *   changedRowsCount: number,
-     *   errorRowsCount: number,
-     *   validChangedRowsCount: number,
-     *   invalidChangedRowsCount: number,
-     *   rows: StateReportRow[],
-     *   changedRows: StateReportRow[],
-     *   validChangedRows: StateReportRow[],
-     *   invalidChangedRows: StateReportRow[],
-     *   changes: {inserted: object[], updated: object[], deleted: object[]},
-     *   validChanges: {inserted: object[], updated: object[], deleted: object[]},
-     *   errors: {hasErrors: boolean, rows: object[], cells: object[]}
-     * }} Full table state report.
+     * @returns {StateReport} Full table state report.
      */
     getStateReport() {
         const rows = this._getManagedRows().map(row => {

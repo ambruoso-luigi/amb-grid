@@ -1483,12 +1483,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#getStateReport",
-      "documentation": "published",
-      "issues": [
-        {
-          "code": "returnType"
-        }
-      ]
+      "documentation": "published"
     },
     {
       "id": "controller.getSavePayload",

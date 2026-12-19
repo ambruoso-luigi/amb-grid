@@ -3,6 +3,20 @@ import { AMB } from '../../dist-lib/index.js';
 const grid = AMB.table({ selector: '#grid', columns: [] });
 const validate = () => true;
 
+const report = grid.getStateReport();
+const collections = [report.rows, report.changedRows, report.validChangedRows, report.invalidChangedRows];
+for (const rows of collections) {
+    for (const row of rows) {
+        const valid: boolean = row.isValid;
+        const fields: string[] = row.changedFields;
+        const errors: { field: string; message: string }[] = row.cellErrors;
+        void [valid, fields, errors];
+    }
+}
+const counts: number[] = [report.totalRows, report.changedRowsCount, report.errorRowsCount, report.validChangedRowsCount, report.invalidChangedRowsCount];
+const flags: boolean[] = [report.hasChanges, report.hasErrors, report.errors.hasErrors];
+void [counts, flags, report.changes.inserted, report.validChanges.updated, report.errors.rows, report.errors.cells];
+
 grid.addCellValidator('name', 'Invalid', validate);
 grid.addCellValidator('name', 'Invalid', () => ({ isValid: true }));
 grid.addCellValidator('name', 'Invalid', () => ({ isValid: false, message: 'Specific', code: 'invalid' }));

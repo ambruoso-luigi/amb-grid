@@ -212,10 +212,34 @@ test('validates all real public inventories using one shared extraction', async 
   assert.ok(system.get('callback.AMBGridCellValidator').references.includes('AMBGridValidationResult'));
   assert.ok(!system.issues.some(issue => issue.id.startsWith('normalizer:addCellValidator:parameterType:') && issue.code === 'parameterType' && issue.args?.[0] === 'message'));
   assert.ok(!system.issues.some(issue => issue.id.startsWith('normalizer:addCellValidator:callbackResult:')));
+  assert.equal(system.get('type.StateReport').publication.published, true);
+  assert.ok(system.get('type.StateReport').references.includes('StateReportRow'));
+  assert.ok(system.get('type.StateReportRow').references.includes('StateReportCellError'));
+  assert.ok(!system.issues.some(issue => issue.id.startsWith('normalizer:getStateReport:returnType:')));
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));
   for(const issue of system.issues) t.diagnostic(JSON.stringify(issue));
+});
+
+test('state report shares its precise return contract and renders in both locales', async () => {
+  const { root } = await import('./inventory-system.mjs');
+  const { extract } = await import('./extract.mjs');
+  const model = normalize(root, extract(root));
+  const method = model.categories.flatMap(group => group.methods).find(item => item.name === 'getStateReport');
+  assert.equal(method.publicContract.returns[0].originalType, 'StateReport');
+  assert.equal(method.implementation.returns[0].originalType, 'StateReport');
+  const report = model.types.find(type => type.name === 'StateReport');
+  for (const name of ['rows', 'changedRows', 'validChangedRows', 'invalidChangedRows']) {
+    assert.equal(report.properties.find(property => property.name === name).originalType, 'StateReportRow[]');
+  }
+  const italian = structuredClone(model);
+  translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+  for (const [locale, data] of [['en', model], ['it', italian]]) {
+    const page = render(data, locale);
+    assert.ok(page.includes('StateReport'));
+    for (const name of ['changedRows', 'validChangedRows', 'invalidChangedRows']) assert.ok(page.includes(name));
+  }
 });
 
 test('AST checks accept equivalent member and destructuring syntax', async () => {

@@ -7,6 +7,6 @@ export const groups = [
   { id: 'events', title: 'Events', titleIt: 'Eventi', file: 'crud-methods.js', methods: ['onCrud'] }
 ];
 export const relatedTypes = {
-  'src/lib/crud-helper.js': ['SavePolicy', 'SavePayloadOptions', 'SavePayload'],
+  'src/lib/crud-helper.js': ['SavePolicy', 'SavePayloadOptions', 'SavePayload', 'StateReport', 'StateReportRow', 'StateReportCellError'],
   'src/lib/table/table-factory.js': ['AMBGridEventCallback', 'AMBGridCrudUnsubscribe', 'AMBGridOnCrud', 'AMBValidationScope', 'AMBValidatorRegistrationOptions', 'AMBGridValidationResult', 'AMBGridCellValidator', 'AMBGridAddCellValidator']
 };

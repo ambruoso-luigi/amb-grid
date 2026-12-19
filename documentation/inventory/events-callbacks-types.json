@@ -771,6 +771,9 @@
       "category": "Calculation",
       "kind": "inline-callback",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "canonicalStatus": "unformalized",
+      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
+      "editorialEvidence": "documentation/en/guides/column-calculations.md#custom",
       "accessPaths": [
         "topCalc",
         "bottomCalc"
@@ -779,10 +782,7 @@
         "table.columns"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published",
-      "canonicalStatus": "unformalized",
-      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
-      "editorialEvidence": "documentation/en/guides/column-calculations.md#custom"
+      "documentation": "not-published"
     },
     {
       "id": "callback.calculation.parameters",
@@ -791,6 +791,9 @@
       "category": "Calculation",
       "kind": "inline-callback",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "canonicalStatus": "unformalized",
+      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
+      "editorialEvidence": "documentation/en/guides/column-calculations.md#configuration",
       "accessPaths": [
         "topCalcParams",
         "bottomCalcParams"
@@ -799,10 +802,7 @@
         "table.columns"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published",
-      "canonicalStatus": "unformalized",
-      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
-      "editorialEvidence": "documentation/en/guides/column-calculations.md#configuration"
+      "documentation": "not-published"
     },
     {
       "id": "callback.ImageViewerCallback",
@@ -2559,8 +2559,8 @@
         "controller.table"
       ],
       "classification": "ADVANCED",
-      "documentation": "not-published",
-      "reason": "Direct subscriptions use the underlying runtime reference and are outside controller-managed listener tracking."
+      "reason": "Direct subscriptions use the underlying runtime reference and are outside controller-managed listener tracking.",
+      "documentation": "not-published"
     },
     {
       "id": "event.engine.dynamic",
@@ -5049,19 +5049,6 @@
       "documentation": "not-published"
     },
     {
-      "id": "type.inline.src.lib.crud-helper.js.CrudHelper#getStateReport.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/crud-helper.js#CrudHelper#getStateReport",
-      "uses": [
-        "export.CrudHelper"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#markValidChangesSaved.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -5161,6 +5148,45 @@
       "source": "src/lib/crud-helper.js#SavePayload",
       "uses": [
         "type.SavePayload"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.crud-helper.js.StateReport.property.changes",
+      "name": "property.changes",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/crud-helper.js#StateReport",
+      "uses": [
+        "type.StateReport"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.crud-helper.js.StateReport.property.errors",
+      "name": "property.errors",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/crud-helper.js#StateReport",
+      "uses": [
+        "type.StateReport"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.crud-helper.js.StateReport.property.validChanges",
+      "name": "property.validChanges",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/crud-helper.js#StateReport",
+      "uses": [
+        "type.StateReport"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -6286,19 +6312,6 @@
       "source": "src/lib/table/controller/crud-methods.js#getErrors",
       "uses": [
         "controller.getErrors"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "type.inline.src.lib.table.controller.crud-methods.js.getStateReport.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/table/controller/crud-methods.js#getStateReport",
-      "uses": [
-        "controller.getStateReport"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -7732,6 +7745,23 @@
       "documentation": "published"
     },
     {
+      "id": "type.StateReport",
+      "name": "StateReport",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#StateReport",
+      "uses": [
+        "controller.getStateReport",
+        "export.CrudHelper"
+      ],
+      "references": [
+        "StateReportRow"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.StateReportCellError",
       "name": "StateReportCellError",
       "family": "Public Types",
@@ -7753,7 +7783,7 @@
       "kind": "typedef",
       "source": "src/lib/crud-helper.js#StateReportRow",
       "uses": [
-        "export.CrudHelper"
+        "type.StateReport"
       ],
       "references": [
         "StateReportCellError"
