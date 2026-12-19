@@ -191,7 +191,7 @@ can bypass AMB tracking.
 Documentation signature (not executable):
 
 ```text
-grid.updateRow(identifier: *, data: object): object|null
+grid.updateRow(identifier: *, patch: object): object|null
 ```
 
 Applies a partial patch through the AMB CRUD lifecycle.
@@ -202,23 +202,12 @@ rows are not updated. This AMB-aware method intentionally overrides the
 similarly named engine operation. <code>grid.table.updateRow(...)</code> is advanced
 direct access and can bypass AMB lifecycle tracking.
 
-> Contract note: Implementation parameter patch is absent from public contract CrudHelper['updateRowFields'].
-
-> Contract note: Public parameter data is absent from implementation documentation.
-
 #### Parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | <code>identifier</code> | <code>*</code> | Yes | Backend id or AMB temporary row id. |
-| <code>data</code> | <code>object</code> | Yes | Partial row data to apply. |
-
-#### Implementation JSDoc parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| <code>identifier</code> | <code>*</code> | Yes | Backend id or AMB temporary row id. |
-| <code>patch</code> | <code>object</code> | Yes | Partial row data forwarded unchanged. |
+| <code>patch</code> | <code>object</code> | Yes | Partial application data forwarded unchanged. |
 
 #### Returns
 
@@ -235,7 +224,7 @@ direct access and can bypass AMB lifecycle tracking.
 Documentation signature (not executable):
 
 ```text
-grid.deleteRow(id: *): boolean
+grid.deleteRow(identifier: *): boolean
 ```
 
 Applies a local deletion through the AMB CRUD lifecycle.
@@ -246,17 +235,7 @@ through a save-confirmation method. This method accepts one backend id or
 <code>_ambTempId</code>, sends no backend request, and intentionally overrides the
 engine's similarly named operation.
 
-> Contract note: Implementation parameter identifier is absent from public contract CrudHelper['deleteRow'].
-
-> Contract note: Public parameter id is absent from implementation documentation.
-
 #### Parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| <code>id</code> | <code>*</code> | Yes | Row identifier. |
-
-#### Implementation JSDoc parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -277,7 +256,7 @@ engine's similarly named operation.
 Documentation signature (not executable):
 
 ```text
-grid.rollbackRow(id: *): boolean
+grid.rollbackRow(identifier: *): boolean
 ```
 
 Rolls back the local CRUD changes for one row.
@@ -287,17 +266,7 @@ Snapshot data, lookup metadata, errors, markers and clean state remain
 owned by <code>CrudHelper</code>. The identifier is forwarded unchanged and this
 method sends no request to the backend.
 
-> Contract note: Implementation parameter identifier is absent from public contract CrudHelper['rollbackRow'].
-
-> Contract note: Public parameter id is absent from implementation documentation.
-
 #### Parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| <code>id</code> | <code>*</code> | Yes | Row identifier. |
-
-#### Implementation JSDoc parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

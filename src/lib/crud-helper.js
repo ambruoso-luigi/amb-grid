@@ -2959,10 +2959,10 @@ export class CrudHelper {
      * every patched field.
      *
      * @param {*} identifier - Backend id or temporary AMB id.
-     * @param {object} data - Partial row data to apply.
+     * @param {object} patch - Partial application data to apply.
      * @returns {object|null} Updated row, or null when it cannot be updated.
      */
-    updateRowFields(identifier, data) {
+    updateRowFields(identifier, patch) {
         const row = this.findRowByKey(identifier);
 
         if (!row) {
@@ -2974,10 +2974,10 @@ export class CrudHelper {
             return null;
         }
 
-        const patch = data && typeof data === 'object' ? data : {};
-        const changedFields = Object.keys(patch);
+        const normalizedPatch = patch && typeof patch === 'object' ? patch : {};
+        const changedFields = Object.keys(normalizedPatch);
 
-        this._patchRow(row, patch);
+        this._patchRow(row, normalizedPatch);
         this._markRowModified(row);
 
         changedFields.forEach(field => {
@@ -3317,7 +3317,7 @@ export class CrudHelper {
     /**
      * Mark an existing row as deleted, or remove it when it has not been saved yet.
      *
-     * @param {*} id - Row identifier.
+     * @param {*} identifier - Backend id or AMB temporary row id.
      * @returns {boolean} True when the row was found and deleted or marked for deletion.
      */
     deleteRow(identifier) {
@@ -3357,7 +3357,7 @@ export class CrudHelper {
     /**
      * Restore a row to its original data and clear local tracking markers.
      *
-     * @param {*} id - Row identifier.
+     * @param {*} identifier - Backend id or AMB temporary row id.
      * @returns {boolean} True when the rollback completed.
      */
     rollbackRow(identifier) {

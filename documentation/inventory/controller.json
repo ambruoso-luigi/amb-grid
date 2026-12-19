@@ -1527,22 +1527,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#updateRow",
-      "documentation": "published",
-      "issues": [
-        {
-          "code": "implementationParameter",
-          "args": [
-            "patch",
-            "CrudHelper['updateRowFields']"
-          ]
-        },
-        {
-          "code": "publicParameter",
-          "args": [
-            "data"
-          ]
-        }
-      ]
+      "documentation": "published"
     },
     {
       "id": "controller.deleteRow",
@@ -1553,22 +1538,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#deleteRow",
-      "documentation": "published",
-      "issues": [
-        {
-          "code": "implementationParameter",
-          "args": [
-            "identifier",
-            "CrudHelper['deleteRow']"
-          ]
-        },
-        {
-          "code": "publicParameter",
-          "args": [
-            "id"
-          ]
-        }
-      ]
+      "documentation": "published"
     },
     {
       "id": "controller.rollbackRow",
@@ -1579,22 +1549,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#rollbackRow",
-      "documentation": "published",
-      "issues": [
-        {
-          "code": "implementationParameter",
-          "args": [
-            "identifier",
-            "CrudHelper['rollbackRow']"
-          ]
-        },
-        {
-          "code": "publicParameter",
-          "args": [
-            "id"
-          ]
-        }
-      ]
+      "documentation": "published"
     },
     {
       "id": "controller.applyBackendIds",

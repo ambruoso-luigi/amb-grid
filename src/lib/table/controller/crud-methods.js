@@ -129,7 +129,7 @@ export const createCrudMethods = ({ crud }) => ({
      * direct access and can bypass AMB lifecycle tracking.
      *
      * @param {*} identifier - Backend id or AMB temporary row id.
-     * @param {object} patch - Partial row data forwarded unchanged.
+     * @param {object} patch - Partial application data forwarded unchanged.
      * @returns {object|null} Row Component, or `null` when it cannot be updated.
      */
     updateRow(identifier, patch) {

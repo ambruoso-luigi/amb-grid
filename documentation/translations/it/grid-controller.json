@@ -115,9 +115,9 @@
         "text":  "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id":  "method.updateRow.params.data",
-        "hash":  "2148e58bf2318168cc3f7b2c2a19149ad4e56aa8793a7cda62347178a872d0af",
-        "text":  "Dati parziali della riga da applicare."
+        "id": "method.updateRow.params.patch",
+        "hash": "810e931420d35b3d271df2876f1cc79ec82a917f3af7b9edb2444fd0485a0222",
+        "text": "Dati applicativi parziali inoltrati senza modifiche."
     },
     {
         "id":  "method.updateRow.returns",
@@ -130,9 +130,9 @@
         "text":  "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id":  "method.updateRow.implementation.params.patch",
-        "hash":  "6935e6ffbdd871243b4f10d155bec397a1fbb10ba0d2f5a27ca2cfb618dced1b",
-        "text":  "Dati parziali della riga inoltrati senza modifiche."
+        "id": "method.updateRow.implementation.params.patch",
+        "hash": "810e931420d35b3d271df2876f1cc79ec82a917f3af7b9edb2444fd0485a0222",
+        "text": "Dati applicativi parziali inoltrati senza modifiche."
     },
     {
         "id":  "method.updateRow.implementation.returns",
@@ -145,9 +145,9 @@
         "text":  "Applica un\u0027eliminazione locale attraverso il ciclo di vita CRUD di AMB.\n\nUna nuova riga viene rimossa fisicamente; una riga già persistita viene ripulita da errori e indicatori e rimane tracciata come `deleted` fino alla conferma del backend tramite un metodo di conferma del salvataggio. Il metodo accetta un id del backend o `_ambTempId`, non invia richieste al backend e sostituisce intenzionalmente l\u0027operazione omonima del motore."
     },
     {
-        "id":  "method.deleteRow.params.id",
-        "hash":  "b32f5022dce63edd0708d1d6b088e791c1639389099b0a773c351214f050887e",
-        "text":  "Identificativo della riga."
+        "id": "method.deleteRow.params.identifier",
+        "hash": "6c815cb1255b3558ff80663b5b59539073fa016c1219d85d69f17564d8e73879",
+        "text": "Un id del backend o un id temporaneo AMB della riga."
     },
     {
         "id":  "method.deleteRow.returns",
@@ -170,9 +170,9 @@
         "text":  "Annulla le modifiche CRUD locali di una riga.\n\nUna nuova riga viene rimossa, mentre le righe modificate o eliminate vengono ripristinate. Dati dello snapshot, metadati lookup, errori, indicatori e stato pulito restano gestiti da `CrudHelper`. L\u0027identificativo viene inoltrato senza modifiche e il metodo non invia richieste al backend."
     },
     {
-        "id":  "method.rollbackRow.params.id",
-        "hash":  "b32f5022dce63edd0708d1d6b088e791c1639389099b0a773c351214f050887e",
-        "text":  "Identificativo della riga."
+        "id": "method.rollbackRow.params.identifier",
+        "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+        "text": "Id del backend o id temporaneo AMB della riga."
     },
     {
         "id":  "method.rollbackRow.returns",

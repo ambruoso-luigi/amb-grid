@@ -158,30 +158,19 @@ Aggiunge una riga gestita dal ciclo di vita CRUD di AMB.
 Firma documentale (non eseguibile):
 
 ```text
-grid.updateRow(identifier: *, data: object): object|null
+grid.updateRow(identifier: *, patch: object): object|null
 ```
 
 Applica una modifica parziale attraverso il ciclo di vita CRUD di AMB.
 
 L'identificativo può essere un id del backend o <code>_ambTempId</code>. <code>CrudHelper</code> aggiorna il tracciamento delle modifiche e rivalida ogni campo modificato, mentre le righe eliminate non vengono aggiornate. Questo metodo integrato con AMB sostituisce intenzionalmente l'operazione omonima del motore. <code>grid.table.updateRow(...)</code> è un accesso diretto avanzato che può aggirare il tracciamento del ciclo di vita AMB.
 
-> Nota sul contratto: Il parametro patch dell'implementazione è assente dal contratto pubblico CrudHelper['updateRowFields'].
-
-> Nota sul contratto: Il parametro pubblico data è assente dalla documentazione dell'implementazione.
-
 #### Parametri
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
 | <code>identifier</code> | <code>*</code> | Sì | Id del backend o id temporaneo AMB della riga. |
-| <code>data</code> | <code>object</code> | Sì | Dati parziali della riga da applicare. |
-
-#### Parametri JSDoc dell’implementazione
-
-| Parametro | Tipo | Obbligatorio | Descrizione |
-| --- | --- | --- | --- |
-| <code>identifier</code> | <code>*</code> | Sì | Id del backend o id temporaneo AMB della riga. |
-| <code>patch</code> | <code>object</code> | Sì | Dati parziali della riga inoltrati senza modifiche. |
+| <code>patch</code> | <code>object</code> | Sì | Dati applicativi parziali inoltrati senza modifiche. |
 
 #### Valore restituito
 
@@ -198,24 +187,14 @@ L'identificativo può essere un id del backend o <code>_ambTempId</code>. <code>
 Firma documentale (non eseguibile):
 
 ```text
-grid.deleteRow(id: *): boolean
+grid.deleteRow(identifier: *): boolean
 ```
 
 Applica un'eliminazione locale attraverso il ciclo di vita CRUD di AMB.
 
 Una nuova riga viene rimossa fisicamente; una riga già persistita viene ripulita da errori e indicatori e rimane tracciata come <code>deleted</code> fino alla conferma del backend tramite un metodo di conferma del salvataggio. Il metodo accetta un id del backend o <code>_ambTempId</code>, non invia richieste al backend e sostituisce intenzionalmente l'operazione omonima del motore.
 
-> Nota sul contratto: Il parametro identifier dell'implementazione è assente dal contratto pubblico CrudHelper['deleteRow'].
-
-> Nota sul contratto: Il parametro pubblico id è assente dalla documentazione dell'implementazione.
-
 #### Parametri
-
-| Parametro | Tipo | Obbligatorio | Descrizione |
-| --- | --- | --- | --- |
-| <code>id</code> | <code>*</code> | Sì | Identificativo della riga. |
-
-#### Parametri JSDoc dell’implementazione
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -236,24 +215,14 @@ Una nuova riga viene rimossa fisicamente; una riga già persistita viene ripulit
 Firma documentale (non eseguibile):
 
 ```text
-grid.rollbackRow(id: *): boolean
+grid.rollbackRow(identifier: *): boolean
 ```
 
 Annulla le modifiche CRUD locali di una riga.
 
 Una nuova riga viene rimossa, mentre le righe modificate o eliminate vengono ripristinate. Dati dello snapshot, metadati lookup, errori, indicatori e stato pulito restano gestiti da <code>CrudHelper</code>. L'identificativo viene inoltrato senza modifiche e il metodo non invia richieste al backend.
 
-> Nota sul contratto: Il parametro identifier dell'implementazione è assente dal contratto pubblico CrudHelper['rollbackRow'].
-
-> Nota sul contratto: Il parametro pubblico id è assente dalla documentazione dell'implementazione.
-
 #### Parametri
-
-| Parametro | Tipo | Obbligatorio | Descrizione |
-| --- | --- | --- | --- |
-| <code>id</code> | <code>*</code> | Sì | Identificativo della riga. |
-
-#### Parametri JSDoc dell’implementazione
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |

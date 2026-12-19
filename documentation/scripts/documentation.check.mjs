@@ -216,10 +216,41 @@ test('validates all real public inventories using one shared extraction', async 
   assert.ok(system.get('type.StateReport').references.includes('StateReportRow'));
   assert.ok(system.get('type.StateReportRow').references.includes('StateReportCellError'));
   assert.ok(!system.issues.some(issue => issue.id.startsWith('normalizer:getStateReport:returnType:')));
+  for (const name of ['updateRow', 'deleteRow', 'rollbackRow']) {
+    assert.equal(system.get(`controller.${name}`).classification, 'PUBLIC');
+    assert.ok(!system.issues.some(issue => issue.id.startsWith(`normalizer:${name}:implementationParameter:`) || issue.id.startsWith(`normalizer:${name}:publicParameter:`)));
+  }
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));
   for(const issue of system.issues) t.diagnostic(JSON.stringify(issue));
+});
+
+test('CRUD parameter names and types match their public contracts in both locales', async () => {
+  const { root } = await import('./inventory-system.mjs');
+  const { extract } = await import('./extract.mjs');
+  const model = normalize(root, extract(root));
+  const expected = {
+    updateRow: { params: [['identifier', '*'], ['patch', 'object']], returns: 'object|null' },
+    deleteRow: { params: [['identifier', '*']], returns: 'boolean' },
+    rollbackRow: { params: [['identifier', '*']], returns: 'boolean' }
+  };
+  for (const [name, contract] of Object.entries(expected)) {
+    const method = model.categories.flatMap(group => group.methods).find(item => item.name === name);
+    const params = entries => entries.map(({ name, originalType }) => [name, originalType]);
+    assert.deepEqual(params(method.publicContract.params), contract.params);
+    assert.deepEqual(params(method.implementation.params), contract.params);
+    assert.equal(method.publicContract.returns[0].originalType, contract.returns);
+  }
+  const italian = structuredClone(model);
+  translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+  for (const [locale, data] of [['en', model], ['it', italian]]) {
+    const page = render(data, locale);
+    for (const [name, contract] of Object.entries(expected)) {
+      const signature = `grid.${name}(${contract.params.map(([param, type]) => `${param}: ${type}`).join(', ')}): ${contract.returns}`;
+      assert.ok(page.includes(signature), `${locale}: ${signature}`);
+    }
+  }
 });
 
 test('state report shares its precise return contract and renders in both locales', async () => {
