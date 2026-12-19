@@ -1786,23 +1786,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/validation-methods.js#addCellValidator",
-      "documentation": "published",
-      "issues": [
-        {
-          "code": "parameterType",
-          "args": [
-            "message",
-            "string",
-            "*"
-          ]
-        },
-        {
-          "code": "callbackResult",
-          "args": [
-            "AMBGridCellValidator"
-          ]
-        }
-      ]
+      "documentation": "published"
     },
     {
       "id": "controller.removeCellValidators",
