@@ -8,5 +8,5 @@ export const groups = [
 ];
 export const relatedTypes = {
   'src/lib/crud-helper.js': ['SavePolicy', 'SavePayloadOptions', 'SavePayload'],
-  'src/lib/table/table-factory.js': ['AMBGridEventCallback', 'AMBGridCrudUnsubscribe', 'AMBGridOnCrud', 'AMBValidationScope', 'AMBValidatorRegistrationOptions', 'AMBGridCellValidator', 'AMBGridAddCellValidator']
+  'src/lib/table/table-factory.js': ['AMBGridEventCallback', 'AMBGridCrudUnsubscribe', 'AMBGridOnCrud', 'AMBValidationScope', 'AMBValidatorRegistrationOptions', 'AMBGridValidationResult', 'AMBGridCellValidator', 'AMBGridAddCellValidator']
 };

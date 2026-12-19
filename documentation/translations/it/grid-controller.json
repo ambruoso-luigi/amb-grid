@@ -1,5 +1,25 @@
 [
     {
+        "id":  "type.AMBGridValidationResult.description",
+        "hash":  "b477aea94b95f166123a610725bd5d7717675c9b0b68c43afa584db0abc7bca8",
+        "text":  "Esito strutturato della validazione della cella."
+    },
+    {
+        "id":  "type.AMBGridValidationResult.properties.isValid",
+        "hash":  "89cb6fe038ac7042f0e9970542671a05a661aa7f75ecaeab169dad2448f8a4eb",
+        "text":  "Indica se il valore è valido."
+    },
+    {
+        "id":  "type.AMBGridValidationResult.properties.message",
+        "hash":  "434f92f927657ef2308bdeda6edf69c9947654f2cfc22e0bf7e24468f757adc3",
+        "text":  "Messaggio specifico di errore; se vuoto o assente viene usato il messaggio di registrazione."
+    },
+    {
+        "id":  "type.AMBGridValidationResult.properties.code",
+        "hash":  "bdf78f749c09f62e08002c61f478ab566a6835e4472733842e888cf691ec192f",
+        "text":  "Codice opzionale dell’errore di validazione."
+    },
+    {
         "id":  "method.destroy.description",
         "hash":  "5307a61ece90a46a14066179567becd76b71590f03d89eb35f3fd056ab9bb2ac",
         "text":  "Rilascia completamente il controller AMB Grid.\n\nLa pulizia del ciclo di vita distrugge prima le risorse possedute da AMB Grid: coordinamento della cronologia, toolbar, sottoscrizioni delle colonne e dei binder, ricerca, feedback, messaggi delle celle, messaggi flottanti e finestre di dialogo. I listener della cronologia e le attese pendenti vengono rilasciati prima di scollegare gli eventi CRUD. Viene poi distrutto il motore interno della tabella e infine vengono rilasciate le eventuali sottoscrizioni residue agli eventi applicativi tracciate.\n\nL\u0027istanza viene invalidata prima della pulizia; chiamate ripetute o rientranti non eseguono altro lavoro. La pulizia tenta di rilasciare tutte le risorse possedute. Un singolo errore viene rilanciato senza modifiche, mentre più errori vengono raccolti in AggregateError. Il controller rimane definitivamente inutilizzabile anche in caso di errore; la distruzione non viene ripetuta automaticamente e il controller non deve essere riutilizzato.\n\nUna distruzione riuscita consente di creare una nuova griglia nello stesso contenitore gestito dall\u0027applicazione. Durante tableDestroyed il motore fa ancora riferimento a quel contenitore; dopo la corretta pulizia del motore, table.element può riferirsi a un elemento scollegato. Questa operazione non annulla le richieste HTTP né tutte le attività interne del motore."

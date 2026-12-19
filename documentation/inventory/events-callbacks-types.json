@@ -62,10 +62,12 @@
         "column.validation.custom.message",
         "column.validation.custom.scope",
         "column.validation.custom.validate",
+        "controller.addCellValidator",
         "type.AMBDeclarativeCustomValidatorOptions",
         "type.AMBGridAddCellValidator"
       ],
       "references": [
+        "AMBGridValidationResult",
         "CrudHelper"
       ],
       "classification": "PUBLIC",
@@ -3011,6 +3013,20 @@
       "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
+    },
+    {
+      "id": "type.AMBGridValidationResult",
+      "name": "AMBGridValidationResult",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBGridValidationResult",
+      "uses": [
+        "type.AMBGridCellValidator"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "type.AMBImageViewerCallback",

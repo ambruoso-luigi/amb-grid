@@ -437,7 +437,7 @@ L'operazione può aggiornare gli errori di validazione e gli indicatori visivi d
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2039) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L113)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2039) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L115)
 
 </div>
 
@@ -460,10 +460,6 @@ La callback riceve <code>(value, rowData, cell, helper)</code> e può restituire
 
 La registrazione non valida i dati esistenti né modifica gli errori e gli indicatori correnti. La regola viene usata nei successivi flussi AMB come la modifica delle celle, <code>grid.updateRow(...)</code>, <code>grid.validateRow(...)</code>, <code>grid.validateChanges()</code> e <code>grid.validate()</code>. Configura i validatori CRUD AMB, non la definizione del validatore nativo di una colonna esistente. <code>cell</code> dipende dalla cella corrente; <code>row</code> può usare i campi della propria riga; <code>field</code> può usare lo stesso campo in più righe; e <code>grid</code> può usare il contesto della griglia. <code>dependsOn</code> specifica le modifiche ai valori dei campi che invalidano un validatore; <code>'*'</code> comprende tutti i campi applicativi.
 
-> Nota sul contratto: Parametro message: tipo pubblico string; tipo JSDoc dell'implementazione *.
-
-> Nota sul contratto: La callback pubblica AMBGridCellValidator restituisce boolean; il JSDoc dell'implementazione descrive anche risultati oggetto. Il contratto pubblico tipizzato non dichiara tali risultati oggetto.
-
 #### Parametri
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
@@ -480,8 +476,8 @@ La registrazione non valida i dati esistenti né modifica gli errori e gli indic
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
 | <code>field</code> | <code>string</code> | Sì | — | Campo la cui raccolta di validatori AMB viene estesa. |
-| <code>message</code> | <code>*</code> | Sì | — | Messaggio di validazione alternativo inoltrato senza modifiche. |
-| <code>validateFn</code> | <code>Function</code> | Sì | — | Callback del validatore inoltrata senza sostituire il riferimento. |
+| <code>message</code> | <code>string</code> | Sì | — | Messaggio di validazione alternativo inoltrato senza modifiche. |
+| <code>validateFn</code> | [<code>AMBGridCellValidator</code>](#type-ambgridcellvalidator) | Sì | — | Callback del validatore inoltrata senza sostituire il riferimento. |
 | <code>options</code> | <code>object</code> | No | — | Opzioni delle dipendenze per la validazione automatica. |
 | <code>options.scope</code> | <code>'cell'&#124;'row'&#124;'field'&#124;'grid'</code> | No | <code>'cell'</code> | Ambito della validazione. |
 | <code>options.dependsOn</code> | <code>string[]&#124;'*'</code> | No | — | Campi le cui variazioni di valore possono invalidare il validatore. |
@@ -494,7 +490,7 @@ Tipo JSDoc dell’implementazione: <code>undefined</code>
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L44)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L46)
 
 </div>
 
@@ -665,7 +661,7 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L450)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L458)
 
 </div>
 
@@ -678,14 +674,30 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L454)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L462)
+
+</div>
+
+### AMBGridValidationResult {#type-ambgridvalidationresult}
+
+Esito strutturato della validazione della cella.
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>isValid</code> | <code>boolean</code> | Sì | Indica se il valore è valido. |
+| <code>message</code> | <code>string</code> | No | Messaggio specifico di errore; se vuoto o assente viene usato il messaggio di registrazione. |
+| <code>code</code> | <code>string</code> | No | Codice opzionale dell’errore di validazione. |
+
+<div class="amb-api-sources">
+
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L441)
 
 </div>
 
 ### AMBGridCellValidator {#type-ambgridcellvalidator}
 
 ```text
-type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => boolean;
+type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => boolean|AMBGridValidationResult;
 ```
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
@@ -695,11 +707,11 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 | <code>cell</code> | <code>unknown</code> | Sì | Componente della cella a runtime. |
 | <code>helper</code> | <code>CrudHelper</code> | Sì | Istanza dell'helper CRUD AMB. |
 
-<code>boolean</code> — Indica se il valore è valido.
+<code>boolean&#124;AMBGridValidationResult</code> — Indica se il valore è valido.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L441)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L449)
 
 </div>
 
@@ -718,7 +730,7 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468)
 
 </div>
 

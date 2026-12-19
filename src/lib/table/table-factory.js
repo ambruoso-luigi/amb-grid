@@ -439,12 +439,20 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Structured cell validation outcome.
+ * @typedef {object} AMBGridValidationResult
+ * @property {boolean} isValid - Whether the value is valid.
+ * @property {string} [message] - Specific failure message; an empty or missing message uses the registration fallback.
+ * @property {string} [code] - Optional validation error code.
+ */
+
+/**
  * @callback AMBGridCellValidator
  * @param {unknown} value - Cell value to validate.
  * @param {object} rowData - Current row data.
  * @param {unknown} cell - Runtime cell component.
  * @param {CrudHelper} helper - AMB CRUD helper instance.
- * @returns {boolean} Whether the value is valid.
+ * @returns {boolean|AMBGridValidationResult} Whether the value is valid.
  */
 
 /**

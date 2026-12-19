@@ -1,3 +1,5 @@
+/** @import { AMBGridCellValidator } from '../table-factory.js' */
+
 /**
  * Creates the AMB-aware validation methods exposed by the public controller.
  *
@@ -34,8 +36,8 @@ export const createValidationMethods = ({ crud }) => ({
      * covers every application field.
      *
      * @param {string} field - Field whose AMB validator collection is extended.
-     * @param {*} message - Fallback validation message forwarded unchanged.
-     * @param {Function} validateFn - Validator callback forwarded by identity.
+     * @param {string} message - Fallback validation message forwarded unchanged.
+     * @param {AMBGridCellValidator} validateFn - Validator callback forwarded by identity.
      * @param {object} [options] - Automatic validation dependency options.
      * @param {'cell'|'row'|'field'|'grid'} [options.scope='cell'] - Validation scope.
      * @param {string[]|'*'} [options.dependsOn] - Fields whose value changes may invalidate the validator.

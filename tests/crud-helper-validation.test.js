@@ -1351,6 +1351,29 @@ describe('CrudHelper validation lifecycle', () => {
         expect(crud.cellErrors.get(1).get('alias')).toBe('Dynamic message');
     });
 
+    test.each([false, { isValid: false }, { isValid: false, message: '' }])(
+        'uses the registration message when a failed validator has no specific message: %j',
+        validatorResult => {
+            const { table } = createTableMock([{ id: 1, alias: 'Atlas' }]);
+            const crud = new CrudHelper(table);
+            crud.addCellValidator('alias', 'Fallback message', () => validatorResult);
+
+            const result = crud.validateAll();
+            expect(result.errors).toEqual([
+                expect.objectContaining({ id: 1, field: 'alias', message: 'Fallback message' })
+            ]);
+            expect(crud.cellErrors.get(1).get('alias')).toBe('Fallback message');
+        }
+    );
+
+    test.each([true, { isValid: true }])('accepts a valid boolean or structured result: %j', validatorResult => {
+        const { table } = createTableMock([{ id: 1, alias: 'Atlas' }]);
+        const crud = new CrudHelper(table);
+        crud.addCellValidator('alias', 'Fallback message', () => validatorResult);
+        expect(crud.validateAll().isValid).toBe(true);
+        expect(crud.cellErrors.size).toBe(0);
+    });
+
     test('validateChanges still validates only new and modified rows', () => {
         const { crud } = createCrud([
             { id: 1, alias: 'Atlas' },

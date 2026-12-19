@@ -495,7 +495,7 @@ save-payload classification.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2039) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L113)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2039) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L115)
 
 </div>
 
@@ -530,10 +530,6 @@ validators, not the native validator definition of an existing column.
 <code>dependsOn</code> refines field-value changes that invalidate a validator; <code>'*'</code>
 covers every application field.
 
-> Contract note: Parameter message: public type string; implementation JSDoc type *.
-
-> Contract note: Public callback AMBGridCellValidator returns boolean; implementation JSDoc also describes object results. The public typed contract does not declare those object results.
-
 #### Parameters
 
 | Parameter | Type | Required | Default | Description |
@@ -550,8 +546,8 @@ covers every application field.
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | <code>field</code> | <code>string</code> | Yes | — | Field whose AMB validator collection is extended. |
-| <code>message</code> | <code>*</code> | Yes | — | Fallback validation message forwarded unchanged. |
-| <code>validateFn</code> | <code>Function</code> | Yes | — | Validator callback forwarded by identity. |
+| <code>message</code> | <code>string</code> | Yes | — | Fallback validation message forwarded unchanged. |
+| <code>validateFn</code> | [<code>AMBGridCellValidator</code>](#type-ambgridcellvalidator) | Yes | — | Validator callback forwarded by identity. |
 | <code>options</code> | <code>object</code> | No | — | Automatic validation dependency options. |
 | <code>options.scope</code> | <code>'cell'&#124;'row'&#124;'field'&#124;'grid'</code> | No | <code>'cell'</code> | Validation scope. |
 | <code>options.dependsOn</code> | <code>string[]&#124;'*'</code> | No | — | Fields whose value changes may invalidate the validator. |
@@ -564,7 +560,7 @@ Implementation JSDoc return type: <code>undefined</code>
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L44)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L46)
 
 </div>
 
@@ -746,7 +742,7 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L450)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L458)
 
 </div>
 
@@ -759,14 +755,30 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L454)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L462)
+
+</div>
+
+### AMBGridValidationResult {#type-ambgridvalidationresult}
+
+Structured cell validation outcome.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>isValid</code> | <code>boolean</code> | Yes | Whether the value is valid. |
+| <code>message</code> | <code>string</code> | No | Specific failure message; an empty or missing message uses the registration fallback. |
+| <code>code</code> | <code>string</code> | No | Optional validation error code. |
+
+<div class="amb-api-sources">
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L441)
 
 </div>
 
 ### AMBGridCellValidator {#type-ambgridcellvalidator}
 
 ```text
-type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => boolean;
+type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => boolean|AMBGridValidationResult;
 ```
 
 | Parameter | Type | Required | Description |
@@ -776,11 +788,11 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 | <code>cell</code> | <code>unknown</code> | Yes | Runtime cell component. |
 | <code>helper</code> | <code>CrudHelper</code> | Yes | AMB CRUD helper instance. |
 
-<code>boolean</code> — Whether the value is valid.
+<code>boolean&#124;AMBGridValidationResult</code> — Whether the value is valid.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L441)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L449)
 
 </div>
 
@@ -799,7 +811,7 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468)
 
 </div>
 

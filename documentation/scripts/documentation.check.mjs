@@ -208,6 +208,10 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(extractions, 1);
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
   assert.equal(system.get('controller.onCrud').publication.published, true);
+  assert.equal(system.get('type.AMBGridValidationResult').publication.published, true);
+  assert.ok(system.get('callback.AMBGridCellValidator').references.includes('AMBGridValidationResult'));
+  assert.ok(!system.issues.some(issue => issue.id.startsWith('normalizer:addCellValidator:parameterType:') && issue.code === 'parameterType' && issue.args?.[0] === 'message'));
+  assert.ok(!system.issues.some(issue => issue.id.startsWith('normalizer:addCellValidator:callbackResult:')));
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));

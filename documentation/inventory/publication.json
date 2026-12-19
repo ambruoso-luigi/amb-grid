@@ -1,4 +1,4 @@
 {
   "publishedMethods": ["destroy", "getChanges", "getStateReport", "getSavePayload", "addRow", "updateRow", "deleteRow", "rollbackRow", "applyBackendIds", "markRowSaved", "validateChanges", "addCellValidator", "onCrud"],
-  "publishedTypes": ["SavePolicy", "SavePayloadOptions", "SavePayload", "AMBGridEventCallback", "AMBGridCrudUnsubscribe", "AMBGridOnCrud", "AMBValidationScope", "AMBValidatorRegistrationOptions", "AMBGridCellValidator", "AMBGridAddCellValidator", "StateReportRow", "StateReportCellError"]
+  "publishedTypes": ["SavePolicy", "SavePayloadOptions", "SavePayload", "AMBGridEventCallback", "AMBGridCrudUnsubscribe", "AMBGridOnCrud", "AMBValidationScope", "AMBValidatorRegistrationOptions", "AMBGridValidationResult", "AMBGridCellValidator", "AMBGridAddCellValidator", "StateReportRow", "StateReportCellError"]
 }

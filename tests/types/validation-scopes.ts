@@ -4,6 +4,19 @@ const grid = AMB.table({ selector: '#grid', columns: [] });
 const validate = () => true;
 
 grid.addCellValidator('name', 'Invalid', validate);
+grid.addCellValidator('name', 'Invalid', () => ({ isValid: true }));
+grid.addCellValidator('name', 'Invalid', () => ({ isValid: false, message: 'Specific', code: 'invalid' }));
+grid.addCellValidator('name', 'Invalid', () => ({ isValid: false }));
+// @ts-expect-error A structured result requires a boolean isValid field.
+grid.addCellValidator('name', 'Invalid', () => ({ message: 'Missing status' }));
+// @ts-expect-error The isValid field must be boolean.
+grid.addCellValidator('name', 'Invalid', () => ({ isValid: 'false' }));
+// @ts-expect-error Structured messages must be strings.
+grid.addCellValidator('name', 'Invalid', () => ({ isValid: false, message: 42 }));
+// @ts-expect-error Structured codes must be strings.
+grid.addCellValidator('name', 'Invalid', () => ({ isValid: false, code: 42 }));
+// @ts-expect-error The registration fallback must be a string.
+grid.addCellValidator('name', 42, validate);
 grid.addCellValidator('name', 'Invalid', validate, { scope: 'cell' });
 grid.addCellValidator('endDate', 'Invalid', validate, {
     scope: 'row', dependsOn: ['startDate', 'endDate']
