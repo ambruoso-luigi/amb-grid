@@ -113,6 +113,8 @@ export class LookupDialog {
      * @param {string} options.columns[].field - Item field to display.
      * @param {string} [options.columns[].title] - Column header.
      * @param {number} [options.columns[].width] - Column width in pixels.
+     * @param {boolean} [options.columns[].visible=true] - Set false to exclude this column from display and default search fields.
+     * @param {(value: unknown, item: Record<string, unknown>, column: {field: string, title?: string, width?: number, visible?: boolean}) => unknown} [options.columns[].formatter] - Format a displayed value as text; null or undefined produces an empty cell. Called as a column method with the raw value, lookup record, and column configuration; `this` is the column. Omit to display the raw value as text. Local search uses unformatted values.
      * @param {object[]} [options.data=[]] - Lookup rows to display.
      * @param {string} [options.valueField='id'] - Field containing the stored value.
      * @param {string} [options.searchPlaceholder='Search...'] - Search input placeholder.

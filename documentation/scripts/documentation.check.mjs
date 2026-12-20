@@ -204,7 +204,8 @@ test('validates all real public inventories using one shared extraction', async 
   const { createInventorySystem } = await import('./inventory-system.mjs');
   const { extract } = await import('./extract.mjs');
   let extractions = 0;
-  const system = createInventorySystem({ extractor: root => { extractions++; return extract(root); } });
+  let docs;
+  const system = createInventorySystem({ extractor: root => { extractions++; docs = extract(root); return docs; } });
   assert.equal(extractions, 1);
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
   assert.equal(system.get('controller.onCrud').publication.published, true);
@@ -220,6 +221,17 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(system.get(`controller.${name}`).classification, 'PUBLIC');
     assert.ok(!system.issues.some(issue => issue.id.startsWith(`normalizer:${name}:implementationParameter:`) || issue.id.startsWith(`normalizer:${name}:publicParameter:`)));
   }
+  const dialog = docs.find(doc => doc.longname === 'LookupDialog#open' && doc.kind === 'function');
+  const tags = readTags(sourceComment(dialog));
+  for (const name of ['visible', 'formatter']) {
+    const option = system.get(`detail.LookupDialog.option.open.options.columns[].${name}`);
+    assert.equal(option.classification, 'PUBLIC');
+    assert.equal(option.publication.published, false);
+    assert.ok(tags.some(tag => tag.tag === 'param' && tag.name === `options.columns[].${name}`));
+  }
+  assert.equal(tags.find(tag => tag.name === 'options.columns[].visible').type, 'boolean');
+  assert.match(tags.find(tag => tag.name === 'options.columns[].formatter').type, /^\(value: unknown, item: Record<string, unknown>, column:/);
+  assert.ok(system.get('callback.inline.src.ui.lookup-dialog.js.LookupDialog#open.param.options.columns[].formatter').uses.includes('detail.LookupDialog.option.open.options.columns[].formatter'));
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));

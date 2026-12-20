@@ -124,7 +124,7 @@ export function derive(docs, previous, reader = createSourceReader(root)) {
   const dialogDoc = unique('LookupDialog#open', 'function');
   for(const name of ['visible','formatter']) {
     if(!hasMember(dialogSource,'column',name)) throw Error(`Missing runtime column reference ${name}`);
-    add('namespace.LookupDialog', 'UI', `open.options.columns[].${name}`, 'option', sourceOf(dialogDoc));
+    if(!dialogDoc.params?.some(param => param.name === `options.columns[].${name}` && param.optional)) throw Error(`Missing public dialog column option ${name}`);
   }
   const multiSource = reader.ast('src/lib/multifield-lookup.js');
   const multiDoc = unique('createMultifieldLookup', 'function', 'multifield-lookup.js');
@@ -157,7 +157,8 @@ export function checkInventory(inventory, expected, previous, expectedLinks = li
     if(entry.documentation !== 'not-published') throw Error(`Invalid documentation status: ${entry.id}`);
     const legacy = entry.id === 'detail.LookupDialog.option.open.options.initialRenderLimit';
     if(legacy !== (entry.classification === 'LEGACY')) throw Error(`Inconsistent legacy classification: ${entry.id}`);
-    const unresolved = /^detail\.LookupDialog\.option\.open\.options\.columns\[\]\.(visible|formatter)$/.test(entry.id) || /^detail\.multifieldLookup\.option\.options\.masterField\.autoComplete(MinChars|OnTab)$/.test(entry.id) || /^detail\.multifieldLookup\.option\.options\.(masterField|dependentFields\[\])\.(lookupWidth|width)$/.test(entry.id);
+    if(/^detail\.LookupDialog\.option\.open\.options\.columns\[\]\.(visible|formatter)$/.test(entry.id) && entry.classification !== 'PUBLIC') throw Error(`Invalid public dialog column option: ${entry.id}`);
+    const unresolved = /^detail\.multifieldLookup\.option\.options\.masterField\.autoComplete(MinChars|OnTab)$/.test(entry.id) || /^detail\.multifieldLookup\.option\.options\.(masterField|dependentFields\[\])\.(lookupWidth|width)$/.test(entry.id);
     if(unresolved && entry.classification !== 'UNRESOLVED') throw Error(`Unresolved runtime reference requires review: ${entry.id}`);
   }
   for(const id of map.keys()) if(!seen.has(id)) throw Error(`Missing identifier: ${id}`);

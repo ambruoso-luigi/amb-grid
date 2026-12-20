@@ -146,9 +146,6 @@ from it and are not duplicated in this inventory. `npm run docs:test` runs both 
 
 ### Observed contract gaps
 
-- `LookupDialog.open` reads `columns[].visible` and `columns[].formatter`, but
-  neither is named in its public JSDoc or emitted TypeScript column type; both
-  are UNRESOLVED pending a public-contract decision.
 - Multifield lookup reads `masterField.autoCompleteMinChars` and
   `masterField.autoCompleteOnTab`, but the named properties of
   `AMBMultifieldMasterField` omit both. Its index signature allows arbitrary

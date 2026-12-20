@@ -4725,9 +4725,8 @@
       "kind": "option",
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
-      "classification": "UNRESOLVED",
-      "documentation": "not-published",
-      "reason": "Runtime consumes this column property, but the public open options JSDoc and generated TypeScript column type do not declare it."
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.columns[].formatter",
@@ -4737,9 +4736,8 @@
       "kind": "option",
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
-      "classification": "UNRESOLVED",
-      "documentation": "not-published",
-      "reason": "Runtime consumes this column property, but the public open options JSDoc and generated TypeScript column type do not declare it."
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.autoCompleteMinChars",

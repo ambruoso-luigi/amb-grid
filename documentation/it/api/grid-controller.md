@@ -682,7 +682,7 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 ### AMBValidatorRegistrationOptions {#type-ambvalidatorregistrationoptions}
 
-Definisce l?ambito e le dipendenze tra campi utilizzati per la riconciliazione automatica della validazione.
+Definisce l'ambito e le dipendenze tra campi utilizzati per la riconciliazione automatica della validazione.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |

@@ -752,7 +752,7 @@
     {
         "id": "type.AMBValidatorRegistrationOptions.description",
         "hash": "e48bd263fba297b648430f4e645dbed387c986ea7571e7a07295ca4fc9ea0c6a",
-        "text": "Definisce l?ambito e le dipendenze tra campi utilizzati per la riconciliazione automatica della validazione."
+        "text": "Definisce l'ambito e le dipendenze tra campi utilizzati per la riconciliazione automatica della validazione."
     },
     {
         "id": "type.AMBGridAddCellValidator.description",

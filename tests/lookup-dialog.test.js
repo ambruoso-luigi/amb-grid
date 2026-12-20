@@ -182,6 +182,29 @@ const getRows = dialog => dialog.table.children[1].children;
 const getFirstCellText = row => row.children[0].textContent;
 
 describe('LookupDialog smart pagination', () => {
+    test('applies visible columns and formats text with the lookup record and column', () => {
+        const harness = createDialogHarness();
+        try {
+            const calls = [];
+            const record = { title: 'Alpha', secret: 'Hidden', empty: null };
+            const column = { field: 'title', formatter(value, item, config) {
+                calls.push([value, item, config, this]);
+                return 42;
+            } };
+            const { dialog } = openDialog({
+                data: [record],
+                columns: [column, { field: 'secret', visible: false }, { field: 'empty', formatter: () => null }]
+            });
+            expect(dialog.options.columns.map(entry => entry.field)).toEqual(['title', 'empty']);
+            expect(dialog.options.searchFields).toEqual(['title', 'empty']);
+            expect(calls).toEqual([['Alpha', record, column, column]]);
+            expect(getRows(dialog)[0].children.map(cell => cell.textContent)).toEqual(['42', '']);
+            dialog.destroy();
+        } finally {
+            harness.restore();
+        }
+    });
+
     test('keeps Tab and Rtab inside the dialog controls', () => {
         const harness = createDialogHarness();
 
