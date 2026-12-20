@@ -4768,10 +4768,9 @@
       "category": "multifieldLookup",
       "kind": "option",
       "parent": "namespace.multifieldLookup",
-      "source": "src/lib/multifield-lookup.js#createMultifieldLookup",
-      "classification": "UNRESOLVED",
-      "documentation": "not-published",
-      "reason": "Runtime uses this field to set lookup column width; the named public field typedef omits it and its open index signature does not establish support."
+      "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.width",
@@ -4780,10 +4779,9 @@
       "category": "multifieldLookup",
       "kind": "option",
       "parent": "namespace.multifieldLookup",
-      "source": "src/lib/multifield-lookup.js#createMultifieldLookup",
-      "classification": "UNRESOLVED",
-      "documentation": "not-published",
-      "reason": "Runtime uses this field to set lookup column width; the named public field typedef omits it and its open index signature does not establish support."
+      "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].lookupWidth",
@@ -4792,10 +4790,9 @@
       "category": "multifieldLookup",
       "kind": "option",
       "parent": "namespace.multifieldLookup",
-      "source": "src/lib/multifield-lookup.js#createMultifieldLookup",
-      "classification": "UNRESOLVED",
-      "documentation": "not-published",
-      "reason": "Runtime uses this field to set lookup column width; the named public field typedef omits it and its open index signature does not establish support."
+      "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].width",
@@ -4804,10 +4801,9 @@
       "category": "multifieldLookup",
       "kind": "option",
       "parent": "namespace.multifieldLookup",
-      "source": "src/lib/multifield-lookup.js#createMultifieldLookup",
-      "classification": "UNRESOLVED",
-      "documentation": "not-published",
-      "reason": "Runtime uses this field to set lookup column width; the named public field typedef omits it and its open index signature does not establish support."
+      "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     }
   ],
   "links": [

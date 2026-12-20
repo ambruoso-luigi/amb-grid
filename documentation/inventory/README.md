@@ -146,8 +146,6 @@ from it and are not duplicated in this inventory. `npm run docs:test` runs both 
 
 ### Observed contract gaps
 
-- Multifield lookup reads `lookupWidth` and `width` on master and dependent
-  fields for lookup column widths; these four unnamed fields remain UNRESOLVED.
 - Numeric formatter JSDoc describes locale and currency options and runtime
   consumes them, while emitted TypeScript uses a generic `object` for the
   options. Other Intl properties remain an external pass-through contract.

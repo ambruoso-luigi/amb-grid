@@ -127,15 +127,14 @@ export function derive(docs, previous, reader = createSourceReader(root)) {
     if(!dialogDoc.params?.some(param => param.name === `options.columns[].${name}` && param.optional)) throw Error(`Missing public dialog column option ${name}`);
   }
   const multiSource = reader.ast('src/lib/multifield-lookup.js');
-  const multiDoc = unique('createMultifieldLookup', 'function', 'multifield-lookup.js');
   const masterFieldDoc = typeDoc('AMBMultifieldMasterField');
   for(const name of ['autoCompleteMinChars','autoCompleteOnTab']) {
     if(!hasMember(multiSource,'masterField',name)) throw Error(`Missing runtime master field reference ${name}`);
     if(!masterFieldDoc?.properties?.some(property => property.name === name && property.optional)) throw Error(`Missing public master field option ${name}`);
   }
   if(!hasMember(multiSource,'source','lookupWidth') || !hasMember(multiSource,'source','width')) throw Error('Missing multifield lookup width references');
-  for(const field of ['masterField', 'dependentFields[]']) for(const name of ['lookupWidth', 'width']) {
-    add(multiParent, 'multifieldLookup', `options.${field}.${name}`, 'option', sourceOf(multiDoc));
+  for(const doc of [masterFieldDoc, typeDoc('AMBMultifieldDependentField')]) for(const name of ['lookupWidth', 'width']) {
+    if(!doc?.properties?.some(property => property.name === name && property.optional && property.type?.names?.includes('number'))) throw Error(`Missing public width option ${doc?.name}.${name}`);
   }
   return {contracts, entries:out};
 }
@@ -160,8 +159,7 @@ export function checkInventory(inventory, expected, previous, expectedLinks = li
     if(legacy !== (entry.classification === 'LEGACY')) throw Error(`Inconsistent legacy classification: ${entry.id}`);
     if(/^detail\.LookupDialog\.option\.open\.options\.columns\[\]\.(visible|formatter)$/.test(entry.id) && entry.classification !== 'PUBLIC') throw Error(`Invalid public dialog column option: ${entry.id}`);
     if(/^detail\.multifieldLookup\.option\.options\.masterField\.autoComplete(MinChars|OnTab)$/.test(entry.id) && entry.classification !== 'PUBLIC') throw Error(`Invalid public master field option: ${entry.id}`);
-    const unresolved = /^detail\.multifieldLookup\.option\.options\.(masterField|dependentFields\[\])\.(lookupWidth|width)$/.test(entry.id);
-    if(unresolved && entry.classification !== 'UNRESOLVED') throw Error(`Unresolved runtime reference requires review: ${entry.id}`);
+    if(/^detail\.multifieldLookup\.option\.options\.(masterField|dependentFields\[\])\.(lookupWidth|width)$/.test(entry.id) && entry.classification !== 'PUBLIC') throw Error(`Invalid public width option: ${entry.id}`);
   }
   for(const id of map.keys()) if(!seen.has(id)) throw Error(`Missing identifier: ${id}`);
   for(const link of expectedLinks) if(!seen.has(link.from) || !(seen.has(link.to) || previousIds.has(link.to))) throw Error(`Invalid shared reference: ${link.from}`);

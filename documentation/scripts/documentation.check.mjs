@@ -243,6 +243,19 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(property.type.names.includes(type));
     assert.ok(!system.issues.some(issue => issue.id === `unresolved:${option.id}`));
   }
+  for (const [field, typeName] of [['masterField', 'AMBMultifieldMasterField'], ['dependentFields[]', 'AMBMultifieldDependentField']]) {
+    const type = docs.find(doc => doc.name === typeName && doc.kind === 'typedef');
+    for (const name of ['lookupWidth', 'width']) {
+      const option = system.get(`detail.multifieldLookup.option.options.${field}.${name}`);
+      const property = type.properties.find(item => item.name === name);
+      assert.equal(option.classification, 'PUBLIC');
+      assert.equal(option.publication.published, false);
+      assert.equal(option.source, `src/lib/multifield-lookup.js#${typeName}`);
+      assert.equal(property.optional, true);
+      assert.ok(property.type.names.includes('number'));
+      assert.ok(!system.issues.some(issue => issue.id === `unresolved:${option.id}`));
+    }
+  }
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));

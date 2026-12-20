@@ -22,6 +22,19 @@ const invalidMin: typeof multifield.masterField = { field: 'name', from: 'name',
 const invalidTab: typeof multifield.masterField = { field: 'name', from: 'name', autoCompleteOnTab: 'false' };
 void [invalidMin, invalidTab];
 
+const sizedMaster: typeof multifield.masterField = { field: 'name', from: 'name', lookupWidth: 140, width: 120 };
+const sizedDependent: typeof multifield.dependentFields[number] = { field: 'id', from: 'id', lookupWidth: 100, width: 80 };
+const unsizedDependent: typeof multifield.dependentFields[number] = { field: 'id', from: 'id' };
+// @ts-expect-error Master lookup widths are numeric pixel values.
+const invalidMasterLookupWidth: typeof multifield.masterField = { field: 'name', from: 'name', lookupWidth: '140' };
+// @ts-expect-error Master fallback widths are numeric pixel values.
+const invalidMasterWidth: typeof multifield.masterField = { field: 'name', from: 'name', width: '120' };
+// @ts-expect-error Dependent lookup widths are numeric pixel values.
+const invalidDependentLookupWidth: typeof multifield.dependentFields[number] = { field: 'id', from: 'id', lookupWidth: '100' };
+// @ts-expect-error Dependent fallback widths are numeric pixel values.
+const invalidDependentWidth: typeof multifield.dependentFields[number] = { field: 'id', from: 'id', width: '80' };
+void [sizedMaster, sizedDependent, unsizedDependent, invalidMasterLookupWidth, invalidMasterWidth, invalidDependentLookupWidth, invalidDependentWidth];
+
 multifield.masterColumn({
     editorOptions: {
         applyRecord(cell, patch, record, rowData) {

@@ -406,6 +406,25 @@ describe('AMB.multifieldLookup', () => {
     });
 
     test.each([
+        ['omitted widths', {}, undefined],
+        ['lookup width', { lookupWidth: 140 }, 140],
+        ['fallback width', { width: 120 }, 120],
+        ['lookup width takes precedence', { lookupWidth: 140, width: 120 }, 140],
+        ['zero lookup width falls back', { lookupWidth: 0, width: 120 }, 120],
+        ['zero without fallback', { lookupWidth: 0 }, undefined]
+    ])('lookup columns use %s for master and dependent fields', (_label, widths, expected) => {
+        const definition = createMunicipalityMultifieldLookup({
+            masterField: { field: 'municipality', from: 'municipalityName', ...widths },
+            dependentFields: [{ field: 'province', from: 'province', ...widths }]
+        });
+        expect(definition.lookupColumns.map(column => column.width)).toEqual([expected, expected]);
+        expect(definition.masterColumn({ width: 260 }).width).toBe(260);
+        expect(definition.dependentColumn('province', { width: 220 }).width).toBe(220);
+        expect(definition.masterColumn().width).toBeUndefined();
+        expect(definition.dependentColumn('province').width).toBeUndefined();
+    });
+
+    test.each([
         ['default threshold', {}, {}, 'Milano'],
         ['zero threshold falls back to one', { autoCompleteMinChars: 0 }, {}, 'Milano'],
         ['master threshold', { autoCompleteMinChars: 4 }, {}, 'mil'],

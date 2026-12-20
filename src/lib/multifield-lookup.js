@@ -81,6 +81,9 @@ const mergeCssClass = (...classes) => {
  * including a pending request (default true). When false, Tab retains the typed
  * prefix instead of accepting a suggestion. Setting autocomplete to false omits
  * these defaults; masterColumn editorOptions can override or enable them.
+ * For the lookup dialog column, lookupWidth takes precedence when truthy;
+ * otherwise width is used. Both are pixel values, with no explicit default.
+ * A zero lookupWidth falls back to width. These fields do not set grid column width.
  *
  * @typedef {{
  *   field: string,
@@ -90,17 +93,26 @@ const mergeCssClass = (...classes) => {
  *   autocomplete?: boolean,
  *   autoCompleteMinChars?: number,
  *   autoCompleteOnTab?: boolean,
+ *   lookupWidth?: number,
+ *   width?: number,
  *   dialog?: boolean,
  *   [key: string]: unknown
  * }} AMBMultifieldMasterField
  */
 
 /**
+ * Dependent field configuration. For its lookup dialog column, lookupWidth takes
+ * precedence when truthy; otherwise width is used. Both are pixel values, with
+ * no explicit default. A zero lookupWidth falls back to width. These fields do
+ * not set grid column width.
+ *
  * @typedef {{
  *   field: string,
  *   from: string,
  *   title?: string,
  *   required?: boolean,
+ *   lookupWidth?: number,
+ *   width?: number,
  *   visibleInGrid?: boolean,
  *   visibleInLookup?: boolean,
  *   searchable?: boolean,
