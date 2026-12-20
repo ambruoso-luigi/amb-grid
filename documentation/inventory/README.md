@@ -53,15 +53,11 @@ implementation filename alone. `npm run docs:test` also checks representative
 failure cases. The snapshot contains no timestamps or machine-specific paths.
 The other families are maintained in the inventories described below.
 
-## Known source discrepancies
+## Source discrepancies
 
-Entries retain structured warning codes and arguments produced by the existing
-normalizer for `getStateReport`, `updateRow`, `deleteRow`, `rollbackRow` and
-`addCellValidator`. These include return-type, parameter-name and validator
-callback/message-type differences. Seven related typedefs in the current API
-sample lack descriptions; they are types, not controller properties, and are
-not counted as inventory entries. Their existing generator warnings are not
-suppressed or changed here.
+Controller entries record any current structured warnings produced by the
+normalizer. The previously documented controller and typedef discrepancies
+were resolved in DOCS 22A–22D.
 
 ## Namespace and configuration inventory
 
@@ -106,8 +102,7 @@ The checks do not claim to enumerate arbitrary pass-through engine options.
 
 No new source-contract discrepancy was established in this scope. The
 pagination precedence and open index signatures are intentional documented
-behavior. Existing controller warnings remain recorded above and were not
-re-audited here.
+behavior. Earlier controller warnings were resolved in DOCS 22.
 
 ## Factory and helper inventory
 
@@ -198,10 +193,8 @@ also inspected without rebuilding them.
 
 No new unresolved public-status decision is recorded in this inventory. Generic
 callback shapes, dynamic engine event names and unnamed CRUD payloads are
-limitations of the declared contract rather than inferred types. The eight
-UNRESOLVED factory entries, numeric formatter option typing,
-controller warnings and missing typedef descriptions
-remain recorded in the preceding sections and were not altered.
+limitations of the declared contract rather than inferred types. The previously
+recorded factory classification and formatter typing gaps were resolved in DOCS 22E–22F.
 
 ## Consolidated inventory system
 
@@ -235,15 +228,11 @@ hosting check. When deliberately publishing a new catalog selection, update the
 manifest and verify the generated pages in the same change. The 13 existing
 methods and their related types remain unchanged here.
 
-`issuesFor` assembles the issue registry from the classified UNRESOLVED entries
-and normalizer warnings, plus references to the formatter, lookup and two
-calculation contract gaps. It reports source identifiers and categories without
-copying the existing per-entry reasons or warnings into another inventory file.
-The two calculation entries retain PUBLIC because their use is publicly
-documented, but `canonicalStatus: unformalized` explicitly records that the
-public column typedef does not provide their signatures. Implementation is
-technical evidence and the guide is secondary editorial evidence, neither a
-replacement public signature. The registry remains advisory; explicit and
+`issuesFor` assembles the issue registry from classified UNRESOLVED entries
+and normalizer warnings. It reports source identifiers and categories without
+copying per-entry reasons or warnings into another inventory file. Calculation
+callbacks now have named public contracts referenced by column options. The
+registry remains advisory; explicit and
 motivated UNRESOLVED entries do not fail validation.
 
 To add a public API, update its canonical source and relevant family inventory

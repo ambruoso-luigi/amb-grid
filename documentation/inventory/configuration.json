@@ -1840,6 +1840,46 @@
       "source": "src/lib/table/table-factory.js#AMBCellEditingOptions",
       "classification": "PUBLIC",
       "documentation": "not-published"
+    },
+    {
+      "id": "column.topCalc",
+      "name": "topCalc",
+      "family": "Column Options",
+      "category": "topCalc",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.bottomCalc",
+      "name": "bottomCalc",
+      "family": "Column Options",
+      "category": "bottomCalc",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.topCalcParams",
+      "name": "topCalcParams",
+      "family": "Column Options",
+      "category": "topCalcParams",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "column.bottomCalcParams",
+      "name": "bottomCalcParams",
+      "family": "Column Options",
+      "category": "bottomCalcParams",
+      "kind": "option",
+      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     }
   ]
 }

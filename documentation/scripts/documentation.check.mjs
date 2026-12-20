@@ -274,7 +274,13 @@ test('validates all real public inventories using one shared extraction', async 
   assert.ok(system.get('callback.LookupGetByKey').uses.includes('detail.lookup.method.getByKey'));
   assert.equal(system.get('detail.lookup.parameter.getByKey.key').source, 'src/lib/lookup.js#LookupGetByKey');
   assert.ok(!system.issues.some(issue => issue.id === 'lookup-getByKey-parameter'));
-  assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
+  for (const [name, options] of [['AMBColumnCalculation', ['column.topCalc', 'column.bottomCalc']], ['AMBColumnCalculationParams', ['column.topCalcParams', 'column.bottomCalcParams']]]) {
+    const callback = system.get(`callback.${name}`);
+    assert.equal(callback.classification, 'PUBLIC');
+    assert.equal(callback.publication.published, false);
+    for (const option of options) assert.ok(callback.uses.includes(option));
+  }
+  assert.ok(!system.issues.some(issue => issue.id.startsWith('unformalized:callback.calculation.')));
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));
   for(const issue of system.issues) t.diagnostic(JSON.stringify(issue));

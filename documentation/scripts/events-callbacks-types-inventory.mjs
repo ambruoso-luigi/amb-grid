@@ -187,9 +187,15 @@ export function derive(docs, inventories, reader = createSourceReader(root)) {
   for(const item of inlineTypes.values()) entries.push({...item,uses:[...item.uses].sort()});
   const calcSource = reader.ast('src/lib/table/column-calculation-runtime.js');
   for(const name of ['prepareColumnCalculations','wrapCalculation','wrapCalculationParams']) if(!hasVariable(calcSource,name)) throw Error(`Missing calculation implementation ${name}`);
-  const context = {source:'src/lib/table/table-factory.js#AMBColumnOptions',canonicalStatus:'unformalized',technicalEvidence:'src/lib/table/column-calculation-runtime.js#prepareColumnCalculations'};
-  entries.push({id:'callback.calculation.aggregate',name:'custom column calculation',family:'Callbacks',category:'Calculation',kind:'inline-callback',...context,editorialEvidence:'documentation/en/guides/column-calculations.md#custom',accessPaths:['topCalc','bottomCalc'],uses:['table.columns']});
-  entries.push({id:'callback.calculation.parameters',name:'dynamic calculation parameters',family:'Callbacks',category:'Calculation',kind:'inline-callback',...context,editorialEvidence:'documentation/en/guides/column-calculations.md#configuration',accessPaths:['topCalcParams','bottomCalcParams'],uses:['table.columns']});
+  const column = byName.get('AMBColumnOptions')?.[0];
+  for(const [name, callback] of [['topCalc','AMBColumnCalculation'],['bottomCalc','AMBColumnCalculation'],['topCalcParams','AMBColumnCalculationParams'],['bottomCalcParams','AMBColumnCalculationParams']]) {
+    if(!column?.properties?.some(property => property.name === name && property.optional && property.type?.names?.includes(callback))) throw Error(`Missing column calculation contract ${name}`);
+  }
+  for(const [name, params] of [['AMBColumnCalculation',['values','data','params']],['AMBColumnCalculationParams',['values','data']]]) {
+    const callback = byName.get(name)?.[0];
+    if(!callback || JSON.stringify(callback.params?.map(param => param.name)) !== JSON.stringify(params) || !callback.params[0].type?.names?.includes('Array.<unknown>') || !callback.params[1].type?.names?.includes('Array.<Record.<string, unknown>>') || !callback.returns?.[0]?.type?.names?.includes('unknown')) throw Error(`Invalid calculation callback contract ${name}`);
+    if(name === 'AMBColumnCalculation' && !callback.params[2].type?.names?.includes('unknown')) throw Error('Invalid calculation parameters contract');
+  }
   const rowState = docs.find(d => d.kind === 'constant' && d.name === 'ROW_STATE' && !d.undocumented && rel(d) === 'src/lib/crud-helper.js');
   if(!rowState) throw Error('Missing public ROW_STATE enum');
   entries.push({id:'type.ROW_STATE',name:'ROW_STATE',family:'Public Types',category:'Exported runtime enum',kind:'enum-type',source:loc(rowState),uses:['export.ROW_STATE']});

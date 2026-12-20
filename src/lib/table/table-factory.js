@@ -946,7 +946,35 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {string[]|'*'} [dependsOn]
  */
 /** @typedef {{[key: string]: unknown, custom?: AMBDeclarativeCustomValidatorOptions}} AMBColumnValidationOptions */
-/** @typedef {{[key: string]: unknown, field?: string, validation?: AMBColumnValidationOptions, floatingMessages?: AMBColumnFloatingMessagesOptions, columns?: AMBColumnOptions[]}} AMBColumnOptions */
+/**
+ * Synchronously calculate a result from paired column values and row data.
+ * Deleted rows are excluded; custom calculations retain empty values. The result
+ * is passed through without awaiting promises. Parameters come from the matching
+ * static or dynamic calculation parameter configuration.
+ * @callback AMBColumnCalculation
+ * @param {unknown[]} values - Column values, aligned by index with data.
+ * @param {Record<string, unknown>[]} data - Corresponding active row data.
+ * @param {unknown} params - Resolved calculation parameters; defaults to an empty object when omitted.
+ * @returns {unknown} Synchronous application-defined calculation result.
+ */
+
+/**
+ * Synchronously produce parameters for the matching column calculation.
+ * Deleted rows are excluded. The seven built-ins additionally omit null,
+ * undefined and empty-string values; custom calculations retain them. Values
+ * and row data remain aligned by index, and the result is passed through.
+ * @callback AMBColumnCalculationParams
+ * @param {unknown[]} values - Column values, aligned by index with data.
+ * @param {Record<string, unknown>[]} data - Corresponding active row data.
+ * @returns {unknown} Parameters passed to the corresponding calculation.
+ */
+
+/**
+ * Column configuration, including table or group calculations.
+ * The built-in names sum, avg, min, max, count, unique and concat ignore empty
+ * values; custom and other registered calculations retain them. All exclude deleted rows.
+ * @typedef {{[key: string]: unknown, field?: string, validation?: AMBColumnValidationOptions, floatingMessages?: AMBColumnFloatingMessagesOptions, columns?: AMBColumnOptions[], topCalc?: string|AMBColumnCalculation, bottomCalc?: string|AMBColumnCalculation, topCalcParams?: object|AMBColumnCalculationParams, bottomCalcParams?: object|AMBColumnCalculationParams}} AMBColumnOptions
+ */
 /**
  * @typedef {object} AMBCellEditingOptions
  * @property {AMBMouseEditTrigger} [mouseTrigger='double-click'] Controls how pointer interaction starts cell editing. By default, a single click focuses a cell for navigation and a double click starts editing.

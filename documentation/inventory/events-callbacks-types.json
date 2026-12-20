@@ -2,6 +2,50 @@
   "status": "classified-events-callbacks-types",
   "entries": [
     {
+      "id": "callback.AMBColumnCalculation",
+      "name": "AMBColumnCalculation",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBColumnCalculation",
+      "uses": [
+        "column.bottomCalc",
+        "column.bottomCalcParams",
+        "column.columns",
+        "column.field",
+        "column.floatingMessages",
+        "column.topCalc",
+        "column.topCalcParams",
+        "column.validation",
+        "type.AMBColumnOptions"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBColumnCalculationParams",
+      "name": "AMBColumnCalculationParams",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBColumnCalculationParams",
+      "uses": [
+        "column.bottomCalc",
+        "column.bottomCalcParams",
+        "column.columns",
+        "column.field",
+        "column.floatingMessages",
+        "column.topCalc",
+        "column.topCalcParams",
+        "column.validation",
+        "type.AMBColumnOptions"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBFilterCallback",
       "name": "AMBFilterCallback",
       "family": "Callbacks",
@@ -761,46 +805,6 @@
         "type.AMBMultifieldLookupDefinition"
       ],
       "references": [],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "callback.calculation.aggregate",
-      "name": "custom column calculation",
-      "family": "Callbacks",
-      "category": "Calculation",
-      "kind": "inline-callback",
-      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
-      "canonicalStatus": "unformalized",
-      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
-      "editorialEvidence": "documentation/en/guides/column-calculations.md#custom",
-      "accessPaths": [
-        "topCalc",
-        "bottomCalc"
-      ],
-      "uses": [
-        "table.columns"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "callback.calculation.parameters",
-      "name": "dynamic calculation parameters",
-      "family": "Callbacks",
-      "category": "Calculation",
-      "kind": "inline-callback",
-      "source": "src/lib/table/table-factory.js#AMBColumnOptions",
-      "canonicalStatus": "unformalized",
-      "technicalEvidence": "src/lib/table/column-calculation-runtime.js#prepareColumnCalculations",
-      "editorialEvidence": "documentation/en/guides/column-calculations.md#configuration",
-      "accessPaths": [
-        "topCalcParams",
-        "bottomCalcParams"
-      ],
-      "uses": [
-        "table.columns"
-      ],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -2861,12 +2865,16 @@
       "kind": "typedef",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessagesOptions",
       "uses": [
+        "column.bottomCalc",
+        "column.bottomCalcParams",
         "column.columns",
         "column.field",
         "column.floatingMessages",
         "column.floatingMessages.largeTextPreviews",
         "column.floatingMessages.lookupDescriptions",
         "column.floatingMessages.validationErrors",
+        "column.topCalc",
+        "column.topCalcParams",
         "column.validation",
         "type.AMBColumnOptions"
       ],
@@ -2906,9 +2914,13 @@
       "kind": "typedef",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "uses": [
+        "column.bottomCalc",
+        "column.bottomCalcParams",
         "column.columns",
         "column.field",
         "column.floatingMessages",
+        "column.topCalc",
+        "column.topCalcParams",
         "column.validation",
         "table.cellEditing",
         "table.columns",
@@ -2935,6 +2947,8 @@
         "type.AMBTableOptions"
       ],
       "references": [
+        "AMBColumnCalculation",
+        "AMBColumnCalculationParams",
         "AMBColumnFloatingMessagesOptions",
         "AMBColumnOptions",
         "AMBColumnValidationOptions"
@@ -2950,9 +2964,13 @@
       "kind": "typedef",
       "source": "src/lib/table/table-factory.js#AMBColumnValidationOptions",
       "uses": [
+        "column.bottomCalc",
+        "column.bottomCalcParams",
         "column.columns",
         "column.field",
         "column.floatingMessages",
+        "column.topCalc",
+        "column.topCalcParams",
         "column.validation",
         "column.validation.custom",
         "type.AMBColumnOptions"
