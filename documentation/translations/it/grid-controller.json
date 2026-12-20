@@ -723,5 +723,40 @@
         "id": "type.StateReport.properties.errors",
         "hash": "da27c5f9dfe9685fef26a0d16a906f68b6cbcd0ffd59ee71738c5af85d6346cb",
         "text": "Errori registrati di righe e celle."
+    },
+    {
+        "id": "type.AMBGridEventCallback.description",
+        "hash": "2b28560cd397e4f01dca087292906b4d417dbf07e53fa262a0fa3f9a048f81e1",
+        "text": "Riceve il contenuto specifico di un evento emesso da una sottoscrizione agli eventi della griglia."
+    },
+    {
+        "id": "type.AMBGridCrudUnsubscribe.description",
+        "hash": "377019ae6bb22464bb90907453150ede507aec1b1642db81ad6bd31edc4c86d7",
+        "text": "Quando viene chiamata, annulla una sottoscrizione agli eventi CRUD registrata in precedenza."
+    },
+    {
+        "id": "type.AMBGridOnCrud.description",
+        "hash": "520edbbfd64cb9e3945927c8a26249a2ce121246325a3fd08cf4328574b00024",
+        "text": "Registra una callback per un evento CRUD e restituisce la funzione per annullare la sottoscrizione."
+    },
+    {
+        "id": "type.AMBGridCellValidator.description",
+        "hash": "e3b449eee8b828e216d0691f2237af4a7b902bac9e42f581416d8706e3b5da86",
+        "text": "Valida il valore di una cella e restituisce un booleano oppure un esito strutturato."
+    },
+    {
+        "id": "type.AMBValidationScope.description",
+        "hash": "ef071ac4850a91526d780822816c30234ed14d0ce60546c80d04325280dc5d36",
+        "text": "Definisce la riconciliazione automatica della validazione: cell rimane locale, row interessa la riga modificata, field interessa il campo registrato nelle righe idonee e grid riconcilia i campi dipendenti nelle righe idonee."
+    },
+    {
+        "id": "type.AMBValidatorRegistrationOptions.description",
+        "hash": "e48bd263fba297b648430f4e645dbed387c986ea7571e7a07295ca4fc9ea0c6a",
+        "text": "Definisce l?ambito e le dipendenze tra campi utilizzati per la riconciliazione automatica della validazione."
+    },
+    {
+        "id": "type.AMBGridAddCellValidator.description",
+        "hash": "4948dd4ec789188c4cec743a614f3b5d16c0169d62e6b4d60d767ffa47ce0683",
+        "text": "Registra una regola di validazione di cella per un campo nel sistema di validazione AMB."
     }
 ]

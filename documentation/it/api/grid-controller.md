@@ -41,7 +41,7 @@ Una distruzione riuscita consente di creare una nuova griglia nello stesso conte
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L264) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/lifecycle-methods.js#L52)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L270) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/lifecycle-methods.js#L52)
 
 </div>
 
@@ -428,7 +428,7 @@ Tipo JSDoc dell’implementazione: <code>undefined</code>
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L46)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L482) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L46)
 
 </div>
 
@@ -481,7 +481,7 @@ unsubscribe();
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L510)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L261) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L510)
 
 </div>
 
@@ -615,6 +615,8 @@ Un errore di validazione a livello di cella incluso nella riga di un report di s
 
 ### AMBGridEventCallback {#type-ambgrideventcallback}
 
+Riceve il contenuto specifico di un evento emesso da una sottoscrizione agli eventi della griglia.
+
 ```text
 type AMBGridEventCallback = (...args: unknown[]) => void;
 ```
@@ -631,17 +633,21 @@ type AMBGridEventCallback = (...args: unknown[]) => void;
 
 ### AMBGridCrudUnsubscribe {#type-ambgridcrudunsubscribe}
 
+Quando viene chiamata, annulla una sottoscrizione agli eventi CRUD registrata in precedenza.
+
 ```text
 type AMBGridCrudUnsubscribe = () => void;
 ```
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L252)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L254)
 
 </div>
 
 ### AMBGridOnCrud {#type-ambgridoncrud}
+
+Registra una callback per un evento CRUD e restituisce la funzione per annullare la sottoscrizione.
 
 ```text
 type AMBGridOnCrud = (eventName: string, callback: AMBGridEventCallback) => AMBGridCrudUnsubscribe;
@@ -656,11 +662,13 @@ type AMBGridOnCrud = (eventName: string, callback: AMBGridEventCallback) => AMBG
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L261)
 
 </div>
 
 ### AMBValidationScope {#type-ambvalidationscope}
+
+Definisce la riconciliazione automatica della validazione: cell rimane locale, row interessa la riga modificata, field interessa il campo registrato nelle righe idonee e grid riconcilia i campi dipendenti nelle righe idonee.
 
 ```text
 type AMBValidationScope = 'cell'|'row'|'field'|'grid';
@@ -668,11 +676,13 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L458)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L466)
 
 </div>
 
 ### AMBValidatorRegistrationOptions {#type-ambvalidatorregistrationoptions}
+
+Definisce l?ambito e le dipendenze tra campi utilizzati per la riconciliazione automatica della validazione.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -681,7 +691,7 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L462)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L474)
 
 </div>
 
@@ -697,11 +707,13 @@ Esito strutturato della validazione della cella.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L441)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L447)
 
 </div>
 
 ### AMBGridCellValidator {#type-ambgridcellvalidator}
+
+Valida il valore di una cella e restituisce un booleano oppure un esito strutturato.
 
 ```text
 type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => boolean|AMBGridValidationResult;
@@ -718,11 +730,13 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L449)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L455)
 
 </div>
 
 ### AMBGridAddCellValidator {#type-ambgridaddcellvalidator}
+
+Registra una regola di validazione di cella per un campo nel sistema di validazione AMB.
 
 ```text
 type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBGridCellValidator, options?: AMBValidatorRegistrationOptions) => void;
@@ -737,7 +751,7 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L482)
 
 </div>
 

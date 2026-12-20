@@ -230,6 +230,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Receives the event-specific payload emitted by a grid event subscription.
+ *
  * @callback AMBGridEventCallback
  * @param {...unknown[]} args - Event-specific payload.
  * @returns {void}
@@ -250,11 +252,15 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Releases a previously registered CRUD event subscription when called.
+ *
  * @callback AMBGridCrudUnsubscribe
  * @returns {void}
  */
 
 /**
+ * Subscribes a callback to a CRUD event and returns its unsubscribe function.
+ *
  * @callback AMBGridOnCrud
  * @param {string} eventName - AMB CRUD event name.
  * @param {AMBGridEventCallback} callback - CRUD event callback.
@@ -447,6 +453,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Validates a cell value and returns either a boolean or a structured outcome.
+ *
  * @callback AMBGridCellValidator
  * @param {unknown} value - Cell value to validate.
  * @param {object} rowData - Current row data.
@@ -456,16 +464,24 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Controls automatic validation reconciliation: cell stays local, row targets the
+ * changed row, field targets the registered field across eligible rows, and grid
+ * reconciles dependent fields across eligible rows.
+ *
  * @typedef {'cell'|'row'|'field'|'grid'} AMBValidationScope
  */
 
 /**
+ * Defines the scope and field dependencies used for automatic validation reconciliation.
+ *
  * @typedef {object} AMBValidatorRegistrationOptions
  * @property {AMBValidationScope} [scope='cell'] - Scope used for automatic reconciliation.
  * @property {string[]|'*'} [dependsOn] - Field changes that may invalidate the validator.
  */
 
 /**
+ * Registers a cell validation rule for a field in the AMB validation system.
+ *
  * @callback AMBGridAddCellValidator
  * @param {string} field - Cell field name.
  * @param {string} message - Error message used when validation fails.

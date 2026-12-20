@@ -258,6 +258,10 @@ test('state report shares its precise return contract and renders in both locale
   const { extract } = await import('./extract.mjs');
   const model = normalize(root, extract(root));
   const method = model.categories.flatMap(group => group.methods).find(item => item.name === 'getStateReport');
+  for (const name of ['AMBGridEventCallback', 'AMBGridCrudUnsubscribe', 'AMBGridOnCrud', 'AMBValidationScope', 'AMBValidatorRegistrationOptions', 'AMBGridCellValidator', 'AMBGridAddCellValidator']) {
+    assert.ok(model.types.find(type => type.name === name)?.description.trim(), `Missing description: ${name}`);
+    assert.ok(!model.warnings.some(warning => warning.method === name && warning.code === 'missingDescription'), `Unexpected warning: ${name}`);
+  }
   assert.equal(method.publicContract.returns[0].originalType, 'StateReport');
   assert.equal(method.implementation.returns[0].originalType, 'StateReport');
   const report = model.types.find(type => type.name === 'StateReport');
