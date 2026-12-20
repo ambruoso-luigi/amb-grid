@@ -75,12 +75,21 @@ const mergeCssClass = (...classes) => {
  */
 
 /**
+ * Master field configuration. When autocomplete is enabled, autoCompleteMinChars
+ * sets the minimum query length (default 1; 0 also falls back to 1), and
+ * autoCompleteOnTab controls acceptance of the best suggestion with Tab,
+ * including a pending request (default true). When false, Tab retains the typed
+ * prefix instead of accepting a suggestion. Setting autocomplete to false omits
+ * these defaults; masterColumn editorOptions can override or enable them.
+ *
  * @typedef {{
  *   field: string,
  *   from: string,
  *   title?: string,
  *   required?: boolean,
  *   autocomplete?: boolean,
+ *   autoCompleteMinChars?: number,
+ *   autoCompleteOnTab?: boolean,
  *   dialog?: boolean,
  *   [key: string]: unknown
  * }} AMBMultifieldMasterField

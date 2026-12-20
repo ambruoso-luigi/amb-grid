@@ -128,9 +128,10 @@ export function derive(docs, previous, reader = createSourceReader(root)) {
   }
   const multiSource = reader.ast('src/lib/multifield-lookup.js');
   const multiDoc = unique('createMultifieldLookup', 'function', 'multifield-lookup.js');
+  const masterFieldDoc = typeDoc('AMBMultifieldMasterField');
   for(const name of ['autoCompleteMinChars','autoCompleteOnTab']) {
     if(!hasMember(multiSource,'masterField',name)) throw Error(`Missing runtime master field reference ${name}`);
-    add(multiParent, 'multifieldLookup', `options.masterField.${name}`, 'option', sourceOf(multiDoc));
+    if(!masterFieldDoc?.properties?.some(property => property.name === name && property.optional)) throw Error(`Missing public master field option ${name}`);
   }
   if(!hasMember(multiSource,'source','lookupWidth') || !hasMember(multiSource,'source','width')) throw Error('Missing multifield lookup width references');
   for(const field of ['masterField', 'dependentFields[]']) for(const name of ['lookupWidth', 'width']) {
@@ -158,7 +159,8 @@ export function checkInventory(inventory, expected, previous, expectedLinks = li
     const legacy = entry.id === 'detail.LookupDialog.option.open.options.initialRenderLimit';
     if(legacy !== (entry.classification === 'LEGACY')) throw Error(`Inconsistent legacy classification: ${entry.id}`);
     if(/^detail\.LookupDialog\.option\.open\.options\.columns\[\]\.(visible|formatter)$/.test(entry.id) && entry.classification !== 'PUBLIC') throw Error(`Invalid public dialog column option: ${entry.id}`);
-    const unresolved = /^detail\.multifieldLookup\.option\.options\.masterField\.autoComplete(MinChars|OnTab)$/.test(entry.id) || /^detail\.multifieldLookup\.option\.options\.(masterField|dependentFields\[\])\.(lookupWidth|width)$/.test(entry.id);
+    if(/^detail\.multifieldLookup\.option\.options\.masterField\.autoComplete(MinChars|OnTab)$/.test(entry.id) && entry.classification !== 'PUBLIC') throw Error(`Invalid public master field option: ${entry.id}`);
+    const unresolved = /^detail\.multifieldLookup\.option\.options\.(masterField|dependentFields\[\])\.(lookupWidth|width)$/.test(entry.id);
     if(unresolved && entry.classification !== 'UNRESOLVED') throw Error(`Unresolved runtime reference requires review: ${entry.id}`);
   }
   for(const id of map.keys()) if(!seen.has(id)) throw Error(`Missing identifier: ${id}`);

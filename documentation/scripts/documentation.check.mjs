@@ -232,6 +232,17 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(tags.find(tag => tag.name === 'options.columns[].visible').type, 'boolean');
   assert.match(tags.find(tag => tag.name === 'options.columns[].formatter').type, /^\(value: unknown, item: Record<string, unknown>, column:/);
   assert.ok(system.get('callback.inline.src.ui.lookup-dialog.js.LookupDialog#open.param.options.columns[].formatter').uses.includes('detail.LookupDialog.option.open.options.columns[].formatter'));
+  const master = docs.find(doc => doc.name === 'AMBMultifieldMasterField' && doc.kind === 'typedef');
+  for (const [name, type] of [['autoCompleteMinChars', 'number'], ['autoCompleteOnTab', 'boolean']]) {
+    const option = system.get(`detail.multifieldLookup.option.options.masterField.${name}`);
+    const property = master.properties.find(item => item.name === name);
+    assert.equal(option.classification, 'PUBLIC');
+    assert.equal(option.publication.published, false);
+    assert.equal(option.source, 'src/lib/multifield-lookup.js#AMBMultifieldMasterField');
+    assert.equal(property.optional, true);
+    assert.ok(property.type.names.includes(type));
+    assert.ok(!system.issues.some(issue => issue.id === `unresolved:${option.id}`));
+  }
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));

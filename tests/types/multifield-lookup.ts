@@ -11,6 +11,17 @@ const multifield = AMB.multifieldLookup({
     dependentFields: [{ field: 'instrumentId', from: 'id' }]
 });
 
+const configuredMaster: typeof multifield.masterField = {
+    field: 'name', from: 'name', autoCompleteMinChars: 2, autoCompleteOnTab: false
+};
+const defaultMaster: typeof multifield.masterField = { field: 'name', from: 'name' };
+void [configuredMaster, defaultMaster];
+// @ts-expect-error The minimum length must be numeric.
+const invalidMin: typeof multifield.masterField = { field: 'name', from: 'name', autoCompleteMinChars: '2' };
+// @ts-expect-error Tab acceptance must be boolean.
+const invalidTab: typeof multifield.masterField = { field: 'name', from: 'name', autoCompleteOnTab: 'false' };
+void [invalidMin, invalidTab];
+
 multifield.masterColumn({
     editorOptions: {
         applyRecord(cell, patch, record, rowData) {

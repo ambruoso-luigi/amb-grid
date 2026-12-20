@@ -146,10 +146,11 @@ const flushDeferred = () => new Promise(resolve => {
 const createMultifieldLookupEditorHarness = ({
     rows = [milanoRecord],
     columnOptions = {},
+    masterField,
     lookup = createMunicipalityLookup({ rows }),
     initialRowData = {}
 } = {}) => {
-    const multifieldLookup = createMunicipalityMultifieldLookup({ lookup });
+    const multifieldLookup = createMunicipalityMultifieldLookup({ lookup, ...(masterField ? { masterField: { field: 'municipality', from: 'municipalityName', ...masterField } } : {}) });
     const column = multifieldLookup.masterColumn({
         dialog: null,
         ...columnOptions
@@ -402,6 +403,42 @@ describe('AMB.multifieldLookup', () => {
         expect(column.editor._ambLookupConfig.lookupInstance).toBe(multifieldLookup.lookup);
         expect(multifieldLookup.lookup.caseSensitive).toBe(false);
         expect(column.editor._ambLookupConfig.caseSensitive).toBe(false);
+    });
+
+    test.each([
+        ['default threshold', {}, {}, 'Milano'],
+        ['zero threshold falls back to one', { autoCompleteMinChars: 0 }, {}, 'Milano'],
+        ['master threshold', { autoCompleteMinChars: 4 }, {}, 'mil'],
+        ['editor override', { autoCompleteMinChars: 4 }, { autoCompleteMinChars: 2 }, 'Milano'],
+        ['disabled autocomplete', { autocomplete: false, autoCompleteMinChars: 4 }, {}, 'mil'],
+        ['editor re-enables autocomplete', { autocomplete: false }, { autoComplete: true }, 'Milano']
+    ])('multifield autocomplete uses %s', async (_label, masterField, editorOptions, expected) => {
+        const originalDocument = globalThis.document;
+        globalThis.document = { createElement };
+        try {
+            const harness = createMultifieldLookupEditorHarness({ masterField, columnOptions: { editorOptions } });
+            harness.input.value = 'mil';
+            await harness.input.dispatch('input', { inputType: 'insertText' });
+            await flushDeferred();
+            expect(harness.input.value).toBe(expected);
+        } finally { globalThis.document = originalDocument; }
+    });
+
+    test.each([
+        ['disabled by master', { autoCompleteOnTab: false }, {}, 'mil'],
+        ['enabled by editor override', { autoCompleteOnTab: false }, { autoCompleteOnTab: true }, 'Milano']
+    ])('multifield Tab acceptance is %s', async (_label, masterField, editorOptions, expected) => {
+        const originalDocument = globalThis.document;
+        globalThis.document = { createElement };
+        try {
+            const harness = createMultifieldLookupEditorHarness({ masterField, columnOptions: { editorOptions } });
+            harness.input.value = 'mil';
+            await harness.input.dispatch('input', { inputType: 'insertText' });
+            await flushDeferred();
+            await harness.input.dispatch('keydown', { key: 'Tab' });
+            await flushDeferred();
+            expect(harness.success).toHaveBeenCalledWith(expected);
+        } finally { globalThis.document = originalDocument; }
     });
 
     test('masterColumn respects a caseSensitive editor override', () => {
