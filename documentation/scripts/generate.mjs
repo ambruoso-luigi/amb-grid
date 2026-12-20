@@ -6,9 +6,11 @@ import { normalize } from './normalize.mjs';
 import { render } from './render.mjs';
 import { checkPages } from './check.mjs';
 import { descriptions, fingerprint, translate } from './translate.mjs';
+import { publication } from './publication.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const model = normalize(root, extract(root));
+publication(model);
 if (process.env.DOCS_TRANSLATION_INVENTORY === '1') {
   writeFileSync(resolve(root, 'documentation/translation-inventory.json'), JSON.stringify([...descriptions(model)].map(([id, entry]) => ({ id, hash: fingerprint(entry.text), source: entry.text })), null, 2));
   process.exit(0);

@@ -59,7 +59,7 @@ export function candidates(docs = extract(root), reader = createSourceReader(roo
   walk('AMBTableOptions','','Table Options'); walk('AMBColumnOptions','','Column Options'); walk('AMBCellEditingOptions','','Editing Options');
   return out;
 }
-export function checkInventory(inventory, expected) {
+export function checkInventory(inventory, expected, published = new Set()) {
   if(inventory.status !== 'classified-configuration' || !Array.isArray(inventory.entries)) throw Error('Invalid inventory status or entries');
   const map = new Map(expected.map(x => [x.id,x]));
   if(map.size !== expected.length) throw Error('Duplicate source identifier');
@@ -71,7 +71,7 @@ export function checkInventory(inventory, expected) {
     if(!classes.has(entry.classification)) throw Error(`Invalid classification: ${entry.id}`);
     if(entry.classification !== 'PUBLIC' && !entry.reason?.trim()) throw Error(`Missing reason: ${entry.id}`);
     if(entry.classification === 'INTERNAL') throw Error(`Public declaration cannot be silently excluded: ${entry.id}`);
-    if(entry.documentation !== 'not-published') throw Error(`Invalid documentation status: ${entry.id}`);
+    if(entry.documentation !== (published.has(entry.id) ? 'published' : 'not-published')) throw Error(`Invalid documentation status: ${entry.id}`);
   }
   for(const id of map.keys()) if(!seen.has(id)) throw Error(`Missing identifier: ${id}`);
   return inventory.entries.filter(e => e.classification === 'UNRESOLVED');

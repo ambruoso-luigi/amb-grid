@@ -218,15 +218,16 @@ classification})`, `issues`, `publication` and `summary`. Returned records
 include publication state and associated issue identifiers. This interface is
 inventory data, not a rendering catalog and does not copy signatures.
 
-`publication.json` is the recorded publication manifest. Selection comes from
-the current rendering catalog and its normalized related-type closure;
-publication comes from the manifest, not from parsing generated Markdown.
-`publicationForEntry` reports `inventoried`, `classified`, `selected` and
-`published` separately. The manifest is checked against the selected catalog;
-its published state records the last verified generated pages, not an online
-hosting check. When deliberately publishing a new catalog selection, update the
-manifest and verify the generated pages in the same change. The 13 existing
-methods and their related types remain unchanged here.
+`publication.json` declares language-independent pages, ordered sections and
+qualified inventory symbol identifiers, with an explicit published state for
+each assignment. Each published symbol has a unique canonical page and anchor;
+secondary page references point to that assignment without duplicating it.
+The model validates paths, classifications, notices and references independently
+of API family. `publicationForEntry` reports `inventoried`, `classified`,
+`selected` and `published` separately; this is not an online hosting check.
+The temporary controller catalog adapter reads selection and order from the
+manifest and supplies the existing renderer's editorial group metadata. DOCS
+23B will replace this adapter when multipage rendering is implemented.
 
 `issuesFor` assembles the issue registry from classified UNRESOLVED entries
 and normalizer warnings. It reports source identifiers and categories without

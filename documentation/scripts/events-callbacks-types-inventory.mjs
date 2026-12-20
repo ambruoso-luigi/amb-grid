@@ -239,7 +239,7 @@ export function checkInventory(inventory, candidates, inventories, published = n
     if(e.classification !== 'PUBLIC' && !e.reason?.trim()) throw Error(`Missing reason ${e.id}`);
     if(e.classification === 'INTERNAL') throw Error(`Cannot silently exclude a public contract ${e.id}`);
     if(e.id==='event.engine.direct' && e.classification!=='ADVANCED') throw Error('Invalid advanced channel classification');
-    const status = ['typedef','named-callback'].includes(e.kind) && published.has(e.name) ? 'published' : 'not-published';
+    const status = published.has(e.id) ? 'published' : 'not-published';
     if(e.documentation!==status) throw Error(`Invalid documentation status ${e.id}`);
   }
   for(const id of expected.keys()) if(!seen.has(id)) throw Error(`Missing identifier ${id}`);
@@ -253,7 +253,7 @@ export function checkInventory(inventory, candidates, inventories, published = n
 }
 function run() {
  const inventories=previous(), docs=extract(root), candidates=derive(docs,inventories), inventory=load('documentation/inventory/events-callbacks-types.json');
- const unresolved=checkInventory(inventory,candidates,inventories,publication(normalize(root,docs)).publishedTypes);
+ const unresolved=checkInventory(inventory,candidates,inventories,publication(normalize(root,docs)).publishedIds);
  const count=key=>Object.fromEntries([...new Set(inventory.entries.map(e=>e[key]))].sort().map(k=>[k,inventory.entries.filter(e=>e[key]===k).length]));
  console.log(JSON.stringify({total:inventory.entries.length,families:count('family'),classifications:count('classification'),categories:count('category'),unresolved},null,2));
 }

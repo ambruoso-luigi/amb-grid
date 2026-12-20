@@ -1,12 +1,31 @@
-// Explicit public sample; all other controller properties are deferred.
-export const groups = [
-  { id: 'lifecycle', title: 'Lifecycle', titleIt: 'Ciclo di vita', file: 'lifecycle-methods.js', methods: ['destroy'] },
-  { id: 'crud-row-states', title: 'CRUD & Row States', titleIt: 'CRUD e stati delle righe', file: 'crud-methods.js', methods: ['getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow'] },
-  { id: 'backend-integration', title: 'Backend Integration', titleIt: 'Integrazione backend', file: 'crud-methods.js', methods: ['applyBackendIds', 'markRowSaved'] },
-  { id: 'validation', title: 'Validation', titleIt: 'Validazione', file: 'validation-methods.js', methods: ['validateChanges', 'addCellValidator'] },
-  { id: 'events', title: 'Events', titleIt: 'Eventi', file: 'crud-methods.js', methods: ['onCrud'] }
-];
-export const relatedTypes = {
-  'src/lib/crud-helper.js': ['SavePolicy', 'SavePayloadOptions', 'SavePayload', 'StateReport', 'StateReportRow', 'StateReportCellError'],
-  'src/lib/table/table-factory.js': ['AMBGridEventCallback', 'AMBGridCrudUnsubscribe', 'AMBGridOnCrud', 'AMBValidationScope', 'AMBValidatorRegistrationOptions', 'AMBGridValidationResult', 'AMBGridCellValidator', 'AMBGridAddCellValidator']
+﻿import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+// Temporary adapter: the manifest owns selection and order; this catalog only
+// supplies the existing controller renderer's editorial group metadata.
+const page = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/publication.json', import.meta.url)), 'utf8')).pages.find(item => item.id === 'grid-controller');
+if (!page) throw new Error('Missing grid-controller publication page');
+const metadata = {
+  'lifecycle': { title: 'Lifecycle', titleIt: 'Ciclo di vita', file: 'lifecycle-methods.js' },
+  'crud-row-states': { title: 'CRUD & Row States', titleIt: 'CRUD e stati delle righe', file: 'crud-methods.js' },
+  'backend-integration': { title: 'Backend Integration', titleIt: 'Integrazione backend', file: 'crud-methods.js' },
+  'validation': { title: 'Validation', titleIt: 'Validazione', file: 'validation-methods.js' },
+  'events': { title: 'Events', titleIt: 'Eventi', file: 'crud-methods.js' }
 };
+export const groups = page.sections.filter(section => section.id !== 'related-types').map(section => {
+  if (!metadata[section.id]) throw new Error(`Unknown controller section ${section.id}`);
+  return { id: section.id, ...metadata[section.id], methods: section.symbols.filter(symbol => symbol.published).map(symbol => {
+    if (!symbol.id.startsWith('controller.')) throw new Error(`Invalid controller selection ${symbol.id}`);
+    return symbol.id.slice('controller.'.length);
+  }) };
+});
+const entries = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/events-callbacks-types.json', import.meta.url)), 'utf8')).entries;
+const typeSection = page.sections.find(section => section.id === 'related-types');
+if (!typeSection) throw new Error('Missing related types section');
+export const relatedTypes = {};
+for (const symbol of typeSection.symbols.filter(item => item.published)) {
+  const entry = entries.find(item => item.id === symbol.id);
+  if (!entry || !['typedef', 'named-callback'].includes(entry.kind)) throw new Error(`Invalid related type ${symbol.id}`);
+  const file = entry.source.split('#')[0];
+  (relatedTypes[file] ??= []).push(entry.name);
+}

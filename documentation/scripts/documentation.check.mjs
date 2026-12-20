@@ -146,6 +146,8 @@ test('configuration inventory rejects missing, duplicate, invalid and stale refe
   const entry = { ...candidate, classification: 'PUBLIC', documentation: 'not-published' };
   const validate = entries => check({ status: 'classified-configuration', entries }, [candidate]);
   assert.deepEqual(validate([entry]), []);
+  assert.deepEqual(check({ status: 'classified-configuration', entries: [{ ...entry, documentation: 'published' }] }, [candidate], new Set([entry.id])), []);
+  assert.throws(() => validate([{ ...entry, documentation: 'published' }]), /documentation status/);
   assert.throws(() => validate([]), /Missing identifier/);
   assert.throws(() => validate([entry, entry]), /Duplicate/);
   assert.throws(() => validate([{ ...entry, id: 'table.unknown' }]), /Unknown/);
@@ -163,6 +165,8 @@ test('factory inventory detects omissions, duplicates and invalid classification
   const previous = { entries: [{ id: parent }] };
   const validate = (entries, changes = {}) => check({ status: 'classified-factory-helpers', contracts: expected.contracts, links: [], entries, ...changes }, expected, previous, []);
   assert.deepEqual(validate([entry]), []);
+  assert.deepEqual(check({ status: 'classified-factory-helpers', contracts: expected.contracts, links: [], entries: [{ ...entry, documentation: 'published' }] }, expected, previous, [], new Set([entry.id])), []);
+  assert.throws(() => validate([{ ...entry, documentation: 'published' }]), /documentation status/);
   assert.throws(() => validate([]), /Missing identifier/);
   assert.throws(() => validate([entry, entry]), /Duplicate/);
   assert.throws(() => validate([{ ...entry, classification: 'INVALID' }]), /Invalid classification/);
@@ -196,8 +200,46 @@ test('global inventory index rejects collisions and exposes explicit publication
   assert.throws(() => indexInventories({ first: { entries: [entry] }, second: { entries: [entry] } }), /Duplicate global/);
   assert.throws(() => indexInventories({ first: { entries: [entry, { ...entry, id: 'one.b' }] } }), /Duplicate semantic/);
   assert.throws(() => indexInventories({ first: { entries: [{ ...entry, classification: 'WRONG' }] } }), /classification/);
-  const state = { selectedMethods: new Set(['read']), publishedMethods: new Set(), selectedTypes: new Set(), publishedTypes: new Set() };
-  assert.deepEqual(publicationForEntry({ name: 'read', family: 'Grid Controller', kind: 'method', classification: 'PUBLIC' }, state), { inventoried: true, classified: true, selected: true, published: false });
+  const state = { selectedIds: new Set(['controller.read']), publishedIds: new Set() };
+  assert.deepEqual(publicationForEntry({ id: 'controller.read', name: 'read', family: 'Grid Controller', kind: 'method', classification: 'PUBLIC' }, state), { inventoried: true, classified: true, selected: true, published: false });
+});
+
+test('multipage publication resolves qualified symbols and rejects invalid assignments', async () => {
+  const { createPublication, publicationForEntry } = await import('./publication.mjs');
+  const entries = [
+    { id: 'controller.read', name: 'read', family: 'Grid Controller', kind: 'method', classification: 'PUBLIC' },
+    { id: 'namespace.read', name: 'read', family: 'AMB Namespace', kind: 'member', classification: 'PUBLIC' },
+    { id: 'type.Extra', name: 'Extra', family: 'Public Types', kind: 'typedef', classification: 'PUBLIC' },
+    { id: 'column.advanced', name: 'advanced', family: 'Column Options', kind: 'option', classification: 'ADVANCED' },
+    { id: 'column.secret', name: 'secret', family: 'Column Options', kind: 'option', classification: 'INTERNAL' }
+  ];
+  const index = new Map(entries.map(entry => [entry.id, entry]));
+  const manifest = { pages: [
+    { id: 'controller', path: 'api/controller', sections: [{ id: 'operations', symbols: [{ id: 'controller.read', published: true }, { id: 'type.Extra', published: false }] }] },
+    { id: 'namespace', path: 'api/namespace', sections: [{ id: 'members', symbols: [{ id: 'namespace.read', published: true }] }], references: ['controller.read'] }
+  ] };
+  const build = value => createPublication(value, index);
+  const state = build(manifest);
+  assert.deepEqual(state.resolve('controller.read'), { pageId: 'controller', path: 'api/controller', anchor: 'read' });
+  assert.deepEqual(state.resolve('namespace.read'), { pageId: 'namespace', path: 'api/namespace', anchor: 'read' });
+  assert.equal(state.resolve('type.Extra'), undefined);
+  assert.equal(publicationForEntry(index.get('type.Extra'), state).selected, true);
+  assert.equal(publicationForEntry(index.get('type.Extra'), state).published, false);
+  assert.deepEqual([...build(manifest).assignments], [...state.assignments]);
+  const changed = mutate => { const copy = structuredClone(manifest); mutate(copy); return copy; };
+  assert.throws(() => build(changed(m => { m.pages[1].id = 'controller'; })), /duplicate page id/i);
+  assert.throws(() => build(changed(m => { m.pages[1].path = 'api/controller'; })), /duplicate page path/i);
+  assert.throws(() => build(changed(m => { m.pages[1].path = 'api/../escape'; })), /page path/i);
+  assert.throws(() => build(changed(m => { m.pages[1].sections[0].symbols[0].id = 'missing.symbol'; })), /unknown inventory/i);
+  assert.throws(() => build(changed(m => { m.pages[1].sections[0].symbols[0].id = 'controller.read'; })), /duplicate canonical/i);
+  assert.throws(() => build(changed(m => { m.pages[0].sections[0].symbols[1].anchor = 'read'; })), /anchor/i);
+  assert.throws(() => build(changed(m => { m.pages[0].sections[0].symbols[0].selected = false; })), /not selected/i);
+  assert.throws(() => build(changed(m => { m.pages[1].references = ['type.Extra']; })), /unresolved page reference/i);
+  assert.throws(() => build(changed(m => { m.pages[1].sections[0].symbols[0].id = 'column.secret'; })), /classification/i);
+  assert.throws(() => build(changed(m => { m.pages[1].sections[0].symbols[0].id = 'column.advanced'; })), /notice/i);
+  const advanced = changed(m => { m.pages[1].sections[0].symbols[0] = { id: 'column.advanced', published: true, notice: 'Advanced usage.' }; });
+  assert.equal(build(advanced).resolve('column.advanced').anchor, 'advanced');
+  assert.equal(build(advanced).resolve('column.advanced').notice, 'Advanced usage.');
 });
 
 test('validates all real public inventories using one shared extraction', async t => {
@@ -209,6 +251,8 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(extractions, 1);
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
   assert.equal(system.get('controller.onCrud').publication.published, true);
+  assert.deepEqual(system.publication.resolve('controller.onCrud'), { pageId: 'grid-controller', path: 'api/grid-controller', anchor: 'oncrud' });
+  assert.deepEqual(system.publication.resolve('type.AMBGridValidationResult'), { pageId: 'grid-controller', path: 'api/grid-controller', anchor: 'type-ambgridvalidationresult' });
   assert.equal(system.get('type.AMBGridValidationResult').publication.published, true);
   assert.ok(system.get('callback.AMBGridCellValidator').references.includes('AMBGridValidationResult'));
   assert.ok(!system.issues.some(issue => issue.id.startsWith('normalizer:addCellValidator:parameterType:') && issue.code === 'parameterType' && issue.args?.[0] === 'message'));

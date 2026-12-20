@@ -78,13 +78,12 @@ export function validateRelations(index, inventories) {
 export function createInventorySystem({docs, inventories = loadInventories(), extractor = extract} = {}) {
   clearSourceCache();
   docs = docs ?? extractor(root);
-  const reader = createSourceReader(root), model = normalize(root,docs), state = publication(model);
-  const index = indexInventories(inventories);
+  const reader = createSourceReader(root), model = normalize(root,docs), index = indexInventories(inventories), state = publication(model,index);
   const controller = inventories.controller, configuration = inventories.configuration, factory = inventories['factory-helpers'], events = inventories['events-callbacks-types'];
   checkController(controller,controllerCandidates(docs),state.publishedMethods,model.warnings);
-  checkConfiguration(configuration,configurationCandidates(docs,reader));
-  checkFactory(factory,factoryCandidates(docs,configuration,reader),configuration);
-  checkEvents(events,eventCandidates(docs,[controller,configuration,factory],reader),[controller,configuration,factory],state.publishedTypes);
+  checkConfiguration(configuration,configurationCandidates(docs,reader),state.publishedIds);
+  checkFactory(factory,factoryCandidates(docs,configuration,reader),configuration,undefined,state.publishedIds);
+  checkEvents(events,eventCandidates(docs,[controller,configuration,factory],reader),[controller,configuration,factory],state.publishedIds);
   validateRelations(index,inventories); verifyAliases(reader,index);
   for(const entry of index.values()) if((entry.documentation === 'published') !== publicationForEntry(entry,state).published) throw Error(`Publication status mismatch: ${entry.id}`);
   const issues = issuesFor(index,model.warnings), issuesByEntry = new Map();

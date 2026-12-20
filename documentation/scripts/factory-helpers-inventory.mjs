@@ -145,7 +145,7 @@ export function derive(docs, previous, reader = createSourceReader(root)) {
   }
   return {contracts, entries:out};
 }
-export function checkInventory(inventory, expected, previous, expectedLinks = links) {
+export function checkInventory(inventory, expected, previous, expectedLinks = links, published = new Set()) {
   if(inventory.status !== 'classified-factory-helpers' || !Array.isArray(inventory.entries) || !Array.isArray(inventory.contracts)) throw Error('Invalid inventory structure');
   if(JSON.stringify(inventory.contracts) !== JSON.stringify(expected.contracts)) throw Error('Invalid or missing factory contract reference');
   if(JSON.stringify(inventory.links) !== JSON.stringify(expectedLinks)) throw Error('Invalid shared configuration links');
@@ -161,7 +161,7 @@ export function checkInventory(inventory, expected, previous, expectedLinks = li
     if(!classifications.has(entry.classification)) throw Error(`Invalid classification: ${entry.id}`);
     if(entry.classification !== 'PUBLIC' && !entry.reason?.trim()) throw Error(`Missing reason: ${entry.id}`);
     if(entry.classification === 'INTERNAL') throw Error(`Public contract cannot be silently excluded: ${entry.id}`);
-    if(entry.documentation !== 'not-published') throw Error(`Invalid documentation status: ${entry.id}`);
+    if(entry.documentation !== (published.has(entry.id) ? 'published' : 'not-published')) throw Error(`Invalid documentation status: ${entry.id}`);
     const legacy = entry.id === 'detail.LookupDialog.option.open.options.initialRenderLimit';
     if(legacy !== (entry.classification === 'LEGACY')) throw Error(`Inconsistent legacy classification: ${entry.id}`);
     if(/^detail\.LookupDialog\.option\.open\.options\.columns\[\]\.(visible|formatter)$/.test(entry.id) && entry.classification !== 'PUBLIC') throw Error(`Invalid public dialog column option: ${entry.id}`);

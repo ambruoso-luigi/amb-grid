@@ -1,4 +1,148 @@
 {
-  "publishedMethods": ["destroy", "getChanges", "getStateReport", "getSavePayload", "addRow", "updateRow", "deleteRow", "rollbackRow", "applyBackendIds", "markRowSaved", "validateChanges", "addCellValidator", "onCrud"],
-  "publishedTypes": ["SavePolicy", "SavePayloadOptions", "SavePayload", "AMBGridEventCallback", "AMBGridCrudUnsubscribe", "AMBGridOnCrud", "AMBValidationScope", "AMBValidatorRegistrationOptions", "AMBGridValidationResult", "AMBGridCellValidator", "AMBGridAddCellValidator", "StateReport", "StateReportRow", "StateReportCellError"]
+  "pages": [
+    {
+      "id": "grid-controller",
+      "path": "api/grid-controller",
+      "sections": [
+        {
+          "id": "lifecycle",
+          "symbols": [
+            {
+              "id": "controller.destroy",
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "crud-row-states",
+          "symbols": [
+            {
+              "id": "controller.getChanges",
+              "published": true
+            },
+            {
+              "id": "controller.getStateReport",
+              "published": true
+            },
+            {
+              "id": "controller.getSavePayload",
+              "published": true
+            },
+            {
+              "id": "controller.addRow",
+              "published": true
+            },
+            {
+              "id": "controller.updateRow",
+              "published": true
+            },
+            {
+              "id": "controller.deleteRow",
+              "published": true
+            },
+            {
+              "id": "controller.rollbackRow",
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "backend-integration",
+          "symbols": [
+            {
+              "id": "controller.applyBackendIds",
+              "published": true
+            },
+            {
+              "id": "controller.markRowSaved",
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validation",
+          "symbols": [
+            {
+              "id": "controller.validateChanges",
+              "published": true
+            },
+            {
+              "id": "controller.addCellValidator",
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "events",
+          "symbols": [
+            {
+              "id": "controller.onCrud",
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "related-types",
+          "symbols": [
+            {
+              "id": "type.SavePolicy",
+              "published": true
+            },
+            {
+              "id": "type.SavePayloadOptions",
+              "published": true
+            },
+            {
+              "id": "type.SavePayload",
+              "published": true
+            },
+            {
+              "id": "type.StateReport",
+              "published": true
+            },
+            {
+              "id": "type.StateReportRow",
+              "published": true
+            },
+            {
+              "id": "type.StateReportCellError",
+              "published": true
+            },
+            {
+              "id": "callback.AMBGridEventCallback",
+              "published": true
+            },
+            {
+              "id": "callback.AMBGridCrudUnsubscribe",
+              "published": true
+            },
+            {
+              "id": "callback.AMBGridOnCrud",
+              "published": true
+            },
+            {
+              "id": "type.AMBValidationScope",
+              "published": true
+            },
+            {
+              "id": "type.AMBValidatorRegistrationOptions",
+              "published": true
+            },
+            {
+              "id": "type.AMBGridValidationResult",
+              "published": true
+            },
+            {
+              "id": "callback.AMBGridCellValidator",
+              "published": true
+            },
+            {
+              "id": "callback.AMBGridAddCellValidator",
+              "published": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
