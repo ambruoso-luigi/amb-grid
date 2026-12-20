@@ -5,10 +5,23 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readTags, matchTags, sourceComment } from './source.mjs';
 import { resolveContract, normalize, mergeParameterLists, assertUniqueParameterPaths } from './normalize.mjs';
-import { description, formatType, render } from './render.mjs';
+import { description, formatType, renderPage } from './render.mjs';
 import { checkPages } from './check.mjs';
 import { descriptions, fingerprint, translate } from './translate.mjs';
 import { checkInventory } from './controller-inventory.mjs';
+import { indexInventories, loadInventories } from './inventory-system.mjs';
+import { createPublication, loadPublicationManifest } from './publication.mjs';
+import { controllerDocumentInputs, createDocumentModel } from './document-model.mjs';
+import { generateOutputs } from './generation.mjs';
+
+function renderController(model, locale) {
+  const index = indexInventories(loadInventories());
+  const state = createPublication(loadPublicationManifest(), index);
+  const { contracts, editorial } = controllerDocumentInputs(model, index);
+  const page = createDocumentModel(state, index, contracts, editorial).pages.find(item => item.id === 'grid-controller');
+  page.translationPending = model.translationPending;
+  return renderPage(page, locale);
+}
 
 test('associates named nested and optional annotations independently of order', () => {
   const tags = readTags(`* @param {{x: {y: string}, z: number}|null} [options] - config\n * @param {string[]} [options.values=[]] - values\n * @param {*} mappings[].tempId - id`);
@@ -72,7 +85,7 @@ test('applyBackendIds has five distinct normalized parameters in both generated 
   const italian = structuredClone(model);
   translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
   for (const [locale, data] of [['en', model], ['it', italian]]) {
-    const section = render(data, locale).split('### applyBackendIds {#applybackendids}')[1].split('\n### ')[0];
+    const section = renderController(data, locale).split('### applyBackendIds {#applybackendids}')[1].split('\n### ')[0];
     const rows = [...section.matchAll(/^\| <code>([^<]+)<\/code> \|/gm)].map(match => match[1]);
     assert.deepEqual(rows, expected);
     assert.ok(section.includes(example));
@@ -301,6 +314,30 @@ test('document model preserves publication destinations and qualified contracts 
   }
   assert.deepEqual(model, snapshot);
   assert.throws(() => renderPage({ ...model.pages[1], sections: [{ ...model.pages[1].sections[0], symbols: [{ ...model.pages[1].sections[0].symbols[0], contract: { ...second, originalType: undefined } }] }] }, 'en'), /Missing property type/);
+  const localized = structuredClone(model);
+  localized.pages[1].sections[0].symbols[0].contract.description = 'Una proprietà.';
+  const models = { en: model, it: localized };
+  const writes = [];
+  const outputs = generateOutputs(models, (path, content) => writes.push({ path, content }));
+  assert.deepEqual(outputs, writes);
+  assert.deepEqual(outputs.map(output => output.path), ['it/api/first.md', 'en/api/first.md', 'it/api/second.md', 'en/api/second.md']);
+  assert.match(outputs[2].content, /Una proprietà\./);
+  assert.match(outputs[3].content, /A property\./);
+  assert.doesNotMatch(outputs[2].content, /hidden/);
+  assert.match(outputs[2].content, /\{#type-extra\}/);
+  const repeated = [];
+  generateOutputs(models, (path, content) => repeated.push({ path, content }));
+  assert.deepEqual(repeated, outputs);
+  const duplicate = structuredClone(models);
+  duplicate.en.pages.push(structuredClone(duplicate.en.pages[0]));
+  duplicate.it.pages.push(structuredClone(duplicate.it.pages[0]));
+  const invalidWrites = [];
+  assert.throws(() => generateOutputs(duplicate, (...args) => invalidWrites.push(args)), /Duplicate output destination/);
+  const mismatch = structuredClone(models);
+  mismatch.it.pages[1].sections[0].id = 'different';
+  assert.throws(() => generateOutputs(mismatch, (...args) => invalidWrites.push(args)), /Localized anchors differ/);
+  assert.deepEqual(invalidWrites, []);
+  assert.deepEqual(model, snapshot);
 });
 
 test('validates all real public inventories using one shared extraction', async t => {
@@ -333,7 +370,6 @@ test('validates all real public inventories using one shared extraction', async 
     const inputs = controllerDocumentInputs(localized, index);
     const localizedPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial).pages.find(item => item.id === 'grid-controller');
     const expected = readFileSync(join(root, `documentation/${locale}/api/grid-controller.md`), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(renderPage(localizedPage, locale), render(localized, locale));
     assert.equal(renderPage(localizedPage, locale), expected);
   }
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
@@ -436,7 +472,7 @@ test('CRUD parameter names and types match their public contracts in both locale
   const italian = structuredClone(model);
   translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
   for (const [locale, data] of [['en', model], ['it', italian]]) {
-    const page = render(data, locale);
+    const page = renderController(data, locale);
     for (const [name, contract] of Object.entries(expected)) {
       const signature = `grid.${name}(${contract.params.map(([param, type]) => `${param}: ${type}`).join(', ')}): ${contract.returns}`;
       assert.ok(page.includes(signature), `${locale}: ${signature}`);
@@ -462,7 +498,7 @@ test('state report shares its precise return contract and renders in both locale
   const italian = structuredClone(model);
   translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
   for (const [locale, data] of [['en', model], ['it', italian]]) {
-    const page = render(data, locale);
+    const page = renderController(data, locale);
     assert.ok(page.includes('StateReport'));
     for (const name of ['changedRows', 'validChangedRows', 'invalidChangedRows']) assert.ok(page.includes(name));
   }

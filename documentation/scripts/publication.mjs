@@ -73,7 +73,7 @@ export function createPublication(manifest, index) {
   } };
 }
 
-// Temporary adapter for the existing single-page controller renderer and validators.
+// Temporary controller selection adapter retained by the inventory validators.
 export function publication(model, index = loadIndex(), manifest = loadPublicationManifest()) {
   const state = createPublication(manifest, index);
   const page = state.pages.find(item => item.id === 'grid-controller');

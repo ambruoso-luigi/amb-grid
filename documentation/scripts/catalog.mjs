@@ -1,8 +1,8 @@
 ﻿import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// Temporary adapter: the manifest owns selection and order; this catalog only
-// supplies the existing controller renderer's editorial group metadata.
+// Temporary controller-normalizer adapter: the manifest owns selection and
+// order, while this catalog supplies the existing group and source metadata.
 const page = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/publication.json', import.meta.url)), 'utf8')).pages.find(item => item.id === 'grid-controller');
 if (!page) throw new Error('Missing grid-controller publication page');
 const metadata = {

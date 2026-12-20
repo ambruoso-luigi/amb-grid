@@ -1,5 +1,3 @@
-import { controllerEditorial } from './document-model.mjs';
-
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('|', '&#124;');
 const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
 export const description = text => String(text ?? '').replace(/\r\n?/g, '\n').trim()
@@ -179,12 +177,4 @@ export function renderPage(page, locale) {
     }
   }
   return out.join('\n') + '\n';
-}
-
-// Temporary interface for the current generator; shares the page renderer.
-export function render(model, locale) {
-  const editorial = controllerEditorial(model);
-  const sections = model.categories.map(group => ({ id: group.id, editorial: editorial.sections[group.id], symbols: group.methods.map(contract => ({ id: `controller.${contract.name}`, name: contract.name, kind: 'method', classification: 'PUBLIC', anchor: contract.name.toLowerCase(), contract, warnings: model.warnings.filter(warning => warning.method === contract.name) })) }));
-  sections.push({ id: 'related-types', editorial: editorial.sections['related-types'], symbols: model.types.map(contract => ({ id: `type.${contract.name}`, name: contract.name, kind: 'typedef', classification: 'PUBLIC', anchor: `type-${contract.name.toLowerCase()}`, contract })) });
-  return renderPage({ id: 'grid-controller', editorial, sections, translationPending: model.translationPending }, locale);
 }
