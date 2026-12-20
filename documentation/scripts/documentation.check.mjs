@@ -332,12 +332,63 @@ test('document model preserves publication destinations and qualified contracts 
   duplicate.en.pages.push(structuredClone(duplicate.en.pages[0]));
   duplicate.it.pages.push(structuredClone(duplicate.it.pages[0]));
   const invalidWrites = [];
-  assert.throws(() => generateOutputs(duplicate, (...args) => invalidWrites.push(args)), /Duplicate output destination/);
+  assert.throws(() => generateOutputs(duplicate, (...args) => invalidWrites.push(args)), /Duplicate (?:reference page|output destination)/);
   const mismatch = structuredClone(models);
   mismatch.it.pages[1].sections[0].id = 'different';
   assert.throws(() => generateOutputs(mismatch, (...args) => invalidWrites.push(args)), /Localized anchors differ/);
   assert.deepEqual(invalidWrites, []);
   assert.deepEqual(model, snapshot);
+});
+
+test('resolves and validates localized cross-page type references without guessing', async () => {
+  const { createReferenceContext, validateReferenceLinks } = await import('./references.mjs');
+  const source = { source: 'src/fixture.js', line: 1, examples: [], params: [], properties: [], returns: [] };
+  const symbol = (id, name, kind, anchor, contract) => ({ id, name, kind, anchor, classification: 'PUBLIC', contract: { ...source, ...contract, name } });
+  const section = (id, symbols) => ({ id, editorial: { title: id, titleIt: id }, symbols });
+  const page = (id, path, sections, references = []) => ({ id, path, editorial: { title: id, titleIt: id }, sections, references });
+  const read = symbol('one.read', 'read', 'function', 'read', { params: [
+    { name: 'local', originalType: 'Local' },
+    { name: 'remote', originalType: 'Target[]' },
+    { name: 'ambiguous', originalType: 'Shared' },
+    { name: 'qualified', originalType: 'Shared', referenceId: 'type.second.Shared' },
+    { name: 'other', originalType: 'Shared', referenceId: 'type.third.Shared' },
+    { name: 'hidden', originalType: 'Hidden', referenceId: 'type.Hidden' }
+  ] });
+  const type = (id, name, anchor) => symbol(id, name, 'typedef', anchor, { type: 'string' });
+  const model = { pages: [
+    page('first', 'api/first', [section('calls', [read]), section('types', [type('type.Local', 'Local', 'type-local')])], ['type.Target']),
+    page('nested', 'api/nested/types', [section('types', [type('type.Target', 'Target', 'type-target'), type('type.second.Shared', 'Shared', 'shared-second')])]),
+    page('third', 'api/third', [section('types', [type('type.third.Shared', 'Shared', 'shared-third')])])
+  ] };
+  const snapshot = structuredClone(model), models = { it: structuredClone(model), en: model }, writes = [];
+  const outputs = generateOutputs(models, (path, content) => writes.push({ path, content }));
+  assert.deepEqual(outputs, writes);
+  for (const locale of ['it', 'en']) {
+    const text = outputs.find(output => output.path === `${locale}/api/first.md`).content;
+    assert.match(text, /\[<code>Local<\/code>\]\(#type-local\)/);
+    assert.match(text, /\[<code>Target<\/code>\]\(nested\/types\.md#type-target\)\[\]/);
+    assert.match(text, /\[<code>Shared<\/code>\]\(nested\/types\.md#shared-second\)/);
+    assert.match(text, /\| <code>ambiguous<\/code> \| <code>Shared<\/code>/);
+    assert.match(text, /\| <code>hidden<\/code> \| <code>Hidden<\/code>/);
+    assert.doesNotMatch(text, /### Target/);
+  }
+  assert.deepEqual(model, snapshot);
+  const probe = createReferenceContext(model, 'en');
+  assert.equal(probe.resolve(model.pages[1], 'Local'), '../first.md#type-local');
+  assert.equal(probe.resolve(model.pages[0], 'Shared'), undefined);
+  assert.match([...probe.diagnostics][0], /Ambiguous type reference: Shared/);
+  assert.equal(probe.resolve(model.pages[0], 'Shared', 'type.third.Shared'), 'third.md#shared-third');
+  const context = createReferenceContext(model, 'en');
+  const rendered = model.pages.map(p => ({ path: `en/${p.path}.md`, content: renderPage(p, 'en', context) }));
+  validateReferenceLinks([context], rendered);
+  assert.throws(() => validateReferenceLinks([context], rendered.filter(item => item.path !== 'en/api/third.md')), /Missing reference page/);
+  const missingAnchor = rendered.map(item => item.path === 'en/api/third.md' ? { ...item, content: item.content.replace('{#shared-third}', '{#other}') } : item);
+  assert.throws(() => validateReferenceLinks([context], missingAnchor), /Missing reference anchor/);
+  const wrongLocale = { links: [{ locale: 'en', source: 'api/first', target: 'api/third', anchor: 'shared-third', href: '../../it/api/third.md#shared-third' }] };
+  assert.throws(() => validateReferenceLinks([wrongLocale], rendered), /Invalid localized reference/);
+  const badSecondary = structuredClone(model); badSecondary.pages[0].references.push('type.Hidden');
+  assert.throws(() => createReferenceContext(badSecondary, 'en'), /Unresolved secondary reference/);
+  assert.deepEqual(generateOutputs(models, () => {}), outputs);
 });
 
 test('validates all real public inventories using one shared extraction', async t => {

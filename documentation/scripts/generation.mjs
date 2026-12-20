@@ -1,11 +1,13 @@
 import { renderPage } from './render.mjs';
 import { checkPages } from './check.mjs';
+import { createReferenceContext, validateReferenceLinks } from './references.mjs';
 
 // Models are already localized. Prepare every artifact before allowing writes.
 export function prepareOutputs(models) {
   const outputs = [], destinations = new Set();
   const en = models.en?.pages, it = models.it?.pages;
   if (!Array.isArray(en) || !Array.isArray(it) || en.length !== it.length) throw new Error('Localized document pages differ');
+  const contexts = { it: createReferenceContext(models.it, 'it'), en: createReferenceContext(models.en, 'en') };
   for (let i = 0; i < en.length; i++) {
     const english = en[i], italian = it[i];
     if (english.id !== italian.id || english.path !== italian.path) throw new Error('Localized document destinations differ');
@@ -14,7 +16,7 @@ export function prepareOutputs(models) {
     const italianCount = italian.sections.reduce((n, section) => n + section.symbols.length, 0);
     if (!!englishCount !== !!italianCount) throw new Error(`Localized publication differs: ${english.id}`);
     if (!englishCount) continue;
-    const pair = { it: renderPage(italian, 'it'), en: renderPage(english, 'en') };
+    const pair = { it: renderPage(italian, 'it', contexts.it), en: renderPage(english, 'en', contexts.en) };
     checkPages(pair);
     for (const locale of ['it', 'en']) {
       const path = `${locale}/${english.path}.md`;
@@ -23,6 +25,8 @@ export function prepareOutputs(models) {
       outputs.push({ path, content: pair[locale] });
     }
   }
+  validateReferenceLinks(Object.values(contexts), outputs);
+  for (const diagnostic of [...new Set([...contexts.it.diagnostics, ...contexts.en.diagnostics])].sort()) console.warn(`Documentation reference: ${diagnostic}`);
   return outputs;
 }
 

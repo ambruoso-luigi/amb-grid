@@ -1,3 +1,5 @@
+import { createReferenceContext } from './references.mjs';
+
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('|', '&#124;');
 const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
 export const description = text => String(text ?? '').replace(/\r\n?/g, '\n').trim()
@@ -59,10 +61,11 @@ const signature = (name, params, returns, prefix = '') => {
 const callbackParameter = p => p.originalType.startsWith('...')
   ? `...${p.name}: ${p.originalType.slice(3)}`
   : `${p.name}${p.optional ? '?' : ''}: ${p.originalType}`;
-const typeReference = (text, types) => {
+const typeReference = (text, types, id) => {
   const array = text.endsWith('[]');
   const name = array ? text.slice(0, -2) : text;
-  return types.has(name) ? `[${code(name)}](#${types.get(name)})${array ? '[]' : ''}` : code(text);
+  const href = types.resolve(name, id);
+  return href ? `[${code(name)}](${href})${array ? '[]' : ''}` : code(text);
 };
 function table(items, locale, types) {
   if (!items.length) return '';
@@ -70,7 +73,7 @@ function table(items, locale, types) {
   const headers = locale === 'it' ? ['Parametro', 'Tipo', 'Obbligatorio', 'Predefinito', 'Descrizione'] : ['Parameter', 'Type', 'Required', 'Default', 'Description'];
   if (!hasDefault) headers.splice(3, 1);
   const rows = items.map(p => {
-    const row = [code(p.name), typeReference(p.originalType || '', types), p.optional ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
+    const row = [code(p.name), typeReference(p.originalType || '', types, p.referenceId), p.optional ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
     if (hasDefault) row.push(p.defaultvalue === undefined ? '—' : code(p.defaultvalue));
     row.push(description(p.description).replace(/\n+/g, '<br>'));
     return `| ${row.join(' | ')} |`;
@@ -91,7 +94,7 @@ function block(item, locale, types, warnings, anchor, prefix, notice) {
   if (item.publicContract?.status === 'resolved' && implParams.some(p => !publicParams.some(q => q.name === p.name && q.originalType === p.originalType && !!q.optional === !!p.optional))) {
     out.push(`#### ${locale === 'it' ? 'Parametri JSDoc dell’implementazione' : 'Implementation JSDoc parameters'}`, '', table(item.implementation.params, locale, types), '');
   }
-  if (item.returns.length) out.push(`#### ${locale === 'it' ? 'Valore restituito' : 'Returns'}`, '', ...item.returns.map(r => `${typeReference(r.originalType, types)}${r.description ? ` — ${description(r.description)}` : ''}`), '');
+  if (item.returns.length) out.push(`#### ${locale === 'it' ? 'Valore restituito' : 'Returns'}`, '', ...item.returns.map(r => `${typeReference(r.originalType, types, r.referenceId)}${r.description ? ` — ${description(r.description)}` : ''}`), '');
   const implementationReturn = item.implementation?.returns[0]?.originalType;
   if (implementationReturn && implementationReturn !== item.returns[0]?.originalType) out.push(`${locale === 'it' ? 'Tipo JSDoc dell’implementazione' : 'Implementation JSDoc return type'}: ${code(implementationReturn)}`, '');
   if (item.examples.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(e => [fence(e, 'js'), '']));
@@ -110,7 +113,7 @@ function renderType(item, locale, types, anchor, notice, warnings = [], includeE
     const args = item.params.map(callbackParameter).join(', ');
     out.push(fence(`type ${item.name} = (${args}) => ${item.returns[0]?.originalType || 'void'};`), '');
     if (item.params.length) out.push(table(item.params, locale, types), '');
-    if (item.returns[0]?.description) out.push(`${typeReference(item.returns[0].originalType, types)} — ${description(item.returns[0].description)}`, '');
+    if (item.returns[0]?.description) out.push(`${typeReference(item.returns[0].originalType, types, item.returns[0].referenceId)} — ${description(item.returns[0].description)}`, '');
   } else if (item.type && item.type !== 'object') out.push(fence(`type ${item.name} = ${item.type};`), '');
   if (item.properties.length) out.push(table(item.properties, locale, types), '');
   if (includeExamples && item.examples?.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(example => [fence(example, 'js'), '']));
@@ -135,18 +138,11 @@ function renderProperty(item, locale, types, anchor, notice, warnings = []) {
   return out.join('\n');
 }
 
-// Render only the supplied published page; cross-page references are deferred.
-export function renderPage(page, locale) {
+export function renderPage(page, locale, context = createReferenceContext({ pages: [page] }, locale, { standalone: true })) {
   if (!['it', 'en'].includes(locale)) throw new Error(`Unsupported locale: ${locale}`);
   const editorial = page.editorial || {}, title = localized(editorial, 'title', locale);
   if (!title || !Array.isArray(page.sections)) throw new Error(`Missing page metadata: ${page.id}`);
-  const types = new Map();
-  for (const section of page.sections) for (const symbol of section.symbols) {
-    if (['typedef', 'named-callback', 'callback'].includes(symbol.kind)) {
-      if (types.has(symbol.name)) throw new Error(`Ambiguous local type: ${symbol.name}`);
-      types.set(symbol.name, symbol.anchor);
-    }
-  }
+  const types = { resolve: (name, id) => context.resolve(page, name, id) };
   const out = ['---', 'outline: [2, 3]', '---', '<!-- Generated by documentation/scripts/generate.mjs. Do not edit manually. -->', '', `# ${title}`, ''];
   const intro = localized(editorial, 'intro', locale), notice = localized(editorial, 'notice', locale), indexTitle = localized(editorial, 'indexTitle', locale);
   if (intro) out.push(intro, '');
