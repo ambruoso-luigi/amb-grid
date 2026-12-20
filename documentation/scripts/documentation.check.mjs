@@ -242,6 +242,47 @@ test('multipage publication resolves qualified symbols and rejects invalid assig
   assert.equal(build(advanced).resolve('column.advanced').notice, 'Advanced usage.');
 });
 
+test('document model preserves publication destinations and qualified contracts across pages', async () => {
+  const { createPublication } = await import('./publication.mjs');
+  const { createDocumentModel } = await import('./document-model.mjs');
+  const entries = [
+    { id: 'one.read', name: 'read', kind: 'function', classification: 'PUBLIC' },
+    { id: 'two.read', name: 'read', kind: 'property', classification: 'ADVANCED' },
+    { id: 'two.Extra', name: 'Extra', kind: 'typedef', classification: 'PUBLIC' },
+    { id: 'two.hidden', name: 'hidden', kind: 'typedef', classification: 'PUBLIC' }
+  ];
+  const index = new Map(entries.map(entry => [entry.id, entry]));
+  const manifest = { pages: [
+    { id: 'first', path: 'api/first', sections: [{ id: 'calls', symbols: [{ id: 'one.read', published: true }] }] },
+    { id: 'second', path: 'api/second', sections: [{ id: 'options', symbols: [{ id: 'two.read', published: true, notice: 'Advanced.' }, { id: 'two.hidden', published: false }] }, { id: 'types', symbols: [{ id: 'two.Extra', published: true }] }], references: ['one.read'] }
+  ] };
+  const state = createPublication(manifest, index);
+  const first = { name: 'read', params: [{ name: 'value', originalType: 'string' }], returns: [], properties: [], examples: [] };
+  const second = { name: 'read', originalType: 'boolean', description: 'A property.' };
+  const type = { name: 'Extra', properties: [{ name: 'value', originalType: 'string' }], params: [], returns: [], examples: [] };
+  const records = [{ id: 'one.read', kind: 'function', contract: first }, { id: 'two.read', kind: 'property', contract: second }, { id: 'two.Extra', kind: 'typedef', contract: type }];
+  const editorial = { first: { title: 'First', sections: { calls: { title: 'Calls' } } } };
+  const build = value => createDocumentModel(state, index, value, editorial);
+  const model = build(records);
+  assert.deepEqual(model, build(records));
+  assert.deepEqual(model.pages.map(page => page.path), ['api/first', 'api/second']);
+  assert.equal(model.pages[0].sections[0].symbols[0].contract, first);
+  assert.equal(model.pages[1].sections[0].symbols[0].contract, second);
+  assert.equal(model.pages[1].sections[0].symbols[0].notice, 'Advanced.');
+  assert.equal(model.pages[1].sections[0].symbols[0].anchor, 'read');
+  assert.deepEqual(model.pages[1].references, ['one.read']);
+  assert.deepEqual(model.pages[1].sections[0].symbols.map(symbol => symbol.id), ['two.read']);
+  assert.deepEqual(model.pages[1].sections.map(section => section.id), ['options', 'types']);
+  assert.equal(model.pages[1].sections[1].symbols[0].anchor, 'type-extra');
+  assert.equal(model.pages[1].sections[1].symbols[0].contract, type);
+  assert.equal(model.pages[0].sections[0].editorial.title, 'Calls');
+  assert.throws(() => build(records.slice(0, 1)), /Missing normalized contract/);
+  assert.throws(() => build([...records, records[0]]), /Duplicate/);
+  assert.throws(() => build([records[0], { ...records[1], kind: 'method' }, records[2]]), /Incompatible/);
+  assert.throws(() => build([records[0], { ...records[1], kind: 'unknown' }, records[2]]), /Unsupported/);
+  assert.throws(() => createDocumentModel({ ...state, resolve: () => undefined }, index, records), /canonical destination/);
+});
+
 test('validates all real public inventories using one shared extraction', async t => {
   const { createInventorySystem } = await import('./inventory-system.mjs');
   const { extract } = await import('./extract.mjs');
@@ -249,6 +290,22 @@ test('validates all real public inventories using one shared extraction', async 
   let docs;
   const system = createInventorySystem({ extractor: root => { extractions++; docs = extract(root); return docs; } });
   assert.equal(extractions, 1);
+  const { indexInventories, loadInventories, root } = await import('./inventory-system.mjs');
+  const { controllerDocumentInputs, createDocumentModel } = await import('./document-model.mjs');
+  const normalized = normalize(root, docs), index = indexInventories(loadInventories());
+  const { contracts, editorial } = controllerDocumentInputs(normalized, index);
+  const document = createDocumentModel(system.publication, index, contracts, editorial);
+  const page = document.pages.find(item => item.id === 'grid-controller');
+  const symbols = page.sections.flatMap(section => section.symbols);
+  assert.equal(symbols.filter(symbol => symbol.kind === 'method').length, 13);
+  assert.equal(symbols.filter(symbol => ['typedef', 'named-callback'].includes(symbol.kind)).length, 14);
+  assert.deepEqual(page.sections.map(section => section.id), system.publication.pages[0].sections.map(section => section.id));
+  assert.deepEqual(symbols.map(symbol => symbol.id), system.publication.pages[0].sections.flatMap(section => section.symbols.filter(symbol => symbol.published).map(symbol => symbol.id)));
+  for (const symbol of symbols) {
+    assert.equal(symbol.anchor, system.publication.resolve(symbol.id).anchor);
+    assert.equal(symbol.contract, contracts.find(record => record.id === symbol.id).contract);
+  }
+  assert.deepEqual(document, createDocumentModel(system.publication, index, contracts, editorial));
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
   assert.equal(system.get('controller.onCrud').publication.published, true);
   assert.deepEqual(system.publication.resolve('controller.onCrud'), { pageId: 'grid-controller', path: 'api/grid-controller', anchor: 'oncrud' });

@@ -1,0 +1,51 @@
+// Contract records are keyed by inventory IDs, never by a globally ambiguous name.
+const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'typedef', 'named-callback', 'callback']);
+
+export function controllerDocumentInputs(model, index) {
+  const contracts = [];
+  for (const group of model.categories) for (const contract of group.methods) {
+    const id = `controller.${contract.name}`;
+    const entry = index.get(id);
+    if (!entry || entry.family !== 'Grid Controller' || entry.kind !== 'method' || entry.implementation?.split('#')[0] !== contract.source) throw new Error(`Incompatible controller contract: ${id}`);
+    contracts.push({ id, kind: entry.kind, contract, warnings: model.warnings.filter(warning => warning.method === contract.name) });
+  }
+  for (const contract of model.types) {
+    const candidates = [`type.${contract.name}`, `callback.${contract.name}`].map(id => index.get(id)).filter(entry => entry && ['typedef', 'named-callback'].includes(entry.kind) && entry.source.split('#')[0] === contract.source);
+    if (candidates.length > 1) throw new Error(`Ambiguous controller type contract: ${contract.name}`);
+    // The existing normalizer can collect additional referenced types; only
+    // inventoried contracts are candidates and the manifest decides publication.
+    if (candidates.length === 1) contracts.push({ id: candidates[0].id, kind: candidates[0].kind, contract, warnings: model.warnings.filter(warning => warning.method === contract.name) });
+  }
+  const sections = Object.fromEntries(model.categories.map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
+  sections['related-types'] = { title: 'Related types', titleIt: 'Tipi correlati' };
+  return { contracts, editorial: { 'grid-controller': { title: 'Grid Controller', titleIt: 'Controller della griglia', sections } } };
+}
+
+// Publication owns ordering and destinations; references remain IDs, not copies.
+export function createDocumentModel(publication, index, records, editorial = {}) {
+  const contracts = new Map(), seen = new Set();
+  for (const record of records) {
+    if (!record || typeof record.id !== 'string' || contracts.has(record.id)) throw new Error(`Duplicate or invalid contract identifier: ${record?.id}`);
+    contracts.set(record.id, record);
+  }
+  const pages = publication.pages.map(page => ({
+    id: page.id, path: page.path, editorial: editorial[page.id] || {},
+    references: [...page.references],
+    sections: page.sections.map(section => ({
+      id: section.id, editorial: editorial[page.id]?.sections?.[section.id] || {},
+      symbols: section.symbols.filter(symbol => symbol.published).map(symbol => {
+        if (seen.has(symbol.id)) throw new Error(`Duplicate published identifier: ${symbol.id}`);
+        seen.add(symbol.id);
+        const entry = index.get(symbol.id), record = contracts.get(symbol.id);
+        if (!entry) throw new Error(`Missing inventory entry: ${symbol.id}`);
+        if (!record) throw new Error(`Missing normalized contract: ${symbol.id}`);
+        if (!supportedKinds.has(record.kind)) throw new Error(`Unsupported contract: ${symbol.id} (${record.kind})`);
+        if (record.kind !== entry.kind || !record.contract || record.contract.name !== entry.name) throw new Error(`Incompatible contract association: ${symbol.id}`);
+        const destination = publication.resolve(symbol.id);
+        if (!destination || destination.pageId !== page.id || destination.path !== page.path || destination.anchor !== symbol.anchor || !destination.anchor) throw new Error(`Missing or inconsistent canonical destination: ${symbol.id}`);
+        return { id: symbol.id, name: entry.name, kind: entry.kind, classification: entry.classification, anchor: destination.anchor, contract: record.contract, warnings: record.warnings || [], ...(destination.notice ? { notice: destination.notice } : {}) };
+      })
+    }))
+  }));
+  return { pages };
+}
