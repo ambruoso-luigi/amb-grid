@@ -85,6 +85,15 @@ describe('safe textual formatters', () => {
             .toBe('1,600%');
     });
 
+    test('numeric formatter options override default style and precision', () => {
+        const cell = createCell(0.125);
+        expect(formatters.decimal(2, { locale: 'en-US', minimumFractionDigits: 3, maximumFractionDigits: 3 })(cell)).toBe('0.125');
+        expect(formatters.integer({ locale: 'en-US', minimumFractionDigits: 1, maximumFractionDigits: 1 })(cell)).toBe('0.1');
+        expect(formatters.currency({ locale: 'en-US', currency: 'USD', style: 'decimal', minimumFractionDigits: 1 })(cell)).toBe('0.125');
+        expect(formatters.percent(2, { locale: 'en-US', style: 'decimal', maximumFractionDigits: 2 })(cell)).toBe('0.13');
+        expect(formatters.percentFromRatio(3, { locale: 'en-US', minimumFractionDigits: 1, maximumFractionDigits: 1 })(cell)).toBe('12.5%');
+    });
+
     test('emptyPlaceholder escapes placeholder and non-empty values', () => {
         expect(formatters.emptyPlaceholder('<none>')(createCell('')))
             .toBe('&lt;none&gt;');

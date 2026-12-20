@@ -4658,7 +4658,7 @@
       "category": "formatters.decimal",
       "kind": "option",
       "parent": "namespace.formatters.decimal",
-      "source": "src/lib/formatters.js#formatters.decimal",
+      "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -4669,7 +4669,7 @@
       "category": "formatters.integer",
       "kind": "option",
       "parent": "namespace.formatters.integer",
-      "source": "src/lib/formatters.js#formatters.integer",
+      "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -4680,7 +4680,7 @@
       "category": "formatters.currency",
       "kind": "option",
       "parent": "namespace.formatters.currency",
-      "source": "src/lib/formatters.js#formatters.currency",
+      "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -4691,7 +4691,7 @@
       "category": "formatters.currency",
       "kind": "option",
       "parent": "namespace.formatters.currency",
-      "source": "src/lib/formatters.js#formatters.currency",
+      "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -4702,7 +4702,7 @@
       "category": "formatters.percent",
       "kind": "option",
       "parent": "namespace.formatters.percent",
-      "source": "src/lib/formatters.js#formatters.percent",
+      "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -4713,7 +4713,7 @@
       "category": "formatters.percentFromRatio",
       "kind": "option",
       "parent": "namespace.formatters.percentFromRatio",
-      "source": "src/lib/formatters.js#formatters.percentFromRatio",
+      "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
       "documentation": "not-published"
     },

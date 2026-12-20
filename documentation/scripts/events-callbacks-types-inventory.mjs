@@ -14,7 +14,7 @@ const previous = () => ['controller','configuration','factory-helpers'].map(n =>
 const rel = d => relative(root, resolve(d.meta.path,d.meta.filename)).replaceAll('\\','/');
 const loc = d => `${rel(d)}#${d.longname}`;
 const classes = new Set(['PUBLIC','ADVANCED','RUNTIME_REFERENCE','LEGACY','INTERNAL','UNRESOLVED']);
-const external = new Set(['HTMLElement','Element','Document','KeyboardEvent','MouseEvent','Event','Date','RegExp','Blob','File','Promise','Map','Set','Error','URL','AbortSignal']);
+const external = new Set(['HTMLElement','Element','Document','KeyboardEvent','MouseEvent','Event','Date','RegExp','Blob','File','Promise','Map','Set','Error','URL','AbortSignal','Intl.NumberFormatOptions','Intl.LocalesArgument']);
 const generic = new Set(['Array','ReadonlyArray','Record','Object','Function','String','Number','Boolean','Partial','Pick','Omit','Required','ReturnType']);
 const tagsFor = d => {
   try {
@@ -96,6 +96,7 @@ export function derive(docs, inventories, reader = createSourceReader(root)) {
       ? tagsFor(d).filter(t => t.tag === 'property' && t.name === origin.slice('controller.'.length)).map(t => t.type)
       : typeTexts(d);
     const found = new Set(texts.flatMap(t => namesIn(t,names)));
+    for(const name of ['Intl.NumberFormatOptions','Intl.LocalesArgument']) if(texts.some(text => text.includes(name))) found.add(name);
     for(const name of found) {
       if(name !== d.name) reference(name,origin);
       if(isType) { if(!edges.has(d.name)) edges.set(d.name,new Set()); edges.get(d.name).add(name); }

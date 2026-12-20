@@ -115,10 +115,14 @@ export function derive(docs, previous, reader = createSourceReader(root)) {
   const formatterSource = reader.ast('src/lib/formatters.js');
   for(const name of ['decimal','percent','currency']) if(!hasPatternKeyInMethod(formatterSource,name,'locale')) throw Error(`Missing locale option in ${name}`);
   if(!hasPatternKeyInMethod(formatterSource,'currency','currency') || !hasMember(formatterSource,'formatters','decimal') || !hasMember(formatterSource,'formatters','percent')) throw Error('Formatter option references changed');
+  const numberOptions = typeDoc('AMBNumberFormatterOptions');
+  if(!numberOptions?.properties?.some(property => property.name === 'locale' && property.optional && property.type?.names?.includes('Intl.LocalesArgument'))) throw Error('Missing numeric formatter locale contract');
+  const numberType = readTags(sourceComment(numberOptions)).find(tag => tag.tag === 'typedef')?.type;
+  if(!numberType || !/\bIntl\.NumberFormatOptions\b/.test(numberType)) throw Error('Missing standard Intl number format options contract');
   for(const name of ['decimal','integer','currency','percent','percentFromRatio']) {
     const doc = unique(`formatters.${name}`, 'function');
-    add(`namespace.formatters.${name}`, 'formatters', 'options.locale', 'option', sourceOf(doc));
-    if(name === 'currency') add('namespace.formatters.currency', 'formatters', 'options.currency', 'option', sourceOf(doc));
+    if(!doc.params?.some(param => param.name === 'options' && param.type?.names?.includes('AMBNumberFormatterOptions'))) throw Error(`Missing numeric formatter option contract ${name}`);
+    if(name === 'currency') add('namespace.formatters.currency', 'formatters', 'options.currency', 'option', sourceOf(numberOptions));
   }
   const dialogSource = reader.ast('src/ui/lookup-dialog.js');
   const dialogDoc = unique('LookupDialog#open', 'function');

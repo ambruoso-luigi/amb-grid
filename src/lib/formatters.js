@@ -2,6 +2,14 @@ import { parsers } from './parsers.js';
 import { renderImage } from './image-renderer.js';
 
 /**
+ * Intl number formatting options with an optional locale or locale preference list.
+ * Locale defaults to `it-IT`; currency defaults to `EUR` in the currency formatter.
+ * Formatter defaults for style and fraction digits can be overridden by Intl options.
+ *
+ * @typedef {Intl.NumberFormatOptions & {locale?: Intl.LocalesArgument}} AMBNumberFormatterOptions
+ */
+
+/**
  * @typedef {object} ImageItem
  * @property {string} src - Relative or HTTP(S) image URL.
  * @property {string} [thumbnail] - Optional thumbnail URL.
@@ -172,9 +180,10 @@ export const formatters = {
 
     /**
      * Fixed-decimal numeric formatter.
+     * The supplied Intl options override the default fraction digits; locale defaults to `it-IT`.
      *
      * @param {number} [decimals=2] - Minimum and maximum fraction digits.
-     * @param {object} [options] - Locale and Intl number format options.
+     * @param {AMBNumberFormatterOptions} [options] - Locale and Intl number format options.
      * @returns {Function} Grid formatter function compatible with the internal table engine.
      */
     decimal(decimals = 2, options = {}) {
@@ -205,8 +214,9 @@ export const formatters = {
 
     /**
      * Integer numeric formatter.
+     * Uses the decimal formatter with zero default fraction digits; Intl options can override them.
      *
-     * @param {object} [options] - Locale and Intl number format options.
+     * @param {AMBNumberFormatterOptions} [options] - Locale and Intl number format options.
      * @returns {Function} Grid formatter function compatible with the internal table engine.
      */
     integer(options = {}) {
@@ -219,8 +229,9 @@ export const formatters = {
 
     /**
      * Currency formatter.
+     * Defaults to `it-IT` and `EUR`; Intl options can override the default currency style.
      *
-     * @param {object} [options] - Locale, currency code, and Intl options.
+     * @param {AMBNumberFormatterOptions} [options] - Locale, currency code, and Intl options.
      * @returns {Function} Grid formatter function compatible with the internal table engine.
      */
     currency(options = {}) {
@@ -287,9 +298,10 @@ export const formatters = {
 
     /**
      * Percentage formatter using Intl.NumberFormat percent semantics.
+     * The supplied Intl options override the default percent style and fraction digits.
      *
      * @param {number} [decimals=2] - Minimum and maximum fraction digits.
-     * @param {object} [options] - Locale and Intl options.
+     * @param {AMBNumberFormatterOptions} [options] - Locale and Intl options.
      * @returns {Function} Grid formatter function compatible with the internal table engine.
      */
     percent(decimals = 2, options = {}) {
@@ -324,10 +336,10 @@ export const formatters = {
      *
      * The maximum displayed percentage precision is derived from the stored
      * ratio precision: `max(0, ratioDecimalDigits - 2)`. Trailing fractional
-     * zeros are hidden by default.
+     * zeros are hidden by default. Supplied Intl options override these defaults.
      *
      * @param {number} [ratioDecimalDigits=2] - Maximum decimal digits stored in the ratio.
-     * @param {object} [options] - Locale and Intl options.
+     * @param {AMBNumberFormatterOptions} [options] - Locale and Intl options.
      * @returns {Function} Grid formatter function compatible with the internal table engine.
      * @example
      * formatter: AMB.formatters.percentFromRatio(3)

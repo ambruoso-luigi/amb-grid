@@ -1238,8 +1238,6 @@
       "kind": "callback",
       "source": "src/lib/formatters.js#formatters.currency",
       "uses": [
-        "detail.formatters.currency.option.options.currency",
-        "detail.formatters.currency.option.options.locale",
         "detail.formatters.currency.parameter.options",
         "namespace.formatters.currency"
       ],
@@ -1271,7 +1269,6 @@
       "kind": "callback",
       "source": "src/lib/formatters.js#formatters.decimal",
       "uses": [
-        "detail.formatters.decimal.option.options.locale",
         "detail.formatters.decimal.parameter.decimals",
         "detail.formatters.decimal.parameter.options",
         "namespace.formatters.decimal"
@@ -1315,7 +1312,6 @@
       "kind": "callback",
       "source": "src/lib/formatters.js#formatters.integer",
       "uses": [
-        "detail.formatters.integer.option.options.locale",
         "detail.formatters.integer.parameter.options",
         "namespace.formatters.integer"
       ],
@@ -1359,7 +1355,6 @@
       "kind": "callback",
       "source": "src/lib/formatters.js#formatters.percent",
       "uses": [
-        "detail.formatters.percent.option.options.locale",
         "detail.formatters.percent.parameter.decimals",
         "detail.formatters.percent.parameter.options",
         "namespace.formatters.percent"
@@ -1375,7 +1370,6 @@
       "kind": "callback",
       "source": "src/lib/formatters.js#formatters.percentFromRatio",
       "uses": [
-        "detail.formatters.percentFromRatio.option.options.locale",
         "detail.formatters.percentFromRatio.parameter.options",
         "detail.formatters.percentFromRatio.parameter.ratioDecimalDigits",
         "namespace.formatters.percentFromRatio"
@@ -3572,6 +3566,41 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.AMBNumberFormatterOptions",
+      "name": "AMBNumberFormatterOptions",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
+      "uses": [
+        "detail.formatters.currency.option.options.currency",
+        "detail.formatters.currency.option.options.locale",
+        "detail.formatters.currency.parameter.options",
+        "detail.formatters.decimal.option.options.locale",
+        "detail.formatters.decimal.parameter.decimals",
+        "detail.formatters.decimal.parameter.options",
+        "detail.formatters.integer.option.options.locale",
+        "detail.formatters.integer.parameter.options",
+        "detail.formatters.percent.option.options.locale",
+        "detail.formatters.percent.parameter.decimals",
+        "detail.formatters.percent.parameter.options",
+        "detail.formatters.percentFromRatio.option.options.locale",
+        "detail.formatters.percentFromRatio.parameter.options",
+        "detail.formatters.percentFromRatio.parameter.ratioDecimalDigits",
+        "namespace.formatters.currency",
+        "namespace.formatters.decimal",
+        "namespace.formatters.integer",
+        "namespace.formatters.percent",
+        "namespace.formatters.percentFromRatio"
+      ],
+      "references": [
+        "Intl.LocalesArgument",
+        "Intl.NumberFormatOptions"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.AMBPageSelector",
       "name": "AMBPageSelector",
       "family": "Public Types",
@@ -4547,6 +4576,44 @@
         "table.toolbar",
         "type.AMBTableOptions",
         "type.ImageViewerContextResult"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.external.Intl.LocalesArgument",
+      "name": "Intl.LocalesArgument",
+      "family": "Public Types",
+      "category": "External",
+      "kind": "external-type",
+      "source": "external:Intl.LocalesArgument",
+      "uses": [
+        "detail.formatters.currency.option.options.currency",
+        "detail.formatters.currency.option.options.locale",
+        "detail.formatters.decimal.option.options.locale",
+        "detail.formatters.integer.option.options.locale",
+        "detail.formatters.percent.option.options.locale",
+        "detail.formatters.percentFromRatio.option.options.locale",
+        "type.AMBNumberFormatterOptions"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.external.Intl.NumberFormatOptions",
+      "name": "Intl.NumberFormatOptions",
+      "family": "Public Types",
+      "category": "External",
+      "kind": "external-type",
+      "source": "external:Intl.NumberFormatOptions",
+      "uses": [
+        "detail.formatters.currency.option.options.currency",
+        "detail.formatters.currency.option.options.locale",
+        "detail.formatters.decimal.option.options.locale",
+        "detail.formatters.integer.option.options.locale",
+        "detail.formatters.percent.option.options.locale",
+        "detail.formatters.percentFromRatio.option.options.locale",
+        "type.AMBNumberFormatterOptions"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

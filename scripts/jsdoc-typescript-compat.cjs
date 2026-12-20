@@ -45,6 +45,9 @@ function typeTags(comment) {
 function members(node) {
     if (node.type === 'TSTypeLiteral') return node.members;
     if (node.type === 'TSIntersectionType') return node.types.flatMap(members);
+    // The standard Intl contract is external; keep its reference without copying its fields.
+    if (node.type === 'TSTypeReference' && node.typeName.type === 'TSQualifiedName'
+        && node.typeName.left.name === 'Intl' && node.typeName.right.name === 'NumberFormatOptions') return [];
     if (node.type === 'TSTypeReference' && definitions.has(node.typeName.name)) {
         return members(parseType(definitions.get(node.typeName.name)));
     }
@@ -70,6 +73,8 @@ function render(node) {
     case 'TSUnionType': return `(${node.types.map(render).join('|')})`;
     case 'TSArrayType': return `Array.<${render(node.elementType)}>`;
     case 'TSTypeReference': {
+        if (node.typeName.type === 'TSQualifiedName' && node.typeName.left.name === 'Intl'
+            && ['NumberFormatOptions', 'LocalesArgument'].includes(node.typeName.right.name)) return `Intl.${node.typeName.right.name}`;
         if (node.typeName.type !== 'Identifier') throw new Error('Unsupported qualified type');
         const parameters = node.typeParameters?.params;
         return node.typeName.name + (parameters ? `.<${parameters.map(render).join(', ')}>` : '');

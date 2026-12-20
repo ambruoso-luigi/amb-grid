@@ -256,6 +256,17 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(!system.issues.some(issue => issue.id === `unresolved:${option.id}`));
     }
   }
+  const numberOptions = system.get('type.AMBNumberFormatterOptions');
+  assert.equal(numberOptions.classification, 'PUBLIC');
+  assert.equal(numberOptions.publication.published, false);
+  assert.ok(numberOptions.references.includes('Intl.NumberFormatOptions'));
+  assert.ok(numberOptions.references.includes('Intl.LocalesArgument'));
+  for (const name of ['decimal', 'integer', 'currency', 'percent', 'percentFromRatio']) {
+    assert.ok(numberOptions.uses.includes(`namespace.formatters.${name}`));
+    assert.equal(system.get(`detail.formatters.${name}.option.options.locale`).source, 'src/lib/formatters.js#AMBNumberFormatterOptions');
+  }
+  assert.equal(system.get('detail.formatters.currency.option.options.currency').source, 'src/lib/formatters.js#AMBNumberFormatterOptions');
+  assert.ok(!system.issues.some(issue => issue.id === 'numeric-formatter-option-types'));
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));

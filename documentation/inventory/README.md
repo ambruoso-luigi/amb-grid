@@ -128,9 +128,9 @@ The named JSDoc properties are expanded by their declaring typedef, including
 array element paths, and an inline clear-patch options literal. Open index
 signatures remain open. `dialogOptions` refers to `LookupDialog`, multifield
 `editorOptions` to the lookup editor, and date messages to the validator;
-these references avoid copying whole shared configurations. Formatter locale
-and currency fields are public options identified by the JSDoc prose and
-runtime, while additional Intl keys are delegated to that external contract.
+these references avoid copying whole shared configurations. Numeric formatter
+locale and currency options use the shared AMB number formatter contract;
+standard Intl keys are delegated to Intl.NumberFormatOptions.
 `LookupDialog.open`'s `initialRenderLimit` is LEGACY because its source says
 so. `not-published` refers only to the generated controller API sample.
 
@@ -146,9 +146,6 @@ from it and are not duplicated in this inventory. `npm run docs:test` runs both 
 
 ### Observed contract gaps
 
-- Numeric formatter JSDoc describes locale and currency options and runtime
-  consumes them, while emitted TypeScript uses a generic `object` for the
-  options. Other Intl properties remain an external pass-through contract.
 - Lookup's returned `getByKey` is named in the JSDoc return contract, but its
   key parameter is not documented and the declared return property is only
   `Function`; the runtime method accepts a key. The helper is included without

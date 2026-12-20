@@ -56,10 +56,7 @@ export function issuesFor(index, warnings) {
     const category = w.code==='missingDescription' ? 'documentation omission' : ['implementationParameter','publicParameter'].includes(w.code) ? 'naming difference' : 'possible contract discrepancy';
     issues.push({id:`normalizer:${w.method}:${w.code}:${JSON.stringify(w.args||[])}`,category,entries:candidates,code:w.code,...(w.args?{args:w.args}:{})});
   }
-  const numeric = new Set(['formatters.decimal','formatters.integer','formatters.currency','formatters.percent','formatters.percentFromRatio']);
-  const formatterIds = [...index.values()].filter(e=>e.family==='formatters' && numeric.has(e.category) && ['options.locale','options.currency'].includes(e.name)).map(e=>e.id).sort();
-  if(!formatterIds.length || !index.has('detail.lookup.method.getByKey')) throw Error('Missing issue references');
-  issues.push({id:'numeric-formatter-option-types',category:'incomplete typing',entries:formatterIds,source:'src/lib/formatters.js#formatters',detail:'Named numeric formatting options are accepted but their public option type is generic.'});
+  if(!index.has('detail.lookup.method.getByKey')) throw Error('Missing issue references');
   issues.push({id:'lookup-getByKey-parameter',category:'documentation omission',entries:['detail.lookup.method.getByKey'],source:'src/lib/lookup.js#createLookup',detail:'The runtime key parameter is not described in the returned method contract.'});
   for(const id of ['callback.calculation.aggregate','callback.calculation.parameters']) {
     const e=index.get(id); if(!e || e.canonicalStatus!=='unformalized' || !e.technicalEvidence || !e.editorialEvidence) throw Error(`Missing calculation contract gap: ${id}`);
