@@ -1,3 +1,5 @@
+import { controllerEditorial } from './document-model.mjs';
+
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('|', '&#124;');
 const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
 export const description = text => String(text ?? '').replace(/\r\n?/g, '\n').trim()
@@ -50,11 +52,11 @@ export function formatType(value, indent = '') {
     return `${indent}  ${formatted},`;
   }).join('\n')}\n${indent}}`;
 }
-const signature = (name, params, returns) => {
+const signature = (name, params, returns, prefix = '') => {
   const entries = params.filter(p => !p.name.includes('.')).map(p => `${p.name}${p.optional ? '?' : ''}${p.originalType ? `: ${p.originalType}` : ''}`);
   const joined = entries.join(', ');
   const args = joined.length > 78 || entries.length > 3 ? `\n  ${entries.join(',\n  ')}\n` : joined;
-  return `grid.${name}(${args})${returns[0]?.originalType ? `: ${formatType(returns[0].originalType)}` : ''}`;
+  return `${prefix ? `${prefix}.` : ''}${name}(${args})${returns[0]?.originalType ? `: ${formatType(returns[0].originalType)}` : ''}`;
 };
 const callbackParameter = p => p.originalType.startsWith('...')
   ? `...${p.name}: ${p.originalType.slice(3)}`
@@ -62,7 +64,7 @@ const callbackParameter = p => p.originalType.startsWith('...')
 const typeReference = (text, types) => {
   const array = text.endsWith('[]');
   const name = array ? text.slice(0, -2) : text;
-  return types.has(name) ? `[${code(name)}](#type-${name.toLowerCase()})${array ? '[]' : ''}` : code(text);
+  return types.has(name) ? `[${code(name)}](#${types.get(name)})${array ? '[]' : ''}` : code(text);
 };
 function table(items, locale, types) {
   if (!items.length) return '';
@@ -77,9 +79,10 @@ function table(items, locale, types) {
   });
   return [`| ${headers.join(' | ')} |`, `| ${headers.map(() => '---').join(' | ')} |`, ...rows].join('\n');
 }
-function block(item, locale, types, warnings) {
-  const out = [`### ${item.name} {#${item.name.toLowerCase()}}`, '', locale === 'it' ? 'Firma documentale (non eseguibile):' : 'Documentation signature (not executable):', '', fence(signature(item.name, item.params, item.returns)), ''];
+function block(item, locale, types, warnings, anchor, prefix, notice) {
+  const out = [`### ${item.name} {#${anchor}}`, '', locale === 'it' ? 'Firma documentale (non eseguibile):' : 'Documentation signature (not executable):', '', fence(signature(item.name, item.params, item.returns, prefix)), ''];
   if (item.description) out.push(description(item.description), '');
+  if (notice) out.push(`> ${description(notice)}`, '');
   for (const warning of warnings.filter(w => w.method === item.name)) {
     if (locale === 'it' && !warningIt[warning.code]) throw new Error(`Missing warning translation: ${warning.code}`);
     out.push(`> ${locale === 'it' ? 'Nota sul contratto' : 'Contract note'}: ${description(locale === 'it' ? warningIt[warning.code](...(warning.args || [])) : warning.text)}`, '');
@@ -97,9 +100,14 @@ function block(item, locale, types, warnings) {
   out.push(...sourceLinks(item, locale, item.publicContract));
   return out.join('\n');
 }
-function renderType(item, locale, types) {
-  const out = [`### ${item.name} {#type-${item.name.toLowerCase()}}`, ''];
+function renderType(item, locale, types, anchor, notice, warnings = [], includeExamples = true) {
+  const out = [`### ${item.name} {#${anchor}}`, ''];
   if (item.description) out.push(description(item.description), '');
+  if (notice) out.push(`> ${description(notice)}`, '');
+  for (const warning of warnings) {
+    if (locale === 'it' && !warningIt[warning.code]) throw new Error(`Missing warning translation: ${warning.code}`);
+    out.push(`> ${locale === 'it' ? 'Nota sul contratto' : 'Contract note'}: ${description(locale === 'it' ? warningIt[warning.code](...(warning.args || [])) : warning.text)}`, '');
+  }
   if (item.params.length || item.returns.length) {
     const args = item.params.map(callbackParameter).join(', ');
     out.push(fence(`type ${item.name} = (${args}) => ${item.returns[0]?.originalType || 'void'};`), '');
@@ -107,13 +115,76 @@ function renderType(item, locale, types) {
     if (item.returns[0]?.description) out.push(`${typeReference(item.returns[0].originalType, types)} — ${description(item.returns[0].description)}`, '');
   } else if (item.type && item.type !== 'object') out.push(fence(`type ${item.name} = ${item.type};`), '');
   if (item.properties.length) out.push(table(item.properties, locale, types), '');
+  if (includeExamples && item.examples?.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(example => [fence(example, 'js'), '']));
   out.push(...sourceLinks(item, locale));
   return out.join('\n');
 }
+const localized = (editorial, key, locale) => locale === 'it' ? editorial[`${key}It`] : editorial[key];
+
+function renderProperty(item, locale, types, anchor, notice, warnings = []) {
+  if (!item.originalType && !item.type) throw new Error(`Missing property type: ${item.name}`);
+  const out = [`### ${item.name} {#${anchor}}`, ''];
+  if (item.description) out.push(description(item.description), '');
+  if (notice) out.push(`> ${description(notice)}`, '');
+  for (const warning of warnings) {
+    if (locale === 'it' && !warningIt[warning.code]) throw new Error(`Missing warning translation: ${warning.code}`);
+    out.push(`> ${locale === 'it' ? 'Nota sul contratto' : 'Contract note'}: ${description(locale === 'it' ? warningIt[warning.code](...(warning.args || [])) : warning.text)}`, '');
+  }
+  out.push(table([{ ...item, originalType: item.originalType || item.type }], locale, types), '');
+  if (item.properties?.length) out.push(table(item.properties, locale, types), '');
+  if (item.examples?.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(example => [fence(example, 'js'), '']));
+  out.push(...sourceLinks(item, locale));
+  return out.join('\n');
+}
+
+// Render only the supplied published page; cross-page references are deferred.
+export function renderPage(page, locale) {
+  if (!['it', 'en'].includes(locale)) throw new Error(`Unsupported locale: ${locale}`);
+  const editorial = page.editorial || {}, title = localized(editorial, 'title', locale);
+  if (!title || !Array.isArray(page.sections)) throw new Error(`Missing page metadata: ${page.id}`);
+  const types = new Map();
+  for (const section of page.sections) for (const symbol of section.symbols) {
+    if (['typedef', 'named-callback', 'callback'].includes(symbol.kind)) {
+      if (types.has(symbol.name)) throw new Error(`Ambiguous local type: ${symbol.name}`);
+      types.set(symbol.name, symbol.anchor);
+    }
+  }
+  const out = ['---', 'outline: [2, 3]', '---', '<!-- Generated by documentation/scripts/generate.mjs. Do not edit manually. -->', '', `# ${title}`, ''];
+  const intro = localized(editorial, 'intro', locale), notice = localized(editorial, 'notice', locale), indexTitle = localized(editorial, 'indexTitle', locale);
+  if (intro) out.push(intro, '');
+  if (locale === 'it' && page.translationPending) out.push(`> Attenzione: ${page.translationPending} descrizioni richiedono una traduzione o una revisione e sono riportate in inglese.`, '');
+  if (notice) out.push(notice, '');
+  if (indexTitle) out.push(`## ${indexTitle}`, '', ...page.sections.filter(section => section.editorial?.list !== false).map(section => {
+    const name = localized(section.editorial || {}, 'title', locale);
+    if (!name) throw new Error(`Missing section title: ${section.id}`);
+    return `- [${name}](#${section.id})`;
+  }), '');
+  for (const section of page.sections) {
+    const name = localized(section.editorial || {}, 'title', locale);
+    if (!name) throw new Error(`Missing section title: ${section.id}`);
+    out.push(`## ${name} {#${section.id}}`, '');
+    for (const symbol of section.symbols) {
+      const item = symbol.contract;
+      if (!item || item.name !== symbol.name || !symbol.anchor || !item.source || !item.line) throw new Error(`Incomplete contract: ${symbol.id}`);
+      if (!['PUBLIC', 'ADVANCED', 'RUNTIME_REFERENCE', 'LEGACY'].includes(symbol.classification)) throw new Error(`Invalid publication classification: ${symbol.id}`);
+      if (symbol.classification !== 'PUBLIC' && !symbol.notice?.trim()) throw new Error(`Missing publication notice: ${symbol.id}`);
+      if (['method', 'function', 'factory'].includes(symbol.kind)) {
+        if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.examples)) throw new Error(`Incomplete callable: ${symbol.id}`);
+        out.push(block(item, locale, types, symbol.warnings || [], symbol.anchor, editorial.signaturePrefix || '', symbol.notice));
+      } else if (['typedef', 'named-callback', 'callback'].includes(symbol.kind)) {
+        if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.properties) || ((item.params.length || ['named-callback', 'callback'].includes(symbol.kind)) && !item.returns[0]?.originalType) || (!item.type && !item.properties.length && !item.returns.length)) throw new Error(`Incomplete type: ${symbol.id}`);
+        out.push(renderType(item, locale, types, symbol.anchor, symbol.notice, symbol.warnings, editorial.typeExamples !== false));
+      } else if (['property', 'option'].includes(symbol.kind)) out.push(renderProperty(item, locale, types, symbol.anchor, symbol.notice, symbol.warnings));
+      else throw new Error(`Unsupported contract: ${symbol.id}`);
+    }
+  }
+  return out.join('\n') + '\n';
+}
+
+// Temporary interface for the current generator; shares the page renderer.
 export function render(model, locale) {
-  const it = locale === 'it';
-  const types = new Set(model.types.map(type => type.name));
-  const intro = it ? 'Il controller restituito da `AMB.table()` espone le operazioni pubbliche della griglia. Le descrizioni tecniche seguenti provengono dalle sorgenti JSDoc.' : 'The controller returned by `AMB.table()` exposes the public grid operations. The technical descriptions below are generated from the JSDoc sources.';
-  const notice = it ? 'I collegamenti sorgente puntano al ramo main su GitHub; eventuali modifiche locali potrebbero non essere ancora presenti online.' : 'Source links point to the main branch on GitHub; local changes may not yet be available there.';
-  return ['---', 'outline: [2, 3]', '---', '<!-- Generated by documentation/scripts/generate.mjs. Do not edit manually. -->', '', `# ${it ? 'Controller della griglia' : 'Grid Controller'}`, '', intro, '', ...(it && model.translationPending ? [`> Attenzione: ${model.translationPending} descrizioni richiedono una traduzione o una revisione e sono riportate in inglese.`, ''] : []), notice, '', `## ${it ? 'Categorie' : 'Groups'}`, '', ...model.categories.map(g => `- [${it ? g.titleIt : g.title}](#${g.id})`), '', ...model.categories.flatMap(g => [`## ${it ? g.titleIt : g.title} {#${g.id}}`, '', ...g.methods.map(m => block(m, locale, types, model.warnings))]), `## ${it ? 'Tipi correlati' : 'Related types'} {#related-types}`, '', ...model.types.map(t => renderType(t, locale, types))].join('\n') + '\n';
+  const editorial = controllerEditorial(model);
+  const sections = model.categories.map(group => ({ id: group.id, editorial: editorial.sections[group.id], symbols: group.methods.map(contract => ({ id: `controller.${contract.name}`, name: contract.name, kind: 'method', classification: 'PUBLIC', anchor: contract.name.toLowerCase(), contract, warnings: model.warnings.filter(warning => warning.method === contract.name) })) }));
+  sections.push({ id: 'related-types', editorial: editorial.sections['related-types'], symbols: model.types.map(contract => ({ id: `type.${contract.name}`, name: contract.name, kind: 'typedef', classification: 'PUBLIC', anchor: `type-${contract.name.toLowerCase()}`, contract })) });
+  return renderPage({ id: 'grid-controller', editorial, sections, translationPending: model.translationPending }, locale);
 }

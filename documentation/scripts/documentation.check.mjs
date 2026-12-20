@@ -245,23 +245,28 @@ test('multipage publication resolves qualified symbols and rejects invalid assig
 test('document model preserves publication destinations and qualified contracts across pages', async () => {
   const { createPublication } = await import('./publication.mjs');
   const { createDocumentModel } = await import('./document-model.mjs');
+  const { renderPage } = await import('./render.mjs');
   const entries = [
     { id: 'one.read', name: 'read', kind: 'function', classification: 'PUBLIC' },
+    { id: 'one.create', name: 'create', kind: 'factory', classification: 'PUBLIC' },
     { id: 'two.read', name: 'read', kind: 'property', classification: 'ADVANCED' },
     { id: 'two.Extra', name: 'Extra', kind: 'typedef', classification: 'PUBLIC' },
+    { id: 'two.Notify', name: 'Notify', kind: 'named-callback', classification: 'PUBLIC' },
     { id: 'two.hidden', name: 'hidden', kind: 'typedef', classification: 'PUBLIC' }
   ];
   const index = new Map(entries.map(entry => [entry.id, entry]));
   const manifest = { pages: [
-    { id: 'first', path: 'api/first', sections: [{ id: 'calls', symbols: [{ id: 'one.read', published: true }] }] },
-    { id: 'second', path: 'api/second', sections: [{ id: 'options', symbols: [{ id: 'two.read', published: true, notice: 'Advanced.' }, { id: 'two.hidden', published: false }] }, { id: 'types', symbols: [{ id: 'two.Extra', published: true }] }], references: ['one.read'] }
+    { id: 'first', path: 'api/first', sections: [{ id: 'calls', symbols: [{ id: 'one.read', published: true }, { id: 'one.create', published: true }] }] },
+    { id: 'second', path: 'api/second', sections: [{ id: 'options', symbols: [{ id: 'two.read', published: true, notice: 'Advanced.' }, { id: 'two.hidden', published: false }] }, { id: 'types', symbols: [{ id: 'two.Extra', published: true }, { id: 'two.Notify', published: true }] }], references: ['one.read'] }
   ] };
   const state = createPublication(manifest, index);
-  const first = { name: 'read', params: [{ name: 'value', originalType: 'string' }], returns: [], properties: [], examples: [] };
-  const second = { name: 'read', originalType: 'boolean', description: 'A property.' };
-  const type = { name: 'Extra', properties: [{ name: 'value', originalType: 'string' }], params: [], returns: [], examples: [] };
-  const records = [{ id: 'one.read', kind: 'function', contract: first }, { id: 'two.read', kind: 'property', contract: second }, { id: 'two.Extra', kind: 'typedef', contract: type }];
-  const editorial = { first: { title: 'First', sections: { calls: { title: 'Calls' } } } };
+  const first = { name: 'read', source: 'src/one.js', line: 1, params: [{ name: 'value', originalType: 'string' }], returns: [], properties: [], examples: [] };
+  const second = { name: 'read', source: 'src/two.js', line: 2, originalType: 'boolean', description: 'A property.' };
+  const type = { name: 'Extra', source: 'src/two.js', line: 3, properties: [{ name: 'value', originalType: 'string' }], params: [], returns: [], examples: [] };
+  const callback = { name: 'Notify', source: 'src/two.js', line: 4, properties: [], params: [{ name: 'value', originalType: 'string' }], returns: [{ originalType: 'void' }], examples: [] };
+  const factory = { ...first, name: 'create' };
+  const records = [{ id: 'one.read', kind: 'function', contract: first }, { id: 'two.read', kind: 'property', contract: second }, { id: 'two.Extra', kind: 'typedef', contract: type }, { id: 'two.Notify', kind: 'named-callback', contract: callback }, { id: 'one.create', kind: 'factory', contract: factory }];
+  const editorial = { first: { title: 'First', titleIt: 'Prima', sections: { calls: { title: 'Calls', titleIt: 'Chiamate' } } }, second: { title: 'Second', titleIt: 'Seconda', sections: { options: { title: 'Options', titleIt: 'Opzioni' }, types: { title: 'Types', titleIt: 'Tipi' } } } };
   const build = value => createDocumentModel(state, index, value, editorial);
   const model = build(records);
   assert.deepEqual(model, build(records));
@@ -278,9 +283,24 @@ test('document model preserves publication destinations and qualified contracts 
   assert.equal(model.pages[0].sections[0].editorial.title, 'Calls');
   assert.throws(() => build(records.slice(0, 1)), /Missing normalized contract/);
   assert.throws(() => build([...records, records[0]]), /Duplicate/);
-  assert.throws(() => build([records[0], { ...records[1], kind: 'method' }, records[2]]), /Incompatible/);
-  assert.throws(() => build([records[0], { ...records[1], kind: 'unknown' }, records[2]]), /Unsupported/);
+  assert.throws(() => build([records[0], { ...records[1], kind: 'method' }, ...records.slice(2)]), /Incompatible/);
+  assert.throws(() => build([records[0], { ...records[1], kind: 'unknown' }, ...records.slice(2)]), /Unsupported/);
   assert.throws(() => createDocumentModel({ ...state, resolve: () => undefined }, index, records), /canonical destination/);
+  const snapshot = structuredClone(model);
+  for (const locale of ['it', 'en']) {
+    const [one, two] = model.pages.map(page => renderPage(page, locale));
+    assert.equal(one, renderPage(model.pages[0], locale));
+    assert.match(one, /read\(value: string\)/);
+    assert.match(one, /create\(value: string\)/);
+    assert.doesNotMatch(one, /grid\.read/);
+    assert.match(two, /### read \{#read\}/);
+    assert.match(two, /### Extra \{#type-extra\}/);
+    assert.match(two, /type Notify = \(value: string\) => void;/);
+    assert.match(two, /Advanced\./);
+    assert.doesNotMatch(two, /hidden/);
+  }
+  assert.deepEqual(model, snapshot);
+  assert.throws(() => renderPage({ ...model.pages[1], sections: [{ ...model.pages[1].sections[0], symbols: [{ ...model.pages[1].sections[0].symbols[0], contract: { ...second, originalType: undefined } }] }] }, 'en'), /Missing property type/);
 });
 
 test('validates all real public inventories using one shared extraction', async t => {
@@ -292,6 +312,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(extractions, 1);
   const { indexInventories, loadInventories, root } = await import('./inventory-system.mjs');
   const { controllerDocumentInputs, createDocumentModel } = await import('./document-model.mjs');
+  const { renderPage } = await import('./render.mjs');
   const normalized = normalize(root, docs), index = indexInventories(loadInventories());
   const { contracts, editorial } = controllerDocumentInputs(normalized, index);
   const document = createDocumentModel(system.publication, index, contracts, editorial);
@@ -306,6 +327,15 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(symbol.contract, contracts.find(record => record.id === symbol.id).contract);
   }
   assert.deepEqual(document, createDocumentModel(system.publication, index, contracts, editorial));
+  for (const locale of ['it', 'en']) {
+    const localized = structuredClone(normalized);
+    if (locale === 'it') translate(localized, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+    const inputs = controllerDocumentInputs(localized, index);
+    const localizedPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial).pages.find(item => item.id === 'grid-controller');
+    const expected = readFileSync(join(root, `documentation/${locale}/api/grid-controller.md`), 'utf8').replace(/\r\n/g, '\n');
+    assert.equal(renderPage(localizedPage, locale), render(localized, locale));
+    assert.equal(renderPage(localizedPage, locale), expected);
+  }
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
   assert.equal(system.get('controller.onCrud').publication.published, true);
   assert.deepEqual(system.publication.resolve('controller.onCrud'), { pageId: 'grid-controller', path: 'api/grid-controller', anchor: 'oncrud' });

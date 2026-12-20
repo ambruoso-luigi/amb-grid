@@ -1,6 +1,19 @@
 // Contract records are keyed by inventory IDs, never by a globally ambiguous name.
 const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'typedef', 'named-callback', 'callback']);
 
+export function controllerEditorial(model) {
+  const sections = Object.fromEntries(model.categories.map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
+  sections['related-types'] = { title: 'Related types', titleIt: 'Tipi correlati', list: false };
+  return {
+    title: 'Grid Controller', titleIt: 'Controller della griglia', signaturePrefix: 'grid', typeExamples: false,
+    intro: 'The controller returned by `AMB.table()` exposes the public grid operations. The technical descriptions below are generated from the JSDoc sources.',
+    introIt: 'Il controller restituito da `AMB.table()` espone le operazioni pubbliche della griglia. Le descrizioni tecniche seguenti provengono dalle sorgenti JSDoc.',
+    notice: 'Source links point to the main branch on GitHub; local changes may not yet be available there.',
+    noticeIt: 'I collegamenti sorgente puntano al ramo main su GitHub; eventuali modifiche locali potrebbero non essere ancora presenti online.',
+    indexTitle: 'Groups', indexTitleIt: 'Categorie', sections
+  };
+}
+
 export function controllerDocumentInputs(model, index) {
   const contracts = [];
   for (const group of model.categories) for (const contract of group.methods) {
@@ -16,9 +29,7 @@ export function controllerDocumentInputs(model, index) {
     // inventoried contracts are candidates and the manifest decides publication.
     if (candidates.length === 1) contracts.push({ id: candidates[0].id, kind: candidates[0].kind, contract, warnings: model.warnings.filter(warning => warning.method === contract.name) });
   }
-  const sections = Object.fromEntries(model.categories.map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
-  sections['related-types'] = { title: 'Related types', titleIt: 'Tipi correlati' };
-  return { contracts, editorial: { 'grid-controller': { title: 'Grid Controller', titleIt: 'Controller della griglia', sections } } };
+  return { contracts, editorial: { 'grid-controller': controllerEditorial(model) } };
 }
 
 // Publication owns ordering and destinations; references remain IDs, not copies.
