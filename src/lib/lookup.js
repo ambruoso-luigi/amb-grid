@@ -75,6 +75,16 @@ const normalizeRecordConfiguration = options => {
  */
 
 /**
+ * Read a previously indexed lookup record by its unconverted key.
+ * Record-based loads index records by keyField; matching uses Map key equality.
+ * Later loads may replace an indexed record with the same key; clearCache clears the index.
+ *
+ * @callback LookupGetByKey
+ * @param {unknown} key - Key value to look up in the record index.
+ * @returns {object|null} Indexed record, or null when the key is not indexed.
+ */
+
+/**
  * Create a data source for the specialized lookup editor.
  *
  * Results are cached by query unless disabled. Editor calls pass `query`,
@@ -94,7 +104,7 @@ const normalizeRecordConfiguration = options => {
  * @param {boolean} [options.cache.enabled=true] - Enable in-memory caching.
  * @param {number} [options.cache.ttl] - Cache time to live in milliseconds.
  * @param {Function} [options.cache.key] - Custom cache key function receiving normalized params.
- * @returns {{valueField: string, labelField: string, keyField: string|null, columns: object[]|null, search: object|null, mapToRow: object|null, caseSensitive: boolean, getByKey: Function, load: Function, refresh: Function, clearCache: Function}} Lookup instance.
+ * @returns {{valueField: string, labelField: string, keyField: string|null, columns: object[]|null, search: object|null, mapToRow: object|null, caseSensitive: boolean, getByKey: LookupGetByKey, load: Function, refresh: Function, clearCache: Function}} Lookup instance.
  */
 export function createLookup(options = {}) {
     const cache = new Map();

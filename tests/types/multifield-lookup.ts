@@ -1,4 +1,4 @@
-import { AMB } from '../../dist-lib/index.js';
+import { AMB, createLookup } from '../../dist-lib/index.js';
 
 const multifield = AMB.multifieldLookup({
     id: 'typed-lookup',
@@ -58,6 +58,15 @@ multifield.masterColumn({ editorOptions: {
     afterDialogSelection: 'invalid'
 } });
 const lookup = AMB.lookup({ valueField: 'id', labelField: 'name', load: async () => [] });
+const found: object | null = lookup.getByKey('id');
+const byNumber: object | null = lookup.getByKey(1);
+const byObject: object | null = createLookup().getByKey({ id: 1 });
+const bySymbol: object | null = lookup.getByKey(Symbol('id'));
+// @ts-expect-error A lookup key argument is required.
+lookup.getByKey();
+// @ts-expect-error The lookup result can be null.
+const alwaysFound: object = lookup.getByKey('missing');
+void [found, byNumber, byObject, bySymbol, alwaysFound];
 AMB.editors.lookup(lookup);
 AMB.editors.lookup(lookup, { afterDialogSelection: 'edit' });
 AMB.editors.lookup(lookup, { afterDialogSelection: 'focus' });

@@ -57,7 +57,6 @@ export function issuesFor(index, warnings) {
     issues.push({id:`normalizer:${w.method}:${w.code}:${JSON.stringify(w.args||[])}`,category,entries:candidates,code:w.code,...(w.args?{args:w.args}:{})});
   }
   if(!index.has('detail.lookup.method.getByKey')) throw Error('Missing issue references');
-  issues.push({id:'lookup-getByKey-parameter',category:'documentation omission',entries:['detail.lookup.method.getByKey'],source:'src/lib/lookup.js#createLookup',detail:'The runtime key parameter is not described in the returned method contract.'});
   for(const id of ['callback.calculation.aggregate','callback.calculation.parameters']) {
     const e=index.get(id); if(!e || e.canonicalStatus!=='unformalized' || !e.technicalEvidence || !e.editorialEvidence) throw Error(`Missing calculation contract gap: ${id}`);
     issues.push({id:`unformalized:${id}`,category:'documentation omission',entries:[id],source:e.source,technicalEvidence:e.technicalEvidence,editorialEvidence:e.editorialEvidence,detail:'The public column type has no formal callback signature; runtime behavior and editorial evidence do not establish a canonical type.'});

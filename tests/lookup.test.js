@@ -212,6 +212,23 @@ describe('record-based lookup', () => {
         });
     });
 
+    test('getByKey uses exact Map keys and clearCache removes indexed records', async () => {
+        const key = { code: 1 };
+        const records = [{ id: 1 }, { id: '1' }, { id: false }, { id: key }, { id: NaN }];
+        const lookup = createLookup({ keyField: 'id', load: () => records });
+        expect(lookup.getByKey(1)).toBeNull();
+        await lookup.load();
+        expect(lookup.getByKey(1)).toBe(records[0]);
+        expect(lookup.getByKey('1')).toBe(records[1]);
+        expect(lookup.getByKey(false)).toBe(records[2]);
+        expect(lookup.getByKey(key)).toBe(records[3]);
+        expect(lookup.getByKey({ code: 1 })).toBeNull();
+        expect(lookup.getByKey(NaN)).toBe(records[4]);
+        expect(lookup.getByKey('missing')).toBeNull();
+        lookup.clearCache();
+        expect(lookup.getByKey(1)).toBeNull();
+    });
+
     test('rejects missing and duplicate technical keys', async () => {
         const missingKeyLookup = createLookup({
             keyField: 'istatCode',

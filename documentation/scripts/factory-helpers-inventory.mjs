@@ -91,10 +91,13 @@ export function derive(docs, previous, reader = createSourceReader(root)) {
     add(lookupParent, 'lookup', name, 'method', sourceOf(doc));
     addParams(lookupParent, 'lookup', doc, name);
   }
-  // getByKey is declared in the factory return contract; its parameter is not documented.
   const lookupDoc = unique('createLookup', 'function', 'lookup.js');
   if(!hasKey(reader.ast('src/lib/lookup.js'),'ObjectMethod','getByKey')) throw Error('Lookup getByKey runtime reference missing');
+  const getByKey = unique('LookupGetByKey', 'typedef', 'lookup.js');
+  if(!getByKey.params?.some(param => param.name === 'key' && !param.optional && param.type?.names?.includes('unknown')) || !getByKey.returns?.[0]?.type?.names?.includes('null')) throw Error('Missing lookup getByKey key or nullable return contract');
+  if(!lookupDoc.comment?.includes('getByKey: LookupGetByKey')) throw Error('Lookup return contract must reference LookupGetByKey');
   add(lookupParent, 'lookup', 'getByKey', 'method', sourceOf(lookupDoc));
+  addParams(lookupParent, 'lookup', getByKey, 'getByKey');
   const multiParent = 'namespace.multifieldLookup';
   const definition = typeDoc('AMBMultifieldLookupDefinition');
   for(const [name, type] of Object.entries(methods)) {

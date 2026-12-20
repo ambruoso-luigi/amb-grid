@@ -3012,6 +3012,17 @@
       "documentation": "not-published"
     },
     {
+      "id": "detail.lookup.parameter.getByKey.key",
+      "name": "getByKey.key",
+      "family": "lookup",
+      "category": "lookup",
+      "kind": "parameter",
+      "parent": "namespace.lookup",
+      "source": "src/lib/lookup.js#LookupGetByKey",
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "detail.lookup.option.options.valueField",
       "name": "options.valueField",
       "family": "lookup",

@@ -2307,6 +2307,36 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.LookupGetByKey",
+      "name": "LookupGetByKey",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/lookup.js#LookupGetByKey",
+      "uses": [
+        "detail.lookup.method.getByKey",
+        "detail.lookup.option.options.cache",
+        "detail.lookup.option.options.cache.enabled",
+        "detail.lookup.option.options.cache.key",
+        "detail.lookup.option.options.cache.ttl",
+        "detail.lookup.option.options.caseSensitive",
+        "detail.lookup.option.options.columns",
+        "detail.lookup.option.options.context",
+        "detail.lookup.option.options.keyField",
+        "detail.lookup.option.options.labelField",
+        "detail.lookup.option.options.load",
+        "detail.lookup.option.options.mapToRow",
+        "detail.lookup.option.options.search",
+        "detail.lookup.option.options.valueField",
+        "detail.lookup.parameter.getByKey.key",
+        "detail.lookup.parameter.options",
+        "namespace.lookup"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.LookupInvalidCodeHandler",
       "name": "LookupInvalidCodeHandler",
       "family": "Callbacks",

@@ -146,11 +146,6 @@ from it and are not duplicated in this inventory. `npm run docs:test` runs both 
 
 ### Observed contract gaps
 
-- Lookup's returned `getByKey` is named in the JSDoc return contract, but its
-  key parameter is not documented and the declared return property is only
-  `Function`; the runtime method accepts a key. The helper is included without
-  inventing a documented parameter contract.
-
 These observations do not change runtime behavior or public contracts.
 
 ## Events, callbacks and public types
@@ -204,8 +199,8 @@ also inspected without rebuilding them.
 No new unresolved public-status decision is recorded in this inventory. Generic
 callback shapes, dynamic engine event names and unnamed CRUD payloads are
 limitations of the declared contract rather than inferred types. The eight
-UNRESOLVED factory entries, numeric formatter option typing, undocumented
-`getByKey` parameter, controller warnings and missing typedef descriptions
+UNRESOLVED factory entries, numeric formatter option typing,
+controller warnings and missing typedef descriptions
 remain recorded in the preceding sections and were not altered.
 
 ## Consolidated inventory system

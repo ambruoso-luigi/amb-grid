@@ -267,6 +267,13 @@ test('validates all real public inventories using one shared extraction', async 
   }
   assert.equal(system.get('detail.formatters.currency.option.options.currency').source, 'src/lib/formatters.js#AMBNumberFormatterOptions');
   assert.ok(!system.issues.some(issue => issue.id === 'numeric-formatter-option-types'));
+  const getByKey = docs.find(doc => doc.name === 'LookupGetByKey' && doc.kind === 'typedef');
+  assert.equal(getByKey.params[0].name, 'key');
+  assert.ok(!getByKey.params[0].optional && getByKey.params[0].type.names.includes('unknown'));
+  assert.deepEqual(new Set(getByKey.returns[0].type.names), new Set(['object', 'null']));
+  assert.ok(system.get('callback.LookupGetByKey').uses.includes('detail.lookup.method.getByKey'));
+  assert.equal(system.get('detail.lookup.parameter.getByKey.key').source, 'src/lib/lookup.js#LookupGetByKey');
+  assert.ok(!system.issues.some(issue => issue.id === 'lookup-getByKey-parameter'));
   assert.ok(system.resolve('callback.calculation.aggregate').issues.length);
   assert.throws(() => system.resolve('missing.symbol'), /Unknown inventory reference/);
   t.diagnostic(JSON.stringify(system.summary));
