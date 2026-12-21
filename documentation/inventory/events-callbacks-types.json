@@ -6504,6 +6504,58 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.data-methods.js.clearData.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/data-methods.js#clearData",
+      "uses": [
+        "controller.clearData"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.data-methods.js.import.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/data-methods.js#import",
+      "uses": [
+        "controller.import"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.data-methods.js.replaceData.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/data-methods.js#replaceData",
+      "uses": [
+        "controller.replaceData"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.data-methods.js.setData.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/data-methods.js#setData",
+      "uses": [
+        "controller.setData"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.data-methods.js.updateData.returns.return",
       "name": "returns.return",
       "family": "Public Types",
