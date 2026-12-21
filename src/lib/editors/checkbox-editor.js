@@ -31,7 +31,7 @@ const keyMatches = (event, keys) => keys.includes(event.key);
      * formatter's `[data-amb-checkbox-toggle]` marker changes the value, while
      * clicking elsewhere focuses the cell without changing its value or opening
      * the editor automatically. In this mode a custom formatter without the marker
-     * cannot toggle by mouse. Use `cell` to restore whole-cell mouse activation
+     * cannot toggle by mouse. Use `cell` to enable whole-cell mouse activation
      * without a marker. Keyboard bindings and editability restrictions remain
      * unchanged; unrecognized values fall back to `checkbox`.
      *

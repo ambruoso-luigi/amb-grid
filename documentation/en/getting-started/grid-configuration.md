@@ -33,7 +33,7 @@ const columns = [
 ];
 ```
 
-`required` is a column validation shortcut. The checkbox option belongs to that editor; it restores whole-cell mouse toggling. The default editor target is the checkbox symbol. See [Core Concepts](./core-concepts#editing-validation) for the roles of editor, formatter, parser and validator.
+`required` is a column validation shortcut. The checkbox option belongs to that editor; it allows users to toggle the value by clicking anywhere in the cell. The default editor target is the checkbox symbol. See [Core Concepts](./core-concepts#editing-validation) for the roles of editor, formatter, parser and validator.
 
 ## Navigation and editing gesture {#navigation}
 

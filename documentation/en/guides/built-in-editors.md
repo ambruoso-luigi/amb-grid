@@ -23,7 +23,7 @@ With the default `mouseToggleTarget: 'checkbox'`, clicking the marked symbol cha
   editor: AMB.editors.checkbox(), formatter: AMB.formatters.checkbox() }
 ```
 
-For the previous whole-cell behavior, use this alternative configuration:
+To allow users to toggle the checkbox by clicking anywhere in the cell, rather than only on the checkbox itself, use this configuration:
 
 ```js
 { title: 'Approved', field: 'approved',

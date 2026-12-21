@@ -524,9 +524,9 @@ in reverse. A validation that blocks closing keeps the current editor active.
   the editor automatically. The built-in formatter marks the symbol. A custom
   formatter must mark its interactive area (including any descendants) to allow
   mouse toggling in this mode. The marker alone does not make a readonly cell
-  editable. Use `'cell'` for the previous whole-cell behavior, where no marker is
-  needed. Keyboard functionality and editability restrictions apply in both
-  modes; unrecognized runtime values fall back to `'checkbox'`.
+  editable. Use `'cell'` to toggle the value by clicking anywhere in the cell;
+  no marker is needed. Keyboard functionality and editability restrictions apply
+  in both modes; unrecognized runtime values fall back to `'checkbox'`.
 
   **Default behavior**
 
@@ -539,7 +539,7 @@ in reverse. A validation that blocks closing keeps the current editor active.
   }
   ```
 
-  **Previous whole-cell behavior**
+  **Whole-cell interaction**
 
   ```javascript
   {

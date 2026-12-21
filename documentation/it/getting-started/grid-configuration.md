@@ -33,7 +33,7 @@ const columns = [
 ];
 ```
 
-`required` è una scorciatoia di validazione della colonna. L'opzione della checkbox appartiene al suo editor e ripristina il cambio di valore tramite l'intera cella. Il target predefinito è il simbolo della checkbox. I [Concetti fondamentali](./core-concepts#editing-validation) distinguono editor, formatter, parser e validator.
+`required` è una scorciatoia di validazione della colonna. L'opzione della checkbox appartiene al suo editor e consente di cambiare il valore facendo clic in qualsiasi punto della cella. Il target predefinito è il simbolo della checkbox. I [Concetti fondamentali](./core-concepts#editing-validation) distinguono editor, formatter, parser e validator.
 
 ## Navigazione e gesto di modifica {#navigation}
 

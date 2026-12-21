@@ -23,7 +23,7 @@ Nel comportamento predefinito `mouseToggleTarget: 'checkbox'`, il click sul simb
   editor: AMB.editors.checkbox(), formatter: AMB.formatters.checkbox() }
 ```
 
-Per il precedente comportamento sull'intera cella, usa questa configurazione alternativa:
+Per consentire la modifica dello stato della checkbox facendo clic in qualsiasi punto della cella, anziché soltanto sulla checkbox, usa questa configurazione:
 
 ```js
 { title: 'Approved', field: 'approved',
