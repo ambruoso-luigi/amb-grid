@@ -60,7 +60,7 @@ export function createDocumentModel(publication, index, records, editorial = {},
         if (!destination || destination.pageId !== page.id || destination.path !== page.path || destination.anchor !== symbol.anchor || !destination.anchor) throw new Error(`Missing or inconsistent canonical destination: ${symbol.id}`);
         return { id: symbol.id, name: entry.name, kind: entry.kind, classification: entry.classification, anchor: destination.anchor, contract: record.contract, warnings: record.warnings || [], ...(destination.notice ? { notice: destination.notice } : {}), ...(editorialLinks.has(symbol.id) ? { editorialLinks: editorialLinks.get(symbol.id) } : {}) };
       })
-    }))
+    })).filter(section => section.symbols.length)
   }));
   return { pages };
 }

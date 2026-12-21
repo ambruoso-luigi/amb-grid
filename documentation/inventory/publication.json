@@ -285,9 +285,9 @@
       "titleIt": "Righe e celle",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "row-access",
+          "title": "Reading Row Data",
+          "titleIt": "Lettura dei dati delle righe",
           "symbols": [
             {
               "id": "controller.getRowData",
@@ -298,7 +298,14 @@
               "id": "controller.getRowIndex",
               "selected": true,
               "published": false
-            },
+            }
+          ]
+        },
+        {
+          "id": "cell-access",
+          "title": "Reading and Updating Cells",
+          "titleIt": "Lettura e aggiornamento delle celle",
+          "symbols": [
             {
               "id": "controller.getCellValue",
               "selected": true,
@@ -348,16 +355,23 @@
               "id": "controller.checkCellHeight",
               "selected": true,
               "published": false
-            },
+            }
+          ]
+        },
+        {
+          "id": "row-presentation",
+          "title": "Row Presentation",
+          "titleIt": "Presentazione delle righe",
+          "symbols": [
             {
               "id": "controller.normalizeRowHeight",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.reformatRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.freezeRow",
@@ -373,7 +387,14 @@
               "id": "controller.isRowFrozen",
               "selected": true,
               "published": false
-            },
+            }
+          ]
+        },
+        {
+          "id": "tree-rows",
+          "title": "Tree Rows",
+          "titleIt": "Righe ad albero",
+          "symbols": [
             {
               "id": "controller.expandTreeRow",
               "selected": true,
@@ -398,7 +419,14 @@
               "id": "controller.isTreeExpanded",
               "selected": true,
               "published": false
-            },
+            }
+          ]
+        },
+        {
+          "id": "row-position",
+          "title": "Row Position and Scrolling",
+          "titleIt": "Posizione e scorrimento delle righe",
+          "symbols": [
             {
               "id": "controller.watchRowPosition",
               "selected": true,
@@ -417,10 +445,15 @@
             {
               "id": "controller.scrollToRow",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getStateReport",
+        "controller.updateRow",
+        "controller.getData"
       ]
     },
     {

@@ -2191,7 +2191,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#normalizeRowHeight",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.reformatRow",
@@ -2202,7 +2202,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#reformatRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.freezeRow",
@@ -2370,7 +2370,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#scrollToRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.searchRows",

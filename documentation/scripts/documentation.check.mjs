@@ -698,10 +698,11 @@ test('validates all real public inventories using one shared extraction', async 
   const existingMethods = ['destroy', 'getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow', 'applyBackendIds', 'markRowSaved', 'validateChanges', 'addCellValidator', 'onCrud'].map(name => `controller.${name}`).sort();
   const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
   const dataMethods = ['getAjaxUrl', 'getData', 'getDataCount', 'searchData', 'setData', 'replaceData', 'clearData', 'addData', 'updateData', 'updateOrAddData', 'import'].map(name => `controller.${name}`).sort();
+  const rowMethods = ['normalizeRowHeight', 'reformatRow', 'scrollToRow'].map(name => `controller.${name}`).sort();
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 27);
-  assert.equal(selectedController.length - publishedController.length, 157);
-  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods].sort());
+  assert.equal(publishedController.length, 30);
+  assert.equal(selectedController.length - publishedController.length, 154);
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
@@ -717,13 +718,18 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(destination.path, 'api/controller-data');
     assert.equal(destination.anchor, index.get(id).name.toLowerCase());
   }
+  for (const id of rowMethods) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-rows-cells');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+  }
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());
     for (const section of page.sections) {
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, [...newMethods, ...dataMethods].includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
         assert.equal(index.get(symbol.id)?.kind, 'method');
       }
@@ -755,6 +761,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.deepEqual(document, createDocumentModel(system.publication, index, contracts, editorial));
   assert.equal(catalogEntries.filter(entry => newMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
   assert.equal(catalogEntries.filter(entry => dataMethods.some(id => entry.id.startsWith(`${id}.`))).length, 59);
+  assert.equal(catalogEntries.filter(entry => rowMethods.some(id => entry.id.startsWith(`${id}.`))).length, 19);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -780,6 +787,14 @@ test('validates all real public inventories using one shared extraction', async 
     assert.match(dataOutput.content, /\| <code>args<\/code> \| <code>\.\.\.unknown\[\]<\/code> \| No \|/);
     assert.ok(dataOutput.content.includes(locale === 'it' ? 'prima del caricamento' : 'before loading'));
     assert.ok(dataOutput.content.includes(locale === 'it' ? 'input non valido' : 'invalid input'));
+    const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
+    assert.ok(rowOutput);
+    assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const id of rowMethods) assert.ok(rowOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
+    assert.ok(rowOutput.content.includes('../guides/formatters-custom.md'));
+    assert.ok(rowOutput.content.includes('grid-controller.md#getstatereport'));
+    assert.ok(rowOutput.content.includes('controller-data.md#getdata'));
+    assert.doesNotMatch(rowOutput.content, /\{#(?:row-access|cell-access|tree-rows)\}/);
   }
   for (const locale of ['it', 'en']) {
     const localized = structuredClone(normalized);

@@ -339,7 +339,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * it does not trigger an explicit table redraw. The method returns `false`
      * when the row or operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} `true` when delegated, otherwise `false`.
      */
     normalizeRowHeight(identifier) {
@@ -366,7 +366,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * code. The method returns `false` when the row or operation is not
      * available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} `true` when delegated, otherwise `false`.
      */
     reformatRow(identifier) {
@@ -819,12 +819,15 @@ export const createRowMethods = ({ table, crud }) => ({
      *
      * The optional position controls where the row appears in the viewport.
      * The optional visibility flag controls whether scrolling also occurs when
-     * the row is already visible.
+     * the row is already visible. When omitted, the `scrollToRowPosition` and
+     * `scrollToRowIfVisible` options apply; their defaults are `top` and `true`.
      *
      * This method does not change pagination, selection, focus, row data or
      * CRUD state.
+     * The Promise rejects when the row cannot be found or is not displayed,
+     * such as when it is excluded by filtering or the current page.
      *
-     * @param {*} identifier - Backend id, AMB temporary id or supported row lookup.
+     * @param {unknown} identifier - Backend id, AMB temporary id or supported row lookup.
      * @param {'top'|'center'|'bottom'|'nearest'} [position] - Requested viewport position.
      * @param {boolean} [scrollIfVisible] - Scroll even when the row is already visible.
      * @returns {Promise<void>} Original scrolling promise.

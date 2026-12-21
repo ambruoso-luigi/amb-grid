@@ -57,7 +57,8 @@ const sidebar = (lang: 'it' | 'en') => [
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [
     { text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` },
     { text: lang === 'it' ? 'CRUD e salvataggio' : 'CRUD and Saving', link: `/${lang}/api/controller-crud-save` },
-    { text: lang === 'it' ? 'Dati e importazione' : 'Data and Import', link: `/${lang}/api/controller-data` }
+    { text: lang === 'it' ? 'Dati e importazione' : 'Data and Import', link: `/${lang}/api/controller-data` },
+    { text: lang === 'it' ? 'Righe e celle' : 'Rows and Cells', link: `/${lang}/api/controller-rows-cells` }
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.

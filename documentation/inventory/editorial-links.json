@@ -68,5 +68,10 @@
     "path": "guides/batch-data-operations",
     "anchor": "upsert",
     "labels": { "it": "Aggiornamento o inserimento", "en": "Updating or adding rows" }
+  },
+  {
+    "symbol": "controller.reformatRow",
+    "path": "guides/formatters-custom",
+    "labels": { "it": "Formatter e formattazione personalizzata", "en": "Formatters and custom formatting" }
   }
 ]

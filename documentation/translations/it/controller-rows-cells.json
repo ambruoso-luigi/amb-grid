@@ -1,0 +1,97 @@
+[
+  {
+    "id": "controller.normalizeRowHeight.description",
+    "hash": "62a4cd75608b9dbb1ec8caed5273cf79264aa03f7a31fed1ce2a9c43a23fbc3f",
+    "text": "Normalizza l’altezza runtime di una riga.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nL’operazione riallinea l’altezza runtime delle celle della riga. Non modifica direttamente dati, snapshot, payload di salvataggio o tracking CRUD AMB Grid e non richiede un ridisegno esplicito della tabella. Restituisce `false` se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.normalizeRowHeight.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.normalizeRowHeight.implementation.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` quando l’operazione viene delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.normalizeRowHeight.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.normalizeRowHeight.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` quando l’operazione viene delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.reformatRow.description",
+    "hash": "9d13d001b3458b059e9c273a9dfaa68cc37288e51465ad6d075af7688f95684b",
+    "text": "Applica nuovamente la formattazione runtime di una riga.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nAggiorna la rappresentazione runtime della riga senza modificare direttamente dati, snapshot, payload di salvataggio o tracking CRUD AMB Grid. Formatter e callback di formattazione configurati dall’applicazione possono essere eseguiti nuovamente e produrre gli effetti previsti dal codice applicativo. Restituisce `false` se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.reformatRow.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.reformatRow.implementation.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` quando l’operazione viene delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.reformatRow.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.reformatRow.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` quando l’operazione viene delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.scrollToRow.description",
+    "hash": "a7bb26d2ef83f6d98b26607696a265b9edcff4ae08492f4ef56b6111e34d9237",
+    "text": "Scorre verticalmente fino a una riga della griglia.\n\nGli identificativi backend e temporanei AMB Grid vengono risolti tramite il livello CRUD prima di delegare l’operazione. Altri valori di ricerca supportati vengono inoltrati senza modifiche.\n\nLa posizione facoltativa determina dove appare la riga nel viewport. Il flag facoltativo di visibilità stabilisce se scorrere anche quando la riga è già visibile. Se omessi, si applicano le opzioni `scrollToRowPosition` e `scrollToRowIfVisible`, i cui valori predefiniti sono `top` e `true`.\n\nIl metodo non modifica paginazione, selezione, focus, dati della riga o stato CRUD. La Promise viene rifiutata se la riga non viene trovata o non è visualizzata, per esempio perché esclusa dai filtri o dalla pagina corrente."
+  },
+  {
+    "id": "controller.scrollToRow.implementation.params.identifier",
+    "hash": "09630108d774fb3d34229377b20523db71c41d71f3d3b2583fe599ad9ac7f9c4",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.scrollToRow.implementation.params.position",
+    "hash": "bae621295c041f366ac3da2a16ea559ecb5fddf6c4724487d2bf81bf731c1c7e",
+    "text": "Posizione richiesta nel viewport."
+  },
+  {
+    "id": "controller.scrollToRow.implementation.params.scrollIfVisible",
+    "hash": "60228335454884d8913112f909bd571bf25c385b7a2f98c91a7436c4ddcdcd89",
+    "text": "Scorre anche se la riga è già visibile."
+  },
+  {
+    "id": "controller.scrollToRow.implementation.returns",
+    "hash": "a0addc781b9ca91ceab31542909ea529baddb852e465baa6b93893eaf66aeb96",
+    "text": "Promise originale dello scorrimento."
+  },
+  {
+    "id": "controller.scrollToRow.params.identifier",
+    "hash": "09630108d774fb3d34229377b20523db71c41d71f3d3b2583fe599ad9ac7f9c4",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.scrollToRow.params.position",
+    "hash": "bae621295c041f366ac3da2a16ea559ecb5fddf6c4724487d2bf81bf731c1c7e",
+    "text": "Posizione richiesta nel viewport."
+  },
+  {
+    "id": "controller.scrollToRow.params.scrollIfVisible",
+    "hash": "60228335454884d8913112f909bd571bf25c385b7a2f98c91a7436c4ddcdcd89",
+    "text": "Scorre anche se la riga è già visibile."
+  },
+  {
+    "id": "controller.scrollToRow.returns",
+    "hash": "a0addc781b9ca91ceab31542909ea529baddb852e465baa6b93893eaf66aeb96",
+    "text": "Promise originale dello scorrimento."
+  }
+]
