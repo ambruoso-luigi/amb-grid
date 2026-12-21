@@ -50,7 +50,7 @@ export function createPublication(manifest, index) {
         const selected = symbol.selected !== false;
         if (symbol.published && !selected) throw new Error(`Published symbol is not selected: ${symbol.id}`);
         if (symbol.published && !publishable.has(entry.classification)) throw new Error(`Invalid publication classification: ${symbol.id}`);
-        if (symbol.published && entry.classification !== 'PUBLIC' && (typeof symbol.notice !== 'string' || !symbol.notice.trim())) throw new Error(`Missing publication notice: ${symbol.id}`);
+        if (symbol.published && entry.classification !== 'PUBLIC' && (!symbol.notice || typeof symbol.notice.it !== 'string' || !symbol.notice.it.trim() || typeof symbol.notice.en !== 'string' || !symbol.notice.en.trim())) throw new Error(`Missing publication notice: ${symbol.id}`);
         const anchor = symbol.anchor ?? defaultAnchor(entry);
         if (!validAnchor.test(anchor) || anchors.has(anchor)) throw new Error(`Invalid or duplicate anchor: ${page.id}#${anchor}`);
         anchors.add(anchor);

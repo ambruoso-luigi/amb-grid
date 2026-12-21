@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readTags, matchTags, sourceComment } from './source.mjs';
@@ -9,16 +9,21 @@ import { description, formatType, renderPage } from './render.mjs';
 import { checkPages } from './check.mjs';
 import { descriptions, fingerprint, translate, loadCatalogs } from './translate.mjs';
 import { checkInventory } from './controller-inventory.mjs';
-import { indexInventories, loadInventories } from './inventory-system.mjs';
+import { indexInventories, loadInventories, root as repositoryRoot } from './inventory-system.mjs';
 import { createPublication, loadPublicationManifest } from './publication.mjs';
 import { controllerDocumentInputs, createDocumentModel } from './document-model.mjs';
 import { generateOutputs } from './generation.mjs';
+import { createEditorialLinks } from './editorial-links.mjs';
+
+function realEditorialLinks(state, index) {
+  return createEditorialLinks(JSON.parse(readFileSync(join(repositoryRoot, 'documentation/inventory/editorial-links.json'), 'utf8')), state, index, join(repositoryRoot, 'documentation'));
+}
 
 function controllerDocument(model) {
   const index = indexInventories(loadInventories());
   const state = createPublication(loadPublicationManifest(), index);
   const { contracts, editorial } = controllerDocumentInputs(model, index);
-  return createDocumentModel(state, index, contracts, editorial);
+  return createDocumentModel(state, index, contracts, editorial, realEditorialLinks(state, index));
 }
 function translateController(model, catalog, options) {
   return translate(controllerDocument(model), catalog, options);
@@ -282,9 +287,10 @@ test('multipage publication resolves qualified symbols and rejects invalid assig
   assert.throws(() => build(changed(m => { m.pages[1].references = ['type.Extra']; })), /unresolved page reference/i);
   assert.throws(() => build(changed(m => { m.pages[1].sections[0].symbols[0].id = 'column.secret'; })), /classification/i);
   assert.throws(() => build(changed(m => { m.pages[1].sections[0].symbols[0].id = 'column.advanced'; })), /notice/i);
-  const advanced = changed(m => { m.pages[1].sections[0].symbols[0] = { id: 'column.advanced', published: true, notice: 'Advanced usage.' }; });
+  const advanced = changed(m => { m.pages[1].sections[0].symbols[0] = { id: 'column.advanced', published: true, notice: { en: 'Advanced usage.', it: 'Uso avanzato.' } }; });
   assert.equal(build(advanced).resolve('column.advanced').anchor, 'advanced');
-  assert.equal(build(advanced).resolve('column.advanced').notice, 'Advanced usage.');
+  assert.deepEqual(build(advanced).resolve('column.advanced').notice, { en: 'Advanced usage.', it: 'Uso avanzato.' });
+  assert.throws(() => build(changed(m => { m.pages[1].sections[0].symbols[0] = { id: 'column.advanced', published: true, notice: { en: 'Advanced usage.' } }; })), /notice/i);
 });
 
 test('document model preserves publication destinations and qualified contracts across pages', async () => {
@@ -302,7 +308,7 @@ test('document model preserves publication destinations and qualified contracts 
   const index = new Map(entries.map(entry => [entry.id, entry]));
   const manifest = { pages: [
     { id: 'first', path: 'api/first', sections: [{ id: 'calls', symbols: [{ id: 'one.read', published: true }, { id: 'one.create', published: true }] }] },
-    { id: 'second', path: 'api/second', sections: [{ id: 'options', symbols: [{ id: 'two.read', published: true, notice: 'Advanced.' }, { id: 'two.hidden', published: false }] }, { id: 'types', symbols: [{ id: 'two.Extra', published: true }, { id: 'two.Notify', published: true }] }], references: ['one.read'] }
+    { id: 'second', path: 'api/second', sections: [{ id: 'options', symbols: [{ id: 'two.read', published: true, notice: { en: 'Advanced.', it: 'Avanzato.' } }, { id: 'two.hidden', published: false }] }, { id: 'types', symbols: [{ id: 'two.Extra', published: true }, { id: 'two.Notify', published: true }] }], references: ['one.read'] }
   ] };
   const state = createPublication(manifest, index);
   const first = { name: 'read', source: 'src/one.js', line: 1, params: [{ name: 'value', originalType: 'string' }], returns: [], properties: [], examples: [] };
@@ -318,7 +324,7 @@ test('document model preserves publication destinations and qualified contracts 
   assert.deepEqual(model.pages.map(page => page.path), ['api/first', 'api/second']);
   assert.equal(model.pages[0].sections[0].symbols[0].contract, first);
   assert.equal(model.pages[1].sections[0].symbols[0].contract, second);
-  assert.equal(model.pages[1].sections[0].symbols[0].notice, 'Advanced.');
+  assert.deepEqual(model.pages[1].sections[0].symbols[0].notice, { en: 'Advanced.', it: 'Avanzato.' });
   assert.equal(model.pages[1].sections[0].symbols[0].anchor, 'read');
   assert.deepEqual(model.pages[1].references, ['one.read']);
   assert.deepEqual(model.pages[1].sections[0].symbols.map(symbol => symbol.id), ['two.read']);
@@ -333,7 +339,9 @@ test('document model preserves publication destinations and qualified contracts 
   assert.throws(() => createDocumentModel({ ...state, resolve: () => undefined }, index, records), /canonical destination/);
   const snapshot = structuredClone(model);
   for (const locale of ['it', 'en']) {
-    const [one, two] = model.pages.map(page => renderPage(page, locale));
+    const { createReferenceContext } = await import('./references.mjs');
+    const context = createReferenceContext(model, locale);
+    const [one, two] = model.pages.map(page => renderPage(page, locale, context));
     assert.equal(one, renderPage(model.pages[0], locale));
     assert.match(one, /read\(value: string\)/);
     assert.match(one, /create\(value: string\)/);
@@ -341,7 +349,8 @@ test('document model preserves publication destinations and qualified contracts 
     assert.match(two, /### read \{#read\}/);
     assert.match(two, /### Extra \{#type-extra\}/);
     assert.match(two, /type Notify = \(value: string\) => void;/);
-    assert.match(two, /Advanced\./);
+    assert.ok(two.includes(locale === 'it' ? 'Avanzato.' : 'Advanced.'));
+    assert.match(two, /\[<code>one\.read<\/code>\]\(first\.md#read\)/);
     assert.doesNotMatch(two, /hidden/);
   }
   assert.deepEqual(model, snapshot);
@@ -423,6 +432,55 @@ test('resolves and validates localized cross-page type references without guessi
   assert.deepEqual(generateOutputs(models, () => {}), outputs);
 });
 
+test('validates editorial associations and renders localized notices and secondary references', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'amb-editorial-'));
+  try {
+    for (const locale of ['it', 'en']) {
+      mkdirSync(join(dir, locale, 'guides'), { recursive: true });
+      writeFileSync(join(dir, locale, 'guides', 'save.md'), '# Guide\n\n## Details {#details}\n');
+    }
+    const entries = [
+      { id: 'one.call', name: 'call', kind: 'method', classification: 'ADVANCED' },
+      { id: 'one.value', name: 'value', kind: 'property', classification: 'RUNTIME_REFERENCE' },
+      { id: 'one.Type', name: 'Type', kind: 'typedef', classification: 'LEGACY' },
+      { id: 'one.hidden', name: 'hidden', kind: 'method', classification: 'PUBLIC' },
+      { id: 'two.call', name: 'other', kind: 'function', classification: 'PUBLIC' }
+    ];
+    const index = new Map(entries.map(entry => [entry.id, entry]));
+    const note = { it: 'Avvertenza italiana.', en: 'English notice.' };
+    const manifest = { pages: [
+      { id: 'one', path: 'api/nested/one', sections: [{ id: 'items', symbols: entries.slice(0, 4).map(entry => ({ id: entry.id, published: entry.id !== 'one.hidden', ...(entry.classification !== 'PUBLIC' ? { notice: note } : {}) })) }] },
+      { id: 'two', path: 'api/two', sections: [{ id: 'items', symbols: [{ id: 'two.call', published: true }] }], references: ['one.call', 'one.value', 'one.Type'] }
+    ] };
+    const state = createPublication(manifest, index);
+    const link = { symbol: 'one.call', path: 'guides/save', anchor: 'details', labels: { it: 'Guida', en: 'Guide' } };
+    const links = createEditorialLinks([link], state, index, dir);
+    assert.throws(() => createEditorialLinks([link, link], state, index, dir), /Duplicate editorial/);
+    assert.throws(() => createEditorialLinks([{ ...link, symbol: 'missing' }], state, index, dir), /Unknown editorial/);
+    assert.throws(() => createEditorialLinks([{ ...link, symbol: 'one.hidden' }], state, index, dir), /Unpublished editorial/);
+    assert.throws(() => createEditorialLinks([{ ...link, labels: { en: 'Guide' } }], state, index, dir), /Missing editorial label/);
+    assert.throws(() => createEditorialLinks([{ ...link, path: 'guides/missing' }], state, index, dir), /Missing editorial destination/);
+    assert.throws(() => createEditorialLinks([{ ...link, path: 'it/guides/save' }], state, index, dir), /Invalid editorial path/);
+    assert.throws(() => createEditorialLinks([{ ...link, anchor: 'missing' }], state, index, dir), /Missing editorial anchor/);
+    const base = { source: 'src/fixture.js', line: 1, params: [], returns: [], properties: [], examples: [] };
+    const records = entries.filter(entry => entry.id !== 'one.hidden').map(entry => ({ id: entry.id, kind: entry.kind, contract: { ...base, name: entry.name, ...(entry.kind === 'property' ? { originalType: 'string' } : {}), ...(entry.kind === 'typedef' ? { type: 'string' } : {}) } }));
+    const editorial = Object.fromEntries(['one', 'two'].map(id => [id, { title: id, titleIt: id, sections: { items: { title: 'Items', titleIt: 'Elementi' } } }]));
+    const model = createDocumentModel(state, index, records, editorial, links), snapshot = structuredClone(model);
+    const outputs = generateOutputs({ it: structuredClone(model), en: model }, () => {});
+    for (const locale of ['it', 'en']) {
+      const one = outputs.find(output => output.path === `${locale}/api/nested/one.md`).content;
+      const two = outputs.find(output => output.path === `${locale}/api/two.md`).content;
+      assert.equal((one.match(new RegExp(locale === 'it' ? 'Avvertenza italiana\\.' : 'English notice\\.', 'g')) || []).length, 3);
+      assert.ok(one.includes(locale === 'it' ? '[Guida](../../guides/save.md#details)' : '[Guide](../../guides/save.md#details)'));
+      for (const id of ['one.call', 'one.value', 'one.Type']) assert.ok(two.includes(`<code>${id}</code>`));
+      assert.doesNotMatch(two, /^### call /m);
+      assert.ok(!two.includes(locale === 'it' ? 'Approfondimenti' : 'Further reading'));
+    }
+    assert.deepEqual(model, snapshot);
+    assert.deepEqual(generateOutputs({ it: structuredClone(model), en: model }, () => {}), outputs);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('validates all real public inventories using one shared extraction', async t => {
   const { createInventorySystem } = await import('./inventory-system.mjs');
   const { extract } = await import('./extract.mjs');
@@ -461,9 +519,13 @@ test('validates all real public inventories using one shared extraction', async 
     const localized = structuredClone(normalized);
     if (locale === 'it') translateController(localized, loadCatalogs(join(root, 'documentation/translations/it')));
     const inputs = controllerDocumentInputs(localized, index);
-    const localizedPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial).pages.find(item => item.id === 'grid-controller');
+    const localizedPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial, realEditorialLinks(system.publication, index)).pages.find(item => item.id === 'grid-controller');
     const expected = readFileSync(join(root, `documentation/${locale}/api/grid-controller.md`), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(renderPage(localizedPage, locale), expected);
+    const plainPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial).pages.find(item => item.id === 'grid-controller');
+    const extra = locale === 'it' ? '#### Approfondimenti\n\n- [Salvataggio parziale e riconciliazione con il backend](../guides/backend-partial-save.md)\n\n' : '#### Further reading\n\n- [Partial save and backend reconciliation](../guides/backend-partial-save.md)\n\n';
+    assert.ok(expected.includes(extra));
+    assert.equal(renderPage(plainPage, locale), expected.replace(extra, ''));
   }
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
   assert.equal(system.get('controller.onCrud').publication.published, true);

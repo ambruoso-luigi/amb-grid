@@ -315,6 +315,10 @@ async function saveChanges(grid) {
 }
 ```
 
+#### Approfondimenti
+
+- [Salvataggio parziale e riconciliazione con il backend](../guides/backend-partial-save.md)
+
 <div class="amb-api-sources">
 
 [Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2825) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L234)

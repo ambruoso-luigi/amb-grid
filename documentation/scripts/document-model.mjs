@@ -33,7 +33,7 @@ export function controllerDocumentInputs(model, index) {
 }
 
 // Publication owns ordering and destinations; references remain IDs, not copies.
-export function createDocumentModel(publication, index, records, editorial = {}) {
+export function createDocumentModel(publication, index, records, editorial = {}, editorialLinks = new Map()) {
   const contracts = new Map(), seen = new Set();
   for (const record of records) {
     if (!record || typeof record.id !== 'string' || contracts.has(record.id)) throw new Error(`Duplicate or invalid contract identifier: ${record?.id}`);
@@ -54,7 +54,7 @@ export function createDocumentModel(publication, index, records, editorial = {})
         if (record.kind !== entry.kind || !record.contract || record.contract.name !== entry.name) throw new Error(`Incompatible contract association: ${symbol.id}`);
         const destination = publication.resolve(symbol.id);
         if (!destination || destination.pageId !== page.id || destination.path !== page.path || destination.anchor !== symbol.anchor || !destination.anchor) throw new Error(`Missing or inconsistent canonical destination: ${symbol.id}`);
-        return { id: symbol.id, name: entry.name, kind: entry.kind, classification: entry.classification, anchor: destination.anchor, contract: record.contract, warnings: record.warnings || [], ...(destination.notice ? { notice: destination.notice } : {}) };
+        return { id: symbol.id, name: entry.name, kind: entry.kind, classification: entry.classification, anchor: destination.anchor, contract: record.contract, warnings: record.warnings || [], ...(destination.notice ? { notice: destination.notice } : {}), ...(editorialLinks.has(symbol.id) ? { editorialLinks: editorialLinks.get(symbol.id) } : {}) };
       })
     }))
   }));

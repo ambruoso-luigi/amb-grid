@@ -28,6 +28,14 @@ export function createReferenceContext(model, locale, { standalone = false } = {
   return {
     diagnostics,
     links,
+    resolveSymbol(page, id) {
+      if (!pages.has(page.id) || pages.get(page.id).path !== page.path) throw new Error(`Unknown reference origin: ${page.id}`);
+      const destination = symbols.get(id);
+      if (!destination) throw new Error(`Unresolved secondary reference: ${page.id} -> ${id}`);
+      const href = destination.pageId === page.id ? `#${destination.anchor}` : `${posix.relative(posix.dirname(page.path), destination.path)}.md#${destination.anchor}`;
+      links.push({ locale, source: page.path, target: destination.path, anchor: destination.anchor, href });
+      return { id: destination.id, href };
+    },
     resolve(page, name, id) {
       if (!pages.has(page.id) || pages.get(page.id).path !== page.path) throw new Error(`Unknown reference origin: ${page.id}`);
       let destination;

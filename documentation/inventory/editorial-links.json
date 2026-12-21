@@ -1,0 +1,10 @@
+[
+  {
+    "symbol": "controller.applyBackendIds",
+    "path": "guides/backend-partial-save",
+    "labels": {
+      "it": "Salvataggio parziale e riconciliazione con il backend",
+      "en": "Partial save and backend reconciliation"
+    }
+  }
+]

@@ -1,6 +1,6 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extract } from './extract.mjs';
 import { normalize } from './normalize.mjs';
 import { generateOutputs } from './generation.mjs';
@@ -8,14 +8,16 @@ import { descriptions, fingerprint, translate, loadCatalogs } from './translate.
 import { createPublication, loadPublicationManifest } from './publication.mjs';
 import { loadInventories, indexInventories } from './inventory-system.mjs';
 import { controllerDocumentInputs, createDocumentModel } from './document-model.mjs';
+import { createEditorialLinks } from './editorial-links.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const model = normalize(root, extract(root));
 const index = indexInventories(loadInventories());
 const publication = createPublication(loadPublicationManifest(), index);
+const links = createEditorialLinks(JSON.parse(readFileSync(resolve(root, 'documentation/inventory/editorial-links.json'), 'utf8')), publication, index, resolve(root, 'documentation'));
 const makeDocument = normalized => {
   const { contracts, editorial } = controllerDocumentInputs(normalized, index);
-  return createDocumentModel(publication, index, contracts, editorial);
+  return createDocumentModel(publication, index, contracts, editorial, links);
 };
 const english = makeDocument(model);
 if (process.env.DOCS_TRANSLATION_INVENTORY === '1') {

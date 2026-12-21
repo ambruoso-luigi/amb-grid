@@ -1,4 +1,5 @@
 import { createReferenceContext } from './references.mjs';
+import { posix } from 'node:path';
 
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('|', '&#124;');
 const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
@@ -80,7 +81,8 @@ function table(items, locale, types) {
   });
   return [`| ${headers.join(' | ')} |`, `| ${headers.map(() => '---').join(' | ')} |`, ...rows].join('\n');
 }
-function block(item, locale, types, warnings, anchor, prefix, notice) {
+const furtherReading = (links, locale) => links.length ? [`#### ${locale === 'it' ? 'Approfondimenti' : 'Further reading'}`, '', ...links.map(link => `- [${link.label}](${link.href})`), ''] : [];
+function block(item, locale, types, warnings, anchor, prefix, notice, links) {
   const out = [`### ${item.name} {#${anchor}}`, '', locale === 'it' ? 'Firma documentale (non eseguibile):' : 'Documentation signature (not executable):', '', fence(signature(item.name, item.params, item.returns, prefix)), ''];
   if (item.description) out.push(description(item.description), '');
   if (notice) out.push(`> ${description(notice)}`, '');
@@ -98,10 +100,10 @@ function block(item, locale, types, warnings, anchor, prefix, notice) {
   const implementationReturn = item.implementation?.returns[0]?.originalType;
   if (implementationReturn && implementationReturn !== item.returns[0]?.originalType) out.push(`${locale === 'it' ? 'Tipo JSDoc dell’implementazione' : 'Implementation JSDoc return type'}: ${code(implementationReturn)}`, '');
   if (item.examples.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(e => [fence(e, 'js'), '']));
-  out.push(...sourceLinks(item, locale, item.publicContract));
+  out.push(...furtherReading(links, locale), ...sourceLinks(item, locale, item.publicContract));
   return out.join('\n');
 }
-function renderType(item, locale, types, anchor, notice, warnings = [], includeExamples = true) {
+function renderType(item, locale, types, anchor, notice, warnings = [], includeExamples = true, links = []) {
   const out = [`### ${item.name} {#${anchor}}`, ''];
   if (item.description) out.push(description(item.description), '');
   if (notice) out.push(`> ${description(notice)}`, '');
@@ -117,12 +119,12 @@ function renderType(item, locale, types, anchor, notice, warnings = [], includeE
   } else if (item.type && item.type !== 'object') out.push(fence(`type ${item.name} = ${item.type};`), '');
   if (item.properties.length) out.push(table(item.properties, locale, types), '');
   if (includeExamples && item.examples?.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(example => [fence(example, 'js'), '']));
-  out.push(...sourceLinks(item, locale));
+  out.push(...furtherReading(links, locale), ...sourceLinks(item, locale));
   return out.join('\n');
 }
 const localized = (editorial, key, locale) => locale === 'it' ? editorial[`${key}It`] : editorial[key];
 
-function renderProperty(item, locale, types, anchor, notice, warnings = []) {
+function renderProperty(item, locale, types, anchor, notice, warnings = [], links = []) {
   if (!item.originalType && !item.type) throw new Error(`Missing property type: ${item.name}`);
   const out = [`### ${item.name} {#${anchor}}`, ''];
   if (item.description) out.push(description(item.description), '');
@@ -134,7 +136,7 @@ function renderProperty(item, locale, types, anchor, notice, warnings = []) {
   out.push(table([{ ...item, originalType: item.originalType || item.type }], locale, types), '');
   if (item.properties?.length) out.push(table(item.properties, locale, types), '');
   if (item.examples?.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(example => [fence(example, 'js'), '']));
-  out.push(...sourceLinks(item, locale));
+  out.push(...furtherReading(links, locale), ...sourceLinks(item, locale));
   return out.join('\n');
 }
 
@@ -161,16 +163,19 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       const item = symbol.contract;
       if (!item || item.name !== symbol.name || !symbol.anchor || !item.source || !item.line) throw new Error(`Incomplete contract: ${symbol.id}`);
       if (!['PUBLIC', 'ADVANCED', 'RUNTIME_REFERENCE', 'LEGACY'].includes(symbol.classification)) throw new Error(`Invalid publication classification: ${symbol.id}`);
-      if (symbol.classification !== 'PUBLIC' && !symbol.notice?.trim()) throw new Error(`Missing publication notice: ${symbol.id}`);
+      if (symbol.classification !== 'PUBLIC' && !['it', 'en'].every(language => typeof symbol.notice?.[language] === 'string' && symbol.notice[language].trim())) throw new Error(`Missing publication notice: ${symbol.id}`);
+      const notice = symbol.notice?.[locale];
+      const links = (symbol.editorialLinks || []).map(link => ({ label: link.labels[locale], href: `${posix.relative(posix.dirname(page.path), link.path)}.md${link.anchor ? `#${link.anchor}` : ''}` }));
       if (['method', 'function', 'factory'].includes(symbol.kind)) {
         if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.examples)) throw new Error(`Incomplete callable: ${symbol.id}`);
-        out.push(block(item, locale, types, symbol.warnings || [], symbol.anchor, editorial.signaturePrefix || '', symbol.notice));
+        out.push(block(item, locale, types, symbol.warnings || [], symbol.anchor, editorial.signaturePrefix || '', notice, links));
       } else if (['typedef', 'named-callback', 'callback'].includes(symbol.kind)) {
         if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.properties) || ((item.params.length || ['named-callback', 'callback'].includes(symbol.kind)) && !item.returns[0]?.originalType) || (!item.type && !item.properties.length && !item.returns.length)) throw new Error(`Incomplete type: ${symbol.id}`);
-        out.push(renderType(item, locale, types, symbol.anchor, symbol.notice, symbol.warnings, editorial.typeExamples !== false));
-      } else if (['property', 'option'].includes(symbol.kind)) out.push(renderProperty(item, locale, types, symbol.anchor, symbol.notice, symbol.warnings));
+        out.push(renderType(item, locale, types, symbol.anchor, notice, symbol.warnings, editorial.typeExamples !== false, links));
+      } else if (['property', 'option'].includes(symbol.kind)) out.push(renderProperty(item, locale, types, symbol.anchor, notice, symbol.warnings, links));
       else throw new Error(`Unsupported contract: ${symbol.id}`);
     }
   }
+  if (page.references?.length) out.push(`## ${locale === 'it' ? 'Riferimenti correlati' : 'Related references'}`, '', ...page.references.map(id => { const reference = context.resolveSymbol(page, id); return `- [${code(reference.id)}](${reference.href})`; }), '');
   return out.join('\n') + '\n';
 }
