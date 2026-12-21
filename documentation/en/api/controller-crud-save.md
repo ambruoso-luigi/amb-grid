@@ -30,20 +30,11 @@ dependencies return <code>false</code>. Direct
 <code>grid.table.updateOrAddRow(...)</code> remains advanced engine access and can
 bypass the AMB CRUD lifecycle.
 
-> Contract note: Parameter identifier: public type unknown; implementation JSDoc type *.
-
 #### Parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | <code>identifier</code> | <code>unknown</code> | Yes | Backend id or AMB temporary row id. |
-| <code>rowData</code> | <code>object</code> | Yes | Complete or partial application row data. |
-
-#### Implementation JSDoc parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| <code>identifier</code> | <code>*</code> | Yes | Backend id or AMB temporary row id. |
 | <code>rowData</code> | <code>object</code> | Yes | Complete or partial application row data. |
 
 #### Returns
@@ -65,7 +56,7 @@ bypass the AMB CRUD lifecycle.
 Documentation signature (not executable):
 
 ```text
-grid.markRowsSaved(ids: Array.<*>): boolean
+grid.markRowsSaved(identifiers: Array.<*>): boolean
 ```
 
 Confirms an explicit list of rows after a positive backend response.
@@ -75,17 +66,7 @@ identifier is handled successfully. The operation is not atomic and
 provides no group rollback: earlier rows may already be consolidated
 when a later row fails. This method sends no backend request.
 
-> Contract note: Implementation parameter identifiers is absent from public contract CrudHelper['markRowsSaved'].
-
-> Contract note: Public parameter ids is absent from implementation documentation.
-
 #### Parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| <code>ids</code> | <code>Array.&lt;*&gt;</code> | Yes | Row identifiers to mark as saved. |
-
-#### Implementation JSDoc parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -118,10 +99,12 @@ grid.markValidChangesSaved(): {
 
 Confirms the valid changes in the current CRUD report.
 
-Call this only after the application receives a positive response from
-its own save request. <code>CrudHelper</code> decides which valid changes can be
-consolidated; new rows without backend ids are skipped. The returned
-object lists saved and skipped rows. This method sends no backend request.
+Local validity does not imply backend acceptance. Call this only when
+all changes that would be consolidated have been accepted by the backend.
+For partial saves, confirm accepted rows selectively instead. The
+application must handle concurrent changes made during the save.
+New rows without backend ids are skipped. The returned object lists
+saved and skipped rows. This method sends no backend request.
 
 #### Returns
 
@@ -133,7 +116,7 @@ object lists saved and skipped rows. This method sends no backend request.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3549) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L282)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3549) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L284)
 
 </div>
 
@@ -144,4 +127,3 @@ object lists saved and skipped rows. This method sends no backend request.
 - [<code>controller.applyBackendIds</code>](grid-controller.md#applybackendids)
 - [<code>controller.markRowSaved</code>](grid-controller.md#markrowsaved)
 - [<code>controller.validateChanges</code>](grid-controller.md#validatechanges)
-

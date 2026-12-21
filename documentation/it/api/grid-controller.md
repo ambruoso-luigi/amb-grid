@@ -485,7 +485,7 @@ unsubscribe();
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L261) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L510)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L261) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L512)
 
 </div>
 
@@ -758,4 +758,3 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L482)
 
 </div>
-

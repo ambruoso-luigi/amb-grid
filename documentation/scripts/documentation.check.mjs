@@ -682,11 +682,19 @@ test('validates all real public inventories using one shared extraction', async 
   const { controllerDocumentInputs, createDocumentModel } = await import('./document-model.mjs');
   const { renderPage } = await import('./render.mjs');
   const normalized = normalize(root, docs), index = indexInventories(loadInventories());
+  assert.deepEqual(normalized.warnings.filter(warning => ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].includes(warning.method)), []);
+  const updatedRow = normalized.categories.flatMap(group => group.methods).find(method => method.name === 'updateOrAddRow');
+  assert.equal(updatedRow.params.find(param => param.name === 'identifier').originalType, 'unknown');
+  assert.equal(updatedRow.implementation.params.find(param => param.name === 'identifier').originalType, 'unknown');
+  const savedRows = normalized.categories.flatMap(group => group.methods).find(method => method.name === 'markRowsSaved');
+  assert.deepEqual(savedRows.params.map(param => param.name), ['identifiers']);
+  assert.deepEqual(savedRows.implementation.params.map(param => param.name), ['identifiers']);
   const manifest = loadPublicationManifest();
   const expectedPublicMethods = [...index.values()].filter(entry => entry.family === 'Grid Controller' && entry.kind === 'method' && entry.classification === 'PUBLIC').map(entry => entry.id).sort();
   const selectedController = [...system.publication.selectedIds].filter(id => id.startsWith('controller.')).sort();
   assert.deepEqual(selectedController, expectedPublicMethods);
   const publishedController = [...system.publication.publishedIds].filter(id => id.startsWith('controller.')).sort();
+  assert.deepEqual(normalized.warnings.filter(warning => publishedController.includes(`controller.${warning.method}`)), []);
   const existingMethods = ['destroy', 'getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow', 'applyBackendIds', 'markRowSaved', 'validateChanges', 'addCellValidator', 'onCrud'].map(name => `controller.${name}`).sort();
   const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
   assert.deepEqual(publishedController, [...existingMethods, ...newMethods].sort());
@@ -741,6 +749,7 @@ test('validates all real public inventories using one shared extraction', async 
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
   const generated = generateOutputs({ en: englishDocument, it: italianDocument }, () => {}, { publication: system.publication });
+  for (const output of generated) assert.match(output.content, /[^\n]\n$/);
   for (const locale of ['it', 'en']) {
     const output = generated.find(item => item.path === `${locale}/api/controller-crud-save.md`);
     assert.ok(output);

@@ -177,5 +177,5 @@ export function renderPage(page, locale, context = createReferenceContext({ page
     }
   }
   if (page.references?.length) out.push(`## ${locale === 'it' ? 'Riferimenti correlati' : 'Related references'} {#related-references}`, '', ...page.references.map(id => { const reference = context.resolveSymbol(page, id); return `- [${code(reference.id)}](${reference.href})`; }), '');
-  return out.join('\n') + '\n';
+  return out.join('\n').replace(/\n+$/, '') + '\n';
 }

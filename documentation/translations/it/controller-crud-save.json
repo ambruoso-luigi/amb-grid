@@ -15,9 +15,9 @@
     "text": "Valore booleano restituito direttamente da `CrudHelper`."
   },
   {
-    "id": "controller.markRowsSaved.params.ids",
-    "hash": "fee44a4e9bdaca85d12cdd1a1a56c3dcbd6233ef6e24f5794e04ece946e9b46f",
-    "text": "Identificativi delle righe da contrassegnare come salvate."
+    "id": "controller.markRowsSaved.params.identifiers",
+    "hash": "fc025f5ef870540ccd81d28bb96b00ff21045995d8d44aeaa6f95c2e016a7600",
+    "text": "Identificativi backend o identificativi temporanei AMB delle righe."
   },
   {
     "id": "controller.markRowsSaved.returns",
@@ -26,8 +26,8 @@
   },
   {
     "id": "controller.markValidChangesSaved.description",
-    "hash": "e35795c456828828560a3ad34e7b1b3c46a0ef12e61c2570f9cae32f83e4063f",
-    "text": "Conferma le modifiche valide nel report CRUD corrente.\n\nChiamare il metodo solo dopo che l’applicazione ha ricevuto una risposta positiva alla propria richiesta di salvataggio. `CrudHelper` determina quali modifiche valide possono essere consolidate; le nuove righe prive di identificativi backend vengono saltate. L’oggetto restituito elenca le righe salvate e quelle saltate. Il metodo non invia richieste al backend."
+    "hash": "f824573b7dfb86db418f34bed85fb47cde39ff687afc81dccd24d7134867ba4b",
+    "text": "Conferma le modifiche valide nel report CRUD corrente.\n\nLa validità locale non implica l’accettazione del backend. Chiamare il metodo solo quando tutte le modifiche che verrebbero consolidate sono state accettate dal backend. In caso di salvataggio parziale, confermare invece selettivamente le righe accettate. L’applicazione deve gestire le modifiche concorrenti intervenute durante il salvataggio. Le nuove righe prive di identificativi backend vengono saltate. L’oggetto restituito elenca le righe salvate e quelle saltate. Il metodo non invia richieste al backend."
   },
   {
     "id": "controller.markValidChangesSaved.implementation.returns",

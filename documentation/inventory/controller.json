@@ -1516,17 +1516,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#updateOrAddRow",
-      "documentation": "published",
-      "issues": [
-        {
-          "code": "parameterType",
-          "args": [
-            "identifier",
-            "unknown",
-            "*"
-          ]
-        }
-      ]
+      "documentation": "published"
     },
     {
       "id": "controller.updateRow",
@@ -1592,22 +1582,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#markRowsSaved",
-      "documentation": "published",
-      "issues": [
-        {
-          "code": "implementationParameter",
-          "args": [
-            "identifiers",
-            "CrudHelper['markRowsSaved']"
-          ]
-        },
-        {
-          "code": "publicParameter",
-          "args": [
-            "ids"
-          ]
-        }
-      ]
+      "documentation": "published"
     },
     {
       "id": "controller.markValidChangesSaved",

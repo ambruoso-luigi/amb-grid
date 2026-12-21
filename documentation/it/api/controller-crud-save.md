@@ -21,20 +21,11 @@ L’operazione è identificata da un id backend o da <code>_ambTempId</code>. Le
 
 L’operazione non modifica focus, scorrimento, selezione o pagina e non esegue rollback automatici. La Promise conserva il Row Component effettivo oppure <code>null</code>; i rifiuti interni si propagano senza modifiche e input o dipendenze non validi restituiscono <code>false</code>. L’accesso diretto tramite <code>grid.table.updateOrAddRow(...)</code> è avanzato e può aggirare il ciclo CRUD AMB.
 
-> Nota sul contratto: Parametro identifier: tipo pubblico unknown; tipo JSDoc dell'implementazione *.
-
 #### Parametri
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
 | <code>identifier</code> | <code>unknown</code> | Sì | Id backend o identificativo temporaneo AMB della riga. |
-| <code>rowData</code> | <code>object</code> | Sì | Dati applicativi completi o parziali della riga. |
-
-#### Parametri JSDoc dell’implementazione
-
-| Parametro | Tipo | Obbligatorio | Descrizione |
-| --- | --- | --- | --- |
-| <code>identifier</code> | <code>*</code> | Sì | Id backend o identificativo temporaneo AMB della riga. |
 | <code>rowData</code> | <code>object</code> | Sì | Dati applicativi completi o parziali della riga. |
 
 #### Valore restituito
@@ -56,24 +47,14 @@ L’operazione non modifica focus, scorrimento, selezione o pagina e non esegue 
 Firma documentale (non eseguibile):
 
 ```text
-grid.markRowsSaved(ids: Array.<*>): boolean
+grid.markRowsSaved(identifiers: Array.<*>): boolean
 ```
 
 Conferma un elenco esplicito di righe dopo una risposta positiva del backend.
 
 Gli identificativi vengono inoltrati senza modifiche. Restituisce <code>true</code> solo se ogni identificativo viene elaborato correttamente. L’operazione non è atomica e non prevede rollback di gruppo: alcune righe possono essere già consolidate quando una successiva non riesce. Il metodo non invia richieste al backend.
 
-> Nota sul contratto: Il parametro identifiers dell'implementazione è assente dal contratto pubblico CrudHelper['markRowsSaved'].
-
-> Nota sul contratto: Il parametro pubblico ids è assente dalla documentazione dell'implementazione.
-
 #### Parametri
-
-| Parametro | Tipo | Obbligatorio | Descrizione |
-| --- | --- | --- | --- |
-| <code>ids</code> | <code>Array.&lt;*&gt;</code> | Sì | Identificativi delle righe da contrassegnare come salvate. |
-
-#### Parametri JSDoc dell’implementazione
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -106,7 +87,7 @@ grid.markValidChangesSaved(): {
 
 Conferma le modifiche valide nel report CRUD corrente.
 
-Chiamare il metodo solo dopo che l’applicazione ha ricevuto una risposta positiva alla propria richiesta di salvataggio. <code>CrudHelper</code> determina quali modifiche valide possono essere consolidate; le nuove righe prive di identificativi backend vengono saltate. L’oggetto restituito elenca le righe salvate e quelle saltate. Il metodo non invia richieste al backend.
+La validità locale non implica l’accettazione del backend. Chiamare il metodo solo quando tutte le modifiche che verrebbero consolidate sono state accettate dal backend. In caso di salvataggio parziale, confermare invece selettivamente le righe accettate. L’applicazione deve gestire le modifiche concorrenti intervenute durante il salvataggio. Le nuove righe prive di identificativi backend vengono saltate. L’oggetto restituito elenca le righe salvate e quelle saltate. Il metodo non invia richieste al backend.
 
 #### Valore restituito
 
@@ -118,7 +99,7 @@ Chiamare il metodo solo dopo che l’applicazione ha ricevuto una risposta posit
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3549) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L282)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3549) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L284)
 
 </div>
 
@@ -129,4 +110,3 @@ Chiamare il metodo solo dopo che l’applicazione ha ricevuto una risposta posit
 - [<code>controller.applyBackendIds</code>](grid-controller.md#applybackendids)
 - [<code>controller.markRowSaved</code>](grid-controller.md#markrowsaved)
 - [<code>controller.validateChanges</code>](grid-controller.md#validatechanges)
-

@@ -104,7 +104,7 @@ export const createCrudMethods = ({ crud }) => ({
      * `grid.table.updateOrAddRow(...)` remains advanced engine access and can
      * bypass the AMB CRUD lifecycle.
      *
-     * @param {*} identifier - Backend id or AMB temporary row id.
+     * @param {unknown} identifier - Backend id or AMB temporary row id.
      * @param {object} rowData - Complete or partial application row data.
      * @returns {Promise<object|null>|false} Managed Row Component, `null`, or `false`.
      */
@@ -271,10 +271,12 @@ export const createCrudMethods = ({ crud }) => ({
     /**
      * Confirms the valid changes in the current CRUD report.
      *
-     * Call this only after the application receives a positive response from
-     * its own save request. `CrudHelper` decides which valid changes can be
-     * consolidated; new rows without backend ids are skipped. The returned
-     * object lists saved and skipped rows. This method sends no backend request.
+     * Local validity does not imply backend acceptance. Call this only when
+     * all changes that would be consolidated have been accepted by the backend.
+     * For partial saves, confirm accepted rows selectively instead. The
+     * application must handle concurrent changes made during the save.
+     * New rows without backend ids are skipped. The returned object lists
+     * saved and skipped rows. This method sends no backend request.
      *
      * @returns {{saved: object[], skipped: object[]}}
      *   Result returned directly by `CrudHelper`.

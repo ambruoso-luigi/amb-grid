@@ -3523,14 +3523,14 @@ export class CrudHelper {
     /**
      * Mark multiple pending rows as saved after a successful backend confirmation.
      *
-     * @param {Array.<*>} ids - Row identifiers to mark as saved.
+     * @param {Array.<*>} identifiers - Row identifiers to mark as saved.
      * @returns {boolean} True only when every row was marked successfully.
      */
-    markRowsSaved(ids) {
+    markRowsSaved(identifiers) {
         const reconciliationContext = this._createSaveValidationReconciliationContext();
         let allSaved = true;
 
-        for (const id of ids) {
+        for (const id of identifiers) {
             if (!this._markRowSaved(id, reconciliationContext)) {
                 allSaved = false;
                 break;
