@@ -7,18 +7,24 @@ import { readTags, matchTags, sourceComment } from './source.mjs';
 import { resolveContract, normalize, mergeParameterLists, assertUniqueParameterPaths } from './normalize.mjs';
 import { description, formatType, renderPage } from './render.mjs';
 import { checkPages } from './check.mjs';
-import { descriptions, fingerprint, translate } from './translate.mjs';
+import { descriptions, fingerprint, translate, loadCatalogs } from './translate.mjs';
 import { checkInventory } from './controller-inventory.mjs';
 import { indexInventories, loadInventories } from './inventory-system.mjs';
 import { createPublication, loadPublicationManifest } from './publication.mjs';
 import { controllerDocumentInputs, createDocumentModel } from './document-model.mjs';
 import { generateOutputs } from './generation.mjs';
 
-function renderController(model, locale) {
+function controllerDocument(model) {
   const index = indexInventories(loadInventories());
   const state = createPublication(loadPublicationManifest(), index);
   const { contracts, editorial } = controllerDocumentInputs(model, index);
-  const page = createDocumentModel(state, index, contracts, editorial).pages.find(item => item.id === 'grid-controller');
+  return createDocumentModel(state, index, contracts, editorial);
+}
+function translateController(model, catalog, options) {
+  return translate(controllerDocument(model), catalog, options);
+}
+function renderController(model, locale) {
+  const page = controllerDocument(model).pages.find(item => item.id === 'grid-controller');
   page.translationPending = model.translationPending;
   return renderPage(page, locale);
 }
@@ -83,7 +89,7 @@ test('applyBackendIds has five distinct normalized parameters in both generated 
   for (const fragment of ['validateChanges()', 'payload.canSave', 'payload.changes', 'verifySaveResponse', 'acceptedInsertedTempIds', 'mapped.applied', 'mapped.notFound', 'mapped.invalid', 'mapped.duplicates', 'acceptedExistingIds', 'markRowSaved', 'response.rejected', 'lockChanges()', 'unlockChanges()']) assert.ok(example.includes(fragment), fragment);
   assert.doesNotMatch(example, /markValidChangesSaved/);
   const italian = structuredClone(model);
-  translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+  translateController(italian, loadCatalogs(join(root, 'documentation/translations/it')));
   for (const [locale, data] of [['en', model], ['it', italian]]) {
     const section = renderController(data, locale).split('### applyBackendIds {#applybackendids}')[1].split('\n### ')[0];
     const rows = [...section.matchAll(/^\| <code>([^<]+)<\/code> \|/gm)].map(match => match[1]);
@@ -123,12 +129,12 @@ test('preserves nested types, paragraphs and localized anchor parity', () => {
 });
 
 test('requires current, unique translations and preserves technical identifiers', () => {
-  const model = () => ({ categories: [{ methods: [{ name: 'read', description: 'Read `grid.read()` and table.element.', params: [], returns: [] }] }], types: [] });
+  const model = () => ({ pages: [{ sections: [{ symbols: [{ id: 'controller.read', contract: { name: 'read', description: 'Read `grid.read()` and table.element.', params: [], returns: [] } }] }] }] });
   const source = model();
   const entry = [...descriptions(source)][0];
   const good = { id: entry[0], hash: fingerprint(entry[1].text), text: 'Legge `grid.read()` e table.element.' };
   assert.deepEqual(translate(source, [good]), { total: 1, pending: 0 });
-  assert.match(description(source.categories[0].methods[0].description), /Legge <code>grid\.read\(\)<\/code> e table\.element\./);
+  assert.match(description(source.pages[0].sections[0].symbols[0].contract.description), /Legge <code>grid\.read\(\)<\/code> e table\.element\./);
   assert.throws(() => translate(model(), []), /missing or stale/);
   assert.throws(() => translate(model(), [{ ...good, hash: fingerprint('changed') }]), /missing or stale/);
   assert.throws(() => translate(model(), [good, good]), /Duplicate/);
@@ -136,6 +142,32 @@ test('requires current, unique translations and preserves technical identifiers'
   assert.throws(() => translate(model(), [{ ...good, text: 'Legge `grid.write()` e table.element.' }]), /identifiers/);
   assert.throws(() => translate(model(), [{ ...good, text: 'Legge `grid.read()`.' }]), /identifiers/);
   assert.equal(translate(model(), [], { pending: true }).pending, 1);
+});
+
+test('translates qualified multipage contracts independently of page placement and catalog files', () => {
+  const first = { name: 'read', description: 'Read value.', params: [{ name: 'options.value', description: 'Nested value.', originalType: 'string' }], properties: [], returns: [{ description: 'Result.', originalType: 'boolean' }], examples: ['read()'], source: 'src/one.js', line: 1, implementation: { params: [{ name: 'options.value', description: 'Implementation value.' }], returns: [] } };
+  const second = { name: 'read', description: 'Read property.', params: [], properties: [{ name: 'nested.value', description: 'Nested property.' }], returns: [], examples: ['read'], source: 'src/two.js', line: 2 };
+  const model = { pages: [{ id: 'one', sections: [{ symbols: [{ id: 'controller.read', contract: first }] }] }, { id: 'two', sections: [{ symbols: [{ id: 'namespace.read', contract: second }] }], references: ['controller.read'] }] };
+  const original = structuredClone(model), keys = [...descriptions(model).keys()];
+  for (const id of ['controller.read.description', 'controller.read.params.options.value', 'controller.read.returns', 'controller.read.implementation.params.options.value', 'namespace.read.description', 'namespace.read.properties.nested.value']) assert.ok(keys.includes(id), id);
+  const moved = structuredClone(model);
+  moved.pages[1].sections[0].symbols.push(moved.pages[0].sections[0].symbols.pop());
+  assert.deepEqual([...descriptions(moved).keys()], keys);
+  const entries = [...descriptions(model)].map(([id, value]) => ({ id, hash: fingerprint(value.text), text: id === 'controller.read.description' ? 'Legge il valore.' : id === 'namespace.read.description' ? 'Legge la proprietà.' : 'Descrizione.' }));
+  const dir = mkdtempSync(join(tmpdir(), 'amb-catalog-'));
+  try {
+    writeFileSync(join(dir, 'a.json'), JSON.stringify(entries.slice(0, 3)));
+    writeFileSync(join(dir, 'b.json'), JSON.stringify(entries.slice(3)));
+    const catalog = loadCatalogs(dir), italian = structuredClone(model);
+    assert.deepEqual(translate(italian, catalog), { total: entries.length, pending: 0 });
+    assert.equal(italian.pages[0].sections[0].symbols[0].contract.description, 'Legge il valore.');
+    assert.equal(italian.pages[1].sections[0].symbols[0].contract.description, 'Legge la proprietà.');
+    assert.deepEqual(model, original);
+    assert.deepEqual(italian.pages[0].sections[0].symbols[0].contract.examples, ['read()']);
+    assert.equal(italian.pages[0].sections[0].symbols[0].contract.params[0].originalType, 'string');
+    writeFileSync(join(dir, 'duplicate.json'), JSON.stringify([entries[0]]));
+    assert.throws(() => translate(structuredClone(model), loadCatalogs(dir)), /Duplicate translation identifier/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('controller inventory detects missing, duplicate and invalid classifications', () => {
@@ -404,6 +436,16 @@ test('validates all real public inventories using one shared extraction', async 
   const normalized = normalize(root, docs), index = indexInventories(loadInventories());
   const { contracts, editorial } = controllerDocumentInputs(normalized, index);
   const document = createDocumentModel(system.publication, index, contracts, editorial);
+  const translationEntries = descriptions(document), catalogEntries = loadCatalogs(join(root, 'documentation/translations/it'));
+  assert.equal(new Set(catalogEntries.map(entry => entry.id)).size, catalogEntries.length);
+  assert.equal(catalogEntries.length, translationEntries.size);
+  for (const entry of catalogEntries) {
+    assert.ok(translationEntries.has(entry.id), `Orphan migrated key: ${entry.id}`);
+    assert.equal(entry.hash, fingerprint(translationEntries.get(entry.id).text), entry.id);
+    assert.ok(!entry.id.startsWith('method.'), `Legacy method key: ${entry.id}`);
+  }
+  assert.equal(catalogEntries.find(entry => entry.id === 'controller.destroy.description').hash, '5307a61ece90a46a14066179567becd76b71590f03d89eb35f3fd056ab9bb2ac');
+  assert.equal(catalogEntries.find(entry => entry.id === 'type.AMBGridValidationResult.description').hash, 'b477aea94b95f166123a610725bd5d7717675c9b0b68c43afa584db0abc7bca8');
   const page = document.pages.find(item => item.id === 'grid-controller');
   const symbols = page.sections.flatMap(section => section.symbols);
   assert.equal(symbols.filter(symbol => symbol.kind === 'method').length, 13);
@@ -417,7 +459,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.deepEqual(document, createDocumentModel(system.publication, index, contracts, editorial));
   for (const locale of ['it', 'en']) {
     const localized = structuredClone(normalized);
-    if (locale === 'it') translate(localized, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+    if (locale === 'it') translateController(localized, loadCatalogs(join(root, 'documentation/translations/it')));
     const inputs = controllerDocumentInputs(localized, index);
     const localizedPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial).pages.find(item => item.id === 'grid-controller');
     const expected = readFileSync(join(root, `documentation/${locale}/api/grid-controller.md`), 'utf8').replace(/\r\n/g, '\n');
@@ -521,7 +563,7 @@ test('CRUD parameter names and types match their public contracts in both locale
     assert.equal(method.publicContract.returns[0].originalType, contract.returns);
   }
   const italian = structuredClone(model);
-  translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+  translateController(italian, loadCatalogs(join(root, 'documentation/translations/it')));
   for (const [locale, data] of [['en', model], ['it', italian]]) {
     const page = renderController(data, locale);
     for (const [name, contract] of Object.entries(expected)) {
@@ -547,7 +589,7 @@ test('state report shares its precise return contract and renders in both locale
     assert.equal(report.properties.find(property => property.name === name).originalType, 'StateReportRow[]');
   }
   const italian = structuredClone(model);
-  translate(italian, JSON.parse(readFileSync(join(root, 'documentation/translations/it/grid-controller.json'), 'utf8')));
+  translateController(italian, loadCatalogs(join(root, 'documentation/translations/it')));
   for (const [locale, data] of [['en', model], ['it', italian]]) {
     const page = renderController(data, locale);
     assert.ok(page.includes('StateReport'));

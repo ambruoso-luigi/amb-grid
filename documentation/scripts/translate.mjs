@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const normalized = text => String(text).replace(/\r\n?/g, '\n').trim().replace(/\s+/g, ' ');
 export const fingerprint = text => createHash('sha256').update(normalized(text)).digest('hex');
@@ -18,12 +20,24 @@ export function descriptions(model) {
     for (const field of ['params', 'properties']) for (const value of item[field] || []) add(`${prefix}.${field}.${value.name}`, value);
     for (const value of item.returns || []) add(`${prefix}.returns`, value);
   }
-  for (const group of model.categories) for (const item of group.methods) {
-    fields(`method.${item.name}`, item);
-    fields(`method.${item.name}.implementation`, item.implementation || {});
+  const seen = new Set();
+  for (const page of model.pages) for (const section of page.sections) for (const symbol of section.symbols) {
+    if (seen.has(symbol.id)) throw new Error(`Duplicate translation symbol: ${symbol.id}`);
+    seen.add(symbol.id);
+    fields(symbol.id, symbol.contract);
+    fields(`${symbol.id}.implementation`, symbol.contract.implementation || {});
   }
-  for (const item of model.types) fields(`type.${item.name}`, item);
-  return entries;
+  return new Map([...entries].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+}
+
+export function loadCatalogs(directory) {
+  const result = [];
+  for (const name of readdirSync(directory).filter(name => name.endsWith('.json')).sort()) {
+    const catalog = JSON.parse(readFileSync(join(directory, name), 'utf8'));
+    if (!Array.isArray(catalog)) throw new Error(`Invalid translation catalog: ${name}`);
+    result.push(...catalog);
+  }
+  return result;
 }
 
 const identifiers = text => {

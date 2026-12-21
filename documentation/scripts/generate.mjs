@@ -1,10 +1,10 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { extract } from './extract.mjs';
 import { normalize } from './normalize.mjs';
 import { generateOutputs } from './generation.mjs';
-import { descriptions, fingerprint, translate } from './translate.mjs';
+import { descriptions, fingerprint, translate, loadCatalogs } from './translate.mjs';
 import { createPublication, loadPublicationManifest } from './publication.mjs';
 import { loadInventories, indexInventories } from './inventory-system.mjs';
 import { controllerDocumentInputs, createDocumentModel } from './document-model.mjs';
@@ -19,15 +19,13 @@ const makeDocument = normalized => {
 };
 const english = makeDocument(model);
 if (process.env.DOCS_TRANSLATION_INVENTORY === '1') {
-  writeFileSync(resolve(root, 'documentation/translation-inventory.json'), JSON.stringify([...descriptions(model)].map(([id, entry]) => ({ id, hash: fingerprint(entry.text), source: entry.text })), null, 2));
+  writeFileSync(resolve(root, 'documentation/translation-inventory.json'), JSON.stringify([...descriptions(english)].map(([id, entry]) => ({ id, hash: fingerprint(entry.text), source: entry.text })), null, 2));
   process.exit(0);
 }
-const italian = structuredClone(model);
-const catalog = JSON.parse(readFileSync(resolve(root, 'documentation/translations/it/grid-controller.json'), 'utf8'));
-const count = translate(italian, catalog, { pending: process.env.DOCS_TRANSLATIONS_PENDING === '1' });
-italian.translationPending = count.pending;
-const italianDocument = makeDocument(italian);
-for (const page of italianDocument.pages) if (page.sections.some(section => section.symbols.some(symbol => symbol.id.startsWith('controller.')))) page.translationPending = count.pending;
+const italianDocument = structuredClone(english);
+const catalog = loadCatalogs(resolve(root, 'documentation/translations/it'));
+const count = translate(italianDocument, catalog, { pending: process.env.DOCS_TRANSLATIONS_PENDING === '1' });
+for (const page of italianDocument.pages) if (page.sections.some(section => section.symbols.length)) page.translationPending = count.pending;
 generateOutputs({ it: italianDocument, en: english }, (path, content) => {
   const destination = resolve(root, 'documentation', path);
   mkdirSync(dirname(destination), { recursive: true });

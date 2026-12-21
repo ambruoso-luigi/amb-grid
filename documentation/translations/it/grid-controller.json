@@ -20,387 +20,387 @@
         "text":  "Codice opzionale dell’errore di validazione."
     },
     {
-        "id":  "method.destroy.description",
+        "id":  "controller.destroy.description",
         "hash":  "5307a61ece90a46a14066179567becd76b71590f03d89eb35f3fd056ab9bb2ac",
         "text":  "Rilascia completamente il controller AMB Grid.\n\nLa pulizia del ciclo di vita distrugge prima le risorse possedute da AMB Grid: coordinamento della cronologia, toolbar, sottoscrizioni delle colonne e dei binder, ricerca, feedback, messaggi delle celle, messaggi flottanti e finestre di dialogo. I listener della cronologia e le attese pendenti vengono rilasciati prima di scollegare gli eventi CRUD. Viene poi distrutto il motore interno della tabella e infine vengono rilasciate le eventuali sottoscrizioni residue agli eventi applicativi tracciate.\n\nL\u0027istanza viene invalidata prima della pulizia; chiamate ripetute o rientranti non eseguono altro lavoro. La pulizia tenta di rilasciare tutte le risorse possedute. Un singolo errore viene rilanciato senza modifiche, mentre più errori vengono raccolti in AggregateError. Il controller rimane definitivamente inutilizzabile anche in caso di errore; la distruzione non viene ripetuta automaticamente e il controller non deve essere riutilizzato.\n\nUna distruzione riuscita consente di creare una nuova griglia nello stesso contenitore gestito dall\u0027applicazione. Durante tableDestroyed il motore fa ancora riferimento a quel contenitore; dopo la corretta pulizia del motore, table.element può riferirsi a un elemento scollegato. Questa operazione non annulla le richieste HTTP né tutte le attività interne del motore."
     },
     {
-        "id":  "method.getChanges.description",
+        "id":  "controller.getChanges.description",
         "hash":  "003a64327a93237472a44b29abe3b10aea83cff4bed48e0a5ef9d3703e7d398e",
         "text":  "Legge le modifiche attualmente classificate dal ciclo di vita CRUD di AMB.\n\nA differenza di `getStateReport()`, restituisce soltanto inserimenti, aggiornamenti ed eliminazioni. Non esclude automaticamente le modifiche non valide e non esegue la validazione. Il risultato viene restituito direttamente da `CrudHelper`: considerarlo uno snapshot in lettura e non modificarlo aspettandosi di aggiornare lo stato di AMB Grid."
     },
     {
-        "id":  "method.getChanges.returns",
+        "id":  "controller.getChanges.returns",
         "hash":  "75b8aa837bc9a40f6df5a7a13cf508400db050ee23f667953558ae6b7fdc9af5",
         "text":  "Insieme corrente delle modifiche raggruppate."
     },
     {
-        "id":  "method.getChanges.implementation.returns",
+        "id":  "controller.getChanges.implementation.returns",
         "hash":  "75b8aa837bc9a40f6df5a7a13cf508400db050ee23f667953558ae6b7fdc9af5",
         "text":  "Insieme corrente delle modifiche raggruppate."
     },
     {
-        "id":  "method.getStateReport.description",
+        "id":  "controller.getStateReport.description",
         "hash":  "66fbb5154bebeb91aa3cf52489579e94788a260b62256f725954098f1815b084",
         "text":  "Legge il report completo dello stato CRUD di AMB.\n\nIl report è uno snapshot più ampio di `getChanges()`: descrive righe, stato del ciclo di vita, errori, tutte le modifiche e i candidati validi al salvataggio. Non esegue `validate()` e non converte il report nella struttura specifica restituita da `getSavePayload()`. Il risultato viene restituito direttamente da `CrudHelper`: considerarlo uno snapshot in lettura e non modificarlo aspettandosi di aggiornare lo stato di AMB Grid."
     },
     {
-        "id":  "method.getStateReport.returns",
+        "id":  "controller.getStateReport.returns",
         "hash":  "1693fcca584dcb5db8be6ac2fcb5d354e5f65a19a00c334dd489aa1bb7e4d080",
         "text":  "Report completo dello stato di AMB Grid."
     },
     {
-        "id":  "method.getStateReport.implementation.returns",
+        "id":  "controller.getStateReport.implementation.returns",
         "hash":  "1693fcca584dcb5db8be6ac2fcb5d354e5f65a19a00c334dd489aa1bb7e4d080",
         "text":  "Report completo dello stato di AMB Grid."
     },
     {
-        "id":  "method.getSavePayload.description",
+        "id":  "controller.getSavePayload.description",
         "hash":  "6c8c75ad0687605493e34238fbd933906dd4f61edf25ef6c2a65ca8ad4760688",
         "text":  "Compone il payload di salvataggio AMB usando le opzioni supportate da `CrudHelper`.\n\nL\u0027oggetto delle opzioni fornito viene inoltrato senza modifiche. Valori predefiniti, filtraggio e struttura del payload restano gestiti da `CrudHelper`. Questa operazione non invia il payload, non valida le righe e non le contrassegna come salvate. Il risultato viene restituito direttamente: considerarlo un risultato generato in lettura e non modificarlo aspettandosi di aggiornare lo stato di AMB Grid.\n\n`canSave` indica se le modifiche sono salvabili secondo `savePolicy`, non se l\u0027intera griglia è priva di errori. `isPartialSave` identifica un candidato `valid-only` con modifiche valide e non valide; non esegue il salvataggio."
     },
     {
-        "id":  "method.getSavePayload.params.options",
+        "id":  "controller.getSavePayload.params.options",
         "hash":  "56fee5bb46de0e65a0475d707e0343ee7aa374d85f953bba9fde32bacc6b7661",
         "text":  "Opzioni del payload di salvataggio inoltrate senza modifiche."
     },
     {
-        "id":  "method.getSavePayload.returns",
+        "id":  "controller.getSavePayload.returns",
         "hash":  "d3d2435f06d7b39ebc4a4a10b0a401241771a9f96fd31fee201586c2142c16d4",
         "text":  "Payload di salvataggio generato dal livello CRUD corrente."
     },
     {
-        "id":  "method.getSavePayload.implementation.params.options",
+        "id":  "controller.getSavePayload.implementation.params.options",
         "hash":  "56fee5bb46de0e65a0475d707e0343ee7aa374d85f953bba9fde32bacc6b7661",
         "text":  "Opzioni del payload di salvataggio inoltrate senza modifiche."
     },
     {
-        "id":  "method.getSavePayload.implementation.returns",
+        "id":  "controller.getSavePayload.implementation.returns",
         "hash":  "d3d2435f06d7b39ebc4a4a10b0a401241771a9f96fd31fee201586c2142c16d4",
         "text":  "Payload di salvataggio generato dal livello CRUD corrente."
     },
     {
-        "id":  "method.addRow.description",
+        "id":  "controller.addRow.description",
         "hash":  "f11e7c31a6651aa3b2ca065517751a07d1fd45492498d064333573fd573371c4",
         "text":  "Aggiunge una riga gestita dal ciclo di vita CRUD di AMB.\n\n`CrudHelper` assegna lo stato di nuova riga e l\u0027identificativo temporaneo, aggiunge i campi tecnici e tenta di mostrare e portare il focus sulla nuova riga. I dati sono inoltrati senza modifiche e non viene inviata alcuna richiesta al backend. L\u0027API piatta non supporta intenzionalmente gli argomenti di posizionamento del motore; usare `grid.table.addRow(...)` solo per l\u0027accesso diretto avanzato al motore, che può aggirare il tracciamento AMB."
     },
     {
-        "id":  "method.addRow.params.data",
+        "id":  "controller.addRow.params.data",
         "hash":  "5f290fd42f245888fef6401ae448862c8a046cd0dc586e8724baf0d47629e5ad",
         "text":  "Dati della riga inoltrati senza modifiche."
     },
     {
-        "id":  "method.addRow.returns",
+        "id":  "controller.addRow.returns",
         "hash":  "3d86443ddb28d0e9afc2a1ef77b0546884f99840c656935264a65e0c26e0c44f",
         "text":  "Row Component o Promise restituiti direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.addRow.implementation.params.data",
+        "id":  "controller.addRow.implementation.params.data",
         "hash":  "5f290fd42f245888fef6401ae448862c8a046cd0dc586e8724baf0d47629e5ad",
         "text":  "Dati della riga inoltrati senza modifiche."
     },
     {
-        "id":  "method.addRow.implementation.returns",
+        "id":  "controller.addRow.implementation.returns",
         "hash":  "3d86443ddb28d0e9afc2a1ef77b0546884f99840c656935264a65e0c26e0c44f",
         "text":  "Row Component o Promise restituiti direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.updateRow.description",
+        "id":  "controller.updateRow.description",
         "hash":  "8e66a3cc83d2218d8c37e615bf88ced14624918b9af3cba79fe8ff8efd5fde66",
         "text":  "Applica una modifica parziale attraverso il ciclo di vita CRUD di AMB.\n\nL\u0027identificativo può essere un id del backend o `_ambTempId`. `CrudHelper` aggiorna il tracciamento delle modifiche e rivalida ogni campo modificato, mentre le righe eliminate non vengono aggiornate. Questo metodo integrato con AMB sostituisce intenzionalmente l\u0027operazione omonima del motore. `grid.table.updateRow(...)` è un accesso diretto avanzato che può aggirare il tracciamento del ciclo di vita AMB."
     },
     {
-        "id":  "method.updateRow.params.identifier",
+        "id":  "controller.updateRow.params.identifier",
         "hash":  "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
         "text":  "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id": "method.updateRow.params.patch",
+        "id": "controller.updateRow.params.patch",
         "hash": "810e931420d35b3d271df2876f1cc79ec82a917f3af7b9edb2444fd0485a0222",
         "text": "Dati applicativi parziali inoltrati senza modifiche."
     },
     {
-        "id":  "method.updateRow.returns",
+        "id":  "controller.updateRow.returns",
         "hash":  "d28c9a4f21a6dde850fa8379c34c3a38354439f72925f820f9e27038e2fd4d61",
         "text":  "Row Component, oppure `null` quando non è possibile aggiornare la riga."
     },
     {
-        "id":  "method.updateRow.implementation.params.identifier",
+        "id":  "controller.updateRow.implementation.params.identifier",
         "hash":  "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
         "text":  "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id": "method.updateRow.implementation.params.patch",
+        "id": "controller.updateRow.implementation.params.patch",
         "hash": "810e931420d35b3d271df2876f1cc79ec82a917f3af7b9edb2444fd0485a0222",
         "text": "Dati applicativi parziali inoltrati senza modifiche."
     },
     {
-        "id":  "method.updateRow.implementation.returns",
+        "id":  "controller.updateRow.implementation.returns",
         "hash":  "d28c9a4f21a6dde850fa8379c34c3a38354439f72925f820f9e27038e2fd4d61",
         "text":  "Row Component, oppure `null` quando non è possibile aggiornare la riga."
     },
     {
-        "id":  "method.deleteRow.description",
+        "id":  "controller.deleteRow.description",
         "hash":  "70f3d181ca3fee5aeed6069f946d9812b2cc5f5606daf25e5fdde8932664b00b",
         "text":  "Applica un\u0027eliminazione locale attraverso il ciclo di vita CRUD di AMB.\n\nUna nuova riga viene rimossa fisicamente; una riga già persistita viene ripulita da errori e indicatori e rimane tracciata come `deleted` fino alla conferma del backend tramite un metodo di conferma del salvataggio. Il metodo accetta un id del backend o `_ambTempId`, non invia richieste al backend e sostituisce intenzionalmente l\u0027operazione omonima del motore."
     },
     {
-        "id": "method.deleteRow.params.identifier",
+        "id": "controller.deleteRow.params.identifier",
         "hash": "6c815cb1255b3558ff80663b5b59539073fa016c1219d85d69f17564d8e73879",
         "text": "Un id del backend o un id temporaneo AMB della riga."
     },
     {
-        "id":  "method.deleteRow.returns",
+        "id":  "controller.deleteRow.returns",
         "hash":  "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
         "text":  "Boolean restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.deleteRow.implementation.params.identifier",
+        "id":  "controller.deleteRow.implementation.params.identifier",
         "hash":  "6c815cb1255b3558ff80663b5b59539073fa016c1219d85d69f17564d8e73879",
         "text":  "Un id del backend o un id temporaneo AMB della riga."
     },
     {
-        "id":  "method.deleteRow.implementation.returns",
+        "id":  "controller.deleteRow.implementation.returns",
         "hash":  "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
         "text":  "Boolean restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.rollbackRow.description",
+        "id":  "controller.rollbackRow.description",
         "hash":  "da929538cb467659cff1d7b30d46e52723061ad923ec45e3e86622b7a795901a",
         "text":  "Annulla le modifiche CRUD locali di una riga.\n\nUna nuova riga viene rimossa, mentre le righe modificate o eliminate vengono ripristinate. Dati dello snapshot, metadati lookup, errori, indicatori e stato pulito restano gestiti da `CrudHelper`. L\u0027identificativo viene inoltrato senza modifiche e il metodo non invia richieste al backend."
     },
     {
-        "id": "method.rollbackRow.params.identifier",
+        "id": "controller.rollbackRow.params.identifier",
         "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
         "text": "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id":  "method.rollbackRow.returns",
+        "id":  "controller.rollbackRow.returns",
         "hash":  "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
         "text":  "Boolean restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.rollbackRow.implementation.params.identifier",
+        "id":  "controller.rollbackRow.implementation.params.identifier",
         "hash":  "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
         "text":  "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id":  "method.rollbackRow.implementation.returns",
+        "id":  "controller.rollbackRow.implementation.returns",
         "hash":  "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
         "text":  "Boolean restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.applyBackendIds.description",
+        "id":  "controller.applyBackendIds.description",
         "hash":  "7444c2ab881513486e6711411e532e630fac908ad85c72e99272eccff31dbe7a",
         "text":  "Riconcilia gli id temporanei delle righe AMB con quelli assegnati dal backend.\n\nLe associazioni e le opzioni vengono inoltrate senza modifiche a `CrudHelper`, che gestisce l'individuazione delle righe, il rilevamento dei duplicati, l'aggiornamento dei dati e degli snapshot e la riconciliazione delle mappe interne. Il metodo non invia richieste al backend.\n\nL'applicazione deve associare le operazioni accettate al payload inviato e impedire modifiche concorrenti durante il salvataggio, oppure usare una propria strategia di versionamento e riconciliazione. La riconciliazione non conferma il salvataggio: le righe accettate vanno confermate esplicitamente. Il backend decide quali operazioni accettare e assegna gli id.\n\nUn normale flusso applicativo è:"
     },
     {
-        "id":  "method.applyBackendIds.params.mappings",
+        "id":  "controller.applyBackendIds.params.mappings",
         "hash":  "a388a1ebc9647c66b6ea0e26fc5d3394a8e4d854661ec0816543733cd4ccaf12",
         "text":  "Associazioni degli id del backend indicizzate per id temporaneo."
     },
     {
-        "id":  "method.applyBackendIds.params.mappings[].tempId",
+        "id":  "controller.applyBackendIds.params.mappings[].tempId",
         "hash":  "7a9e5f3d68c5ae85357ac2f2610501f4a3bb4379380837d33241cc38482ce350",
         "text":  "Id temporaneo AMB."
     },
     {
-        "id":  "method.applyBackendIds.params.mappings[].id",
+        "id":  "controller.applyBackendIds.params.mappings[].id",
         "hash":  "1770c1aeee52fa3477618b1d411dd3959507bfc934698331fc39910c9c36ae9f",
         "text":  "Id del backend assegnato alla riga."
     },
     {
-        "id":  "method.applyBackendIds.params.options",
+        "id":  "controller.applyBackendIds.params.options",
         "hash":  "f49d695e3533b493eba40b28701da029b265d8fd9c32399a257f429d27e2f14e",
         "text":  "Opzioni di riconciliazione inoltrate senza modifiche."
     },
     {
-        "id":  "method.applyBackendIds.params.options.keepTempIdAfterBackendId",
+        "id":  "controller.applyBackendIds.params.options.keepTempIdAfterBackendId",
         "hash":  "a4cc664e4c718def356ab14ffbc867c8e677507ae06bdbdb80435fe7e4c4ae3f",
         "text":  "Mantiene l\u0027id temporaneo dopo l\u0027assegnazione dell\u0027id del backend."
     },
     {
-        "id":  "method.applyBackendIds.returns",
+        "id":  "controller.applyBackendIds.returns",
         "hash":  "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
         "text":  "Risultato restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.applyBackendIds.implementation.params.mappings",
+        "id":  "controller.applyBackendIds.implementation.params.mappings",
         "hash":  "a388a1ebc9647c66b6ea0e26fc5d3394a8e4d854661ec0816543733cd4ccaf12",
         "text":  "Associazioni degli id del backend indicizzate per id temporaneo."
     },
     {
-        "id":  "method.applyBackendIds.implementation.params.mappings[].tempId",
+        "id":  "controller.applyBackendIds.implementation.params.mappings[].tempId",
         "hash":  "7a9e5f3d68c5ae85357ac2f2610501f4a3bb4379380837d33241cc38482ce350",
         "text":  "Id temporaneo AMB."
     },
     {
-        "id":  "method.applyBackendIds.implementation.params.mappings[].id",
+        "id":  "controller.applyBackendIds.implementation.params.mappings[].id",
         "hash":  "1770c1aeee52fa3477618b1d411dd3959507bfc934698331fc39910c9c36ae9f",
         "text":  "Id del backend assegnato alla riga."
     },
     {
-        "id":  "method.applyBackendIds.implementation.params.options",
+        "id":  "controller.applyBackendIds.implementation.params.options",
         "hash":  "f49d695e3533b493eba40b28701da029b265d8fd9c32399a257f429d27e2f14e",
         "text":  "Opzioni di riconciliazione inoltrate senza modifiche."
     },
     {
-        "id":  "method.applyBackendIds.implementation.params.options.keepTempIdAfterBackendId",
+        "id":  "controller.applyBackendIds.implementation.params.options.keepTempIdAfterBackendId",
         "hash":  "a4cc664e4c718def356ab14ffbc867c8e677507ae06bdbdb80435fe7e4c4ae3f",
         "text":  "Mantiene l\u0027id temporaneo dopo l\u0027assegnazione dell\u0027id del backend."
     },
     {
-        "id":  "method.applyBackendIds.implementation.returns",
+        "id":  "controller.applyBackendIds.implementation.returns",
         "hash":  "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
         "text":  "Risultato restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.markRowSaved.description",
+        "id":  "controller.markRowSaved.description",
         "hash":  "f87bdb6154081da0a8c568dd51fcdf6685262d819b526b15dcf88ee65e1f850d",
         "text":  "Conferma una riga come salvata dopo una risposta positiva del backend.\n\nLe righe nuove e modificate vengono consolidate; una riga eliminata confermata può essere rimossa fisicamente. Una nuova riga deve ricevere l\u0027id del backend prima di poter essere confermata. L\u0027identificativo viene inoltrato senza modifiche e può essere un id del backend o `_ambTempId`. Il metodo modifica lo stato CRUD ma non invia richieste."
     },
     {
-        "id":  "method.markRowSaved.params.identifier",
+        "id":  "controller.markRowSaved.params.identifier",
         "hash":  "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
         "text":  "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id":  "method.markRowSaved.returns",
+        "id":  "controller.markRowSaved.returns",
         "hash":  "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
         "text":  "Boolean restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.markRowSaved.implementation.params.identifier",
+        "id":  "controller.markRowSaved.implementation.params.identifier",
         "hash":  "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
         "text":  "Id del backend o id temporaneo AMB della riga."
     },
     {
-        "id":  "method.markRowSaved.implementation.returns",
+        "id":  "controller.markRowSaved.implementation.returns",
         "hash":  "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
         "text":  "Boolean restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.validateChanges.description",
+        "id":  "controller.validateChanges.description",
         "hash":  "519101c40c086826448aa85aeb9d9a7188ac08de53976bf05d20ef7f7d573919",
         "text":  "Valida le righe con inserimenti o aggiornamenti pendenti.\n\nNel report di validazione restituito sono incluse soltanto le righe AMB Grid negli stati del ciclo di vita `new` o `modified`. Le righe pulite, salvate ed eliminate non vengono validate né contrassegnate da questa operazione, sebbene i validatori tra righe possano comunque esaminarle quando necessario.\n\nL\u0027operazione può aggiornare gli errori di validazione e gli indicatori visivi di AMB Grid, ma non modifica lo stato del ciclo di vita delle righe, gli snapshot originali né la classificazione del payload di salvataggio."
     },
     {
-        "id":  "method.validateChanges.returns",
+        "id":  "controller.validateChanges.returns",
         "hash":  "115e677593b033cd139bd89272d2840642189909b12024031e43e9f494594b1c",
         "text":  "Report di validazione degli inserimenti e aggiornamenti pendenti."
     },
     {
-        "id":  "method.validateChanges.implementation.returns",
+        "id":  "controller.validateChanges.implementation.returns",
         "hash":  "115e677593b033cd139bd89272d2840642189909b12024031e43e9f494594b1c",
         "text":  "Report di validazione degli inserimenti e aggiornamenti pendenti."
     },
     {
-        "id":  "method.addCellValidator.description",
+        "id":  "controller.addCellValidator.description",
         "hash":  "f81ddcb22a979437f0a05b08be2dfd3b26c5f1d8c9e63f172f89cd2b4436c420",
         "text":  "Aggiunge a runtime un validatore AMB per un campo.\n\nLa callback riceve `(value, rowData, cell, helper)` e può restituire un boolean oppure un oggetto compatibile con AMB come `{ isValid: false, message: \u0027Specific message\u0027, code: \u0027optional-code\u0027 }`. Il messaggio di registrazione viene usato come ripiego quando la callback non fornisce un messaggio più specifico.\n\nLa registrazione non valida i dati esistenti né modifica gli errori e gli indicatori correnti. La regola viene usata nei successivi flussi AMB come la modifica delle celle, `grid.updateRow(...)`, `grid.validateRow(...)`, `grid.validateChanges()` e `grid.validate()`. Configura i validatori CRUD AMB, non la definizione del validatore nativo di una colonna esistente. `cell` dipende dalla cella corrente; `row` può usare i campi della propria riga; `field` può usare lo stesso campo in più righe; e `grid` può usare il contesto della griglia. `dependsOn` specifica le modifiche ai valori dei campi che invalidano un validatore; `\u0027*\u0027` comprende tutti i campi applicativi."
     },
     {
-        "id":  "method.addCellValidator.params.field",
+        "id":  "controller.addCellValidator.params.field",
         "hash":  "70667228fd40f3ce8cc64888848c96a6a788a486a90d494548aa356a4ed6e51a",
         "text":  "Campo la cui raccolta di validatori AMB viene estesa."
     },
     {
-        "id":  "method.addCellValidator.params.message",
+        "id":  "controller.addCellValidator.params.message",
         "hash":  "f8206c19b0179313d5f6ddd10d4aa84f5d748d047efafb6342046bc83ac4d7bd",
         "text":  "Messaggio di validazione alternativo inoltrato senza modifiche."
     },
     {
-        "id":  "method.addCellValidator.params.validateFn",
+        "id":  "controller.addCellValidator.params.validateFn",
         "hash":  "4616003b52af83a2749d09f3a696464554b83afbd546deffece98a8f5150e40d",
         "text":  "Callback del validatore inoltrata senza sostituire il riferimento."
     },
     {
-        "id":  "method.addCellValidator.params.options",
+        "id":  "controller.addCellValidator.params.options",
         "hash":  "2ecff35a22f22a4d5426a93a93b5d919dcb7953d3ef13e49d5dd51fcbb0e5241",
         "text":  "Opzioni delle dipendenze per la validazione automatica."
     },
     {
-        "id":  "method.addCellValidator.params.options.scope",
+        "id":  "controller.addCellValidator.params.options.scope",
         "hash":  "615b40413919725e09e29594aa97554c5829d20f1fc22431916b6e9ec4031f5c",
         "text":  "Ambito della validazione."
     },
     {
-        "id":  "method.addCellValidator.params.options.dependsOn",
+        "id":  "controller.addCellValidator.params.options.dependsOn",
         "hash":  "9366ecdd2fa76e3d0cbfb8f397a5ce7aecc679ebd0a81cbce2a733effa4b133e",
         "text":  "Campi le cui variazioni di valore possono invalidare il validatore."
     },
     {
-        "id":  "method.addCellValidator.returns",
+        "id":  "controller.addCellValidator.returns",
         "hash":  "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
         "text":  "Risultato restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.addCellValidator.implementation.params.field",
+        "id":  "controller.addCellValidator.implementation.params.field",
         "hash":  "70667228fd40f3ce8cc64888848c96a6a788a486a90d494548aa356a4ed6e51a",
         "text":  "Campo la cui raccolta di validatori AMB viene estesa."
     },
     {
-        "id":  "method.addCellValidator.implementation.params.message",
+        "id":  "controller.addCellValidator.implementation.params.message",
         "hash":  "f8206c19b0179313d5f6ddd10d4aa84f5d748d047efafb6342046bc83ac4d7bd",
         "text":  "Messaggio di validazione alternativo inoltrato senza modifiche."
     },
     {
-        "id":  "method.addCellValidator.implementation.params.validateFn",
+        "id":  "controller.addCellValidator.implementation.params.validateFn",
         "hash":  "4616003b52af83a2749d09f3a696464554b83afbd546deffece98a8f5150e40d",
         "text":  "Callback del validatore inoltrata senza sostituire il riferimento."
     },
     {
-        "id":  "method.addCellValidator.implementation.params.options",
+        "id":  "controller.addCellValidator.implementation.params.options",
         "hash":  "2ecff35a22f22a4d5426a93a93b5d919dcb7953d3ef13e49d5dd51fcbb0e5241",
         "text":  "Opzioni delle dipendenze per la validazione automatica."
     },
     {
-        "id":  "method.addCellValidator.implementation.params.options.scope",
+        "id":  "controller.addCellValidator.implementation.params.options.scope",
         "hash":  "615b40413919725e09e29594aa97554c5829d20f1fc22431916b6e9ec4031f5c",
         "text":  "Ambito della validazione."
     },
     {
-        "id":  "method.addCellValidator.implementation.params.options.dependsOn",
+        "id":  "controller.addCellValidator.implementation.params.options.dependsOn",
         "hash":  "9366ecdd2fa76e3d0cbfb8f397a5ce7aecc679ebd0a81cbce2a733effa4b133e",
         "text":  "Campi le cui variazioni di valore possono invalidare il validatore."
     },
     {
-        "id":  "method.addCellValidator.implementation.returns",
+        "id":  "controller.addCellValidator.implementation.returns",
         "hash":  "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
         "text":  "Risultato restituito direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.onCrud.description",
+        "id":  "controller.onCrud.description",
         "hash":  "937c6bdef86cefc40187039fe0ff29eb67d6b1cc9c48b65a1dd9c1a5da8708f9",
         "text":  "Sottoscrive un evento applicativo CRUD di AMB.\n\nGli eventi attuali includono `row-state-changed`, `row-saved`, `cell-error`, `cell-error-cleared`, `row-error` e `row-error-cleared`; non si tratta di un elenco vincolante e le versioni successive possono aggiungerne altri. Il nome dell\u0027evento e la callback vengono inoltrati senza modifiche. I payload specifici degli eventi possono contenere componenti di riga o cella, identificativi, campi, messaggi e dettagli sullo stato.\n\nÈ distinto da `grid.on(\u0027cellEdited\u0027, callback)`, che sottoscrive un evento runtime del motore. Gli eventi CRUD descrivono aggiornamenti tracciati, cambiamenti di stato, errori applicativi e conferme di salvataggio."
     },
     {
-        "id":  "method.onCrud.params.eventName",
+        "id":  "controller.onCrud.params.eventName",
         "hash":  "d32e33c8eb8597aea51deaa544d0faeb50497c48ca955245757d68ae46cbd866",
         "text":  "Nome dell\u0027evento CRUD inoltrato senza modifiche."
     },
     {
-        "id":  "method.onCrud.params.callback",
+        "id":  "controller.onCrud.params.callback",
         "hash":  "99ea1103efd74f8b5b2f376c25e7efd6027dac7ded4756a35c6be85db67ea2e5",
         "text":  "Callback inoltrata senza sostituire il riferimento."
     },
     {
-        "id":  "method.onCrud.returns",
+        "id":  "controller.onCrud.returns",
         "hash":  "8aaab4f428ecb7133569bb61a5edae8e4e2123014344e5e90b0e31ebad2e8bc8",
         "text":  "Funzione di annullamento della sottoscrizione restituita direttamente da `CrudHelper`."
     },
     {
-        "id":  "method.onCrud.implementation.params.eventName",
+        "id":  "controller.onCrud.implementation.params.eventName",
         "hash":  "d32e33c8eb8597aea51deaa544d0faeb50497c48ca955245757d68ae46cbd866",
         "text":  "Nome dell\u0027evento CRUD inoltrato senza modifiche."
     },
     {
-        "id":  "method.onCrud.implementation.params.callback",
+        "id":  "controller.onCrud.implementation.params.callback",
         "hash":  "99ea1103efd74f8b5b2f376c25e7efd6027dac7ded4756a35c6be85db67ea2e5",
         "text":  "Callback inoltrata senza sostituire il riferimento."
     },
     {
-        "id":  "method.onCrud.implementation.returns",
+        "id":  "controller.onCrud.implementation.returns",
         "hash":  "8aaab4f428ecb7133569bb61a5edae8e4e2123014344e5e90b0e31ebad2e8bc8",
         "text":  "Funzione di annullamento della sottoscrizione restituita direttamente da `CrudHelper`."
     },
@@ -485,22 +485,22 @@
         "text":  "Dettagli diagnostici facoltativi sulle modifiche non valide."
     },
     {
-        "id":  "type.AMBGridEventCallback.params.args",
+        "id":  "callback.AMBGridEventCallback.params.args",
         "hash":  "d71d69218bda2b5a42059aeaa74d2d82d875dd015b3381f9d76d028cf9770b6a",
         "text":  "Payload specifico dell\u0027evento."
     },
     {
-        "id":  "type.AMBGridOnCrud.params.eventName",
+        "id":  "callback.AMBGridOnCrud.params.eventName",
         "hash":  "c10d967a9ce2fbee29f3693e5798c5261f54e7f7e134e3fbe06ed3afe23de762",
         "text":  "Nome dell\u0027evento CRUD AMB."
     },
     {
-        "id":  "type.AMBGridOnCrud.params.callback",
+        "id":  "callback.AMBGridOnCrud.params.callback",
         "hash":  "317a4a5c4fc66c63905af52d129c4ca7605b827015d689f5e9096b44d132ce88",
         "text":  "Callback dell\u0027evento CRUD."
     },
     {
-        "id":  "type.AMBGridOnCrud.returns",
+        "id":  "callback.AMBGridOnCrud.returns",
         "hash":  "1a02bba0120c23658397c0bd0e00e6a9dbae8e744eb22b687ba0f1ab1c4c5b90",
         "text":  "Funzione di annullamento della sottoscrizione."
     },
@@ -515,47 +515,47 @@
         "text":  "Modifiche ai campi che possono invalidare il validatore."
     },
     {
-        "id":  "type.AMBGridCellValidator.params.value",
+        "id":  "callback.AMBGridCellValidator.params.value",
         "hash":  "fb4a54c4fa9a0c9272832d6cf2ceb2c3869500571b77f8e61a27066e59cd2795",
         "text":  "Valore della cella da validare."
     },
     {
-        "id":  "type.AMBGridCellValidator.params.rowData",
+        "id":  "callback.AMBGridCellValidator.params.rowData",
         "hash":  "062ed665d67768034a6166fce2a9f2471cd80644a08ce0a77ccc3266639ed0e9",
         "text":  "Dati della riga corrente."
     },
     {
-        "id":  "type.AMBGridCellValidator.params.cell",
+        "id":  "callback.AMBGridCellValidator.params.cell",
         "hash":  "7e1d44c6d7f900db4b7495aab4c1d084d61ccf6c76c8da7dc88aff961753a3b6",
         "text":  "Componente della cella a runtime."
     },
     {
-        "id":  "type.AMBGridCellValidator.params.helper",
+        "id":  "callback.AMBGridCellValidator.params.helper",
         "hash":  "141b02a0767a02bf24c712928784f4acbc3912efbd3cca0742711c7ceebf1035",
         "text":  "Istanza dell\u0027helper CRUD AMB."
     },
     {
-        "id":  "type.AMBGridCellValidator.returns",
+        "id":  "callback.AMBGridCellValidator.returns",
         "hash":  "89cb6fe038ac7042f0e9970542671a05a661aa7f75ecaeab169dad2448f8a4eb",
         "text":  "Indica se il valore è valido."
     },
     {
-        "id":  "type.AMBGridAddCellValidator.params.field",
+        "id":  "callback.AMBGridAddCellValidator.params.field",
         "hash":  "1adac798bdf30aa1c05e830b02b035436c128e4b3a0f7f61d7998bcb2715f7c5",
         "text":  "Nome del campo della cella."
     },
     {
-        "id":  "type.AMBGridAddCellValidator.params.message",
+        "id":  "callback.AMBGridAddCellValidator.params.message",
         "hash":  "936672243b503996ebe5ce2528fdbaba9e8826b229cd7804cb1fc9e581fe482e",
         "text":  "Messaggio di errore usato quando la validazione fallisce."
     },
     {
-        "id":  "type.AMBGridAddCellValidator.params.validateFn",
+        "id":  "callback.AMBGridAddCellValidator.params.validateFn",
         "hash":  "1611f52668e5859569493ba9fcbcf9d9e1096c92d7be615433fb30e5d14b3fe6",
         "text":  "Callback del validatore."
     },
     {
-        "id":  "type.AMBGridAddCellValidator.params.options",
+        "id":  "callback.AMBGridAddCellValidator.params.options",
         "hash":  "c5d73ce83ec4d9796ec1b7583d6530fd763e55ab2d71c133975c2015c2f6471f",
         "text":  "Metadati delle dipendenze per la validazione automatica."
     },
@@ -725,22 +725,22 @@
         "text": "Errori registrati di righe e celle."
     },
     {
-        "id": "type.AMBGridEventCallback.description",
+        "id": "callback.AMBGridEventCallback.description",
         "hash": "2b28560cd397e4f01dca087292906b4d417dbf07e53fa262a0fa3f9a048f81e1",
         "text": "Riceve il contenuto specifico di un evento emesso da una sottoscrizione agli eventi della griglia."
     },
     {
-        "id": "type.AMBGridCrudUnsubscribe.description",
+        "id": "callback.AMBGridCrudUnsubscribe.description",
         "hash": "377019ae6bb22464bb90907453150ede507aec1b1642db81ad6bd31edc4c86d7",
         "text": "Quando viene chiamata, annulla una sottoscrizione agli eventi CRUD registrata in precedenza."
     },
     {
-        "id": "type.AMBGridOnCrud.description",
+        "id": "callback.AMBGridOnCrud.description",
         "hash": "520edbbfd64cb9e3945927c8a26249a2ce121246325a3fd08cf4328574b00024",
         "text": "Registra una callback per un evento CRUD e restituisce la funzione per annullare la sottoscrizione."
     },
     {
-        "id": "type.AMBGridCellValidator.description",
+        "id": "callback.AMBGridCellValidator.description",
         "hash": "e3b449eee8b828e216d0691f2237af4a7b902bac9e42f581416d8706e3b5da86",
         "text": "Valida il valore di una cella e restituisce un booleano oppure un esito strutturato."
     },
@@ -755,7 +755,7 @@
         "text": "Definisce l'ambito e le dipendenze tra campi utilizzati per la riconciliazione automatica della validazione."
     },
     {
-        "id": "type.AMBGridAddCellValidator.description",
+        "id": "callback.AMBGridAddCellValidator.description",
         "hash": "4948dd4ec789188c4cec743a614f3b5d16c0169d62e6b4d60d767ffa47ce0683",
         "text": "Registra una regola di validazione di cella per un campo nel sistema di validazione AMB."
     }
