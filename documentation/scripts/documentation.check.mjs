@@ -682,6 +682,31 @@ test('validates all real public inventories using one shared extraction', async 
   const { controllerDocumentInputs, createDocumentModel } = await import('./document-model.mjs');
   const { renderPage } = await import('./render.mjs');
   const normalized = normalize(root, docs), index = indexInventories(loadInventories());
+  const manifest = loadPublicationManifest();
+  const expectedPublicMethods = [...index.values()].filter(entry => entry.family === 'Grid Controller' && entry.kind === 'method' && entry.classification === 'PUBLIC').map(entry => entry.id).sort();
+  const selectedController = [...system.publication.selectedIds].filter(id => id.startsWith('controller.')).sort();
+  assert.deepEqual(selectedController, expectedPublicMethods);
+  const publishedController = [...system.publication.publishedIds].filter(id => id.startsWith('controller.')).sort();
+  const existingMethods = ['destroy', 'getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow', 'applyBackendIds', 'markRowSaved', 'validateChanges', 'addCellValidator', 'onCrud'].map(name => `controller.${name}`).sort();
+  assert.deepEqual(publishedController, existingMethods);
+  for (const id of publishedController) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/grid-controller');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+  }
+  for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
+    assert.ok(page.title?.trim() && page.titleIt?.trim());
+    for (const section of page.sections) {
+      assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
+      for (const symbol of section.symbols) {
+        assert.equal(symbol.selected, true);
+        assert.equal(symbol.published, false);
+        assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
+        assert.equal(index.get(symbol.id)?.kind, 'method');
+      }
+    }
+  }
+  assert.deepEqual([...createPublication(manifest, index).assignments], [...system.publication.assignments]);
   const { contracts, editorial } = controllerDocumentInputs(normalized, index);
   const document = createDocumentModel(system.publication, index, contracts, editorial);
   const translationEntries = descriptions(document), catalogEntries = loadCatalogs(join(root, 'documentation/translations/it'));

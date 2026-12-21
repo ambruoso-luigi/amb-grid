@@ -143,6 +143,1101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "controller-crud-save",
+      "path": "api/controller-crud-save",
+      "title": "CRUD and Saving",
+      "titleIt": "CRUD e salvataggio",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.updateOrAddRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.markRowsSaved",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.markValidChangesSaved",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-data",
+      "path": "api/controller-data",
+      "title": "Data and Import",
+      "titleIt": "Dati e importazione",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getAjaxUrl",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getDataCount",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.replaceData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.import",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.addData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.updateData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.updateOrAddData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.searchData",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-rows-cells",
+      "path": "api/controller-rows-cells",
+      "title": "Rows and Cells",
+      "titleIt": "Righe e celle",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getRowData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getRowIndex",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCellValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setCellValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCellOldValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.restoreCellOldValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCellInitialValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.restoreCellInitialValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCellField",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCellData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCellType",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.checkCellHeight",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.normalizeRowHeight",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.reformatRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.freezeRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.unfreezeRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.isRowFrozen",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.expandTreeRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.collapseTreeRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.toggleTreeRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.addTreeChild",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.isTreeExpanded",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.watchRowPosition",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getRowPosition",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.moveRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.scrollToRow",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-columns-layout",
+      "path": "api/controller-columns-layout",
+      "title": "Columns and Layout",
+      "titleIt": "Colonne e layout",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getColumnDefinitions",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.updateColumnDefinition",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.addColumn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.deleteColumn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setColumns",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getColumnDefinition",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getColumnField",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.isColumnVisible",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getColumnWidth",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setColumnWidth",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setColumnTitle",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getColumnDownloadTitle",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getColumnLayout",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setColumnLayout",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.showColumn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.hideColumn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.toggleColumn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.scrollToColumn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.moveColumn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setHeight",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setMinHeight",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setMaxHeight",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.redraw",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.blockRedraw",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.restoreRedraw",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-editing",
+      "path": "api/controller-editing",
+      "title": "Editing",
+      "titleIt": "Modifica dei dati",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.editCell",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.cancelCellEdit",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-validation",
+      "path": "api/controller-validation",
+      "title": "Validation",
+      "titleIt": "Validazione",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.hasErrors",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getErrors",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getRowErrors",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCellErrors",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.markCellError",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearCellError",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.markRowError",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearRowError",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearCellErrorsForRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearErrorsForRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.removeCellValidators",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.validate",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.validateRow",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-search-sort",
+      "path": "api/controller-search-sort",
+      "title": "Search, Filters and Sorting",
+      "titleIt": "Ricerca, filtri e ordinamento",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.setSearchQuery",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearSearch",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getSearchState",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setSearchFields",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setSearchOptions",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getHeaderFilters",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getHeaderFilterValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setHeaderFilterValue",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setHeaderFilterFocus",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.reloadHeaderFilter",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearHeaderFilter",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.refreshFilter",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getFilters",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.addFilter",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setFilter",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.removeFilter",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearFilter",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getSorters",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setSort",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearSort",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-pagination",
+      "path": "api/controller-pagination",
+      "title": "Pagination",
+      "titleIt": "Paginazione",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getPage",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getPageMax",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getPageSize",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setPage",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.nextPage",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.previousPage",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setPageSize",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setMaxPage",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setPageToRow",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-selection",
+      "path": "api/controller-selection",
+      "title": "Selection",
+      "titleIt": "Selezione",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getSelectedRows",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getSelectedData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearSelection",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.isRowSelected",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.selectRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.deselectRow",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.toggleSelectRow",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-navigation",
+      "path": "api/controller-navigation",
+      "title": "Navigation and Focus",
+      "titleIt": "Navigazione e focus",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.navigateCellPrev",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateCellNext",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateCellLeft",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateCellRight",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateCellUp",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateCellDown",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigatePrev",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateNext",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateLeft",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateRight",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateUp",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.navigateDown",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-events",
+      "path": "api/controller-events",
+      "title": "Events",
+      "titleIt": "Eventi",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.offCrud",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.on",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.off",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-history",
+      "path": "api/controller-history",
+      "title": "History",
+      "titleIt": "Cronologia",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getHistoryUndoSize",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getHistoryRedoSize",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearHistory",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.undo",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.redo",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-grouping-calculations",
+      "path": "api/controller-grouping-calculations",
+      "title": "Grouping and Calculations",
+      "titleIt": "Raggruppamento e calcoli",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getGroupedData",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setGroupBy",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setGroupValues",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setGroupStartOpen",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setGroupHeader",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getCalcResults",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.recalc",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-export",
+      "path": "api/controller-export",
+      "title": "Export and Printing",
+      "titleIt": "Esportazione e stampa",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.getHtml",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.copyToClipboard",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.download",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.downloadToTab",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.print",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-image-viewer",
+      "path": "api/controller-image-viewer",
+      "title": "Image Viewer",
+      "titleIt": "Visualizzatore immagini",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.openImageViewer",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerNext",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerPrevious",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerGoTo",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerZoomIn",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerZoomOut",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerZoomTo",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerActualSize",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerReset",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.imageViewerPan",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.closeImageViewer",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.isImageViewerOpen",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getImageViewerState",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.onImageViewer",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.offImageViewer",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller-interface",
+      "path": "api/controller-interface",
+      "title": "Locale and Interface",
+      "titleIt": "Lingua e interfaccia",
+      "sections": [
+        {
+          "id": "methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "controller.showRowPopup",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.showColumnPopup",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.showCellPopup",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.alert",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.clearAlert",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.setLocale",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getLocale",
+              "selected": true,
+              "published": false
+            },
+            {
+              "id": "controller.getLang",
+              "selected": true,
+              "published": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }

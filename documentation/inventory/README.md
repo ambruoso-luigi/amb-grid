@@ -7,12 +7,26 @@ once per signature, alias, callback or returned component. Entries point to
 the canonical declaration and, for methods, their unique controller module.
 They do not copy source signatures or descriptions.
 
-The rendering catalog in `../scripts/catalog.mjs` remains the sole authority
-for the current API page sample. `documentation: published` means that the
+The publication manifest owns symbol selection and canonical destinations;
+`../scripts/catalog.mjs` supplies metadata to the current controller normalizer.
+`documentation: published` means that the
 controller method appears in that generated sample; `not-published` does not
 mean that the API is private. This classification file is not consumed by
-the renderer. It can inform a future expansion without independently defining
+the renderer. It can inform an expansion without independently defining
 the public contract.
+
+The manifest selects every PUBLIC controller method exactly once. The existing
+controller page retains its published methods and related types; the other
+selected methods are assigned to future pages and remain unpublished. Page and
+section titles in the manifest provide the proposed Italian and English
+navigation labels without adding sidebar links. Data access is grouped with
+import; grouping with calculations; and locale settings with interface actions.
+Advanced methods and runtime references remain outside this selection.
+
+Existing `api/grid-controller` URLs and anchors remain canonical for the methods
+already published there. Future topic pages can link to those anchors instead of
+duplicating or moving their contracts; any later relocation must explicitly
+preserve the existing destinations before changing canonical assignments.
 
 ## Classification policy
 
