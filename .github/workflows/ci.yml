@@ -27,15 +27,14 @@ jobs:
       - name: Install documentation dependencies
         run: npm ci --prefix documentation
 
+      - name: Check generated API documentation
+        run: npm run docs:check
+
       - name: Run documentation checks
         run: npm run docs:test
 
-      - name: Generate and build documentation
-        run: npm run docs:build
-
-      - name: Verify generated API documentation
-        run: |
-          git diff --exit-code -- documentation/it/api/grid-controller.md documentation/en/api/grid-controller.md
+      - name: Build checked documentation
+        run: npm --prefix documentation run build && node scripts/sync-documentation.mjs
 
   test-and-build:
     runs-on: ubuntu-latest

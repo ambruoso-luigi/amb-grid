@@ -56,7 +56,7 @@ export function generatedArtifactPaths(root) {
   return [...found.keys()].sort();
 }
 
-export function planArtifacts(root, outputs) {
+export function planArtifacts(root, outputs, { allowConflicts = false } = {}) {
   const expected = new Map(), existing = new Map();
   const rootStat = stat(resolve(root));
   if (!rootStat?.isDirectory() || rootStat.isSymbolicLink()) throw new Error('Invalid documentation root');
@@ -78,7 +78,11 @@ export function planArtifacts(root, outputs) {
     if (!entry) plan.push({ action: 'create', path, content });
     else {
       const previous = readFileSync(destination, 'utf8');
-      if (!generated(previous)) throw new Error(`Refusing to overwrite non-generated artifact: ${path}`);
+      if (!generated(previous)) {
+        if (!allowConflicts) throw new Error(`Refusing to overwrite non-generated artifact: ${path}`);
+        plan.push({ action: 'conflict', path, previous });
+        continue;
+      }
       if (normalize(previous) === normalize(content)) plan.push({ action: 'keep', path, previous });
       else plan.push({ action: 'update', path, previous, content: previous.includes('\r\n') ? normalize(content).replace(/\n/g, '\r\n') : normalize(content) });
     }
@@ -92,11 +96,13 @@ export function planArtifacts(root, outputs) {
 export function validateArtifactPlan(root, plan) {
   const seen = new Set();
   for (const operation of plan) {
-    if (seen.has(operation.path) || !['create', 'update', 'keep', 'remove'].includes(operation.action)) throw new Error(`Invalid artifact operation: ${operation.path}`);
+    if (seen.has(operation.path) || !['create', 'update', 'keep', 'remove', 'conflict'].includes(operation.action)) throw new Error(`Invalid artifact operation: ${operation.path}`);
     seen.add(operation.path);
     const path = safeTarget(root, operation.path), entry = stat(path);
     if (operation.action === 'create') {
       if (entry || !generated(operation.content || '')) throw new Error(`Invalid artifact creation: ${operation.path}`);
+    } else if (operation.action === 'conflict') {
+      if (!entry || typeof operation.previous !== 'string' || generated(operation.previous) || readFileSync(path, 'utf8') !== operation.previous) throw new Error(`Artifact changed since planning: ${operation.path}`);
     } else {
       if (!entry || typeof operation.previous !== 'string' || !generated(operation.previous) || readFileSync(path, 'utf8') !== operation.previous) throw new Error(`Artifact changed since planning: ${operation.path}`);
       if (operation.action === 'update' && !generated(operation.content || '')) throw new Error(`Invalid artifact update: ${operation.path}`);
@@ -106,6 +112,7 @@ export function validateArtifactPlan(root, plan) {
 
 export function applyArtifactPlan(root, plan, { write = writeFileSync } = {}) {
   validateArtifactPlan(root, plan);
+  if (plan.some(operation => operation.action === 'conflict')) throw new Error('Cannot apply artifact plan with conflicts');
   for (const operation of plan) if (operation.action === 'create' || operation.action === 'update') {
     const path = safeTarget(root, operation.path);
     mkdirSync(dirname(path), { recursive: true });
@@ -117,4 +124,11 @@ export function applyArtifactPlan(root, plan, { write = writeFileSync } = {}) {
     if (!stat(path) || readFileSync(path, 'utf8') !== operation.previous || !generated(operation.previous)) throw new Error(`Artifact changed before removal: ${operation.path}`);
     unlinkSync(path);
   }
+}
+
+export function formatArtifactDrift(plan) {
+  const labels = { create: 'Missing', update: 'Outdated', remove: 'Obsolete', conflict: 'Non-generated conflict' };
+  const changes = plan.filter(operation => labels[operation.action]).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+  if (!changes.length) return '';
+  return ['Generated API documentation is out of sync:', ...changes.map(operation => `  ${labels[operation.action]}: ${operation.path}`), ...(changes.some(operation => operation.action === 'conflict') ? ['Resolve non-generated file conflicts before regenerating.'] : []), 'Run npm run docs:api:generate to regenerate the API documentation.'].join('\n');
 }
