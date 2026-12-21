@@ -100,7 +100,7 @@ export const createDataMethods = ({
      * Grid save payload or remove technical fields. Returned row objects should
      * be treated as read-only because direct changes may bypass CRUD tracking.
      *
-     * @param {...any} args - Optional arguments used to select the requested rows.
+     * @param {...unknown[]} args - Optional arguments used to select the requested rows.
      * @returns {object[]} Current row data.
      */
     getData(...args) {
@@ -117,7 +117,7 @@ export const createDataMethods = ({
      * This method reads the current grid state without modifying filters,
      * search, pagination, selection, or AMB Grid CRUD state.
      *
-     * @param {...any} args - Optional arguments used to select the row range.
+     * @param {...unknown[]} args - Optional arguments used to select the row range.
      * @returns {number} Number of rows in the requested range.
      */
     getDataCount(...args) {
@@ -132,6 +132,7 @@ export const createDataMethods = ({
      * baseline. Pending changes and application errors from the previous
      * dataset are intentionally discarded, while validators and CRUD
      * subscriptions remain active.
+     * Applications should resolve or confirm pending changes before loading.
      *
      * A rejected internal operation leaves the previous tracking unchanged and
      * rejects with the same error. On success, the resolved value is preserved
@@ -141,8 +142,8 @@ export const createDataMethods = ({
      * A pending operation may reject if destruction prevents its CRUD rebase.
      * Already delegated work is not rolled back and HTTP requests are not aborted.
      *
-     * @param {...*} args - Data-loading arguments forwarded without transformation.
-     * @returns {Promise<*>|*|false} Replacement result, or `false` when unavailable.
+     * @param {...unknown[]} args - Data-loading arguments forwarded without transformation.
+     * @returns {unknown|Promise<unknown>|false} Replacement result, or `false` when unavailable.
      */
     setData(...args) {
         return dataOperationAndRebase(table, crud, lifecycle, 'setData', args);
@@ -157,6 +158,7 @@ export const createDataMethods = ({
      * Pending changes and application errors from the previous dataset are
      * intentionally discarded, while validators and CRUD subscriptions remain
      * active.
+     * Applications should resolve or confirm pending changes before replacement.
      *
      * A rejected internal operation leaves the previous tracking unchanged and
      * rejects with the same error. On success, the resolved value is preserved
@@ -166,8 +168,8 @@ export const createDataMethods = ({
      * A pending operation may reject if destruction prevents its CRUD rebase.
      * Already delegated work is not rolled back and HTTP requests are not aborted.
      *
-     * @param {...*} args - Data-replacement arguments forwarded without transformation.
-     * @returns {Promise<*>|*|false} Replacement result, or `false` when unavailable.
+     * @param {...unknown[]} args - Data-replacement arguments forwarded without transformation.
+     * @returns {unknown|Promise<unknown>|false} Replacement result, or `false` when unavailable.
      */
     replaceData(...args) {
         return dataOperationAndRebase(table, crud, lifecycle, 'replaceData', args);
@@ -192,10 +194,10 @@ export const createDataMethods = ({
      * An accepted pending import may reject if destruction prevents its rebase;
      * application callbacks and external requests need application cancellation.
      *
-     * @param {*} format - Supported importer name or custom importer.
-     * @param {*} accept - Supported file-picker accept value.
-     * @param {*} reader - Supported file reader mode.
-     * @returns {Promise<*>|false} Resolved runtime import result, or `false`.
+     * @param {unknown} format - Supported importer name or custom importer.
+     * @param {unknown} accept - Supported file-picker accept value.
+     * @param {unknown} reader - Supported file reader mode.
+     * @returns {Promise<unknown>|false} Resolved runtime import result, or `false`.
      */
     import(format, accept, reader) {
         if (
@@ -236,7 +238,7 @@ export const createDataMethods = ({
      * A pending clear can reject if destruction prevents rebasing; rows already
      * removed by the engine are not automatically restored.
      *
-     * @returns {Promise<*>|false} Preserved internal result after rebase, or `false`.
+     * @returns {unknown|Promise<unknown>|false} Preserved internal result after rebase, or `false`.
      */
     clearData() {
         return dataOperationAndRebase(
@@ -256,14 +258,15 @@ export const createDataMethods = ({
      * technical fields. A position identifier is resolved to a managed row
      * component when possible, then the operation delegates internally in one
      * batch while preserving the internal table engine result.
+     * Added rows are tracked as `new`.
      *
      * Rejections propagate unchanged. The operation does not focus, scroll,
      * select, change pages, or expand managed rows.
      *
      * @param {object[]} rowsData - Application row objects to add as managed rows.
-     * @param {*} addToTop - Position flag forwarded without normalization.
-     * @param {*} [positionIdentifier] - AMB identifier or internal position lookup.
-     * @returns {Promise<object[]>|false} Preserved internal result, or `false`.
+     * @param {unknown} addToTop - Position flag forwarded without normalization.
+     * @param {unknown} [positionIdentifier] - AMB identifier or internal position lookup.
+     * @returns {Promise<object[]>|false} Preserved internal result, or `false` for invalid input or an unavailable operation.
      */
     addData(rowsData, addToTop, positionIdentifier) {
         if (!crud || typeof crud.addData !== 'function') {
@@ -300,7 +303,7 @@ export const createDataMethods = ({
      * advanced engine access.
      *
      * @param {object[]} rowsData - Partial patches for existing managed rows.
-     * @returns {Promise<void>|false} Completion Promise, or `false` when unavailable.
+     * @returns {Promise<void>|false} Completion Promise, or `false` for invalid input or an unavailable operation.
      */
     updateData(rowsData) {
         if (!crud || typeof crud.updateData !== 'function') {
@@ -326,7 +329,7 @@ export const createDataMethods = ({
      * access and can bypass the AMB CRUD lifecycle.
      *
      * @param {object[]} rowsData - Mixed application objects to update or add.
-     * @returns {Promise<object[]>|false} Managed Row Components, or `false`.
+     * @returns {Promise<object[]>|false} Managed Row Components, or `false` for invalid input or an unavailable operation.
      */
     updateOrAddData(rowsData) {
         if (!crud || typeof crud.updateOrAddData !== 'function') {
@@ -345,7 +348,7 @@ export const createDataMethods = ({
      * Returned objects are the current runtime row data and should be treated
      * as read-only. Direct mutations may bypass AMB Grid CRUD tracking.
      *
-     * @param {...*} args - Filter definition arguments.
+     * @param {...unknown[]} args - Filter definition arguments.
      * @returns {object[]} Matching row data.
      */
     searchData(...args) {

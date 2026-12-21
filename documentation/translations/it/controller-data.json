@@ -1,0 +1,297 @@
+[
+  {
+    "id": "controller.addData.description",
+    "hash": "ab565dcf3b56401c884bdad4c4cd8b20de5ac5fa8e1b8751d2d6bebaf36c21f8",
+    "text": "Aggiunge più righe gestite tramite il controller AMB Grid.\n\nGli oggetti forniti restano invariati mentre viene preparato un inserimento CRUD con identificativi temporanei e campi tecnici gestiti da AMB. Quando possibile, l’identificativo di posizione viene risolto nel componente riga gestito; l’operazione viene poi eseguita in un unico batch, conservando il risultato del motore. Le righe aggiunte vengono tracciate come `new`.\n\nGli errori si propagano senza modifiche. L’operazione non modifica focus, scorrimento, selezione o pagina e non espande le righe gestite."
+  },
+  {
+    "id": "controller.addData.implementation.params.addToTop",
+    "hash": "ff800643108be02833e57e6db90ff833c5ba5411f4e2b51ac37c0415d1b606f8",
+    "text": "Flag di posizione inoltrato senza normalizzazione."
+  },
+  {
+    "id": "controller.addData.implementation.params.positionIdentifier",
+    "hash": "b77d92438a874dcba75bfbc314186f8cc5a90db6a2c4c338f82d9c0a0fd0fbab",
+    "text": "Identificativo AMB o riferimento di posizione interno."
+  },
+  {
+    "id": "controller.addData.implementation.params.rowsData",
+    "hash": "5ac8514278ee911d8512e85062d3594b9a1bb0456f58f3807c7044652e560fc3",
+    "text": "Oggetti riga applicativi da aggiungere come righe gestite."
+  },
+  {
+    "id": "controller.addData.implementation.returns",
+    "hash": "ceed725304bff67ed1db310c6fc362b82bb57632519c8496cdf00d5050dcba33",
+    "text": "Risultato interno conservato oppure `false` per input non valido o operazione non disponibile."
+  },
+  {
+    "id": "controller.addData.params.addToTop",
+    "hash": "ff800643108be02833e57e6db90ff833c5ba5411f4e2b51ac37c0415d1b606f8",
+    "text": "Flag di posizione inoltrato senza normalizzazione."
+  },
+  {
+    "id": "controller.addData.params.positionIdentifier",
+    "hash": "b77d92438a874dcba75bfbc314186f8cc5a90db6a2c4c338f82d9c0a0fd0fbab",
+    "text": "Identificativo AMB o riferimento di posizione interno."
+  },
+  {
+    "id": "controller.addData.params.rowsData",
+    "hash": "5ac8514278ee911d8512e85062d3594b9a1bb0456f58f3807c7044652e560fc3",
+    "text": "Oggetti riga applicativi da aggiungere come righe gestite."
+  },
+  {
+    "id": "controller.addData.returns",
+    "hash": "ceed725304bff67ed1db310c6fc362b82bb57632519c8496cdf00d5050dcba33",
+    "text": "Risultato interno conservato oppure `false` per input non valido o operazione non disponibile."
+  },
+  {
+    "id": "controller.clearData.description",
+    "hash": "20015d6056068ccd8e55bb54208879defbb8cc05e54e01a88a6a1e7810feb758",
+    "text": "Rimuove tutte le righe runtime tramite il controller AMB Grid.\n\nLe modifiche pendenti del dataset precedente vengono scartate. Dopo la riuscita della rimozione, AMB Grid elimina snapshot ed errori applicativi associati e attende che la baseline CRUD vuota sia coerente. Validator, sottoscrizioni CRUD, configurazione, progressione degli identificativi temporanei e lifecycle attivo rimangono disponibili.\n\nGli errori dell’operazione e del rebase si propagano senza rollback automatico. Le chiamate dirette a `grid.table.clearData()` sono un accesso avanzato al motore e possono aggirare la sincronizzazione CRUD.\n\nUn controller invalidato restituisce false senza delegare l’operazione. Una rimozione pendente può fallire se la distruzione impedisce il rebase; le righe già rimosse non vengono ripristinate automaticamente."
+  },
+  {
+    "id": "controller.clearData.implementation.returns",
+    "hash": "481769d2dc84a758b91880d2ace230a840faabc5749168a1fa2a6d45855089fc",
+    "text": "Risultato interno conservato dopo il rebase oppure `false`."
+  },
+  {
+    "id": "controller.clearData.returns",
+    "hash": "481769d2dc84a758b91880d2ace230a840faabc5749168a1fa2a6d45855089fc",
+    "text": "Risultato interno conservato dopo il rebase oppure `false`."
+  },
+  {
+    "id": "controller.getAjaxUrl.description",
+    "hash": "b41058b7608b3fdd045bbd4a889218fe79d21a3452d9c84da04babbd910f4a02",
+    "text": "Restituisce l’URL AJAX corrente usato dalla griglia.\n\nIl risultato è l’URL configurato per il caricamento dei dati oppure l’ultimo URL fornito a un’operazione di caricamento. Non include i parametri di paginazione, filtro e ordinamento generati per le singole richieste.\n\nÈ un’operazione di sola lettura: non carica dati e non modifica lo stato CRUD AMB Grid."
+  },
+  {
+    "id": "controller.getAjaxUrl.implementation.returns",
+    "hash": "82b13b853b83f97a966a744699c90872a305da35ba4e98769c97e54d77b8fb39",
+    "text": "URL AJAX corrente dei dati oppure stringa vuota se non impostato."
+  },
+  {
+    "id": "controller.getAjaxUrl.returns",
+    "hash": "82b13b853b83f97a966a744699c90872a305da35ba4e98769c97e54d77b8fb39",
+    "text": "URL AJAX corrente dei dati oppure stringa vuota se non impostato."
+  },
+  {
+    "id": "controller.getData.description",
+    "hash": "e177d895f0050f9ba3aea72d56ef0a17b616472c56c271653a9ce65a0bef3d5d",
+    "text": "Restituisce i dati correnti della griglia.\n\nÈ possibile specificare un intervallo di righe; per esempio, `\"active\"` restituisce le righe incluse dopo l’applicazione di filtri e ricerca.\n\nRestituisce i dati runtime senza modifiche, senza creare un payload di salvataggio AMB Grid né rimuovere i campi tecnici. Gli oggetti riga restituiti vanno trattati come sola lettura perché modifiche dirette possono aggirare il tracking CRUD."
+  },
+  {
+    "id": "controller.getData.implementation.params.args",
+    "hash": "58efad58c6ac2a14d5a1a15a2bdcb8a2e7657110f5e198f1df7bc7180ffb3bd9",
+    "text": "Argomenti facoltativi per selezionare le righe richieste."
+  },
+  {
+    "id": "controller.getData.implementation.returns",
+    "hash": "062ed665d67768034a6166fce2a9f2471cd80644a08ce0a77ccc3266639ed0e9",
+    "text": "Dati correnti delle righe."
+  },
+  {
+    "id": "controller.getData.params.args",
+    "hash": "58efad58c6ac2a14d5a1a15a2bdcb8a2e7657110f5e198f1df7bc7180ffb3bd9",
+    "text": "Argomenti facoltativi per selezionare le righe richieste."
+  },
+  {
+    "id": "controller.getData.returns",
+    "hash": "062ed665d67768034a6166fce2a9f2471cd80644a08ce0a77ccc3266639ed0e9",
+    "text": "Dati correnti delle righe."
+  },
+  {
+    "id": "controller.getDataCount.description",
+    "hash": "046fafd94fe9cbb0407ac5f4c407fdd86492e876559ce28c68d6c31e53234d51",
+    "text": "Restituisce il numero di righe nell’intervallo richiesto.\n\nÈ possibile specificare un intervallo; per esempio, `\"active\"` conta le righe incluse dopo l’applicazione di filtri e ricerca.\n\nLegge lo stato corrente senza modificare filtri, ricerca, paginazione, selezione o stato CRUD AMB Grid."
+  },
+  {
+    "id": "controller.getDataCount.implementation.params.args",
+    "hash": "ffd478b34b3242d18a7e2361d048edda4bda91d1f177c515a935ba6fa4dd88ca",
+    "text": "Argomenti facoltativi per selezionare l’intervallo di righe."
+  },
+  {
+    "id": "controller.getDataCount.implementation.returns",
+    "hash": "5b832f93d7655db38c681b03cc6931840cb8026ba23d88960cb7bc631099e19d",
+    "text": "Numero di righe nell’intervallo richiesto."
+  },
+  {
+    "id": "controller.getDataCount.params.args",
+    "hash": "ffd478b34b3242d18a7e2361d048edda4bda91d1f177c515a935ba6fa4dd88ca",
+    "text": "Argomenti facoltativi per selezionare l’intervallo di righe."
+  },
+  {
+    "id": "controller.getDataCount.returns",
+    "hash": "5b832f93d7655db38c681b03cc6931840cb8026ba23d88960cb7bc631099e19d",
+    "text": "Numero di righe nell’intervallo richiesto."
+  },
+  {
+    "id": "controller.import.description",
+    "hash": "089e7fc8191cd49d1737757d94c0ea763ec8a4ef0a5be0cda62cebb74b12c1ea",
+    "text": "Avvia il flusso di importazione di un file locale e sostituisce il dataset corrente.\n\nImporter, tipi di file accettati e reader vengono inoltrati senza modifiche. Dopo l’importazione riuscita, tutte le righe importate diventano la nuova baseline CRUD pulita di AMB Grid: modifiche pendenti, snapshot ed errori del dataset precedente vengono scartati. L’applicazione deve richiedere l’eventuale conferma prima di iniziare.\n\nColonne, validator, associazioni lookup, configurazione della ricerca e risorse del lifecycle restano attivi. La generazione automatica delle colonne runtime è esclusa perché può aggirare la pipeline delle colonne AMB Grid. Gli errori runtime e di rebase si propagano senza rollback; dopo un errore di rebase il dataset runtime può già contenere le righe importate.\n\nUn controller invalidato restituisce false senza avviare l’importazione. Un’importazione già accettata può fallire se la distruzione impedisce il rebase; callback applicative e richieste esterne richiedono una cancellazione gestita dall’applicazione."
+  },
+  {
+    "id": "controller.import.implementation.params.accept",
+    "hash": "4cf2cf133279246cd8da9fcb701a1a11ad7606b4857fc78a48d4b4605a99d314",
+    "text": "Valore accept supportato dal selettore dei file."
+  },
+  {
+    "id": "controller.import.implementation.params.format",
+    "hash": "68e9869a2e5ab33177f30461c5139f85872e2eb328237c7510db0926b6a17e9a",
+    "text": "Nome di un importer supportato o importer personalizzato."
+  },
+  {
+    "id": "controller.import.implementation.params.reader",
+    "hash": "3d110187e2311598e050763d4e0e5663e81bae3c73af6f57f66122f3fe2ac6d7",
+    "text": "Modalità supportata del reader dei file."
+  },
+  {
+    "id": "controller.import.implementation.returns",
+    "hash": "fb273fe99e8b336d65ca6a7ae4bdb93f2c9f6f88296fa068479eba05170c17d1",
+    "text": "Risultato runtime dell’importazione oppure `false`."
+  },
+  {
+    "id": "controller.import.params.accept",
+    "hash": "4cf2cf133279246cd8da9fcb701a1a11ad7606b4857fc78a48d4b4605a99d314",
+    "text": "Valore accept supportato dal selettore dei file."
+  },
+  {
+    "id": "controller.import.params.format",
+    "hash": "68e9869a2e5ab33177f30461c5139f85872e2eb328237c7510db0926b6a17e9a",
+    "text": "Nome di un importer supportato o importer personalizzato."
+  },
+  {
+    "id": "controller.import.params.reader",
+    "hash": "3d110187e2311598e050763d4e0e5663e81bae3c73af6f57f66122f3fe2ac6d7",
+    "text": "Modalità supportata del reader dei file."
+  },
+  {
+    "id": "controller.import.returns",
+    "hash": "fb273fe99e8b336d65ca6a7ae4bdb93f2c9f6f88296fa068479eba05170c17d1",
+    "text": "Risultato runtime dell’importazione oppure `false`."
+  },
+  {
+    "id": "controller.replaceData.description",
+    "hash": "1296b3c94d4058aec1187436ca303ff969b34240ef6991b3ee43236d26ff470f",
+    "text": "Sostituisce silenziosamente i dati runtime tramite il controller AMB Grid.\n\nL’operazione conserva il comportamento di sostituzione del motore e, soltanto dopo la riuscita, registra tutte le righe caricate come nuova baseline CRUD. Le modifiche pendenti e gli errori applicativi del dataset precedente vengono scartati, mentre validator e sottoscrizioni CRUD restano attivi. L’applicazione dovrebbe risolvere o confermare le modifiche pendenti prima della sostituzione.\n\nUn’operazione rifiutata lascia invariato il tracking precedente e propaga lo stesso errore. In caso di successo il valore restituito viene conservato dopo che ogni riga ha uno stato CRUD pulito.\n\nDopo l’invalidazione del controller restituisce false senza delegare al motore. Un’operazione pendente può fallire se la distruzione impedisce il rebase CRUD. Il lavoro già delegato non viene annullato e le richieste HTTP non vengono interrotte."
+  },
+  {
+    "id": "controller.replaceData.implementation.params.args",
+    "hash": "5f5466a8b9d82e5b15b07279f7d49ca497ee1d06c9a34b22d103794ef51028f6",
+    "text": "Argomenti di sostituzione dei dati inoltrati senza trasformazioni."
+  },
+  {
+    "id": "controller.replaceData.implementation.returns",
+    "hash": "5d8e8f6beda8b1b7933ea9825f99e3241c6f0fcff3c0c0e6e304243853e89e10",
+    "text": "Risultato della sostituzione oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.replaceData.params.args",
+    "hash": "5f5466a8b9d82e5b15b07279f7d49ca497ee1d06c9a34b22d103794ef51028f6",
+    "text": "Argomenti di sostituzione dei dati inoltrati senza trasformazioni."
+  },
+  {
+    "id": "controller.replaceData.returns",
+    "hash": "5d8e8f6beda8b1b7933ea9825f99e3241c6f0fcff3c0c0e6e304243853e89e10",
+    "text": "Risultato della sostituzione oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.searchData.description",
+    "hash": "39c283293e59527a91894fe7b735c734915e9c597ea722a816b799d9c61de8a1",
+    "text": "Restituisce i dati delle righe che soddisfano una definizione di filtro.\n\nLa ricerca è occasionale e non modifica i filtri programmati, i filtri delle intestazioni o lo stato della ricerca globale AMB Grid.\n\nGli oggetti restituiti sono i dati runtime correnti e vanno trattati come sola lettura: modifiche dirette possono aggirare il tracking CRUD AMB Grid."
+  },
+  {
+    "id": "controller.searchData.implementation.params.args",
+    "hash": "946d9d2e6a1b19b4bd433711cd40b0919d806ce934f90feb89b63df74dc4c142",
+    "text": "Argomenti della definizione del filtro."
+  },
+  {
+    "id": "controller.searchData.implementation.returns",
+    "hash": "66baa759eb6e50a4808d2ba9771c4b69032f9c80cc83df5b1afdfd2abe3c69b9",
+    "text": "Dati delle righe corrispondenti."
+  },
+  {
+    "id": "controller.searchData.params.args",
+    "hash": "946d9d2e6a1b19b4bd433711cd40b0919d806ce934f90feb89b63df74dc4c142",
+    "text": "Argomenti della definizione del filtro."
+  },
+  {
+    "id": "controller.searchData.returns",
+    "hash": "66baa759eb6e50a4808d2ba9771c4b69032f9c80cc83df5b1afdfd2abe3c69b9",
+    "text": "Dati delle righe corrispondenti."
+  },
+  {
+    "id": "controller.setData.description",
+    "hash": "17fc3b9698b31760f11298d4522707cf7c421cf875449a83deb1f327a92744c7",
+    "text": "Sostituisce i dati runtime tramite il controller AMB Grid.\n\nSoltanto dopo la riuscita dell’operazione, tutte le righe gestite caricate vengono registrate come nuova baseline CRUD. Le modifiche pendenti e gli errori applicativi del dataset precedente vengono scartati, mentre validator e sottoscrizioni CRUD restano attivi. L’applicazione dovrebbe risolvere o confermare le modifiche pendenti prima del caricamento.\n\nUn’operazione rifiutata lascia invariato il tracking precedente e propaga lo stesso errore. In caso di successo il valore restituito viene conservato dopo che ogni riga ha uno stato CRUD pulito.\n\nDopo l’invalidazione del controller restituisce false senza delegare al motore. Un’operazione pendente può fallire se la distruzione impedisce il rebase CRUD. Il lavoro già delegato non viene annullato e le richieste HTTP non vengono interrotte."
+  },
+  {
+    "id": "controller.setData.implementation.params.args",
+    "hash": "baea9ab20e1c19dd3f43366b0e215fb64ebc6afc5dc019f4b553b72c4f809f2f",
+    "text": "Argomenti di caricamento dei dati inoltrati senza trasformazioni."
+  },
+  {
+    "id": "controller.setData.implementation.returns",
+    "hash": "5d8e8f6beda8b1b7933ea9825f99e3241c6f0fcff3c0c0e6e304243853e89e10",
+    "text": "Risultato della sostituzione oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.setData.params.args",
+    "hash": "baea9ab20e1c19dd3f43366b0e215fb64ebc6afc5dc019f4b553b72c4f809f2f",
+    "text": "Argomenti di caricamento dei dati inoltrati senza trasformazioni."
+  },
+  {
+    "id": "controller.setData.returns",
+    "hash": "5d8e8f6beda8b1b7933ea9825f99e3241c6f0fcff3c0c0e6e304243853e89e10",
+    "text": "Risultato della sostituzione oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.updateData.description",
+    "hash": "7ad40603fdb69564c491ea0c3768a4361fa69454f6e8475b7ac4b4ba2ddd36d7",
+    "text": "Aggiorna parzialmente più righe esistenti tramite il controller AMB Grid.\n\nOgni oggetto è una patch parziale di dati applicativi identificata tramite id backend o temporaneo. Righe sconosciute o eliminate, identificativi mancanti e patch prive di campi applicativi vengono ignorati. I campi tecnici non possono essere sovrascritti; AMB Grid gestisce stato CRUD, confronto con la baseline, validazione e indicatori di errore. Non vengono aggiunte nuove righe.\n\nL’elaborazione è sequenziale e non atomica. Un aggiornamento rifiutato interrompe le patch successive, conserva quelle precedenti e propaga lo stesso errore senza rollback. Le modifiche massive dirette al motore costituiscono un accesso avanzato."
+  },
+  {
+    "id": "controller.updateData.implementation.params.rowsData",
+    "hash": "31de2eae4f7fd92bf5648f32fae538b8945fa352883c9f3a3aeb820edafe4a45",
+    "text": "Patch parziali per righe gestite esistenti."
+  },
+  {
+    "id": "controller.updateData.implementation.returns",
+    "hash": "d80d9e5957604f432da0fdb9d71568c021e654ee1eaa689dc83883522c2a3a95",
+    "text": "Promise di completamento oppure `false` per input non valido o operazione non disponibile."
+  },
+  {
+    "id": "controller.updateData.params.rowsData",
+    "hash": "31de2eae4f7fd92bf5648f32fae538b8945fa352883c9f3a3aeb820edafe4a45",
+    "text": "Patch parziali per righe gestite esistenti."
+  },
+  {
+    "id": "controller.updateData.returns",
+    "hash": "d80d9e5957604f432da0fdb9d71568c021e654ee1eaa689dc83883522c2a3a95",
+    "text": "Promise di completamento oppure `false` per input non valido o operazione non disponibile."
+  },
+  {
+    "id": "controller.updateOrAddData.description",
+    "hash": "e6988ce870706bc35803e29f855a65c991e1e7cadda200a5dcfc9a50bf093d56",
+    "text": "Aggiorna le righe gestite esistenti oppure aggiunge quelle mancanti tramite AMB Grid.\n\nGli oggetti applicativi vengono elaborati in sequenza e identificati tramite id backend o temporaneo. Le righe esistenti conservano tracking e validazione AMB; quelle mancanti diventano `new` con i normali identificativi tecnici e la numerazione. Le righe eliminate restano invariate. Gli identificativi duplicati osservano le operazioni precedenti e il risultato conserva identità e ordine di completamento di ogni Row Component aggiornato o aggiunto.\n\nL’operazione non è atomica. Gli errori si propagano senza modifiche, il lavoro completato rimane applicato, gli elementi successivi vengono saltati e non avviene alcun rollback automatico. L’accesso diretto per upsert tramite `grid.table` è avanzato e può aggirare il ciclo CRUD AMB."
+  },
+  {
+    "id": "controller.updateOrAddData.implementation.params.rowsData",
+    "hash": "d0d81e3f39e7e1d8888e2a7930c7f0afb51c34c97b8178bd223781cfea5e8df3",
+    "text": "Oggetti applicativi da aggiornare o aggiungere."
+  },
+  {
+    "id": "controller.updateOrAddData.implementation.returns",
+    "hash": "294c90b03e84646c15a179dabb9121b68730a3dd170f8dda4175e1b9ddca19ee",
+    "text": "Row Component gestiti oppure `false` per input non valido o operazione non disponibile."
+  },
+  {
+    "id": "controller.updateOrAddData.params.rowsData",
+    "hash": "d0d81e3f39e7e1d8888e2a7930c7f0afb51c34c97b8178bd223781cfea5e8df3",
+    "text": "Oggetti applicativi da aggiornare o aggiungere."
+  },
+  {
+    "id": "controller.updateOrAddData.returns",
+    "hash": "294c90b03e84646c15a179dabb9121b68730a3dd170f8dda4175e1b9ddca19ee",
+    "text": "Row Component gestiti oppure `false` per input non valido o operazione non disponibile."
+  }
+]

@@ -54,7 +54,9 @@ export function formatType(value, indent = '') {
   }).join('\n')}\n${indent}}`;
 }
 const signature = (name, params, returns, prefix = '') => {
-  const entries = params.filter(p => !p.name.includes('.')).map(p => `${p.name}${p.optional ? '?' : ''}${p.originalType ? `: ${p.originalType}` : ''}`);
+  const entries = params.filter(p => !p.name.includes('.')).map(p => p.originalType?.startsWith('...')
+    ? `...${p.name}: ${p.originalType.slice(3)}`
+    : `${p.name}${p.optional ? '?' : ''}${p.originalType ? `: ${p.originalType}` : ''}`);
   const joined = entries.join(', ');
   const args = joined.length > 78 || entries.length > 3 ? `\n  ${entries.join(',\n  ')}\n` : joined;
   return `${prefix ? `${prefix}.` : ''}${name}(${args})${returns[0]?.originalType ? `: ${formatType(returns[0].originalType)}` : ''}`;
@@ -68,13 +70,13 @@ const typeReference = (text, types, id) => {
   const href = types.resolve(name, id);
   return href ? `[${code(name)}](${href})${array ? '[]' : ''}` : code(text);
 };
-function table(items, locale, types) {
+function table(items, locale, types, callable = false) {
   if (!items.length) return '';
   const hasDefault = items.some(p => p.defaultvalue !== undefined);
   const headers = locale === 'it' ? ['Parametro', 'Tipo', 'Obbligatorio', 'Predefinito', 'Descrizione'] : ['Parameter', 'Type', 'Required', 'Default', 'Description'];
   if (!hasDefault) headers.splice(3, 1);
   const rows = items.map(p => {
-    const row = [code(p.name), typeReference(p.originalType || '', types, p.referenceId), p.optional ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
+    const row = [code(p.name), typeReference(p.originalType || '', types, p.referenceId), p.optional || (callable && p.originalType?.startsWith('...')) ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
     if (hasDefault) row.push(p.defaultvalue === undefined ? '—' : code(p.defaultvalue));
     row.push(description(p.description).replace(/\n+/g, '<br>'));
     return `| ${row.join(' | ')} |`;
@@ -90,11 +92,11 @@ function block(item, locale, types, warnings, anchor, prefix, notice, links) {
     if (locale === 'it' && !warningIt[warning.code]) throw new Error(`Missing warning translation: ${warning.code}`);
     out.push(`> ${locale === 'it' ? 'Nota sul contratto' : 'Contract note'}: ${description(locale === 'it' ? warningIt[warning.code](...(warning.args || [])) : warning.text)}`, '');
   }
-  if (item.params.length) out.push(`#### ${locale === 'it' ? 'Parametri' : 'Parameters'}`, '', table(item.params, locale, types), '');
+  if (item.params.length) out.push(`#### ${locale === 'it' ? 'Parametri' : 'Parameters'}`, '', table(item.params, locale, types, true), '');
   const publicParams = item.params.filter(p => !p.name.includes('.'));
   const implParams = item.implementation?.params.filter(p => !p.name.includes('.')) || [];
   if (item.publicContract?.status === 'resolved' && implParams.some(p => !publicParams.some(q => q.name === p.name && q.originalType === p.originalType && !!q.optional === !!p.optional))) {
-    out.push(`#### ${locale === 'it' ? 'Parametri JSDoc dell’implementazione' : 'Implementation JSDoc parameters'}`, '', table(item.implementation.params, locale, types), '');
+    out.push(`#### ${locale === 'it' ? 'Parametri JSDoc dell’implementazione' : 'Implementation JSDoc parameters'}`, '', table(item.implementation.params, locale, types, true), '');
   }
   if (item.returns.length) out.push(`#### ${locale === 'it' ? 'Valore restituito' : 'Returns'}`, '', ...item.returns.map(r => `${typeReference(r.originalType, types, r.referenceId)}${r.description ? ` — ${description(r.description)}` : ''}`), '');
   const implementationReturn = item.implementation?.returns[0]?.originalType;

@@ -898,7 +898,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#getAjaxUrl",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getData",
@@ -909,7 +909,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#getData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getDataCount",
@@ -920,7 +920,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#getDataCount",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setData",
@@ -931,7 +931,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#setData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.replaceData",
@@ -942,7 +942,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#replaceData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.import",
@@ -953,7 +953,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#import",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.addData",
@@ -964,7 +964,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#addData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.updateData",
@@ -975,7 +975,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#updateData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.updateOrAddData",
@@ -986,7 +986,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#updateOrAddData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearData",
@@ -997,7 +997,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#clearData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.searchData",
@@ -1008,7 +1008,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/data-methods.js#searchData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getSheetDefinitions",

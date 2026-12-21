@@ -697,7 +697,11 @@ test('validates all real public inventories using one shared extraction', async 
   assert.deepEqual(normalized.warnings.filter(warning => publishedController.includes(`controller.${warning.method}`)), []);
   const existingMethods = ['destroy', 'getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow', 'applyBackendIds', 'markRowSaved', 'validateChanges', 'addCellValidator', 'onCrud'].map(name => `controller.${name}`).sort();
   const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
-  assert.deepEqual(publishedController, [...existingMethods, ...newMethods].sort());
+  const dataMethods = ['getAjaxUrl', 'getData', 'getDataCount', 'searchData', 'setData', 'replaceData', 'clearData', 'addData', 'updateData', 'updateOrAddData', 'import'].map(name => `controller.${name}`).sort();
+  assert.equal(selectedController.length, 184);
+  assert.equal(publishedController.length, 27);
+  assert.equal(selectedController.length - publishedController.length, 157);
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
@@ -708,13 +712,18 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(destination.path, 'api/controller-crud-save');
     assert.equal(destination.anchor, index.get(id).name.toLowerCase());
   }
+  for (const id of dataMethods) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-data');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+  }
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());
     for (const section of page.sections) {
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, newMethods.includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
         assert.equal(index.get(symbol.id)?.kind, 'method');
       }
@@ -745,6 +754,7 @@ test('validates all real public inventories using one shared extraction', async 
   }
   assert.deepEqual(document, createDocumentModel(system.publication, index, contracts, editorial));
   assert.equal(catalogEntries.filter(entry => newMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
+  assert.equal(catalogEntries.filter(entry => dataMethods.some(id => entry.id.startsWith(`${id}.`))).length, 59);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -758,6 +768,18 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(output.content.includes('grid-controller.md#applybackendids'));
     assert.ok(output.content.includes('../guides/backend-partial-save.md'));
     assert.ok(output.content.includes(locale === 'it' ? 'non invia richieste al backend' : 'sends no backend request'));
+    const dataOutput = generated.find(item => item.path === `${locale}/api/controller-data.md`);
+    assert.ok(dataOutput);
+    assert.equal(dataOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-data.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const id of dataMethods) assert.ok(dataOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
+    assert.ok(dataOutput.content.includes('../guides/reading-loading-data.md#replace'));
+    assert.ok(dataOutput.content.includes('../guides/batch-data-operations.md#update'));
+    assert.ok(dataOutput.content.includes('grid-controller.md#getstatereport'));
+    assert.ok(dataOutput.content.includes('controller-crud-save.md#updateoraddrow'));
+    assert.ok(dataOutput.content.includes('grid.getData(...args: unknown[]): object[]'));
+    assert.match(dataOutput.content, /\| <code>args<\/code> \| <code>\.\.\.unknown\[\]<\/code> \| No \|/);
+    assert.ok(dataOutput.content.includes(locale === 'it' ? 'prima del caricamento' : 'before loading'));
+    assert.ok(dataOutput.content.includes(locale === 'it' ? 'input non valido' : 'invalid input'));
   }
   for (const locale of ['it', 'en']) {
     const localized = structuredClone(normalized);

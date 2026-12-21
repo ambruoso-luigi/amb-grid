@@ -188,67 +188,94 @@
       "titleIt": "Dati e importazione",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "reading",
+          "title": "Reading and Accessing Data",
+          "titleIt": "Lettura e accesso ai dati",
           "symbols": [
             {
               "id": "controller.getAjaxUrl",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getData",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getDataCount",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.setData",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.replaceData",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.import",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.addData",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.updateData",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.updateOrAddData",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.clearData",
-              "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.searchData",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "title": "Loading and Replacing Data",
+          "titleIt": "Caricamento e sostituzione",
+          "symbols": [
+            {
+              "id": "controller.setData",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.replaceData",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.clearData",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "batch",
+          "title": "Adding and Updating Data",
+          "titleIt": "Inserimento e aggiornamento",
+          "symbols": [
+            {
+              "id": "controller.addData",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.updateData",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.updateOrAddData",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "importing",
+          "title": "Importing Data",
+          "titleIt": "Importazione",
+          "symbols": [
+            {
+              "id": "controller.import",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getStateReport",
+        "controller.getSavePayload",
+        "controller.addRow",
+        "controller.updateOrAddRow"
       ]
     },
     {

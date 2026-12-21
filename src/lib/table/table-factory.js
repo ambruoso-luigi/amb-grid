@@ -203,20 +203,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
 };
 
 /**
- * Public controller returned by `AMB.table(...)`.
- *
- * The controller is the main AMB Grid API for data access, row operations,
- * selection, pagination, filters, search, validation, payload generation and
- * lifecycle cleanup.
- *
- * AMB Grid manages the underlying table engine internally. Advanced engine
- * access remains available for integration scenarios not covered by the
- * controller API, but normal application code should prefer the methods
- * exposed directly on this controller.
- *
- * `destroy()` releases the complete AMB-managed grid, including AMB event
- * bindings, lookup and large-text helpers, search helpers, floating messages,
- * dialogs, the CRUD layer and the internally managed table engine.
+ * Returns the current row data for an optional runtime range.
  *
  * @callback AMBGridDataGetter
  * @param {...unknown[]} args - Engine-compatible range arguments.
@@ -491,6 +478,21 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Public controller returned by `AMB.table(...)`.
+ *
+ * The controller is the main AMB Grid API for data access, row operations,
+ * selection, pagination, filters, search, validation, payload generation and
+ * lifecycle cleanup.
+ *
+ * AMB Grid manages the underlying table engine internally. Advanced engine
+ * access remains available for integration scenarios not covered by the
+ * controller API, but normal application code should prefer the methods
+ * exposed directly on this controller.
+ *
+ * `destroy()` releases the complete AMB-managed grid, including AMB event
+ * bindings, lookup and large-text helpers, search helpers, floating messages,
+ * dialogs, the CRUD layer and the internally managed table engine.
+ *
  * @typedef {object} AMBTableController
  * @property {object} table - Internal table engine instance for advanced integrations. Prefer controller methods for normal usage.
  * @property {CrudHelper} crud - Advanced, compatible access to the CRUD layer. Prefer direct controller methods for normal reports and save payloads.

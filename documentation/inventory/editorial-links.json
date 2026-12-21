@@ -21,5 +21,52 @@
     "symbol": "controller.markValidChangesSaved",
     "path": "guides/backend-partial-save",
     "labels": { "it": "Salvataggio parziale e riconciliazione con il backend", "en": "Partial save and backend reconciliation" }
+  },
+  {
+    "symbol": "controller.getData",
+    "path": "guides/reading-loading-data",
+    "labels": { "it": "Lettura e caricamento dei dati", "en": "Reading and loading data" }
+  },
+  {
+    "symbol": "controller.setData",
+    "path": "guides/reading-loading-data",
+    "anchor": "replace",
+    "labels": { "it": "Sostituzione del dataset", "en": "Replacing the dataset" }
+  },
+  {
+    "symbol": "controller.replaceData",
+    "path": "guides/reading-loading-data",
+    "anchor": "replace",
+    "labels": { "it": "Sostituzione del dataset", "en": "Replacing the dataset" }
+  },
+  {
+    "symbol": "controller.clearData",
+    "path": "guides/reading-loading-data",
+    "anchor": "clear-import",
+    "labels": { "it": "Svuotamento e importazione", "en": "Clearing and importing" }
+  },
+  {
+    "symbol": "controller.import",
+    "path": "guides/reading-loading-data",
+    "anchor": "clear-import",
+    "labels": { "it": "Svuotamento e importazione", "en": "Clearing and importing" }
+  },
+  {
+    "symbol": "controller.addData",
+    "path": "guides/batch-data-operations",
+    "anchor": "add",
+    "labels": { "it": "Inserimento di righe", "en": "Adding rows" }
+  },
+  {
+    "symbol": "controller.updateData",
+    "path": "guides/batch-data-operations",
+    "anchor": "update",
+    "labels": { "it": "Aggiornamento di righe esistenti", "en": "Updating existing rows" }
+  },
+  {
+    "symbol": "controller.updateOrAddData",
+    "path": "guides/batch-data-operations",
+    "anchor": "upsert",
+    "labels": { "it": "Aggiornamento o inserimento", "en": "Updating or adding rows" }
   }
 ]
