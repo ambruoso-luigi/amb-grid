@@ -5,6 +5,375 @@ outline: [2, 3]
 
 # Righe e celle
 
+## Lettura dei dati delle righe {#row-access}
+
+### getRowData {#getrowdata}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getRowData(identifier: unknown, transform?: unknown): unknown
+```
+
+Restituisce i dati gestiti di una riga tramite il controller AMB Grid.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+L’oggetto restituito contiene i dati riga gestiti dal motore. Modificarlo direttamente può aggirare il tracking CRUD AMB Grid: per le modifiche usa le API AMB Grid. Il selettore di trasformazione facoltativo viene inoltrato senza modifiche. Il risultato conserva la propria identità, inclusi eventuali valori falsy del motore. Il metodo restituisce <code>false</code> solo se la riga o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+| <code>transform</code> | <code>unknown</code> | No | Selettore di trasformazione facoltativo inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>unknown</code> — Dati risultanti della riga, oppure <code>false</code> se non disponibili.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L420) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L120)
+
+</div>
+
+### getRowIndex {#getrowindex}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getRowIndex(identifier: unknown): unknown
+```
+
+Restituisce il valore dell’indice identificativo di una riga.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Legge l’indice riportato dal motore, distinto dalla posizione numerica esposta da <code>getRowPosition</code>. Il valore è restituito senza conversione, inclusi eventuali valori falsy. Il metodo restituisce <code>false</code> solo se la riga o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>unknown</code> — Valore dell’indice della riga, oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L428) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L144)
+
+</div>
+
+## Lettura e aggiornamento delle celle {#cell-access}
+
+### getCellValue {#getcellvalue}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getCellValue(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Restituisce il valore runtime corrente di un Cell Component.
+
+La riga viene risolta tramite id backend, <code>_ambTempId</code> o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna viene inoltrato senza modifiche. Legge lo stato runtime del Cell Component e restituisce <code>false</code> se la cella o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>unknown</code> — Valore corrente della cella, oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L73)
+
+</div>
+
+### setCellValue {#setcellvalue}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.setCellValue(rowIdentifier: unknown, column: unknown, value?: unknown): object|null
+```
+
+Risolve una cella tramite identificativo riga AMB e riferimento alla colonna, legge il campo runtime e delega l’aggiornamento di quel campo al ciclo CRUD.
+
+Preserva tracking, validazione e protezioni delle righe eliminate senza chiamare direttamente <code>cell.setValue()</code>, restituendo il Row Component oppure <code>null</code>.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend o id temporaneo AMB. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+| <code>value</code> | <code>unknown</code> | No | Valore applicato tramite il CRUD AMB. |
+
+#### Valore restituito
+
+<code>object&#124;null</code> — Row Component aggiornato oppure <code>null</code>.
+
+#### Approfondimenti
+
+- [Modifica e stato CRUD](../guides/crud-operations.md#update)
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L452) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L88)
+
+</div>
+
+### getCellOldValue {#getcelloldvalue}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getCellOldValue(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Restituisce il precedente valore runtime noto al motore della griglia.
+
+Il valore viene letto dal Cell Component e non va confuso con gli snapshot CRUD AMB Grid o lo stato della riga. La ricerca della riga usa AMB Grid, il riferimento alla colonna viene inoltrato senza modifiche e <code>false</code> indica che l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>unknown</code> — Valore runtime precedente della cella, oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L134)
+
+</div>
+
+### restoreCellOldValue {#restorecelloldvalue}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.restoreCellOldValue(rowIdentifier: unknown, column: unknown): object|null
+```
+
+Applica il precedente valore runtime della cella tramite il ciclo CRUD AMB.
+
+Non chiama l’operazione nativa di ripristino, preservando tracking e validazione AMB.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend o id temporaneo AMB. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>object&#124;null</code> — Row Component aggiornato oppure <code>null</code>.
+
+#### Approfondimenti
+
+- [Modifica e stato CRUD](../guides/crud-operations.md#update)
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L461) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L148)
+
+</div>
+
+### getCellInitialValue {#getcellinitialvalue}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getCellInitialValue(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Restituisce il valore runtime iniziale registrato dal Cell Component.
+
+Questo valore non coincide necessariamente con gli snapshot applicativi AMB Grid. La ricerca della riga usa AMB Grid, il riferimento alla colonna è inoltrato senza modifiche e <code>false</code> indica che la cella o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>unknown</code> — Valore runtime iniziale della cella, oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L172)
+
+</div>
+
+### restoreCellInitialValue {#restorecellinitialvalue}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.restoreCellInitialValue(rowIdentifier: unknown, column: unknown): object|null
+```
+
+Applica il valore runtime iniziale della cella tramite il ciclo CRUD AMB.
+
+Il valore iniziale runtime non coincide necessariamente con lo snapshot CRUD e il metodo non chiama l’operazione nativa di ripristino.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend o id temporaneo AMB. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>object&#124;null</code> — Row Component aggiornato oppure <code>null</code>.
+
+#### Approfondimenti
+
+- [Modifica e stato CRUD](../guides/crud-operations.md#update)
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L461) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L186)
+
+</div>
+
+### getCellField {#getcellfield}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getCellField(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Restituisce il campo runtime riportato da un Cell Component.
+
+La ricerca della riga usa AMB Grid e il riferimento alla colonna viene inoltrato senza modifiche. Il campo è restituito senza conversione; <code>false</code> indica che l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>unknown</code> — Campo runtime della cella, oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L439)
+
+</div>
+
+### getCellData {#getcelldata}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getCellData(rowIdentifier: unknown, column: unknown, transform?: unknown): unknown
+```
+
+Restituisce i dati runtime della riga nel contesto di un Cell Component.
+
+La riga viene risolta tramite id backend, <code>_ambTempId</code> o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna e l’opzione <code>transform</code> vengono inoltrati senza modifiche. I dati restituiti non sono uno snapshot CRUD AMB Grid: modificarli direttamente può aggirare il tracking, quindi per le modifiche usa le API AMB Grid. <code>false</code> indica che l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+| <code>transform</code> | <code>unknown</code> | No | Opzione di trasformazione inoltrata al Cell Component. |
+
+#### Valore restituito
+
+<code>unknown</code> — Dati runtime della riga per la cella, oppure <code>false</code> se non disponibili.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L443) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L489)
+
+</div>
+
+### getCellType {#getcelltype}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getCellType(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Restituisce il tipo dichiarato da un Cell Component.
+
+La riga viene risolta tramite id backend, <code>_ambTempId</code> o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna è inoltrato senza modifiche e il tipo runtime è restituito come dichiarato dal Cell Component; <code>false</code> indica che l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>unknown</code> — Tipo runtime della cella, oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L505)
+
+</div>
+
+### checkCellHeight {#checkcellheight}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.checkCellHeight(rowIdentifier: unknown, column: unknown): boolean
+```
+
+Delega il controllo dell’altezza runtime di un Cell Component.
+
+La riga viene risolta tramite id backend, <code>_ambTempId</code> o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna viene inoltrato senza modifiche. Il controllo aggiorna soltanto il layout runtime del Cell Component, senza ridisegnare la tabella o modificare dati. <code>false</code> indica che l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>column</code> | <code>unknown</code> | Sì | Riferimento alla colonna inoltrato al componente riga. |
+
+#### Valore restituito
+
+<code>boolean</code> — <code>true</code> quando delegato, oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L469) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L522)
+
+</div>
+
 ## Presentazione delle righe {#row-presentation}
 
 ### normalizeRowHeight {#normalizerowheight}
@@ -33,7 +402,7 @@ L’operazione riallinea l’altezza runtime delle celle della riga. Non modific
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L420) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L345)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L526) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L347)
 
 </div>
 
@@ -67,11 +436,355 @@ Aggiorna la rappresentazione runtime della riga senza modificare direttamente da
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L420) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L372)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L526) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L374)
+
+</div>
+
+### freezeRow {#freezerow}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.freezeRow(identifier: unknown): boolean
+```
+
+Blocca una riga tramite il controller AMB Grid.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Il blocco modifica soltanto la posizione runtime usata per la visualizzazione. Dati, snapshot, stato CRUD e payload AMB Grid non cambiano. Restituisce <code>false</code> se la riga o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>boolean</code> — <code>true</code> quando la posizione runtime della riga viene bloccata, altrimenti <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L399)
+
+</div>
+
+### unfreezeRow {#unfreezerow}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.unfreezeRow(identifier: unknown): boolean
+```
+
+Sblocca una riga tramite il controller AMB Grid.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Lo sblocco modifica soltanto la posizione runtime usata per la visualizzazione. Dati, snapshot, stato CRUD e payload AMB Grid non cambiano. Restituisce <code>false</code> se la riga o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>boolean</code> — <code>true</code> quando la posizione runtime della riga viene sbloccata, altrimenti <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L424)
+
+</div>
+
+### isRowFrozen {#isrowfrozen}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.isRowFrozen(identifier: unknown): boolean
+```
+
+Indica se una riga è bloccata nel controller AMB Grid.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Legge soltanto lo stato della posizione runtime senza modificare dati, snapshot, stato CRUD o payload AMB Grid. Restituisce <code>false</code> anche se la riga o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>boolean</code> — Stato corrente di blocco oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L448)
+
+</div>
+
+## Righe ad albero {#tree-rows}
+
+### expandTreeRow {#expandtreerow}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.expandTreeRow(identifier: unknown): boolean
+```
+
+Espande una riga Data Tree tramite il controller AMB Grid.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Data Tree deve essere abilitato. L’espansione modifica soltanto lo stato runtime Data Tree del motore sottostante, senza modificare dati, snapshot, stato CRUD o payload di salvataggio AMB Grid. Il valore <code>true</code> indica che l’operazione è stata delegata, non che la riga avesse figli o abbia cambiato stato. Restituisce <code>false</code> se Data Tree, la riga o l’operazione non sono disponibili.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>boolean</code> — <code>true</code> quando l’espansione è delegata, altrimenti <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L533)
+
+</div>
+
+### collapseTreeRow {#collapsetreerow}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.collapseTreeRow(identifier: unknown): boolean
+```
+
+Comprime una riga Data Tree tramite il controller AMB Grid.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Data Tree deve essere abilitato. La compressione modifica soltanto lo stato runtime Data Tree del motore sottostante, senza modificare dati, snapshot, stato CRUD o payload di salvataggio AMB Grid. Il valore <code>true</code> indica che l’operazione è stata delegata, non che la riga avesse figli o abbia cambiato stato. Restituisce <code>false</code> se Data Tree, la riga o l’operazione non sono disponibili.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>boolean</code> — <code>true</code> quando la compressione è delegata, altrimenti <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L560)
+
+</div>
+
+### toggleTreeRow {#toggletreerow}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.toggleTreeRow(identifier: unknown): boolean
+```
+
+Alterna lo stato di una riga Data Tree tramite il controller AMB Grid.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Data Tree deve essere abilitato. L’operazione modifica soltanto lo stato runtime Data Tree del motore sottostante, senza modificare dati, snapshot, stato CRUD o payload di salvataggio AMB Grid. Il valore <code>true</code> indica che l’operazione è stata delegata, non che la riga avesse figli o abbia cambiato stato. Restituisce <code>false</code> se Data Tree, la riga o l’operazione non sono disponibili.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>boolean</code> — <code>true</code> quando l’alternanza è delegata, altrimenti <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L587)
+
+</div>
+
+### addTreeChild {#addtreechild}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.addTreeChild(
+  parentIdentifier: unknown,
+  data?: object,
+  addToTop?: unknown,
+  relativeToIdentifier?: unknown
+): unknown
+```
+
+Aggiunge una riga figlia gestita tramite il controller AMB Grid.
+
+Data Tree deve essere abilitato. La riga padre viene risolta tramite id backend, <code>_ambTempId</code> o altro valore supportato. La riga relativa facoltativa viene risolta nello stesso modo ed è accettata soltanto se appartiene allo stesso padre. Il flag di posizione viene inoltrato senza modifiche per collocare la riga sopra o sotto quella relativa.
+
+La riga figlia riceve stato CRUD <code>new</code>, un <code>_ambTempId</code> se priva di id backend e la normale numerazione tecnica. È inclusa nelle modifiche e nei payload CRUD AMB Grid. L’operazione conserva il risultato del motore sottostante e non modifica lo stato CRUD o Data Tree del padre; non espande, mette a fuoco o seleziona automaticamente le righe. Restituisce <code>false</code> se l’operazione non è valida o disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
+| --- | --- | --- | --- | --- |
+| <code>parentIdentifier</code> | <code>unknown</code> | Sì | — | Identificativo AMB Grid del padre o valore di ricerca supportato. |
+| <code>data</code> | <code>object</code> | No | <code>&#123;&#125;</code> | Dati applicativi per la nuova riga figlia gestita. |
+| <code>addToTop</code> | <code>unknown</code> | No | — | Flag di posizione inoltrato senza normalizzazione. |
+| <code>relativeToIdentifier</code> | <code>unknown</code> | No | — | Identificativo della riga relativa con lo stesso padre. |
+
+#### Valore restituito
+
+<code>unknown</code> — Risultato del motore sottostante oppure <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L509) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L479)
+
+</div>
+
+### isTreeExpanded {#istreeexpanded}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.isTreeExpanded(identifier: unknown): boolean
+```
+
+Indica se una riga Data Tree è espansa.
+
+L’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+
+Data Tree deve essere abilitato. Legge lo stato runtime senza modificare dati, snapshot, stato CRUD o payload AMB Grid. Conserva i valori <code>true</code> e <code>false</code> restituiti dal motore; restituisce <code>false</code> anche se Data Tree, la riga o l’operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Identificativo della riga AMB Grid o valore di ricerca supportato. |
+
+#### Valore restituito
+
+<code>boolean</code> — Stato corrente di espansione Data Tree oppure <code>false</code> se non disponibile.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L665)
 
 </div>
 
 ## Posizione e scorrimento delle righe {#row-position}
+
+### watchRowPosition {#watchrowposition}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.watchRowPosition(identifier: unknown, callback: AMBGridRowPositionCallback): boolean
+```
+
+Registra una callback per le variazioni della posizione di visualizzazione runtime di una riga.
+
+Gli identificativi backend, <code>_ambTempId</code> e altri valori supportati vengono risolti tramite i metodi riga AMB Grid. La callback viene inoltrata per identità e riceve le posizioni prodotte dal motore senza normalizzazione AMB. Il motore la invoca subito con la posizione corrente e può richiamarla quando filtri, ordinamento, gruppi, paginazione o altre modifiche runtime cambiano la posizione visualizzata.
+
+L’osservazione non modifica dati, snapshot, errori o stato CRUD. Il motore runtime non espone un meccanismo pubblico di annullamento della registrazione. <code>true</code> indica che la registrazione è stata delegata; <code>false</code> indica che callback, riga o operazione non è disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>callback</code> | [<code>AMBGridRowPositionCallback</code>](#type-ambgridrowpositioncallback) | Sì | Callback di posizione runtime inoltrata per identità. |
+
+#### Valore restituito
+
+<code>boolean</code> — <code>true</code> quando la registrazione è delegata, altrimenti <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L484) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L693)
+
+</div>
+
+### getRowPosition {#getrowposition}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.getRowPosition(identifier: unknown, ...args: unknown[]): number|false
+```
+
+Restituisce la posizione numerica corrente di una riga.
+
+Le posizioni iniziano da 1. Gli identificativi backend e temporanei AMB Grid sono risolti tramite il livello CRUD; gli altri valori di ricerca supportati mantengono il comportamento normale.
+
+Restituisce <code>false</code> se la posizione non è attualmente disponibile, senza modificare lo stato della riga o della griglia.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Sì | Id backend, id temporaneo AMB o valore di ricerca della riga supportato. |
+| <code>args</code> | <code>...unknown[]</code> | No | Argomenti aggiuntivi per la ricerca della posizione. |
+
+#### Valore restituito
+
+<code>number&#124;false</code> — Posizione corrente della riga a partire da uno, oppure <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L492) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L727)
+
+</div>
+
+### moveRow {#moverow}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.moveRow(rowIdentifier: unknown, targetIdentifier: unknown, aboveTarget?: unknown): unknown
+```
+
+Sposta una riga gestita rispetto a un’altra in una griglia senza gerarchie.
+
+Il controller AMB Grid risolve entrambe le righe tramite id backend, <code>_ambTempId</code> o altri valori di ricerca supportati. Lo spostamento modifica soltanto l’ordine runtime: <code>true</code> colloca la sorgente sopra la destinazione e <code>false</code> sotto. L’operazione viene delegata al motore e la numerazione tecnica delle righe viene riallineata.
+
+Dati applicativi e stato CRUD non cambiano. L’operazione non supporta raggruppamento o Data Tree. <code>false</code> indica un’operazione non valida o non disponibile.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Sì | Identificativo o valore di ricerca supportato della riga gestita da spostare. |
+| <code>targetIdentifier</code> | <code>unknown</code> | Sì | Identificativo o valore di ricerca supportato della riga gestita di destinazione. |
+| <code>aboveTarget</code> | <code>unknown</code> | No | Flag di posizione relativa inoltrato senza modifiche. |
+
+#### Valore restituito
+
+<code>unknown</code> — Risultato del motore sottostante oppure <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L500) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L765)
+
+</div>
 
 ### scrollToRow {#scrolltorow}
 
@@ -107,7 +820,27 @@ Il metodo non modifica paginazione, selezione, focus, dati della riga o stato CR
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L426) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L835)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L532) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L837)
+
+</div>
+
+## Tipi correlati {#related-types}
+
+### AMBGridRowPositionCallback {#type-ambgridrowpositioncallback}
+
+Riceve la posizione di visualizzazione runtime di una riga.
+
+```text
+type AMBGridRowPositionCallback = (position: number) => void;
+```
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>position</code> | <code>number</code> | Sì | Posizione runtime corrente della riga. |
+
+<div class="amb-api-sources">
+
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L477)
 
 </div>
 

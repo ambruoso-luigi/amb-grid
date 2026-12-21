@@ -73,5 +73,23 @@
     "symbol": "controller.reformatRow",
     "path": "guides/formatters-custom",
     "labels": { "it": "Formatter e formattazione personalizzata", "en": "Formatters and custom formatting" }
+  },
+  {
+    "symbol": "controller.setCellValue",
+    "path": "guides/crud-operations",
+    "anchor": "update",
+    "labels": { "it": "Modifica e stato CRUD", "en": "Updates and CRUD state" }
+  },
+  {
+    "symbol": "controller.restoreCellOldValue",
+    "path": "guides/crud-operations",
+    "anchor": "update",
+    "labels": { "it": "Modifica e stato CRUD", "en": "Updates and CRUD state" }
+  },
+  {
+    "symbol": "controller.restoreCellInitialValue",
+    "path": "guides/crud-operations",
+    "anchor": "update",
+    "labels": { "it": "Modifica e stato CRUD", "en": "Updates and CRUD state" }
   }
 ]

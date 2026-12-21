@@ -66,9 +66,9 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * forwarded unchanged. This reads Cell Component runtime state and returns
      * `false` when the cell or operation is unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {*|false} Current cell value, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {unknown} Current cell value, or `false` when unavailable.
      */
     getCellValue(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'getValue');
@@ -80,9 +80,9 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * This preserves AMB tracking, validation and deleted-row guards without
      * calling `cell.setValue()` directly, returning the Row Component or `null`.
      *
-     * @param {*} rowIdentifier - Backend id or AMB temporary id.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @param {*} value - Value applied through AMB CRUD.
+     * @param {unknown} rowIdentifier - Backend id or AMB temporary id.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @param {unknown} [value] - Value applied through AMB CRUD.
      * @returns {object|null} Updated Row Component, or `null`.
      */
     setCellValue(
@@ -127,9 +127,9 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * AMB Grid CRUD snapshots or row state. The row lookup is AMB-aware, the
      * column lookup is forwarded unchanged, and `false` means unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {*|false} Previous runtime cell value, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {unknown} Previous runtime cell value, or `false` when unavailable.
      */
     getCellOldValue(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'getOldValue');
@@ -141,8 +141,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * This does not call the native restore operation, preserving AMB tracking
      * and validation.
      *
-     * @param {*} rowIdentifier - Backend id or AMB temporary id.
-     * @param {*} column - Column lookup forwarded to the row component.
+     * @param {unknown} rowIdentifier - Backend id or AMB temporary id.
+     * @param {unknown} column - Column lookup forwarded to the row component.
      * @returns {object|null} Updated Row Component, or `null`.
      */
     restoreCellOldValue(
@@ -165,9 +165,9 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * snapshots. The row lookup is AMB-aware, the column lookup is forwarded
      * unchanged, and `false` means the cell or operation is unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {*|false} Initial runtime cell value, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {unknown} Initial runtime cell value, or `false` when unavailable.
      */
     getCellInitialValue(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'getInitialValue');
@@ -179,8 +179,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * The runtime initial value is not necessarily the CRUD snapshot, and this
      * does not call the native restore operation.
      *
-     * @param {*} rowIdentifier - Backend id or AMB temporary id.
-     * @param {*} column - Column lookup forwarded to the row component.
+     * @param {unknown} rowIdentifier - Backend id or AMB temporary id.
+     * @param {unknown} column - Column lookup forwarded to the row component.
      * @returns {object|null} Updated Row Component, or `null`.
      */
     restoreCellInitialValue(
@@ -432,9 +432,9 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * The row lookup is AMB-aware and the column lookup is forwarded unchanged.
      * The field is returned without conversion, and `false` means unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {*|false} Runtime cell field, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {unknown} Runtime cell field, or `false` when unavailable.
      */
     getCellField(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'getField');
@@ -481,10 +481,10 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * bypass CRUD tracking, so prefer AMB Grid APIs for data changes.
      * `false` means unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @param {*} transform - Transform option forwarded to the Cell Component.
-     * @returns {*|false} Runtime row data for the cell, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @param {unknown} [transform] - Transform option forwarded to the Cell Component.
+     * @returns {unknown} Runtime row data for the cell, or `false` when unavailable.
      */
     getCellData(rowIdentifier, column, transform) {
         return readCell(rowMethods, rowIdentifier, column, 'getData', [transform]);
@@ -498,9 +498,9 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * forwarded unchanged, the runtime type is returned as declared by the
      * Cell Component, and `false` means unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {*|false} Runtime cell type, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {unknown} Runtime cell type, or `false` when unavailable.
      */
     getCellType(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'getType');
@@ -515,8 +515,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * Component and does not redraw the table or modify data. `false` means
      * unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
      * @returns {boolean} `true` when delegated, or `false` when unavailable.
      */
     checkCellHeight(rowIdentifier, column) {

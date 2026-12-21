@@ -1827,7 +1827,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getRowIndex",
@@ -1838,7 +1838,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowIndex",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getNextRow",
@@ -1933,7 +1933,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setCellValue",
@@ -1944,7 +1944,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#setCellValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCellOldValue",
@@ -1955,7 +1955,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellOldValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.restoreCellOldValue",
@@ -1966,7 +1966,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#restoreCellOldValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCellInitialValue",
@@ -1977,7 +1977,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellInitialValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.restoreCellInitialValue",
@@ -1988,7 +1988,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#restoreCellInitialValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCellRanges",
@@ -2123,7 +2123,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellField",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCellColumn",
@@ -2158,7 +2158,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCellType",
@@ -2169,7 +2169,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellType",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.checkCellHeight",
@@ -2180,7 +2180,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#checkCellHeight",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.normalizeRowHeight",
@@ -2213,7 +2213,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#freezeRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.unfreezeRow",
@@ -2224,7 +2224,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#unfreezeRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.isRowFrozen",
@@ -2235,7 +2235,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#isRowFrozen",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.expandTreeRow",
@@ -2246,7 +2246,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#expandTreeRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.collapseTreeRow",
@@ -2257,7 +2257,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#collapseTreeRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.toggleTreeRow",
@@ -2268,7 +2268,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#toggleTreeRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.addTreeChild",
@@ -2279,7 +2279,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#addTreeChild",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getTreeParent",
@@ -2314,7 +2314,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#isTreeExpanded",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.watchRowPosition",
@@ -2325,7 +2325,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#watchRowPosition",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getRowPosition",
@@ -2336,7 +2336,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowPosition",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getRowFromPosition",
@@ -2359,7 +2359,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#moveRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.scrollToRow",

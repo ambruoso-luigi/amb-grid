@@ -1,5 +1,590 @@
 [
   {
+    "id": "callback.AMBGridRowPositionCallback.description",
+    "hash": "20c437c7489b2a589d1828c5e9819dbacf4f1bee08ee9833296d915d83e73bc3",
+    "text": "Riceve la posizione di visualizzazione runtime di una riga."
+  },
+  {
+    "id": "callback.AMBGridRowPositionCallback.params.position",
+    "hash": "e3ff1b533d69e15208bde7892557ccc018174c02941ac8b992acdbb2f53c8b29",
+    "text": "Posizione runtime corrente della riga."
+  },
+  {
+    "id": "controller.addTreeChild.description",
+    "hash": "b7ba2a6034917bcdc8c6a39ba43afbb15674b6bd0e3327a0781e355c2844dc4d",
+    "text": "Aggiunge una riga figlia gestita tramite il controller AMB Grid.\n\nData Tree deve essere abilitato. La riga padre viene risolta tramite id backend, `_ambTempId` o altro valore supportato. La riga relativa facoltativa viene risolta nello stesso modo ed è accettata soltanto se appartiene allo stesso padre. Il flag di posizione viene inoltrato senza modifiche per collocare la riga sopra o sotto quella relativa.\n\nLa riga figlia riceve stato CRUD `new`, un `_ambTempId` se priva di id backend e la normale numerazione tecnica. È inclusa nelle modifiche e nei payload CRUD AMB Grid. L’operazione conserva il risultato del motore sottostante e non modifica lo stato CRUD o Data Tree del padre; non espande, mette a fuoco o seleziona automaticamente le righe. Restituisce `false` se l’operazione non è valida o disponibile."
+  },
+  {
+    "id": "controller.addTreeChild.implementation.params.addToTop",
+    "hash": "ff800643108be02833e57e6db90ff833c5ba5411f4e2b51ac37c0415d1b606f8",
+    "text": "Flag di posizione inoltrato senza normalizzazione."
+  },
+  {
+    "id": "controller.addTreeChild.implementation.params.data",
+    "hash": "d4427b31b675dfacbdefbc21d4fec366aadc582688996a49d52bff3fd0ede0d3",
+    "text": "Dati applicativi per la nuova riga figlia gestita."
+  },
+  {
+    "id": "controller.addTreeChild.implementation.params.parentIdentifier",
+    "hash": "f7658315ff05cb0ac67c269332da17bd92dd4cd45a31b346d9bf34f51724f508",
+    "text": "Identificativo AMB Grid del padre o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.addTreeChild.implementation.params.relativeToIdentifier",
+    "hash": "c6e690496cdd5a85e9b6d29e588ece9232410a746ce98a138ee3b7039ad381d3",
+    "text": "Identificativo della riga relativa con lo stesso padre."
+  },
+  {
+    "id": "controller.addTreeChild.implementation.returns",
+    "hash": "cb12beba26af543a050f16afd82aa140648a9bf8f933f456103e34efd8b988ff",
+    "text": "Risultato del motore sottostante oppure `false`."
+  },
+  {
+    "id": "controller.addTreeChild.params.addToTop",
+    "hash": "ff800643108be02833e57e6db90ff833c5ba5411f4e2b51ac37c0415d1b606f8",
+    "text": "Flag di posizione inoltrato senza normalizzazione."
+  },
+  {
+    "id": "controller.addTreeChild.params.data",
+    "hash": "d4427b31b675dfacbdefbc21d4fec366aadc582688996a49d52bff3fd0ede0d3",
+    "text": "Dati applicativi per la nuova riga figlia gestita."
+  },
+  {
+    "id": "controller.addTreeChild.params.parentIdentifier",
+    "hash": "f7658315ff05cb0ac67c269332da17bd92dd4cd45a31b346d9bf34f51724f508",
+    "text": "Identificativo AMB Grid del padre o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.addTreeChild.params.relativeToIdentifier",
+    "hash": "c6e690496cdd5a85e9b6d29e588ece9232410a746ce98a138ee3b7039ad381d3",
+    "text": "Identificativo della riga relativa con lo stesso padre."
+  },
+  {
+    "id": "controller.addTreeChild.returns",
+    "hash": "cb12beba26af543a050f16afd82aa140648a9bf8f933f456103e34efd8b988ff",
+    "text": "Risultato del motore sottostante oppure `false`."
+  },
+  {
+    "id": "controller.checkCellHeight.description",
+    "hash": "14631345ea92141bf5073515ac82cd54331aae609a967843fde69c1f116b1a76",
+    "text": "Delega il controllo dell’altezza runtime di un Cell Component.\n\nLa riga viene risolta tramite id backend, `_ambTempId` o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna viene inoltrato senza modifiche. Il controllo aggiorna soltanto il layout runtime del Cell Component, senza ridisegnare la tabella o modificare dati. `false` indica che l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.checkCellHeight.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.checkCellHeight.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.checkCellHeight.implementation.returns",
+    "hash": "3064809a7d3d30154c6deb987457889ae0ba94183c909ab10e4046ed83825722",
+    "text": "`true` quando delegato, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.checkCellHeight.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.checkCellHeight.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.checkCellHeight.returns",
+    "hash": "3064809a7d3d30154c6deb987457889ae0ba94183c909ab10e4046ed83825722",
+    "text": "`true` quando delegato, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.collapseTreeRow.description",
+    "hash": "7459086431555828390032cde3f1fd4408f8cfde53cb90c40d0ca371cabcf6c2",
+    "text": "Comprime una riga Data Tree tramite il controller AMB Grid.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. La compressione modifica soltanto lo stato runtime Data Tree del motore sottostante, senza modificare dati, snapshot, stato CRUD o payload di salvataggio AMB Grid. Il valore `true` indica che l’operazione è stata delegata, non che la riga avesse figli o abbia cambiato stato. Restituisce `false` se Data Tree, la riga o l’operazione non sono disponibili."
+  },
+  {
+    "id": "controller.collapseTreeRow.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.collapseTreeRow.implementation.returns",
+    "hash": "e37bf1e677b60d4799eaa1e0d2ca304c0629e90a5e3bf5e98f37cc3559a32617",
+    "text": "`true` quando la compressione è delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.collapseTreeRow.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.collapseTreeRow.returns",
+    "hash": "e37bf1e677b60d4799eaa1e0d2ca304c0629e90a5e3bf5e98f37cc3559a32617",
+    "text": "`true` quando la compressione è delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.expandTreeRow.description",
+    "hash": "0b82d50b97956ad1ac175a55ca27fb25dcdd981eab4b9c12a1e43d316bed5f11",
+    "text": "Espande una riga Data Tree tramite il controller AMB Grid.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. L’espansione modifica soltanto lo stato runtime Data Tree del motore sottostante, senza modificare dati, snapshot, stato CRUD o payload di salvataggio AMB Grid. Il valore `true` indica che l’operazione è stata delegata, non che la riga avesse figli o abbia cambiato stato. Restituisce `false` se Data Tree, la riga o l’operazione non sono disponibili."
+  },
+  {
+    "id": "controller.expandTreeRow.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.expandTreeRow.implementation.returns",
+    "hash": "77ddcc4b5d7c11c5f249b0ecd91bb3766d028f8b3b5cb2588b23bb85460497a8",
+    "text": "`true` quando l’espansione è delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.expandTreeRow.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.expandTreeRow.returns",
+    "hash": "77ddcc4b5d7c11c5f249b0ecd91bb3766d028f8b3b5cb2588b23bb85460497a8",
+    "text": "`true` quando l’espansione è delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.freezeRow.description",
+    "hash": "4f5ccd839f359973e22aaed0316ad78df0fd80e06392be20166be22ff348569b",
+    "text": "Blocca una riga tramite il controller AMB Grid.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nIl blocco modifica soltanto la posizione runtime usata per la visualizzazione. Dati, snapshot, stato CRUD e payload AMB Grid non cambiano. Restituisce `false` se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.freezeRow.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.freezeRow.implementation.returns",
+    "hash": "a6bc1daa0ee1a5a48349da424e7c58a128f6fbb53fa559f9db5fe007a5a5a067",
+    "text": "`true` quando la posizione runtime della riga viene bloccata, altrimenti `false`."
+  },
+  {
+    "id": "controller.freezeRow.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.freezeRow.returns",
+    "hash": "a6bc1daa0ee1a5a48349da424e7c58a128f6fbb53fa559f9db5fe007a5a5a067",
+    "text": "`true` quando la posizione runtime della riga viene bloccata, altrimenti `false`."
+  },
+  {
+    "id": "controller.getCellData.description",
+    "hash": "fed9bf8ac2222aed0a6e7f100ca826d039fd2249ada05cacca06bf53998d88c1",
+    "text": "Restituisce i dati runtime della riga nel contesto di un Cell Component.\n\nLa riga viene risolta tramite id backend, `_ambTempId` o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna e l’opzione `transform` vengono inoltrati senza modifiche. I dati restituiti non sono uno snapshot CRUD AMB Grid: modificarli direttamente può aggirare il tracking, quindi per le modifiche usa le API AMB Grid. `false` indica che l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getCellData.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellData.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellData.implementation.params.transform",
+    "hash": "0fc1708aafccb3a510e207bf0031b4cc936c3b0a78130a3080a8d56a2f59f867",
+    "text": "Opzione di trasformazione inoltrata al Cell Component."
+  },
+  {
+    "id": "controller.getCellData.implementation.returns",
+    "hash": "d66e0b44e08ff3c72886a1e8364742796fe0bb46ab5cd4797aa08f91e75e7e06",
+    "text": "Dati runtime della riga per la cella, oppure `false` se non disponibili."
+  },
+  {
+    "id": "controller.getCellData.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellData.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellData.params.transform",
+    "hash": "0fc1708aafccb3a510e207bf0031b4cc936c3b0a78130a3080a8d56a2f59f867",
+    "text": "Opzione di trasformazione inoltrata al Cell Component."
+  },
+  {
+    "id": "controller.getCellData.returns",
+    "hash": "d66e0b44e08ff3c72886a1e8364742796fe0bb46ab5cd4797aa08f91e75e7e06",
+    "text": "Dati runtime della riga per la cella, oppure `false` se non disponibili."
+  },
+  {
+    "id": "controller.getCellField.description",
+    "hash": "a28d51965a7b9e75e98162016bc63ae10593c8342e5e64e5e43acf6d5be29913",
+    "text": "Restituisce il campo runtime riportato da un Cell Component.\n\nLa ricerca della riga usa AMB Grid e il riferimento alla colonna viene inoltrato senza modifiche. Il campo è restituito senza conversione; `false` indica che l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getCellField.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellField.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellField.implementation.returns",
+    "hash": "f628fd4ea7549658bb4d5762ae0141b9d3fbf6b7d423e1387739323625e06dfe",
+    "text": "Campo runtime della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellField.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellField.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellField.returns",
+    "hash": "f628fd4ea7549658bb4d5762ae0141b9d3fbf6b7d423e1387739323625e06dfe",
+    "text": "Campo runtime della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellInitialValue.description",
+    "hash": "92c8bff419a95a27154bed04b52e9c7ffa54bd9dea6ff094b740b8c38949780a",
+    "text": "Restituisce il valore runtime iniziale registrato dal Cell Component.\n\nQuesto valore non coincide necessariamente con gli snapshot applicativi AMB Grid. La ricerca della riga usa AMB Grid, il riferimento alla colonna è inoltrato senza modifiche e `false` indica che la cella o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getCellInitialValue.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellInitialValue.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellInitialValue.implementation.returns",
+    "hash": "6358bdc36f09c58135f7e83f44c39aa5aa10a273f03e9c57405ff8faf0d94d28",
+    "text": "Valore runtime iniziale della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellInitialValue.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellInitialValue.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellInitialValue.returns",
+    "hash": "6358bdc36f09c58135f7e83f44c39aa5aa10a273f03e9c57405ff8faf0d94d28",
+    "text": "Valore runtime iniziale della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellOldValue.description",
+    "hash": "92f9e45a94f10d165d08309e195fd850e78eb3328c2b2cf84b4066c878e1eac3",
+    "text": "Restituisce il precedente valore runtime noto al motore della griglia.\n\nIl valore viene letto dal Cell Component e non va confuso con gli snapshot CRUD AMB Grid o lo stato della riga. La ricerca della riga usa AMB Grid, il riferimento alla colonna viene inoltrato senza modifiche e `false` indica che l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getCellOldValue.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellOldValue.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellOldValue.implementation.returns",
+    "hash": "4f53dfe09a3f73a79233adacb013be90ce9ee36e2c093d25b45bd34f4c0ba157",
+    "text": "Valore runtime precedente della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellOldValue.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellOldValue.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellOldValue.returns",
+    "hash": "4f53dfe09a3f73a79233adacb013be90ce9ee36e2c093d25b45bd34f4c0ba157",
+    "text": "Valore runtime precedente della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellType.description",
+    "hash": "4c7fa1e74e3a1c1bbff042818535bc1d2a5e057f543b8e103167b6c4ed4a43ef",
+    "text": "Restituisce il tipo dichiarato da un Cell Component.\n\nLa riga viene risolta tramite id backend, `_ambTempId` o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna è inoltrato senza modifiche e il tipo runtime è restituito come dichiarato dal Cell Component; `false` indica che l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getCellType.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellType.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellType.implementation.returns",
+    "hash": "8bc5ad323c16161f0d97db9789863b06bb38aee008ced12b7dbef7ff759f0b4a",
+    "text": "Tipo runtime della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellType.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellType.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellType.returns",
+    "hash": "8bc5ad323c16161f0d97db9789863b06bb38aee008ced12b7dbef7ff759f0b4a",
+    "text": "Tipo runtime della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellValue.description",
+    "hash": "f232e18865440b4558cc102dee54f5721b2c3652a46d9b61dec685453b3517f5",
+    "text": "Restituisce il valore runtime corrente di un Cell Component.\n\nLa riga viene risolta tramite id backend, `_ambTempId` o altro valore supportato dai metodi riga AMB Grid. Il riferimento alla colonna viene inoltrato senza modifiche. Legge lo stato runtime del Cell Component e restituisce `false` se la cella o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getCellValue.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellValue.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellValue.implementation.returns",
+    "hash": "608146d5f7b41555058633292410bed5bae101dd4636445e1e0267207718f02d",
+    "text": "Valore corrente della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getCellValue.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getCellValue.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getCellValue.returns",
+    "hash": "608146d5f7b41555058633292410bed5bae101dd4636445e1e0267207718f02d",
+    "text": "Valore corrente della cella, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getRowData.description",
+    "hash": "c9ad6d7b285bc06845086e17fbb9e9129523c83449a4571e961139e9a568d143",
+    "text": "Restituisce i dati gestiti di una riga tramite il controller AMB Grid.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nL’oggetto restituito contiene i dati riga gestiti dal motore. Modificarlo direttamente può aggirare il tracking CRUD AMB Grid: per le modifiche usa le API AMB Grid. Il selettore di trasformazione facoltativo viene inoltrato senza modifiche. Il risultato conserva la propria identità, inclusi eventuali valori falsy del motore. Il metodo restituisce `false` solo se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getRowData.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.getRowData.implementation.params.transform",
+    "hash": "49f49f27f28f42f9a72f1836d7d839195fe50f7ce58b029415e1e924b8865f13",
+    "text": "Selettore di trasformazione facoltativo inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getRowData.implementation.returns",
+    "hash": "d4e4be9e7291cd1537f0ee2b82fbd474f74a19623ff09809211b1916faf15528",
+    "text": "Dati risultanti della riga, oppure `false` se non disponibili."
+  },
+  {
+    "id": "controller.getRowData.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.getRowData.params.transform",
+    "hash": "49f49f27f28f42f9a72f1836d7d839195fe50f7ce58b029415e1e924b8865f13",
+    "text": "Selettore di trasformazione facoltativo inoltrato al componente riga."
+  },
+  {
+    "id": "controller.getRowData.returns",
+    "hash": "d4e4be9e7291cd1537f0ee2b82fbd474f74a19623ff09809211b1916faf15528",
+    "text": "Dati risultanti della riga, oppure `false` se non disponibili."
+  },
+  {
+    "id": "controller.getRowIndex.description",
+    "hash": "20f9efcbce300fa9c2fe7f5406b86ff05f1f45a0050deca2712f52d8183dcf03",
+    "text": "Restituisce il valore dell’indice identificativo di una riga.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nLegge l’indice riportato dal motore, distinto dalla posizione numerica esposta da `getRowPosition`. Il valore è restituito senza conversione, inclusi eventuali valori falsy. Il metodo restituisce `false` solo se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getRowIndex.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.getRowIndex.implementation.returns",
+    "hash": "0d0aa59c360fdcad2f8ea925d5d324af99b0b4d9ab972af5a9a89719d02b0164",
+    "text": "Valore dell’indice della riga, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getRowIndex.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.getRowIndex.returns",
+    "hash": "0d0aa59c360fdcad2f8ea925d5d324af99b0b4d9ab972af5a9a89719d02b0164",
+    "text": "Valore dell’indice della riga, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getRowPosition.description",
+    "hash": "90b2baed8a027c0465cc7cbf406b1c382ff806a4b1e081ad0925e15878aa844c",
+    "text": "Restituisce la posizione numerica corrente di una riga.\n\nLe posizioni iniziano da 1. Gli identificativi backend e temporanei AMB Grid sono risolti tramite il livello CRUD; gli altri valori di ricerca supportati mantengono il comportamento normale.\n\nRestituisce `false` se la posizione non è attualmente disponibile, senza modificare lo stato della riga o della griglia."
+  },
+  {
+    "id": "controller.getRowPosition.implementation.params.args",
+    "hash": "99fa35d0b3fb3a7a04ac75075e26777af6cc06a0ae04ffeb0d26f0757399222d",
+    "text": "Argomenti aggiuntivi per la ricerca della posizione."
+  },
+  {
+    "id": "controller.getRowPosition.implementation.params.identifier",
+    "hash": "d37e1589486268ebc9bb86702f9462ee50797b1f989cabd91a60f4e1d2fe67af",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getRowPosition.implementation.returns",
+    "hash": "9ce4b24e8bd9c55c98e824af93b2a3eb8ba52adef5a2a94a0b6bebc15cbad3db",
+    "text": "Posizione corrente della riga a partire da uno, oppure `false`."
+  },
+  {
+    "id": "controller.getRowPosition.params.args",
+    "hash": "99fa35d0b3fb3a7a04ac75075e26777af6cc06a0ae04ffeb0d26f0757399222d",
+    "text": "Argomenti aggiuntivi per la ricerca della posizione."
+  },
+  {
+    "id": "controller.getRowPosition.params.identifier",
+    "hash": "d37e1589486268ebc9bb86702f9462ee50797b1f989cabd91a60f4e1d2fe67af",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.getRowPosition.returns",
+    "hash": "9ce4b24e8bd9c55c98e824af93b2a3eb8ba52adef5a2a94a0b6bebc15cbad3db",
+    "text": "Posizione corrente della riga a partire da uno, oppure `false`."
+  },
+  {
+    "id": "controller.isRowFrozen.description",
+    "hash": "d5d2a5d10bf17847a19ce8db4ae497ba2aa4ddda6ed26ce9d1ae1f5d2e4d37e4",
+    "text": "Indica se una riga è bloccata nel controller AMB Grid.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nLegge soltanto lo stato della posizione runtime senza modificare dati, snapshot, stato CRUD o payload AMB Grid. Restituisce `false` anche se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.isRowFrozen.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.isRowFrozen.implementation.returns",
+    "hash": "877e63298a7fce45ea6595653bad944a35e24b5562732280511d24df8e1f217f",
+    "text": "Stato corrente di blocco oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.isRowFrozen.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.isRowFrozen.returns",
+    "hash": "877e63298a7fce45ea6595653bad944a35e24b5562732280511d24df8e1f217f",
+    "text": "Stato corrente di blocco oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.isTreeExpanded.description",
+    "hash": "6b3859bb3da480d404e0e8d3b2603d7692a57366e33e256e7e3e99e6472ec004",
+    "text": "Indica se una riga Data Tree è espansa.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. Legge lo stato runtime senza modificare dati, snapshot, stato CRUD o payload AMB Grid. Conserva i valori `true` e `false` restituiti dal motore; restituisce `false` anche se Data Tree, la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.isTreeExpanded.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.isTreeExpanded.implementation.returns",
+    "hash": "970f999964c9f45c35694eaef6385b336f13163072a2812ae04eea6318acb343",
+    "text": "Stato corrente di espansione Data Tree oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.isTreeExpanded.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.isTreeExpanded.returns",
+    "hash": "970f999964c9f45c35694eaef6385b336f13163072a2812ae04eea6318acb343",
+    "text": "Stato corrente di espansione Data Tree oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.moveRow.description",
+    "hash": "6892a45d78600770a8b819d5d4370715573d60e6acae3251dbd8eb35a5b7fd55",
+    "text": "Sposta una riga gestita rispetto a un’altra in una griglia senza gerarchie.\n\nIl controller AMB Grid risolve entrambe le righe tramite id backend, `_ambTempId` o altri valori di ricerca supportati. Lo spostamento modifica soltanto l’ordine runtime: `true` colloca la sorgente sopra la destinazione e `false` sotto. L’operazione viene delegata al motore e la numerazione tecnica delle righe viene riallineata.\n\nDati applicativi e stato CRUD non cambiano. L’operazione non supporta raggruppamento o Data Tree. `false` indica un’operazione non valida o non disponibile."
+  },
+  {
+    "id": "controller.moveRow.implementation.params.aboveTarget",
+    "hash": "3fb5e1c65c9bd7d4b383ff313f03c0838691e7346cd9745a080e41c17b602032",
+    "text": "Flag di posizione relativa inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.moveRow.implementation.params.rowIdentifier",
+    "hash": "2f74183db079e99b1d7d5ad8c84ba0e9357c8390c884675c2f6543a4867ca11f",
+    "text": "Identificativo o valore di ricerca supportato della riga gestita da spostare."
+  },
+  {
+    "id": "controller.moveRow.implementation.params.targetIdentifier",
+    "hash": "d889ef1b75997b56d22f5732cfed566915ee41cc87ecd29ce887211ba0dc647d",
+    "text": "Identificativo o valore di ricerca supportato della riga gestita di destinazione."
+  },
+  {
+    "id": "controller.moveRow.implementation.returns",
+    "hash": "cb12beba26af543a050f16afd82aa140648a9bf8f933f456103e34efd8b988ff",
+    "text": "Risultato del motore sottostante oppure `false`."
+  },
+  {
+    "id": "controller.moveRow.params.aboveTarget",
+    "hash": "3fb5e1c65c9bd7d4b383ff313f03c0838691e7346cd9745a080e41c17b602032",
+    "text": "Flag di posizione relativa inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.moveRow.params.rowIdentifier",
+    "hash": "2f74183db079e99b1d7d5ad8c84ba0e9357c8390c884675c2f6543a4867ca11f",
+    "text": "Identificativo o valore di ricerca supportato della riga gestita da spostare."
+  },
+  {
+    "id": "controller.moveRow.params.targetIdentifier",
+    "hash": "d889ef1b75997b56d22f5732cfed566915ee41cc87ecd29ce887211ba0dc647d",
+    "text": "Identificativo o valore di ricerca supportato della riga gestita di destinazione."
+  },
+  {
+    "id": "controller.moveRow.returns",
+    "hash": "cb12beba26af543a050f16afd82aa140648a9bf8f933f456103e34efd8b988ff",
+    "text": "Risultato del motore sottostante oppure `false`."
+  },
+  {
     "id": "controller.normalizeRowHeight.description",
     "hash": "62a4cd75608b9dbb1ec8caed5273cf79264aa03f7a31fed1ce2a9c43a23fbc3f",
     "text": "Normalizza l’altezza runtime di una riga.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nL’operazione riallinea l’altezza runtime delle celle della riga. Non modifica direttamente dati, snapshot, payload di salvataggio o tracking CRUD AMB Grid e non richiede un ridisegno esplicito della tabella. Restituisce `false` se la riga o l’operazione non è disponibile."
@@ -50,6 +635,76 @@
     "text": "`true` quando l’operazione viene delegata, altrimenti `false`."
   },
   {
+    "id": "controller.restoreCellInitialValue.description",
+    "hash": "60ba182588178687b6e96232a850e2b35ec0fe8c848ea282e10d20a071381b0c",
+    "text": "Applica il valore runtime iniziale della cella tramite il ciclo CRUD AMB.\n\nIl valore iniziale runtime non coincide necessariamente con lo snapshot CRUD e il metodo non chiama l’operazione nativa di ripristino."
+  },
+  {
+    "id": "controller.restoreCellInitialValue.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.restoreCellInitialValue.implementation.params.rowIdentifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.restoreCellInitialValue.implementation.returns",
+    "hash": "9c94c54224e21c5c35de5b07d8522167835344e5425bcecc5a112bf53caca756",
+    "text": "Row Component aggiornato oppure `null`."
+  },
+  {
+    "id": "controller.restoreCellInitialValue.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.restoreCellInitialValue.params.rowIdentifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.restoreCellInitialValue.returns",
+    "hash": "9c94c54224e21c5c35de5b07d8522167835344e5425bcecc5a112bf53caca756",
+    "text": "Row Component aggiornato oppure `null`."
+  },
+  {
+    "id": "controller.restoreCellOldValue.description",
+    "hash": "03a181ff949c1c405129b2bc34720ead3ecf00a16d83dd63d4f07b66c2d66d75",
+    "text": "Applica il precedente valore runtime della cella tramite il ciclo CRUD AMB.\n\nNon chiama l’operazione nativa di ripristino, preservando tracking e validazione AMB."
+  },
+  {
+    "id": "controller.restoreCellOldValue.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.restoreCellOldValue.implementation.params.rowIdentifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.restoreCellOldValue.implementation.returns",
+    "hash": "9c94c54224e21c5c35de5b07d8522167835344e5425bcecc5a112bf53caca756",
+    "text": "Row Component aggiornato oppure `null`."
+  },
+  {
+    "id": "controller.restoreCellOldValue.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.restoreCellOldValue.params.rowIdentifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.restoreCellOldValue.returns",
+    "hash": "9c94c54224e21c5c35de5b07d8522167835344e5425bcecc5a112bf53caca756",
+    "text": "Row Component aggiornato oppure `null`."
+  },
+  {
     "id": "controller.scrollToRow.description",
     "hash": "a7bb26d2ef83f6d98b26607696a265b9edcff4ae08492f4ef56b6111e34d9237",
     "text": "Scorre verticalmente fino a una riga della griglia.\n\nGli identificativi backend e temporanei AMB Grid vengono risolti tramite il livello CRUD prima di delegare l’operazione. Altri valori di ricerca supportati vengono inoltrati senza modifiche.\n\nLa posizione facoltativa determina dove appare la riga nel viewport. Il flag facoltativo di visibilità stabilisce se scorrere anche quando la riga è già visibile. Se omessi, si applicano le opzioni `scrollToRowPosition` e `scrollToRowIfVisible`, i cui valori predefiniti sono `top` e `true`.\n\nIl metodo non modifica paginazione, selezione, focus, dati della riga o stato CRUD. La Promise viene rifiutata se la riga non viene trovata o non è visualizzata, per esempio perché esclusa dai filtri o dalla pagina corrente."
@@ -93,5 +748,135 @@
     "id": "controller.scrollToRow.returns",
     "hash": "a0addc781b9ca91ceab31542909ea529baddb852e465baa6b93893eaf66aeb96",
     "text": "Promise originale dello scorrimento."
+  },
+  {
+    "id": "controller.setCellValue.description",
+    "hash": "27bae431df515c6dec57e6fa65a94e74d757dfb0ad9248abdcea36f8644516fa",
+    "text": "Risolve una cella tramite identificativo riga AMB e riferimento alla colonna, legge il campo runtime e delega l’aggiornamento di quel campo al ciclo CRUD.\n\nPreserva tracking, validazione e protezioni delle righe eliminate senza chiamare direttamente `cell.setValue()`, restituendo il Row Component oppure `null`."
+  },
+  {
+    "id": "controller.setCellValue.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.setCellValue.implementation.params.rowIdentifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.setCellValue.implementation.params.value",
+    "hash": "3f83e75a0b2d0aed26a27707483b871c671ebf3136a958ab6eb889d9c79cf9e4",
+    "text": "Valore applicato tramite il CRUD AMB."
+  },
+  {
+    "id": "controller.setCellValue.implementation.returns",
+    "hash": "9c94c54224e21c5c35de5b07d8522167835344e5425bcecc5a112bf53caca756",
+    "text": "Row Component aggiornato oppure `null`."
+  },
+  {
+    "id": "controller.setCellValue.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Riferimento alla colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.setCellValue.params.rowIdentifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.setCellValue.params.value",
+    "hash": "3f83e75a0b2d0aed26a27707483b871c671ebf3136a958ab6eb889d9c79cf9e4",
+    "text": "Valore applicato tramite il CRUD AMB."
+  },
+  {
+    "id": "controller.setCellValue.returns",
+    "hash": "9c94c54224e21c5c35de5b07d8522167835344e5425bcecc5a112bf53caca756",
+    "text": "Row Component aggiornato oppure `null`."
+  },
+  {
+    "id": "controller.toggleTreeRow.description",
+    "hash": "862ec136e3af2bc4309f2ba5547c074cf8cdba993a78231c1c0c0185416d0524",
+    "text": "Alterna lo stato di una riga Data Tree tramite il controller AMB Grid.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. L’operazione modifica soltanto lo stato runtime Data Tree del motore sottostante, senza modificare dati, snapshot, stato CRUD o payload di salvataggio AMB Grid. Il valore `true` indica che l’operazione è stata delegata, non che la riga avesse figli o abbia cambiato stato. Restituisce `false` se Data Tree, la riga o l’operazione non sono disponibili."
+  },
+  {
+    "id": "controller.toggleTreeRow.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.toggleTreeRow.implementation.returns",
+    "hash": "9f8a261855ae27d40e94298e431a4bb960d9659bf4429e4e3966f9960891de47",
+    "text": "`true` quando l’alternanza è delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.toggleTreeRow.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.toggleTreeRow.returns",
+    "hash": "9f8a261855ae27d40e94298e431a4bb960d9659bf4429e4e3966f9960891de47",
+    "text": "`true` quando l’alternanza è delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.unfreezeRow.description",
+    "hash": "6c78275a59fe5b9e846f92bb04b9241ee55f8e79fdb78029c53920cadd4ac768",
+    "text": "Sblocca una riga tramite il controller AMB Grid.\n\nL’identificativo viene risolto prima tramite il livello CRUD AMB Grid: sono supportati gli id backend e gli identificativi temporanei AMB Grid. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nLo sblocco modifica soltanto la posizione runtime usata per la visualizzazione. Dati, snapshot, stato CRUD e payload AMB Grid non cambiano. Restituisce `false` se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.unfreezeRow.implementation.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.unfreezeRow.implementation.returns",
+    "hash": "89d8ab71d7aeaeb9e0e01678365f4b5916a73a4b0f3436b63eba22bb1df06f66",
+    "text": "`true` quando la posizione runtime della riga viene sbloccata, altrimenti `false`."
+  },
+  {
+    "id": "controller.unfreezeRow.params.identifier",
+    "hash": "d45c937f073e80b6e21dc2c004e303f9914ec6194abeb4da3982750cecf38f4b",
+    "text": "Identificativo della riga AMB Grid o valore di ricerca supportato."
+  },
+  {
+    "id": "controller.unfreezeRow.returns",
+    "hash": "89d8ab71d7aeaeb9e0e01678365f4b5916a73a4b0f3436b63eba22bb1df06f66",
+    "text": "`true` quando la posizione runtime della riga viene sbloccata, altrimenti `false`."
+  },
+  {
+    "id": "controller.watchRowPosition.description",
+    "hash": "0c67a834c7c2737e302088290ce0699cefed2d12d905ab1f4b06371500c9b939",
+    "text": "Registra una callback per le variazioni della posizione di visualizzazione runtime di una riga.\n\nGli identificativi backend, `_ambTempId` e altri valori supportati vengono risolti tramite i metodi riga AMB Grid. La callback viene inoltrata per identità e riceve le posizioni prodotte dal motore senza normalizzazione AMB. Il motore la invoca subito con la posizione corrente e può richiamarla quando filtri, ordinamento, gruppi, paginazione o altre modifiche runtime cambiano la posizione visualizzata.\n\nL’osservazione non modifica dati, snapshot, errori o stato CRUD. Il motore runtime non espone un meccanismo pubblico di annullamento della registrazione. `true` indica che la registrazione è stata delegata; `false` indica che callback, riga o operazione non è disponibile."
+  },
+  {
+    "id": "controller.watchRowPosition.implementation.params.callback",
+    "hash": "da0d5ea2617ccd0ceea2de8764d2f248a0f360782bcbddbc8cbfdbd39616b94a",
+    "text": "Callback di posizione runtime inoltrata per identità."
+  },
+  {
+    "id": "controller.watchRowPosition.implementation.params.identifier",
+    "hash": "d37e1589486268ebc9bb86702f9462ee50797b1f989cabd91a60f4e1d2fe67af",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.watchRowPosition.implementation.returns",
+    "hash": "30bd2fe02200469eaa2f4463c7f539de538c7e9ab73780abc7c7e9bab63feee9",
+    "text": "`true` quando la registrazione è delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.watchRowPosition.params.callback",
+    "hash": "da0d5ea2617ccd0ceea2de8764d2f248a0f360782bcbddbc8cbfdbd39616b94a",
+    "text": "Callback di posizione runtime inoltrata per identità."
+  },
+  {
+    "id": "controller.watchRowPosition.params.identifier",
+    "hash": "d37e1589486268ebc9bb86702f9462ee50797b1f989cabd91a60f4e1d2fe67af",
+    "text": "Id backend, id temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.watchRowPosition.returns",
+    "hash": "30bd2fe02200469eaa2f4463c7f539de538c7e9ab73780abc7c7e9bab63feee9",
+    "text": "`true` quando la registrazione è delegata, altrimenti `false`."
   }
 ]

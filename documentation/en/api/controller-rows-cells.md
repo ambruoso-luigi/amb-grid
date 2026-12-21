@@ -5,6 +5,412 @@ outline: [2, 3]
 
 # Rows and Cells
 
+## Reading Row Data {#row-access}
+
+### getRowData {#getrowdata}
+
+Documentation signature (not executable):
+
+```text
+grid.getRowData(identifier: unknown, transform?: unknown): unknown
+```
+
+Returns the managed row data for one row through the AMB Grid controller.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and AMB Grid temporary identifiers address the managed
+row component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+The returned object is the row data managed by the underlying table
+engine. Directly mutating it may bypass AMB Grid CRUD tracking; normal
+application code should prefer AMB Grid APIs when changing row data. The
+optional transform value is forwarded unchanged. The result is returned
+by identity, including falsy values produced by the engine. The method
+returns <code>false</code> only when the row or operation is not available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+| <code>transform</code> | <code>unknown</code> | No | Optional transform selector forwarded to the row component. |
+
+#### Returns
+
+<code>unknown</code> — Row data result, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L420) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L120)
+
+</div>
+
+### getRowIndex {#getrowindex}
+
+Documentation signature (not executable):
+
+```text
+grid.getRowIndex(identifier: unknown): unknown
+```
+
+Returns the identifying index value for one row.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and AMB Grid temporary identifiers address the managed
+row component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+This reads the row index value reported by the underlying table engine.
+It is not the numerical row position exposed by <code>getRowPosition</code>. The
+value is returned without conversion, including falsy values. The method
+returns <code>false</code> only when the row or operation is not available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>unknown</code> — Row index value, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L428) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L144)
+
+</div>
+
+## Reading and Updating Cells {#cell-access}
+
+### getCellValue {#getcellvalue}
+
+Documentation signature (not executable):
+
+```text
+grid.getCellValue(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Returns the current runtime value for one Cell Component.
+
+The row is resolved through backend id, <code>_ambTempId</code> or another
+supported row lookup via AMB Grid row methods. The column lookup is
+forwarded unchanged. This reads Cell Component runtime state and returns
+<code>false</code> when the cell or operation is unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>unknown</code> — Current cell value, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L73)
+
+</div>
+
+### setCellValue {#setcellvalue}
+
+Documentation signature (not executable):
+
+```text
+grid.setCellValue(rowIdentifier: unknown, column: unknown, value?: unknown): object|null
+```
+
+Resolves a cell from an AMB row identifier and column lookup, reads its
+runtime field and delegates a single-field update to the CRUD lifecycle.
+This preserves AMB tracking, validation and deleted-row guards without
+calling <code>cell.setValue()</code> directly, returning the Row Component or <code>null</code>.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id or AMB temporary id. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+| <code>value</code> | <code>unknown</code> | No | Value applied through AMB CRUD. |
+
+#### Returns
+
+<code>object&#124;null</code> — Updated Row Component, or <code>null</code>.
+
+#### Further reading
+
+- [Updates and CRUD state](../guides/crud-operations.md#update)
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L452) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L88)
+
+</div>
+
+### getCellOldValue {#getcelloldvalue}
+
+Documentation signature (not executable):
+
+```text
+grid.getCellOldValue(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Returns the previous runtime value known by the grid engine.
+
+This value is read from the Cell Component and must not be confused with
+AMB Grid CRUD snapshots or row state. The row lookup is AMB-aware, the
+column lookup is forwarded unchanged, and <code>false</code> means unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>unknown</code> — Previous runtime cell value, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L134)
+
+</div>
+
+### restoreCellOldValue {#restorecelloldvalue}
+
+Documentation signature (not executable):
+
+```text
+grid.restoreCellOldValue(rowIdentifier: unknown, column: unknown): object|null
+```
+
+Applies the previous runtime cell value through the AMB CRUD lifecycle.
+
+This does not call the native restore operation, preserving AMB tracking
+and validation.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id or AMB temporary id. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>object&#124;null</code> — Updated Row Component, or <code>null</code>.
+
+#### Further reading
+
+- [Updates and CRUD state](../guides/crud-operations.md#update)
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L461) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L148)
+
+</div>
+
+### getCellInitialValue {#getcellinitialvalue}
+
+Documentation signature (not executable):
+
+```text
+grid.getCellInitialValue(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Returns the initial runtime value recorded by the Cell Component.
+
+This engine value is not guaranteed to equal AMB Grid application
+snapshots. The row lookup is AMB-aware, the column lookup is forwarded
+unchanged, and <code>false</code> means the cell or operation is unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>unknown</code> — Initial runtime cell value, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L172)
+
+</div>
+
+### restoreCellInitialValue {#restorecellinitialvalue}
+
+Documentation signature (not executable):
+
+```text
+grid.restoreCellInitialValue(rowIdentifier: unknown, column: unknown): object|null
+```
+
+Applies the initial runtime cell value through the AMB CRUD lifecycle.
+
+The runtime initial value is not necessarily the CRUD snapshot, and this
+does not call the native restore operation.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id or AMB temporary id. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>object&#124;null</code> — Updated Row Component, or <code>null</code>.
+
+#### Further reading
+
+- [Updates and CRUD state](../guides/crud-operations.md#update)
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L461) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L186)
+
+</div>
+
+### getCellField {#getcellfield}
+
+Documentation signature (not executable):
+
+```text
+grid.getCellField(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Returns the runtime field reported by one Cell Component.
+
+The row lookup is AMB-aware and the column lookup is forwarded unchanged.
+The field is returned without conversion, and <code>false</code> means unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>unknown</code> — Runtime cell field, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L439)
+
+</div>
+
+### getCellData {#getcelldata}
+
+Documentation signature (not executable):
+
+```text
+grid.getCellData(rowIdentifier: unknown, column: unknown, transform?: unknown): unknown
+```
+
+Returns runtime row data in the context of one Cell Component.
+
+The row is resolved through backend id, <code>_ambTempId</code> or another
+supported row lookup via AMB Grid row methods. The column lookup and
+<code>transform</code> option are forwarded unchanged. Returned data is runtime
+row data, not an AMB Grid CRUD snapshot; direct object mutation can
+bypass CRUD tracking, so prefer AMB Grid APIs for data changes.
+<code>false</code> means unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+| <code>transform</code> | <code>unknown</code> | No | Transform option forwarded to the Cell Component. |
+
+#### Returns
+
+<code>unknown</code> — Runtime row data for the cell, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L443) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L489)
+
+</div>
+
+### getCellType {#getcelltype}
+
+Documentation signature (not executable):
+
+```text
+grid.getCellType(rowIdentifier: unknown, column: unknown): unknown
+```
+
+Returns the type declared by one Cell Component.
+
+The row is resolved through backend id, <code>_ambTempId</code> or another
+supported row lookup via AMB Grid row methods. The column lookup is
+forwarded unchanged, the runtime type is returned as declared by the
+Cell Component, and <code>false</code> means unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>unknown</code> — Runtime cell type, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L505)
+
+</div>
+
+### checkCellHeight {#checkcellheight}
+
+Documentation signature (not executable):
+
+```text
+grid.checkCellHeight(rowIdentifier: unknown, column: unknown): boolean
+```
+
+Delegates the runtime height check for one Cell Component.
+
+The row is resolved through backend id, <code>_ambTempId</code> or another
+supported row lookup via AMB Grid row methods. The column lookup is
+forwarded unchanged. This only updates runtime layout through the Cell
+Component and does not redraw the table or modify data. <code>false</code> means
+unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup. |
+| <code>column</code> | <code>unknown</code> | Yes | Column lookup forwarded to the row component. |
+
+#### Returns
+
+<code>boolean</code> — <code>true</code> when delegated, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L469) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L522)
+
+</div>
+
 ## Row Presentation {#row-presentation}
 
 ### normalizeRowHeight {#normalizerowheight}
@@ -39,7 +445,7 @@ when the row or operation is not available.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L420) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L345)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L526) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L347)
 
 </div>
 
@@ -81,11 +487,431 @@ available.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L420) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L372)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L526) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L374)
+
+</div>
+
+### freezeRow {#freezerow}
+
+Documentation signature (not executable):
+
+```text
+grid.freezeRow(identifier: unknown): boolean
+```
+
+Freezes one row through the AMB Grid controller.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and AMB Grid temporary identifiers address the managed
+row component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+Freezing changes only the runtime row position used by the grid display.
+Row data, snapshots, CRUD state and AMB Grid save payloads are not
+modified. The method returns <code>false</code> when the row or operation is not
+available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>boolean</code> — <code>true</code> when the runtime row position is frozen, otherwise <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L399)
+
+</div>
+
+### unfreezeRow {#unfreezerow}
+
+Documentation signature (not executable):
+
+```text
+grid.unfreezeRow(identifier: unknown): boolean
+```
+
+Unfreezes one row through the AMB Grid controller.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and AMB Grid temporary identifiers address the managed
+row component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+Unfreezing changes only the runtime row position used by the grid display.
+Row data, snapshots, CRUD state and AMB Grid save payloads are not
+modified. The method returns <code>false</code> when the row or operation is not
+available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>boolean</code> — <code>true</code> when the runtime row position is unfrozen, otherwise <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L424)
+
+</div>
+
+### isRowFrozen {#isrowfrozen}
+
+Documentation signature (not executable):
+
+```text
+grid.isRowFrozen(identifier: unknown): boolean
+```
+
+Reports whether one row is currently frozen in the AMB Grid controller.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and AMB Grid temporary identifiers address the managed
+row component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+The check reads the current runtime row position state only. Row data,
+snapshots, CRUD state and AMB Grid save payloads are not modified. The
+method returns <code>false</code> when the row or operation is not available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>boolean</code> — Current frozen state, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L448)
+
+</div>
+
+## Tree Rows {#tree-rows}
+
+### expandTreeRow {#expandtreerow}
+
+Documentation signature (not executable):
+
+```text
+grid.expandTreeRow(identifier: unknown): boolean
+```
+
+Expands one Data Tree row through the AMB Grid controller.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and <code>_ambTempId</code> values address the managed row
+component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+Data Tree must be enabled for the operation to be delegated. Expansion
+changes only Data Tree runtime state managed by the underlying table
+engine. Row data, snapshots, CRUD state and AMB Grid save payloads are
+not modified. The returned <code>true</code> means the operation was delegated, not
+that the row had children or changed state. <code>false</code> is returned when Data
+Tree, the row or the operation is not available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>boolean</code> — <code>true</code> when expansion is delegated, otherwise <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L533)
+
+</div>
+
+### collapseTreeRow {#collapsetreerow}
+
+Documentation signature (not executable):
+
+```text
+grid.collapseTreeRow(identifier: unknown): boolean
+```
+
+Collapses one Data Tree row through the AMB Grid controller.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and <code>_ambTempId</code> values address the managed row
+component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+Data Tree must be enabled for the operation to be delegated. Collapse
+changes only Data Tree runtime state managed by the underlying table
+engine. Row data, snapshots, CRUD state and AMB Grid save payloads are
+not modified. The returned <code>true</code> means the operation was delegated, not
+that the row had children or changed state. <code>false</code> is returned when Data
+Tree, the row or the operation is not available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>boolean</code> — <code>true</code> when collapse is delegated, otherwise <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L560)
+
+</div>
+
+### toggleTreeRow {#toggletreerow}
+
+Documentation signature (not executable):
+
+```text
+grid.toggleTreeRow(identifier: unknown): boolean
+```
+
+Toggles one Data Tree row through the AMB Grid controller.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and <code>_ambTempId</code> values address the managed row
+component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+Data Tree must be enabled for the operation to be delegated. Toggling
+changes only Data Tree runtime state managed by the underlying table
+engine. Row data, snapshots, CRUD state and AMB Grid save payloads are
+not modified. The returned <code>true</code> means the operation was delegated, not
+that the row had children or changed state. <code>false</code> is returned when Data
+Tree, the row or the operation is not available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>boolean</code> — <code>true</code> when toggle is delegated, otherwise <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L587)
+
+</div>
+
+### addTreeChild {#addtreechild}
+
+Documentation signature (not executable):
+
+```text
+grid.addTreeChild(
+  parentIdentifier: unknown,
+  data?: object,
+  addToTop?: unknown,
+  relativeToIdentifier?: unknown
+): unknown
+```
+
+Adds a new managed child row through the AMB Grid controller.
+
+Data Tree must be enabled. The public controller API resolves the parent
+managed row component from a backend id, <code>_ambTempId</code> or another
+supported lookup. The optional relative row is resolved in the same way
+and is accepted only when it belongs to the same parent. The position
+flag is forwarded unchanged to support placement above or below it.
+
+The child receives CRUD state <code>new</code>, an <code>_ambTempId</code> when it has no
+backend id, and the normal technical numbering. It is included in normal
+AMB Grid changes and CRUD payloads. AMB Grid delegates the operation
+internally to the underlying table engine and preserves its result.
+Adding the child does not alter the parent CRUD state or Data Tree runtime
+state, and does not expand, focus or select rows automatically. <code>false</code>
+is returned when the operation is unavailable or invalid.
+
+#### Parameters
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| <code>parentIdentifier</code> | <code>unknown</code> | Yes | — | AMB Grid parent identifier or supported row lookup value. |
+| <code>data</code> | <code>object</code> | No | <code>&#123;&#125;</code> | Application data for the new managed child row. |
+| <code>addToTop</code> | <code>unknown</code> | No | — | Position flag forwarded without normalization. |
+| <code>relativeToIdentifier</code> | <code>unknown</code> | No | — | Identifier for a relative row with the same parent. |
+
+#### Returns
+
+<code>unknown</code> — Result from the underlying table engine, or <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L509) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L479)
+
+</div>
+
+### isTreeExpanded {#istreeexpanded}
+
+Documentation signature (not executable):
+
+```text
+grid.isTreeExpanded(identifier: unknown): boolean
+```
+
+Reports whether one Data Tree row is expanded.
+
+The AMB Grid row identifier is resolved through the CRUD layer first, so
+backend id values and <code>_ambTempId</code> values address the managed row
+component. Other supported row lookup values can be resolved by the
+underlying table engine.
+
+Data Tree must be enabled. This method reads Data Tree runtime state from
+the underlying table engine and does not modify row data, snapshots, CRUD
+state or AMB Grid save payloads. It preserves both <code>true</code> and <code>false</code>
+returned by the engine. <code>false</code> is also returned when Data Tree, the row
+or the operation is not available.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | AMB Grid row identifier or supported row lookup value. |
+
+#### Returns
+
+<code>boolean</code> — Current Data Tree expanded state, or <code>false</code> when unavailable.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L519) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L665)
 
 </div>
 
 ## Row Position and Scrolling {#row-position}
+
+### watchRowPosition {#watchrowposition}
+
+Documentation signature (not executable):
+
+```text
+grid.watchRowPosition(identifier: unknown, callback: AMBGridRowPositionCallback): boolean
+```
+
+Registers a callback for runtime display-position changes of one row.
+
+Backend identifiers, <code>_ambTempId</code> values and other supported lookups are
+resolved through the AMB Grid row resolver. The callback is forwarded by
+identity and receives the position values produced by the runtime engine,
+without AMB normalization. The engine invokes it immediately with the
+current position and can invoke it again when filtering, sorting,
+grouping, pagination or other runtime changes affect the displayed
+position.
+
+This observation does not modify row data, snapshots, errors or CRUD
+state. The current runtime engine exposes no public unsubscribe mechanism
+for this registration. <code>true</code> means registration was delegated; <code>false</code>
+means the callback, row or operation is unavailable.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup value. |
+| <code>callback</code> | [<code>AMBGridRowPositionCallback</code>](#type-ambgridrowpositioncallback) | Yes | Runtime position callback forwarded by identity. |
+
+#### Returns
+
+<code>boolean</code> — <code>true</code> when registration is delegated, otherwise <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L484) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L693)
+
+</div>
+
+### getRowPosition {#getrowposition}
+
+Documentation signature (not executable):
+
+```text
+grid.getRowPosition(identifier: unknown, ...args: unknown[]): number|false
+```
+
+Returns the current numerical position of a row.
+
+Positions start at 1. Backend identifiers and AMB Grid temporary
+identifiers are resolved through the CRUD layer, while other supported row
+lookup values retain their normal behavior.
+
+The method returns <code>false</code> when a position is not currently available and
+does not modify the row or grid state.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>identifier</code> | <code>unknown</code> | Yes | Backend id, AMB temporary id, or supported row lookup value. |
+| <code>args</code> | <code>...unknown[]</code> | No | Additional position lookup arguments. |
+
+#### Returns
+
+<code>number&#124;false</code> — Current one-based row position, or <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L492) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L727)
+
+</div>
+
+### moveRow {#moverow}
+
+Documentation signature (not executable):
+
+```text
+grid.moveRow(rowIdentifier: unknown, targetIdentifier: unknown, aboveTarget?: unknown): unknown
+```
+
+Moves one managed row component relative to another in a flat grid.
+
+The AMB Grid public controller API resolves both rows from
+backend ids, <code>_ambTempId</code> values or other supported lookups. The move
+changes runtime order only: <code>true</code> places the source above the target and
+<code>false</code> places it below. AMB Grid delegates the operation internally to
+the underlying table engine, then realigns technical row numbering.
+
+Application data and CRUD state are not modified. Grouping and Data Tree
+are not supported by this controlled runtime operation. <code>false</code> indicates
+that the operation is unavailable or invalid.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>rowIdentifier</code> | <code>unknown</code> | Yes | Identifier or supported lookup for the managed row component to move. |
+| <code>targetIdentifier</code> | <code>unknown</code> | Yes | Identifier or supported lookup for the target managed row component. |
+| <code>aboveTarget</code> | <code>unknown</code> | No | Relative position flag forwarded unchanged. |
+
+#### Returns
+
+<code>unknown</code> — Result from the underlying table engine, or <code>false</code>.
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L500) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L765)
+
+</div>
 
 ### scrollToRow {#scrolltorow}
 
@@ -129,7 +955,27 @@ such as when it is excluded by filtering or the current page.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L426) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L835)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L532) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L837)
+
+</div>
+
+## Related Types {#related-types}
+
+### AMBGridRowPositionCallback {#type-ambgridrowpositioncallback}
+
+Receive a runtime row display position.
+
+```text
+type AMBGridRowPositionCallback = (position: number) => void;
+```
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>position</code> | <code>number</code> | Yes | Current runtime row position. |
+
+<div class="amb-api-sources">
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L477)
 
 </div>
 

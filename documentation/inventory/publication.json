@@ -292,12 +292,12 @@
             {
               "id": "controller.getRowData",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getRowIndex",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         },
@@ -309,52 +309,52 @@
             {
               "id": "controller.getCellValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setCellValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getCellOldValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.restoreCellOldValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getCellInitialValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.restoreCellInitialValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getCellField",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getCellData",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getCellType",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.checkCellHeight",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         },
@@ -376,17 +376,17 @@
             {
               "id": "controller.freezeRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.unfreezeRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.isRowFrozen",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         },
@@ -398,27 +398,27 @@
             {
               "id": "controller.expandTreeRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.collapseTreeRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.toggleTreeRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.addTreeChild",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.isTreeExpanded",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         },
@@ -430,20 +430,32 @@
             {
               "id": "controller.watchRowPosition",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getRowPosition",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.moveRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.scrollToRow",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "related-types",
+          "title": "Related Types",
+          "titleIt": "Tipi correlati",
+          "symbols": [
+            {
+              "id": "callback.AMBGridRowPositionCallback",
               "selected": true,
               "published": true
             }

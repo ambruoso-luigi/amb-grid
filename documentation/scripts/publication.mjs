@@ -83,7 +83,7 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
   for (const current of state.pages) for (const section of current.sections) for (const symbol of section.symbols) {
     const entry = index.get(symbol.id);
     const method = entry.family === 'Grid Controller' && entry.kind === 'method';
-    const type = current.id === 'grid-controller' && ['typedef', 'named-callback'].includes(entry.kind);
+    const type = ['typedef', 'named-callback'].includes(entry.kind);
     if (!method && !type) { if (symbol.published) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
     if (symbol.published && entry.classification !== 'PUBLIC') throw new Error(`Controller renderer cannot display required publication notice: ${symbol.id}`);
     if (symbol.published && symbol.anchor !== `${type ? 'type-' : ''}${entry.name.toLowerCase()}`) throw new Error(`Controller renderer anchor differs from manifest: ${symbol.id}`);

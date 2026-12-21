@@ -418,6 +418,112 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Read managed row data, optionally applying a runtime transform.
+ * @callback AMBGridReadRowData
+ * @param {unknown} identifier - Row identifier or supported lookup.
+ * @param {unknown} [transform] - Optional transform selector.
+ * @returns {unknown} Runtime row data or an unavailable result.
+ */
+
+/**
+ * Read the runtime identifying index for a row.
+ * @callback AMBGridReadRowIndex
+ * @param {unknown} identifier - Row identifier or supported lookup.
+ * @returns {unknown} Runtime index or an unavailable result.
+ */
+
+/**
+ * Read a runtime value associated with a cell.
+ * @callback AMBGridReadCellValue
+ * @param {unknown} rowIdentifier - Row identifier or supported lookup.
+ * @param {unknown} column - Supported column lookup.
+ * @returns {unknown} Runtime value or an unavailable result.
+ */
+
+/**
+ * Read runtime row data in a cell context.
+ * @callback AMBGridReadCellData
+ * @param {unknown} rowIdentifier - Row identifier or supported lookup.
+ * @param {unknown} column - Supported column lookup.
+ * @param {unknown} [transform] - Optional transform selector.
+ * @returns {unknown} Runtime data or an unavailable result.
+ */
+
+/**
+ * Update a cell value through the AMB CRUD lifecycle.
+ * @callback AMBGridSetCellValue
+ * @param {unknown} rowIdentifier - Backend or AMB temporary row identifier.
+ * @param {unknown} column - Supported column lookup.
+ * @param {unknown} [value] - Value to apply.
+ * @returns {object|null} Managed row component or null.
+ */
+
+/**
+ * Restore a runtime cell value through the AMB CRUD lifecycle.
+ * @callback AMBGridRestoreCellValue
+ * @param {unknown} rowIdentifier - Backend or AMB temporary row identifier.
+ * @param {unknown} column - Supported column lookup.
+ * @returns {object|null} Managed row component or null.
+ */
+
+/**
+ * Delegate a runtime cell height check.
+ * @callback AMBGridCheckCellHeight
+ * @param {unknown} rowIdentifier - Row identifier or supported lookup.
+ * @param {unknown} column - Supported column lookup.
+ * @returns {boolean} Whether the operation was delegated.
+ */
+
+/**
+ * Receive a runtime row display position.
+ * @callback AMBGridRowPositionCallback
+ * @param {number} position - Current runtime row position.
+ * @returns {void}
+ */
+
+/**
+ * Subscribe to runtime position changes for one row.
+ * @callback AMBGridWatchRowPosition
+ * @param {unknown} identifier - Row identifier or supported lookup.
+ * @param {AMBGridRowPositionCallback} callback - Position callback.
+ * @returns {boolean} Whether registration was delegated.
+ */
+
+/**
+ * Read the runtime position of a row.
+ * @callback AMBGridGetRowPosition
+ * @param {unknown} identifier - Row identifier or supported lookup.
+ * @param {...unknown[]} args - Additional runtime lookup arguments.
+ * @returns {number|false} One-based position or false.
+ */
+
+/**
+ * Move a row relative to another managed row.
+ * @callback AMBGridMoveRow
+ * @param {unknown} rowIdentifier - Row identifier or supported lookup.
+ * @param {unknown} targetIdentifier - Target identifier or supported lookup.
+ * @param {unknown} [aboveTarget] - Position flag forwarded to the runtime.
+ * @returns {unknown} Runtime result or false.
+ */
+
+/**
+ * Add a managed Data Tree child through the CRUD lifecycle.
+ * @callback AMBGridAddTreeChild
+ * @param {unknown} parentIdentifier - Parent identifier or supported lookup.
+ * @param {object} [data={}] - Application data for the child.
+ * @param {unknown} [addToTop] - Position flag forwarded to the runtime.
+ * @param {unknown} [relativeToIdentifier] - Relative row identifier or lookup.
+ * @returns {unknown} Runtime result or false.
+ */
+
+/**
+ * Read or change runtime state for one row.
+ * @callback AMBGridRowBooleanOperation
+ * @param {unknown} identifier - Row identifier or supported lookup.
+ * @returns {boolean} Runtime state or delegation result.
+ */
+
+/**
  * @callback AMBGridRowHeightOperation
  * @param {unknown} identifier - Row identifier or lookup value.
  * @returns {boolean}
@@ -654,8 +760,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} getRows - Return row components in the requested range.
  * @property {Function} getRow - Return a row component by backend id, AMB temporary id, or supported lookup value.
  * @property {Function} getRowGroup - Return the row's runtime Group Component, or `false`.
- * @property {Function} getRowData - Return managed data for one row by backend id, AMB temporary id, or supported lookup value.
- * @property {Function} getRowIndex - Return the identifying index value for one row.
+ * @property {AMBGridReadRowData} getRowData - Return managed data for one row by backend id, AMB temporary id, or supported lookup value.
+ * @property {AMBGridReadRowIndex} getRowIndex - Return the identifying index value for one row.
  * @property {Function} getNextRow - Return the next row component relative to one row, or `false`.
  * @property {Function} getPrevRow - Return the previous row component relative to one row, or `false`.
  * @property {Function} getRowElement - Return the runtime DOM element for one row.
@@ -663,12 +769,12 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} validateRowCells - Run native cell validation for one row, distinct from the structured AMB `validateRow` result.
  * @property {Function} getRowRanges - Return selected Range Components overlapping one row.
  * @property {Function} getRowCell - Return one Cell Component from a row.
- * @property {Function} getCellValue - Return the runtime value for one cell.
- * @property {Function} setCellValue - Update one resolved cell through AMB CRUD tracking and validation.
- * @property {Function} getCellOldValue - Return the previous runtime value for one cell.
- * @property {Function} restoreCellOldValue - Apply the previous runtime cell value through AMB CRUD tracking.
- * @property {Function} getCellInitialValue - Return the initial runtime value for one cell.
- * @property {Function} restoreCellInitialValue - Apply the initial runtime cell value through AMB CRUD tracking.
+ * @property {AMBGridReadCellValue} getCellValue - Return the runtime value for one cell.
+ * @property {AMBGridSetCellValue} setCellValue - Update one resolved cell through AMB CRUD tracking and validation.
+ * @property {AMBGridReadCellValue} getCellOldValue - Return the previous runtime value for one cell.
+ * @property {AMBGridRestoreCellValue} restoreCellOldValue - Apply the previous runtime cell value through AMB CRUD tracking.
+ * @property {AMBGridReadCellValue} getCellInitialValue - Return the initial runtime value for one cell.
+ * @property {AMBGridRestoreCellValue} restoreCellInitialValue - Apply the initial runtime cell value through AMB CRUD tracking.
  * @property {Function} getCellRanges - Return selected Range Components overlapping one cell.
  * @property {Function} validateCell - Run native validation for one cell, distinct from AMB validation reports.
  * @property {Function} editCell - Attempt runtime editing with normal AMB editability checks, without replacing CRUD APIs.
@@ -680,28 +786,28 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} navigateCellUp - Navigate upward from the cell resolved through its row and column.
  * @property {Function} navigateCellDown - Navigate downward from the cell resolved through its row and column.
  * @property {Function} getCellElement - Return the runtime DOM element for one cell.
- * @property {Function} getCellField - Return the runtime field for one cell.
+ * @property {AMBGridReadCellValue} getCellField - Return the runtime field for one cell.
  * @property {Function} getCellColumn - Return the Column Component for one cell.
  * @property {Function} getCellRow - Return the Row Component for one cell.
- * @property {Function} getCellData - Return runtime row data in the context of one cell.
- * @property {Function} getCellType - Return the runtime type for one cell.
- * @property {Function} checkCellHeight - Check the runtime height for one cell.
+ * @property {AMBGridReadCellData} getCellData - Return runtime row data in the context of one cell.
+ * @property {AMBGridReadCellValue} getCellType - Return the runtime type for one cell.
+ * @property {AMBGridCheckCellHeight} checkCellHeight - Check the runtime height for one cell.
  * @property {AMBGridRowHeightOperation} normalizeRowHeight - Normalize the runtime height of one row.
  * @property {AMBGridRowHeightOperation} reformatRow - Reapply runtime formatting for one row.
- * @property {Function} freezeRow - Freeze one row through the AMB Grid public API, changing only its runtime row position.
- * @property {Function} unfreezeRow - Unfreeze one row through the AMB Grid public API, changing only its runtime row position.
- * @property {Function} isRowFrozen - Return whether one row is currently frozen through the AMB Grid public API.
- * @property {Function} expandTreeRow - Expand one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
- * @property {Function} collapseTreeRow - Collapse one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
- * @property {Function} toggleTreeRow - Toggle one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
- * @property {Function} addTreeChild - Add a managed child row through the AMB Grid CRUD lifecycle.
+ * @property {AMBGridRowBooleanOperation} freezeRow - Freeze one row through the AMB Grid public API, changing only its runtime row position.
+ * @property {AMBGridRowBooleanOperation} unfreezeRow - Unfreeze one row through the AMB Grid public API, changing only its runtime row position.
+ * @property {AMBGridRowBooleanOperation} isRowFrozen - Return whether one row is currently frozen through the AMB Grid public API.
+ * @property {AMBGridRowBooleanOperation} expandTreeRow - Expand one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
+ * @property {AMBGridRowBooleanOperation} collapseTreeRow - Collapse one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
+ * @property {AMBGridRowBooleanOperation} toggleTreeRow - Toggle one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
+ * @property {AMBGridAddTreeChild} addTreeChild - Add a managed child row through the AMB Grid CRUD lifecycle.
  * @property {Function} getTreeParent - Return the Data Tree parent Row Component, or `false` when unavailable or at a root row.
  * @property {Function} getTreeChildren - Return the direct Data Tree child Row Components, or `false` when unavailable.
- * @property {Function} isTreeExpanded - Return the Data Tree runtime expanded state, or `false` when unavailable.
- * @property {Function} watchRowPosition - Register a callback for runtime display-position changes of one AMB-resolved row.
- * @property {Function} getRowPosition - Return the one-based position of a row.
+ * @property {AMBGridRowBooleanOperation} isTreeExpanded - Return the Data Tree runtime expanded state, or `false` when unavailable.
+ * @property {AMBGridWatchRowPosition} watchRowPosition - Register a callback for runtime display-position changes of one AMB-resolved row.
+ * @property {AMBGridGetRowPosition} getRowPosition - Return the one-based position of a row.
  * @property {Function} getRowFromPosition - Return the row component at a numerical position.
- * @property {Function} moveRow - Move one managed row relative to another in a flat grid and realign technical row numbering.
+ * @property {AMBGridMoveRow} moveRow - Move one managed row relative to another in a flat grid and realign technical row numbering.
  * @property {AMBGridScrollToRow} scrollToRow - Scroll vertically to a grid row.
  * @property {Function} searchRows - Return row components matching a filter definition.
  * @property {Function} navigatePrev - Move to the previous editable cell.

@@ -698,10 +698,10 @@ test('validates all real public inventories using one shared extraction', async 
   const existingMethods = ['destroy', 'getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow', 'applyBackendIds', 'markRowSaved', 'validateChanges', 'addCellValidator', 'onCrud'].map(name => `controller.${name}`).sort();
   const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
   const dataMethods = ['getAjaxUrl', 'getData', 'getDataCount', 'searchData', 'setData', 'replaceData', 'clearData', 'addData', 'updateData', 'updateOrAddData', 'import'].map(name => `controller.${name}`).sort();
-  const rowMethods = ['normalizeRowHeight', 'reformatRow', 'scrollToRow'].map(name => `controller.${name}`).sort();
+  const rowMethods = ['getRowData', 'getRowIndex', 'getCellValue', 'setCellValue', 'getCellOldValue', 'restoreCellOldValue', 'getCellInitialValue', 'restoreCellInitialValue', 'getCellField', 'getCellData', 'getCellType', 'checkCellHeight', 'normalizeRowHeight', 'reformatRow', 'freezeRow', 'unfreezeRow', 'isRowFrozen', 'expandTreeRow', 'collapseTreeRow', 'toggleTreeRow', 'addTreeChild', 'isTreeExpanded', 'watchRowPosition', 'getRowPosition', 'moveRow', 'scrollToRow'].map(name => `controller.${name}`).sort();
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 30);
-  assert.equal(selectedController.length - publishedController.length, 154);
+  assert.equal(publishedController.length, 53);
+  assert.equal(selectedController.length - publishedController.length, 131);
   assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
@@ -722,16 +722,19 @@ test('validates all real public inventories using one shared extraction', async 
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/controller-rows-cells');
     assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+    const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
+    assert.equal(method.publicContract.status, 'resolved', id);
   }
+  assert.deepEqual(system.publication.resolve('callback.AMBGridRowPositionCallback'), { pageId: 'controller-rows-cells', path: 'api/controller-rows-cells', anchor: 'type-ambgridrowpositioncallback' });
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());
     for (const section of page.sections) {
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods].includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
-        assert.equal(index.get(symbol.id)?.kind, 'method');
+        assert.equal(index.get(symbol.id)?.kind, symbol.id === 'callback.AMBGridRowPositionCallback' ? 'named-callback' : 'method');
       }
     }
   }
@@ -761,7 +764,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.deepEqual(document, createDocumentModel(system.publication, index, contracts, editorial));
   assert.equal(catalogEntries.filter(entry => newMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
   assert.equal(catalogEntries.filter(entry => dataMethods.some(id => entry.id.startsWith(`${id}.`))).length, 59);
-  assert.equal(catalogEntries.filter(entry => rowMethods.some(id => entry.id.startsWith(`${id}.`))).length, 19);
+  assert.equal(catalogEntries.filter(entry => rowMethods.some(id => entry.id.startsWith(`${id}.`))).length, 174);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -794,7 +797,8 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(rowOutput.content.includes('../guides/formatters-custom.md'));
     assert.ok(rowOutput.content.includes('grid-controller.md#getstatereport'));
     assert.ok(rowOutput.content.includes('controller-data.md#getdata'));
-    assert.doesNotMatch(rowOutput.content, /\{#(?:row-access|cell-access|tree-rows)\}/);
+    assert.ok(rowOutput.content.includes('{#type-ambgridrowpositioncallback}'));
+    assert.ok(rowOutput.content.includes('](#type-ambgridrowpositioncallback)'));
   }
   for (const locale of ['it', 'en']) {
     const localized = structuredClone(normalized);

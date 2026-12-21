@@ -1,3 +1,5 @@
+/** @import { AMBGridRowPositionCallback } from '../table-factory.js' */
+
 const resolveRowComponent = (table, crud, identifier) => {
     const ambRow = crud.findRowByKey(identifier);
 
@@ -111,9 +113,9 @@ export const createRowMethods = ({ table, crud }) => ({
      * by identity, including falsy values produced by the engine. The method
      * returns `false` only when the row or operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
-     * @param {*} [transform] - Optional transform selector forwarded to the row component.
-     * @returns {*|false} Row data result, or `false` when unavailable.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} [transform] - Optional transform selector forwarded to the row component.
+     * @returns {unknown} Row data result, or `false` when unavailable.
      */
     getRowData(identifier, transform) {
         const row = resolveRowComponent(table, crud, identifier);
@@ -136,8 +138,8 @@ export const createRowMethods = ({ table, crud }) => ({
      * value is returned without conversion, including falsy values. The method
      * returns `false` only when the row or operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
-     * @returns {*|false} Row index value, or `false` when unavailable.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
+     * @returns {unknown} Row index value, or `false` when unavailable.
      */
     getRowIndex(identifier) {
         const row = resolveRowComponent(table, crud, identifier);
@@ -391,7 +393,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * modified. The method returns `false` when the row or operation is not
      * available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} `true` when the runtime row position is frozen, otherwise `false`.
      */
     freezeRow(identifier) {
@@ -416,7 +418,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * modified. The method returns `false` when the row or operation is not
      * available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} `true` when the runtime row position is unfrozen, otherwise `false`.
      */
     unfreezeRow(identifier) {
@@ -440,7 +442,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * snapshots, CRUD state and AMB Grid save payloads are not modified. The
      * method returns `false` when the row or operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} Current frozen state, or `false` when unavailable.
      */
     isRowFrozen(identifier) {
@@ -468,11 +470,11 @@ export const createRowMethods = ({ table, crud }) => ({
      * state, and does not expand, focus or select rows automatically. `false`
      * is returned when the operation is unavailable or invalid.
      *
-     * @param {*} parentIdentifier - AMB Grid parent identifier or supported row lookup value.
+     * @param {unknown} parentIdentifier - AMB Grid parent identifier or supported row lookup value.
      * @param {object} [data={}] - Application data for the new managed child row.
-     * @param {*} [addToTop] - Position flag forwarded without normalization.
-     * @param {*} [relativeToIdentifier] - Identifier for a relative row with the same parent.
-     * @returns {*|false} Result from the underlying table engine, or `false`.
+     * @param {unknown} [addToTop] - Position flag forwarded without normalization.
+     * @param {unknown} [relativeToIdentifier] - Identifier for a relative row with the same parent.
+     * @returns {unknown} Result from the underlying table engine, or `false`.
      */
     addTreeChild(
         parentIdentifier,
@@ -525,7 +527,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * that the row had children or changed state. `false` is returned when Data
      * Tree, the row or the operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} `true` when expansion is delegated, otherwise `false`.
      */
     expandTreeRow(identifier) {
@@ -552,7 +554,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * that the row had children or changed state. `false` is returned when Data
      * Tree, the row or the operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} `true` when collapse is delegated, otherwise `false`.
      */
     collapseTreeRow(identifier) {
@@ -579,7 +581,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * that the row had children or changed state. `false` is returned when Data
      * Tree, the row or the operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} `true` when toggle is delegated, otherwise `false`.
      */
     toggleTreeRow(identifier) {
@@ -657,7 +659,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * returned by the engine. `false` is also returned when Data Tree, the row
      * or the operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {boolean} Current Data Tree expanded state, or `false` when unavailable.
      */
     isTreeExpanded(identifier) {
@@ -684,8 +686,8 @@ export const createRowMethods = ({ table, crud }) => ({
      * for this registration. `true` means registration was delegated; `false`
      * means the callback, row or operation is unavailable.
      *
-     * @param {*} identifier - Backend id, AMB temporary id, or supported row lookup value.
-     * @param {Function} callback - Runtime position callback forwarded by identity.
+     * @param {unknown} identifier - Backend id, AMB temporary id, or supported row lookup value.
+     * @param {AMBGridRowPositionCallback} callback - Runtime position callback forwarded by identity.
      * @returns {boolean} `true` when registration is delegated, otherwise `false`.
      */
     watchRowPosition(identifier, callback) {
@@ -718,8 +720,8 @@ export const createRowMethods = ({ table, crud }) => ({
      * The method returns `false` when a position is not currently available and
      * does not modify the row or grid state.
      *
-     * @param {*} identifier - Backend id, AMB temporary id, or supported row lookup value.
-     * @param {...any} args - Additional position lookup arguments.
+     * @param {unknown} identifier - Backend id, AMB temporary id, or supported row lookup value.
+     * @param {...unknown[]} args - Additional position lookup arguments.
      * @returns {number|false} Current one-based row position, or `false`.
      */
     getRowPosition(identifier, ...args) {
@@ -755,10 +757,10 @@ export const createRowMethods = ({ table, crud }) => ({
      * are not supported by this controlled runtime operation. `false` indicates
      * that the operation is unavailable or invalid.
      *
-     * @param {*} rowIdentifier - Identifier or supported lookup for the managed row component to move.
-     * @param {*} targetIdentifier - Identifier or supported lookup for the target managed row component.
-     * @param {*} aboveTarget - Relative position flag forwarded unchanged.
-     * @returns {*|false} Result from the underlying table engine, or `false`.
+     * @param {unknown} rowIdentifier - Identifier or supported lookup for the managed row component to move.
+     * @param {unknown} targetIdentifier - Identifier or supported lookup for the target managed row component.
+     * @param {unknown} [aboveTarget] - Relative position flag forwarded unchanged.
+     * @returns {unknown} Result from the underlying table engine, or `false`.
      */
     moveRow(
         rowIdentifier,

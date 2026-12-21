@@ -95,6 +95,21 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridAddTreeChild",
+      "name": "AMBGridAddTreeChild",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridAddTreeChild",
+      "uses": [
+        "controller.addTreeChild",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridCellValidator",
       "name": "AMBGridCellValidator",
       "family": "Callbacks",
@@ -132,6 +147,21 @@
       "references": [
         "Promise"
       ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridCheckCellHeight",
+      "name": "AMBGridCheckCellHeight",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridCheckCellHeight",
+      "uses": [
+        "controller.checkCellHeight",
+        "type.AMBTableController"
+      ],
+      "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -340,6 +370,21 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridGetRowPosition",
+      "name": "AMBGridGetRowPosition",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetRowPosition",
+      "uses": [
+        "controller.getRowPosition",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridImport",
       "name": "AMBGridImport",
       "family": "Callbacks",
@@ -353,6 +398,21 @@
       "references": [
         "Promise"
       ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridMoveRow",
+      "name": "AMBGridMoveRow",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridMoveRow",
+      "uses": [
+        "controller.moveRow",
+        "type.AMBTableController"
+      ],
+      "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -409,6 +469,70 @@
       "documentation": "published"
     },
     {
+      "id": "callback.AMBGridReadCellData",
+      "name": "AMBGridReadCellData",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridReadCellData",
+      "uses": [
+        "controller.getCellData",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridReadCellValue",
+      "name": "AMBGridReadCellValue",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridReadCellValue",
+      "uses": [
+        "controller.getCellField",
+        "controller.getCellInitialValue",
+        "controller.getCellOldValue",
+        "controller.getCellType",
+        "controller.getCellValue",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridReadRowData",
+      "name": "AMBGridReadRowData",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridReadRowData",
+      "uses": [
+        "controller.getRowData",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridReadRowIndex",
+      "name": "AMBGridReadRowIndex",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridReadRowIndex",
+      "uses": [
+        "controller.getRowIndex",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridRecalc",
       "name": "AMBGridRecalc",
       "family": "Callbacks",
@@ -439,6 +563,43 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridRestoreCellValue",
+      "name": "AMBGridRestoreCellValue",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridRestoreCellValue",
+      "uses": [
+        "controller.restoreCellInitialValue",
+        "controller.restoreCellOldValue",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridRowBooleanOperation",
+      "name": "AMBGridRowBooleanOperation",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridRowBooleanOperation",
+      "uses": [
+        "controller.collapseTreeRow",
+        "controller.expandTreeRow",
+        "controller.freezeRow",
+        "controller.isRowFrozen",
+        "controller.isTreeExpanded",
+        "controller.toggleTreeRow",
+        "controller.unfreezeRow",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridRowHeightOperation",
       "name": "AMBGridRowHeightOperation",
       "family": "Callbacks",
@@ -453,6 +614,21 @@
       "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridRowPositionCallback",
+      "name": "AMBGridRowPositionCallback",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridRowPositionCallback",
+      "uses": [
+        "controller.watchRowPosition",
+        "type.AMBGridWatchRowPosition"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "callback.AMBGridScrollToRow",
@@ -480,6 +656,21 @@
       "source": "src/lib/table/table-factory.js#AMBGridSearchData",
       "uses": [
         "controller.searchData",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetCellValue",
+      "name": "AMBGridSetCellValue",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetCellValue",
+      "uses": [
+        "controller.setCellValue",
         "type.AMBTableController"
       ],
       "references": [],
@@ -616,6 +807,23 @@
       ],
       "references": [
         "Promise"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridWatchRowPosition",
+      "name": "AMBGridWatchRowPosition",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridWatchRowPosition",
+      "uses": [
+        "controller.watchRowPosition",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBGridRowPositionCallback"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -1705,19 +1913,6 @@
       "source": "src/lib/table/controller/image-viewer-methods.js#createImageViewerMethods~methods.onImageViewer",
       "uses": [
         "controller.onImageViewer"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "callback.inline.src.lib.table.controller.row-methods.js.watchRowPosition.param.callback",
-      "name": "param.callback",
-      "family": "Callbacks",
-      "category": "Inline or generic",
-      "kind": "callback",
-      "source": "src/lib/table/controller/row-methods.js#watchRowPosition",
-      "uses": [
-        "controller.watchRowPosition"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -4222,7 +4417,9 @@
       "references": [
         "AMBGridAddCellValidator",
         "AMBGridAddData",
+        "AMBGridAddTreeChild",
         "AMBGridChangePage",
+        "AMBGridCheckCellHeight",
         "AMBGridClearData",
         "AMBGridClearFilter",
         "AMBGridDataCountGetter",
@@ -4235,15 +4432,24 @@
         "AMBGridGetFilters",
         "AMBGridGetPage",
         "AMBGridGetPageSize",
+        "AMBGridGetRowPosition",
         "AMBGridImport",
+        "AMBGridMoveRow",
         "AMBGridOff",
         "AMBGridOn",
         "AMBGridOnCrud",
+        "AMBGridReadCellData",
+        "AMBGridReadCellValue",
+        "AMBGridReadRowData",
+        "AMBGridReadRowIndex",
         "AMBGridRecalc",
         "AMBGridRefreshFilter",
+        "AMBGridRestoreCellValue",
+        "AMBGridRowBooleanOperation",
         "AMBGridRowHeightOperation",
         "AMBGridScrollToRow",
         "AMBGridSearchData",
+        "AMBGridSetCellValue",
         "AMBGridSetFilter",
         "AMBGridSetMaxPage",
         "AMBGridSetPage",
@@ -4252,6 +4458,7 @@
         "AMBGridUpdateData",
         "AMBGridUpdateOrAddData",
         "AMBGridUpdateOrAddRow",
+        "AMBGridWatchRowPosition",
         "AMBImageViewerCallback",
         "AMBImageViewerEventName",
         "AMBImageViewerState",
@@ -7244,6 +7451,19 @@
       "source": "src/lib/table/table-factory.js#AMBGridGetPage",
       "uses": [
         "type.AMBGridGetPage"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetRowPosition.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridGetRowPosition",
+      "uses": [
+        "type.AMBGridGetRowPosition"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
