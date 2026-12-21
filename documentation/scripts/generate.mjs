@@ -26,13 +26,14 @@ if (process.env.DOCS_TRANSLATION_INVENTORY === '1') {
 }
 const italianDocument = structuredClone(english);
 const catalog = loadCatalogs(resolve(root, 'documentation/translations/it'));
-const count = translate(italianDocument, catalog, { pending: process.env.DOCS_TRANSLATIONS_PENDING === '1' });
-for (const page of italianDocument.pages) if (page.sections.some(section => section.symbols.length)) page.translationPending = count.pending;
+const pendingByPage = {};
+const count = translate(italianDocument, catalog, { pending: process.env.DOCS_TRANSLATIONS_PENDING === '1', pendingByPage });
+for (const page of italianDocument.pages) page.translationPending = pendingByPage[page.id] || 0;
 generateOutputs({ it: italianDocument, en: english }, (path, content) => {
   const destination = resolve(root, 'documentation', path);
   mkdirSync(dirname(destination), { recursive: true });
   writeFileSync(destination, content, 'utf8');
-});
+}, { publication });
 console.log(`Generated ${model.categories.reduce((total, group) => total + group.methods.length, 0)} methods; ${model.deferredCount} controller properties deferred.`);
 console.log(`Italian translations: ${count.total - count.pending}/${count.total}.`);
 for (const warning of model.warnings) console.warn(`Documentation warning [${warning.method}]: ${warning.text}`);

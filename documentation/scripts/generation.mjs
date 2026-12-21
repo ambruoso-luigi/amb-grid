@@ -1,12 +1,13 @@
 import { renderPage } from './render.mjs';
-import { checkPages } from './check.mjs';
+import { checkPages, checkDocumentModels, checkOutputDocuments } from './check.mjs';
 import { createReferenceContext, validateReferenceLinks } from './references.mjs';
 
 // Models are already localized. Prepare every artifact before allowing writes.
-export function prepareOutputs(models) {
+export function prepareOutputs(models, { publication, documentationRoot } = {}) {
   const outputs = [], destinations = new Set();
   const en = models.en?.pages, it = models.it?.pages;
   if (!Array.isArray(en) || !Array.isArray(it) || en.length !== it.length) throw new Error('Localized document pages differ');
+  checkDocumentModels(models, publication);
   const contexts = { it: createReferenceContext(models.it, 'it'), en: createReferenceContext(models.en, 'en') };
   for (let i = 0; i < en.length; i++) {
     const english = en[i], italian = it[i];
@@ -26,12 +27,13 @@ export function prepareOutputs(models) {
     }
   }
   validateReferenceLinks(Object.values(contexts), outputs);
+  checkOutputDocuments(models, outputs, documentationRoot);
   for (const diagnostic of [...new Set([...contexts.it.diagnostics, ...contexts.en.diagnostics])].sort()) console.warn(`Documentation reference: ${diagnostic}`);
   return outputs;
 }
 
-export function generateOutputs(models, write) {
-  const outputs = prepareOutputs(models);
+export function generateOutputs(models, write, options) {
+  const outputs = prepareOutputs(models, options);
   for (const output of outputs) write(output.path, output.content);
   return outputs;
 }

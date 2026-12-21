@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { explicitAnchors } from './check.mjs';
 
 export function createEditorialLinks(associations, publication, index, documentationRoot) {
   if (!Array.isArray(associations)) throw new Error('Invalid editorial associations');
@@ -19,7 +20,7 @@ export function createEditorialLinks(associations, publication, index, documenta
       catch { throw new Error(`Missing editorial destination: ${locale}/${link.path}`); }
       // Explicit anchors are stable across edits and can be verified without
       // reproducing VitePress's heading slug algorithm.
-      if (link.anchor && !text.split(/\r?\n/).some(line => /^#{1,6}\s/.test(line) && line.includes(`{#${link.anchor}}`))) throw new Error(`Missing editorial anchor: ${locale}/${link.path}#${link.anchor}`);
+      if (link.anchor && !explicitAnchors(text).includes(link.anchor)) throw new Error(`Missing editorial anchor: ${locale}/${link.path}#${link.anchor}`);
     }
     if (!result.has(link.symbol)) result.set(link.symbol, []);
     result.get(link.symbol).push(link);

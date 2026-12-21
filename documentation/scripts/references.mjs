@@ -1,4 +1,5 @@
 import { posix } from 'node:path';
+import { explicitAnchors } from './check.mjs';
 
 const typeKinds = new Set(['typedef', 'named-callback', 'callback']);
 const visible = new Set(['PUBLIC', 'ADVANCED', 'RUNTIME_REFERENCE', 'LEGACY']);
@@ -66,7 +67,7 @@ export function validateReferenceLinks(contexts, outputs) {
     const relative = link.href.startsWith('#') ? sourcePath : posix.normalize(posix.join(posix.dirname(sourcePath), link.href.split('#')[0]));
     if (relative !== targetPath || !relative.startsWith(`${link.locale}/`)) throw new Error(`Invalid localized reference: ${link.href}`);
     if (!source.includes(`](${link.href})`)) throw new Error(`Missing generated reference: ${sourcePath} -> ${link.href}`);
-    const anchors = [...target.matchAll(/^#{2,3} .* \{#([^}]+)\}$/gm)].map(match => match[1]);
+    const anchors = explicitAnchors(target);
     if (!anchors.includes(link.anchor)) throw new Error(`Missing reference anchor: ${targetPath}#${link.anchor}`);
   }
 }

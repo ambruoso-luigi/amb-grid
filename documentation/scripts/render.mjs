@@ -176,6 +176,6 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       else throw new Error(`Unsupported contract: ${symbol.id}`);
     }
   }
-  if (page.references?.length) out.push(`## ${locale === 'it' ? 'Riferimenti correlati' : 'Related references'}`, '', ...page.references.map(id => { const reference = context.resolveSymbol(page, id); return `- [${code(reference.id)}](${reference.href})`; }), '');
+  if (page.references?.length) out.push(`## ${locale === 'it' ? 'Riferimenti correlati' : 'Related references'} {#related-references}`, '', ...page.references.map(id => { const reference = context.resolveSymbol(page, id); return `- [${code(reference.id)}](${reference.href})`; }), '');
   return out.join('\n') + '\n';
 }

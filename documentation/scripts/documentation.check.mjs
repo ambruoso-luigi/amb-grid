@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { readTags, matchTags, sourceComment } from './source.mjs';
 import { resolveContract, normalize, mergeParameterLists, assertUniqueParameterPaths } from './normalize.mjs';
 import { description, formatType, renderPage } from './render.mjs';
-import { checkPages } from './check.mjs';
+import { checkPages, explicitAnchors } from './check.mjs';
 import { descriptions, fingerprint, translate, loadCatalogs } from './translate.mjs';
 import { checkInventory } from './controller-inventory.mjs';
 import { indexInventories, loadInventories, root as repositoryRoot } from './inventory-system.mjs';
@@ -131,6 +131,8 @@ test('preserves nested types, paragraphs and localized anchor parity', () => {
   checkPages({ it: page, en: page });
   assert.throws(() => checkPages({ it: page, en: '## Other {#other}' }), /differ/);
   assert.throws(() => checkPages({ it: page + '\n\n[Missing](#missing)' }), /Unresolved/);
+  assert.deepEqual(explicitAnchors('## Real {#real}\n```md\n## Fake {#fake}\n[bad](#missing)\n```\n~~~\n## Fake {#real}\n~~~'), ['real']);
+  assert.throws(() => explicitAnchors('## One {#same}\n### Two {#same}'), /Duplicate anchor/);
 });
 
 test('requires current, unique translations and preserves technical identifiers', () => {
@@ -173,6 +175,22 @@ test('translates qualified multipage contracts independently of page placement a
     writeFileSync(join(dir, 'duplicate.json'), JSON.stringify([entries[0]]));
     assert.throws(() => translate(structuredClone(model), loadCatalogs(dir)), /Duplicate translation identifier/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('tracks pending translations by page and assigns distinct multiple-return keys', () => {
+  const contract = name => ({ name, description: `${name} description`, returns: [{ description: 'First result.' }, { description: 'Second result.' }], params: [], properties: [] });
+  const model = { pages: [{ id: 'first', sections: [{ symbols: [{ id: 'one.a', contract: contract('a') }] }] }, { id: 'second', sections: [{ symbols: [{ id: 'two.b', contract: { ...contract('b'), returns: [{ description: 'Only result.' }] } }] }] }] };
+  const entries = descriptions(model);
+  assert.ok(entries.has('one.a.returns.1'));
+  assert.ok(entries.has('one.a.returns.2'));
+  assert.ok(entries.has('two.b.returns'));
+  assert.ok(!entries.has('two.b.returns.1'));
+  const catalog = [...entries].filter(([id]) => !['one.a.returns.2', 'two.b.description'].includes(id)).map(([id, entry]) => ({ id, hash: fingerprint(entry.text), text: 'Descrizione.' }));
+  const pendingByPage = {};
+  const count = translate(structuredClone(model), catalog, { pending: true, pendingByPage });
+  assert.equal(count.pending, 2);
+  assert.deepEqual(pendingByPage, { first: 1, second: 1 });
+  assert.throws(() => translate(structuredClone(model), catalog), /missing or stale/);
 });
 
 test('controller inventory detects missing, duplicate and invalid classifications', () => {
@@ -373,10 +391,29 @@ test('document model preserves publication destinations and qualified contracts 
   duplicate.en.pages.push(structuredClone(duplicate.en.pages[0]));
   duplicate.it.pages.push(structuredClone(duplicate.it.pages[0]));
   const invalidWrites = [];
-  assert.throws(() => generateOutputs(duplicate, (...args) => invalidWrites.push(args)), /Duplicate (?:reference page|output destination)/);
+  assert.throws(() => generateOutputs(duplicate, (...args) => invalidWrites.push(args)), /Duplicate (?:published symbol|reference page|output destination)/);
   const mismatch = structuredClone(models);
   mismatch.it.pages[1].sections[0].id = 'different';
-  assert.throws(() => generateOutputs(mismatch, (...args) => invalidWrites.push(args)), /Localized anchors differ/);
+  assert.throws(() => generateOutputs(mismatch, (...args) => invalidWrites.push(args)), /Localized sections differ/);
+  assert.deepEqual(invalidWrites, []);
+  const differentSymbol = structuredClone(models);
+  differentSymbol.it.pages[0].sections[0].symbols[0].id = 'different.read';
+  assert.throws(() => generateOutputs(differentSymbol, (...args) => invalidWrites.push(args)), /Localized symbol structure differs/);
+  const technical = structuredClone(models);
+  technical.it.pages[0].sections[0].symbols[0].contract.params[0].originalType = 'number';
+  assert.throws(() => generateOutputs(technical, (...args) => invalidWrites.push(args)), /Localized technical contract differs/);
+  const missingPublished = structuredClone(models);
+  for (const locale of ['it', 'en']) missingPublished[locale].pages[0].sections[0].symbols.pop();
+  assert.throws(() => generateOutputs(missingPublished, (...args) => invalidWrites.push(args), { publication: state }), /Missing published symbol/);
+  const wrongDestination = structuredClone(models);
+  for (const locale of ['it', 'en']) wrongDestination[locale].pages[0].sections[0].symbols[0].anchor = 'changed';
+  assert.throws(() => generateOutputs(wrongDestination, (...args) => invalidWrites.push(args), { publication: state }), /Publication destination mismatch/);
+  const unregistered = structuredClone(models);
+  unregistered.it.pages[0].sections[0].symbols[0].contract.description = 'See [missing](missing.md#other).';
+  assert.throws(() => generateOutputs(unregistered, (...args) => invalidWrites.push(args)), /Missing document link target/);
+  const wrongLanguage = structuredClone(models);
+  wrongLanguage.it.pages[0].sections[0].symbols[0].contract.description = 'See [wrong](../../en/api/first.md#read).';
+  assert.throws(() => generateOutputs(wrongLanguage, (...args) => invalidWrites.push(args)), /Invalid localized link/);
   assert.deepEqual(invalidWrites, []);
   assert.deepEqual(model, snapshot);
 });
@@ -466,7 +503,7 @@ test('validates editorial associations and renders localized notices and seconda
     const records = entries.filter(entry => entry.id !== 'one.hidden').map(entry => ({ id: entry.id, kind: entry.kind, contract: { ...base, name: entry.name, ...(entry.kind === 'property' ? { originalType: 'string' } : {}), ...(entry.kind === 'typedef' ? { type: 'string' } : {}) } }));
     const editorial = Object.fromEntries(['one', 'two'].map(id => [id, { title: id, titleIt: id, sections: { items: { title: 'Items', titleIt: 'Elementi' } } }]));
     const model = createDocumentModel(state, index, records, editorial, links), snapshot = structuredClone(model);
-    const outputs = generateOutputs({ it: structuredClone(model), en: model }, () => {});
+    const outputs = generateOutputs({ it: structuredClone(model), en: model }, () => {}, { publication: state, documentationRoot: dir });
     for (const locale of ['it', 'en']) {
       const one = outputs.find(output => output.path === `${locale}/api/nested/one.md`).content;
       const two = outputs.find(output => output.path === `${locale}/api/two.md`).content;
@@ -477,7 +514,7 @@ test('validates editorial associations and renders localized notices and seconda
       assert.ok(!two.includes(locale === 'it' ? 'Approfondimenti' : 'Further reading'));
     }
     assert.deepEqual(model, snapshot);
-    assert.deepEqual(generateOutputs({ it: structuredClone(model), en: model }, () => {}), outputs);
+    assert.deepEqual(generateOutputs({ it: structuredClone(model), en: model }, () => {}, { publication: state, documentationRoot: dir }), outputs);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

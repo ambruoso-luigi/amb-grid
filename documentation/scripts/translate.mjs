@@ -8,24 +8,25 @@ export const fingerprint = text => createHash('sha256').update(normalized(text))
 // Every key names a declaration and a field, never an array position.
 export function descriptions(model) {
   const entries = new Map();
-  function add(id, object) {
+  function add(id, object, pageId) {
     if (!object?.description?.trim()) return;
     const text = object.description;
     if (entries.has(id) && normalized(entries.get(id).text) !== normalized(text)) throw new Error(`Duplicate translation identifier: ${id}`);
-    if (!entries.has(id)) entries.set(id, { text, targets: [] });
+    if (!entries.has(id)) entries.set(id, { text, targets: [], pageId });
     entries.get(id).targets.push(object);
   }
-  function fields(prefix, item) {
-    add(`${prefix}.description`, item);
-    for (const field of ['params', 'properties']) for (const value of item[field] || []) add(`${prefix}.${field}.${value.name}`, value);
-    for (const value of item.returns || []) add(`${prefix}.returns`, value);
+  function fields(prefix, item, pageId) {
+    add(`${prefix}.description`, item, pageId);
+    for (const field of ['params', 'properties']) for (const value of item[field] || []) add(`${prefix}.${field}.${value.name}`, value, pageId);
+    const returns = item.returns || [];
+    returns.forEach((value, i) => add(`${prefix}.returns${returns.length > 1 ? `.${i + 1}` : ''}`, value, pageId));
   }
   const seen = new Set();
   for (const page of model.pages) for (const section of page.sections) for (const symbol of section.symbols) {
     if (seen.has(symbol.id)) throw new Error(`Duplicate translation symbol: ${symbol.id}`);
     seen.add(symbol.id);
-    fields(symbol.id, symbol.contract);
-    fields(`${symbol.id}.implementation`, symbol.contract.implementation || {});
+    fields(symbol.id, symbol.contract, page.id);
+    fields(`${symbol.id}.implementation`, symbol.contract.implementation || {}, page.id);
   }
   return new Map([...entries].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
 }
@@ -46,7 +47,7 @@ const identifiers = text => {
   const names = rest.match(/\b(?:[a-z]+(?:[A-Z][A-Za-z0-9]*)+|[A-Z][a-z]+(?:[A-Z][A-Za-z0-9]*)+|[a-z]+(?:\.[a-zA-Z_$][\w$]*)+)\b/g) || [];
   return [...quoted, ...names].sort();
 };
-export function translate(model, catalog, { pending = false } = {}) {
+export function translate(model, catalog, { pending = false, pendingByPage = {} } = {}) {
   const entries = descriptions(model);
   const known = new Set();
   for (const entry of catalog) {
@@ -58,7 +59,7 @@ export function translate(model, catalog, { pending = false } = {}) {
   for (const [id, source] of entries) {
     const entry = catalog.find(item => item.id === id);
     if (!entry || !entry.text || entry.hash !== fingerprint(source.text)) {
-      if (pending) { console.warn(`Translation missing or stale: ${id}`); pendingCount++; continue; }
+      if (pending) { console.warn(`Translation missing or stale: ${id}`); pendingCount++; pendingByPage[source.pageId] = (pendingByPage[source.pageId] || 0) + 1; continue; }
       throw new Error(`Translation missing or stale: ${id}`);
     }
     if (JSON.stringify(identifiers(source.text)) !== JSON.stringify(identifiers(entry.text))) throw new Error(`Technical identifiers changed: ${id}`);
