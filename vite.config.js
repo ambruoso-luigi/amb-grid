@@ -3,6 +3,8 @@ import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, statSync, realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { createBuildQueue, createDocumentationClassifier } from './scripts/documentation-watcher.mjs';
+import { generatedArtifactPaths } from './documentation/scripts/artifacts.mjs';
 
 const isIntegratedSiteDev = command => command === 'serve' && process.env.npm_lifecycle_event === 'dev:site';
 
@@ -17,74 +19,86 @@ const watchBuiltSites = server => {
         })),
         {
             name: 'docs', label: 'Documentation', script: 'docs:build',
-            roots: ['documentation/it', 'documentation/en', 'documentation/.vitepress/theme',
-                'documentation/.vitepress/config.mts', 'documentation/translations',
-                'documentation/scripts', 'src/lib', 'jsdoc-extract.json', 'scripts/jsdoc-typescript-compat.cjs'],
-            accepts: path => !/^documentation\/(?:it|en)\/api\/grid-controller\.md$/.test(path) &&
-                !/^documentation\/\.vitepress\/build-staging\//.test(path) &&
-                !/^documentation\/\.vitepress\/theme\/.*\.timestamp-\d+-[a-f\d]+\.mjs$/.test(path) &&
-                /\.(?:md|json|[cm]?[jt]s|css|vue)$/.test(path),
+            roots: ['documentation/it', 'documentation/en', 'documentation/.vitepress',
+                'documentation/translations', 'documentation/inventory', 'documentation/scripts',
+                'src/lib', 'jsdoc-extract.json', 'scripts/jsdoc-typescript-compat.cjs'],
         },
     ].map(source => ({ ...source, roots: source.roots.map(path => resolve(root, path)) }));
-    const pending = new Map();
-    const revisions = new Map();
+    const queue = createBuildQueue();
+    const classifyDocs = createDocumentationClassifier(root, generatedArtifactPaths(resolve(root, 'documentation')));
     const npmCli = process.env.npm_execpath;
     const delay = 300;
     let timer;
     let building = false;
     let shuttingDown = false;
+    let activeChild;
 
     const schedule = () => {
         clearTimeout(timer);
-        if (shuttingDown || building || !pending.size) return;
-        const latest = Math.max(...pending.values());
+        const latest = queue.latest();
+        if (shuttingDown || building || latest === undefined) return;
         timer = setTimeout(runBuild, Math.max(0, latest + delay - Date.now()));
     };
 
     const runBuild = async () => {
-        if (shuttingDown || building || !pending.size) return;
-        const [name] = pending.keys();
-        pending.delete(name);
-        const revision = revisions.get(name);
+        if (shuttingDown || building) return;
+        const job = queue.take();
+        if (!job) return;
+        const { name } = job;
         building = true;
         const source = sources.find(entry => entry.name === name);
-        server.config.logger.info(`${source.label} source changed; starting ${source.script}...`);
+        const full = name !== 'docs' || job.mode === 'full';
+        const label = name === 'docs' && !full ? 'VitePress build' : source.script;
+        server.config.logger.info(`${source.label} source changed; starting ${label}...`);
+        let success = false;
         try {
             if (!npmCli) throw new Error('npm CLI path is unavailable');
-            const result = await new Promise((resolveBuild, rejectBuild) => {
-                const child = spawn(process.execPath, [npmCli, 'run', source.script], {
+            const run = args => new Promise((resolveBuild, rejectBuild) => {
+                const child = spawn(process.execPath, args, {
                     cwd: import.meta.dirname,
                     stdio: 'inherit',
                 });
+                activeChild = child;
                 child.once('error', rejectBuild);
-                child.once('close', code => resolveBuild(code));
+                child.once('close', code => { if (activeChild === child) activeChild = undefined; resolveBuild(code); });
             });
-            if (result !== 0) throw new Error(`${source.script} exited with code ${result}`);
+            const result = await run(name === 'docs' && !full ? [npmCli, '--prefix', 'documentation', 'run', 'build'] : [npmCli, 'run', source.script]);
+            if (result !== 0) throw new Error(`${label} exited with code ${result}`);
+            if (shuttingDown) return;
+            if (name === 'docs' && !full && await run(['scripts/sync-documentation.mjs']) !== 0) throw new Error('Documentation synchronization failed');
+            success = true;
+        } catch (error) {
+            server.config.logger.error(`${name} rebuild failed: ${error.message}`);
+        } finally {
+            const current = queue.finish(job, success);
             // A newer source edit needs another build before this page reloads.
-            if (!shuttingDown && revisions.get(name) === revision) {
+            if (success && !shuttingDown && current) {
                 if (name === 'docs') server.ws.send({ type: 'custom', event: 'amb:docs-reload', data: {} });
                 else server.ws.send({ type: 'full-reload', path: `/${name}/index.html` });
                 server.config.logger.info(`${source.label} build complete; browser reload sent.`);
             }
-        } catch (error) {
-            server.config.logger.error(`${name} rebuild failed: ${error.message}`);
-        } finally {
             building = false;
             schedule();
         }
     };
 
     const onWatchEvent = (event, path) => {
-        if (shuttingDown || !['add', 'change', 'unlink'].includes(event)) return;
+        if (shuttingDown || !['add', 'change', 'unlink', 'addDir', 'unlinkDir'].includes(event)) return;
         for (const source of sources) {
             const absolute = resolve(path);
             const matches = source.roots.some(sourceRoot => {
                 const within = relative(sourceRoot, absolute);
                 return within !== '..' && !within.startsWith(`..${sep}`) && !isAbsolute(within);
             });
-            if (!matches || (source.accepts && !source.accepts(relative(root, absolute).split(sep).join('/')))) continue;
-            revisions.set(source.name, (revisions.get(source.name) ?? 0) + 1);
-            pending.set(source.name, Date.now());
+            if (!matches) continue;
+            if (source.name !== 'docs' && event.endsWith('Dir')) continue;
+            let mode = 'full';
+            if (source.name === 'docs') {
+                try { mode = classifyDocs(event, absolute); }
+                catch (error) { server.config.logger.error(`Cannot inspect documentation change: ${error.message}`); continue; }
+                if (!mode) continue;
+            }
+            queue.request(source.name, mode, Date.now());
             schedule();
             break;
         }
@@ -96,6 +110,7 @@ const watchBuiltSites = server => {
         shuttingDown = true;
         clearTimeout(timer);
         server.watcher.off('all', onWatchEvent);
+        activeChild?.kill();
     });
 };
 
@@ -269,7 +284,7 @@ export default defineConfig(({ command }) => ({
         }
     }],
     server: isIntegratedSiteDev(command) ? {
-        watch: { ignored: ['**/public/angular/**', '**/examples/angular-demo/dist/**', '**/public/vue/**', '**/examples/vue-demo/dist/**', '**/documentation/.vitepress/dist/**', '**/documentation/.vitepress/build-staging/**', '**/documentation/.vitepress/cache/**', '**/documentation/.vitepress/.temp/**', '**/documentation/{it,en}/api/grid-controller.md'] }
+        watch: { ignored: ['**/public/angular/**', '**/examples/angular-demo/dist/**', '**/public/vue/**', '**/examples/vue-demo/dist/**', '**/documentation/.vitepress/dist/**', '**/documentation/.vitepress/build-staging/**', '**/documentation/.vitepress/cache/**', '**/documentation/.vitepress/.temp/**'] }
     } : undefined,
     build: {
         outDir: 'dist',

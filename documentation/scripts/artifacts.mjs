@@ -10,6 +10,7 @@ const validPath = path => {
 };
 const normalize = text => text.replace(/\r\n/g, '\n');
 const generated = text => header.test(text);
+export const isGeneratedArtifact = generated;
 const stat = path => { try { return lstatSync(path); } catch (error) { if (error.code === 'ENOENT') return undefined; throw error; } };
 
 // Every existing path component must be a real directory, never a link.
@@ -42,6 +43,17 @@ function scan(root, prefix, found) {
       if (generated(content)) found.set(path, content);
     }
   }
+}
+
+export function generatedArtifactPaths(root) {
+  const found = new Map(), rootStat = stat(resolve(root));
+  if (!rootStat?.isDirectory() || rootStat.isSymbolicLink()) throw new Error('Invalid documentation root');
+  for (const locale of ['it', 'en']) {
+    const localeDir = stat(resolve(root, locale));
+    if (localeDir?.isSymbolicLink()) throw new Error(`Symbolic link in API directory: ${locale}`);
+    scan(root, `${locale}/api`, found);
+  }
+  return [...found.keys()].sort();
 }
 
 export function planArtifacts(root, outputs) {
