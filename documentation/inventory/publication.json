@@ -158,20 +158,27 @@
             {
               "id": "controller.updateOrAddRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.markRowsSaved",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.markValidChangesSaved",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getChanges",
+        "controller.getSavePayload",
+        "controller.applyBackendIds",
+        "controller.markRowSaved",
+        "controller.validateChanges"
       ]
     },
     {

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "controller.markRowsSaved.description",
+    "hash": "ac8ebe6b76c03adac2cf6bc306386423308419ebabe95cc970fe643df5c008f5",
+    "text": "Conferma un elenco esplicito di righe dopo una risposta positiva del backend.\n\nGli identificativi vengono inoltrati senza modifiche. Restituisce `true` solo se ogni identificativo viene elaborato correttamente. L’operazione non è atomica e non prevede rollback di gruppo: alcune righe possono essere già consolidate quando una successiva non riesce. Il metodo non invia richieste al backend."
+  },
+  {
+    "id": "controller.markRowsSaved.implementation.params.identifiers",
+    "hash": "fc025f5ef870540ccd81d28bb96b00ff21045995d8d44aeaa6f95c2e016a7600",
+    "text": "Identificativi backend o identificativi temporanei AMB delle righe."
+  },
+  {
+    "id": "controller.markRowsSaved.implementation.returns",
+    "hash": "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
+    "text": "Valore booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.markRowsSaved.params.ids",
+    "hash": "fee44a4e9bdaca85d12cdd1a1a56c3dcbd6233ef6e24f5794e04ece946e9b46f",
+    "text": "Identificativi delle righe da contrassegnare come salvate."
+  },
+  {
+    "id": "controller.markRowsSaved.returns",
+    "hash": "adc66413b6bda373a21d1cadcf5dcada9f25efc5296093961a3c67c82f038304",
+    "text": "Valore booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.markValidChangesSaved.description",
+    "hash": "e35795c456828828560a3ad34e7b1b3c46a0ef12e61c2570f9cae32f83e4063f",
+    "text": "Conferma le modifiche valide nel report CRUD corrente.\n\nChiamare il metodo solo dopo che l’applicazione ha ricevuto una risposta positiva alla propria richiesta di salvataggio. `CrudHelper` determina quali modifiche valide possono essere consolidate; le nuove righe prive di identificativi backend vengono saltate. L’oggetto restituito elenca le righe salvate e quelle saltate. Il metodo non invia richieste al backend."
+  },
+  {
+    "id": "controller.markValidChangesSaved.implementation.returns",
+    "hash": "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
+    "text": "Risultato restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.markValidChangesSaved.returns",
+    "hash": "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
+    "text": "Risultato restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.updateOrAddRow.description",
+    "hash": "b49e65299fbd766a39747d3fb17b9c567ea77246194b936bb712a28954064a98",
+    "text": "Aggiorna una riga gestita oppure aggiunge una riga mancante tramite AMB Grid.\n\nL’operazione è identificata da un id backend o da `_ambTempId`. Le righe esistenti vengono aggiornate tramite il normale tracciamento e la validazione, proteggendo i campi tecnici. Le righe mancanti vengono aggiunte come `new`, usando l’identificativo fornito come id backend quando i dati applicativi ne sono privi. Gli identificativi in conflitto e le righe `deleted` producono `null`.\n\nL’operazione non modifica focus, scorrimento, selezione o pagina e non esegue rollback automatici. La Promise conserva il Row Component effettivo oppure `null`; i rifiuti interni si propagano senza modifiche e input o dipendenze non validi restituiscono `false`. L’accesso diretto tramite `grid.table.updateOrAddRow(...)` è avanzato e può aggirare il ciclo CRUD AMB."
+  },
+  {
+    "id": "controller.updateOrAddRow.implementation.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id backend o identificativo temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.updateOrAddRow.implementation.params.rowData",
+    "hash": "0926630497ec82a1cadc94ee9e8fa5074fc87cc14d3bb4a8b11d7aa015974499",
+    "text": "Dati applicativi completi o parziali della riga."
+  },
+  {
+    "id": "controller.updateOrAddRow.implementation.returns",
+    "hash": "ed03f78a3501ef28b9f5976985cf95179f49dded84dd18e4d7166a2f7539fcfa",
+    "text": "Row Component gestito, `null` oppure `false`."
+  },
+  {
+    "id": "controller.updateOrAddRow.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id backend o identificativo temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.updateOrAddRow.params.rowData",
+    "hash": "0926630497ec82a1cadc94ee9e8fa5074fc87cc14d3bb4a8b11d7aa015974499",
+    "text": "Dati applicativi completi o parziali della riga."
+  },
+  {
+    "id": "controller.updateOrAddRow.returns",
+    "hash": "ed03f78a3501ef28b9f5976985cf95179f49dded84dd18e4d7166a2f7539fcfa",
+    "text": "Row Component gestito, `null` oppure `false`."
+  }
+]

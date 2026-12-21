@@ -54,7 +54,10 @@ const sidebar = (lang: 'it' | 'en') => [
       { text: lang === 'it' ? 'Eventi e interazione applicativa' : 'Events & Application Interaction', link: `/${lang}/guides/events-application-interaction` }
     ] }
   ] },
-  { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [{ text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` }] },
+  { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [
+    { text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` },
+    { text: lang === 'it' ? 'CRUD e salvataggio' : 'CRUD and Saving', link: `/${lang}/api/controller-crud-save` }
+  ] },
 ];
 // Future areas: Integrations, Resources & Releases.
 export default defineConfig({

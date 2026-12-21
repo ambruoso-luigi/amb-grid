@@ -688,10 +688,16 @@ test('validates all real public inventories using one shared extraction', async 
   assert.deepEqual(selectedController, expectedPublicMethods);
   const publishedController = [...system.publication.publishedIds].filter(id => id.startsWith('controller.')).sort();
   const existingMethods = ['destroy', 'getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow', 'applyBackendIds', 'markRowSaved', 'validateChanges', 'addCellValidator', 'onCrud'].map(name => `controller.${name}`).sort();
-  assert.deepEqual(publishedController, existingMethods);
-  for (const id of publishedController) {
+  const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods].sort());
+  for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+  }
+  for (const id of newMethods) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-crud-save');
     assert.equal(destination.anchor, index.get(id).name.toLowerCase());
   }
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
@@ -700,7 +706,7 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, false);
+        assert.equal(symbol.published, newMethods.includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
         assert.equal(index.get(symbol.id)?.kind, 'method');
       }
@@ -730,6 +736,20 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(symbol.contract, contracts.find(record => record.id === symbol.id).contract);
   }
   assert.deepEqual(document, createDocumentModel(system.publication, index, contracts, editorial));
+  assert.equal(catalogEntries.filter(entry => newMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
+  const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
+  const italianDocument = structuredClone(englishDocument);
+  assert.equal(translate(italianDocument, catalogEntries).pending, 0);
+  const generated = generateOutputs({ en: englishDocument, it: italianDocument }, () => {}, { publication: system.publication });
+  for (const locale of ['it', 'en']) {
+    const output = generated.find(item => item.path === `${locale}/api/controller-crud-save.md`);
+    assert.ok(output);
+    assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/api/controller-crud-save.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const name of ['updateoraddrow', 'markrowssaved', 'markvalidchangessaved']) assert.ok(output.content.includes(`{#${name}}`));
+    assert.ok(output.content.includes('grid-controller.md#applybackendids'));
+    assert.ok(output.content.includes('../guides/backend-partial-save.md'));
+    assert.ok(output.content.includes(locale === 'it' ? 'non invia richieste al backend' : 'sends no backend request'));
+  }
   for (const locale of ['it', 'en']) {
     const localized = structuredClone(normalized);
     if (locale === 'it') translateController(localized, loadCatalogs(join(root, 'documentation/translations/it')));

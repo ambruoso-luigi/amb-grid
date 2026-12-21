@@ -80,11 +80,11 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
   if (!page) throw new Error('Missing controller page');
   if (page.path !== 'api/grid-controller') throw new Error('Unsupported controller renderer path');
   const selectedMethods = new Set(), selectedTypes = new Set(), publishedMethods = new Set(), publishedTypes = new Set();
-  for (const section of page.sections) for (const symbol of section.symbols) {
+  for (const current of state.pages) for (const section of current.sections) for (const symbol of section.symbols) {
     const entry = index.get(symbol.id);
     const method = entry.family === 'Grid Controller' && entry.kind === 'method';
-    const type = ['typedef', 'named-callback'].includes(entry.kind);
-    if (!method && !type) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`);
+    const type = current.id === 'grid-controller' && ['typedef', 'named-callback'].includes(entry.kind);
+    if (!method && !type) { if (symbol.published) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
     if (symbol.published && entry.classification !== 'PUBLIC') throw new Error(`Controller renderer cannot display required publication notice: ${symbol.id}`);
     if (symbol.published && symbol.anchor !== `${type ? 'type-' : ''}${entry.name.toLowerCase()}`) throw new Error(`Controller renderer anchor differs from manifest: ${symbol.id}`);
     if (symbol.selected) (method ? selectedMethods : selectedTypes).add(entry.name);

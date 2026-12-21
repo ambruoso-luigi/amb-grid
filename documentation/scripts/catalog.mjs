@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 // Temporary controller-normalizer adapter: the manifest owns selection and
 // order, while this catalog supplies the existing group and source metadata.
-const page = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/publication.json', import.meta.url)), 'utf8')).pages.find(item => item.id === 'grid-controller');
+const pages = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/publication.json', import.meta.url)), 'utf8')).pages;
+const page = pages.find(item => item.id === 'grid-controller');
 if (!page) throw new Error('Missing grid-controller publication page');
 const metadata = {
   'lifecycle': { title: 'Lifecycle', titleIt: 'Ciclo di vita', file: 'lifecycle-methods.js' },
@@ -19,6 +20,22 @@ export const groups = page.sections.filter(section => section.id !== 'related-ty
     return symbol.id.slice('controller.'.length);
   }) };
 });
+const controllerEntries = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/controller.json', import.meta.url)), 'utf8')).entries;
+export const controllerPages = pages.filter(item => item.id !== 'grid-controller').map(item => ({
+  id: item.id, title: item.title, titleIt: item.titleIt,
+  sections: item.sections.map(section => ({ id: section.id, title: section.title, titleIt: section.titleIt }))
+}));
+for (const other of pages.filter(item => item.id !== 'grid-controller')) for (const section of other.sections) {
+  const methods = section.symbols.filter(symbol => symbol.published && symbol.id.startsWith('controller.'));
+  if (!methods.length) continue;
+  const files = {};
+  for (const symbol of methods) {
+    const entry = controllerEntries.find(item => item.id === symbol.id);
+    if (!entry || entry.kind !== 'method' || !entry.implementation?.startsWith('src/lib/table/controller/')) throw new Error(`Invalid controller method ${symbol.id}`);
+    files[entry.name] = entry.implementation.split('#')[0].slice('src/lib/table/controller/'.length);
+  }
+  groups.push({ id: section.id, pageId: other.id, title: section.title, titleIt: section.titleIt, methods: methods.map(symbol => symbol.id.slice('controller.'.length)), files });
+}
 const entries = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/events-callbacks-types.json', import.meta.url)), 'utf8')).entries;
 const typeSection = page.sections.find(section => section.id === 'related-types');
 if (!typeSection) throw new Error('Missing related types section');

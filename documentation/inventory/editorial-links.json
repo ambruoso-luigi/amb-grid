@@ -6,5 +6,20 @@
       "it": "Salvataggio parziale e riconciliazione con il backend",
       "en": "Partial save and backend reconciliation"
     }
+  },
+  {
+    "symbol": "controller.updateOrAddRow",
+    "path": "guides/crud-operations",
+    "labels": { "it": "Operazioni CRUD", "en": "CRUD operations" }
+  },
+  {
+    "symbol": "controller.markRowsSaved",
+    "path": "guides/backend-partial-save",
+    "labels": { "it": "Salvataggio parziale e riconciliazione con il backend", "en": "Partial save and backend reconciliation" }
+  },
+  {
+    "symbol": "controller.markValidChangesSaved",
+    "path": "guides/backend-partial-save",
+    "labels": { "it": "Salvataggio parziale e riconciliazione con il backend", "en": "Partial save and backend reconciliation" }
   }
 ]

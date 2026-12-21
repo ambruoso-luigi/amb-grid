@@ -1,8 +1,10 @@
+import { controllerPages } from './catalog.mjs';
+
 // Contract records are keyed by inventory IDs, never by a globally ambiguous name.
 const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'typedef', 'named-callback', 'callback']);
 
 export function controllerEditorial(model) {
-  const sections = Object.fromEntries(model.categories.map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
+  const sections = Object.fromEntries(model.categories.filter(group => !group.pageId).map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
   sections['related-types'] = { title: 'Related types', titleIt: 'Tipi correlati', list: false };
   return {
     title: 'Grid Controller', titleIt: 'Controller della griglia', signaturePrefix: 'grid', typeExamples: false,
@@ -29,7 +31,9 @@ export function controllerDocumentInputs(model, index) {
     // inventoried contracts are candidates and the manifest decides publication.
     if (candidates.length === 1) contracts.push({ id: candidates[0].id, kind: candidates[0].kind, contract, warnings: model.warnings.filter(warning => warning.method === contract.name) });
   }
-  return { contracts, editorial: { 'grid-controller': controllerEditorial(model) } };
+  const editorial = { 'grid-controller': controllerEditorial(model) };
+  for (const page of controllerPages) editorial[page.id] = { title: page.title, titleIt: page.titleIt, signaturePrefix: 'grid', sections: Object.fromEntries(page.sections.map(section => [section.id, { title: section.title, titleIt: section.titleIt }])) };
+  return { contracts, editorial };
 }
 
 // Publication owns ordering and destinations; references remain IDs, not copies.

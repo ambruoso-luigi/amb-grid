@@ -14,7 +14,7 @@ export function normalize(root, docs) {
     if (['private', 'protected'].includes(property.access) || property.ignore) throw new Error(`Selected method ${name} is not public`);
     if (ids.has(name)) throw new Error(`Duplicate selected method: ${name}`);
     ids.add(name);
-    const doc = unique(docs, root, name, `src/lib/table/controller/${group.file}`);
+    const doc = unique(docs, root, name, `src/lib/table/controller/${group.files?.[name] || group.file}`);
     const method = annotate(root, doc);
     if (doc.kind !== 'function' || doc.ignore || doc.undocumented || ['private', 'protected'].includes(doc.access)) throw new Error(`Selected method is not public: ${name}`);
     if (!method.description.trim()) warnings.push({ method: name, code: 'missingDescription', text: 'Missing JSDoc description.' });
