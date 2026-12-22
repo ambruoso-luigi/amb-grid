@@ -502,7 +502,7 @@ Implementation JSDoc return type: <code>undefined</code>
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L575) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L46)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L729) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L46)
 
 </div>
 
@@ -763,7 +763,7 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L559)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L713)
 
 </div>
 
@@ -778,7 +778,7 @@ Defines the scope and field dependencies used for automatic validation reconcili
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L567)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L721)
 
 </div>
 
@@ -794,7 +794,7 @@ Structured cell validation outcome.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L540)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L694)
 
 </div>
 
@@ -817,7 +817,7 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L548)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L702)
 
 </div>
 
@@ -838,6 +838,6 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L575)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L729)
 
 </div>

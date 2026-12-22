@@ -1,0 +1,627 @@
+[
+  {
+    "id": "controller.addColumn.description",
+    "hash": "21e30deaaf74227a0650c0ab5fa8de278d8c5ddf94beb23b7190eeb0566feae8",
+    "text": "Aggiunge una colonna applicativa di primo livello tramite la pipeline AMB Grid. La definizione deve avere un campo univoco e non tecnico; non sono supportati gruppi o definizioni prive di campo.\n\nLe colonne di selezione e azione gestite da AMB restano all’inizio. Senza una posizione, `before: true` indica prima della prima colonna applicativa, mai prima delle colonne gestite. Validator dichiarativi, metadati lookup e ricerca globale vengono sincronizzati senza modificare validator runtime, dati o stato CRUD.\n\nLa Promise restituita si risolve nel nuovo Column Component. Gli errori runtime si propagano senza rollback. Modifiche strutturali dirette tramite `grid.table` possono rendere incoerenti le colonne runtime e canoniche, causando il rifiuto dell’operazione."
+  },
+  {
+    "id": "controller.addColumn.implementation.params.before",
+    "hash": "bf362f3fa17241501fce59b0aac3f364d6aba36da4d44a01c1dda33888edb5f2",
+    "text": "Inserisce prima soltanto se strettamente `true`."
+  },
+  {
+    "id": "controller.addColumn.implementation.params.columnDefinition",
+    "hash": "85f76b3bc8dedd50eb55e368a8ea0494fd9ce49c1cb443677505aa63606eed98",
+    "text": "Nuova colonna applicativa di primo livello."
+  },
+  {
+    "id": "controller.addColumn.implementation.params.position",
+    "hash": "7a2411c1a01a8c5f2248786bb29bd386b4f9565fd498ad2d32a00aadad21c472",
+    "text": "Riferimento facoltativo a una colonna applicativa di primo livello."
+  },
+  {
+    "id": "controller.addColumn.implementation.returns",
+    "hash": "7ecb734ea369bfc327b576257ced0e844083e8b46d2dc2e498c71783eaf54ad6",
+    "text": "Promise del nuovo Column Component oppure `false`."
+  },
+  {
+    "id": "controller.addColumn.params.before",
+    "hash": "bf362f3fa17241501fce59b0aac3f364d6aba36da4d44a01c1dda33888edb5f2",
+    "text": "Inserisce prima soltanto se strettamente `true`."
+  },
+  {
+    "id": "controller.addColumn.params.columnDefinition",
+    "hash": "85f76b3bc8dedd50eb55e368a8ea0494fd9ce49c1cb443677505aa63606eed98",
+    "text": "Nuova colonna applicativa di primo livello."
+  },
+  {
+    "id": "controller.addColumn.params.position",
+    "hash": "7a2411c1a01a8c5f2248786bb29bd386b4f9565fd498ad2d32a00aadad21c472",
+    "text": "Riferimento facoltativo a una colonna applicativa di primo livello."
+  },
+  {
+    "id": "controller.addColumn.returns",
+    "hash": "7ecb734ea369bfc327b576257ced0e844083e8b46d2dc2e498c71783eaf54ad6",
+    "text": "Promise del nuovo Column Component oppure `false`."
+  },
+  {
+    "id": "controller.blockRedraw.description",
+    "hash": "2bae5655bac35c761fdf685d8e21a3e24a28bb4adb8c7daf49838b5f1c746b78",
+    "text": "Sospende temporaneamente i ridisegni automatici.\n\nUsalo per un breve gruppo di operazioni consecutive, quindi chiama `restoreRedraw()` per ripristinare il ridisegno."
+  },
+  {
+    "id": "controller.blockRedraw.implementation.returns",
+    "hash": "84c519967b3a2e1ca0ce70e4a45624af58fbf943e2a1056d3bbac7698d35a8e3",
+    "text": "Risultato restituito dalla tabella."
+  },
+  {
+    "id": "controller.blockRedraw.returns",
+    "hash": "84c519967b3a2e1ca0ce70e4a45624af58fbf943e2a1056d3bbac7698d35a8e3",
+    "text": "Risultato restituito dalla tabella."
+  },
+  {
+    "id": "controller.deleteColumn.description",
+    "hash": "702bf597cc03abc90e27cb10bc1a0dd759a3bb24233e4b0de9a90d41d6b9f7eb",
+    "text": "Rimuove una colonna applicativa di primo livello tramite la pipeline AMB Grid. Gruppi, colonne annidate e colonne di selezione o azione gestite da AMB sono protetti.\n\nIl valore del campo rimane nei dati e le modifiche e i payload CRUD esistenti restano intatti. Validator, errori di cella e metadati tecnici lookup del campo rimosso vengono ritirati; la ricerca globale viene aggiornata senza ricreare il controller.\n\nLa Promise conserva il risultato runtime della rimozione. Gli errori si propagano senza rollback. Modifiche strutturali dirette tramite `grid.table` possono rendere incoerenti le colonne runtime e canoniche, causando il rifiuto dell’operazione."
+  },
+  {
+    "id": "controller.deleteColumn.implementation.params.columnLookup",
+    "hash": "e1b45edcc4b19b7b12ddc0827fc9f4ebb1ea59110f9f1120106396bcd839488c",
+    "text": "Riferimento supportato a una colonna applicativa di primo livello."
+  },
+  {
+    "id": "controller.deleteColumn.implementation.returns",
+    "hash": "00a2b747bdb500a4a4eadef096e67a0123dc15e8dc2e49f23c9a779b5be56715",
+    "text": "Promise della rimozione runtime oppure `false`."
+  },
+  {
+    "id": "controller.deleteColumn.params.columnLookup",
+    "hash": "e1b45edcc4b19b7b12ddc0827fc9f4ebb1ea59110f9f1120106396bcd839488c",
+    "text": "Riferimento supportato a una colonna applicativa di primo livello."
+  },
+  {
+    "id": "controller.deleteColumn.returns",
+    "hash": "00a2b747bdb500a4a4eadef096e67a0123dc15e8dc2e49f23c9a779b5be56715",
+    "text": "Promise della rimozione runtime oppure `false`."
+  },
+  {
+    "id": "controller.getColumnDefinition.description",
+    "hash": "2d3e2970e5384cb81bf3b2d7afe59702951cecaa82f82c4e5b3390912e4b4ceb",
+    "text": "Restituisce la definizione runtime di una colonna gestita.\n\nIl valore `columnLookup` viene inoltrato al sistema di ricerca supportato dal motore. La definizione rappresenta lo stato runtime e va trattata come sola lettura: modificarla direttamente può aggirare i flussi del controller AMB Grid. Dati e stato CRUD non vengono modificati. Per le normali operazioni applicative usa i metodi pubblici AMB Grid. `false` indica che la colonna o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getColumnDefinition.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnDefinition.implementation.returns",
+    "hash": "537826d603b7f6c795da4bc873cc1c2a8a2885404161b1f68fb6e5c5dcfa87f1",
+    "text": "Definizione runtime della colonna oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getColumnDefinition.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnDefinition.returns",
+    "hash": "537826d603b7f6c795da4bc873cc1c2a8a2885404161b1f68fb6e5c5dcfa87f1",
+    "text": "Definizione runtime della colonna oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getColumnDefinitions.description",
+    "hash": "0938bc428160522797532750952dcf48e26a1f42986c74126f117e0480af31d4",
+    "text": "Restituisce le definizioni correnti delle colonne della griglia.\n\nIl risultato riflette la struttura runtime corrente, incluse le colonne gestite da AMB e le modifiche successive alla creazione della griglia. Le definizioni restituite vanno trattate come sola lettura."
+  },
+  {
+    "id": "controller.getColumnDefinitions.implementation.returns",
+    "hash": "e9dc22fed7c3d2cc8b9ef3624ff25d800b2b2ebd903ad48bd756ab1acb6e3c11",
+    "text": "Definizioni correnti delle colonne."
+  },
+  {
+    "id": "controller.getColumnDefinitions.returns",
+    "hash": "e9dc22fed7c3d2cc8b9ef3624ff25d800b2b2ebd903ad48bd756ab1acb6e3c11",
+    "text": "Definizioni correnti delle colonne."
+  },
+  {
+    "id": "controller.getColumnDownloadTitle.description",
+    "hash": "ec40877ee21af93325d5911f0f47b7a7ac47e7c7b0e3709538c1f4c216432f18",
+    "text": "Restituisce il titolo runtime usato per il download di una colonna.\n\nIl valore `columnLookup` viene inoltrato senza modifiche al sistema di ricerca supportato. Il titolo viene letto dallo stato runtime senza fallback, conversioni o ricostruzioni dai metadati AMB Grid. Dati e stato CRUD non cambiano. `false` indica che la colonna o l’operazione non è disponibile, salvo che il titolo restituito dal motore sia `false`."
+  },
+  {
+    "id": "controller.getColumnDownloadTitle.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnDownloadTitle.implementation.returns",
+    "hash": "29cf837568558e539c10e8010dbf1c147f4a6d1c7a6a9741f06c10c2540ed451",
+    "text": "Titolo runtime per il download oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getColumnDownloadTitle.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnDownloadTitle.returns",
+    "hash": "29cf837568558e539c10e8010dbf1c147f4a6d1c7a6a9741f06c10c2540ed451",
+    "text": "Titolo runtime per il download oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getColumnField.description",
+    "hash": "241814904e80ebadc02aea6db76bb556909d61bf336f50e6730f6952ed47c505",
+    "text": "Restituisce il campo riportato da un componente colonna gestito.\n\nIl valore `columnLookup` viene inoltrato al sistema di ricerca supportato dal motore. Legge lo stato runtime senza conversioni e non modifica dati o stato CRUD. Per le normali operazioni applicative usa i metodi pubblici AMB Grid. `false` indica che l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getColumnField.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnField.implementation.returns",
+    "hash": "114ce2c6970032c93972c434662fee25d9181263410c64ce8066a8227da78689",
+    "text": "Campo runtime della colonna oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getColumnField.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnField.returns",
+    "hash": "114ce2c6970032c93972c434662fee25d9181263410c64ce8066a8227da78689",
+    "text": "Campo runtime della colonna oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getColumnLayout.description",
+    "hash": "b47410e53cf79e17f9655a3f9dabf90740cdfc8abdb3627c305537d6e68ef313",
+    "text": "Restituisce il layout corrente delle colonne che può essere persistito.\n\nIl risultato descrive ordine, dimensioni, visibilità, gruppi e altre proprietà runtime configurate per la persistenza. Non sostituisce completamente le definizioni correnti delle colonne.\n\nLe colonne gestite da AMB sono incluse quando appartengono al layout persistito. La struttura restituita va trattata come sola lettura."
+  },
+  {
+    "id": "controller.getColumnLayout.implementation.returns",
+    "hash": "a33293adab9f1fb882da2448b75f362d69b71d1408dab09d6495297fba8b1fe7",
+    "text": "Layout corrente delle colonne che può essere persistito."
+  },
+  {
+    "id": "controller.getColumnLayout.returns",
+    "hash": "a33293adab9f1fb882da2448b75f362d69b71d1408dab09d6495297fba8b1fe7",
+    "text": "Layout corrente delle colonne che può essere persistito."
+  },
+  {
+    "id": "controller.getColumnWidth.description",
+    "hash": "aaac8e0c00b92d55b69e1b46ddcd2a8aa88e0d2558b3b46a205dc44fc9fd5ed0",
+    "text": "Restituisce la larghezza runtime di una colonna gestita.\n\nIl valore `columnLookup` viene inoltrato al sistema di ricerca supportato dal motore. Legge lo stato runtime senza conversioni e non modifica larghezza, layout, dati o stato CRUD. Per le normali operazioni applicative usa i metodi pubblici AMB Grid. `false` indica che l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.getColumnWidth.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnWidth.implementation.returns",
+    "hash": "4ba25bbc7f71513e9d1a4e7bb23756322312e302cf2940b472f2ea1107c0228e",
+    "text": "Larghezza runtime della colonna oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.getColumnWidth.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.getColumnWidth.returns",
+    "hash": "4ba25bbc7f71513e9d1a4e7bb23756322312e302cf2940b472f2ea1107c0228e",
+    "text": "Larghezza runtime della colonna oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.hideColumn.description",
+    "hash": "c6ebb5fce52ef5ff52383f3ec9c5a5a02bb3c4f4dba43672ea09b1e67825e279",
+    "text": "Nasconde una colonna visibile della griglia.\n\nLa colonna diventa non visibile senza rimuovere la definizione o modificare direttamente dati e stato CRUD."
+  },
+  {
+    "id": "controller.hideColumn.implementation.params.columnLookup",
+    "hash": "52039286c583b70b3b368af2b4929961c313547d9e3765ad587a70aff89c883d",
+    "text": "Campo della colonna o altro riferimento supportato."
+  },
+  {
+    "id": "controller.hideColumn.implementation.returns",
+    "hash": "698306b72f9202589c5f22fe307b36df400131a2bd641e553fd3951bc28f035c",
+    "text": "`false` quando non viene trovata una colonna corrispondente."
+  },
+  {
+    "id": "controller.hideColumn.params.columnLookup",
+    "hash": "52039286c583b70b3b368af2b4929961c313547d9e3765ad587a70aff89c883d",
+    "text": "Campo della colonna o altro riferimento supportato."
+  },
+  {
+    "id": "controller.hideColumn.returns",
+    "hash": "698306b72f9202589c5f22fe307b36df400131a2bd641e553fd3951bc28f035c",
+    "text": "`false` quando non viene trovata una colonna corrispondente."
+  },
+  {
+    "id": "controller.isColumnVisible.description",
+    "hash": "b80ff54e3ee0d5f6cca7b2a0e933580f611b1292e4e78857240b9724f2805164",
+    "text": "Indica se un componente colonna gestito è visibile.\n\nIl valore `columnLookup` viene inoltrato al sistema di ricerca supportato dal motore. Legge soltanto lo stato runtime: non mostra, nasconde o alterna la visibilità e non modifica dati o stato CRUD. Per le normali operazioni applicative usa i metodi pubblici AMB Grid. `false` indica una colonna nascosta oppure un’operazione non disponibile."
+  },
+  {
+    "id": "controller.isColumnVisible.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.isColumnVisible.implementation.returns",
+    "hash": "9d495fd0d9e591dbbc54edad58770b21a9d0b9649b6f332bfc050fddf65b5a07",
+    "text": "Visibilità runtime oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.isColumnVisible.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.isColumnVisible.returns",
+    "hash": "9d495fd0d9e591dbbc54edad58770b21a9d0b9649b6f332bfc050fddf65b5a07",
+    "text": "Visibilità runtime oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.moveColumn.description",
+    "hash": "71937d661a0ea04bf98f4bf6d385b713a1ecc32f62b97ccfa6dbba4401225c34",
+    "text": "Sposta una colonna della griglia rispetto a un’altra.\n\nEntrambe le colonne possono essere identificate con valori di ricerca supportati. Il flag di posizione relativa viene inoltrato senza modifiche. Le colonne gestite da AMB possono essere spostate se indirizzate esplicitamente.\n\nIl riordino modifica il layout runtime senza modificare direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.moveColumn.implementation.params.after",
+    "hash": "e5d4383d71fd4868d1e4e2d4110f4ef53fe448df4c73fae268a9ba7525bdc55f",
+    "text": "Colloca la colonna dopo la destinazione quando è `true`."
+  },
+  {
+    "id": "controller.moveColumn.implementation.params.columnLookup",
+    "hash": "be4f0ada96a310b568ecd327c8c2869ea209816bcc79fd2aa2d3b2bdef3b56c0",
+    "text": "Colonna da spostare."
+  },
+  {
+    "id": "controller.moveColumn.implementation.params.targetLookup",
+    "hash": "d3b00d3ba96c8cf9ae6a195ee0fe4eff769f150bd9a5f9a42ab1d4140885e320",
+    "text": "Colonna usata come riferimento di destinazione."
+  },
+  {
+    "id": "controller.moveColumn.params.after",
+    "hash": "e5d4383d71fd4868d1e4e2d4110f4ef53fe448df4c73fae268a9ba7525bdc55f",
+    "text": "Colloca la colonna dopo la destinazione quando è `true`."
+  },
+  {
+    "id": "controller.moveColumn.params.columnLookup",
+    "hash": "be4f0ada96a310b568ecd327c8c2869ea209816bcc79fd2aa2d3b2bdef3b56c0",
+    "text": "Colonna da spostare."
+  },
+  {
+    "id": "controller.moveColumn.params.targetLookup",
+    "hash": "d3b00d3ba96c8cf9ae6a195ee0fe4eff769f150bd9a5f9a42ab1d4140885e320",
+    "text": "Colonna usata come riferimento di destinazione."
+  },
+  {
+    "id": "controller.moveColumn.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "controller.redraw.description",
+    "hash": "0f4e6e6b0ef099237a42fd4f3b1758a727a89114737e6890552989402cc2ba1b",
+    "text": "Ridisegna la griglia.\n\nTutti gli argomenti sono inoltrati senza modifiche e il risultato è restituito direttamente."
+  },
+  {
+    "id": "controller.redraw.implementation.params.args",
+    "hash": "c7dbddb5121b4d9bd89b6a8c6e313547c82207b9c1fef01b678ffd775f700055",
+    "text": "Argomenti del ridisegno."
+  },
+  {
+    "id": "controller.redraw.implementation.returns",
+    "hash": "84c519967b3a2e1ca0ce70e4a45624af58fbf943e2a1056d3bbac7698d35a8e3",
+    "text": "Risultato restituito dalla tabella."
+  },
+  {
+    "id": "controller.redraw.params.args",
+    "hash": "c7dbddb5121b4d9bd89b6a8c6e313547c82207b9c1fef01b678ffd775f700055",
+    "text": "Argomenti del ridisegno."
+  },
+  {
+    "id": "controller.redraw.returns",
+    "hash": "84c519967b3a2e1ca0ce70e4a45624af58fbf943e2a1056d3bbac7698d35a8e3",
+    "text": "Risultato restituito dalla tabella."
+  },
+  {
+    "id": "controller.restoreRedraw.description",
+    "hash": "d31be92cce107d46fbd0946ecf965d4b56122857343ff311d9827ef033d150eb",
+    "text": "Ripristina i ridisegni automatici dopo `blockRedraw()`.\n\nLa tabella gestisce gli eventuali ridisegni rimasti pendenti durante la sospensione."
+  },
+  {
+    "id": "controller.restoreRedraw.implementation.returns",
+    "hash": "84c519967b3a2e1ca0ce70e4a45624af58fbf943e2a1056d3bbac7698d35a8e3",
+    "text": "Risultato restituito dalla tabella."
+  },
+  {
+    "id": "controller.restoreRedraw.returns",
+    "hash": "84c519967b3a2e1ca0ce70e4a45624af58fbf943e2a1056d3bbac7698d35a8e3",
+    "text": "Risultato restituito dalla tabella."
+  },
+  {
+    "id": "controller.setColumnLayout.description",
+    "hash": "820f73a2b873b30998c716569f2b5723c2c5f59b684e3619513acb2364a92a92",
+    "text": "Applica un layout persistente delle colonne acquisito in precedenza.\n\nIl layout viene combinato con le definizioni runtime correnti: editor, formatter, validator e comportamento AMB Grid rimangono controllati dalle definizioni esistenti. L’operazione non salva il layout.\n\nL’applicazione può ricostruire i componenti colonna runtime; dopo l’operazione recupera nuovi componenti invece di usare riferimenti precedenti."
+  },
+  {
+    "id": "controller.setColumnLayout.implementation.params.layout",
+    "hash": "72f9414fc3b8b65e3d793a79383499b823256963628844dbba6ca966266abf85",
+    "text": "Layout persistente delle colonne da applicare."
+  },
+  {
+    "id": "controller.setColumnLayout.implementation.returns",
+    "hash": "a66487bc53b33dcdff204bc8b8a0596145eb2e8760cd2f98ae41ab71f64656ee",
+    "text": "Risultato restituito dall’operazione di layout runtime."
+  },
+  {
+    "id": "controller.setColumnLayout.params.layout",
+    "hash": "72f9414fc3b8b65e3d793a79383499b823256963628844dbba6ca966266abf85",
+    "text": "Layout persistente delle colonne da applicare."
+  },
+  {
+    "id": "controller.setColumnLayout.returns",
+    "hash": "a66487bc53b33dcdff204bc8b8a0596145eb2e8760cd2f98ae41ab71f64656ee",
+    "text": "Risultato restituito dall’operazione di layout runtime."
+  },
+  {
+    "id": "controller.setColumnTitle.description",
+    "hash": "b1410d7c53f9b8978cdc62c3221b1c0bcf0b6b78ac2a148f018e2b9275fb6214",
+    "text": "Aggiorna esclusivamente il titolo runtime di una colonna gestita.\n\nIl controller AMB Grid inoltra `columnLookup` senza modifiche al sistema di ricerca supportato e non modifica campo, editor, formatter, validator, dati o stato CRUD. Il motore ricostruisce il Column Component: i riferimenti precedenti possono diventare obsoleti. Restituisce la Promise originale, che si risolve nel nuovo Column Component. `false` indica che la colonna o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.setColumnTitle.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.setColumnTitle.implementation.params.title",
+    "hash": "f432012f2a1e992ef94a840c0965e042643d7794cad22a8945ccba0dc0f7f76c",
+    "text": "Titolo runtime della colonna inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.setColumnTitle.implementation.returns",
+    "hash": "eabf308853c89706cf1eebdf7e5f5ca19834f43aa5680e31d3c53ecfcd478dd1",
+    "text": "Promise originale dell’aggiornamento oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.setColumnTitle.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.setColumnTitle.params.title",
+    "hash": "f432012f2a1e992ef94a840c0965e042643d7794cad22a8945ccba0dc0f7f76c",
+    "text": "Titolo runtime della colonna inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.setColumnTitle.returns",
+    "hash": "eabf308853c89706cf1eebdf7e5f5ca19834f43aa5680e31d3c53ecfcd478dd1",
+    "text": "Promise originale dell’aggiornamento oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.setColumnWidth.description",
+    "hash": "864298715ecef2df6178a091faed0ec9448b726a47fb23cb52a82b25207cb49d",
+    "text": "Imposta la larghezza runtime di una colonna gestita.\n\nIl controller AMB Grid inoltra `columnLookup` senza modifiche al sistema di ricerca del motore. Anche `width` è passato al componente senza trasformazioni o valori predefiniti AMB. L’operazione modifica soltanto larghezza e layout runtime; il motore gestisce il riallineamento. Dati e stato CRUD non cambiano. Il risultato del componente viene restituito direttamente; `false` indica che la colonna o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.setColumnWidth.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.setColumnWidth.implementation.params.width",
+    "hash": "f1a745af4ae6b16ad26a7e8d46f2676e2f0c573935d612c06cc80dea7bc2aff4",
+    "text": "Larghezza runtime della colonna inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.setColumnWidth.implementation.returns",
+    "hash": "795b9deaf0b4500e6729f21c0416dc7541d4355d8e94825bd31a4908a6099fff",
+    "text": "Risultato del componente colonna gestito oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.setColumnWidth.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Riferimento alla colonna supportato, inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.setColumnWidth.params.width",
+    "hash": "f1a745af4ae6b16ad26a7e8d46f2676e2f0c573935d612c06cc80dea7bc2aff4",
+    "text": "Larghezza runtime della colonna inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.setColumnWidth.returns",
+    "hash": "795b9deaf0b4500e6729f21c0416dc7541d4355d8e94825bd31a4908a6099fff",
+    "text": "Risultato del componente colonna gestito oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.setColumns.description",
+    "hash": "16787253dcd04afcb5339002f9f78f8713899cd4cf8174d459000100ff3e1a7b",
+    "text": "Sostituisce l’intero albero delle colonne applicative tramite la pipeline AMB Grid. Sono supportati colonne di primo livello, gruppi annidati, colonne di presentazione compatibili senza campo e un albero applicativo vuoto.\n\nLe colonne gestite da AMB vengono ricomposte automaticamente. Validator, errori di campo, metadati lookup e ricerca globale sono sincronizzati senza alterare dati, modifiche o payload CRUD. Rinominare un campo equivale a una rimozione e un’aggiunta: le proprietà delle righe non vengono rinominate né copiate.\n\nOrdine, gruppi e definizioni runtime vengono sostituiti, rendendo obsoleti i precedenti Column Component. Larghezza, visibilità e posizione impostate solo a runtime non vengono conservate, salvo siano presenti nelle nuove definizioni. L’operazione può riallineare le colonne dopo modifiche strutturali dirette tramite `grid.table`; gli errori si propagano senza rollback."
+  },
+  {
+    "id": "controller.setColumns.implementation.params.columnDefinitions",
+    "hash": "4e1a19934941cd25342bb13258c3aeb15c0bf4fed718f33e4d421535d753e46b",
+    "text": "Albero completo delle colonne applicative."
+  },
+  {
+    "id": "controller.setColumns.implementation.returns",
+    "hash": "1ac57e60a778b9acc439501767ad4124679869e54795e43d564279101802f0b6",
+    "text": "Risultato runtime, risultato del thenable risolto oppure `false`."
+  },
+  {
+    "id": "controller.setColumns.params.columnDefinitions",
+    "hash": "4e1a19934941cd25342bb13258c3aeb15c0bf4fed718f33e4d421535d753e46b",
+    "text": "Albero completo delle colonne applicative."
+  },
+  {
+    "id": "controller.setColumns.returns",
+    "hash": "1ac57e60a778b9acc439501767ad4124679869e54795e43d564279101802f0b6",
+    "text": "Risultato runtime, risultato del thenable risolto oppure `false`."
+  },
+  {
+    "id": "controller.setHeight.description",
+    "hash": "6582becdba4baf9335fddeff9bb1e033355fe16a1c9cbd0665ac907401de39a0",
+    "text": "Modifica l’altezza runtime della griglia.\n\nNumeri e dimensioni CSS vengono inoltrati senza modifiche. Il supporto dipende dalla modalità di rendering attiva; la griglia gestisce gli aggiornamenti di layout e rendering virtuale necessari.\n\nL’operazione modifica soltanto il layout della tabella, senza alterare direttamente dati o stato CRUD AMB Grid."
+  },
+  {
+    "id": "controller.setHeight.implementation.params.height",
+    "hash": "6370d8e17141f54289326d1906fb58195af6be3384b19f25445388b24c2ca922",
+    "text": "Altezza runtime della griglia."
+  },
+  {
+    "id": "controller.setHeight.params.height",
+    "hash": "6370d8e17141f54289326d1906fb58195af6be3384b19f25445388b24c2ca922",
+    "text": "Altezza runtime della griglia."
+  },
+  {
+    "id": "controller.setHeight.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "controller.setMaxHeight.description",
+    "hash": "b22cece8e08caad1bcf944e9f784146b37d5a3253547deb67b263232a162d7fc",
+    "text": "Modifica l’altezza massima runtime della griglia.\n\nIl numero o la dimensione CSS viene inoltrato senza modifiche. La griglia gestisce gli aggiornamenti di scorrimento e layout conseguenti."
+  },
+  {
+    "id": "controller.setMaxHeight.implementation.params.maxHeight",
+    "hash": "0b9a7c9550200cde8a151573bafa73dd87bd5f3a760958dc465ca7bf804fbb96",
+    "text": "Altezza massima runtime della griglia."
+  },
+  {
+    "id": "controller.setMaxHeight.params.maxHeight",
+    "hash": "0b9a7c9550200cde8a151573bafa73dd87bd5f3a760958dc465ca7bf804fbb96",
+    "text": "Altezza massima runtime della griglia."
+  },
+  {
+    "id": "controller.setMaxHeight.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "controller.setMinHeight.description",
+    "hash": "b174b119e263e07f8ee29899850b7a143d7baa9f2faf1e62255854b17e13de97",
+    "text": "Modifica l’altezza minima runtime della griglia.\n\nIl numero o la dimensione CSS viene inoltrato senza modifiche. L’operazione riguarda soltanto il layout e non altera direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.setMinHeight.implementation.params.minHeight",
+    "hash": "a2e8c9b8b21f381c6d0574786856fa0e05548e08dd2d952d9c089c43abf4ac49",
+    "text": "Altezza minima runtime della griglia."
+  },
+  {
+    "id": "controller.setMinHeight.params.minHeight",
+    "hash": "a2e8c9b8b21f381c6d0574786856fa0e05548e08dd2d952d9c089c43abf4ac49",
+    "text": "Altezza minima runtime della griglia."
+  },
+  {
+    "id": "controller.setMinHeight.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "controller.showColumn.description",
+    "hash": "22fb47058c4ac29882d0e9f9c94ed6e97868f50abdd388a169d7ad99f7e21761",
+    "text": "Mostra una colonna nascosta della griglia.\n\nLa ricerca usa la struttura runtime corrente, incluse le colonne gestite da AMB quando indirizzate esplicitamente. L’operazione modifica soltanto la visibilità, senza alterare direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.showColumn.implementation.params.columnLookup",
+    "hash": "52039286c583b70b3b368af2b4929961c313547d9e3765ad587a70aff89c883d",
+    "text": "Campo della colonna o altro riferimento supportato."
+  },
+  {
+    "id": "controller.showColumn.implementation.returns",
+    "hash": "698306b72f9202589c5f22fe307b36df400131a2bd641e553fd3951bc28f035c",
+    "text": "`false` quando non viene trovata una colonna corrispondente."
+  },
+  {
+    "id": "controller.showColumn.params.columnLookup",
+    "hash": "52039286c583b70b3b368af2b4929961c313547d9e3765ad587a70aff89c883d",
+    "text": "Campo della colonna o altro riferimento supportato."
+  },
+  {
+    "id": "controller.showColumn.returns",
+    "hash": "698306b72f9202589c5f22fe307b36df400131a2bd641e553fd3951bc28f035c",
+    "text": "`false` quando non viene trovata una colonna corrispondente."
+  },
+  {
+    "id": "controller.toggleColumn.description",
+    "hash": "d6a35ae803c8d86c262da2703bcd0f514bc4971cf26010d379fed06644e30a3c",
+    "text": "Alterna la visibilità di una colonna della griglia.\n\nLa griglia risolve la visibilità corrente. L’operazione non modifica direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.toggleColumn.implementation.params.columnLookup",
+    "hash": "52039286c583b70b3b368af2b4929961c313547d9e3765ad587a70aff89c883d",
+    "text": "Campo della colonna o altro riferimento supportato."
+  },
+  {
+    "id": "controller.toggleColumn.implementation.returns",
+    "hash": "698306b72f9202589c5f22fe307b36df400131a2bd641e553fd3951bc28f035c",
+    "text": "`false` quando non viene trovata una colonna corrispondente."
+  },
+  {
+    "id": "controller.toggleColumn.params.columnLookup",
+    "hash": "52039286c583b70b3b368af2b4929961c313547d9e3765ad587a70aff89c883d",
+    "text": "Campo della colonna o altro riferimento supportato."
+  },
+  {
+    "id": "controller.toggleColumn.returns",
+    "hash": "698306b72f9202589c5f22fe307b36df400131a2bd641e553fd3951bc28f035c",
+    "text": "`false` quando non viene trovata una colonna corrispondente."
+  },
+  {
+    "id": "controller.updateColumnDefinition.description",
+    "hash": "ad525e4bda9a18c60b9add79d8a3c8a10704123a44c8c02d13efd0d44c85fe4c",
+    "text": "Aggiorna una colonna applicativa tramite la pipeline di preparazione AMB Grid, conservando le proprietà assenti dalla patch superficiale.\n\nLe modifiche al campo e alle colonne di selezione o azione gestite da AMB sono rifiutate. Validator dichiarativi, inizializzazione dei metadati lookup e colonne della ricerca globale sono sincronizzati senza modificare dati o stato CRUD. Il motore sostituisce il Column Component, rendendo obsoleti i riferimenti precedenti.\n\nLa Promise restituita si risolve nel nuovo Column Component. Gli errori runtime si propagano senza rollback automatico. Le modifiche strutturali dirette tramite `grid.table` possono aggirare questa sincronizzazione AMB."
+  },
+  {
+    "id": "controller.updateColumnDefinition.implementation.params.columnLookup",
+    "hash": "0b008ccecf64b936b4e26613bd3f9cda26bca16e4a8509f8339bfcf1b89a1107",
+    "text": "Riferimento supportato a una colonna dati applicativa."
+  },
+  {
+    "id": "controller.updateColumnDefinition.implementation.params.definitionPatch",
+    "hash": "24336480dd23ab6a48777cd66d55ef1b700ddbda3ff16054c8bf0cd7a39de069",
+    "text": "Patch superficiale della definizione applicativa."
+  },
+  {
+    "id": "controller.updateColumnDefinition.implementation.returns",
+    "hash": "7ecb734ea369bfc327b576257ced0e844083e8b46d2dc2e498c71783eaf54ad6",
+    "text": "Promise del nuovo Column Component oppure `false`."
+  },
+  {
+    "id": "controller.updateColumnDefinition.params.columnLookup",
+    "hash": "0b008ccecf64b936b4e26613bd3f9cda26bca16e4a8509f8339bfcf1b89a1107",
+    "text": "Riferimento supportato a una colonna dati applicativa."
+  },
+  {
+    "id": "controller.updateColumnDefinition.params.definitionPatch",
+    "hash": "24336480dd23ab6a48777cd66d55ef1b700ddbda3ff16054c8bf0cd7a39de069",
+    "text": "Patch superficiale della definizione applicativa."
+  },
+  {
+    "id": "controller.updateColumnDefinition.returns",
+    "hash": "7ecb734ea369bfc327b576257ced0e844083e8b46d2dc2e498c71783eaf54ad6",
+    "text": "Promise del nuovo Column Component oppure `false`."
+  },
+  {
+    "id": "type.AMBColumnLayoutItem.description",
+    "hash": "a70fc7fa0845f742b719e6ab77227dff449f58a77e3dd3ef92a03dfb11c82731",
+    "text": "Una voce del layout runtime delle colonne da persistere, con eventuali gruppi annidati.\nUlteriori chiavi stringa accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBColumnOptions.description",
+    "hash": "81071ba12fe9d091bba67745659f3433e3854752535f93456d67a224e6277953",
+    "text": "Configurazione di colonna, incluse le aggregazioni di tabella o gruppo.\nI nomi integrati sum, avg, min, max, count, unique e concat ignorano i valori vuoti; le aggregazioni personalizzate e le altre registrate li conservano. Tutte escludono le righe eliminate.\nUlteriori chiavi stringa accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBColumnRuntimeDefinition.description",
+    "hash": "7aa91fd74183e25171a9970412ff80bd79fd3b67fad6ec7da440414908e5a3b8",
+    "text": "Una definizione runtime della colonna esposta per la consultazione."
+  }
+]

@@ -524,6 +524,160 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * A runtime column definition exposed for inspection.
+ * @typedef {{[key: string]: unknown}} AMBColumnRuntimeDefinition
+ */
+
+/**
+ * One persistable runtime column layout entry, including optional nested groups.
+ * @typedef {{[key: string]: unknown, columns?: AMBColumnLayoutItem[]}} AMBColumnLayoutItem
+ */
+
+/**
+ * Read the current runtime column definitions.
+ * @callback AMBGridGetColumnDefinitions
+ * @returns {AMBColumnRuntimeDefinition[]} Runtime result.
+ */
+
+/**
+ * Update an application column through the AMB pipeline.
+ * @callback AMBGridUpdateColumnDefinition
+ * @param {unknown} columnLookup - Runtime argument.
+ * @param {AMBColumnOptions} definitionPatch - Runtime argument.
+ * @returns {Promise<object>|false} Runtime result.
+ */
+
+/**
+ * Add an application column through the AMB pipeline.
+ * @callback AMBGridAddColumn
+ * @param {AMBColumnOptions} columnDefinition - Runtime argument.
+ * @param {unknown} [before=false] - Runtime argument.
+ * @param {unknown} [position] - Runtime argument.
+ * @returns {Promise<object>|false} Runtime result.
+ */
+
+/**
+ * Remove an application column through the AMB pipeline.
+ * @callback AMBGridDeleteColumn
+ * @param {unknown} columnLookup - Runtime argument.
+ * @returns {Promise<unknown>|false} Runtime result.
+ */
+
+/**
+ * Replace the application column tree.
+ * @callback AMBGridSetColumns
+ * @param {AMBColumnOptions[]} columnDefinitions - Runtime argument.
+ * @returns {unknown} Runtime result.
+ */
+
+/**
+ * Read one runtime column definition.
+ * @callback AMBGridGetColumnDefinition
+ * @param {unknown} columnLookup - Runtime argument.
+ * @returns {AMBColumnRuntimeDefinition|false} Runtime result.
+ */
+
+/**
+ * Read a dynamic runtime column value.
+ * @callback AMBGridReadColumnValue
+ * @param {unknown} columnLookup - Runtime argument.
+ * @returns {unknown} Runtime result.
+ */
+
+/**
+ * Read runtime column visibility.
+ * @callback AMBGridColumnVisible
+ * @param {unknown} columnLookup - Runtime argument.
+ * @returns {boolean} Runtime result.
+ */
+
+/**
+ * Read runtime column width.
+ * @callback AMBGridGetColumnWidth
+ * @param {unknown} columnLookup - Runtime argument.
+ * @returns {number|false} Runtime result.
+ */
+
+/**
+ * Set runtime column width.
+ * @callback AMBGridSetColumnWidth
+ * @param {unknown} columnLookup - Runtime argument.
+ * @param {unknown} width - Runtime argument.
+ * @returns {unknown} Runtime result.
+ */
+
+/**
+ * Update a runtime column title.
+ * @callback AMBGridSetColumnTitle
+ * @param {unknown} columnLookup - Runtime argument.
+ * @param {unknown} title - Runtime argument.
+ * @returns {Promise<object>|false} Runtime result.
+ */
+
+/**
+ * Read the persistable runtime column layout.
+ * @callback AMBGridGetColumnLayout
+ * @returns {AMBColumnLayoutItem[]} Runtime result.
+ */
+
+/**
+ * Apply a persistable column layout.
+ * @callback AMBGridSetColumnLayout
+ * @param {AMBColumnLayoutItem[]} layout - Runtime argument.
+ * @returns {unknown} Runtime result.
+ */
+
+/**
+ * Change runtime column visibility.
+ * @callback AMBGridColumnVisibilityOperation
+ * @param {unknown} columnLookup - Runtime argument.
+ * @returns {void|false} Runtime result.
+ */
+
+/**
+ * Move a runtime column relative to another.
+ * @callback AMBGridMoveColumn
+ * @param {unknown} columnLookup - Runtime argument.
+ * @param {unknown} targetLookup - Runtime argument.
+ * @param {boolean} [after] - Runtime argument.
+ * @returns {void} Runtime result.
+ */
+
+/**
+ * Set runtime grid height.
+ * @callback AMBGridSetHeight
+ * @param {number|string} height - Runtime argument.
+ * @returns {void} Runtime result.
+ */
+
+/**
+ * Set minimum runtime grid height.
+ * @callback AMBGridSetMinHeight
+ * @param {number|string} minHeight - Runtime argument.
+ * @returns {void} Runtime result.
+ */
+
+/**
+ * Set maximum runtime grid height.
+ * @callback AMBGridSetMaxHeight
+ * @param {number|string} maxHeight - Runtime argument.
+ * @returns {void} Runtime result.
+ */
+
+/**
+ * Request a runtime grid redraw.
+ * @callback AMBGridRedraw
+ * @param {...unknown[]} args - Runtime argument.
+ * @returns {unknown} Runtime result.
+ */
+
+/**
+ * Control automatic runtime redraw.
+ * @callback AMBGridRedrawControl
+ * @returns {unknown} Runtime result.
+ */
+
+/**
  * @callback AMBGridRowHeightOperation
  * @param {unknown} identifier - Row identifier or lookup value.
  * @returns {boolean}
@@ -602,35 +756,35 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @typedef {object} AMBTableController
  * @property {object} table - Internal table engine instance for advanced integrations. Prefer controller methods for normal usage.
  * @property {CrudHelper} crud - Advanced, compatible access to the CRUD layer. Prefer direct controller methods for normal reports and save payloads.
- * @property {Function} getColumnDefinitions - Return the current grid column definitions.
+ * @property {AMBGridGetColumnDefinitions} getColumnDefinitions - Return the current grid column definitions.
  * @property {Function} getColumns - Return current column components.
  * @property {Function} getColumn - Return one column component using a supported lookup.
- * @property {Function} updateColumnDefinition - Update one application data column and synchronize its AMB Grid runtime configuration.
- * @property {Function} addColumn - Add one top-level application data column through the managed AMB Grid column pipeline.
- * @property {Function} deleteColumn - Remove one top-level application data column while preserving AMB Grid row data and CRUD tracking.
- * @property {Function} setColumns - Replace the complete application column tree through the managed AMB Grid column pipeline.
- * @property {Function} getColumnDefinition - Return the runtime definition for one column.
+ * @property {AMBGridUpdateColumnDefinition} updateColumnDefinition - Update one application data column and synchronize its AMB Grid runtime configuration.
+ * @property {AMBGridAddColumn} addColumn - Add one top-level application data column through the managed AMB Grid column pipeline.
+ * @property {AMBGridDeleteColumn} deleteColumn - Remove one top-level application data column while preserving AMB Grid row data and CRUD tracking.
+ * @property {AMBGridSetColumns} setColumns - Replace the complete application column tree through the managed AMB Grid column pipeline.
+ * @property {AMBGridGetColumnDefinition} getColumnDefinition - Return the runtime definition for one column.
  * @property {Function} getColumnElement - Return the runtime DOM element for one column.
- * @property {Function} getColumnField - Return the runtime field for one column.
+ * @property {AMBGridReadColumnValue} getColumnField - Return the runtime field for one column.
  * @property {Function} getColumnCells - Return runtime Cell Components for one column.
  * @property {Function} validateColumnCells - Run native validation for one column's cells and return true or the failed Cell Components, not an AMB report.
  * @property {Function} getColumnRanges - Return selected Range Components overlapping one column.
- * @property {Function} isColumnVisible - Return the runtime visibility state for one column.
- * @property {Function} getColumnWidth - Return the runtime width for one column.
- * @property {Function} setColumnWidth - Set the runtime width for one column.
- * @property {Function} setColumnTitle - Update only the runtime title of one resolved column.
+ * @property {AMBGridColumnVisible} isColumnVisible - Return the runtime visibility state for one column.
+ * @property {AMBGridGetColumnWidth} getColumnWidth - Return the runtime width for one column.
+ * @property {AMBGridSetColumnWidth} setColumnWidth - Set the runtime width for one column.
+ * @property {AMBGridSetColumnTitle} setColumnTitle - Update only the runtime title of one resolved column.
  * @property {Function} getColumnSubColumns - Return runtime child Column Components for one column.
  * @property {Function} getColumnParent - Return the runtime parent Column Component for one column.
  * @property {Function} getNextColumn - Return the next runtime Column Component.
  * @property {Function} getPrevColumn - Return the previous runtime Column Component.
- * @property {Function} getColumnDownloadTitle - Return the runtime title used for column downloads.
- * @property {Function} getColumnLayout - Return the current persistable column layout.
- * @property {Function} setColumnLayout - Apply a persistent column layout.
- * @property {Function} showColumn - Show a hidden grid column.
- * @property {Function} hideColumn - Hide a visible grid column.
- * @property {Function} toggleColumn - Toggle a grid column's visibility.
+ * @property {AMBGridReadColumnValue} getColumnDownloadTitle - Return the runtime title used for column downloads.
+ * @property {AMBGridGetColumnLayout} getColumnLayout - Return the current persistable column layout.
+ * @property {AMBGridSetColumnLayout} setColumnLayout - Apply a persistent column layout.
+ * @property {AMBGridColumnVisibilityOperation} showColumn - Show a hidden grid column.
+ * @property {AMBGridColumnVisibilityOperation} hideColumn - Hide a visible grid column.
+ * @property {AMBGridColumnVisibilityOperation} toggleColumn - Toggle a grid column's visibility.
  * @property {Function} scrollToColumn - Scroll horizontally to a grid column.
- * @property {Function} moveColumn - Move a grid column relative to another column.
+ * @property {AMBGridMoveColumn} moveColumn - Move a grid column relative to another column.
  * @property {Function} getSelectedRows - Return selected row data using the existing AMB Grid compatibility behavior.
  * @property {Function} getSelectedData - Return the data objects for the selected rows.
  * @property {Function} getSelectedRowComponents - Return the components for the selected rows.
@@ -867,12 +1021,12 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} setLocale - Change the locale used by the grid.
  * @property {Function} getLocale - Return the current resolved grid locale.
  * @property {Function} getLang - Return the current runtime language definition.
- * @property {Function} setHeight - Change the runtime grid height.
- * @property {Function} setMinHeight - Change the runtime minimum grid height.
- * @property {Function} setMaxHeight - Change the runtime maximum grid height.
- * @property {Function} redraw - Redraw the grid.
- * @property {Function} blockRedraw - Temporarily suspend automatic redraws.
- * @property {Function} restoreRedraw - Restore automatic redraws.
+ * @property {AMBGridSetHeight} setHeight - Change the runtime grid height.
+ * @property {AMBGridSetMinHeight} setMinHeight - Change the runtime minimum grid height.
+ * @property {AMBGridSetMaxHeight} setMaxHeight - Change the runtime maximum grid height.
+ * @property {AMBGridRedraw} redraw - Redraw the grid.
+ * @property {AMBGridRedrawControl} blockRedraw - Temporarily suspend automatic redraws.
+ * @property {AMBGridRedrawControl} restoreRedraw - Restore automatic redraws.
  * @property {object|null} toolbar - Optional AMB CRUD toolbar controller.
  * @property {FeedbackRegion} feedback - Accessible grid status region.
  * @property {AMBGridOn} on - Subscribe an application callback to a public grid event.

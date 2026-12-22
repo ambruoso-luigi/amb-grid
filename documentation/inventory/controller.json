@@ -32,7 +32,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnDefinitions",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getColumns",
@@ -67,7 +67,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#updateColumnDefinition",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.addColumn",
@@ -78,7 +78,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#addColumn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.deleteColumn",
@@ -89,7 +89,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#deleteColumn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setColumns",
@@ -100,7 +100,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#setColumns",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getColumnDefinition",
@@ -111,7 +111,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnDefinition",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getColumnElement",
@@ -134,7 +134,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnField",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getColumnCells",
@@ -181,7 +181,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#isColumnVisible",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getColumnWidth",
@@ -192,7 +192,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnWidth",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setColumnWidth",
@@ -203,7 +203,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#setColumnWidth",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setColumnTitle",
@@ -214,7 +214,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#setColumnTitle",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getColumnSubColumns",
@@ -273,7 +273,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnDownloadTitle",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getColumnLayout",
@@ -284,7 +284,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/persistence-methods.js#getColumnLayout",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setColumnLayout",
@@ -295,7 +295,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/persistence-methods.js#setColumnLayout",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.showColumn",
@@ -306,7 +306,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#showColumn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.hideColumn",
@@ -317,7 +317,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#hideColumn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.toggleColumn",
@@ -328,7 +328,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#toggleColumn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.scrollToColumn",
@@ -350,7 +350,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#moveColumn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getSelectedRows",
@@ -3037,7 +3037,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/layout-methods.js#setHeight",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setMinHeight",
@@ -3048,7 +3048,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/layout-methods.js#setMinHeight",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setMaxHeight",
@@ -3059,7 +3059,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/layout-methods.js#setMaxHeight",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.redraw",
@@ -3070,7 +3070,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/redraw-methods.js#redraw",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.blockRedraw",
@@ -3081,7 +3081,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/redraw-methods.js#blockRedraw",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.restoreRedraw",
@@ -3092,7 +3092,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/redraw-methods.js#restoreRedraw",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.toolbar",

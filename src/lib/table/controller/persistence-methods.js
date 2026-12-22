@@ -1,3 +1,5 @@
+/** @import { AMBColumnLayoutItem } from '../table-factory.js' */
+
 /**
  * Creates the manual persistence methods exposed by the AMB Grid controller.
  *
@@ -18,7 +20,7 @@ export const createPersistenceMethods = ({ table }) => ({
      * AMB-managed columns are included when they belong to the current
      * persisted layout. The returned structure should be treated as read-only.
      *
-     * @returns {object[]} Current persistable column layout.
+     * @returns {AMBColumnLayoutItem[]} Current persistable column layout.
      */
     getColumnLayout() {
         return table.getColumnLayout();
@@ -35,8 +37,8 @@ export const createPersistenceMethods = ({ table }) => ({
      * column components after the operation instead of relying on references
      * captured beforehand.
      *
-     * @param {object[]} layout - Persistent column layout to apply.
-     * @returns {boolean} Whether the layout was applied.
+     * @param {AMBColumnLayoutItem[]} layout - Persistent column layout to apply.
+     * @returns {unknown} Result returned by the runtime layout operation.
      */
     setColumnLayout(layout) {
         return table.setColumnLayout(layout);

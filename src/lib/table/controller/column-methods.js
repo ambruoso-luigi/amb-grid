@@ -1,3 +1,5 @@
+/** @import { AMBColumnOptions, AMBColumnRuntimeDefinition } from '../table-factory.js' */
+
 const readColumn = (table, columnLookup, methodName) => {
     const column = table.getColumn(columnLookup);
 
@@ -24,7 +26,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * AMB-managed columns and changes made after grid creation. Returned
      * definitions should be treated as read-only.
      *
-     * @returns {Array<object>} Current column definitions.
+     * @returns {AMBColumnRuntimeDefinition[]} Current column definitions.
      */
     getColumnDefinitions() {
         return table.getColumnDefinitions();
@@ -75,8 +77,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * rejection is propagated without automatic rollback. Direct structural
      * changes through `grid.table` can bypass this AMB synchronization.
      *
-     * @param {*} columnLookup - Supported lookup for an application data column.
-     * @param {object} definitionPatch - Shallow application definition patch.
+     * @param {unknown} columnLookup - Supported lookup for an application data column.
+     * @param {AMBColumnOptions} definitionPatch - Shallow application definition patch.
      * @returns {Promise<object>|false} New Column Component Promise, or `false`.
      */
     updateColumnDefinition(columnLookup, definitionPatch) {
@@ -109,9 +111,9 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * through `grid.table` can make runtime and canonical columns inconsistent,
      * in which case the operation is rejected.
      *
-     * @param {object} columnDefinition - New top-level application column.
-     * @param {*} [before=false] - Insert before only when strictly `true`.
-     * @param {*} [position] - Optional top-level application column lookup.
+     * @param {AMBColumnOptions} columnDefinition - New top-level application column.
+     * @param {unknown} [before=false] - Insert before only when strictly `true`.
+     * @param {unknown} [position] - Optional top-level application column lookup.
      * @returns {Promise<object>|false} New Column Component Promise, or `false`.
      */
     addColumn(columnDefinition, before = false, position) {
@@ -144,8 +146,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * `grid.table` can make runtime and canonical columns inconsistent, in
      * which case the operation is rejected.
      *
-     * @param {*} columnLookup - Supported top-level application column lookup.
-     * @returns {Promise<*>|false} Runtime removal Promise, or `false`.
+     * @param {unknown} columnLookup - Supported top-level application column lookup.
+     * @returns {Promise<unknown>|false} Runtime removal Promise, or `false`.
      */
     deleteColumn(columnLookup) {
         if (
@@ -174,8 +176,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * This operation can realign columns after direct structural changes
      * through `grid.table`; errors are propagated without rollback.
      *
-     * @param {object[]} columnDefinitions - Complete application column tree.
-     * @returns {*|false} Runtime result, resolved thenable result, or `false`.
+     * @param {AMBColumnOptions[]} columnDefinitions - Complete application column tree.
+     * @returns {unknown} Runtime result, resolved thenable result, or `false`.
      */
     setColumns(columnDefinitions) {
         if (
@@ -198,8 +200,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * not modified. Use public AMB Grid methods for normal application
      * operations. `false` means the column or operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @returns {object|false} Runtime column definition, or `false` when unavailable.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @returns {AMBColumnRuntimeDefinition|false} Runtime column definition, or `false` when unavailable.
      */
     getColumnDefinition(columnLookup) {
         return readColumn(table, columnLookup, 'getDefinition');
@@ -229,8 +231,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * conversion and does not modify data or CRUD state. Use public AMB Grid
      * methods for normal application operations. `false` means unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @returns {*|false} Runtime column field, or `false` when unavailable.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @returns {unknown} Runtime column field, or `false` when unavailable.
      */
     getColumnField(columnLookup) {
         return readColumn(table, columnLookup, 'getField');
@@ -311,7 +313,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * CRUD state. Use public AMB Grid methods for normal application
      * operations. `false` means unavailable or a hidden column result.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {boolean} Runtime visibility, or `false` when unavailable.
      */
     isColumnVisible(columnLookup) {
@@ -327,7 +329,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * public AMB Grid methods for normal application operations. `false`
      * means unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {number|false} Runtime column width, or `false` when unavailable.
      */
     getColumnWidth(columnLookup) {
@@ -345,9 +347,9 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * state are not modified. The component result is returned directly, while
      * `false` means the column or operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @param {*} width - Runtime column width forwarded unchanged.
-     * @returns {*|false} Managed column component result, or `false` when unavailable.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} width - Runtime column width forwarded unchanged.
+     * @returns {unknown} Managed column component result, or `false` when unavailable.
      */
     setColumnWidth(columnLookup, width) {
         const column = table.getColumn(columnLookup);
@@ -367,9 +369,9 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * The original Promise is returned and resolves with the new Column
      * Component. `false` means the column or operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @param {*} title - Runtime column title forwarded unchanged.
-     * @returns {Promise|false} Original update Promise, or `false` when unavailable.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} title - Runtime column title forwarded unchanged.
+     * @returns {Promise<object>|false} Original update Promise, or `false` when unavailable.
      */
     setColumnTitle(columnLookup, title) {
         const column = table.getColumn(columnLookup);
@@ -459,8 +461,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * metadata. Data and CRUD state are not modified. `false` means the column
      * or operation is unavailable, unless the engine returns `false` as title.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @returns {*|false} Runtime download title, or `false` when unavailable.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @returns {unknown} Runtime download title, or `false` when unavailable.
      */
     getColumnDownloadTitle(columnLookup) {
         return readColumn(table, columnLookup, 'getTitleDownload');
@@ -473,7 +475,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * AMB-managed columns when explicitly addressed. The operation changes only
      * column visibility and does not directly modify row data or CRUD state.
      *
-     * @param {*} columnLookup - Column field or another supported column lookup.
+     * @param {unknown} columnLookup - Column field or another supported column lookup.
      * @returns {void|false} `false` when no matching column is found.
      */
     showColumn(columnLookup) {
@@ -486,7 +488,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * Hiding a column changes its visual availability without removing its
      * definition or directly modifying row data and CRUD state.
      *
-     * @param {*} columnLookup - Column field or another supported column lookup.
+     * @param {unknown} columnLookup - Column field or another supported column lookup.
      * @returns {void|false} `false` when no matching column is found.
      */
     hideColumn(columnLookup) {
@@ -499,7 +501,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * The current column visibility is resolved by the grid. The operation
      * does not directly modify row data or CRUD state.
      *
-     * @param {*} columnLookup - Column field or another supported column lookup.
+     * @param {unknown} columnLookup - Column field or another supported column lookup.
      * @returns {void|false} `false` when no matching column is found.
      */
     toggleColumn(columnLookup) {
@@ -535,9 +537,9 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * Reordering columns changes the runtime layout but does not directly
      * modify row data or CRUD state.
      *
-     * @param {*} columnLookup - Column to move.
-     * @param {*} targetLookup - Column used as the destination reference.
-     * @param {boolean} after - Place the column after the target when `true`.
+     * @param {unknown} columnLookup - Column to move.
+     * @param {unknown} targetLookup - Column used as the destination reference.
+     * @param {boolean} [after] - Place the column after the target when `true`.
      * @returns {void}
      */
     moveColumn(...args) {

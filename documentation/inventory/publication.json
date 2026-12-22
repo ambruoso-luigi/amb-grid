@@ -475,95 +475,143 @@
       "titleIt": "Colonne e layout",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "definitions",
+          "title": "Reading Column Definitions",
+          "titleIt": "Lettura delle definizioni",
           "symbols": [
             {
               "id": "controller.getColumnDefinitions",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.updateColumnDefinition",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.addColumn",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.deleteColumn",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.setColumns",
-              "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getColumnDefinition",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getColumnField",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.isColumnVisible",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.getColumnWidth",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.setColumnWidth",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.setColumnTitle",
-              "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getColumnDownloadTitle",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "dynamic-columns",
+          "title": "Managing Columns",
+          "titleIt": "Gestione dinamica delle colonne",
+          "symbols": [
+            {
+              "id": "controller.updateColumnDefinition",
+              "selected": true,
+              "published": true
             },
             {
-              "id": "controller.getColumnLayout",
+              "id": "controller.addColumn",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
-              "id": "controller.setColumnLayout",
+              "id": "controller.deleteColumn",
               "selected": true,
-              "published": false
+              "published": true
+            },
+            {
+              "id": "controller.setColumns",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "title": "Column Visibility",
+          "titleIt": "Visibilità delle colonne",
+          "symbols": [
+            {
+              "id": "controller.isColumnVisible",
+              "selected": true,
+              "published": true
             },
             {
               "id": "controller.showColumn",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.hideColumn",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.toggleColumn",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "dimensions",
+          "title": "Dimensions and Presentation",
+          "titleIt": "Dimensioni e presentazione",
+          "symbols": [
+            {
+              "id": "controller.getColumnWidth",
+              "selected": true,
+              "published": true
             },
+            {
+              "id": "controller.setColumnWidth",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.setColumnTitle",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.setHeight",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.setMinHeight",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.setMaxHeight",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.redraw",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.blockRedraw",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.restoreRedraw",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "position",
+          "title": "Position and Ordering",
+          "titleIt": "Posizione e ordinamento",
+          "symbols": [
             {
               "id": "controller.scrollToColumn",
               "selected": true,
@@ -572,40 +620,53 @@
             {
               "id": "controller.moveColumn",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "column-layout",
+          "title": "Column Layout",
+          "titleIt": "Layout delle colonne",
+          "symbols": [
+            {
+              "id": "controller.getColumnLayout",
+              "selected": true,
+              "published": true
             },
             {
-              "id": "controller.setHeight",
+              "id": "controller.setColumnLayout",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "related-types",
+          "title": "Related Types",
+          "titleIt": "Tipi correlati",
+          "symbols": [
+            {
+              "id": "type.AMBColumnOptions",
+              "selected": true,
+              "published": true
             },
             {
-              "id": "controller.setMinHeight",
+              "id": "type.AMBColumnRuntimeDefinition",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
-              "id": "controller.setMaxHeight",
+              "id": "type.AMBColumnLayoutItem",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.redraw",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.blockRedraw",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.restoreRedraw",
-              "selected": true,
-              "published": false
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getStateReport"
       ]
     },
     {

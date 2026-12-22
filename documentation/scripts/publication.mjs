@@ -91,9 +91,11 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
     if (symbol.published) (method ? publishedMethods : publishedTypes).add(entry.name);
   }
   const renderedMethods = model.categories.flatMap(group => group.methods.map(method => method.name));
-  const renderedTypes = model.types.map(type => type.name);
+  // Normalization can discover supporting types that remain unpublished. The
+  // manifest controls which of them are rendered and their document order.
+  const renderedTypes = model.types.filter(type => publishedTypes.has(type.name)).map(type => type.name);
   if (JSON.stringify(renderedMethods) !== JSON.stringify([...publishedMethods])) throw new Error('Controller rendered method selection differs from manifest');
-  if (JSON.stringify(renderedTypes) !== JSON.stringify([...publishedTypes])) throw new Error('Controller rendered type selection differs from manifest');
+  if (renderedTypes.length !== publishedTypes.size || new Set(renderedTypes).size !== publishedTypes.size) throw new Error('Controller rendered type selection differs from manifest');
   return { ...state, selectedMethods, selectedTypes, publishedMethods, publishedTypes };
 }
 export function publicationForEntry(entry, state) {

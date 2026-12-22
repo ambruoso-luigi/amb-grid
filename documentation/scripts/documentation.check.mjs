@@ -699,10 +699,12 @@ test('validates all real public inventories using one shared extraction', async 
   const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
   const dataMethods = ['getAjaxUrl', 'getData', 'getDataCount', 'searchData', 'setData', 'replaceData', 'clearData', 'addData', 'updateData', 'updateOrAddData', 'import'].map(name => `controller.${name}`).sort();
   const rowMethods = ['getRowData', 'getRowIndex', 'getCellValue', 'setCellValue', 'getCellOldValue', 'restoreCellOldValue', 'getCellInitialValue', 'restoreCellInitialValue', 'getCellField', 'getCellData', 'getCellType', 'checkCellHeight', 'normalizeRowHeight', 'reformatRow', 'freezeRow', 'unfreezeRow', 'isRowFrozen', 'expandTreeRow', 'collapseTreeRow', 'toggleTreeRow', 'addTreeChild', 'isTreeExpanded', 'watchRowPosition', 'getRowPosition', 'moveRow', 'scrollToRow'].map(name => `controller.${name}`).sort();
+  const columnMethods = ['getColumnDefinitions', 'getColumnDefinition', 'getColumnField', 'getColumnDownloadTitle', 'updateColumnDefinition', 'addColumn', 'deleteColumn', 'setColumns', 'isColumnVisible', 'showColumn', 'hideColumn', 'toggleColumn', 'getColumnWidth', 'setColumnWidth', 'setColumnTitle', 'setHeight', 'setMinHeight', 'setMaxHeight', 'redraw', 'blockRedraw', 'restoreRedraw', 'moveColumn', 'getColumnLayout', 'setColumnLayout'].map(name => `controller.${name}`).sort();
+  const columnTypes = ['type.AMBColumnOptions', 'type.AMBColumnRuntimeDefinition', 'type.AMBColumnLayoutItem'];
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 53);
-  assert.equal(selectedController.length - publishedController.length, 131);
-  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods].sort());
+  assert.equal(publishedController.length, 77);
+  assert.equal(selectedController.length - publishedController.length, 107);
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
@@ -725,6 +727,15 @@ test('validates all real public inventories using one shared extraction', async 
     const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
     assert.equal(method.publicContract.status, 'resolved', id);
   }
+  for (const id of columnMethods) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-columns-layout');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+    const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
+    assert.equal(method.publicContract.status, 'resolved', id);
+  }
+  assert.ok(system.publication.selectedIds.has('controller.scrollToColumn'));
+  assert.equal(system.publication.resolve('controller.scrollToColumn'), undefined);
   assert.deepEqual(system.publication.resolve('callback.AMBGridRowPositionCallback'), { pageId: 'controller-rows-cells', path: 'api/controller-rows-cells', anchor: 'type-ambgridrowpositioncallback' });
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());
@@ -732,9 +743,9 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...columnTypes, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
-        assert.equal(index.get(symbol.id)?.kind, symbol.id === 'callback.AMBGridRowPositionCallback' ? 'named-callback' : 'method');
+        assert.equal(index.get(symbol.id)?.kind, symbol.id === 'callback.AMBGridRowPositionCallback' ? 'named-callback' : columnTypes.includes(symbol.id) ? 'typedef' : 'method');
       }
     }
   }
@@ -765,6 +776,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => newMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
   assert.equal(catalogEntries.filter(entry => dataMethods.some(id => entry.id.startsWith(`${id}.`))).length, 59);
   assert.equal(catalogEntries.filter(entry => rowMethods.some(id => entry.id.startsWith(`${id}.`))).length, 174);
+  assert.equal(catalogEntries.filter(entry => [...columnMethods, ...columnTypes].some(id => entry.id.startsWith(`${id}.`))).length, 125);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -790,6 +802,13 @@ test('validates all real public inventories using one shared extraction', async 
     assert.match(dataOutput.content, /\| <code>args<\/code> \| <code>\.\.\.unknown\[\]<\/code> \| No \|/);
     assert.ok(dataOutput.content.includes(locale === 'it' ? 'prima del caricamento' : 'before loading'));
     assert.ok(dataOutput.content.includes(locale === 'it' ? 'input non valido' : 'invalid input'));
+    const columnOutput = generated.find(item => item.path === `${locale}/api/controller-columns-layout.md`);
+    assert.ok(columnOutput);
+    assert.equal(columnOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-columns-layout.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const id of columnMethods) assert.ok(columnOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
+    for (const id of columnTypes) assert.ok(columnOutput.content.includes(`{#type-${index.get(id).name.toLowerCase()}}`));
+    assert.ok(!columnOutput.content.includes('{#scrolltocolumn}'));
+    assert.ok(columnOutput.content.includes('../guides/column-layout.md#persistence'));
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
     assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));

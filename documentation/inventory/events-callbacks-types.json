@@ -78,6 +78,24 @@
       "documentation": "published"
     },
     {
+      "id": "callback.AMBGridAddColumn",
+      "name": "AMBGridAddColumn",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridAddColumn",
+      "uses": [
+        "controller.addColumn",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBColumnOptions",
+        "Promise"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridAddData",
       "name": "AMBGridAddData",
       "family": "Callbacks",
@@ -198,6 +216,38 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridColumnVisibilityOperation",
+      "name": "AMBGridColumnVisibilityOperation",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridColumnVisibilityOperation",
+      "uses": [
+        "controller.hideColumn",
+        "controller.showColumn",
+        "controller.toggleColumn",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridColumnVisible",
+      "name": "AMBGridColumnVisible",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridColumnVisible",
+      "uses": [
+        "controller.isColumnVisible",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridCrudUnsubscribe",
       "name": "AMBGridCrudUnsubscribe",
       "family": "Callbacks",
@@ -251,6 +301,23 @@
       "uses": [
         "controller.replaceData",
         "controller.setData",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "Promise"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridDeleteColumn",
+      "name": "AMBGridDeleteColumn",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridDeleteColumn",
+      "uses": [
+        "controller.deleteColumn",
         "type.AMBTableController"
       ],
       "references": [
@@ -317,6 +384,72 @@
       "source": "src/lib/table/table-factory.js#AMBGridGetAjaxUrl",
       "uses": [
         "controller.getAjaxUrl",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetColumnDefinition",
+      "name": "AMBGridGetColumnDefinition",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetColumnDefinition",
+      "uses": [
+        "controller.getColumnDefinition",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBColumnRuntimeDefinition"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetColumnDefinitions",
+      "name": "AMBGridGetColumnDefinitions",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetColumnDefinitions",
+      "uses": [
+        "controller.getColumnDefinitions",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBColumnRuntimeDefinition"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetColumnLayout",
+      "name": "AMBGridGetColumnLayout",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetColumnLayout",
+      "uses": [
+        "controller.getColumnLayout",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBColumnLayoutItem"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetColumnWidth",
+      "name": "AMBGridGetColumnWidth",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetColumnWidth",
+      "uses": [
+        "controller.getColumnWidth",
         "type.AMBTableController"
       ],
       "references": [],
@@ -398,6 +531,21 @@
       "references": [
         "Promise"
       ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridMoveColumn",
+      "name": "AMBGridMoveColumn",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridMoveColumn",
+      "uses": [
+        "controller.moveColumn",
+        "type.AMBTableController"
+      ],
+      "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -503,6 +651,22 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridReadColumnValue",
+      "name": "AMBGridReadColumnValue",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridReadColumnValue",
+      "uses": [
+        "controller.getColumnDownloadTitle",
+        "controller.getColumnField",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridReadRowData",
       "name": "AMBGridReadRowData",
       "family": "Callbacks",
@@ -541,6 +705,37 @@
       "source": "src/lib/table/table-factory.js#AMBGridRecalc",
       "uses": [
         "controller.recalc",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridRedraw",
+      "name": "AMBGridRedraw",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridRedraw",
+      "uses": [
+        "controller.redraw",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridRedrawControl",
+      "name": "AMBGridRedrawControl",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridRedrawControl",
+      "uses": [
+        "controller.blockRedraw",
+        "controller.restoreRedraw",
         "type.AMBTableController"
       ],
       "references": [],
@@ -678,6 +873,72 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridSetColumnLayout",
+      "name": "AMBGridSetColumnLayout",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetColumnLayout",
+      "uses": [
+        "controller.setColumnLayout",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBColumnLayoutItem"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetColumns",
+      "name": "AMBGridSetColumns",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetColumns",
+      "uses": [
+        "controller.setColumns",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBColumnOptions"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetColumnTitle",
+      "name": "AMBGridSetColumnTitle",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetColumnTitle",
+      "uses": [
+        "controller.setColumnTitle",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "Promise"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetColumnWidth",
+      "name": "AMBGridSetColumnWidth",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetColumnWidth",
+      "uses": [
+        "controller.setColumnWidth",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridSetFilter",
       "name": "AMBGridSetFilter",
       "family": "Callbacks",
@@ -696,6 +957,36 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridSetHeight",
+      "name": "AMBGridSetHeight",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetHeight",
+      "uses": [
+        "controller.setHeight",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetMaxHeight",
+      "name": "AMBGridSetMaxHeight",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetMaxHeight",
+      "uses": [
+        "controller.setMaxHeight",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridSetMaxPage",
       "name": "AMBGridSetMaxPage",
       "family": "Callbacks",
@@ -704,6 +995,21 @@
       "source": "src/lib/table/table-factory.js#AMBGridSetMaxPage",
       "uses": [
         "controller.setMaxPage",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetMinHeight",
+      "name": "AMBGridSetMinHeight",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetMinHeight",
+      "uses": [
+        "controller.setMinHeight",
         "type.AMBTableController"
       ],
       "references": [],
@@ -755,6 +1061,24 @@
         "type.AMBTableController"
       ],
       "references": [
+        "Promise"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridUpdateColumnDefinition",
+      "name": "AMBGridUpdateColumnDefinition",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridUpdateColumnDefinition",
+      "uses": [
+        "controller.updateColumnDefinition",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBColumnOptions",
         "Promise"
       ],
       "classification": "PUBLIC",
@@ -3102,6 +3426,25 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.AMBColumnLayoutItem",
+      "name": "AMBColumnLayoutItem",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBColumnLayoutItem",
+      "uses": [
+        "controller.getColumnLayout",
+        "controller.setColumnLayout",
+        "type.AMBGridGetColumnLayout",
+        "type.AMBGridSetColumnLayout"
+      ],
+      "references": [
+        "AMBColumnLayoutItem"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.AMBColumnOptions",
       "name": "AMBColumnOptions",
       "family": "Public Types",
@@ -3117,6 +3460,9 @@
         "column.topCalc",
         "column.topCalcParams",
         "column.validation",
+        "controller.addColumn",
+        "controller.setColumns",
+        "controller.updateColumnDefinition",
         "table.cellEditing",
         "table.columns",
         "table.data",
@@ -3139,6 +3485,9 @@
         "table.selectionColumn",
         "table.selector",
         "table.toolbar",
+        "type.AMBGridAddColumn",
+        "type.AMBGridSetColumns",
+        "type.AMBGridUpdateColumnDefinition",
         "type.AMBTableOptions"
       ],
       "references": [
@@ -3149,7 +3498,24 @@
         "AMBColumnValidationOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBColumnRuntimeDefinition",
+      "name": "AMBColumnRuntimeDefinition",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBColumnRuntimeDefinition",
+      "uses": [
+        "controller.getColumnDefinition",
+        "controller.getColumnDefinitions",
+        "type.AMBGridGetColumnDefinition",
+        "type.AMBGridGetColumnDefinitions"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "type.AMBColumnValidationOptions",
@@ -4416,33 +4782,45 @@
       ],
       "references": [
         "AMBGridAddCellValidator",
+        "AMBGridAddColumn",
         "AMBGridAddData",
         "AMBGridAddTreeChild",
         "AMBGridChangePage",
         "AMBGridCheckCellHeight",
         "AMBGridClearData",
         "AMBGridClearFilter",
+        "AMBGridColumnVisibilityOperation",
+        "AMBGridColumnVisible",
         "AMBGridDataCountGetter",
         "AMBGridDataGetter",
         "AMBGridDataRebase",
+        "AMBGridDeleteColumn",
         "AMBGridDestroy",
         "AMBGridEventCallback",
         "AMBGridFilterMutator",
         "AMBGridGetAjaxUrl",
+        "AMBGridGetColumnDefinition",
+        "AMBGridGetColumnDefinitions",
+        "AMBGridGetColumnLayout",
+        "AMBGridGetColumnWidth",
         "AMBGridGetFilters",
         "AMBGridGetPage",
         "AMBGridGetPageSize",
         "AMBGridGetRowPosition",
         "AMBGridImport",
+        "AMBGridMoveColumn",
         "AMBGridMoveRow",
         "AMBGridOff",
         "AMBGridOn",
         "AMBGridOnCrud",
         "AMBGridReadCellData",
         "AMBGridReadCellValue",
+        "AMBGridReadColumnValue",
         "AMBGridReadRowData",
         "AMBGridReadRowIndex",
         "AMBGridRecalc",
+        "AMBGridRedraw",
+        "AMBGridRedrawControl",
         "AMBGridRefreshFilter",
         "AMBGridRestoreCellValue",
         "AMBGridRowBooleanOperation",
@@ -4450,11 +4828,19 @@
         "AMBGridScrollToRow",
         "AMBGridSearchData",
         "AMBGridSetCellValue",
+        "AMBGridSetColumnLayout",
+        "AMBGridSetColumnTitle",
+        "AMBGridSetColumnWidth",
+        "AMBGridSetColumns",
         "AMBGridSetFilter",
+        "AMBGridSetHeight",
+        "AMBGridSetMaxHeight",
         "AMBGridSetMaxPage",
+        "AMBGridSetMinHeight",
         "AMBGridSetPage",
         "AMBGridSetPageSize",
         "AMBGridSetPageToRow",
+        "AMBGridUpdateColumnDefinition",
         "AMBGridUpdateData",
         "AMBGridUpdateOrAddData",
         "AMBGridUpdateOrAddRow",
@@ -4972,14 +5358,18 @@
         "detail.lookup.parameter.load.params",
         "detail.lookup.parameter.refresh.params",
         "export.CrudHelper",
+        "type.AMBGridAddColumn",
         "type.AMBGridAddData",
         "type.AMBGridChangePage",
         "type.AMBGridClearData",
         "type.AMBGridDataRebase",
+        "type.AMBGridDeleteColumn",
         "type.AMBGridImport",
         "type.AMBGridScrollToRow",
+        "type.AMBGridSetColumnTitle",
         "type.AMBGridSetPage",
         "type.AMBGridSetPageToRow",
+        "type.AMBGridUpdateColumnDefinition",
         "type.AMBGridUpdateData",
         "type.AMBGridUpdateOrAddData",
         "type.AMBGridUpdateOrAddRow",
@@ -6412,6 +6802,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.column-methods.js.deleteColumn.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/column-methods.js#deleteColumn",
+      "uses": [
+        "controller.deleteColumn"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumn.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -7404,6 +7807,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridAddColumn.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridAddColumn",
+      "uses": [
+        "type.AMBGridAddColumn"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridAddData.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -7430,6 +7846,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridColumnVisibilityOperation.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridColumnVisibilityOperation",
+      "uses": [
+        "type.AMBGridColumnVisibilityOperation"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridDataRebase.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -7438,6 +7867,45 @@
       "source": "src/lib/table/table-factory.js#AMBGridDataRebase",
       "uses": [
         "type.AMBGridDataRebase"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridDeleteColumn.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridDeleteColumn",
+      "uses": [
+        "type.AMBGridDeleteColumn"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetColumnDefinition.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridGetColumnDefinition",
+      "uses": [
+        "type.AMBGridGetColumnDefinition"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetColumnWidth.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridGetColumnWidth",
+      "uses": [
+        "type.AMBGridGetColumnWidth"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -7490,6 +7958,32 @@
       "source": "src/lib/table/table-factory.js#AMBGridScrollToRow",
       "uses": [
         "type.AMBGridScrollToRow"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetColumnTitle.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetColumnTitle",
+      "uses": [
+        "type.AMBGridSetColumnTitle"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridUpdateColumnDefinition.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridUpdateColumnDefinition",
+      "uses": [
+        "type.AMBGridUpdateColumnDefinition"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

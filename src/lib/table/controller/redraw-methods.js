@@ -14,8 +14,8 @@ export const createRedrawMethods = ({ table }) => ({
      * All arguments are forwarded unchanged and the result is returned
      * directly.
      *
-     * @param {...any} args - Redraw arguments.
-     * @returns {any} Result returned by the grid table.
+     * @param {...unknown[]} args - Redraw arguments.
+     * @returns {unknown} Result returned by the grid table.
      */
     redraw(...args) {
         return table.redraw(...args);
@@ -27,7 +27,7 @@ export const createRedrawMethods = ({ table }) => ({
      * Use this around a short group of consecutive grid operations, then call
      * `restoreRedraw()` to resume redraw behavior.
      *
-     * @returns {any} Result returned by the grid table.
+     * @returns {unknown} Result returned by the grid table.
      */
     blockRedraw() {
         return table.blockRedraw();
@@ -39,7 +39,7 @@ export const createRedrawMethods = ({ table }) => ({
      * Any redraw left pending while redraws were suspended is handled by the
      * grid table.
      *
-     * @returns {any} Result returned by the grid table.
+     * @returns {unknown} Result returned by the grid table.
      */
     restoreRedraw() {
         return table.restoreRedraw();

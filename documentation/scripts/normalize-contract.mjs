@@ -56,15 +56,20 @@ export function annotate(root, doc) {
   const tags = readTags(sourceComment(doc));
   const get = kind => tags.filter(t => kind.includes(t.tag));
   const params = get(['param']), props = get(['property']), returns = get(['return', 'returns']);
+  const typedef = get(['typedef'])[0]?.type;
+  // Inline record typedefs already carry their fields in the original type;
+  // JSDoc may synthesize properties without corresponding @property tags.
+  const inlineRecord = doc.kind === 'typedef' && !props.length && typedef?.startsWith('{');
+  if (inlineRecord && (doc.properties || []).some(property => property.description?.trim())) throw new Error(`Inline properties have separate descriptions: ${doc.name}`);
   if (returns.length !== (doc.returns || []).length || returns.length > 1 || returns.some(tag => !tag.type)) throw new Error(`Ambiguous return annotation for ${doc.name}`);
   const matchedParams = matchTags(doc.params || [], params, ['param'], doc.name);
   assertUniqueParameterPaths(matchedParams, doc.name);
   return {
     name: doc.name, description: doc.description || '', examples: (doc.examples || []).map(example => example.replace(/\r\n?/g, '\n')),
     params: matchedParams,
-    properties: matchTags(doc.properties || [], props, ['property'], doc.name),
+    properties: inlineRecord ? [] : matchTags(doc.properties || [], props, ['property'], doc.name),
     returns: (doc.returns || []).map((p, i) => ({ ...p, originalType: returns[i].type })),
-    type: get(['typedef'])[0]?.type || doc.type?.names?.join(' | ') || '',
+    type: typedef || doc.type?.names?.join(' | ') || '',
     access: doc.access || 'public', source: location(root, doc), line: doc.meta.lineno
   };
 }

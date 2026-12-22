@@ -91,5 +91,113 @@
     "path": "guides/crud-operations",
     "anchor": "update",
     "labels": { "it": "Modifica e stato CRUD", "en": "Updates and CRUD state" }
+  },
+  {
+    "symbol": "controller.getColumnDefinitions",
+    "path": "guides/column-definitions",
+    "anchor": "reading",
+    "labels": { "it": "Definizioni delle colonne", "en": "Column definitions" }
+  },
+  {
+    "symbol": "controller.getColumnDefinition",
+    "path": "guides/column-definitions",
+    "anchor": "reading",
+    "labels": { "it": "Definizioni delle colonne", "en": "Column definitions" }
+  },
+  {
+    "symbol": "controller.updateColumnDefinition",
+    "path": "guides/column-definitions",
+    "anchor": "update-add",
+    "labels": { "it": "Aggiornare e aggiungere colonne", "en": "Updating and adding columns" }
+  },
+  {
+    "symbol": "controller.addColumn",
+    "path": "guides/column-definitions",
+    "anchor": "update-add",
+    "labels": { "it": "Aggiornare e aggiungere colonne", "en": "Updating and adding columns" }
+  },
+  {
+    "symbol": "controller.deleteColumn",
+    "path": "guides/column-definitions",
+    "anchor": "remove-replace",
+    "labels": { "it": "Rimuovere o sostituire le colonne", "en": "Removing or replacing columns" }
+  },
+  {
+    "symbol": "controller.setColumns",
+    "path": "guides/column-definitions",
+    "anchor": "remove-replace",
+    "labels": { "it": "Rimuovere o sostituire le colonne", "en": "Removing or replacing columns" }
+  },
+  {
+    "symbol": "controller.showColumn",
+    "path": "guides/column-layout",
+    "anchor": "visibility",
+    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+  },
+  {
+    "symbol": "controller.hideColumn",
+    "path": "guides/column-layout",
+    "anchor": "visibility",
+    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+  },
+  {
+    "symbol": "controller.toggleColumn",
+    "path": "guides/column-layout",
+    "anchor": "visibility",
+    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+  },
+  {
+    "symbol": "controller.isColumnVisible",
+    "path": "guides/column-layout",
+    "anchor": "visibility",
+    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+  },
+  {
+    "symbol": "controller.moveColumn",
+    "path": "guides/column-layout",
+    "anchor": "presentation",
+    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+  },
+  {
+    "symbol": "controller.setColumnTitle",
+    "path": "guides/column-layout",
+    "anchor": "presentation",
+    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+  },
+  {
+    "symbol": "controller.setColumnWidth",
+    "path": "guides/column-layout",
+    "anchor": "presentation",
+    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+  },
+  {
+    "symbol": "controller.getColumnLayout",
+    "path": "guides/column-layout",
+    "anchor": "persistence",
+    "labels": { "it": "Salvataggio e ripristino del layout", "en": "Saving and restoring layout" }
+  },
+  {
+    "symbol": "controller.setColumnLayout",
+    "path": "guides/column-layout",
+    "anchor": "persistence",
+    "labels": { "it": "Salvataggio e ripristino del layout", "en": "Saving and restoring layout" }
+  },
+  {
+    "symbol": "controller.setHeight",
+    "path": "guides/column-sizing-responsive",
+    "anchor": "sizing",
+    "labels": { "it": "Dimensionamento", "en": "Sizing" }
+  },
+  {
+    "symbol": "controller.setMinHeight",
+    "path": "guides/column-sizing-responsive",
+    "anchor": "sizing",
+    "labels": { "it": "Dimensionamento", "en": "Sizing" }
+  },
+  {
+    "symbol": "controller.setMaxHeight",
+    "path": "guides/column-sizing-responsive",
+    "anchor": "sizing",
+    "labels": { "it": "Dimensionamento", "en": "Sizing" }
   }
 ]
