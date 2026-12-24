@@ -13,6 +13,7 @@ import { indexInventories, loadInventories, root as repositoryRoot } from './inv
 import { createPublication, loadPublicationManifest } from './publication.mjs';
 import { controllerDocumentInputs, createDocumentModel } from './document-model.mjs';
 import { generateOutputs } from './generation.mjs';
+import { createReferenceContext } from './references.mjs';
 import { createEditorialLinks } from './editorial-links.mjs';
 import { planArtifacts, applyArtifactPlan, formatArtifactDrift } from './artifacts.mjs';
 import { createBuildQueue, createDocumentationClassifier, relativeWatchPath } from '../../scripts/documentation-watcher.mjs';
@@ -31,9 +32,10 @@ function translateController(model, catalog, options) {
   return translate(controllerDocument(model), catalog, options);
 }
 function renderController(model, locale) {
-  const page = controllerDocument(model).pages.find(item => item.id === 'grid-controller');
+  const document = controllerDocument(model);
+  const page = document.pages.find(item => item.id === 'grid-controller');
   page.translationPending = model.translationPending;
-  return renderPage(page, locale);
+  return renderPage(page, locale, createReferenceContext(document, locale));
 }
 
 test('classifies documentation events and remembers generated files across removal', () => {
@@ -855,15 +857,18 @@ test('validates all real public inventories using one shared extraction', async 
   }
   for (const locale of ['it', 'en']) {
     const localized = structuredClone(normalized);
-    if (locale === 'it') translateController(localized, loadCatalogs(join(root, 'documentation/translations/it')));
     const inputs = controllerDocumentInputs(localized, index);
-    const localizedPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial, realEditorialLinks(system.publication, index)).pages.find(item => item.id === 'grid-controller');
+    const localizedDocument = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial, realEditorialLinks(system.publication, index));
+    if (locale === 'it') translate(localizedDocument, loadCatalogs(join(root, 'documentation/translations/it')));
+    const localizedPage = localizedDocument.pages.find(item => item.id === 'grid-controller');
     const expected = readFileSync(join(root, `documentation/${locale}/api/grid-controller.md`), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(renderPage(localizedPage, locale), expected);
-    const plainPage = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial).pages.find(item => item.id === 'grid-controller');
+    assert.ok(expected.includes('](controller-validation.md#type-ambvalidationreport)'));
+    assert.equal(renderPage(localizedPage, locale, createReferenceContext(localizedDocument, locale)), expected);
+    const plainDocument = createDocumentModel(system.publication, index, inputs.contracts, inputs.editorial);
+    const plainPage = plainDocument.pages.find(item => item.id === 'grid-controller');
     const extra = locale === 'it' ? '#### Approfondimenti\n\n- [Salvataggio parziale e riconciliazione con il backend](../guides/backend-partial-save.md)\n\n' : '#### Further reading\n\n- [Partial save and backend reconciliation](../guides/backend-partial-save.md)\n\n';
     assert.ok(expected.includes(extra));
-    assert.equal(renderPage(plainPage, locale), expected.replace(extra, ''));
+    assert.equal(renderPage(plainPage, locale, createReferenceContext(plainDocument, locale)), expected.replace(extra, ''));
   }
   for(const name of ['controller','configuration','factory-helpers','events-callbacks-types']) assert.ok(system.summary.inventories[name] > 0);
   assert.equal(system.get('controller.onCrud').publication.published, true);
