@@ -805,7 +805,7 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(columnOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-columns-layout.md`), 'utf8').replace(/\r\n/g, '\n'));
     for (const id of columnMethods) assert.ok(columnOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
     for (const id of columnTypes) assert.ok(columnOutput.content.includes(`{#type-${index.get(id).name.toLowerCase()}}`));
-    assert.ok(!columnOutput.content.includes('{#scrolltocolumn}'));
+    assert.ok(columnOutput.content.includes('../guides/column-layout.md#presentation'));
     assert.ok(columnOutput.content.includes('../guides/column-layout.md#persistence'));
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
