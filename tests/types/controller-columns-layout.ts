@@ -5,7 +5,7 @@ type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B 
 type Expect<T extends true> = T;
 type IsAny<T> = 0 extends (1 & T) ? true : false;
 type IsGenericFunction<T> = Function extends T ? true : false;
-type ColumnMethods = 'getColumnDefinitions' | 'getColumnDefinition' | 'getColumnField' | 'getColumnDownloadTitle' | 'updateColumnDefinition' | 'addColumn' | 'deleteColumn' | 'setColumns' | 'isColumnVisible' | 'showColumn' | 'hideColumn' | 'toggleColumn' | 'getColumnWidth' | 'setColumnWidth' | 'setColumnTitle' | 'setHeight' | 'setMinHeight' | 'setMaxHeight' | 'redraw' | 'blockRedraw' | 'restoreRedraw' | 'moveColumn' | 'getColumnLayout' | 'setColumnLayout';
+type ColumnMethods = 'getColumnDefinitions' | 'getColumnDefinition' | 'getColumnField' | 'getColumnDownloadTitle' | 'updateColumnDefinition' | 'addColumn' | 'deleteColumn' | 'setColumns' | 'isColumnVisible' | 'showColumn' | 'hideColumn' | 'toggleColumn' | 'getColumnWidth' | 'setColumnWidth' | 'setColumnTitle' | 'setHeight' | 'setMinHeight' | 'setMaxHeight' | 'redraw' | 'blockRedraw' | 'restoreRedraw' | 'scrollToColumn' | 'moveColumn' | 'getColumnLayout' | 'setColumnLayout';
 type GenericMethods = { [K in ColumnMethods]: IsAny<(typeof grid)[K]> extends true ? K : IsGenericFunction<(typeof grid)[K]> extends true ? K : never }[ColumnMethods];
 type AllMethodsSpecific = Expect<Equal<GenericMethods, never>>;
 type Visibility = Expect<Equal<ReturnType<typeof grid.isColumnVisible>, boolean>>;
@@ -31,7 +31,14 @@ grid.setHeight('40vh'); grid.setMinHeight(100); grid.setMaxHeight('600px');
 grid.redraw(); grid.blockRedraw(); grid.restoreRedraw();
 grid.moveColumn('name', 'other'); grid.moveColumn('name', 'other', true);
 const layout = grid.getColumnLayout(); grid.setColumnLayout(layout);
-// scrollToColumn remains unpublished because its underlying Promise never settles.
+const scroll: Promise<void> = grid.scrollToColumn('name');
+grid.scrollToColumn(document.createElement('div'), 'middle', false);
+grid.scrollToColumn('name', 'left'); grid.scrollToColumn('name', 'center'); grid.scrollToColumn('name', 'right', true);
+// @ts-expect-error Unsupported scroll position.
+grid.scrollToColumn('name', 'bottom');
+// @ts-expect-error Visibility flag must be boolean.
+grid.scrollToColumn('name', 'left', 'yes');
+void scroll;
 // @ts-expect-error A height must be a number or string.
 grid.setHeight({});
 // @ts-expect-error The move direction is boolean.

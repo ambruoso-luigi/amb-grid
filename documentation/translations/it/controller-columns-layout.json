@@ -345,6 +345,51 @@
     "text": "Risultato restituito dalla tabella."
   },
   {
+    "id": "controller.scrollToColumn.description",
+    "hash": "8445f8b1ae37c8cee0c5120e197e3472b800e597e08a7820c0e3c454a1547d5c",
+    "text": "Scorre orizzontalmente fino a una colonna della griglia.\n\nLa colonna si identifica tramite campo, elemento HTMLElement dell’intestazione o componente colonna. La posizione predefinita è quella configurata (normalmente `left`); `center` e `middle` sono equivalenti. Il valore predefinito del parametro di visibilità è quello configurato (normalmente `true`). Se è false, una colonna interamente visibile resta nella posizione attuale; altrimenti viene applicata la posizione richiesta, quando possibile.\n\nLa Promise si risolve con `undefined` dopo lo scorrimento o quando la colonna visibile viene lasciata in posizione; viene rifiutata se la colonna non esiste o è nascosta. L’operazione modifica solo la vista, non i dati delle righe o lo stato CRUD."
+  },
+  {
+    "id": "controller.scrollToColumn.implementation.params.columnLookup",
+    "hash": "217993d4d5254b2e9214fb722b751fcc56a747f646f0714eecd04f277eb0c24b",
+    "text": "Campo della colonna, elemento di intestazione o componente colonna."
+  },
+  {
+    "id": "controller.scrollToColumn.implementation.params.position",
+    "hash": "6c958f01804c7bdbdc6f84613a08e46f96bc456225cade5f3de7c2345f009af3",
+    "text": "Posizione richiesta; il valore predefinito è quello configurato (normalmente `left`)."
+  },
+  {
+    "id": "controller.scrollToColumn.implementation.params.scrollIfVisible",
+    "hash": "62dc7716b5e06d8bd2c83581db1eb1041de45a0b17471b6a7af62673f5ee7eb8",
+    "text": "Scorre anche se già visibile; il valore predefinito è quello configurato (normalmente `true`)."
+  },
+  {
+    "id": "controller.scrollToColumn.implementation.returns",
+    "hash": "01471db227c0be4348033421719a95aa781f50186b9c24a32b090761da790353",
+    "text": "Si risolve con `undefined` oppure viene rifiutata se la colonna non esiste o è nascosta."
+  },
+  {
+    "id": "controller.scrollToColumn.params.columnLookup",
+    "hash": "217993d4d5254b2e9214fb722b751fcc56a747f646f0714eecd04f277eb0c24b",
+    "text": "Campo della colonna, elemento di intestazione o componente colonna."
+  },
+  {
+    "id": "controller.scrollToColumn.params.position",
+    "hash": "6c958f01804c7bdbdc6f84613a08e46f96bc456225cade5f3de7c2345f009af3",
+    "text": "Posizione richiesta; il valore predefinito è quello configurato (normalmente `left`)."
+  },
+  {
+    "id": "controller.scrollToColumn.params.scrollIfVisible",
+    "hash": "62dc7716b5e06d8bd2c83581db1eb1041de45a0b17471b6a7af62673f5ee7eb8",
+    "text": "Scorre anche se già visibile; il valore predefinito è quello configurato (normalmente `true`)."
+  },
+  {
+    "id": "controller.scrollToColumn.returns",
+    "hash": "01471db227c0be4348033421719a95aa781f50186b9c24a32b090761da790353",
+    "text": "Si risolve con `undefined` oppure viene rifiutata se la colonna non esiste o è nascosta."
+  },
+  {
     "id": "controller.setColumnLayout.description",
     "hash": "820f73a2b873b30998c716569f2b5723c2c5f59b684e3619513acb2364a92a92",
     "text": "Applica un layout persistente delle colonne acquisito in precedenza.\n\nIl layout viene combinato con le definizioni runtime correnti: editor, formatter, validator e comportamento AMB Grid rimangono controllati dalle definizioni esistenti. L’operazione non salva il layout.\n\nL’applicazione può ricostruire i componenti colonna runtime; dopo l’operazione recupera nuovi componenti invece di usare riferimenti precedenti."
@@ -368,6 +413,31 @@
     "id": "controller.setColumnLayout.returns",
     "hash": "a66487bc53b33dcdff204bc8b8a0596145eb2e8760cd2f98ae41ab71f64656ee",
     "text": "Risultato restituito dall’operazione di layout runtime."
+  },
+  {
+    "id": "controller.setColumns.description",
+    "hash": "16787253dcd04afcb5339002f9f78f8713899cd4cf8174d459000100ff3e1a7b",
+    "text": "Sostituisce l’intero albero delle colonne applicative tramite la pipeline AMB Grid. Sono supportati colonne di primo livello, gruppi annidati, colonne di presentazione compatibili senza campo e un albero applicativo vuoto.\n\nLe colonne gestite da AMB vengono ricomposte automaticamente. Validator, errori di campo, metadati lookup e ricerca globale sono sincronizzati senza alterare dati, modifiche o payload CRUD. Rinominare un campo equivale a una rimozione e un’aggiunta: le proprietà delle righe non vengono rinominate né copiate.\n\nOrdine, gruppi e definizioni runtime vengono sostituiti, rendendo obsoleti i precedenti Column Component. Larghezza, visibilità e posizione impostate solo a runtime non vengono conservate, salvo siano presenti nelle nuove definizioni. L’operazione può riallineare le colonne dopo modifiche strutturali dirette tramite `grid.table`; gli errori si propagano senza rollback."
+  },
+  {
+    "id": "controller.setColumns.implementation.params.columnDefinitions",
+    "hash": "4e1a19934941cd25342bb13258c3aeb15c0bf4fed718f33e4d421535d753e46b",
+    "text": "Albero completo delle colonne applicative."
+  },
+  {
+    "id": "controller.setColumns.implementation.returns",
+    "hash": "1ac57e60a778b9acc439501767ad4124679869e54795e43d564279101802f0b6",
+    "text": "Risultato runtime, risultato del thenable risolto oppure `false`."
+  },
+  {
+    "id": "controller.setColumns.params.columnDefinitions",
+    "hash": "4e1a19934941cd25342bb13258c3aeb15c0bf4fed718f33e4d421535d753e46b",
+    "text": "Albero completo delle colonne applicative."
+  },
+  {
+    "id": "controller.setColumns.returns",
+    "hash": "1ac57e60a778b9acc439501767ad4124679869e54795e43d564279101802f0b6",
+    "text": "Risultato runtime, risultato del thenable risolto oppure `false`."
   },
   {
     "id": "controller.setColumnTitle.description",
@@ -438,31 +508,6 @@
     "id": "controller.setColumnWidth.returns",
     "hash": "795b9deaf0b4500e6729f21c0416dc7541d4355d8e94825bd31a4908a6099fff",
     "text": "Risultato del componente colonna gestito oppure `false` se non disponibile."
-  },
-  {
-    "id": "controller.setColumns.description",
-    "hash": "16787253dcd04afcb5339002f9f78f8713899cd4cf8174d459000100ff3e1a7b",
-    "text": "Sostituisce l’intero albero delle colonne applicative tramite la pipeline AMB Grid. Sono supportati colonne di primo livello, gruppi annidati, colonne di presentazione compatibili senza campo e un albero applicativo vuoto.\n\nLe colonne gestite da AMB vengono ricomposte automaticamente. Validator, errori di campo, metadati lookup e ricerca globale sono sincronizzati senza alterare dati, modifiche o payload CRUD. Rinominare un campo equivale a una rimozione e un’aggiunta: le proprietà delle righe non vengono rinominate né copiate.\n\nOrdine, gruppi e definizioni runtime vengono sostituiti, rendendo obsoleti i precedenti Column Component. Larghezza, visibilità e posizione impostate solo a runtime non vengono conservate, salvo siano presenti nelle nuove definizioni. L’operazione può riallineare le colonne dopo modifiche strutturali dirette tramite `grid.table`; gli errori si propagano senza rollback."
-  },
-  {
-    "id": "controller.setColumns.implementation.params.columnDefinitions",
-    "hash": "4e1a19934941cd25342bb13258c3aeb15c0bf4fed718f33e4d421535d753e46b",
-    "text": "Albero completo delle colonne applicative."
-  },
-  {
-    "id": "controller.setColumns.implementation.returns",
-    "hash": "1ac57e60a778b9acc439501767ad4124679869e54795e43d564279101802f0b6",
-    "text": "Risultato runtime, risultato del thenable risolto oppure `false`."
-  },
-  {
-    "id": "controller.setColumns.params.columnDefinitions",
-    "hash": "4e1a19934941cd25342bb13258c3aeb15c0bf4fed718f33e4d421535d753e46b",
-    "text": "Albero completo delle colonne applicative."
-  },
-  {
-    "id": "controller.setColumns.returns",
-    "hash": "1ac57e60a778b9acc439501767ad4124679869e54795e43d564279101802f0b6",
-    "text": "Risultato runtime, risultato del thenable risolto oppure `false`."
   },
   {
     "id": "controller.setHeight.description",

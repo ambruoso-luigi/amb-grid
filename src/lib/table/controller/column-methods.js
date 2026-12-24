@@ -511,17 +511,20 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
     /**
      * Scrolls horizontally to a grid column.
      *
-     * The optional position controls where the column is placed in the visible
-     * area. The optional visibility flag controls whether scrolling also
-     * occurs when the column is already fully visible.
+     * Identify the column by its field, header HTMLElement, or column component.
+     * The position defaults to the configured scroll position (normally `left`);
+     * `center` and `middle` are equivalent. The visibility flag defaults to the
+     * configured value (normally `true`). When false, a fully visible column is
+     * left in place; otherwise the requested position is applied where possible.
      *
-     * AMB-managed columns can be addressed explicitly. The operation changes
-     * only the viewport and does not directly modify row data or CRUD state.
+     * The promise resolves with `undefined` after scrolling or skipping a fully
+     * visible column, and rejects if the column does not exist or is hidden.
+     * The operation changes only the viewport, not row data or CRUD state.
      *
-     * @param {*} columnLookup - Column field or another supported column lookup.
-     * @param {'left'|'center'|'right'} [position] - Requested viewport position.
-     * @param {boolean} [scrollIfVisible] - Scroll even when the column is already visible.
-     * @returns {Promise<void>} Original scrolling promise.
+     * @param {unknown} columnLookup - Column field, header element, or column component.
+     * @param {'left'|'center'|'middle'|'right'} [position] - Requested position; defaults to the configured position (normally `left`).
+     * @param {boolean} [scrollIfVisible] - Scroll when already visible; defaults to the configured setting (normally `true`).
+     * @returns {Promise<void>} Resolves with `undefined`, or rejects if the column is missing or hidden.
      */
     scrollToColumn(...args) {
         return table.scrollToColumn(...args);

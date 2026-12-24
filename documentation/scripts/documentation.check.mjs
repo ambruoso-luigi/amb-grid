@@ -699,11 +699,11 @@ test('validates all real public inventories using one shared extraction', async 
   const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
   const dataMethods = ['getAjaxUrl', 'getData', 'getDataCount', 'searchData', 'setData', 'replaceData', 'clearData', 'addData', 'updateData', 'updateOrAddData', 'import'].map(name => `controller.${name}`).sort();
   const rowMethods = ['getRowData', 'getRowIndex', 'getCellValue', 'setCellValue', 'getCellOldValue', 'restoreCellOldValue', 'getCellInitialValue', 'restoreCellInitialValue', 'getCellField', 'getCellData', 'getCellType', 'checkCellHeight', 'normalizeRowHeight', 'reformatRow', 'freezeRow', 'unfreezeRow', 'isRowFrozen', 'expandTreeRow', 'collapseTreeRow', 'toggleTreeRow', 'addTreeChild', 'isTreeExpanded', 'watchRowPosition', 'getRowPosition', 'moveRow', 'scrollToRow'].map(name => `controller.${name}`).sort();
-  const columnMethods = ['getColumnDefinitions', 'getColumnDefinition', 'getColumnField', 'getColumnDownloadTitle', 'updateColumnDefinition', 'addColumn', 'deleteColumn', 'setColumns', 'isColumnVisible', 'showColumn', 'hideColumn', 'toggleColumn', 'getColumnWidth', 'setColumnWidth', 'setColumnTitle', 'setHeight', 'setMinHeight', 'setMaxHeight', 'redraw', 'blockRedraw', 'restoreRedraw', 'moveColumn', 'getColumnLayout', 'setColumnLayout'].map(name => `controller.${name}`).sort();
+  const columnMethods = ['getColumnDefinitions', 'getColumnDefinition', 'getColumnField', 'getColumnDownloadTitle', 'updateColumnDefinition', 'addColumn', 'deleteColumn', 'setColumns', 'isColumnVisible', 'showColumn', 'hideColumn', 'toggleColumn', 'getColumnWidth', 'setColumnWidth', 'setColumnTitle', 'setHeight', 'setMinHeight', 'setMaxHeight', 'redraw', 'blockRedraw', 'restoreRedraw', 'scrollToColumn', 'moveColumn', 'getColumnLayout', 'setColumnLayout'].map(name => `controller.${name}`).sort();
   const columnTypes = ['type.AMBColumnOptions', 'type.AMBColumnRuntimeDefinition', 'type.AMBColumnLayoutItem'];
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 77);
-  assert.equal(selectedController.length - publishedController.length, 107);
+  assert.equal(publishedController.length, 78);
+  assert.equal(selectedController.length - publishedController.length, 106);
   assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
@@ -734,8 +734,6 @@ test('validates all real public inventories using one shared extraction', async 
     const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
     assert.equal(method.publicContract.status, 'resolved', id);
   }
-  assert.ok(system.publication.selectedIds.has('controller.scrollToColumn'));
-  assert.equal(system.publication.resolve('controller.scrollToColumn'), undefined);
   assert.deepEqual(system.publication.resolve('callback.AMBGridRowPositionCallback'), { pageId: 'controller-rows-cells', path: 'api/controller-rows-cells', anchor: 'type-ambgridrowpositioncallback' });
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());

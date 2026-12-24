@@ -339,7 +339,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#scrollToColumn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.moveColumn",

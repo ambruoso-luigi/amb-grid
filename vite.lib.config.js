@@ -18,7 +18,6 @@ export default defineConfig({
         },
         rollupOptions: {
             external: [
-                'tabulator-tables',
                 'awesomplete',
                 'vanillajs-datepicker/Datepicker'
             ]

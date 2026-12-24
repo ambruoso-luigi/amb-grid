@@ -877,6 +877,7 @@ void PeopleGridComponent;
             'dist-lib/amb-grid.css',
             'dist-lib/index.d.ts',
             'README.md',
+            'TABULATOR-LICENSE.txt',
             'LICENSE'
         ].forEach(path => {
             const installedPath = resolve(installedRoot, path);

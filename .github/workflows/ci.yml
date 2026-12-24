@@ -155,5 +155,15 @@ jobs:
             sleep 5
           done
 
+      - name: Verify installed package scrolling
+        run: npm run scroll:package:check
+
+      - name: Verify ESM and UMD column scrolling
+        shell: bash
+        run: |
+          for distribution in esm umd; do
+            AMB_SCROLL_DISTRIBUTION="$distribution" npx playwright test tests/e2e/scroll-to-column-regression.e2e.js --project=chrome --grep "outer promise propagation|inner promise when scrolling is skipped|position right"
+          done
+
       - name: Run Playwright E2E tests
         run: npm run test:e2e -- --workers=1

@@ -63,11 +63,12 @@ expectEqual(
 
 if (
     !Array.isArray(packageJson.files)
-    || packageJson.files.length !== 2
+    || packageJson.files.length !== 3
     || packageJson.files[0] !== 'dist-lib'
     || packageJson.files[1] !== 'VIEWERJS-LICENSE.txt'
+    || packageJson.files[2] !== 'TABULATOR-LICENSE.txt'
 ) {
-    addError('Invalid files allowlist', 'expected exactly ["dist-lib", "VIEWERJS-LICENSE.txt"]');
+    addError('Invalid files allowlist', 'expected exactly ["dist-lib", "VIEWERJS-LICENSE.txt", "TABULATOR-LICENSE.txt"]');
 }
 
 if (
@@ -232,6 +233,7 @@ const requiredFiles = [
     'README.md',
     'LICENSE',
     'VIEWERJS-LICENSE.txt',
+    'TABULATOR-LICENSE.txt',
     'dist-lib/amb-grid.js',
     'dist-lib/amb-grid.umd.js',
     'dist-lib/amb-grid.css',
@@ -311,8 +313,10 @@ if (existsSync(javascriptAbsolutePath)) {
         }
     });
 
+    if (/\b(?:from|import)\s*["']tabulator-tables["']/.test(javascript)) {
+        addError('Unexpected external Tabulator reference', javascriptPath);
+    }
     [
-        'tabulator-tables',
         'awesomplete',
         'vanillajs-datepicker/Datepicker'
     ].forEach(dependency => {

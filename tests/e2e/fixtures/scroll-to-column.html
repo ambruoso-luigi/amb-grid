@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Column scrolling regression</title>
+  <link rel="stylesheet" href="/node_modules/tabulator-tables/dist/css/tabulator.min.css">
+  <link rel="stylesheet" href="/src/amb-grid.css">
+  <style>#grid { width: 420px; height: 210px; }</style>
+</head>
+<body>
+  <div id="grid"></div>
+  <script type="module">
+    const mode = new URLSearchParams(location.search).get('distribution') || 'source';
+    let AMB;
+    if (mode === 'umd') {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/dist-lib/amb-grid.umd.js';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+      AMB = window.AMB;
+    } else {
+      const module = mode === 'esm'
+        ? await import('/dist-lib/amb-grid.js')
+        : await import('/src/index.js');
+      AMB = module.AMB;
+    }
+    const params = new URLSearchParams(location.search);
+    const options = {
+      selector: '#grid', toolbar: false, height: 210, layout: 'fitData',
+      renderHorizontal: params.get('virtual') === 'true' ? 'virtual' : 'basic',
+      data: Array.from({ length: 30 }, (_, i) => ({ id: i + 1, ...Object.fromEntries(Array.from({ length: 10 }, (_, n) => [`c${n}`, `row${i + 1}-${n}`])) })),
+      columns: [
+        { title: 'Frozen', field: 'c0', width: 100, frozen: params.get('frozen') === 'true' },
+        { title: 'One', field: 'c1', width: 120, editor: 'input' },
+        { title: 'Two', field: 'c2', width: 120 },
+        { title: 'Three', field: 'c3', width: 120 },
+        { title: 'Group', columns: [{ title: 'Four', field: 'c4', width: 120 }, { title: 'Five', field: 'c5', width: 120 }] },
+        ...Array.from({ length: 4 }, (_, n) => ({ title: `Column ${n + 6}`, field: `c${n + 6}`, width: 120 })),
+        { title: 'Hidden', field: 'hidden', width: 120, visible: false }
+      ]
+    };
+    window.fixtureReady = new Promise((resolve, reject) => {
+      try {
+        const grid = AMB.table(options);
+        window.grid = grid;
+        window.table = grid.table;
+        table.on('tableBuilt', () => resolve(true));
+      } catch (error) { reject(error); }
+    });
+    window.unhandledScrollErrors = [];
+    window.addEventListener('unhandledrejection', event => {
+      window.unhandledScrollErrors.push(String(event.reason));
+      event.preventDefault();
+    });
+  </script>
+</body>
+</html>

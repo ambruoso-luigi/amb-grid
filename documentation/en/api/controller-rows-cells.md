@@ -445,7 +445,7 @@ when the row or operation is not available.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L680) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L347)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L689) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L347)
 
 </div>
 
@@ -487,7 +487,7 @@ available.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L680) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L374)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L689) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L374)
 
 </div>
 
@@ -955,7 +955,7 @@ such as when it is excluded by filtering or the current page.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L686) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L837)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L695) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/row-methods.js#L837)
 
 </div>
 

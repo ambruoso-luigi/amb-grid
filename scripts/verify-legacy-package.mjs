@@ -23,7 +23,9 @@ const requiredFiles = {
     'amb-grid/amb-grid.umd.js': resolve(projectRoot, 'dist-lib/amb-grid.umd.js'),
     'amb-grid/amb-grid.css': resolve(projectRoot, 'dist-lib/amb-grid.css'),
     'amb-grid/README.md': resolve(projectRoot, 'README.md'),
-    'amb-grid/LICENSE': resolve(projectRoot, 'LICENSE')
+    'amb-grid/LICENSE': resolve(projectRoot, 'LICENSE'),
+    'amb-grid/TABULATOR-LICENSE.txt': resolve(projectRoot, 'TABULATOR-LICENSE.txt'),
+    'amb-grid/VIEWERJS-LICENSE.txt': resolve(projectRoot, 'VIEWERJS-LICENSE.txt')
 };
 const allowedPaths = new Set([
     ...Object.keys(requiredFiles),

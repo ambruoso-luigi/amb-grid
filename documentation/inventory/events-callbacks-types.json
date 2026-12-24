@@ -826,6 +826,23 @@
       "documentation": "published"
     },
     {
+      "id": "callback.AMBGridScrollToColumn",
+      "name": "AMBGridScrollToColumn",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridScrollToColumn",
+      "uses": [
+        "controller.scrollToColumn",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "Promise"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridScrollToRow",
       "name": "AMBGridScrollToRow",
       "family": "Callbacks",
@@ -4825,6 +4842,7 @@
         "AMBGridRestoreCellValue",
         "AMBGridRowBooleanOperation",
         "AMBGridRowHeightOperation",
+        "AMBGridScrollToColumn",
         "AMBGridScrollToRow",
         "AMBGridSearchData",
         "AMBGridSetCellValue",
@@ -5365,6 +5383,7 @@
         "type.AMBGridDataRebase",
         "type.AMBGridDeleteColumn",
         "type.AMBGridImport",
+        "type.AMBGridScrollToColumn",
         "type.AMBGridScrollToRow",
         "type.AMBGridSetColumnTitle",
         "type.AMBGridSetPage",
@@ -7945,6 +7964,19 @@
       "source": "src/lib/table/table-factory.js#AMBGridImport",
       "uses": [
         "type.AMBGridImport"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridScrollToColumn.param.position",
+      "name": "param.position",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridScrollToColumn",
+      "uses": [
+        "type.AMBGridScrollToColumn"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

@@ -635,6 +635,15 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Scroll horizontally to a column.
+ * @callback AMBGridScrollToColumn
+ * @param {unknown} columnLookup - Column field, header element, or column component.
+ * @param {'left'|'center'|'middle'|'right'} [position] - Requested position; defaults to the configured position (normally `left`).
+ * @param {boolean} [scrollIfVisible] - Scroll when already visible; defaults to the configured setting (normally `true`).
+ * @returns {Promise<void>} Resolves with `undefined`, or rejects if the column is missing or hidden.
+ */
+
+/**
  * Move a runtime column relative to another.
  * @callback AMBGridMoveColumn
  * @param {unknown} columnLookup - Runtime argument.
@@ -783,7 +792,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridColumnVisibilityOperation} showColumn - Show a hidden grid column.
  * @property {AMBGridColumnVisibilityOperation} hideColumn - Hide a visible grid column.
  * @property {AMBGridColumnVisibilityOperation} toggleColumn - Toggle a grid column's visibility.
- * @property {Function} scrollToColumn - Scroll horizontally to a grid column.
+ * @property {AMBGridScrollToColumn} scrollToColumn - Scroll horizontally to a grid column.
  * @property {AMBGridMoveColumn} moveColumn - Move a grid column relative to another column.
  * @property {Function} getSelectedRows - Return selected row data using the existing AMB Grid compatibility behavior.
  * @property {Function} getSelectedData - Return the data objects for the selected rows.

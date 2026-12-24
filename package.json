@@ -27,7 +27,8 @@
   },
   "files": [
     "dist-lib",
-    "VIEWERJS-LICENSE.txt"
+    "VIEWERJS-LICENSE.txt",
+    "TABULATOR-LICENSE.txt"
   ],
   "sideEffects": [
     "**/*.css",
@@ -46,6 +47,7 @@
     "lookup"
   ],
   "scripts": {
+    "postinstall": "node -e \"if(require('fs').existsSync('scripts/apply-tabulator-scroll-backport.mjs')) import('./scripts/apply-tabulator-scroll-backport.mjs')\"",
     "dev": "vite",
     "dev:site": "npm run build:dist && npm run site:angular && npm run site:vue && npm run docs:build && vite",
     "build": "vite build",
@@ -73,7 +75,8 @@
     "docs:api:generate": "node documentation/scripts/generate.mjs",
     "docs:check": "node documentation/scripts/generate.mjs --check",
     "docs:test": "node --test documentation/scripts/documentation.check.mjs",
-    "docs:build": "npm run docs:api:generate && npm --prefix documentation run build && node scripts/sync-documentation.mjs"
+    "docs:build": "npm run docs:api:generate && npm --prefix documentation run build && node scripts/sync-documentation.mjs",
+    "scroll:package:check": "node scripts/verify-installed-scroll.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
@@ -90,7 +93,7 @@
   },
   "dependencies": {
     "awesomplete": "^1.1.7",
-    "tabulator-tables": "^6.4.0",
+    "tabulator-tables": "6.4.0",
     "vanillajs-datepicker": "^1.3.4",
     "viewerjs": "1.15.2"
   }

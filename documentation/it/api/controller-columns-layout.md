@@ -518,7 +518,7 @@ L’operazione modifica soltanto il layout della tabella, senza alterare diretta
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L646) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L655) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
 
 </div>
 
@@ -550,7 +550,7 @@ Il numero o la dimensione CSS viene inoltrato senza modifiche. L’operazione ri
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L653) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L662) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
 
 </div>
 
@@ -582,7 +582,7 @@ Il numero o la dimensione CSS viene inoltrato senza modifiche. La griglia gestis
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L660) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L669) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
 
 </div>
 
@@ -610,7 +610,7 @@ Tutti gli argomenti sono inoltrati senza modifiche e il risultato è restituito 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L667) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L676) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
 
 </div>
 
@@ -632,7 +632,7 @@ Usalo per un breve gruppo di operazioni consecutive, quindi chiama <code>restore
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L674) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L683) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
 
 </div>
 
@@ -654,11 +654,51 @@ La tabella gestisce gli eventuali ridisegni rimasti pendenti durante la sospensi
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L674) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L683) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
 
 </div>
 
 ## Posizione e ordinamento {#position}
+
+### scrollToColumn {#scrolltocolumn}
+
+Firma documentale (non eseguibile):
+
+```text
+grid.scrollToColumn(
+  columnLookup: unknown,
+  position?: 'left'|'center'|'middle'|'right',
+  scrollIfVisible?: boolean
+): Promise<void>
+```
+
+Scorre orizzontalmente fino a una colonna della griglia.
+
+La colonna si identifica tramite campo, elemento HTMLElement dell’intestazione o componente colonna. La posizione predefinita è quella configurata (normalmente <code>left</code>); <code>center</code> e <code>middle</code> sono equivalenti. Il valore predefinito del parametro di visibilità è quello configurato (normalmente <code>true</code>). Se è false, una colonna interamente visibile resta nella posizione attuale; altrimenti viene applicata la posizione richiesta, quando possibile.
+
+La Promise si risolve con <code>undefined</code> dopo lo scorrimento o quando la colonna visibile viene lasciata in posizione; viene rifiutata se la colonna non esiste o è nascosta. L’operazione modifica solo la vista, non i dati delle righe o lo stato CRUD.
+
+#### Parametri
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>columnLookup</code> | <code>unknown</code> | Sì | Campo della colonna, elemento di intestazione o componente colonna. |
+| <code>position</code> | <code>'left'&#124;'center'&#124;'middle'&#124;'right'</code> | No | Posizione richiesta; il valore predefinito è quello configurato (normalmente <code>left</code>). |
+| <code>scrollIfVisible</code> | <code>boolean</code> | No | Scorre anche se già visibile; il valore predefinito è quello configurato (normalmente <code>true</code>). |
+
+#### Valore restituito
+
+<code>Promise&lt;void&gt;</code> — Si risolve con <code>undefined</code> oppure viene rifiutata se la colonna non esiste o è nascosta.
+
+#### Approfondimenti
+
+- [Presentazione e ordine delle colonne](../guides/column-layout.md#presentation)
+
+<div class="amb-api-sources">
+
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L637) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L529)
+
+</div>
 
 ### moveColumn {#movecolumn}
 
@@ -692,7 +732,7 @@ Il riordino modifica il layout runtime senza modificare direttamente dati o stat
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L637) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L545)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L646) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L548)
 
 </div>
 
@@ -774,7 +814,7 @@ type AMBColumnOptions = {[key: string]: unknown, field?: string, validation?: AM
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1234)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1243)
 
 </div>
 

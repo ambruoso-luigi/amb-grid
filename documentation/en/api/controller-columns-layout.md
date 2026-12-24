@@ -591,7 +591,7 @@ modify row data or AMB Grid CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L646) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L655) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
 
 </div>
 
@@ -625,7 +625,7 @@ CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L653) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L662) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
 
 </div>
 
@@ -658,7 +658,7 @@ manages any resulting scrolling and layout updates.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L660) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L669) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
 
 </div>
 
@@ -687,7 +687,7 @@ directly.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L667) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L676) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
 
 </div>
 
@@ -710,7 +710,7 @@ Use this around a short group of consecutive grid operations, then call
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L674) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L683) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
 
 </div>
 
@@ -733,11 +733,57 @@ grid table.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L674) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L683) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
 
 </div>
 
 ## Position and Ordering {#position}
+
+### scrollToColumn {#scrolltocolumn}
+
+Documentation signature (not executable):
+
+```text
+grid.scrollToColumn(
+  columnLookup: unknown,
+  position?: 'left'|'center'|'middle'|'right',
+  scrollIfVisible?: boolean
+): Promise<void>
+```
+
+Scrolls horizontally to a grid column.
+
+Identify the column by its field, header HTMLElement, or column component.
+The position defaults to the configured scroll position (normally <code>left</code>);
+<code>center</code> and <code>middle</code> are equivalent. The visibility flag defaults to the
+configured value (normally <code>true</code>). When false, a fully visible column is
+left in place; otherwise the requested position is applied where possible.
+
+The promise resolves with <code>undefined</code> after scrolling or skipping a fully
+visible column, and rejects if the column does not exist or is hidden.
+The operation changes only the viewport, not row data or CRUD state.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>columnLookup</code> | <code>unknown</code> | Yes | Column field, header element, or column component. |
+| <code>position</code> | <code>'left'&#124;'center'&#124;'middle'&#124;'right'</code> | No | Requested position; defaults to the configured position (normally <code>left</code>). |
+| <code>scrollIfVisible</code> | <code>boolean</code> | No | Scroll when already visible; defaults to the configured setting (normally <code>true</code>). |
+
+#### Returns
+
+<code>Promise&lt;void&gt;</code> — Resolves with <code>undefined</code>, or rejects if the column is missing or hidden.
+
+#### Further reading
+
+- [Column presentation and order](../guides/column-layout.md#presentation)
+
+<div class="amb-api-sources">
+
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L637) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L529)
+
+</div>
 
 ### moveColumn {#movecolumn}
 
@@ -774,7 +820,7 @@ modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L637) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L545)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L646) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L548)
 
 </div>
 
@@ -864,7 +910,7 @@ type AMBColumnOptions = {[key: string]: unknown, field?: string, validation?: AM
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1234)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1243)
 
 </div>
 

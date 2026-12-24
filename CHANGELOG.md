@@ -4,6 +4,8 @@ All notable changes to AMB Grid are documented in this file.
 
 ## [Unreleased]
 
+- Corrected column scrolling promises and right alignment; documented and typed `scrollToColumn`.
+
 - Changed checkbox mouse activation to the marked symbol by default. Set
   `mouseToggleTarget: 'cell'` to retain whole-cell activation; custom
   formatters can mark their toggle with `data-amb-checkbox-toggle`.

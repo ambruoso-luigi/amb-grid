@@ -615,7 +615,7 @@
             {
               "id": "controller.scrollToColumn",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.moveColumn",

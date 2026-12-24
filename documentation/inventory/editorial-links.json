@@ -153,6 +153,12 @@
     "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
   },
   {
+    "symbol": "controller.scrollToColumn",
+    "path": "guides/column-layout",
+    "anchor": "presentation",
+    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+  },
+  {
     "symbol": "controller.moveColumn",
     "path": "guides/column-layout",
     "anchor": "presentation",
