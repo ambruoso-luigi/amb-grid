@@ -47,7 +47,7 @@ bypass the AMB CRUD lifecycle.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L402) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L111)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L402) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L112)
 
 </div>
 
@@ -82,7 +82,7 @@ when a later row fails. This method sends no backend request.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3529) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L267)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3598) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L268)
 
 </div>
 
@@ -116,7 +116,7 @@ saved and skipped rows. This method sends no backend request.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3549) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L284)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L3618) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L285)
 
 </div>
 

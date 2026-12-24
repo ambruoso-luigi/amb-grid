@@ -81,6 +81,74 @@ const normalizeCellValidatorDescriptor = validator => {
  */
 
 /**
+ * A tracked general error for a managed row.
+ * @typedef {object} AMBRowError
+ * @property {unknown} key - AMB row key.
+ * @property {unknown} id - Backend identifier, when available.
+ * @property {unknown} tempId - Temporary identifier, when available.
+ * @property {unknown} rowNumber - Row number, when available.
+ * @property {string} message - Error message.
+ */
+
+/**
+ * A tracked application error for one row field.
+ * @typedef {object} AMBCellError
+ * @property {unknown} key - AMB row key.
+ * @property {unknown} id - Backend identifier, when available.
+ * @property {unknown} tempId - Temporary identifier, when available.
+ * @property {unknown} rowNumber - Row number, when available.
+ * @property {string} field - Application field.
+ * @property {string} message - Error message.
+ */
+
+/**
+ * Current tracked application errors grouped by level.
+ * @typedef {object} AMBErrorSummary
+ * @property {boolean} hasErrors - Whether any error is tracked.
+ * @property {AMBRowError[]} rows - General row errors.
+ * @property {AMBCellError[]} cells - Field-level errors.
+ */
+
+/**
+ * A failed field rule in a validation report.
+ * @typedef {object} AMBValidationFieldError
+ * @property {string} field - Validated application field.
+ * @property {string} message - Validation message.
+ * @property {unknown} value - Value that was validated.
+ * @property {string} [code] - Optional validator-provided code.
+ */
+
+/**
+ * Validation result for one managed row.
+ * @typedef {object} AMBRowValidationReport
+ * @property {unknown} id - Backend identifier, when available.
+ * @property {unknown} tempId - Temporary identifier, when available.
+ * @property {unknown} rowNumber - Row number, when available.
+ * @property {boolean} isValid - Whether the row has no failed field rules.
+ * @property {AMBValidationFieldError[]} errors - Failed field rules for the row.
+ */
+
+/**
+ * A failed field rule with its row identifiers.
+ * @typedef {object} AMBValidationError
+ * @property {unknown} id - Backend identifier, when available.
+ * @property {unknown} tempId - Temporary identifier, when available.
+ * @property {unknown} rowNumber - Row number, when available.
+ * @property {string} field - Validated application field.
+ * @property {string} message - Validation message.
+ * @property {unknown} value - Value that was validated.
+ * @property {string} [code] - Optional validator-provided code.
+ */
+
+/**
+ * Validation result for a collection of managed rows.
+ * @typedef {object} AMBValidationReport
+ * @property {boolean} isValid - Whether no field rules failed.
+ * @property {AMBRowValidationReport[]} rows - Per-row validation results.
+ * @property {AMBValidationError[]} errors - Failed field rules with row identifiers.
+ */
+
+/**
  * One cell-level validation error included in a state report row.
  *
  * @typedef {object} StateReportCellError
@@ -1927,6 +1995,7 @@ export class CrudHelper {
      * Remove the automatic validator registered for a field.
      *
      * @param {string} field - Cell field name.
+     * @returns {void} No return value.
      */
     removeCellValidator(field) {
         this.cellValidators.delete(field);
@@ -1963,10 +2032,10 @@ export class CrudHelper {
     /**
      * Validate every registered cell validator for one row without changing row state.
      *
-     * @param {*} id - Row identifier.
+     * @param {unknown} identifier - Backend or AMB temporary row identifier.
      * @param {object} [options] - Validation options.
-     * @param {boolean} [options.markDeletedErrors=true] - Whether deleted rows should receive visual error markers.
-     * @returns {object|null} Row validation result, or null when the row is not found.
+     * @param {boolean} [options.markDeletedErrors=true] - Whether to attempt to mark failed rules on deleted rows; new deleted-row errors remain disallowed.
+     * @returns {AMBRowValidationReport|null} Row validation result, or null when the row is not found.
      */
     validateRow(identifier, options = {}) {
         const row = this.findRowByKey(identifier);
@@ -2027,7 +2096,7 @@ export class CrudHelper {
      *
      * @param {object} [options] - Validation options.
      * @param {boolean} [options.includeDeleted=false] - Include rows marked as deleted in the technical audit result.
-     * @returns {{isValid: boolean, rows: object[], errors: object[]}}
+     * @returns {AMBValidationReport}
      */
     validateAll(options = {}) {
         const normalizedOptions = {
@@ -2053,7 +2122,7 @@ export class CrudHelper {
      * Clean, saved, and deleted rows can still be used by cross-row validators
      * such as `unique`, but they are not validated or marked by this method.
      *
-     * @returns {{isValid: boolean, rows: object[], errors: object[]}}
+     * @returns {AMBValidationReport}
      */
     validateChanges() {
         const rows = this._getManagedRows()
@@ -2237,7 +2306,7 @@ export class CrudHelper {
     /**
      * Return all currently tracked row-level and cell-level errors.
      *
-     * @returns {{hasErrors: boolean, rows: object[], cells: object[]}} Grouped error summary.
+     * @returns {AMBErrorSummary} Grouped error summary.
      */
     getErrors() {
         const rows = this.getRowErrors();
@@ -2253,7 +2322,7 @@ export class CrudHelper {
     /**
      * Return all currently tracked row-level errors.
      *
-     * @returns {object[]} Row-level errors.
+     * @returns {AMBRowError[]} Row-level errors.
      */
     getRowErrors() {
         return Array.from(this.rowErrors, ([key, message]) => {
@@ -2273,7 +2342,7 @@ export class CrudHelper {
     /**
      * Return all currently tracked cell-level errors.
      *
-     * @returns {object[]} Cell-level errors.
+     * @returns {AMBCellError[]} Cell-level errors.
      */
     getCellErrors() {
         const errors = [];
@@ -2300,7 +2369,7 @@ export class CrudHelper {
     /**
      * Mark a cell as invalid without changing the row state.
      *
-     * @param {*} id - Row identifier.
+     * @param {unknown} identifier - Backend or AMB temporary row identifier.
      * @param {string} field - Cell field name.
      * @param {string} message - Error message shown as the cell title.
      * @returns {boolean} True when the cell error was applied.
@@ -2352,7 +2421,7 @@ export class CrudHelper {
     /**
      * Clear the error marker from a single cell without changing the row state.
      *
-     * @param {*} id - Row identifier.
+     * @param {unknown} identifier - Backend or AMB temporary row identifier.
      * @param {string} field - Cell field name.
      * @returns {boolean} True when the row was found and the marker was cleared.
      */
@@ -2405,7 +2474,7 @@ export class CrudHelper {
     /**
      * Clear all cell-level errors from a row without changing the row state.
      *
-     * @param {*} id - Row identifier.
+     * @param {unknown} identifier - Backend or AMB temporary row identifier.
      * @returns {boolean} True when the row was found and its cell errors were cleared.
      */
     clearRowErrors(identifier) {
@@ -2450,7 +2519,7 @@ export class CrudHelper {
     /**
      * Mark a row as invalid without changing its row state.
      *
-     * @param {*} id - Row identifier.
+     * @param {unknown} identifier - Backend or AMB temporary row identifier.
      * @param {string} message - Error message shown as the row title.
      * @returns {boolean} True when the row error was applied.
      */
@@ -2493,7 +2562,7 @@ export class CrudHelper {
     /**
      * Clear the row-level error marker without changing the row state.
      *
-     * @param {*} id - Row identifier.
+     * @param {unknown} identifier - Backend or AMB temporary row identifier.
      * @returns {boolean} True when the row was found and the marker was cleared.
      */
     clearRowError(identifier) {
@@ -2533,7 +2602,7 @@ export class CrudHelper {
     /**
      * Clear row-level and cell-level error markers from a row.
      *
-     * @param {*} id - Row identifier.
+     * @param {unknown} identifier - Backend or AMB temporary row identifier.
      * @returns {boolean} True when the row was found and all error markers were cleared.
      */
     clearAllErrors(identifier) {

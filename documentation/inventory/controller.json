@@ -1604,7 +1604,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#hasErrors",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getErrors",
@@ -1615,7 +1615,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#getErrors",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getRowErrors",
@@ -1626,7 +1626,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#getRowErrors",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCellErrors",
@@ -1637,7 +1637,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#getCellErrors",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.markCellError",
@@ -1648,7 +1648,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#markCellError",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearCellError",
@@ -1659,7 +1659,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#clearCellError",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.markRowError",
@@ -1670,7 +1670,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#markRowError",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearRowError",
@@ -1681,7 +1681,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#clearRowError",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearCellErrorsForRow",
@@ -1692,7 +1692,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#clearCellErrorsForRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearErrorsForRow",
@@ -1703,7 +1703,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#clearErrorsForRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.onCrud",
@@ -1747,7 +1747,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/validation-methods.js#removeCellValidators",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.validate",
@@ -1758,7 +1758,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/validation-methods.js#validate",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.validateChanges",
@@ -1780,7 +1780,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/validation-methods.js#validateRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getRows",

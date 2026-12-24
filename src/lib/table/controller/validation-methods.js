@@ -1,3 +1,4 @@
+/** @import { AMBValidationReport, AMBRowValidationReport } from '../../crud-helper.js' */
 /** @import { AMBGridCellValidator } from '../table-factory.js' */
 
 /**
@@ -69,7 +70,7 @@ export const createValidationMethods = ({ crud }) => ({
      * validator definition of a constructed engine column.
      *
      * @param {string} field - Field whose complete AMB validator collection is removed.
-     * @returns {undefined} Result returned directly by `CrudHelper`.
+     * @returns {void} Result returned directly by `CrudHelper`.
      */
     removeCellValidators(field) {
         return crud.removeCellValidator(field);
@@ -79,9 +80,12 @@ export const createValidationMethods = ({ crud }) => ({
      * Validates the AMB-managed rows.
      *
      * The supplied options are forwarded unchanged to the CRUD validation
-     * layer. Validation can update AMB Grid error tracking and visual error
-     * markers, but it does not change row lifecycle state, original snapshots
-     * or save-payload classification.
+     * layer. By default deleted rows are excluded; `includeDeleted: true`
+     * includes them for audit without attempting to mark their failed rules.
+     * Passing rules can clear existing field errors. Validation can update AMB
+     * Grid error tracking and visual error
+     * markers, but it does not change row lifecycle state or original snapshots.
+     * Updated errors can affect subsequent save-payload classification.
      *
      * This public controller method intentionally overrides the similarly named
      * engine operation so application code receives the AMB Grid validation
@@ -90,7 +94,7 @@ export const createValidationMethods = ({ crud }) => ({
      * @param {object} [options] - AMB Grid validation options.
      * @param {boolean} [options.includeDeleted=false]
      *   Include rows marked for deletion in the technical validation report.
-     * @returns {{isValid: boolean, rows: object[], errors: object[]}}
+     * @returns {AMBValidationReport}
      *   AMB Grid validation report.
      */
     validate(...args) {
@@ -106,10 +110,10 @@ export const createValidationMethods = ({ crud }) => ({
      * validators can still inspect them when required.
      *
      * The operation can update AMB Grid validation errors and visual markers,
-     * but it does not change row lifecycle state, original snapshots or
-     * save-payload classification.
+     * but it does not change row lifecycle state or original snapshots. Updated
+     * errors can affect subsequent save-payload classification.
      *
-     * @returns {{isValid: boolean, rows: object[], errors: object[]}}
+     * @returns {AMBValidationReport}
      *   Validation report for pending insert and update changes.
      */
     validateChanges() {
@@ -121,13 +125,15 @@ export const createValidationMethods = ({ crud }) => ({
      *
      * Backend identifiers and AMB temporary identifiers are resolved by the CRUD
      * layer. The operation can update validation errors for the requested row
-     * but does not change its lifecycle state or original snapshot.
+     * but does not change its lifecycle state or original snapshot. Deleted rows
+     * can be evaluated, but AMB does not register new errors on them. A passed
+     * rule can clear an existing field error.
      *
-     * @param {*} identifier - Backend id or AMB temporary id.
+     * @param {unknown} identifier - Backend id or AMB temporary id.
      * @param {object} [options] - Row validation options.
      * @param {boolean} [options.markDeletedErrors=true]
-     *   Whether a deleted row can receive visual error markers.
-     * @returns {object|null} Row validation result, or `null` when not found.
+     *   Whether to attempt to mark failed rules on deleted rows; AMB still rejects new deleted-row errors.
+     * @returns {AMBRowValidationReport|null} Row validation result, or `null` when not found.
      */
     validateRow(...args) {
         return crud.validateRow(...args);

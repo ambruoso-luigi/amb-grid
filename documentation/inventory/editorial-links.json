@@ -217,5 +217,83 @@
     "path": "guides/column-sizing-responsive",
     "anchor": "sizing",
     "labels": { "it": "Dimensionamento", "en": "Sizing" }
+  },
+  {
+    "symbol": "controller.hasErrors",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "errors",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.getErrors",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "errors",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.getRowErrors",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "errors",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.getCellErrors",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "errors",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.markCellError",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "errors",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.markRowError",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "errors",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.clearCellError",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "clear",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.clearRowError",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "clear",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.clearCellErrorsForRow",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "clear",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.clearErrorsForRow",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "clear",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.removeCellValidators",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "validation",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.validate",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "validation",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.validateRow",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "validation",
+    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
   }
 ]

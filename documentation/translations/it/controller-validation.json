@@ -1,0 +1,557 @@
+[
+  {
+    "id": "controller.clearCellError.description",
+    "hash": "17b169d6ff51c2298e13025ff760641632d7e4584299cec3022c9f9c96c3a0a9",
+    "text": "Rimuove un errore applicativo AMB associato a un campo della riga. `CrudHelper` risolve la riga, aggiorna errori, attributi, evidenziazione ed eventuali eventi CRUD. Non esegue validazione, non cambia lo stato del ciclo di vita e non cancella il marker di validazione nativa gestito da `clearCellValidation()`. `true` indica che la riga è stata trovata e l’operazione gestita, anche se non era registrato alcun errore per il campo."
+  },
+  {
+    "id": "controller.clearCellError.implementation.params.field",
+    "hash": "7cbb4b76d7ffe431cb530c543742c6f02881a922cff0827b7f906fc8270a8c01",
+    "text": "Campo della riga il cui errore applicativo viene rimosso."
+  },
+  {
+    "id": "controller.clearCellError.implementation.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearCellError.implementation.returns",
+    "hash": "b07ea071aa50194fb23b5c231c947811a8d9a67ef890513706c0826b5ee3a20a",
+    "text": "Risultato booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.clearCellError.params.field",
+    "hash": "7cbb4b76d7ffe431cb530c543742c6f02881a922cff0827b7f906fc8270a8c01",
+    "text": "Campo della riga il cui errore applicativo viene rimosso."
+  },
+  {
+    "id": "controller.clearCellError.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearCellError.returns",
+    "hash": "b07ea071aa50194fb23b5c231c947811a8d9a67ef890513706c0826b5ee3a20a",
+    "text": "Risultato booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.clearCellErrorsForRow.description",
+    "hash": "56e00443cc6f33d4990fa8bca4354704ab29cddee7008b026bdadcec13a95ffe",
+    "text": "Rimuove tutti gli errori applicativi AMB dei campi di una riga identificata dall’ID backend o `_ambTempId`, mantenendo l’eventuale errore generale; `clearErrorsForRow(...)` rimuove entrambi i livelli. `CrudHelper` aggiorna errori, marker, titoli, evidenziazione e agli eventi `cell-error-cleared`. Non esegue validazione, non cambia lo stato CRUD e non cancella i marker nativi. Gli errori possono riapparire a una successiva validazione. `true` indica che la riga è stata trovata e la pulizia gestita, anche senza errori."
+  },
+  {
+    "id": "controller.clearCellErrorsForRow.implementation.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearCellErrorsForRow.implementation.returns",
+    "hash": "b07ea071aa50194fb23b5c231c947811a8d9a67ef890513706c0826b5ee3a20a",
+    "text": "Risultato booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.clearCellErrorsForRow.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearCellErrorsForRow.returns",
+    "hash": "b07ea071aa50194fb23b5c231c947811a8d9a67ef890513706c0826b5ee3a20a",
+    "text": "Risultato booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.clearErrorsForRow.description",
+    "hash": "e9de8910a102723ade885357ed957a99192c246d14a2074f2be30b95e88b2ad4",
+    "text": "Rimuove l’errore generale e tutti gli errori dei campi della riga identificata dall’ID backend o `_ambTempId`, senza toccare le altre righe. `CrudHelper` aggiorna marker, titoli, evidenziazione ed eventi. Non cambia regole, dati o stato CRUD, non esegue validazione e non cancella marker nativi. Gli errori possono riapparire a una successiva validazione. Il risultato booleano proviene da `CrudHelper`."
+  },
+  {
+    "id": "controller.clearErrorsForRow.implementation.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearErrorsForRow.implementation.returns",
+    "hash": "b2e79bed49ae70f03f49cdebbb15e6d640de3fc312a95e42390b1ccdcaa67669",
+    "text": "Indica se `CrudHelper` ha gestito la pulizia della riga."
+  },
+  {
+    "id": "controller.clearErrorsForRow.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearErrorsForRow.returns",
+    "hash": "b2e79bed49ae70f03f49cdebbb15e6d640de3fc312a95e42390b1ccdcaa67669",
+    "text": "Indica se `CrudHelper` ha gestito la pulizia della riga."
+  },
+  {
+    "id": "controller.clearRowError.description",
+    "hash": "a37ddad8b071102119692201f385de31f1af0a1163628ed53766b5136647b699",
+    "text": "Rimuove solo l’errore applicativo generale della riga, conservando quelli dei campi. `CrudHelper` aggiorna attributi ed eventuali eventi, senza modificare dati o stato CRUD, eseguire validazione o cancellare marker nativi. `true` indica che la riga è stata trovata e l’operazione gestita, anche se non era presente un errore generale."
+  },
+  {
+    "id": "controller.clearRowError.implementation.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearRowError.implementation.returns",
+    "hash": "b07ea071aa50194fb23b5c231c947811a8d9a67ef890513706c0826b5ee3a20a",
+    "text": "Risultato booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.clearRowError.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.clearRowError.returns",
+    "hash": "b07ea071aa50194fb23b5c231c947811a8d9a67ef890513706c0826b5ee3a20a",
+    "text": "Risultato booleano restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.getCellErrors.description",
+    "hash": "227a90c2c2cb516387b28d62fa862a76b4e680511cac59db9f44faf555f29a25",
+    "text": "Legge gli errori applicativi dei campi attualmente registrati da AMB CRUD. Ogni elemento contiene identificativi disponibili, campo e messaggio; un array vuoto indica assenza di errori. Non restituisce componenti cella nativi né legge o modifica i relativi marker di validazione. Il risultato è una lettura: modificarlo non aggiorna lo stato AMB Grid. Il risultato è restituito da `CrudHelper`."
+  },
+  {
+    "id": "controller.getCellErrors.implementation.returns",
+    "hash": "ec88170976ac5c6eaa4d39f3d1f14c117725f4d175c043871f7f55ac0e497027",
+    "text": "Errori AMB attuali dei campi."
+  },
+  {
+    "id": "controller.getCellErrors.returns",
+    "hash": "ec88170976ac5c6eaa4d39f3d1f14c117725f4d175c043871f7f55ac0e497027",
+    "text": "Errori AMB attuali dei campi."
+  },
+  {
+    "id": "controller.getErrors.description",
+    "hash": "26be9a954b33dbf448bf1d854d8a0becb377e1c7fb0075abaa9a56d4b45acaaf",
+    "text": "Legge il riepilogo degli errori applicativi AMB CRUD, separando gli errori generali di riga in `rows` e quelli di campo in `cells`. Diversamente da `getStateReport()`, non include le righe complete, gli stati, le modifiche o i candidati al salvataggio. La lettura non esegue validazione né modifica errori, messaggi o marker nativi. Modificare il risultato non aggiorna lo stato AMB Grid. Il risultato è restituito da `CrudHelper`."
+  },
+  {
+    "id": "controller.getErrors.implementation.returns",
+    "hash": "b718baebe89dfa0c525dd07943e0c0c98a0ac576a8bfac4f46111dff2d480216",
+    "text": "Riepilogo raggruppato degli errori CRUD attuali."
+  },
+  {
+    "id": "controller.getErrors.returns",
+    "hash": "b718baebe89dfa0c525dd07943e0c0c98a0ac576a8bfac4f46111dff2d480216",
+    "text": "Riepilogo raggruppato degli errori CRUD attuali."
+  },
+  {
+    "id": "controller.getRowErrors.description",
+    "hash": "1bf6481fe27db76880849ee60d39f2799579554573cb9dc096db0a05262fcb71",
+    "text": "Legge gli errori generali di riga registrati da AMB CRUD. Ogni elemento contiene chiave, ID backend, ID temporaneo, numero di riga disponibili e messaggio; un array vuoto indica assenza di errori. La lettura non valida, cancella messaggi o modifica marker nativi. Modificare il risultato non aggiorna lo stato AMB Grid. Il risultato è restituito da `CrudHelper`."
+  },
+  {
+    "id": "controller.getRowErrors.implementation.returns",
+    "hash": "0b233e985a5a69953f79d256e8c37b65935127beef53b149372f477d4c5b4379",
+    "text": "Errori AMB generali di riga attuali."
+  },
+  {
+    "id": "controller.getRowErrors.returns",
+    "hash": "0b233e985a5a69953f79d256e8c37b65935127beef53b149372f477d4c5b4379",
+    "text": "Errori AMB generali di riga attuali."
+  },
+  {
+    "id": "controller.hasErrors.description",
+    "hash": "23ee502fb36cd9f3362dbd91d5544ebde68e83db2f6f0116139054b006795af0",
+    "text": "Indica se AMB CRUD registra errori applicativi generali di riga o di campo. Non esegue `validate()` e non modifica errori, messaggi o marker. Gli errori AMB, prodotti da validatori o logica applicativa, sono distinti dalla validazione nativa consultabile con `getInvalidCells()` e `isCellValid(...)`."
+  },
+  {
+    "id": "controller.hasErrors.implementation.returns",
+    "hash": "14ae8b256fd289ed59a244591f81781b7d3b47b5ceae8299a487ba0c9887e5c1",
+    "text": "`true` se è registrato un errore di riga o di campo."
+  },
+  {
+    "id": "controller.hasErrors.returns",
+    "hash": "14ae8b256fd289ed59a244591f81781b7d3b47b5ceae8299a487ba0c9887e5c1",
+    "text": "`true` se è registrato un errore di riga o di campo."
+  },
+  {
+    "id": "controller.markCellError.description",
+    "hash": "051c3c1442b2a0226bbb895651107413257e45122248a755a4e9a7fd96cd252c",
+    "text": "Registra un errore applicativo su un campo di una riga AMB, identificata tramite ID backend o `_ambTempId`. `CrudHelper` verifica riga e cella, rifiuta le righe eliminate, registra l’errore, aggiorna attributi, titolo ed evidenziazione ed emette l’evento CRUD. Non esegue validazione né cambia lo stato CRUD. L’errore applicativo è distinto dallo stato di validazione nativo della cella. Il risultato booleano è restituito da `CrudHelper`."
+  },
+  {
+    "id": "controller.markCellError.implementation.params.field",
+    "hash": "39c66d64a4f6bf3b708ccf8487d5c140f5a5b840778f54690e3ae26c4fea0c0b",
+    "text": "Campo della riga a cui associare l’errore applicativo."
+  },
+  {
+    "id": "controller.markCellError.implementation.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.markCellError.implementation.params.message",
+    "hash": "e897cf3cfa01136c37a8c4a8996ec2eae6bb91faaf285c6a7a1f016c942ab13b",
+    "text": "Messaggio di errore inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.markCellError.implementation.returns",
+    "hash": "b6cb444aeca63d99c52c930c605e34b903b5d82bea784cd3f9ceb328f075df50",
+    "text": "Indica se `CrudHelper` ha registrato l’errore di campo."
+  },
+  {
+    "id": "controller.markCellError.params.field",
+    "hash": "39c66d64a4f6bf3b708ccf8487d5c140f5a5b840778f54690e3ae26c4fea0c0b",
+    "text": "Campo della riga a cui associare l’errore applicativo."
+  },
+  {
+    "id": "controller.markCellError.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.markCellError.params.message",
+    "hash": "e897cf3cfa01136c37a8c4a8996ec2eae6bb91faaf285c6a7a1f016c942ab13b",
+    "text": "Messaggio di errore inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.markCellError.returns",
+    "hash": "b6cb444aeca63d99c52c930c605e34b903b5d82bea784cd3f9ceb328f075df50",
+    "text": "Indica se `CrudHelper` ha registrato l’errore di campo."
+  },
+  {
+    "id": "controller.markRowError.description",
+    "hash": "719fda98ed8195dbba1c819d269f5ba10b7ef643d702d5c6b96d16ebb8f46fe2",
+    "text": "Registra un errore applicativo generale per una riga AMB identificata tramite ID backend o `_ambTempId`. Le righe eliminate non possono ricevere nuovi errori. `CrudHelper` aggiorna la mappa degli errori, gli attributi, il titolo, l’evidenziazione e l’evento `row-error`. Il marker non sostituisce la validazione e non cambia lo stato CRUD."
+  },
+  {
+    "id": "controller.markRowError.implementation.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.markRowError.implementation.params.message",
+    "hash": "bbad6e796e99905921af342c5b7c9163ffbd2f9fd335d7f85a3d2f11c4431f40",
+    "text": "Messaggio di errore generale inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.markRowError.implementation.returns",
+    "hash": "ee05807426209b5edb9faad1f39413014ca0fbf66a4386391c627e9f2ef8ea89",
+    "text": "Indica se `CrudHelper` ha registrato l’errore di riga."
+  },
+  {
+    "id": "controller.markRowError.params.identifier",
+    "hash": "0017dfd28b29de498c14a73c259b2242e9fe46fae2db46a21a64657768f28425",
+    "text": "Id del backend o id temporaneo AMB della riga."
+  },
+  {
+    "id": "controller.markRowError.params.message",
+    "hash": "bbad6e796e99905921af342c5b7c9163ffbd2f9fd335d7f85a3d2f11c4431f40",
+    "text": "Messaggio di errore generale inoltrato senza modifiche."
+  },
+  {
+    "id": "controller.markRowError.returns",
+    "hash": "ee05807426209b5edb9faad1f39413014ca0fbf66a4386391c627e9f2ef8ea89",
+    "text": "Indica se `CrudHelper` ha registrato l’errore di riga."
+  },
+  {
+    "id": "controller.removeCellValidators.description",
+    "hash": "b48adbe0c07016b3420f5283071acf9685799a2168101327dc60597c51c115f0",
+    "text": "Rimuove tutte le regole AMB associate al campo, incluse quelle registrate dinamicamente e le regole dichiarative della configurazione iniziale. Le regole degli altri campi restano invariate. Non esegue automaticamente una validazione e non cancella errori applicativi o marker esistenti. La modifica riguarda le regole AMB CRUD, non la definizione di validazione nativa della colonna."
+  },
+  {
+    "id": "controller.removeCellValidators.implementation.params.field",
+    "hash": "c7fd6c8d896fb9b422677620e677053c42ddbf01f6324ecd1672a6044a988659",
+    "text": "Campo per cui rimuovere tutte le regole AMB."
+  },
+  {
+    "id": "controller.removeCellValidators.implementation.returns",
+    "hash": "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
+    "text": "Risultato restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.removeCellValidators.params.field",
+    "hash": "c7fd6c8d896fb9b422677620e677053c42ddbf01f6324ecd1672a6044a988659",
+    "text": "Campo per cui rimuovere tutte le regole AMB."
+  },
+  {
+    "id": "controller.removeCellValidators.returns",
+    "hash": "dda7bff7ff3ae9f992b5e0382e6c27c70cc07a205546a4d0e89129c6b5ac2e9d",
+    "text": "Risultato restituito direttamente da `CrudHelper`."
+  },
+  {
+    "id": "controller.validate.description",
+    "hash": "87e92add326cb437eb737c83eedb995e884b00849323cf5ba688ac9b9ed79f02",
+    "text": "Valida le righe gestite da AMB e restituisce il report strutturato. Per impostazione predefinita esclude le righe eliminate; `includeDeleted: true` le include nel report tecnico senza tentare di registrare gli errori delle loro regole fallite. Le regole superate possono cancellare errori di campo esistenti. La validazione può aggiornare errori e marker AMB, ma non cambia lo stato CRUD o le istantanee originali. Gli errori aggiornati possono incidere sulla successiva classificazione del payload di salvataggio. Il report è distinto dalla validazione nativa del motore."
+  },
+  {
+    "id": "controller.validate.implementation.params.options",
+    "hash": "2028a19ac79f8fd3eb840a743729276d0ba42a6a562b5229a08f9752cd610b20",
+    "text": "Opzioni di validazione AMB Grid."
+  },
+  {
+    "id": "controller.validate.implementation.params.options.includeDeleted",
+    "hash": "524ccebee60e880eeaa98c58d2e458a335cb7bf18d40e8f766338924bab737ac",
+    "text": "Include nel report tecnico le righe segnate per l’eliminazione."
+  },
+  {
+    "id": "controller.validate.implementation.returns",
+    "hash": "97d48266c2c6d7221557b4c6dd70b31022213d6bfbd01d89a9085b90d8c4765d",
+    "text": "Report di validazione AMB Grid."
+  },
+  {
+    "id": "controller.validate.params.options",
+    "hash": "2028a19ac79f8fd3eb840a743729276d0ba42a6a562b5229a08f9752cd610b20",
+    "text": "Opzioni di validazione AMB Grid."
+  },
+  {
+    "id": "controller.validate.params.options.includeDeleted",
+    "hash": "524ccebee60e880eeaa98c58d2e458a335cb7bf18d40e8f766338924bab737ac",
+    "text": "Include nel report tecnico le righe segnate per l’eliminazione."
+  },
+  {
+    "id": "controller.validate.returns",
+    "hash": "97d48266c2c6d7221557b4c6dd70b31022213d6bfbd01d89a9085b90d8c4765d",
+    "text": "Report di validazione AMB Grid."
+  },
+  {
+    "id": "controller.validateRow.description",
+    "hash": "064f7edfb0afbd8e9c5b5758b89fb19feac33a43bbdaf5e5ed4c39e3a1f260ec",
+    "text": "Valida una riga AMB risolta tramite ID backend o temporaneo. Può aggiornare errori e marker senza cambiare stato CRUD o istantanea originale. Anche una riga eliminata può essere valutata, ma AMB non registra nuovi errori su di essa; una regola superata può cancellare un errore di campo esistente."
+  },
+  {
+    "id": "controller.validateRow.implementation.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.validateRow.implementation.params.options",
+    "hash": "be585d6023b2d82c3db100977e43cf4d6a5e9346202a23456f21a3817518f857",
+    "text": "Opzioni di validazione della riga."
+  },
+  {
+    "id": "controller.validateRow.implementation.params.options.markDeletedErrors",
+    "hash": "ab01815eb9c0fe97684aee194a2e28da7e84f784bc5a579bf5daf875ac2336ea",
+    "text": "Indica se tentare di registrare le regole fallite sulle righe eliminate; AMB continua a rifiutare nuovi errori su tali righe."
+  },
+  {
+    "id": "controller.validateRow.implementation.returns",
+    "hash": "5b33eccf265a013a7fdb3f43f6c46272bdd39a3389b99759602ab7d019cacd76",
+    "text": "Risultato della validazione della riga, oppure `null` se non trovata."
+  },
+  {
+    "id": "controller.validateRow.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Id backend o id temporaneo AMB."
+  },
+  {
+    "id": "controller.validateRow.params.options",
+    "hash": "be585d6023b2d82c3db100977e43cf4d6a5e9346202a23456f21a3817518f857",
+    "text": "Opzioni di validazione della riga."
+  },
+  {
+    "id": "controller.validateRow.params.options.markDeletedErrors",
+    "hash": "ab01815eb9c0fe97684aee194a2e28da7e84f784bc5a579bf5daf875ac2336ea",
+    "text": "Indica se tentare di registrare le regole fallite sulle righe eliminate; AMB continua a rifiutare nuovi errori su tali righe."
+  },
+  {
+    "id": "controller.validateRow.returns",
+    "hash": "5b33eccf265a013a7fdb3f43f6c46272bdd39a3389b99759602ab7d019cacd76",
+    "text": "Risultato della validazione della riga, oppure `null` se non trovata."
+  },
+  {
+    "id": "type.AMBCellError.description",
+    "hash": "2194f62a91250907d4d5f7d9859989ffab441a835306cd12f736e297b4bb4203",
+    "text": "Errore applicativo registrato per un campo della riga."
+  },
+  {
+    "id": "type.AMBCellError.properties.field",
+    "hash": "cb726d9b93ce1235304dcd4b74088537d391f2a896c38528d5b17030babebf4a",
+    "text": "Campo applicativo."
+  },
+  {
+    "id": "type.AMBCellError.properties.id",
+    "hash": "3eae1ba2bcb6f4498074237bfedb81ecc0c242b72d266d8ff955b6622ce273a4",
+    "text": "Identificativo backend, se disponibile."
+  },
+  {
+    "id": "type.AMBCellError.properties.key",
+    "hash": "d051bbcee44ee2c431e2e05f3f51a43c8738d16ac840daeb508f19983da224c1",
+    "text": "Chiave AMB della riga."
+  },
+  {
+    "id": "type.AMBCellError.properties.message",
+    "hash": "d0e4554d43496712d28dd2fcfd27b76cd7a6decd183a8bebe42a49d6e953f3bc",
+    "text": "Messaggio di errore."
+  },
+  {
+    "id": "type.AMBCellError.properties.rowNumber",
+    "hash": "4ac45266fbaa829ba2e513f859b19b15aad03452c3b859801573ae48510ac419",
+    "text": "Numero della riga, se disponibile."
+  },
+  {
+    "id": "type.AMBCellError.properties.tempId",
+    "hash": "9e2e5e32e602497995a8962f6cad293a710b0c271f2b863735ca473364c21d8e",
+    "text": "Identificativo temporaneo, se disponibile."
+  },
+  {
+    "id": "type.AMBErrorSummary.description",
+    "hash": "65fa554f037b16c1363fd8eac5384b9f553509c577b247d6ec54e98848fd6aff",
+    "text": "Errori applicativi attuali raggruppati per livello."
+  },
+  {
+    "id": "type.AMBErrorSummary.properties.cells",
+    "hash": "0f58649823828bbfc923768810c7df655ef6bc4cf75f206fcc8c2fe62cfb4319",
+    "text": "Errori associati ai campi."
+  },
+  {
+    "id": "type.AMBErrorSummary.properties.hasErrors",
+    "hash": "37480ef00e2fd0d6b21fde5b94f41238fd4ff8a7c0b980bb28cb800a3d9cb4b2",
+    "text": "Indica se è registrato almeno un errore."
+  },
+  {
+    "id": "type.AMBErrorSummary.properties.rows",
+    "hash": "316be8bed79dc1644cd994211d8bc9c0fb2bc7e85c3f3bd2bb98c93a04bf37db",
+    "text": "Errori generali di riga."
+  },
+  {
+    "id": "type.AMBRowError.description",
+    "hash": "7cebbc0cef8aba0b03cfeca397cb21623173820e3c9ed182c2f7953b388ba6fa",
+    "text": "Errore generale registrato per una riga gestita."
+  },
+  {
+    "id": "type.AMBRowError.properties.id",
+    "hash": "3eae1ba2bcb6f4498074237bfedb81ecc0c242b72d266d8ff955b6622ce273a4",
+    "text": "Identificativo backend, se disponibile."
+  },
+  {
+    "id": "type.AMBRowError.properties.key",
+    "hash": "d051bbcee44ee2c431e2e05f3f51a43c8738d16ac840daeb508f19983da224c1",
+    "text": "Chiave AMB della riga."
+  },
+  {
+    "id": "type.AMBRowError.properties.message",
+    "hash": "d0e4554d43496712d28dd2fcfd27b76cd7a6decd183a8bebe42a49d6e953f3bc",
+    "text": "Messaggio di errore."
+  },
+  {
+    "id": "type.AMBRowError.properties.rowNumber",
+    "hash": "4ac45266fbaa829ba2e513f859b19b15aad03452c3b859801573ae48510ac419",
+    "text": "Numero della riga, se disponibile."
+  },
+  {
+    "id": "type.AMBRowError.properties.tempId",
+    "hash": "9e2e5e32e602497995a8962f6cad293a710b0c271f2b863735ca473364c21d8e",
+    "text": "Identificativo temporaneo, se disponibile."
+  },
+  {
+    "id": "type.AMBRowValidationReport.description",
+    "hash": "d8e430f09cbcd0058b994bed4d0b0d4f3bde90b97733396257c0d42c99ecd27c",
+    "text": "Risultato di validazione di una riga gestita."
+  },
+  {
+    "id": "type.AMBRowValidationReport.properties.errors",
+    "hash": "2d7636c4cb1b0f7bfb977e226a260da627583b0c92d2004a6a4c114aa8cf9b9c",
+    "text": "Regole di campo fallite per la riga."
+  },
+  {
+    "id": "type.AMBRowValidationReport.properties.id",
+    "hash": "3eae1ba2bcb6f4498074237bfedb81ecc0c242b72d266d8ff955b6622ce273a4",
+    "text": "Identificativo backend, se disponibile."
+  },
+  {
+    "id": "type.AMBRowValidationReport.properties.isValid",
+    "hash": "65093e8f8f40c864876df1b7d138be7c57bac3e1cda2b133c5ca25fe0b0357d9",
+    "text": "Indica se nessuna regola di campo è fallita per la riga."
+  },
+  {
+    "id": "type.AMBRowValidationReport.properties.rowNumber",
+    "hash": "4ac45266fbaa829ba2e513f859b19b15aad03452c3b859801573ae48510ac419",
+    "text": "Numero della riga, se disponibile."
+  },
+  {
+    "id": "type.AMBRowValidationReport.properties.tempId",
+    "hash": "9e2e5e32e602497995a8962f6cad293a710b0c271f2b863735ca473364c21d8e",
+    "text": "Identificativo temporaneo, se disponibile."
+  },
+  {
+    "id": "type.AMBValidationError.description",
+    "hash": "3ea506f1e5c5917e6a64597ed2e94923d29c0c4aed99dbbefc53047f89579244",
+    "text": "Regola di campo fallita con identificativi della riga."
+  },
+  {
+    "id": "type.AMBValidationError.properties.code",
+    "hash": "95ba55ed625d4626c08a95569791c38f5918ea3df32c024edc56fd5d0b23a990",
+    "text": "Codice opzionale fornito dal validatore."
+  },
+  {
+    "id": "type.AMBValidationError.properties.field",
+    "hash": "21046af7e200b92ed34871c51179460754ad3b48342e478e08651382a451ae50",
+    "text": "Campo applicativo validato."
+  },
+  {
+    "id": "type.AMBValidationError.properties.id",
+    "hash": "3eae1ba2bcb6f4498074237bfedb81ecc0c242b72d266d8ff955b6622ce273a4",
+    "text": "Identificativo backend, se disponibile."
+  },
+  {
+    "id": "type.AMBValidationError.properties.message",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "type.AMBValidationError.properties.rowNumber",
+    "hash": "4ac45266fbaa829ba2e513f859b19b15aad03452c3b859801573ae48510ac419",
+    "text": "Numero della riga, se disponibile."
+  },
+  {
+    "id": "type.AMBValidationError.properties.tempId",
+    "hash": "9e2e5e32e602497995a8962f6cad293a710b0c271f2b863735ca473364c21d8e",
+    "text": "Identificativo temporaneo, se disponibile."
+  },
+  {
+    "id": "type.AMBValidationError.properties.value",
+    "hash": "252923e85ca9c1eabb70b5c379d0fde13bb5f8a88e29ae6007d9703a3df36ba3",
+    "text": "Valore sottoposto a validazione."
+  },
+  {
+    "id": "type.AMBValidationFieldError.description",
+    "hash": "f1485fd8fd50d80c798f4642f85b70f44078e1f6eede494c8add1dde545bed1d",
+    "text": "Regola di campo fallita in un report di validazione."
+  },
+  {
+    "id": "type.AMBValidationFieldError.properties.code",
+    "hash": "95ba55ed625d4626c08a95569791c38f5918ea3df32c024edc56fd5d0b23a990",
+    "text": "Codice opzionale fornito dal validatore."
+  },
+  {
+    "id": "type.AMBValidationFieldError.properties.field",
+    "hash": "21046af7e200b92ed34871c51179460754ad3b48342e478e08651382a451ae50",
+    "text": "Campo applicativo validato."
+  },
+  {
+    "id": "type.AMBValidationFieldError.properties.message",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "type.AMBValidationFieldError.properties.value",
+    "hash": "252923e85ca9c1eabb70b5c379d0fde13bb5f8a88e29ae6007d9703a3df36ba3",
+    "text": "Valore sottoposto a validazione."
+  },
+  {
+    "id": "type.AMBValidationReport.description",
+    "hash": "60ff2799d103ea0c92779a29af4fb17b32fc26d9e5e2276a21b1ed50b988601f",
+    "text": "Risultato di validazione di una raccolta di righe gestite."
+  },
+  {
+    "id": "type.AMBValidationReport.properties.errors",
+    "hash": "006c2f9175d120cafa605ff908ea6dbb1528cb0c0a24be95a6302d46930412ad",
+    "text": "Regole di campo fallite con identificativi delle righe."
+  },
+  {
+    "id": "type.AMBValidationReport.properties.isValid",
+    "hash": "0676e44870193f60a504dbf884a66c6148dca483cc2bf8f66a6c05b94ee0812e",
+    "text": "Indica se nessuna regola di campo è fallita."
+  },
+  {
+    "id": "type.AMBValidationReport.properties.rows",
+    "hash": "29b3c62b9e5d39bcf1978fbbdc897aef1314c3efbe7bd0cc28307f2445ab6946",
+    "text": "Risultati di validazione per riga."
+  }
+]

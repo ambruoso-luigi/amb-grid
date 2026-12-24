@@ -1,3 +1,4 @@
+/** @import { AMBErrorSummary, AMBRowError, AMBCellError } from '../../crud-helper.js' */
 /** @import { StateReport } from '../../crud-helper.js' */
 
 /**
@@ -312,7 +313,7 @@ export const createCrudMethods = ({ crud }) => ({
      * The result is returned directly from `CrudHelper`; treat it as a read
      * snapshot and do not mutate it expecting to update AMB Grid state.
      *
-     * @returns {{hasErrors: boolean, rows: object[], cells: object[]}}
+     * @returns {AMBErrorSummary}
      *   Current grouped CRUD error summary.
      */
     getErrors() {
@@ -330,7 +331,7 @@ export const createCrudMethods = ({ crud }) => ({
      * The array is returned directly from `CrudHelper`; treat it as a read
      * result and do not mutate it expecting to update AMB Grid state.
      *
-     * @returns {object[]} Current AMB row errors.
+     * @returns {AMBRowError[]} Current AMB row errors.
      */
     getRowErrors() {
         return crud.getRowErrors();
@@ -347,7 +348,7 @@ export const createCrudMethods = ({ crud }) => ({
      * The array is returned directly from `CrudHelper`; treat it as a read
      * result and do not mutate it expecting to update AMB Grid state.
      *
-     * @returns {object[]} Current AMB cell-field errors.
+     * @returns {AMBCellError[]} Current AMB cell-field errors.
      */
     getCellErrors() {
         return crud.getCellErrors();
@@ -367,9 +368,9 @@ export const createCrudMethods = ({ crud }) => ({
      * validation state. The boolean result is returned directly from
      * `CrudHelper`.
      *
-     * @param {*} identifier - Backend id or AMB temporary row id.
+     * @param {unknown} identifier - Backend id or AMB temporary row id.
      * @param {string} field - Row field receiving the application error.
-     * @param {*} message - Error message forwarded unchanged.
+     * @param {string} message - Error message forwarded unchanged.
      * @returns {boolean} Whether `CrudHelper` applied the cell-field error.
      */
     markCellError(identifier, field, message) {
@@ -392,7 +393,7 @@ export const createCrudMethods = ({ crud }) => ({
      * `true` means the row was found and the operation was handled; it does not
      * guarantee that an error was previously registered for the field.
      *
-     * @param {*} identifier - Backend id or AMB temporary row id.
+     * @param {unknown} identifier - Backend id or AMB temporary row id.
      * @param {string} field - Row field whose application error is cleared.
      * @returns {boolean} Boolean result returned directly by `CrudHelper`.
      */
@@ -412,8 +413,8 @@ export const createCrudMethods = ({ crud }) => ({
      * and the existing `row-error` event. This explicit marker does not replace
      * validation and does not change the row lifecycle state.
      *
-     * @param {*} identifier - Backend id or AMB temporary row id.
-     * @param {*} message - Row error message forwarded unchanged.
+     * @param {unknown} identifier - Backend id or AMB temporary row id.
+     * @param {string} message - Row error message forwarded unchanged.
      * @returns {boolean} Whether `CrudHelper` applied the row error.
      */
     markRowError(identifier, message) {
@@ -434,7 +435,7 @@ export const createCrudMethods = ({ crud }) => ({
      * `true` means the row was found and the operation was handled; it does not
      * guarantee that a row-level error was previously registered.
      *
-     * @param {*} identifier - Backend id or AMB temporary row id.
+     * @param {unknown} identifier - Backend id or AMB temporary row id.
      * @returns {boolean} Boolean result returned directly by `CrudHelper`.
      */
     clearRowError(identifier) {
@@ -456,7 +457,7 @@ export const createCrudMethods = ({ crud }) => ({
      * the row was found and the cleanup was handled, even when it had no cell
      * errors.
      *
-     * @param {*} identifier - Backend id or AMB temporary row id.
+     * @param {unknown} identifier - Backend id or AMB temporary row id.
      * @returns {boolean} Boolean result returned directly by `CrudHelper`.
      */
     clearCellErrorsForRow(identifier) {
@@ -477,7 +478,7 @@ export const createCrudMethods = ({ crud }) => ({
      * their underlying condition remains. The boolean is returned directly
      * from `CrudHelper`.
      *
-     * @param {*} identifier - Backend id or AMB temporary row id.
+     * @param {unknown} identifier - Backend id or AMB temporary row id.
      * @returns {boolean} Whether `CrudHelper` handled cleanup for the row.
      */
     clearErrorsForRow(identifier) {

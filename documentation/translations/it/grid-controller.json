@@ -281,8 +281,8 @@
     },
     {
         "id":  "controller.validateChanges.description",
-        "hash":  "519101c40c086826448aa85aeb9d9a7188ac08de53976bf05d20ef7f7d573919",
-        "text":  "Valida le righe con inserimenti o aggiornamenti pendenti.\n\nNel report di validazione restituito sono incluse soltanto le righe AMB Grid negli stati del ciclo di vita `new` o `modified`. Le righe pulite, salvate ed eliminate non vengono validate né contrassegnate da questa operazione, sebbene i validatori tra righe possano comunque esaminarle quando necessario.\n\nL\u0027operazione può aggiornare gli errori di validazione e gli indicatori visivi di AMB Grid, ma non modifica lo stato del ciclo di vita delle righe, gli snapshot originali né la classificazione del payload di salvataggio."
+        "hash":  "946e7fc675a70af5010965d827e89973ce390d57158770885c58456cacca38c9",
+        "text":  "Valida le righe con inserimenti o aggiornamenti in sospeso. Il report include solo le righe `new` o `modified`; le righe pulite, salvate ed eliminate non vengono validate o marcate, ma possono essere consultate dai validatori tra righe. L’operazione può aggiornare errori e marker AMB, senza cambiare lo stato CRUD o le istantanee originali. Gli errori aggiornati possono incidere sulla successiva classificazione del payload di salvataggio."
     },
     {
         "id":  "controller.validateChanges.returns",

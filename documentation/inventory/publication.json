@@ -701,77 +701,137 @@
       "titleIt": "Validazione",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "reading",
+          "title": "Reading errors",
+          "titleIt": "Consultazione degli errori",
           "symbols": [
             {
               "id": "controller.hasErrors",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getErrors",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getRowErrors",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getCellErrors",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "registering",
+          "title": "Registering errors",
+          "titleIt": "Registrazione degli errori",
+          "symbols": [
             {
               "id": "controller.markCellError",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.clearCellError",
-              "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.markRowError",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "clearing",
+          "title": "Clearing errors",
+          "titleIt": "Rimozione degli errori",
+          "symbols": [
+            {
+              "id": "controller.clearCellError",
+              "selected": true,
+              "published": true
             },
             {
               "id": "controller.clearRowError",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.clearCellErrorsForRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.clearErrorsForRow",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Validation rules and execution",
+          "titleIt": "Regole ed esecuzione della validazione",
+          "symbols": [
             {
               "id": "controller.removeCellValidators",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.validate",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.validateRow",
               "selected": true,
-              "published": false
+              "published": true
+            },
+            {
+              "id": "type.AMBRowError",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBCellError",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBErrorSummary",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBValidationFieldError",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBRowValidationReport",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBValidationError",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBValidationReport",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.validateChanges",
+        "controller.addCellValidator"
       ]
     },
     {

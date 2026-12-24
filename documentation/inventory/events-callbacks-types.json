@@ -3387,6 +3387,22 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.AMBCellError",
+      "name": "AMBCellError",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#AMBCellError",
+      "uses": [
+        "controller.getCellErrors",
+        "export.CrudHelper",
+        "type.AMBErrorSummary"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.AMBColumnFloatingMessageOptions",
       "name": "AMBColumnFloatingMessageOptions",
       "family": "Public Types",
@@ -3633,6 +3649,24 @@
       "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
+    },
+    {
+      "id": "type.AMBErrorSummary",
+      "name": "AMBErrorSummary",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#AMBErrorSummary",
+      "uses": [
+        "controller.getErrors",
+        "export.CrudHelper"
+      ],
+      "references": [
+        "AMBCellError",
+        "AMBRowError"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "type.AMBFilterDefinition",
@@ -4424,6 +4458,40 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.AMBRowError",
+      "name": "AMBRowError",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#AMBRowError",
+      "uses": [
+        "controller.getRowErrors",
+        "export.CrudHelper",
+        "type.AMBErrorSummary"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBRowValidationReport",
+      "name": "AMBRowValidationReport",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#AMBRowValidationReport",
+      "uses": [
+        "controller.validateRow",
+        "export.CrudHelper",
+        "type.AMBValidationReport"
+      ],
+      "references": [
+        "AMBValidationFieldError"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.AMBSearchFilterOptions",
       "name": "AMBSearchFilterOptions",
       "family": "Public Types",
@@ -5053,6 +5121,53 @@
       "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
+    },
+    {
+      "id": "type.AMBValidationError",
+      "name": "AMBValidationError",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#AMBValidationError",
+      "uses": [
+        "type.AMBValidationReport"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBValidationFieldError",
+      "name": "AMBValidationFieldError",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#AMBValidationFieldError",
+      "uses": [
+        "type.AMBRowValidationReport"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBValidationReport",
+      "name": "AMBValidationReport",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/crud-helper.js#AMBValidationReport",
+      "uses": [
+        "controller.validate",
+        "controller.validateChanges",
+        "export.CrudHelper"
+      ],
+      "references": [
+        "AMBRowValidationReport",
+        "AMBValidationError"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "type.AMBValidationScope",
@@ -5817,19 +5932,6 @@
       "documentation": "not-published"
     },
     {
-      "id": "type.inline.src.lib.crud-helper.js.CrudHelper#getErrors.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/crud-helper.js#CrudHelper#getErrors",
-      "uses": [
-        "export.CrudHelper"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#markValidChangesSaved.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -5875,32 +5977,6 @@
       "category": "Inline structured or literal",
       "kind": "inline-type",
       "source": "src/lib/crud-helper.js#CrudHelper#updateOrAddRow",
-      "uses": [
-        "export.CrudHelper"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "type.inline.src.lib.crud-helper.js.CrudHelper#validateAll.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/crud-helper.js#CrudHelper#validateAll",
-      "uses": [
-        "export.CrudHelper"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "type.inline.src.lib.crud-helper.js.CrudHelper#validateChanges.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/crud-helper.js#CrudHelper#validateChanges",
       "uses": [
         "export.CrudHelper"
       ],
@@ -7098,19 +7174,6 @@
       "documentation": "not-published"
     },
     {
-      "id": "type.inline.src.lib.table.controller.crud-methods.js.getErrors.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/table/controller/crud-methods.js#getErrors",
-      "uses": [
-        "controller.getErrors"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
       "id": "type.inline.src.lib.table.controller.crud-methods.js.markValidChangesSaved.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -7795,32 +7858,6 @@
       "source": "src/lib/table/controller/validation-methods.js#addCellValidator",
       "uses": [
         "controller.addCellValidator"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "type.inline.src.lib.table.controller.validation-methods.js.validate.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/table/controller/validation-methods.js#validate",
-      "uses": [
-        "controller.validate"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "type.inline.src.lib.table.controller.validation-methods.js.validateChanges.returns.return",
-      "name": "returns.return",
-      "family": "Public Types",
-      "category": "Inline structured or literal",
-      "kind": "inline-type",
-      "source": "src/lib/table/controller/validation-methods.js#validateChanges",
-      "uses": [
-        "controller.validateChanges"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
