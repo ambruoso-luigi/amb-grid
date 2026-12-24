@@ -774,7 +774,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => newMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
   assert.equal(catalogEntries.filter(entry => dataMethods.some(id => entry.id.startsWith(`${id}.`))).length, 59);
   assert.equal(catalogEntries.filter(entry => rowMethods.some(id => entry.id.startsWith(`${id}.`))).length, 174);
-  assert.equal(catalogEntries.filter(entry => [...columnMethods, ...columnTypes].some(id => entry.id.startsWith(`${id}.`))).length, 125);
+  assert.equal(catalogEntries.filter(entry => [...columnMethods, ...columnTypes].some(id => entry.id.startsWith(`${id}.`))).length, 134);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
