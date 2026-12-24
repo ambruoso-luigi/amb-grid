@@ -253,9 +253,9 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * opened. No cell value, row data or AMB Grid CRUD state is modified
      * directly.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} `true` when delegated, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} `true` when delegated, or `false` when the cell or operation is unavailable.
      */
     editCell(rowIdentifier, column) {
         return readCell(
@@ -274,11 +274,12 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * The operation has an effect only when the resolved cell is currently
      * being edited. It does not clear the historical edited marker and does not
      * perform an AMB Grid CRUD rollback. `true` means the call was delegated,
-     * not that cancellation necessarily occurred.
+     * not that cancellation necessarily occurred. The operation does not directly
+     * modify row data or AMB Grid CRUD state.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} `true` when delegated, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} `true` when delegated, or `false` when the cell or operation is unavailable.
      */
     cancelCellEdit(rowIdentifier, column) {
         return readCell(

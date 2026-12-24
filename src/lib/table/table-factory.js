@@ -467,6 +467,14 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Delegate an editor operation for a managed cell.
+ * @callback AMBGridCellEditOperation
+ * @param {unknown} rowIdentifier - Row identifier or supported lookup.
+ * @param {unknown} column - Supported column lookup.
+ * @returns {boolean} Whether the operation was delegated.
+ */
+
+/**
  * Delegate a runtime cell height check.
  * @callback AMBGridCheckCellHeight
  * @param {unknown} rowIdentifier - Row identifier or supported lookup.
@@ -940,8 +948,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridRestoreCellValue} restoreCellInitialValue - Apply the initial runtime cell value through AMB CRUD tracking.
  * @property {Function} getCellRanges - Return selected Range Components overlapping one cell.
  * @property {Function} validateCell - Run native validation for one cell, distinct from AMB validation reports.
- * @property {Function} editCell - Attempt runtime editing with normal AMB editability checks, without replacing CRUD APIs.
- * @property {Function} cancelCellEdit - Cancel only the active runtime cell editor, without replacing CRUD APIs.
+ * @property {AMBGridCellEditOperation} editCell - Attempt runtime editing with normal AMB editability checks, without replacing CRUD APIs.
+ * @property {AMBGridCellEditOperation} cancelCellEdit - Cancel only the active runtime cell editor, without replacing CRUD APIs.
  * @property {Function} navigateCellPrev - Navigate to the previous editable cell starting from the cell resolved through its row and column.
  * @property {Function} navigateCellNext - Navigate to the next editable cell starting from the cell resolved through its row and column.
  * @property {Function} navigateCellLeft - Navigate left from the cell resolved through its row and column.

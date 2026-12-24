@@ -29,7 +29,7 @@ Il risultato riflette la struttura runtime corrente, incluse le colonne gestite 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L536) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L31)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L544) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L31)
 
 </div>
 
@@ -61,7 +61,7 @@ Il valore <code>columnLookup</code> viene inoltrato al sistema di ricerca suppor
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L573) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L206)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L581) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L206)
 
 </div>
 
@@ -89,7 +89,7 @@ Il valore <code>columnLookup</code> viene inoltrato al sistema di ricerca suppor
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L580) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L237)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L588) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L237)
 
 </div>
 
@@ -117,7 +117,7 @@ Il valore <code>columnLookup</code> viene inoltrato senza modifiche al sistema d
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L580) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L467)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L588) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L467)
 
 </div>
 
@@ -154,7 +154,7 @@ La Promise restituita si risolve nel nuovo Column Component. Gli errori runtime 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L542) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L84)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L550) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L84)
 
 </div>
 
@@ -190,7 +190,7 @@ La Promise restituita si risolve nel nuovo Column Component. Gli errori runtime 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L550) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L119)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L558) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L119)
 
 </div>
 
@@ -224,7 +224,7 @@ La Promise conserva il risultato runtime della rimozione. Gli errori si propagan
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L559) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L152)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L567) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L152)
 
 </div>
 
@@ -258,7 +258,7 @@ Ordine, gruppi e definizioni runtime vengono sostituiti, rendendo obsoleti i pre
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L566) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L182)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L574) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L182)
 
 </div>
 
@@ -292,7 +292,7 @@ Il valore <code>columnLookup</code> viene inoltrato al sistema di ricerca suppor
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L587) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L319)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L595) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L319)
 
 </div>
 
@@ -324,7 +324,7 @@ La ricerca usa la struttura runtime corrente, incluse le colonne gestite da AMB 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L630) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L481)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L638) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L481)
 
 </div>
 
@@ -356,7 +356,7 @@ La colonna diventa non visibile senza rimuovere la definizione o modificare dire
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L630) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L494)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L638) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L494)
 
 </div>
 
@@ -388,7 +388,7 @@ La griglia risolve la visibilità corrente. L’operazione non modifica direttam
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L630) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L507)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L638) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L507)
 
 </div>
 
@@ -418,7 +418,7 @@ Il valore <code>columnLookup</code> viene inoltrato al sistema di ricerca suppor
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L594) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L335)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L602) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L335)
 
 </div>
 
@@ -451,7 +451,7 @@ Il controller AMB Grid inoltra <code>columnLookup</code> senza modifiche al sist
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L601) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L354)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L609) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L354)
 
 </div>
 
@@ -484,7 +484,7 @@ Il controller AMB Grid inoltra <code>columnLookup</code> senza modifiche al sist
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L609) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L376)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L617) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L376)
 
 </div>
 
@@ -518,7 +518,7 @@ L’operazione modifica soltanto il layout della tabella, senza alterare diretta
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L655) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L663) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
 
 </div>
 
@@ -550,7 +550,7 @@ Il numero o la dimensione CSS viene inoltrato senza modifiche. L’operazione ri
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L662) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L670) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
 
 </div>
 
@@ -582,7 +582,7 @@ Il numero o la dimensione CSS viene inoltrato senza modifiche. La griglia gestis
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L669) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L677) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
 
 </div>
 
@@ -610,7 +610,7 @@ Tutti gli argomenti sono inoltrati senza modifiche e il risultato è restituito 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L676) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L684) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
 
 </div>
 
@@ -632,7 +632,7 @@ Usalo per un breve gruppo di operazioni consecutive, quindi chiama <code>restore
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L683) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L691) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
 
 </div>
 
@@ -654,7 +654,7 @@ La tabella gestisce gli eventuali ridisegni rimasti pendenti durante la sospensi
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L683) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L691) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
 
 </div>
 
@@ -696,7 +696,7 @@ La Promise si risolve con <code>undefined</code> dopo lo scorrimento o quando la
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L637) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L529)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L529)
 
 </div>
 
@@ -732,7 +732,7 @@ Il riordino modifica il layout runtime senza modificare direttamente dati o stat
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L646) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L548)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L654) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L548)
 
 </div>
 
@@ -762,7 +762,7 @@ Le colonne gestite da AMB sono incluse quando appartengono al layout persistito.
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L617) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L25)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L625) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L25)
 
 </div>
 
@@ -796,7 +796,7 @@ L’applicazione può ricostruire i componenti colonna runtime; dopo l’operazi
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L623) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L43)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L631) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L43)
 
 </div>
 
@@ -814,7 +814,7 @@ type AMBColumnOptions = {[key: string]: unknown, field?: string, validation?: AM
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1243)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1251)
 
 </div>
 
@@ -828,7 +828,7 @@ type AMBColumnRuntimeDefinition = {[key: string]: unknown};
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L526)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L534)
 
 </div>
 
@@ -843,7 +843,7 @@ type AMBColumnLayoutItem = {[key: string]: unknown, columns?: AMBColumnLayoutIte
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L531)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L539)
 
 </div>
 

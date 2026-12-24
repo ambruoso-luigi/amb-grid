@@ -683,12 +683,12 @@
             {
               "id": "controller.editCell",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.cancelCellEdit",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         }

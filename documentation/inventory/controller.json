@@ -2023,7 +2023,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#editCell",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.cancelCellEdit",
@@ -2034,7 +2034,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#cancelCellEdit",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateCellPrev",

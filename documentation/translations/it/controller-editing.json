@@ -1,0 +1,72 @@
+[
+  {
+    "id": "controller.cancelCellEdit.description",
+    "hash": "b8f1694797a3a56dd24926e0590667a33d7d60b2bd37fac4332f6c544fe57507",
+    "text": "Delega l’annullamento dell’editor runtime della cella gestita individuata.\n\nL’operazione produce effetti solo se la cella è in modifica. Non cancella il marker storico di modifica e non esegue un rollback CRUD AMB Grid. `true` indica che la chiamata è stata delegata, senza garantire che sia avvenuto l’annullamento. L’operazione non modifica direttamente i dati delle righe o lo stato CRUD AMB Grid."
+  },
+  {
+    "id": "controller.cancelCellEdit.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Identificativo della colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.cancelCellEdit.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "ID backend, ID temporaneo AMB o identificativo di riga supportato."
+  },
+  {
+    "id": "controller.cancelCellEdit.implementation.returns",
+    "hash": "9c1904232d2d2c97c675582ee9d6ca882fcd7c845cb8d9b05b244c579de9c5a8",
+    "text": "`true` se la chiamata è stata delegata, oppure `false` se la cella o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.cancelCellEdit.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Identificativo della colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.cancelCellEdit.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "ID backend, ID temporaneo AMB o identificativo di riga supportato."
+  },
+  {
+    "id": "controller.cancelCellEdit.returns",
+    "hash": "9c1904232d2d2c97c675582ee9d6ca882fcd7c845cb8d9b05b244c579de9c5a8",
+    "text": "`true` se la chiamata è stata delegata, oppure `false` se la cella o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.editCell.description",
+    "hash": "0cabcc09baabcbff64e8690e6ea6fab96717c105f395259d964b06968440dfb9",
+    "text": "Tenta di aprire l’editor runtime per una cella gestita.\n\nLa riga e la cella sono risolte tramite l’API AMB Grid. Non è esposta la possibilità di forzare l’apertura: restano operative le normali verifiche `editable` e le protezioni AMB, comprese le restrizioni sulle righe eliminate.\n\n`true` indica che la chiamata è stata delegata, senza garantire che l’editor sia stato aperto. L’operazione non modifica direttamente il valore della cella, i dati della riga o lo stato CRUD AMB Grid."
+  },
+  {
+    "id": "controller.editCell.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Identificativo della colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.editCell.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "ID backend, ID temporaneo AMB o identificativo di riga supportato."
+  },
+  {
+    "id": "controller.editCell.implementation.returns",
+    "hash": "9c1904232d2d2c97c675582ee9d6ca882fcd7c845cb8d9b05b244c579de9c5a8",
+    "text": "`true` se la chiamata è stata delegata, oppure `false` se la cella o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.editCell.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Identificativo della colonna inoltrato al componente riga."
+  },
+  {
+    "id": "controller.editCell.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "ID backend, ID temporaneo AMB o identificativo di riga supportato."
+  },
+  {
+    "id": "controller.editCell.returns",
+    "hash": "9c1904232d2d2c97c675582ee9d6ca882fcd7c845cb8d9b05b244c579de9c5a8",
+    "text": "`true` se la chiamata è stata delegata, oppure `false` se la cella o l’operazione non è disponibile."
+  }
+]

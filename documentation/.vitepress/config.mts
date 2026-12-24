@@ -59,7 +59,8 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'CRUD e salvataggio' : 'CRUD and Saving', link: `/${lang}/api/controller-crud-save` },
     { text: lang === 'it' ? 'Dati e importazione' : 'Data and Import', link: `/${lang}/api/controller-data` },
     { text: lang === 'it' ? 'Righe e celle' : 'Rows and Cells', link: `/${lang}/api/controller-rows-cells` },
-    { text: lang === 'it' ? 'Colonne e layout' : 'Columns and Layout', link: `/${lang}/api/controller-columns-layout` }
+    { text: lang === 'it' ? 'Colonne e layout' : 'Columns and Layout', link: `/${lang}/api/controller-columns-layout` },
+    { text: lang === 'it' ? 'Modifica dei dati' : 'Editing', link: `/${lang}/api/controller-editing` }
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.

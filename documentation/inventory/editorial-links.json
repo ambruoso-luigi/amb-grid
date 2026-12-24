@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "controller.editCell",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Apertura e chiusura dell’editor", "en": "Opening and closing the editor" }
+  },
+  {
+    "symbol": "controller.cancelCellEdit",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Apertura e chiusura dell’editor", "en": "Opening and closing the editor" }
+  },
+  {
     "symbol": "controller.applyBackendIds",
     "path": "guides/backend-partial-save",
     "labels": {
