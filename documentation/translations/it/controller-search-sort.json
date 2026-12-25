@@ -1,0 +1,617 @@
+[
+  {
+    "id": "callback.AMBFilterCallback.description",
+    "hash": "e77b8653e8b4390099efdb7dea74de8428b5483ff549f62d8b38b821ac5775be",
+    "text": "Valuta una riga con un filtro applicativo."
+  },
+  {
+    "id": "callback.AMBFilterCallback.params.data",
+    "hash": "8f69106a2d0f33a4fcbc4aa440cb278c8e50ca3ccb57f41acbdb38b3ffc00e81",
+    "text": "Dati della riga da valutare."
+  },
+  {
+    "id": "callback.AMBFilterCallback.params.params",
+    "hash": "d1a3ff6ab0792b285238cbcc199346c6dd6d85e7496a5b5db9dd500076eb95d9",
+    "text": "Parametri opzionali della callback."
+  },
+  {
+    "id": "controller.addFilter.description",
+    "hash": "6048c5650afa54578302d62ca4c59a014eca06923e92333bbaa2c3094cc66cf6",
+    "text": "Aggiunge un filtro programmatico alla griglia. I filtri applicativi esistenti, i filtri di intestazione e la ricerca globale AMB restano attivi. Può cambiare le righe visibili senza modificare direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.addFilter.implementation.params.args",
+    "hash": "946d9d2e6a1b19b4bd433711cd40b0919d806ce934f90feb89b63df74dc4c142",
+    "text": "Argomenti della definizione del filtro."
+  },
+  {
+    "id": "controller.addFilter.implementation.returns",
+    "hash": "160db616910c349be4adb9485c03fafeec3b0d1f471eb07ec2c520fbbd004112",
+    "text": "Risultato dell’aggiunta del filtro."
+  },
+  {
+    "id": "controller.addFilter.params.args",
+    "hash": "946d9d2e6a1b19b4bd433711cd40b0919d806ce934f90feb89b63df74dc4c142",
+    "text": "Argomenti della definizione del filtro."
+  },
+  {
+    "id": "controller.addFilter.returns",
+    "hash": "160db616910c349be4adb9485c03fafeec3b0d1f471eb07ec2c520fbbd004112",
+    "text": "Risultato dell’aggiunta del filtro."
+  },
+  {
+    "id": "controller.clearFilter.description",
+    "hash": "4b2b227f8bb7ed7c3441e66c71a8e523d75e867fcdab9d375eee449026f456a7",
+    "text": "Rimuove i filtri programmatici applicativi. La ricerca globale AMB viene riapplicata dopo la cancellazione. Il valore `true` cancella anche i filtri di intestazione. Usa `clearSearch()` per cancellare la query globale."
+  },
+  {
+    "id": "controller.clearFilter.implementation.params.includeHeaderFilters",
+    "hash": "659e381bfe160db6fe93f29fd97280bf961194facaffa46e053385e445d88cb4",
+    "text": "Cancella anche i filtri di intestazione."
+  },
+  {
+    "id": "controller.clearFilter.implementation.returns",
+    "hash": "91cbccf99a6662b75489e144acd780ff8633dedd165f5836f1b7abb24e3c56b1",
+    "text": "Risultato della cancellazione dei filtri."
+  },
+  {
+    "id": "controller.clearFilter.params.includeHeaderFilters",
+    "hash": "659e381bfe160db6fe93f29fd97280bf961194facaffa46e053385e445d88cb4",
+    "text": "Cancella anche i filtri di intestazione."
+  },
+  {
+    "id": "controller.clearFilter.returns",
+    "hash": "91cbccf99a6662b75489e144acd780ff8633dedd165f5836f1b7abb24e3c56b1",
+    "text": "Risultato della cancellazione dei filtri."
+  },
+  {
+    "id": "controller.clearHeaderFilter.description",
+    "hash": "98ceaa0af93a8fb96a309e5db51b4971a510419a261cf00045ce001e5bd6befc",
+    "text": "Cancella tutti i filtri di intestazione delle colonne; i filtri programmatici e la ricerca globale AMB restano attivi."
+  },
+  {
+    "id": "controller.clearHeaderFilter.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.clearHeaderFilter.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.clearSearch.description",
+    "hash": "58410af44e63b31994026e720703487963f4cdc866df20d31db20aa12c4b1c36",
+    "text": "Cancella la query della ricerca globale AMB. I filtri di intestazione e quelli programmatici rimangono separati. Può cambiare le righe visibili senza modificare direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.clearSearch.implementation.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.clearSearch.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.clearSort.description",
+    "hash": "faecac4ef093e005a17e69d060fe0571a39b178bd89db079ffb4e06bbcfe4010",
+    "text": "Cancella l’ordinamento corrente. I filtri e la ricerca globale AMB restano attivi; dati e stato CRUD non vengono modificati direttamente."
+  },
+  {
+    "id": "controller.clearSort.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.clearSort.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.getFilters.description",
+    "hash": "00d33b85043fcb8c2b357acb3e8f34e09acd5350f982518176b0697129370c6b",
+    "text": "Restituisce i filtri programmatici correnti, escludendo il filtro interno della ricerca globale AMB. I filtri di intestazione sono inclusi solo se richiesti tramite l’argomento opzionale. Il risultato descrive i filtri correnti e i gruppi annidati; trattalo come sola lettura."
+  },
+  {
+    "id": "controller.getFilters.implementation.params.args",
+    "hash": "071638a829c3fa57db8f2261b1565dbf4a1f3ba93a6fb02d04187ff5b0d1fae5",
+    "text": "Argomenti di lettura, ad esempio per includere i filtri di intestazione."
+  },
+  {
+    "id": "controller.getFilters.implementation.returns",
+    "hash": "ef0824ae62a798da020e235d55773fca9547ab66cee382ff5dcc943843c8b3b7",
+    "text": "Filtri correnti visibili tramite l’API AMB Grid."
+  },
+  {
+    "id": "controller.getFilters.params.args",
+    "hash": "071638a829c3fa57db8f2261b1565dbf4a1f3ba93a6fb02d04187ff5b0d1fae5",
+    "text": "Argomenti di lettura, ad esempio per includere i filtri di intestazione."
+  },
+  {
+    "id": "controller.getFilters.returns",
+    "hash": "ef0824ae62a798da020e235d55773fca9547ab66cee382ff5dcc943843c8b3b7",
+    "text": "Filtri correnti visibili tramite l’API AMB Grid."
+  },
+  {
+    "id": "controller.getHeaderFilterValue.description",
+    "hash": "656526a4ed0068202a13b284c63c4ecde3aa0ff6cf1831f2942208e4dfa89c2e",
+    "text": "Restituisce il valore corrente del filtro di intestazione della colonna individuata tramite un identificativo supportato."
+  },
+  {
+    "id": "controller.getHeaderFilterValue.implementation.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.getHeaderFilterValue.implementation.returns",
+    "hash": "3e632b3414870c5a39d0962486813efe80f6ec15e16037de8dedaf7d618625fe",
+    "text": "Valore corrente, oppure undefined se la colonna o il filtro non sono disponibili."
+  },
+  {
+    "id": "controller.getHeaderFilterValue.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.getHeaderFilterValue.returns",
+    "hash": "3e632b3414870c5a39d0962486813efe80f6ec15e16037de8dedaf7d618625fe",
+    "text": "Valore corrente, oppure undefined se la colonna o il filtro non sono disponibili."
+  },
+  {
+    "id": "controller.getHeaderFilters.description",
+    "hash": "f397ec2c8e6895540812da5c0966dc3c81a399a8ecd7e388bb1ad0713f675e72",
+    "text": "Restituisce i filtri di intestazione correnti, separatamente dai filtri programmatici e dallo stato della ricerca globale AMB."
+  },
+  {
+    "id": "controller.getHeaderFilters.implementation.returns",
+    "hash": "b19aad9fefa50aa916279b35a490a6b0ed51fc3957441b92cf3bc3a83787a393",
+    "text": "Definizioni correnti dei filtri di intestazione."
+  },
+  {
+    "id": "controller.getHeaderFilters.returns",
+    "hash": "b19aad9fefa50aa916279b35a490a6b0ed51fc3957441b92cf3bc3a83787a393",
+    "text": "Definizioni correnti dei filtri di intestazione."
+  },
+  {
+    "id": "controller.getSearchState.description",
+    "hash": "e3e21ab6e63939c3fbc7fdc90519512b16c110d8a58779c28f945a51173485c1",
+    "text": "Restituisce lo stato della ricerca globale AMB: `query`, `selectedFields`, `caseSensitive` e `wholeWord`. Se la ricerca non è configurata, restituisce un nuovo stato vuoto con un nuovo array `selectedFields`."
+  },
+  {
+    "id": "controller.getSearchState.implementation.returns",
+    "hash": "1f8afcfdf40b27a554aa07b342e10ed8b5eeaeb29c227fe57d9c44ddc785381a",
+    "text": "Stato corrente della ricerca globale."
+  },
+  {
+    "id": "controller.getSearchState.returns",
+    "hash": "1f8afcfdf40b27a554aa07b342e10ed8b5eeaeb29c227fe57d9c44ddc785381a",
+    "text": "Stato corrente della ricerca globale."
+  },
+  {
+    "id": "controller.getSorters.description",
+    "hash": "bb22c9b7ede0bbe0d27a0f74ea8800c202a955e3fb31c032936a0d8b6ee1b26b",
+    "text": "Restituisce i criteri di ordinamento correnti, ciascuno con colonna, campo e direzione. Le definizioni restituite contengono riferimenti runtime da trattare in sola lettura."
+  },
+  {
+    "id": "controller.getSorters.implementation.returns",
+    "hash": "7eb9a5514f199d94531c42405c2b7e82d66b29e2f4f4f5861e80fe64fbf0cc3f",
+    "text": "Criteri di ordinamento correnti."
+  },
+  {
+    "id": "controller.getSorters.returns",
+    "hash": "7eb9a5514f199d94531c42405c2b7e82d66b29e2f4f4f5861e80fe64fbf0cc3f",
+    "text": "Criteri di ordinamento correnti."
+  },
+  {
+    "id": "controller.refreshFilter.description",
+    "hash": "63954e1d03206b8de0f6751e13dcdc715a468f018283a5dd29102223e6bd88ff",
+    "text": "Riesegue i filtri correnti, ad esempio dopo la modifica di valori esterni utilizzati da un filtro personalizzato. Non sostituisce la configurazione dei filtri né lo stato di ricerca AMB. Può cambiare le righe visibili senza modificare direttamente lo stato CRUD."
+  },
+  {
+    "id": "controller.reloadHeaderFilter.description",
+    "hash": "6ff72febe354e5caf32ac9beeb90ee747dc6d237d8186fc1dc19d3007221aa00",
+    "text": "Ricostruisce l’elemento del filtro di intestazione della colonna individuata, rivalutando i parametri dinamici dell’editor e passando il valore corrente al nuovo elemento. Diversamente da `refreshFilter()`, modifica l’interfaccia dell’editor. Non modifica direttamente dati o stato CRUD. Restituisce `false` se la colonna o l’operazione non sono disponibili; senza filtro di intestazione l’interfaccia non cambia."
+  },
+  {
+    "id": "controller.reloadHeaderFilter.implementation.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.reloadHeaderFilter.implementation.returns",
+    "hash": "e4b3e90a1b342d7aa118dc7ec197e6ba5c7ed5ce7b1a142a79dd55d38e7e88e8",
+    "text": "Nessun valore restituito in caso di delega, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.reloadHeaderFilter.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.reloadHeaderFilter.returns",
+    "hash": "e4b3e90a1b342d7aa118dc7ec197e6ba5c7ed5ce7b1a142a79dd55d38e7e88e8",
+    "text": "Nessun valore restituito in caso di delega, oppure `false` se non disponibile."
+  },
+  {
+    "id": "controller.removeFilter.description",
+    "hash": "7b7341384adb7b75ef82140351b1f9bbfa48d90b34d740a261ec897055be2153",
+    "text": "Rimuove un filtro programmatico dalla griglia senza modificare lo stato della ricerca globale AMB. Restituisce il risultato della rimozione."
+  },
+  {
+    "id": "controller.removeFilter.implementation.params.args",
+    "hash": "0a04d3243007148f621c6f1c1feb9b974d7ee6c2007085df530dbadc4d0ef532",
+    "text": "Argomenti di rimozione del filtro."
+  },
+  {
+    "id": "controller.removeFilter.implementation.returns",
+    "hash": "ad2e9da7b48394ec9219a7c21cf1e4c1597fd7ae1263c66dbb4b54adb694f04b",
+    "text": "Risultato della rimozione del filtro."
+  },
+  {
+    "id": "controller.removeFilter.params.args",
+    "hash": "0a04d3243007148f621c6f1c1feb9b974d7ee6c2007085df530dbadc4d0ef532",
+    "text": "Argomenti di rimozione del filtro."
+  },
+  {
+    "id": "controller.removeFilter.returns",
+    "hash": "ad2e9da7b48394ec9219a7c21cf1e4c1597fd7ae1263c66dbb4b54adb694f04b",
+    "text": "Risultato della rimozione del filtro."
+  },
+  {
+    "id": "controller.setFilter.description",
+    "hash": "0a0a732f8e3b9e8f3d501dd43c52b1d9194cddbadfc5a429d2e5f09f1042038d",
+    "text": "Sostituisce i filtri programmatici applicativi, quindi riapplica la ricerca globale AMB. Le definizioni possono contenere gruppi OR annidati e predicati personalizzati. Può cambiare le righe visibili senza modificare direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.setFilter.implementation.params.filter",
+    "hash": "3131895ff2413e8b23511b9f73e3230ce45f5c583267a2a910d429fa46dc504c",
+    "text": "Campo, callback personalizzata o definizioni di filtri annidate."
+  },
+  {
+    "id": "controller.setFilter.implementation.params.params",
+    "hash": "def4c32c7e620ffa58ccb3006d92532ab2d8a922fd077a3051749b82e375bc4a",
+    "text": "Parametri aggiuntivi del filtro."
+  },
+  {
+    "id": "controller.setFilter.implementation.params.typeOrParams",
+    "hash": "d411d4dfb3fb21f9b0b9f59ebfc0d883f53d9bb62e680695084e238dc3847707",
+    "text": "Tipo di confronto o parametri della callback."
+  },
+  {
+    "id": "controller.setFilter.implementation.params.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
+  },
+  {
+    "id": "controller.setFilter.implementation.returns",
+    "hash": "d6ca7629b3bb0bb212947a216464f24da46f35a5c014f3e8a509a0cb4f5e593a",
+    "text": "Risultato della sostituzione dei filtri."
+  },
+  {
+    "id": "controller.setFilter.params.filter",
+    "hash": "3131895ff2413e8b23511b9f73e3230ce45f5c583267a2a910d429fa46dc504c",
+    "text": "Campo, callback personalizzata o definizioni di filtri annidate."
+  },
+  {
+    "id": "controller.setFilter.params.params",
+    "hash": "def4c32c7e620ffa58ccb3006d92532ab2d8a922fd077a3051749b82e375bc4a",
+    "text": "Parametri aggiuntivi del filtro."
+  },
+  {
+    "id": "controller.setFilter.params.typeOrParams",
+    "hash": "d411d4dfb3fb21f9b0b9f59ebfc0d883f53d9bb62e680695084e238dc3847707",
+    "text": "Tipo di confronto o parametri della callback."
+  },
+  {
+    "id": "controller.setFilter.params.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
+  },
+  {
+    "id": "controller.setFilter.returns",
+    "hash": "d6ca7629b3bb0bb212947a216464f24da46f35a5c014f3e8a509a0cb4f5e593a",
+    "text": "Risultato della sostituzione dei filtri."
+  },
+  {
+    "id": "controller.setHeaderFilterFocus.description",
+    "hash": "ccc35acd1561fdbc07901ba0f2544b816f2465a8133afb3e9d3c26d82c636fe5",
+    "text": "Sposta il focus sul filtro di intestazione della colonna individuata tramite un identificativo supportato. Se non esiste un editor di filtro il focus resta invariato."
+  },
+  {
+    "id": "controller.setHeaderFilterFocus.implementation.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.setHeaderFilterFocus.implementation.returns",
+    "hash": "2046f49566fb86a77f97178953ab241d6ad37776f7ed254fb240388d83cbd238",
+    "text": "False se la colonna non è disponibile; altrimenti nessun valore restituito."
+  },
+  {
+    "id": "controller.setHeaderFilterFocus.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.setHeaderFilterFocus.returns",
+    "hash": "2046f49566fb86a77f97178953ab241d6ad37776f7ed254fb240388d83cbd238",
+    "text": "False se la colonna non è disponibile; altrimenti nessun valore restituito."
+  },
+  {
+    "id": "controller.setHeaderFilterValue.description",
+    "hash": "d8e0489e0eda0f8bb1e1ac69acf8f9d0ce6abcdce9a9e6ab98145fa51babea67",
+    "text": "Imposta senza normalizzazione AMB il valore del filtro di intestazione della colonna individuata tramite un identificativo supportato. Può cambiare le righe visibili senza modificare direttamente lo stato CRUD."
+  },
+  {
+    "id": "controller.setHeaderFilterValue.implementation.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.setHeaderFilterValue.implementation.params.value",
+    "hash": "4879494e51f2776223ba02a1548ab019a339c3359a3227649c812b9bc10af2ba",
+    "text": "Valore del filtro di intestazione."
+  },
+  {
+    "id": "controller.setHeaderFilterValue.implementation.returns",
+    "hash": "2046f49566fb86a77f97178953ab241d6ad37776f7ed254fb240388d83cbd238",
+    "text": "False se la colonna non è disponibile; altrimenti nessun valore restituito."
+  },
+  {
+    "id": "controller.setHeaderFilterValue.params.columnLookup",
+    "hash": "5d22bad160e8c5008f9b31ae8b21b24a11e3bdbeb9bc9d099ee3e09155e38a91",
+    "text": "Campo, componente, elemento o altro identificativo di colonna supportato."
+  },
+  {
+    "id": "controller.setHeaderFilterValue.params.value",
+    "hash": "4879494e51f2776223ba02a1548ab019a339c3359a3227649c812b9bc10af2ba",
+    "text": "Valore del filtro di intestazione."
+  },
+  {
+    "id": "controller.setHeaderFilterValue.returns",
+    "hash": "2046f49566fb86a77f97178953ab241d6ad37776f7ed254fb240388d83cbd238",
+    "text": "False se la colonna non è disponibile; altrimenti nessun valore restituito."
+  },
+  {
+    "id": "controller.setSearchFields.description",
+    "hash": "b2d67a10ef805b23710a57b178ee7ca2aab5103306c23665a2441381c1e749b7",
+    "text": "Imposta i campi della ricerca globale AMB e può modificare immediatamente le righe visibili. I campi sconosciuti vengono scartati; una selezione vuota o priva di campi disponibili seleziona tutti i campi di ricerca disponibili."
+  },
+  {
+    "id": "controller.setSearchFields.implementation.params.fields",
+    "hash": "767c4b1f1158e1792b557c608a02253ea36d249b69d29430e938f030d6d05520",
+    "text": "Nomi dei campi in cui cercare."
+  },
+  {
+    "id": "controller.setSearchFields.implementation.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.setSearchFields.params.fields",
+    "hash": "767c4b1f1158e1792b557c608a02253ea36d249b69d29430e938f030d6d05520",
+    "text": "Nomi dei campi in cui cercare."
+  },
+  {
+    "id": "controller.setSearchFields.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.setSearchOptions.description",
+    "hash": "cc0e70c0a68e8f6933376b9f4c87ae561bd6a913fb79a0ce20f12ea7338616b5",
+    "text": "Imposta le opzioni `caseSensitive` e `wholeWord` della ricerca globale AMB. La modifica può cambiare immediatamente le righe visibili."
+  },
+  {
+    "id": "controller.setSearchOptions.implementation.params.options",
+    "hash": "5d3b3bb770ef26aad7ba2b3890e2abd99257ac1862fc48a5d0a3b35b9fc79102",
+    "text": "Opzioni di ricerca."
+  },
+  {
+    "id": "controller.setSearchOptions.implementation.params.options.caseSensitive",
+    "hash": "afb1779456f0805974e4a9e76a8c9719e3a68544d2805d062b2293a240a4e252",
+    "text": "Distingue maiuscole e minuscole."
+  },
+  {
+    "id": "controller.setSearchOptions.implementation.params.options.wholeWord",
+    "hash": "dd6e878c3528cce5dc16cb87aed0cf968d9b2dc0f94d0a6bd14d4000cf76c07a",
+    "text": "Cerca parole intere."
+  },
+  {
+    "id": "controller.setSearchOptions.implementation.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.setSearchOptions.params.options",
+    "hash": "5d3b3bb770ef26aad7ba2b3890e2abd99257ac1862fc48a5d0a3b35b9fc79102",
+    "text": "Opzioni di ricerca."
+  },
+  {
+    "id": "controller.setSearchOptions.params.options.caseSensitive",
+    "hash": "afb1779456f0805974e4a9e76a8c9719e3a68544d2805d062b2293a240a4e252",
+    "text": "Distingue maiuscole e minuscole."
+  },
+  {
+    "id": "controller.setSearchOptions.params.options.wholeWord",
+    "hash": "dd6e878c3528cce5dc16cb87aed0cf968d9b2dc0f94d0a6bd14d4000cf76c07a",
+    "text": "Cerca parole intere."
+  },
+  {
+    "id": "controller.setSearchOptions.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.setSearchQuery.description",
+    "hash": "37afe7162a413dac24755d1d0483e0e6a4cdde4d77b64ee7db53043680dcb292",
+    "text": "Imposta la query globale AMB riutilizzando campi e opzioni correnti. Una query vuota o composta da soli spazi rimuove il filtro globale, lasciando attivi gli altri filtri. I valori falsy diventano una query vuota, gli altri sono convertiti in stringa. Può cambiare le righe visibili senza modificare direttamente dati o stato CRUD."
+  },
+  {
+    "id": "controller.setSearchQuery.implementation.params.query",
+    "hash": "ebeca06cdf13750047faf3eaf6161716de5a0801596695ea8992a68bea5066ec",
+    "text": "Valore da cercare."
+  },
+  {
+    "id": "controller.setSearchQuery.implementation.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.setSearchQuery.params.query",
+    "hash": "ebeca06cdf13750047faf3eaf6161716de5a0801596695ea8992a68bea5066ec",
+    "text": "Valore da cercare."
+  },
+  {
+    "id": "controller.setSearchQuery.returns",
+    "hash": "bb2bf0acae8e762efc2331b29a2436d22507b82d00df18399986f41ab743b7ae",
+    "text": "`true` se la ricerca è disponibile, altrimenti `false`."
+  },
+  {
+    "id": "controller.setSort.description",
+    "hash": "dac4a181c692d5f2a5cebb486584a1e6fd90f8e20e16f0d42bf9ad10ace7f87d",
+    "text": "Applica uno o più criteri di ordinamento: colonna e direzione oppure un elenco di oggetti `{column, dir}`. Le direzioni `asc` e `desc` indicano ordine crescente e decrescente. Le colonne non riconosciute sono ignorate. Può cambiare l’ordine delle righe senza modificare direttamente dati o stato CRUD; l’ordinamento remoto dipende dalla configurazione."
+  },
+  {
+    "id": "controller.setSort.implementation.params.dir",
+    "hash": "9a9a5f6d133ff1439f1eecdeed1654621100afa5d2a31d4b8c5cef4badbb37db",
+    "text": "Direzione per una singola colonna."
+  },
+  {
+    "id": "controller.setSort.implementation.params.sort",
+    "hash": "8c9c7337b2ea063b843f96c8e60066248ab3f2c2a2168d4a7656b82acaab95b5",
+    "text": "Identificativo di colonna oppure array di criteri di ordinamento."
+  },
+  {
+    "id": "controller.setSort.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setSort.params.dir",
+    "hash": "9a9a5f6d133ff1439f1eecdeed1654621100afa5d2a31d4b8c5cef4badbb37db",
+    "text": "Direzione per una singola colonna."
+  },
+  {
+    "id": "controller.setSort.params.sort",
+    "hash": "8c9c7337b2ea063b843f96c8e60066248ab3f2c2a2168d4a7656b82acaab95b5",
+    "text": "Identificativo di colonna oppure array di criteri di ordinamento."
+  },
+  {
+    "id": "controller.setSort.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "type.AMBFilterDefinition.description",
+    "hash": "eccbac6949d5cdc8d9fe04b947927d9bdf568d0ba85530b43eb3c1ff033ed02e",
+    "text": "Un filtro programmatico di campo o un predicato personalizzato."
+  },
+  {
+    "id": "type.AMBFilterDefinition.properties.field",
+    "hash": "b9d6e870ed5871b500fe190ff2f58f145df31fd6b609ce27367765fc9c4cb1c8",
+    "text": "Nome del campo o predicato personalizzato sulla riga."
+  },
+  {
+    "id": "type.AMBFilterDefinition.properties.params",
+    "hash": "be799d3485560100ebdf54d4dae41a4d49a1f4b45ee8dee3d9c6365baced37af",
+    "text": "Parametri opzionali del filtro."
+  },
+  {
+    "id": "type.AMBFilterDefinition.properties.type",
+    "hash": "26b0d0b09ff6b492e207bd7ebb402a40e119d5fd86c7b8532e0291b7bd332879",
+    "text": "Tipo di confronto o parametri del predicato personalizzato."
+  },
+  {
+    "id": "type.AMBFilterDefinition.properties.value",
+    "hash": "bbf100eeed78296c6ac83d06943fb7fe36338b88d8e547bbd8ce1d73b156dfde",
+    "text": "Valore da confrontare."
+  },
+  {
+    "id": "type.AMBFilterGroup.description",
+    "hash": "948d14c59a63960d1d9b7972b3442f3cb4d00194d8b630a976ca126c48bd796b",
+    "text": "Definizioni di filtri programmatici annidati."
+  },
+  {
+    "id": "type.AMBHeaderFilter.description",
+    "hash": "32266d00ab540f52a9431f64bff34657a26022d6915a5558965d150a3ef8db18",
+    "text": "Un filtro di intestazione corrente."
+  },
+  {
+    "id": "type.AMBHeaderFilter.properties.field",
+    "hash": "fd5cde28822b716d81dda0584c44fcb012ed6e84db54df0806e40e52de2af31e",
+    "text": "Campo della colonna."
+  },
+  {
+    "id": "type.AMBHeaderFilter.properties.type",
+    "hash": "924048030d8ff2d18202fdeb5ec880a09c73fc6ce2988c027fc241fdc1b0f56b",
+    "text": "Tipo di confronto runtime."
+  },
+  {
+    "id": "type.AMBHeaderFilter.properties.value",
+    "hash": "cb71e086cfa9d7e57337c6f4b2fac4d8f6487f633974613896ce69906dc0ecd5",
+    "text": "Valore corrente del filtro."
+  },
+  {
+    "id": "type.AMBSearchMatchOptions.description",
+    "hash": "1332fb0c7412410f78483995aaa437fed3de853a68d5f310d50503a8148d98a3",
+    "text": "Opzioni di corrispondenza della ricerca globale AMB."
+  },
+  {
+    "id": "type.AMBSearchMatchOptions.properties.caseSensitive",
+    "hash": "afb1779456f0805974e4a9e76a8c9719e3a68544d2805d062b2293a240a4e252",
+    "text": "Distingue maiuscole e minuscole."
+  },
+  {
+    "id": "type.AMBSearchMatchOptions.properties.wholeWord",
+    "hash": "dd6e878c3528cce5dc16cb87aed0cf968d9b2dc0f94d0a6bd14d4000cf76c07a",
+    "text": "Cerca parole intere."
+  },
+  {
+    "id": "type.AMBSearchState.description",
+    "hash": "89b98e79b91765365026fbb0d1fc15feabfc9740a67b8bba4c201fecf9c5043f",
+    "text": "Stato corrente della ricerca globale AMB."
+  },
+  {
+    "id": "type.AMBSearchState.properties.caseSensitive",
+    "hash": "5f019df667cd89f4da8063caf3a2bd9605fe1aa29f671ea3d810c0ab81a37e38",
+    "text": "Indica se distingue maiuscole e minuscole."
+  },
+  {
+    "id": "type.AMBSearchState.properties.query",
+    "hash": "a9fff7d495d79932f48f1ab35ca173d5543269deb33ff23b31ebb99801f70dac",
+    "text": "Query di ricerca corrente."
+  },
+  {
+    "id": "type.AMBSearchState.properties.selectedFields",
+    "hash": "f0b4e69a6435cdab782e59e363bf595fad988461433bbb0401c2c140454da1fe",
+    "text": "Campi applicativi selezionati."
+  },
+  {
+    "id": "type.AMBSearchState.properties.wholeWord",
+    "hash": "88a3f62eaeb062b88baa5de28f0418dc1a300369ec10f33defcc36afce6be5db",
+    "text": "Indica se la ricerca di parole intere è attiva."
+  },
+  {
+    "id": "type.AMBSorter.description",
+    "hash": "4259baebf89985fd4a9a610343a4989946f80e2f243ac9866182fe205f16388d",
+    "text": "Un criterio di ordinamento corrente."
+  },
+  {
+    "id": "type.AMBSorter.properties.column",
+    "hash": "67dd51f9b2757e4b65b649af537d1eea18193be8c648fe628c045b8823488639",
+    "text": "Componente della colonna risolta."
+  },
+  {
+    "id": "type.AMBSorter.properties.dir",
+    "hash": "43f0c87ef05c9b82276c6947d06171f93a82df33d3d67f95de7b59bd5edde39b",
+    "text": "Direzione di ordinamento richiesta."
+  },
+  {
+    "id": "type.AMBSorter.properties.field",
+    "hash": "53a2babd6237c6a346201fa21ad526670d398a437d4b2e8724a4e4cbd87bd286",
+    "text": "Campo della colonna, se presente."
+  }
+]

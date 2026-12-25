@@ -1,3 +1,4 @@
+/** @import { AMBHeaderFilter, AMBFilterCallback, AMBFilterDefinition, AMBFilterGroup } from '../table-factory.js' */
 /**
  * Creates the filter methods exposed by the AMB Grid controller.
  *
@@ -15,11 +16,11 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * The internal filter used by AMB Grid global search is excluded. Header
      * filters are included only when requested through the optional argument.
      *
-     * The returned filter definitions retain their original object identities
-     * and should be treated as read-only.
+     * The result describes current filters, including nested groups; treat the
+     * returned values as read-only.
      *
-     * @param {...any} args - Filter read arguments, such as including header filters.
-     * @returns {Array} Current filters visible through the AMB Grid API.
+     * @param {...unknown[]} args - Filter read arguments, such as including header filters.
+     * @returns {object[]} Current filters visible through the AMB Grid API.
      */
     getFilters(...args) {
         const filters = table.getFilters(...args);
@@ -35,7 +36,7 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * Header filters are returned independently from programmatic filters and
      * from the AMB Grid global search state.
      *
-     * @returns {object[]} Current header filter definitions.
+     * @returns {AMBHeaderFilter[]} Current header filter definitions.
      */
     getHeaderFilters() {
         return table.getHeaderFilters();
@@ -46,8 +47,8 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      *
      * The column can be identified using any supported column lookup value.
      *
-     * @param {*} columnLookup - Column field, component, element or supported lookup value.
-     * @returns {*} Current header filter value.
+     * @param {unknown} columnLookup - Column field, component, element or supported lookup value.
+     * @returns {unknown} Current value, or undefined when the column or filter is unavailable.
      */
     getHeaderFilterValue(columnLookup) {
         return table.getHeaderFilterValue(columnLookup);
@@ -62,9 +63,9 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * Changing a header filter may change which rows are currently visible, but
      * it does not directly modify CRUD state.
      *
-     * @param {*} columnLookup - Column field, component, element or supported lookup value.
-     * @param {*} value - Header filter value.
-     * @returns {*} Result of the header filter update.
+     * @param {unknown} columnLookup - Column field, component, element or supported lookup value.
+     * @param {unknown} value - Header filter value.
+     * @returns {void|false} False when the column is unavailable; otherwise no return value.
      */
     setHeaderFilterValue(columnLookup, value) {
         return table.setHeaderFilterValue(columnLookup, value);
@@ -74,9 +75,10 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * Moves focus to the header filter for a column.
      *
      * The column can be identified using any supported column lookup value.
+     * If no filter editor exists, focus is unchanged.
      *
-     * @param {*} columnLookup - Column field, component, element or supported lookup value.
-     * @returns {*} Result of the focus operation.
+     * @param {unknown} columnLookup - Column field, component, element or supported lookup value.
+     * @returns {void|false} False when the column is unavailable; otherwise no return value.
      */
     setHeaderFilterFocus(columnLookup) {
         return table.setHeaderFilterFocus(columnLookup);
@@ -92,11 +94,11 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * without necessarily rebuilding an editor.
      *
      * The operation does not directly modify row data or AMB CRUD lifecycle
-     * state. The Column Component result is returned unchanged; `false` means
-     * that the column or operation is unavailable.
+     * state. The delegated result is returned unchanged; `false` means that the column
+     * or operation is unavailable. A missing header filter leaves the UI unchanged.
      *
-     * @param {*} columnLookup - Column field, component, element or supported lookup value.
-     * @returns {undefined|false} Native Column Component result, or `false`.
+     * @param {unknown} columnLookup - Column field, component, element or supported lookup value.
+     * @returns {void|false} No return value on delegation, or `false` when unavailable.
      */
     reloadHeaderFilter(columnLookup) {
         const column = table.getColumn(columnLookup);
@@ -116,7 +118,7 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      *
      * Programmatic filters and the AMB Grid global search remain active.
      *
-     * @returns {*} Result of clearing the header filters.
+     * @returns {void} No return value.
      */
     clearHeaderFilter() {
         return table.clearHeaderFilter();
@@ -145,8 +147,8 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * remain active. The operation may change which rows are currently visible,
      * but it does not directly modify row data or CRUD state.
      *
-     * @param {...*} args - Filter definition arguments.
-     * @returns {*} Result of adding the filter.
+     * @param {...unknown[]} args - Filter definition arguments.
+     * @returns {unknown} Result of adding the filter.
      */
     addFilter(...args) {
         return table.addFilter(...args);
@@ -156,11 +158,15 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * Replaces the developer-managed programmatic filters.
      *
      * The AMB Grid global search filter is preserved by reapplying it after the
-     * replacement succeeds. Replacing filters may change which rows are active
+     * replacement succeeds. Definitions can include nested OR groups and custom
+     * row predicates. Replacing filters may change which rows are active
      * or visible, but it does not directly modify row data or CRUD state.
      *
-     * @param {...*} args - Filter definition arguments.
-     * @returns {*} Result of replacing the filters.
+     * @param {string|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup} filter - Field, custom callback, or nested filter definitions.
+     * @param {string|object} [typeOrParams] - Comparison type or callback parameters.
+     * @param {unknown} [value] - Filter value.
+     * @param {object} [params] - Additional filter parameters.
+     * @returns {unknown} Result of replacing the filters.
      */
     setFilter(...args) {
         const result = table.setFilter(...args);
@@ -178,8 +184,8 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * The AMB Grid global search state is not modified. The operation returns
      * the result produced by the filter removal.
      *
-     * @param {...*} args - Filter removal arguments.
-     * @returns {*} Result of removing the filter.
+     * @param {...unknown[]} args - Filter removal arguments.
+     * @returns {unknown} Result of removing the filter.
      */
     removeFilter(...args) {
         return table.removeFilter(...args);
@@ -192,8 +198,8 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * clear operation succeeds. Passing `true` also clears column header filters.
      * Use `clearSearch()` to clear the AMB Grid global search query.
      *
-     * @param {...*} args - Filter clear arguments.
-     * @returns {*} Result of clearing the filters.
+     * @param {boolean} [includeHeaderFilters] - Also clear header filters.
+     * @returns {unknown} Result of clearing the filters.
      */
     clearFilter(...args) {
         const result = table.clearFilter(...args);

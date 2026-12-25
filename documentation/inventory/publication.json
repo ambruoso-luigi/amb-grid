@@ -841,112 +841,172 @@
       "titleIt": "Ricerca, filtri e ordinamento",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "global-search",
+          "title": "Global search",
+          "titleIt": "Ricerca globale",
           "symbols": [
             {
               "id": "controller.setSearchQuery",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.clearSearch",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getSearchState",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setSearchFields",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setSearchOptions",
               "selected": true,
-              "published": false
+              "published": true
             },
+            {
+              "id": "type.AMBSearchState",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBSearchMatchOptions",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "header-filters",
+          "title": "Header filters",
+          "titleIt": "Filtri di intestazione",
+          "symbols": [
             {
               "id": "controller.getHeaderFilters",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getHeaderFilterValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setHeaderFilterValue",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setHeaderFilterFocus",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.reloadHeaderFilter",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.clearHeaderFilter",
               "selected": true,
-              "published": false
+              "published": true
             },
+            {
+              "id": "type.AMBHeaderFilter",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "programmatic-filters",
+          "title": "Programmatic filters",
+          "titleIt": "Filtri programmatici",
+          "symbols": [
             {
               "id": "controller.refreshFilter",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getFilters",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.addFilter",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setFilter",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.removeFilter",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.clearFilter",
               "selected": true,
-              "published": false
+              "published": true
             },
+            {
+              "id": "type.AMBFilterDefinition",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBFilterGroup",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBFilterCallback",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "sorting",
+          "title": "Sorting",
+          "titleIt": "Ordinamento",
+          "symbols": [
             {
               "id": "controller.getSorters",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setSort",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.clearSort",
               "selected": true,
-              "published": false
+              "published": true
+            },
+            {
+              "id": "type.AMBSorter",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getDataCount"
       ]
     },
     {

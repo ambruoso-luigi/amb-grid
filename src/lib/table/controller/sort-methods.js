@@ -1,3 +1,4 @@
+/** @import { AMBSorter } from '../table-factory.js' */
 /**
  * Creates the sorting methods exposed by the AMB Grid controller.
  *
@@ -15,7 +16,7 @@ export const createSortMethods = ({ table }) => ({
      * definitions retain their runtime object identities and should be treated
      * as read-only.
      *
-     * @returns {Array<object>} Current sorter definitions.
+     * @returns {AMBSorter[]} Current sorter definitions.
      */
     getSorters() {
         return table.getSorters();
@@ -25,12 +26,15 @@ export const createSortMethods = ({ table }) => ({
      * Applies one or more grid sorters.
      *
      * A sorter can be provided as field and direction arguments, or as a sorter
-     * definition list. Applying sorters may change the active row order, but it
+     * definition list using `{column, dir}` objects. Directions `asc` and `desc`
+     * specify ascending and descending order. Unknown columns are ignored.
+     * Applying sorters may change the active row order, but it
      * does not directly modify row data or CRUD state. Remote sorting behavior
      * depends on the grid configuration.
      *
-     * @param {...*} args - Sort definition arguments.
-     * @returns {*} Result of applying the sorters.
+     * @param {unknown} sort - Column lookup or array of sorter definitions.
+     * @param {unknown} [dir] - Direction for a single column.
+     * @returns {void} No return value.
      */
     setSort(...args) {
         return table.setSort(...args);
@@ -42,7 +46,7 @@ export const createSortMethods = ({ table }) => ({
      * Filters and AMB Grid global search remain active. Clearing sorters does
      * not directly modify row data or CRUD state.
      *
-     * @returns {*} Result of clearing the sorters.
+     * @returns {void} No return value.
      */
     clearSort() {
         return table.clearSort();

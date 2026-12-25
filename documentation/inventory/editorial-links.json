@@ -295,5 +295,125 @@
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
     "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+  },
+  {
+    "symbol": "controller.setSearchQuery",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "search",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.clearSearch",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "search",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.getSearchState",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "search",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.setSearchFields",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "search",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.setSearchOptions",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "search",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.getHeaderFilters",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.getHeaderFilterValue",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.setHeaderFilterValue",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.setHeaderFilterFocus",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.reloadHeaderFilter",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.clearHeaderFilter",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.refreshFilter",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.getFilters",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.addFilter",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.setFilter",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.removeFilter",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.clearFilter",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "filters",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.getSorters",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "sorting",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.setSort",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "sorting",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.clearSort",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "sorting",
+    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
   }
 ]

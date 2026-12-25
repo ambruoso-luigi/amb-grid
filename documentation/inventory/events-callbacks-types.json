@@ -53,11 +53,13 @@
       "kind": "named-callback",
       "source": "src/lib/table/table-factory.js#AMBFilterCallback",
       "uses": [
+        "controller.setFilter",
+        "type.AMBFilterDefinition",
         "type.AMBGridSetFilter"
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "callback.AMBGridAddCellValidator",
@@ -225,6 +227,36 @@
       "source": "src/lib/table/table-factory.js#AMBGridClearFilter",
       "uses": [
         "controller.clearFilter",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridClearHeaderFilter",
+      "name": "AMBGridClearHeaderFilter",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridClearHeaderFilter",
+      "uses": [
+        "controller.clearHeaderFilter",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridClearSort",
+      "name": "AMBGridClearSort",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridClearSort",
+      "uses": [
+        "controller.clearSort",
         "type.AMBTableController"
       ],
       "references": [],
@@ -488,6 +520,38 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridGetHeaderFilters",
+      "name": "AMBGridGetHeaderFilters",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetHeaderFilters",
+      "uses": [
+        "controller.getHeaderFilters",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBHeaderFilter"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetHeaderFilterValue",
+      "name": "AMBGridGetHeaderFilterValue",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetHeaderFilterValue",
+      "uses": [
+        "controller.getHeaderFilterValue",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridGetPage",
       "name": "AMBGridGetPage",
       "family": "Callbacks",
@@ -527,6 +591,56 @@
       "source": "src/lib/table/table-factory.js#AMBGridGetRowPosition",
       "uses": [
         "controller.getRowPosition",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetSearchState",
+      "name": "AMBGridGetSearchState",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetSearchState",
+      "uses": [
+        "controller.getSearchState",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBSearchState"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetSorters",
+      "name": "AMBGridGetSorters",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetSorters",
+      "uses": [
+        "controller.getSorters",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBSorter"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridHeaderFilterAction",
+      "name": "AMBGridHeaderFilterAction",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridHeaderFilterAction",
+      "uses": [
+        "controller.reloadHeaderFilter",
+        "controller.setHeaderFilterFocus",
         "type.AMBTableController"
       ],
       "references": [],
@@ -876,6 +990,21 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridSearchAction",
+      "name": "AMBGridSearchAction",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSearchAction",
+      "uses": [
+        "controller.clearSearch",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridSearchData",
       "name": "AMBGridSearchData",
       "family": "Callbacks",
@@ -984,8 +1113,24 @@
       ],
       "references": [
         "AMBFilterCallback",
-        "AMBFilterDefinition"
+        "AMBFilterDefinition",
+        "AMBFilterGroup"
       ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetHeaderFilterValue",
+      "name": "AMBGridSetHeaderFilterValue",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetHeaderFilterValue",
+      "uses": [
+        "controller.setHeaderFilterValue",
+        "type.AMBTableController"
+      ],
+      "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -1096,6 +1241,68 @@
       "references": [
         "Promise"
       ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetSearchFields",
+      "name": "AMBGridSetSearchFields",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetSearchFields",
+      "uses": [
+        "controller.setSearchFields",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetSearchOptions",
+      "name": "AMBGridSetSearchOptions",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetSearchOptions",
+      "uses": [
+        "controller.setSearchOptions",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBSearchMatchOptions"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetSearchQuery",
+      "name": "AMBGridSetSearchQuery",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetSearchQuery",
+      "uses": [
+        "controller.setSearchQuery",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetSort",
+      "name": "AMBGridSetSort",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetSort",
+      "uses": [
+        "controller.setSort",
+        "type.AMBTableController"
+      ],
+      "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -3676,11 +3883,33 @@
       "kind": "typedef",
       "source": "src/lib/table/table-factory.js#AMBFilterDefinition",
       "uses": [
+        "controller.setFilter",
+        "type.AMBFilterGroup",
         "type.AMBGridSetFilter"
       ],
-      "references": [],
+      "references": [
+        "AMBFilterCallback"
+      ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBFilterGroup",
+      "name": "AMBFilterGroup",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBFilterGroup",
+      "uses": [
+        "controller.setFilter",
+        "type.AMBGridSetFilter"
+      ],
+      "references": [
+        "AMBFilterDefinition",
+        "AMBFilterGroup"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "type.AMBFloatingMessagesOptions",
@@ -3732,6 +3961,21 @@
       "source": "src/lib/table/table-factory.js#AMBGridValidationResult",
       "uses": [
         "type.AMBGridCellValidator"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBHeaderFilter",
+      "name": "AMBHeaderFilter",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBHeaderFilter",
+      "uses": [
+        "controller.getHeaderFilters",
+        "type.AMBGridGetHeaderFilters"
       ],
       "references": [],
       "classification": "PUBLIC",
@@ -4512,6 +4756,21 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.AMBSearchMatchOptions",
+      "name": "AMBSearchMatchOptions",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBSearchMatchOptions",
+      "uses": [
+        "controller.setSearchOptions",
+        "type.AMBGridSetSearchOptions"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.AMBSearchOptions",
       "name": "AMBSearchOptions",
       "family": "Public Types",
@@ -4555,6 +4814,21 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.AMBSearchState",
+      "name": "AMBSearchState",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBSearchState",
+      "uses": [
+        "controller.getSearchState",
+        "type.AMBGridGetSearchState"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.AMBSelectionColumnOptions",
       "name": "AMBSelectionColumnOptions",
       "family": "Public Types",
@@ -4592,6 +4866,21 @@
       "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
+    },
+    {
+      "id": "type.AMBSorter",
+      "name": "AMBSorter",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBSorter",
+      "uses": [
+        "controller.getSorters",
+        "type.AMBGridGetSorters"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "type.AMBTableController",
@@ -4891,6 +5180,8 @@
         "AMBGridCheckCellHeight",
         "AMBGridClearData",
         "AMBGridClearFilter",
+        "AMBGridClearHeaderFilter",
+        "AMBGridClearSort",
         "AMBGridColumnVisibilityOperation",
         "AMBGridColumnVisible",
         "AMBGridDataCountGetter",
@@ -4906,9 +5197,14 @@
         "AMBGridGetColumnLayout",
         "AMBGridGetColumnWidth",
         "AMBGridGetFilters",
+        "AMBGridGetHeaderFilterValue",
+        "AMBGridGetHeaderFilters",
         "AMBGridGetPage",
         "AMBGridGetPageSize",
         "AMBGridGetRowPosition",
+        "AMBGridGetSearchState",
+        "AMBGridGetSorters",
+        "AMBGridHeaderFilterAction",
         "AMBGridImport",
         "AMBGridMoveColumn",
         "AMBGridMoveRow",
@@ -4929,6 +5225,7 @@
         "AMBGridRowHeightOperation",
         "AMBGridScrollToColumn",
         "AMBGridScrollToRow",
+        "AMBGridSearchAction",
         "AMBGridSearchData",
         "AMBGridSetCellValue",
         "AMBGridSetColumnLayout",
@@ -4936,6 +5233,7 @@
         "AMBGridSetColumnWidth",
         "AMBGridSetColumns",
         "AMBGridSetFilter",
+        "AMBGridSetHeaderFilterValue",
         "AMBGridSetHeight",
         "AMBGridSetMaxHeight",
         "AMBGridSetMaxPage",
@@ -4943,6 +5241,10 @@
         "AMBGridSetPage",
         "AMBGridSetPageSize",
         "AMBGridSetPageToRow",
+        "AMBGridSetSearchFields",
+        "AMBGridSetSearchOptions",
+        "AMBGridSetSearchQuery",
+        "AMBGridSetSort",
         "AMBGridUpdateColumnDefinition",
         "AMBGridUpdateData",
         "AMBGridUpdateOrAddData",
@@ -7304,6 +7606,32 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.filter-methods.js.setHeaderFilterFocus.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/filter-methods.js#setHeaderFilterFocus",
+      "uses": [
+        "controller.setHeaderFilterFocus"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.filter-methods.js.setHeaderFilterValue.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/filter-methods.js#setHeaderFilterValue",
+      "uses": [
+        "controller.setHeaderFilterValue"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.getGroupElement.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -7772,6 +8100,32 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.search-methods.js.setSearchFields.param.fields",
+      "name": "param.fields",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/search-methods.js#setSearchFields",
+      "uses": [
+        "controller.setSearchFields"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.search-methods.js.setSearchOptions.param.options",
+      "name": "param.options",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/search-methods.js#setSearchOptions",
+      "uses": [
+        "controller.setSearchOptions"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.activeSheet.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8010,6 +8364,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridHeaderFilterAction.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridHeaderFilterAction",
+      "uses": [
+        "type.AMBGridHeaderFilterAction"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridImport.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8057,6 +8424,45 @@
       "source": "src/lib/table/table-factory.js#AMBGridSetColumnTitle",
       "uses": [
         "type.AMBGridSetColumnTitle"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetHeaderFilterValue.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetHeaderFilterValue",
+      "uses": [
+        "type.AMBGridSetHeaderFilterValue"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetSearchFields.param.fields",
+      "name": "param.fields",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetSearchFields",
+      "uses": [
+        "type.AMBGridSetSearchFields"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetSearchOptions.param.options",
+      "name": "param.options",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetSearchOptions",
+      "uses": [
+        "type.AMBGridSetSearchOptions"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

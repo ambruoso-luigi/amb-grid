@@ -310,6 +310,113 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Current AMB global search state.
+ * @typedef {object} AMBSearchState
+ * @property {string} query - Current search query.
+ * @property {string[]} selectedFields - Selected application fields.
+ * @property {boolean} caseSensitive - Whether case is significant.
+ * @property {boolean} wholeWord - Whether whole-word matching is enabled.
+ */
+
+/**
+ * Options for AMB global search matching.
+ * @typedef {object} AMBSearchMatchOptions
+ * @property {boolean} [caseSensitive] - Match letter case.
+ * @property {boolean} [wholeWord] - Match whole words.
+ */
+
+/**
+ * A current header filter.
+ * @typedef {object} AMBHeaderFilter
+ * @property {string} field - Column field.
+ * @property {unknown} type - Runtime comparison type.
+ * @property {unknown} value - Current filter value.
+ */
+
+/**
+ * A current sort criterion.
+ * @typedef {object} AMBSorter
+ * @property {unknown} column - Resolved column component.
+ * @property {unknown} field - Column field, if present.
+ * @property {unknown} dir - Requested sorting direction.
+ */
+
+/**
+ * @callback AMBGridSetSearchQuery
+ * @param {unknown} [query] - Value converted to a search string.
+ * @returns {boolean} Whether search is available.
+ */
+
+/**
+ * @callback AMBGridSearchAction
+ * @returns {boolean} Whether search is available.
+ */
+
+/**
+ * @callback AMBGridGetSearchState
+ * @returns {AMBSearchState} Current search state.
+ */
+
+/**
+ * @callback AMBGridSetSearchFields
+ * @param {string[]|null|false|0|''} [fields] - Application fields to search.
+ * @returns {boolean} Whether search is available.
+ */
+
+/**
+ * @callback AMBGridSetSearchOptions
+ * @param {AMBSearchMatchOptions|null|false|0|''} [options] - Matching options.
+ * @returns {boolean} Whether search is available.
+ */
+
+/**
+ * @callback AMBGridGetHeaderFilters
+ * @returns {AMBHeaderFilter[]} Active header filters.
+ */
+
+/**
+ * @callback AMBGridGetHeaderFilterValue
+ * @param {unknown} columnLookup - Column lookup.
+ * @returns {unknown} Header filter value, or undefined when unavailable.
+ */
+
+/**
+ * @callback AMBGridSetHeaderFilterValue
+ * @param {unknown} columnLookup - Column lookup.
+ * @param {unknown} value - Header filter value.
+ * @returns {void|false} False when the column is unavailable.
+ */
+
+/**
+ * @callback AMBGridHeaderFilterAction
+ * @param {unknown} columnLookup - Column lookup.
+ * @returns {void|false} False when the column or operation is unavailable.
+ */
+
+/**
+ * @callback AMBGridClearHeaderFilter
+ * @returns {void} No return value.
+ */
+
+/**
+ * @callback AMBGridGetSorters
+ * @returns {AMBSorter[]} Current sorting criteria.
+ */
+
+/**
+ * @callback AMBGridSetSort
+ * @param {unknown} sort - Column lookup or array of sorter definitions.
+ * @param {unknown} [dir] - Direction for a single column.
+ * @returns {void} No return value.
+ */
+
+/**
+ * @callback AMBGridClearSort
+ * @returns {void} No return value.
+ */
+
+/**
+ * Evaluate a row using an application filter.
  * @callback AMBFilterCallback
  * @param {object} data - Row data to evaluate.
  * @param {object} [params] - Optional callback parameters.
@@ -317,11 +424,17 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * A programmatic field filter or custom predicate.
  * @typedef {object} AMBFilterDefinition
- * @property {string} field - Field name to filter.
- * @property {string} type - Filter comparison type.
- * @property {unknown} value - Value to compare.
+ * @property {string|AMBFilterCallback} field - Field name or custom row predicate.
+ * @property {string|object} [type] - Comparison type, or custom predicate parameters.
+ * @property {unknown} [value] - Value to compare.
  * @property {object} [params] - Optional filter parameters.
+ */
+
+/**
+ * Nested programmatic filter definitions.
+ * @typedef {Array<AMBFilterDefinition|AMBFilterGroup>} AMBFilterGroup
  */
 
 /**
@@ -332,9 +445,10 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
 
 /**
  * @callback AMBGridSetFilter
- * @param {string|AMBFilterCallback|AMBFilterDefinition[]} filter - Field, custom callback, or filter definitions.
+ * @param {string|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup} filter - Field, custom callback, or nested filter definitions.
  * @param {string|object} [typeOrParams] - Filter type for a field, or callback parameters.
  * @param {unknown} [value] - Filter value for a field filter.
+ * @param {object} [params] - Additional filter parameters.
  * @returns {unknown}
  */
 
@@ -829,26 +943,26 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} setRangeStartBound - Update the runtime start bound of one selected range.
  * @property {Function} setRangeEndBound - Update the runtime end bound of one selected range.
  * @property {Function} removeRange - Remove one selected range from the runtime selection.
- * @property {Function} setSearchQuery - Set the global search query.
- * @property {Function} clearSearch - Clear global search state.
- * @property {Function} getSearchState - Return search query and selected search fields.
- * @property {Function} setSearchFields - Set the active search fields.
- * @property {Function} setSearchOptions - Set case-sensitive and whole-word search options.
- * @property {Function} getHeaderFilters - Return the current column header filters.
- * @property {Function} getHeaderFilterValue - Return the current header filter value for a column.
- * @property {Function} setHeaderFilterValue - Set the header filter value for a column.
- * @property {Function} setHeaderFilterFocus - Move focus to a column header filter.
- * @property {Function} reloadHeaderFilter - Rebuild a column's runtime header filter and re-evaluate its editor parameters.
- * @property {Function} clearHeaderFilter - Clear all column header filters.
+ * @property {AMBGridSetSearchQuery} setSearchQuery - Set the global search query.
+ * @property {AMBGridSearchAction} clearSearch - Clear global search state.
+ * @property {AMBGridGetSearchState} getSearchState - Return search query and selected search fields.
+ * @property {AMBGridSetSearchFields} setSearchFields - Set the active search fields.
+ * @property {AMBGridSetSearchOptions} setSearchOptions - Set case-sensitive and whole-word search options.
+ * @property {AMBGridGetHeaderFilters} getHeaderFilters - Return the current column header filters.
+ * @property {AMBGridGetHeaderFilterValue} getHeaderFilterValue - Return the current header filter value for a column.
+ * @property {AMBGridSetHeaderFilterValue} setHeaderFilterValue - Set the header filter value for a column.
+ * @property {AMBGridHeaderFilterAction} setHeaderFilterFocus - Move focus to a column header filter.
+ * @property {AMBGridHeaderFilterAction} reloadHeaderFilter - Rebuild a column's runtime header filter and re-evaluate its editor parameters.
+ * @property {AMBGridClearHeaderFilter} clearHeaderFilter - Clear all column header filters.
  * @property {AMBGridRefreshFilter} refreshFilter - Re-run the filters currently applied to the grid.
  * @property {AMBGridGetFilters} getFilters - Return the current developer-managed filters.
  * @property {AMBGridFilterMutator} addFilter - Add a programmatic filter.
  * @property {AMBGridSetFilter} setFilter - Replace the developer-managed programmatic filters.
  * @property {AMBGridFilterMutator} removeFilter - Remove a programmatic filter.
  * @property {AMBGridClearFilter} clearFilter - Clear developer-managed filters while preserving global search.
- * @property {Function} getSorters - Return the current grid sorter definitions.
- * @property {Function} setSort - Apply one or more grid sorters.
- * @property {Function} clearSort - Clear the current grid sorting.
+ * @property {AMBGridGetSorters} getSorters - Return the current grid sorter definitions.
+ * @property {AMBGridSetSort} setSort - Apply one or more grid sorters.
+ * @property {AMBGridClearSort} clearSort - Clear the current grid sorting.
  * @property {AMBGridGetAjaxUrl} getAjaxUrl - Return the current AJAX data URL.
  * @property {AMBGridDataGetter} getData - Return the current grid row data.
  * @property {AMBGridDataCountGetter} getDataCount - Return the number of rows in the requested range.

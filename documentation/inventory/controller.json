@@ -678,7 +678,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/search-methods.js#setSearchQuery",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearSearch",
@@ -689,7 +689,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/search-methods.js#clearSearch",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getSearchState",
@@ -700,7 +700,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/search-methods.js#getSearchState",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setSearchFields",
@@ -711,7 +711,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/search-methods.js#setSearchFields",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setSearchOptions",
@@ -722,7 +722,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/search-methods.js#setSearchOptions",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getHeaderFilters",
@@ -733,7 +733,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#getHeaderFilters",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getHeaderFilterValue",
@@ -744,7 +744,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#getHeaderFilterValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setHeaderFilterValue",
@@ -755,7 +755,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#setHeaderFilterValue",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setHeaderFilterFocus",
@@ -766,7 +766,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#setHeaderFilterFocus",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.reloadHeaderFilter",
@@ -777,7 +777,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#reloadHeaderFilter",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearHeaderFilter",
@@ -788,7 +788,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#clearHeaderFilter",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.refreshFilter",
@@ -799,7 +799,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#refreshFilter",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getFilters",
@@ -810,7 +810,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#getFilters",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.addFilter",
@@ -821,7 +821,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#addFilter",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setFilter",
@@ -832,7 +832,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#setFilter",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.removeFilter",
@@ -843,7 +843,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#removeFilter",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearFilter",
@@ -854,7 +854,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/filter-methods.js#clearFilter",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getSorters",
@@ -865,7 +865,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/sort-methods.js#getSorters",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setSort",
@@ -876,7 +876,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/sort-methods.js#setSort",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearSort",
@@ -887,7 +887,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/sort-methods.js#clearSort",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getAjaxUrl",

@@ -1,3 +1,4 @@
+/** @import { AMBSearchState, AMBSearchMatchOptions } from '../table-factory.js' */
 /**
  * Creates the global-search methods exposed by the AMB Grid controller.
  *
@@ -13,9 +14,11 @@ export const createSearchMethods = ({ searchController }) => ({
      *
      * The configured search fields and options are reused. Applying a query may
      * change which rows are active or visible, but it does not directly modify
-     * row data or CRUD state.
+     * row data or CRUD state. Empty or whitespace-only queries remove the global
+     * search filter; other filters remain active. Falsy values become an empty
+     * query, and other values are converted to strings.
      *
-     * @param {*} query - Search value.
+     * @param {unknown} [query] - Search value.
      * @returns {boolean} `true` when search is available, otherwise `false`.
      */
     setSearchQuery(query) {
@@ -49,7 +52,7 @@ export const createSearchMethods = ({ searchController }) => ({
      * configured, a new empty state object with a new `selectedFields` array is
      * returned.
      *
-     * @returns {object} Current global search state.
+     * @returns {AMBSearchState} Current global search state.
      */
     getSearchState() {
         if (!searchController) {
@@ -69,9 +72,10 @@ export const createSearchMethods = ({ searchController }) => ({
      *
      * Field validation and normalization are handled by the configured search
      * system. Updating the fields may immediately change which rows are active
-     * or visible.
+     * or visible. Unknown fields are discarded; an empty selection or no
+     * available requested fields selects all available search fields.
      *
-     * @param {string[]} fields - Field names to search.
+     * @param {string[]|null|false|0|''} [fields] - Field names to search.
      * @returns {boolean} `true` when search is available, otherwise `false`.
      */
     setSearchFields(fields) {
@@ -87,7 +91,7 @@ export const createSearchMethods = ({ searchController }) => ({
      * Supported options include `caseSensitive` and `wholeWord`. Updating these
      * options may immediately change which rows are active or visible.
      *
-     * @param {object} options - Search options.
+     * @param {AMBSearchMatchOptions|null|false|0|''} [options] - Search options.
      * @param {boolean} [options.caseSensitive] - Match letter case.
      * @param {boolean} [options.wholeWord] - Match whole words.
      * @returns {boolean} `true` when search is available, otherwise `false`.
