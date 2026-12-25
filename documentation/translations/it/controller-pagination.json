@@ -1,0 +1,172 @@
+[
+  {
+    "id": "controller.getPage.description",
+    "hash": "45218b8e5045d87dcdbd6b8a21ba30bf52e95f7281c2e45656a4e0fe5818e78a",
+    "text": "Restituisce il numero della pagina corrente.\n\nLe pagine partono da 1. Senza paginazione il modulo espone comunque il proprio stato, inizialmente 1; il tipo mantiene `false` per compatibilità."
+  },
+  {
+    "id": "controller.getPage.implementation.returns",
+    "hash": "d51fcc78f57ec5ba60bcc748d1e2bd5de835fe512862c51ab1db5eefe30d2110",
+    "text": "Numero della pagina corrente o valore di compatibilità."
+  },
+  {
+    "id": "controller.getPage.returns",
+    "hash": "d51fcc78f57ec5ba60bcc748d1e2bd5de835fe512862c51ab1db5eefe30d2110",
+    "text": "Numero della pagina corrente o valore di compatibilità."
+  },
+  {
+    "id": "controller.getPageMax.description",
+    "hash": "c9345096dc54e121bc13466ca58f3abf877d75ce29318f2b36bf1a75cea884a8",
+    "text": "Restituisce il numero massimo di pagina disponibile.\n\nSenza paginazione il modulo espone comunque il proprio stato, inizialmente 1; il tipo mantiene `false` per compatibilità."
+  },
+  {
+    "id": "controller.getPageMax.implementation.returns",
+    "hash": "579a5883902dda55e26d238f9f0e6aafeba2302c35a95fbae2951c00eb2dc53e",
+    "text": "Numero massimo di pagina o valore di compatibilità."
+  },
+  {
+    "id": "controller.getPageMax.returns",
+    "hash": "579a5883902dda55e26d238f9f0e6aafeba2302c35a95fbae2951c00eb2dc53e",
+    "text": "Numero massimo di pagina o valore di compatibilità."
+  },
+  {
+    "id": "controller.getPageSize.description",
+    "hash": "bde2bbf345362e68ed5e87f8827f5ce0802a209b4ec7710d9dcde66e14b44305",
+    "text": "Restituisce il numero di righe consentite per pagina."
+  },
+  {
+    "id": "controller.getPageSize.implementation.returns",
+    "hash": "8450c946f5be8a6c0caf3613e0a5f92fc8b5c4f8628dab4816aaa1fbfba93708",
+    "text": "Dimensione corrente, inizialmente 0 senza paginazione, oppure true per tutte le righe."
+  },
+  {
+    "id": "controller.getPageSize.returns",
+    "hash": "8450c946f5be8a6c0caf3613e0a5f92fc8b5c4f8628dab4816aaa1fbfba93708",
+    "text": "Dimensione corrente, inizialmente 0 senza paginazione, oppure true per tutte le righe."
+  },
+  {
+    "id": "controller.nextPage.description",
+    "hash": "ff768716f2be7e8c3484103609cc2cc7f838f47c11bd190d7c9aff68012e24ea",
+    "text": "Mostra la pagina successiva.\n\nAlla pagina finale la Promise viene rifiutata. La paginazione remota può richiedere dati al backend; gli errori di caricamento possono essere segnalati tramite `dataLoadError` senza rifiutare la Promise. L’operazione non salva, valida o conferma le modifiche CRUD pendenti e il caricamento remoto può sostituire i dati locali."
+  },
+  {
+    "id": "controller.nextPage.implementation.returns",
+    "hash": "47e17d43df2e45db4ed3281cae085f5d048204bfb41b4a3dd87696cc62c25216",
+    "text": "Promise risolta con `undefined` al completamento."
+  },
+  {
+    "id": "controller.nextPage.returns",
+    "hash": "47e17d43df2e45db4ed3281cae085f5d048204bfb41b4a3dd87696cc62c25216",
+    "text": "Promise risolta con `undefined` al completamento."
+  },
+  {
+    "id": "controller.previousPage.description",
+    "hash": "5da4b0842da97a285bc14a7ae37a36f1322cdb04980ee524dea0684e36fc8af3",
+    "text": "Mostra la pagina precedente.\n\nAlla prima pagina la Promise viene rifiutata. La paginazione remota può richiedere dati al backend; gli errori di caricamento possono essere segnalati tramite `dataLoadError` senza rifiutare la Promise. L’operazione non salva, valida o conferma le modifiche CRUD pendenti e il caricamento remoto può sostituire i dati locali."
+  },
+  {
+    "id": "controller.previousPage.implementation.returns",
+    "hash": "47e17d43df2e45db4ed3281cae085f5d048204bfb41b4a3dd87696cc62c25216",
+    "text": "Promise risolta con `undefined` al completamento."
+  },
+  {
+    "id": "controller.previousPage.returns",
+    "hash": "47e17d43df2e45db4ed3281cae085f5d048204bfb41b4a3dd87696cc62c25216",
+    "text": "Promise risolta con `undefined` al completamento."
+  },
+  {
+    "id": "controller.setMaxPage.description",
+    "hash": "b016e5a700fd2b7e422246ac93179492f27113a33b68c7b495ce5c4a12b9643c",
+    "text": "Modifica la pagina massima disponibile nella griglia.\n\nIl valore viene inoltrato al motore di paginazione. Se la pagina corrente supera il nuovo limite, la griglia può passare alla nuova pagina finale ed eseguire il relativo aggiornamento locale o una richiesta remota.\n\nQuesta operazione non salva, valida o conferma automaticamente le modifiche AMB Grid pendenti."
+  },
+  {
+    "id": "controller.setMaxPage.implementation.params.max",
+    "hash": "c7832157d429370ec38760bda0ad31d5e0a8f6cccfcc77039d1a06b1cc74d27f",
+    "text": "Valore massimo interpretato come intero; i valori non validi o zero diventano 1."
+  },
+  {
+    "id": "controller.setMaxPage.params.max",
+    "hash": "c7832157d429370ec38760bda0ad31d5e0a8f6cccfcc77039d1a06b1cc74d27f",
+    "text": "Valore massimo interpretato come intero; i valori non validi o zero diventano 1."
+  },
+  {
+    "id": "controller.setPage.description",
+    "hash": "0c340145081395c29da743352f2973c6e0277f7564d1f4b56718d5dfab070162",
+    "text": "Mostra la pagina richiesta.\n\nLe pagine partono da 1. Sono accettate stringhe numeriche e `first`, `prev`, `next` e `last`. Le richieste locali fuori intervallo vengono rifiutate. La paginazione remota può richiedere dati al backend e non applica gli stessi limiti. Una Promise completata restituisce `undefined`; gli errori di caricamento remoto possono essere segnalati tramite `dataLoadError` senza rifiutarla. La paginazione non salva, valida o conferma le modifiche CRUD pendenti e il caricamento remoto può sostituire i dati locali."
+  },
+  {
+    "id": "controller.setPage.implementation.params.page",
+    "hash": "d0287a8e8e17ac924e75a7a9a929b83d591ac1649caf6ff7db97efb599616f6f",
+    "text": "Numero, stringa numerica o destinazione denominata."
+  },
+  {
+    "id": "controller.setPage.implementation.returns",
+    "hash": "50e8a578fb68a6575d1d7cf60be11f44ccd586f0b19f7f6e6a58736c371a70eb",
+    "text": "Promise per il completamento dell’operazione sulla pagina."
+  },
+  {
+    "id": "controller.setPage.params.page",
+    "hash": "d0287a8e8e17ac924e75a7a9a929b83d591ac1649caf6ff7db97efb599616f6f",
+    "text": "Numero, stringa numerica o destinazione denominata."
+  },
+  {
+    "id": "controller.setPage.returns",
+    "hash": "50e8a578fb68a6575d1d7cf60be11f44ccd586f0b19f7f6e6a58736c371a70eb",
+    "text": "Promise per il completamento dell’operazione sulla pagina."
+  },
+  {
+    "id": "controller.setPageSize.description",
+    "hash": "10303424960c531c7de196a6870db101dcecb7b2916bfc0628af715f27dd7890",
+    "text": "Modifica il numero di righe visualizzate per pagina.\n\nQuando la paginazione è attiva, i valori numerici positivi sono interpretati come interi; `true` seleziona tutte le righe. L’operazione richiede la pagina 1 anche se la dimensione numerica non è valida. Con la paginazione remota può richiedere dati al backend e sostituire i dati locali. Non salva, valida o conferma le modifiche CRUD pendenti. Gli errori di caricamento remoto possono essere segnalati tramite `dataLoadError` senza rifiutare la Promise."
+  },
+  {
+    "id": "controller.setPageSize.implementation.params.size",
+    "hash": "b43542ed029b28421de5d0e3c61222a28e6f26910fbc9bc28026b59ebf8180c1",
+    "text": "Numero di righe, stringa numerica oppure true per tutte le righe."
+  },
+  {
+    "id": "controller.setPageSize.implementation.returns",
+    "hash": "ef076f1138d995281d5535ca790802a7f5cc8e8156be23a2bd83c4ab5d99819f",
+    "text": "Promise risolta con `undefined`, oppure false se la paginazione è disabilitata."
+  },
+  {
+    "id": "controller.setPageSize.params.size",
+    "hash": "b43542ed029b28421de5d0e3c61222a28e6f26910fbc9bc28026b59ebf8180c1",
+    "text": "Numero di righe, stringa numerica oppure true per tutte le righe."
+  },
+  {
+    "id": "controller.setPageSize.returns",
+    "hash": "ef076f1138d995281d5535ca790802a7f5cc8e8156be23a2bd83c4ab5d99819f",
+    "text": "Promise risolta con `undefined`, oppure false se la paginazione è disabilitata."
+  },
+  {
+    "id": "controller.setPageToRow.description",
+    "hash": "a48069a9f38a8c5a46241661ecde698831764ef8c186f34bbb37ba0dce4a8cd3",
+    "text": "Mostra la pagina locale che contiene la riga richiesta.\n\nGli identificativi backend e quelli temporanei AMB Grid sono risolti tramite il livello CRUD. Gli altri valori di ricerca della riga supportati mantengono il comportamento consueto.\n\nCon la paginazione remota non è possibile determinare la pagina di una riga non caricata senza specifico supporto backend.\n\nLa Promise viene rifiutata se la riga manca, è filtrata o non è visualizzata, oppure se la paginazione è disabilitata. Gli errori di caricamento remoto possono essere segnalati tramite `dataLoadError` senza rifiutarla. L’operazione non salva, valida o conferma le modifiche CRUD pendenti; il caricamento remoto può sostituire i dati locali."
+  },
+  {
+    "id": "controller.setPageToRow.implementation.params.identifier",
+    "hash": "d37e1589486268ebc9bb86702f9462ee50797b1f989cabd91a60f4e1d2fe67af",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.setPageToRow.implementation.returns",
+    "hash": "9d5d1918c80667061be3b966b6e2b5d650da10bbe53d66339da08678bec2b46c",
+    "text": "Promise risolta con `undefined`, oppure rifiutata se la paginazione o la riga visualizzata non è disponibile."
+  },
+  {
+    "id": "controller.setPageToRow.params.identifier",
+    "hash": "d37e1589486268ebc9bb86702f9462ee50797b1f989cabd91a60f4e1d2fe67af",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.setPageToRow.returns",
+    "hash": "9d5d1918c80667061be3b966b6e2b5d650da10bbe53d66339da08678bec2b46c",
+    "text": "Promise risolta con `undefined`, oppure rifiutata se la paginazione o la riga visualizzata non è disponibile."
+  },
+  {
+    "id": "type.AMBPageSelector.description",
+    "hash": "0c53601fa66a9b7fdb805e0a69523fc671f995d06c05deb091f3eb5868142d52",
+    "text": "Numero di pagina, stringa numerica o destinazione di navigazione denominata."
+  }
+]

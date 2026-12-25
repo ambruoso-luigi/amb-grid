@@ -708,11 +708,13 @@ test('validates all real public inventories using one shared extraction', async 
   const searchMethods = ['setSearchQuery', 'clearSearch', 'getSearchState', 'setSearchFields', 'setSearchOptions', 'getHeaderFilters', 'getHeaderFilterValue', 'setHeaderFilterValue', 'setHeaderFilterFocus', 'reloadHeaderFilter', 'clearHeaderFilter', 'refreshFilter', 'getFilters', 'addFilter', 'setFilter', 'removeFilter', 'clearFilter', 'getSorters', 'setSort', 'clearSort'].map(name => `controller.${name}`).sort();
   const searchTypes = ['AMBSearchState', 'AMBSearchMatchOptions', 'AMBHeaderFilter', 'AMBFilterDefinition', 'AMBFilterGroup', 'AMBFilterSnapshot', 'AMBFilterSnapshotGroup', 'AMBSorter', 'AMBSortDefinition', 'AMBSortDirection'].map(name => `type.${name}`);
   const searchCallbacks = ['callback.AMBFilterCallback'];
+  const paginationMethods = ['getPage', 'getPageMax', 'getPageSize', 'setPage', 'nextPage', 'previousPage', 'setPageToRow', 'setPageSize', 'setMaxPage'].map(name => `controller.${name}`).sort();
+  const paginationTypes = ['type.AMBPageSelector'];
   const columnTypes = ['type.AMBColumnOptions', 'type.AMBColumnRuntimeDefinition', 'type.AMBColumnLayoutItem'];
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 113);
-  assert.equal(selectedController.length - publishedController.length, 71);
-  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods].sort());
+  assert.equal(publishedController.length, 122);
+  assert.equal(selectedController.length - publishedController.length, 62);
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...paginationMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
@@ -773,6 +775,18 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(destination.path, 'api/controller-search-sort');
     assert.equal(destination.anchor, `type-${index.get(id).name.toLowerCase()}`);
   }
+  for (const id of paginationMethods) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-pagination');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+    const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
+    assert.equal(method.publicContract.status, 'resolved', id);
+  }
+  for (const id of paginationTypes) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-pagination');
+    assert.equal(destination.anchor, `type-${index.get(id).name.toLowerCase()}`);
+  }
   assert.deepEqual(system.publication.resolve('callback.AMBGridRowPositionCallback'), { pageId: 'controller-rows-cells', path: 'api/controller-rows-cells', anchor: 'type-ambgridrowpositioncallback' });
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());
@@ -780,9 +794,9 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
-        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes].includes(symbol.id) ? 'typedef' : 'method');
+        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes].includes(symbol.id) ? 'typedef' : 'method');
       }
     }
   }
@@ -817,6 +831,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => editingMethods.some(id => entry.id.startsWith(`${id}.`))).length, 14);
   assert.equal(catalogEntries.filter(entry => [...validationMethods, ...validationTypes].some(id => entry.id.startsWith(`${id}.`))).length, 111);
   assert.equal(catalogEntries.filter(entry => [...searchMethods, ...searchTypes, ...searchCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 146);
+  assert.equal(catalogEntries.filter(entry => [...paginationMethods, ...paginationTypes].some(id => entry.id.startsWith(`${id}.`))).length, 34);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -869,6 +884,14 @@ test('validates all real public inventories using one shared extraction', async 
     for (const anchor of ['global-search', 'header-filters', 'programmatic-filters', 'sorting']) assert.ok(searchOutput.content.includes(`{#${anchor}}`));
     assert.ok(searchOutput.content.includes('../guides/sorting-pagination-filtering.md#filters'));
     assert.ok(searchOutput.content.includes('controller-data.md#getdata'));
+    const paginationOutput = generated.find(item => item.path === `${locale}/api/controller-pagination.md`);
+    assert.ok(paginationOutput);
+    assert.equal(paginationOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-pagination.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const id of paginationMethods) assert.ok(paginationOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
+    for (const id of paginationTypes) assert.ok(paginationOutput.content.includes(`{#type-${index.get(id).name.toLowerCase()}}`));
+    for (const anchor of ['reading', 'navigation', 'configuration']) assert.ok(paginationOutput.content.includes(`{#${anchor}}`));
+    assert.ok(paginationOutput.content.includes('../guides/sorting-pagination-filtering.md#pagination'));
+    assert.ok(paginationOutput.content.includes('controller-data.md#getdata'));
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
     assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));

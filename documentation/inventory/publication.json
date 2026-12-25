@@ -1036,57 +1036,80 @@
       "titleIt": "Paginazione",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "reading",
+          "title": "Reading pagination state",
+          "titleIt": "Consultazione",
           "symbols": [
             {
               "id": "controller.getPage",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getPageMax",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getPageSize",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "navigation",
+          "title": "Page navigation",
+          "titleIt": "Navigazione",
+          "symbols": [
             {
               "id": "controller.setPage",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.nextPage",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.previousPage",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.setPageSize",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.setMaxPage",
-              "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setPageToRow",
               "selected": true,
-              "published": false
+              "published": true
+            },
+            {
+              "id": "type.AMBPageSelector",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "configuration",
+          "title": "Pagination configuration",
+          "titleIt": "Configurazione",
+          "symbols": [
+            {
+              "id": "controller.setPageSize",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.setMaxPage",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload"
       ]
     },
     {

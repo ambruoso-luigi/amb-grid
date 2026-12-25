@@ -1233,7 +1233,9 @@
         "controller.setPageSize",
         "type.AMBTableController"
       ],
-      "references": [],
+      "references": [
+        "Promise"
+      ],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -4581,11 +4583,12 @@
       "kind": "typedef",
       "source": "src/lib/table/table-factory.js#AMBPageSelector",
       "uses": [
+        "controller.setPage",
         "type.AMBGridSetPage"
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBPaginationOptions",
@@ -5833,6 +5836,7 @@
         "controller.setColumnTitle",
         "controller.setData",
         "controller.setPage",
+        "controller.setPageSize",
         "controller.setPageToRow",
         "controller.undo",
         "controller.updateColumnDefinition",
@@ -5907,6 +5911,7 @@
         "type.AMBGridScrollToRow",
         "type.AMBGridSetColumnTitle",
         "type.AMBGridSetPage",
+        "type.AMBGridSetPageSize",
         "type.AMBGridSetPageToRow",
         "type.AMBGridUpdateColumnDefinition",
         "type.AMBGridUpdateData",
@@ -7874,14 +7879,40 @@
       "documentation": "not-published"
     },
     {
-      "id": "type.inline.src.lib.table.controller.pagination-methods.js.setPage.param.page",
-      "name": "param.page",
+      "id": "type.inline.src.lib.table.controller.pagination-methods.js.getPageSize.returns.return",
+      "name": "returns.return",
       "family": "Public Types",
       "category": "Inline structured or literal",
       "kind": "inline-type",
-      "source": "src/lib/table/controller/pagination-methods.js#setPage",
+      "source": "src/lib/table/controller/pagination-methods.js#getPageSize",
       "uses": [
-        "controller.setPage"
+        "controller.getPageSize"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.pagination-methods.js.setPageSize.param.size",
+      "name": "param.size",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/pagination-methods.js#setPageSize",
+      "uses": [
+        "controller.setPageSize"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.pagination-methods.js.setPageSize.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/pagination-methods.js#setPageSize",
+      "uses": [
+        "controller.setPageSize"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -8437,6 +8468,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetPageSize.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridGetPageSize",
+      "uses": [
+        "type.AMBGridGetPageSize"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetRowPosition.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8523,6 +8567,32 @@
       "source": "src/lib/table/table-factory.js#AMBGridSetHeaderFilterValue",
       "uses": [
         "type.AMBGridSetHeaderFilterValue"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetPageSize.param.size",
+      "name": "param.size",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetPageSize",
+      "uses": [
+        "type.AMBGridSetPageSize"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetPageSize.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetPageSize",
+      "uses": [
+        "type.AMBGridSetPageSize"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

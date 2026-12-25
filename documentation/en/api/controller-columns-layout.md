@@ -31,7 +31,7 @@ definitions should be treated as read-only.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L687) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L31)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L688) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L31)
 
 </div>
 
@@ -68,7 +68,7 @@ operations. <code>false</code> means the column or operation is unavailable.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L724) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L206)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L725) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L206)
 
 </div>
 
@@ -99,7 +99,7 @@ methods for normal application operations. <code>false</code> means unavailable.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L237)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L732) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L237)
 
 </div>
 
@@ -131,7 +131,7 @@ or operation is unavailable, unless the engine returns <code>false</code> as tit
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L467)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L732) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L467)
 
 </div>
 
@@ -175,7 +175,7 @@ changes through <code>grid.table</code> can bypass this AMB synchronization.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L693) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L84)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L694) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L84)
 
 </div>
 
@@ -220,7 +220,7 @@ in which case the operation is rejected.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L701) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L119)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L702) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L119)
 
 </div>
 
@@ -262,7 +262,7 @@ which case the operation is rejected.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L710) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L152)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L711) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L152)
 
 </div>
 
@@ -305,7 +305,7 @@ through <code>grid.table</code>; errors are propagated without rollback.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L717) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L182)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L718) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L182)
 
 </div>
 
@@ -343,7 +343,7 @@ operations. <code>false</code> means unavailable or a hidden column result.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L738) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L319)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L739) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L319)
 
 </div>
 
@@ -377,7 +377,7 @@ column visibility and does not directly modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L781) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L481)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L782) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L481)
 
 </div>
 
@@ -410,7 +410,7 @@ definition or directly modifying row data and CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L781) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L494)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L782) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L494)
 
 </div>
 
@@ -443,7 +443,7 @@ does not directly modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L781) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L507)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L782) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L507)
 
 </div>
 
@@ -477,7 +477,7 @@ means unavailable.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L745) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L335)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L746) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L335)
 
 </div>
 
@@ -516,7 +516,7 @@ state are not modified. The component result is returned directly, while
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L752) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L354)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L753) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L354)
 
 </div>
 
@@ -554,7 +554,7 @@ Component. <code>false</code> means the column or operation is unavailable.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L760) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L376)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L761) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L376)
 
 </div>
 
@@ -591,7 +591,7 @@ modify row data or AMB Grid CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L806) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L807) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L24)
 
 </div>
 
@@ -625,7 +625,7 @@ CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L813) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L814) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L38)
 
 </div>
 
@@ -658,7 +658,7 @@ manages any resulting scrolling and layout updates.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L820) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L821) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/layout-methods.js#L51)
 
 </div>
 
@@ -687,7 +687,7 @@ directly.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L827) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L828) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L20)
 
 </div>
 
@@ -710,7 +710,7 @@ Use this around a short group of consecutive grid operations, then call
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L834) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L835) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L32)
 
 </div>
 
@@ -733,7 +733,7 @@ grid table.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L834) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L835) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/redraw-methods.js#L44)
 
 </div>
 
@@ -781,7 +781,7 @@ The operation changes only the viewport, not row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L788) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L529)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L789) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L529)
 
 </div>
 
@@ -820,7 +820,7 @@ modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L797) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L548)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L798) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/column-methods.js#L548)
 
 </div>
 
@@ -853,7 +853,7 @@ persisted layout. The returned structure should be treated as read-only.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L768) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L25)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L769) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L25)
 
 </div>
 
@@ -891,7 +891,7 @@ captured beforehand.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L774) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L43)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L775) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/persistence-methods.js#L43)
 
 </div>
 
@@ -910,7 +910,7 @@ type AMBColumnOptions = {[key: string]: unknown, field?: string, validation?: AM
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1394)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1395)
 
 </div>
 
@@ -924,7 +924,7 @@ type AMBColumnRuntimeDefinition = {[key: string]: unknown};
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L677)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L678)
 
 </div>
 
@@ -939,7 +939,7 @@ type AMBColumnLayoutItem = {[key: string]: unknown, columns?: AMBColumnLayoutIte
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L682)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L683)
 
 </div>
 

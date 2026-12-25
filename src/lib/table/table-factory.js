@@ -267,7 +267,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
 /** @typedef {ImageViewerOrigin} AMBImageViewerOrigin */
 
 /**
- * @typedef {number|'first'|'prev'|'next'|'last'} AMBPageSelector
+ * A page number, numeric string, or named navigation target.
+ * @typedef {number|string} AMBPageSelector
  */
 
 /**
@@ -277,24 +278,24 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
 
 /**
  * @callback AMBGridGetPageSize
- * @returns {number}
+ * @returns {number|true}
  */
 
 /**
  * @callback AMBGridSetPage
  * @param {AMBPageSelector} page - Page to display.
- * @returns {Promise<unknown>}
+ * @returns {Promise<void>}
  */
 
 /**
  * @callback AMBGridChangePage
- * @returns {Promise<unknown>}
+ * @returns {Promise<void>}
  */
 
 /**
  * @callback AMBGridSetPageSize
- * @param {number} size - Number of rows to display on each page.
- * @returns {unknown}
+ * @param {number|string|true} size - Number of rows, a numeric string, or true for all rows.
+ * @returns {Promise<void>|false}
  */
 
 /**
@@ -306,7 +307,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
 /**
  * @callback AMBGridSetPageToRow
  * @param {unknown} identifier - Row identifier or lookup value.
- * @returns {Promise<unknown>}
+ * @returns {Promise<void>}
  */
 
 /**

@@ -1,3 +1,5 @@
+/** @import { AMBPageSelector } from '../table-factory.js' */
+
 /**
  * Creates the pagination methods exposed by the AMB Grid controller.
  *
@@ -12,10 +14,10 @@ export const createPaginationMethods = ({ table, crud }) => ({
     /**
      * Returns the current page number.
      *
-     * Page numbers start at 1. The method returns `false` when pagination is
-     * disabled.
+     * Page numbers start at 1. Without pagination the module still exposes its
+     * current state, initially 1; the type retains `false` for compatibility.
      *
-     * @returns {number|false} Current page number, or `false` when pagination is disabled.
+     * @returns {number|false} Current page number or compatibility sentinel.
      */
     getPage() {
         return table.getPage();
@@ -24,9 +26,10 @@ export const createPaginationMethods = ({ table, crud }) => ({
     /**
      * Returns the maximum available page number.
      *
-     * The method returns `false` when pagination is disabled.
+     * Without pagination the module still exposes its current state, initially 1;
+     * the type retains `false` for compatibility.
      *
-     * @returns {number|false} Maximum page number, or `false` when pagination is disabled.
+     * @returns {number|false} Maximum page number or compatibility sentinel.
      */
     getPageMax() {
         return table.getPageMax();
@@ -35,7 +38,7 @@ export const createPaginationMethods = ({ table, crud }) => ({
     /**
      * Returns the number of rows allowed on each page.
      *
-     * @returns {number} Current page size.
+     * @returns {number|true} Current size, initially 0 without pagination, or true for all rows.
      */
     getPageSize() {
         return table.getPageSize();
@@ -44,15 +47,16 @@ export const createPaginationMethods = ({ table, crud }) => ({
     /**
      * Shows the requested page.
      *
-     * The page can be specified using a positive page number or one of the
-     * `"first"`, `"prev"`, `"next"` and `"last"` navigation values.
+     * Pages start at 1. Numeric strings and `first`, `prev`, `next`, and
+     * `last` are accepted. Local requests outside the available range reject.
+     * Remote pagination can request the backend and does not apply the same bounds.
+     * A fulfilled Promise resolves to `undefined`; remote loading errors can be
+     * reported through `dataLoadError` without rejecting it. Pagination does not
+     * save, validate or confirm pending CRUD changes, and remote loading can
+     * replace local data.
      *
-     * With remote pagination, changing page may start a data request. This
-     * method does not automatically save, validate or confirm pending AMB Grid
-     * changes. The returned Promise is the original page-change Promise.
-     *
-     * @param {number|'first'|'prev'|'next'|'last'} page - Page to display.
-     * @returns {Promise} Promise completed after the page change.
+     * @param {AMBPageSelector} page - Number, numeric string, or named target.
+     * @returns {Promise<void>} Promise for completion of the page operation.
      */
     setPage(page) {
         return table.setPage(page);
@@ -61,11 +65,12 @@ export const createPaginationMethods = ({ table, crud }) => ({
     /**
      * Shows the next page.
      *
-     * With remote pagination, changing page may start a data request. This
-     * method does not automatically save, validate or confirm pending AMB Grid
-     * changes. The returned Promise is not transformed.
+     * Rejects at the last page. Remote pagination can request the backend;
+     * loading errors can be reported through `dataLoadError` without rejecting
+     * the Promise. The operation does not save, validate or confirm pending CRUD
+     * changes and remote loading can replace local data.
      *
-     * @returns {Promise} Promise completed after the page change.
+     * @returns {Promise<void>} Promise resolving to `undefined` on completion.
      */
     nextPage() {
         return table.nextPage();
@@ -74,11 +79,12 @@ export const createPaginationMethods = ({ table, crud }) => ({
     /**
      * Shows the previous page.
      *
-     * With remote pagination, changing page may start a data request. This
-     * method does not automatically save, validate or confirm pending AMB Grid
-     * changes. The returned Promise is not transformed.
+     * Rejects at the first page. Remote pagination can request the backend;
+     * loading errors can be reported through `dataLoadError` without rejecting
+     * the Promise. The operation does not save, validate or confirm pending CRUD
+     * changes and remote loading can replace local data.
      *
-     * @returns {Promise} Promise completed after the page change.
+     * @returns {Promise<void>} Promise resolving to `undefined` on completion.
      */
     previousPage() {
         return table.previousPage();
@@ -87,14 +93,15 @@ export const createPaginationMethods = ({ table, crud }) => ({
     /**
      * Changes the number of rows displayed on each page.
      *
-     * With remote pagination, this setting may be ignored when the page size is
-     * controlled by the server.
+     * When pagination is enabled, positive numeric values are parsed as integers;
+     * `true` selects all rows. The operation requests page 1 even if the numeric
+     * size is invalid. With remote pagination this can request the backend and
+     * replace local data. It does not save, validate or confirm pending CRUD
+     * changes. Remote loading errors can be reported through `dataLoadError`
+     * without rejecting the Promise.
      *
-     * This method does not automatically save, validate, confirm pending AMB
-     * Grid changes, or move back to the first page.
-     *
-     * @param {number} size - Number of rows to display on each page.
-     * @returns {*} Result of the page-size update.
+     * @param {number|string|true} size - Number of rows, numeric string, or true for all rows.
+     * @returns {Promise<void>|false} Promise resolving to `undefined`, or false when pagination is disabled.
      */
     setPageSize(size) {
         return table.setPageSize(size);
@@ -110,7 +117,7 @@ export const createPaginationMethods = ({ table, crud }) => ({
      * This operation does not automatically save, validate or confirm pending AMB
      * Grid changes.
      *
-     * @param {*} max - Maximum page value accepted by the runtime engine.
+     * @param {unknown} max - Maximum page value parsed as an integer; invalid or zero values become 1.
      * @returns {void}
      */
     setMaxPage(max) {
@@ -127,11 +134,13 @@ export const createPaginationMethods = ({ table, crud }) => ({
      * With remote pagination, the page of a row that has not been loaded cannot
      * be determined without specific backend support.
      *
-     * This method does not automatically save, validate or confirm pending AMB
-     * Grid changes. The returned Promise is the original row-page Promise.
+     * A missing, filtered-out or otherwise undisplayed row rejects the Promise,
+     * as does disabled pagination. Remote loading errors can be reported through
+     * `dataLoadError` without rejecting it. This operation does not save, validate
+     * or confirm pending CRUD changes; remote loading can replace local data.
      *
-     * @param {*} identifier - Backend id, AMB temporary id, or supported row lookup value.
-     * @returns {Promise} Promise completed after the row page has been displayed.
+     * @param {unknown} identifier - Backend id, AMB temporary id, or supported row lookup value.
+     * @returns {Promise<void>} Promise resolving to `undefined`, or rejecting if pagination or the displayed row is unavailable.
      */
     setPageToRow(identifier) {
         const ambRow = crud.findRowByKey(identifier);

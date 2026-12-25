@@ -415,5 +415,71 @@
     "path": "guides/sorting-pagination-filtering",
     "anchor": "sorting",
     "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+  },
+  {
+    "symbol": "controller.getPage",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.getPageMax",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.getPageSize",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.setPage",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.nextPage",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.previousPage",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.setPageToRow",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.setPageSize",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.setMaxPage",
+    "path": "guides/sorting-pagination-filtering",
+    "anchor": "pagination",
+    "labels": { "it": "Paginazione", "en": "Pagination" }
+  },
+  {
+    "symbol": "controller.setPage",
+    "path": "guides/reading-loading-data",
+    "anchor": "replace",
+    "labels": { "it": "Caricamento dei dati", "en": "Loading data" }
+  },
+  {
+    "symbol": "controller.setPage",
+    "path": "guides/changes-save-payload",
+    "anchor": "payload",
+    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
   }
 ]

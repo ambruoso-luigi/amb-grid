@@ -2758,7 +2758,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#getPage",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getPageMax",
@@ -2769,7 +2769,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#getPageMax",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getPageSize",
@@ -2780,7 +2780,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#getPageSize",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setPage",
@@ -2791,7 +2791,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#setPage",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.nextPage",
@@ -2802,7 +2802,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#nextPage",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.previousPage",
@@ -2813,7 +2813,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#previousPage",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setPageSize",
@@ -2824,7 +2824,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#setPageSize",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setMaxPage",
@@ -2835,7 +2835,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#setMaxPage",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setPageToRow",
@@ -2846,7 +2846,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/pagination-methods.js#setPageToRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.alert",
