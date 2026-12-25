@@ -293,120 +293,84 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
     },
 
     /**
-     * Navigates to the previous editable cell from one managed Cell Component.
+     * Navigates from an identified cell toward the previous editable cell.
      *
-     * The AMB Grid row methods resolve `rowIdentifier`, while `column` is
-     * forwarded as a supported column lookup. Navigation starts from the
-     * resolved Cell Component and looks for the previous editable cell,
-     * continuing to the last editable cell of the previous displayed row when
-     * available. The runtime engine manages focus, scrolling and any editor.
+     * AMB Grid resolves the row using a backend id, temporary id or supported row lookup, then forwards the column lookup to the row. The initial horizontal search uses the active editor, if any; when it does not succeed, the adjacent row is searched relative to the identified cell.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * Unlike the global `grid.navigatePrev()`, this operation has an explicit
-     * cell context. Its runtime boolean result is returned directly; `false`
-     * also covers an unavailable cell or operation. No data or AMB Grid CRUD
-     * state is modified directly.
-     *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} Runtime navigation result, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} Runtime result, or false if the cell, operation or destination is unavailable.
      */
     navigateCellPrev(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'navigatePrev');
     },
 
     /**
-     * Navigates to the next editable cell from one managed Cell Component.
+     * Navigates from an identified cell toward the next editable cell.
      *
-     * The AMB Grid row methods resolve `rowIdentifier`, while `column` is
-     * forwarded as a supported column lookup. Navigation starts from the
-     * resolved Cell Component and looks for the next editable cell, continuing
-     * to the first editable cell of the next displayed row when available. The
-     * runtime engine manages focus, scrolling and any editor.
+     * AMB Grid resolves the row using a backend id, temporary id or supported row lookup, then forwards the column lookup to the row. The initial horizontal search uses the active editor, if any; when it does not succeed, the adjacent row is searched relative to the identified cell.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * Unlike the global `grid.navigateNext()`, this operation has an explicit
-     * cell context. Its runtime boolean result is returned directly; `false`
-     * also covers an unavailable cell or operation. No data or AMB Grid CRUD
-     * state is modified directly.
-     *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} Runtime navigation result, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} Runtime result, or false if the cell, operation or destination is unavailable.
      */
     navigateCellNext(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'navigateNext');
     },
 
     /**
-     * Navigates left from one managed Cell Component.
+     * Navigates from an identified cell toward the editable cell to the left.
      *
-     * The AMB Grid row methods resolve `rowIdentifier`, while `column` is
-     * forwarded as a supported column lookup. The runtime engine selects the
-     * destination and manages focus, scrolling and any editor while respecting
-     * normal editability checks. Unlike the global `navigateLeft()`, this
-     * operation starts from the resolved cell. Its runtime result is returned
-     * directly; `false` also covers an unavailable cell or operation. No data
-     * or AMB Grid CRUD state is modified directly.
+     * AMB Grid resolves the row using a backend id, temporary id or supported row lookup, then forwards the column lookup to the row. The search stays in the current row and does not wrap to another row.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} Runtime navigation result, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} Runtime result, or false if the cell, operation or destination is unavailable.
      */
     navigateCellLeft(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'navigateLeft');
     },
 
     /**
-     * Navigates right from one managed Cell Component.
+     * Navigates from an identified cell toward the editable cell to the right.
      *
-     * The AMB Grid row methods resolve `rowIdentifier`, while `column` is
-     * forwarded as a supported column lookup. The runtime engine selects the
-     * destination and manages focus, scrolling and any editor while respecting
-     * normal editability checks. Unlike the global `navigateRight()`, this
-     * operation starts from the resolved cell. Its runtime result is returned
-     * directly; `false` also covers an unavailable cell or operation. No data
-     * or AMB Grid CRUD state is modified directly.
+     * AMB Grid resolves the row using a backend id, temporary id or supported row lookup, then forwards the column lookup to the row. The search stays in the current row and does not wrap to another row.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} Runtime navigation result, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} Runtime result, or false if the cell, operation or destination is unavailable.
      */
     navigateCellRight(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'navigateRight');
     },
 
     /**
-     * Navigates upward from one managed Cell Component.
+     * Navigates from an identified cell toward the cell in the previous displayed row.
      *
-     * The AMB Grid row methods resolve `rowIdentifier`, while `column` is
-     * forwarded as a supported column lookup. The runtime engine selects the
-     * destination and manages focus, scrolling and any editor while respecting
-     * normal editability checks. Unlike the global `navigateUp()`, this
-     * operation starts from the resolved cell. Its runtime result is returned
-     * directly; `false` also covers an unavailable cell or operation. No data
-     * or AMB Grid CRUD state is modified directly.
+     * AMB Grid resolves the row using a backend id, temporary id or supported row lookup, then forwards the column lookup to the row. The adjacent displayed row is used at the same column position; its editability is checked when editing is attempted.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} Runtime navigation result, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} Runtime result, or false if the cell, operation or destination is unavailable.
      */
     navigateCellUp(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'navigateUp');
     },
 
     /**
-     * Navigates downward from one managed Cell Component.
+     * Navigates from an identified cell toward the cell in the next displayed row.
      *
-     * The AMB Grid row methods resolve `rowIdentifier`, while `column` is
-     * forwarded as a supported column lookup. The runtime engine selects the
-     * destination and manages focus, scrolling and any editor while respecting
-     * normal editability checks. Unlike the global `navigateDown()`, this
-     * operation starts from the resolved cell. Its runtime result is returned
-     * directly; `false` also covers an unavailable cell or operation. No data
-     * or AMB Grid CRUD state is modified directly.
+     * AMB Grid resolves the row using a backend id, temporary id or supported row lookup, then forwards the column lookup to the row. The adjacent displayed row is used at the same column position; its editability is checked when editing is attempted.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
-     * @returns {boolean} Runtime navigation result, or `false` when unavailable.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
+     * @returns {boolean} Runtime result, or false if the cell, operation or destination is unavailable.
      */
     navigateCellDown(rowIdentifier, column) {
         return readCell(rowMethods, rowIdentifier, column, 'navigateDown');

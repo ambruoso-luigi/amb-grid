@@ -2045,7 +2045,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#navigateCellPrev",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateCellNext",
@@ -2056,7 +2056,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#navigateCellNext",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateCellLeft",
@@ -2067,7 +2067,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#navigateCellLeft",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateCellRight",
@@ -2078,7 +2078,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#navigateCellRight",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateCellUp",
@@ -2089,7 +2089,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#navigateCellUp",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateCellDown",
@@ -2100,7 +2100,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#navigateCellDown",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCellElement",
@@ -2393,7 +2393,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/navigation-methods.js#navigatePrev",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateNext",
@@ -2404,7 +2404,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/navigation-methods.js#navigateNext",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateLeft",
@@ -2415,7 +2415,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/navigation-methods.js#navigateLeft",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateRight",
@@ -2426,7 +2426,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/navigation-methods.js#navigateRight",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateUp",
@@ -2437,7 +2437,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/navigation-methods.js#navigateUp",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.navigateDown",
@@ -2448,7 +2448,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/navigation-methods.js#navigateDown",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getGroupedData",

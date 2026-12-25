@@ -10,79 +10,72 @@
  */
 export const createNavigationMethods = ({ table }) => ({
     /**
-     * Moves the active editor to the previous editable cell.
+     * Navigates from the active editor toward the previous editable cell.
      *
-     * Navigation can wrap to the last editable cell of the previous displayed
-     * row. The operation succeeds only when the runtime grid has an active
-     * editing context and a valid editable destination.
+     * The search can continue to the last editable cell in the previous displayed row.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * Native editor, focus and scrolling behavior remain controlled by the
-     * grid.
-     *
-     * @returns {boolean} Whether navigation reached an editable cell.
+     * @returns {boolean} True when a destination was found and editing was attempted; false without an active editor or destination.
      */
     navigatePrev() {
         return table.navigatePrev();
     },
 
     /**
-     * Moves the active editor to the next editable cell.
+     * Navigates from the active editor toward the next editable cell.
      *
-     * Navigation can wrap to the first editable cell of the next displayed
-     * row. Runtime options and keybindings control any special end-of-table
-     * behavior.
+     * The search can continue to the first editable cell in the next displayed row.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @returns {boolean} Whether navigation reached an editable cell.
+     * @returns {boolean} True when a destination was found and editing was attempted; false without an active editor or destination.
      */
     navigateNext() {
         return table.navigateNext();
     },
 
     /**
-     * Moves the active editor to the previous editable cell in the current row.
+     * Navigates from the active editor toward the editable cell to the left.
      *
-     * The method does not wrap manually to another row and returns false when
-     * no editable cell is available to the left.
+     * The search stays in the current row and does not wrap to another row.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @returns {boolean} Whether navigation reached an editable cell.
+     * @returns {boolean} True when a destination was found and editing was attempted; false without an active editor or destination.
      */
     navigateLeft() {
         return table.navigateLeft();
     },
 
     /**
-     * Moves the active editor to the next editable cell in the current row.
+     * Navigates from the active editor toward the editable cell to the right.
      *
-     * The method does not wrap manually to another row and returns false when
-     * no editable cell is available to the right.
+     * The search stays in the current row and does not wrap to another row.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @returns {boolean} Whether navigation reached an editable cell.
+     * @returns {boolean} True when a destination was found and editing was attempted; false without an active editor or destination.
      */
     navigateRight() {
         return table.navigateRight();
     },
 
     /**
-     * Moves the active editor to the corresponding cell in the previous
-     * displayed row.
+     * Navigates from the active editor toward the cell in the previous displayed row.
      *
-     * The grid determines whether the destination can be edited and manages
-     * any required focus and internal scrolling.
+     * The adjacent displayed row is used at the same column position; its editability is checked when editing is attempted.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @returns {boolean} Whether navigation reached an editable cell.
+     * @returns {boolean} True when a destination was found and editing was attempted; false without an active editor or destination.
      */
     navigateUp() {
         return table.navigateUp();
     },
 
     /**
-     * Moves the active editor to the corresponding cell in the next displayed
-     * row.
+     * Navigates from the active editor toward the cell in the next displayed row.
      *
-     * The grid determines whether the destination can be edited and manages
-     * any required focus and internal scrolling.
+     * The adjacent displayed row is used at the same column position; its editability is checked when editing is attempted.
+     * The runtime attempts to focus and edit the destination and may scroll it into view. A true result does not guarantee that an editor opened or that focus moved. Changing the active editor can trigger editing and validation behavior; navigation does not save, confirm or roll back CRUD changes.
      *
-     * @returns {boolean} Whether navigation reached an editable cell.
+     * @returns {boolean} True when a destination was found and editing was attempted; false without an active editor or destination.
      */
     navigateDown() {
         return table.navigateDown();

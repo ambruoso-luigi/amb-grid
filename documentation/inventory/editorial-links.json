@@ -523,5 +523,149 @@
     "path": "guides/selection-ranges",
     "anchor": "rows",
     "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+  },
+  {
+    "symbol": "controller.navigatePrev",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigatePrev",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateNext",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateNext",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateLeft",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateLeft",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateRight",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateRight",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateUp",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateUp",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateDown",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateDown",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateCellPrev",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateCellPrev",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateCellNext",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateCellNext",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateCellLeft",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateCellLeft",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateCellRight",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateCellRight",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateCellUp",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateCellUp",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.navigateCellDown",
+    "path": "guides/keyboard-navigation-focus",
+    "anchor": "focus",
+    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+  },
+  {
+    "symbol": "controller.navigateCellDown",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
   }
 ]

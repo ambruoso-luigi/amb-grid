@@ -1,0 +1,302 @@
+[
+  {
+    "id": "controller.navigateCellDown.description",
+    "hash": "610818045d1a25c1a3291870002a2305f066a595cf30ffca1556ebba297bceb6",
+    "text": "Naviga da una cella identificata verso la cella nella riga visualizzata successiva.\n\nAMB Grid risolve la riga tramite identificativo backend, identificativo temporaneo o ricerca della riga supportata, quindi inoltra la ricerca della colonna alla riga. Viene usata la riga visualizzata adiacente nella stessa posizione di colonna; la modificabilità è verificata al tentativo di modifica.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateCellDown.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellDown.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellDown.implementation.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellDown.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellDown.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellDown.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellLeft.description",
+    "hash": "ad085ed08e34374dcb0b0aae3964bb42522218df82ce2343d11c8316de2d08ea",
+    "text": "Naviga da una cella identificata verso la cella modificabile a sinistra.\n\nAMB Grid risolve la riga tramite identificativo backend, identificativo temporaneo o ricerca della riga supportata, quindi inoltra la ricerca della colonna alla riga. La ricerca rimane nella riga corrente e non passa a un’altra riga.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateCellLeft.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellLeft.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellLeft.implementation.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellLeft.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellLeft.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellLeft.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellNext.description",
+    "hash": "6724beb3d0db6ab47e97faf4277fed258741bf40906ce741be0a7efe5d13cea0",
+    "text": "Naviga da una cella identificata verso la cella modificabile successiva.\n\nAMB Grid risolve la riga tramite identificativo backend, identificativo temporaneo o ricerca della riga supportata, quindi inoltra la ricerca della colonna alla riga. La ricerca orizzontale iniziale usa l’editor attivo, se presente; se non riesce, viene cercata la riga adiacente rispetto alla cella identificata.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateCellNext.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellNext.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellNext.implementation.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellNext.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellNext.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellNext.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellPrev.description",
+    "hash": "41bf52252f522d82e5c77266f59eaaaaaf91c76b02eaf8fbfae76fff9042f581",
+    "text": "Naviga da una cella identificata verso la cella modificabile precedente.\n\nAMB Grid risolve la riga tramite identificativo backend, identificativo temporaneo o ricerca della riga supportata, quindi inoltra la ricerca della colonna alla riga. La ricerca orizzontale iniziale usa l’editor attivo, se presente; se non riesce, viene cercata la riga adiacente rispetto alla cella identificata.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateCellPrev.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellPrev.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellPrev.implementation.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellPrev.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellPrev.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellPrev.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellRight.description",
+    "hash": "2539746b5807b5f890ee30159c5a6d561054dad0730bb47b6458370434bdf901",
+    "text": "Naviga da una cella identificata verso la cella modificabile a destra.\n\nAMB Grid risolve la riga tramite identificativo backend, identificativo temporaneo o ricerca della riga supportata, quindi inoltra la ricerca della colonna alla riga. La ricerca rimane nella riga corrente e non passa a un’altra riga.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateCellRight.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellRight.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellRight.implementation.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellRight.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellRight.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellRight.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellUp.description",
+    "hash": "04c6145fba7cdb12de360d09f8c716ea3fc8db7d2aa36ab87d973b555729dd57",
+    "text": "Naviga da una cella identificata verso la cella nella riga visualizzata precedente.\n\nAMB Grid risolve la riga tramite identificativo backend, identificativo temporaneo o ricerca della riga supportata, quindi inoltra la ricerca della colonna alla riga. Viene usata la riga visualizzata adiacente nella stessa posizione di colonna; la modificabilità è verificata al tentativo di modifica.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateCellUp.implementation.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellUp.implementation.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellUp.implementation.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateCellUp.params.column",
+    "hash": "6c7485c58cc5f8fa74696c0b873890c7e21c451bc37a175c5d87fac970c73d63",
+    "text": "Valore di ricerca della colonna inoltrato al componente della riga."
+  },
+  {
+    "id": "controller.navigateCellUp.params.rowIdentifier",
+    "hash": "9be5029c3d7c9a5bd8d0dbf7b30d46a4a59cbc9e0f4aa2a3c0fe48ff60613c55",
+    "text": "Identificativo backend, identificativo temporaneo AMB o valore di ricerca della riga supportato."
+  },
+  {
+    "id": "controller.navigateCellUp.returns",
+    "hash": "5f1a7bc03a96083a752903a74e44d88386fd1dc04a86c095a2897aed4c902ec8",
+    "text": "Risultato runtime, oppure false se la cella, l’operazione o la destinazione non è disponibile."
+  },
+  {
+    "id": "controller.navigateDown.description",
+    "hash": "7b20030e3a6943dc0d97d9b3692fba2b268d5e9b74ee28faa1104b30739f7dde",
+    "text": "Naviga dall’editor attivo verso la cella nella riga visualizzata successiva.\n\nViene usata la riga visualizzata adiacente nella stessa posizione di colonna; la modificabilità è verificata al tentativo di modifica.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateDown.implementation.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateDown.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateLeft.description",
+    "hash": "065a55c5866e7aeb5494b13873dc6fd231157f2bd15843e5c47794c699a8bca9",
+    "text": "Naviga dall’editor attivo verso la cella modificabile a sinistra.\n\nLa ricerca rimane nella riga corrente e non passa a un’altra riga.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateLeft.implementation.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateLeft.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateNext.description",
+    "hash": "31ad301b19630f479b8346869872555691ddc9e8e94bc863ecf0bf6d12e588b4",
+    "text": "Naviga dall’editor attivo verso la cella modificabile successiva.\n\nLa ricerca può proseguire alla prima cella modificabile della riga visualizzata successiva.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateNext.implementation.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateNext.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigatePrev.description",
+    "hash": "8afcebba17e8bc60718bbb85d02951a5654807e777b8195ad4f60823604f66d1",
+    "text": "Naviga dall’editor attivo verso la cella modificabile precedente.\n\nLa ricerca può proseguire all’ultima cella modificabile della riga visualizzata precedente.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigatePrev.implementation.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigatePrev.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateRight.description",
+    "hash": "825506e4f7469ea85040280a6276fd54d7240340e4b4a81eee2497942a82b932",
+    "text": "Naviga dall’editor attivo verso la cella modificabile a destra.\n\nLa ricerca rimane nella riga corrente e non passa a un’altra riga.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateRight.implementation.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateRight.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateUp.description",
+    "hash": "49bbec3f63eb0cdb9415c5ac4f3439c7c266a349369ce6e1f73002338a4fd8a4",
+    "text": "Naviga dall’editor attivo verso la cella nella riga visualizzata precedente.\n\nViene usata la riga visualizzata adiacente nella stessa posizione di colonna; la modificabilità è verificata al tentativo di modifica.\nIl runtime tenta di portare il focus sulla destinazione e modificarla e può scorrere la vista per raggiungerla. Un risultato true non garantisce che l’editor sia stato aperto o che il focus si sia spostato. Il cambio dell’editor attivo può attivare il comportamento di modifica e validazione; la navigazione non salva, conferma o annulla le modifiche CRUD."
+  },
+  {
+    "id": "controller.navigateUp.implementation.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  },
+  {
+    "id": "controller.navigateUp.returns",
+    "hash": "3b225dd5c91858a35496e3164621e4da972f16ef48c01656c4a1382de39fccd3",
+    "text": "True se è stata trovata una destinazione e si è tentata la modifica; false senza editor attivo o destinazione."
+  }
+]

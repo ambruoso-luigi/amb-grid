@@ -736,6 +736,46 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridNavigate",
+      "name": "AMBGridNavigate",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridNavigate",
+      "uses": [
+        "controller.navigateDown",
+        "controller.navigateLeft",
+        "controller.navigateNext",
+        "controller.navigatePrev",
+        "controller.navigateRight",
+        "controller.navigateUp",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridNavigateCell",
+      "name": "AMBGridNavigateCell",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridNavigateCell",
+      "uses": [
+        "controller.navigateCellDown",
+        "controller.navigateCellLeft",
+        "controller.navigateCellNext",
+        "controller.navigateCellPrev",
+        "controller.navigateCellRight",
+        "controller.navigateCellUp",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridOff",
       "name": "AMBGridOff",
       "family": "Callbacks",
@@ -5334,6 +5374,8 @@
         "AMBGridImport",
         "AMBGridMoveColumn",
         "AMBGridMoveRow",
+        "AMBGridNavigate",
+        "AMBGridNavigateCell",
         "AMBGridOff",
         "AMBGridOn",
         "AMBGridOnCrud",

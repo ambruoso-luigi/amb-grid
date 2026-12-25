@@ -1180,72 +1180,83 @@
       "titleIt": "Navigazione e focus",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "active-editor",
+          "title": "Navigation from the active editor",
+          "titleIt": "Navigazione dall’editor attivo",
           "symbols": [
-            {
-              "id": "controller.navigateCellPrev",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.navigateCellNext",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.navigateCellLeft",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.navigateCellRight",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.navigateCellUp",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.navigateCellDown",
-              "selected": true,
-              "published": false
-            },
             {
               "id": "controller.navigatePrev",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.navigateNext",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.navigateLeft",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.navigateRight",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.navigateUp",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.navigateDown",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "identified-cell",
+          "title": "Navigation from an identified cell",
+          "titleIt": "Navigazione da una cella identificata",
+          "symbols": [
+            {
+              "id": "controller.navigateCellPrev",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.navigateCellNext",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.navigateCellLeft",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.navigateCellRight",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.navigateCellUp",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.navigateCellDown",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.editCell",
+        "controller.getCellValue"
       ]
     },
     {

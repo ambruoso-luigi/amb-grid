@@ -611,6 +611,20 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Navigate from the current editing context.
+ * @callback AMBGridNavigate
+ * @returns {boolean} Runtime navigation result.
+ */
+
+/**
+ * Navigate from a resolved cell.
+ * @callback AMBGridNavigateCell
+ * @param {unknown} rowIdentifier - Row identifier or supported lookup.
+ * @param {unknown} column - Supported column lookup.
+ * @returns {boolean} Runtime navigation result or false when unavailable.
+ */
+
+/**
  * Delegate an editor operation for a managed cell.
  * @callback AMBGridCellEditOperation
  * @param {unknown} rowIdentifier - Row identifier or supported lookup.
@@ -1106,12 +1120,12 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} validateCell - Run native validation for one cell, distinct from AMB validation reports.
  * @property {AMBGridCellEditOperation} editCell - Attempt runtime editing with normal AMB editability checks, without replacing CRUD APIs.
  * @property {AMBGridCellEditOperation} cancelCellEdit - Cancel only the active runtime cell editor, without replacing CRUD APIs.
- * @property {Function} navigateCellPrev - Navigate to the previous editable cell starting from the cell resolved through its row and column.
- * @property {Function} navigateCellNext - Navigate to the next editable cell starting from the cell resolved through its row and column.
- * @property {Function} navigateCellLeft - Navigate left from the cell resolved through its row and column.
- * @property {Function} navigateCellRight - Navigate right from the cell resolved through its row and column.
- * @property {Function} navigateCellUp - Navigate upward from the cell resolved through its row and column.
- * @property {Function} navigateCellDown - Navigate downward from the cell resolved through its row and column.
+ * @property {AMBGridNavigateCell} navigateCellPrev - Navigate to the previous editable cell starting from the cell resolved through its row and column.
+ * @property {AMBGridNavigateCell} navigateCellNext - Navigate to the next editable cell starting from the cell resolved through its row and column.
+ * @property {AMBGridNavigateCell} navigateCellLeft - Navigate left from the cell resolved through its row and column.
+ * @property {AMBGridNavigateCell} navigateCellRight - Navigate right from the cell resolved through its row and column.
+ * @property {AMBGridNavigateCell} navigateCellUp - Navigate upward from the cell resolved through its row and column.
+ * @property {AMBGridNavigateCell} navigateCellDown - Navigate downward from the cell resolved through its row and column.
  * @property {Function} getCellElement - Return the runtime DOM element for one cell.
  * @property {AMBGridReadCellValue} getCellField - Return the runtime field for one cell.
  * @property {Function} getCellColumn - Return the Column Component for one cell.
@@ -1137,12 +1151,12 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridMoveRow} moveRow - Move one managed row relative to another in a flat grid and realign technical row numbering.
  * @property {AMBGridScrollToRow} scrollToRow - Scroll vertically to a grid row.
  * @property {Function} searchRows - Return row components matching a filter definition.
- * @property {Function} navigatePrev - Move to the previous editable cell.
- * @property {Function} navigateNext - Move to the next editable cell.
- * @property {Function} navigateLeft - Move to the editable cell on the left.
- * @property {Function} navigateRight - Move to the editable cell on the right.
- * @property {Function} navigateUp - Move to the corresponding cell in the previous row.
- * @property {Function} navigateDown - Move to the corresponding cell in the next row.
+ * @property {AMBGridNavigate} navigatePrev - Move to the previous editable cell.
+ * @property {AMBGridNavigate} navigateNext - Move to the next editable cell.
+ * @property {AMBGridNavigate} navigateLeft - Move to the editable cell on the left.
+ * @property {AMBGridNavigate} navigateRight - Move to the editable cell on the right.
+ * @property {AMBGridNavigate} navigateUp - Move to the corresponding cell in the previous row.
+ * @property {AMBGridNavigate} navigateDown - Move to the corresponding cell in the next row.
  * @property {Function} getGroupedData - Return data in the current grouped output order.
  * @property {Function} getGroups - Return the current top-level group components.
  * @property {Function} getGroupKey - Return the runtime key for a group.
