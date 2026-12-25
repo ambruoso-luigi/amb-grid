@@ -320,7 +320,7 @@ grid.destroy();
 
 const currentPage: number | false = grid.getPage();
 const maxPage: number | false = grid.getPageMax();
-const pageSize: number = grid.getPageSize();
+const pageSize: number | true = grid.getPageSize();
 
 const pagePromise: Promise<unknown> = grid.setPage(2);
 const nextPagePromise: Promise<unknown> = grid.nextPage();

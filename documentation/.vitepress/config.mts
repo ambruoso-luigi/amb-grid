@@ -62,8 +62,8 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Colonne e layout' : 'Columns and Layout', link: `/${lang}/api/controller-columns-layout` },
     { text: lang === 'it' ? 'Modifica dei dati' : 'Editing', link: `/${lang}/api/controller-editing` },
     { text: lang === 'it' ? 'Validazione' : 'Validation', link: `/${lang}/api/controller-validation` },
-    { text: lang === 'it' ? 'Ricerca, filtri e ordinamento' : 'Search, Filters and Sorting', link: `/${lang}/api/controller-search-sort` }
-      { text: lang === 'it' ? 'Paginazione' : 'Pagination', link: `/${lang}/api/controller-pagination` },
+    { text: lang === 'it' ? 'Ricerca, filtri e ordinamento' : 'Search, Filters and Sorting', link: `/${lang}/api/controller-search-sort` },
+    { text: lang === 'it' ? 'Paginazione' : 'Pagination', link: `/${lang}/api/controller-pagination` },
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.
