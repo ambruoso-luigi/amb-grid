@@ -25,13 +25,21 @@ const focused: void | false = grid.setHeaderFilterFocus('name');
 const reloaded: void | false = grid.reloadHeaderFilter('name');
 grid.clearHeaderFilter(); grid.refreshFilter();
 const filters: object[] = grid.getFilters(true);
-grid.addFilter('age', '>', 18); grid.removeFilter('age', '>', 18);
-grid.setFilter('age', '>', 18); grid.setFilter(row => Boolean(row));
+const remoteFilters = grid.getFilters(true, true);
+const firstFilter = remoteFilters[0];
+if (!Array.isArray(firstFilter)) { const dynamicValue: unknown = firstFilter.value; void dynamicValue; }
+const added: void = grid.addFilter('age', '>', 18);
+const removed: void = grid.removeFilter('age', '>', 18);
+grid.addFilter((row: object) => Boolean(row), { include: true });
+grid.removeFilter([{ field: 'age', type: '>', value: 18 }]);
+const replaced: void = grid.setFilter('age', '>', 18); grid.setFilter(row => Boolean(row));
 grid.setFilter([{field: 'name', type: '=', value: 'Ada'}, [{field: 'age', type: '>', value: 18}]]);
-grid.clearFilter(); grid.clearFilter(true);
+const clearedFilters: void = grid.clearFilter(); grid.clearFilter(true);
 const sorters = grid.getSorters();
 const column: unknown = sorters[0].column;
 const direction: unknown = sorters[0].dir;
+const preservedSorters = grid.getSorters().map(sorter => ({ column: sorter.field, dir: sorter.dir }));
+grid.setSort(preservedSorters);
 grid.setSort('name', 'asc'); grid.setSort([{column: 'name', dir: 'desc'}, {column: 'age', dir: 'asc'}]); grid.clearSort();
 grid.setSearchQuery(); grid.setSearchFields(); grid.setSearchFields(false); grid.setSearchOptions();
 // @ts-expect-error Search fields must be strings.
@@ -46,10 +54,16 @@ grid.setHeaderFilterValue('name');
 grid.setHeaderFilterFocus();
 // @ts-expect-error Column lookup is required.
 grid.reloadHeaderFilter();
+// @ts-expect-error Header inclusion is boolean.
+grid.getFilters('yes');
+// @ts-expect-error A filter definition is required.
+grid.addFilter();
+// @ts-expect-error A filter definition is required.
+grid.removeFilter();
 // @ts-expect-error Filter argument is required.
 grid.setFilter();
 // @ts-expect-error Header-clear option must be boolean.
 grid.clearFilter('yes');
 // @ts-expect-error Sort criteria are required.
 grid.setSort();
-void [enabled, cleared, query, selected, sensitive, whole, headerField, headerValue, result, focused, reloaded, filters, column, direction];
+void [enabled, cleared, query, selected, sensitive, whole, headerField, headerValue, result, focused, reloaded, filters, added, removed, replaced, clearedFilters, column, direction];

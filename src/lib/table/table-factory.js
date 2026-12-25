@@ -334,11 +334,23 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Supported sort direction names.
+ * @typedef {'asc'|'desc'} AMBSortDirection
+ */
+
+/**
+ * A sort criterion supplied to the grid.
+ * @typedef {object} AMBSortDefinition
+ * @property {unknown} column - Supported column lookup.
+ * @property {AMBSortDirection|unknown} [dir] - Requested direction; use `asc` or `desc`.
+ */
+
+/**
  * A current sort criterion.
  * @typedef {object} AMBSorter
  * @property {unknown} column - Resolved column component.
- * @property {unknown} field - Column field, if present.
- * @property {unknown} dir - Requested sorting direction.
+ * @property {unknown} field - Column field, possibly undefined or another configured value.
+ * @property {unknown} dir - Direction supplied for the criterion, possibly undefined.
  */
 
 /**
@@ -405,8 +417,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
 
 /**
  * @callback AMBGridSetSort
- * @param {unknown} sort - Column lookup or array of sorter definitions.
- * @param {unknown} [dir] - Direction for a single column.
+ * @param {unknown|AMBSortDefinition[]} sort - Column lookup or array of sorter definitions.
+ * @param {AMBSortDirection|unknown} [dir] - Direction for a single column.
  * @returns {void} No return value.
  */
 
@@ -438,9 +450,23 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * A filter returned by the grid.
+ * @typedef {object} AMBFilterSnapshot
+ * @property {unknown} field - Field or custom predicate.
+ * @property {unknown} type - Comparison type or predicate parameters.
+ * @property {unknown} value - Filter value.
+ */
+
+/**
+ * A nested collection of returned filter snapshots.
+ * @typedef {Array<AMBFilterSnapshot|AMBFilterSnapshotGroup>} AMBFilterSnapshotGroup
+ */
+
+/**
  * @callback AMBGridGetFilters
- * @param {...unknown[]} args - Engine-compatible filter read arguments.
- * @returns {object[]}
+ * @param {boolean} [includeHeaderFilters] - Include header filters.
+ * @param {boolean} [forRemote] - Serialize function types for remote use.
+ * @returns {AMBFilterSnapshotGroup|AMBFilterSnapshot[]}
  */
 
 /**
@@ -449,19 +475,22 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @param {string|object} [typeOrParams] - Filter type for a field, or callback parameters.
  * @param {unknown} [value] - Filter value for a field filter.
  * @param {object} [params] - Additional filter parameters.
- * @returns {unknown}
+ * @returns {void}
  */
 
 /**
  * @callback AMBGridFilterMutator
- * @param {...unknown[]} args - Engine-compatible filter arguments.
- * @returns {unknown}
+ * @param {unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup} filter - Field, predicate, or filter definitions.
+ * @param {unknown} [typeOrParams] - Comparison type or predicate parameters.
+ * @param {unknown} [value] - Filter value.
+ * @param {unknown} [params] - Additional filter parameters for addition; ignored on removal.
+ * @returns {void}
  */
 
 /**
  * @callback AMBGridClearFilter
  * @param {boolean} [includeHeaderFilters] - Also clear header filters.
- * @returns {unknown}
+ * @returns {void}
  */
 
 /**

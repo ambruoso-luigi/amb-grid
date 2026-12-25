@@ -20,24 +20,54 @@
     "text": "Aggiunge un filtro programmatico alla griglia. I filtri applicativi esistenti, i filtri di intestazione e la ricerca globale AMB restano attivi. Può cambiare le righe visibili senza modificare direttamente dati o stato CRUD."
   },
   {
-    "id": "controller.addFilter.implementation.params.args",
-    "hash": "946d9d2e6a1b19b4bd433711cd40b0919d806ce934f90feb89b63df74dc4c142",
-    "text": "Argomenti della definizione del filtro."
+    "id": "controller.addFilter.implementation.params.filter",
+    "hash": "831ca19883d6be9881f1584a21523f6cf0c443e2458621aef44579c3f2585526",
+    "text": "Campo, predicato o definizioni di filtri."
+  },
+  {
+    "id": "controller.addFilter.implementation.params.params",
+    "hash": "0eac9da5aae0c9ecb871d3dcbac37557422a9c4727315bd3100fad938b326534",
+    "text": "Parametri aggiuntivi per l’aggiunta; ignorati durante la rimozione."
+  },
+  {
+    "id": "controller.addFilter.implementation.params.typeOrParams",
+    "hash": "4bbd15d2c462fd1aa2fe8440b81196244c90ea8b3ba862d8192696243ae448fe",
+    "text": "Tipo di confronto o parametri del predicato."
+  },
+  {
+    "id": "controller.addFilter.implementation.params.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
   },
   {
     "id": "controller.addFilter.implementation.returns",
-    "hash": "160db616910c349be4adb9485c03fafeec3b0d1f471eb07ec2c520fbbd004112",
-    "text": "Risultato dell’aggiunta del filtro."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
-    "id": "controller.addFilter.params.args",
-    "hash": "946d9d2e6a1b19b4bd433711cd40b0919d806ce934f90feb89b63df74dc4c142",
-    "text": "Argomenti della definizione del filtro."
+    "id": "controller.addFilter.params.filter",
+    "hash": "831ca19883d6be9881f1584a21523f6cf0c443e2458621aef44579c3f2585526",
+    "text": "Campo, predicato o definizioni di filtri."
+  },
+  {
+    "id": "controller.addFilter.params.params",
+    "hash": "0eac9da5aae0c9ecb871d3dcbac37557422a9c4727315bd3100fad938b326534",
+    "text": "Parametri aggiuntivi per l’aggiunta; ignorati durante la rimozione."
+  },
+  {
+    "id": "controller.addFilter.params.typeOrParams",
+    "hash": "4bbd15d2c462fd1aa2fe8440b81196244c90ea8b3ba862d8192696243ae448fe",
+    "text": "Tipo di confronto o parametri del predicato."
+  },
+  {
+    "id": "controller.addFilter.params.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
   },
   {
     "id": "controller.addFilter.returns",
-    "hash": "160db616910c349be4adb9485c03fafeec3b0d1f471eb07ec2c520fbbd004112",
-    "text": "Risultato dell’aggiunta del filtro."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
     "id": "controller.clearFilter.description",
@@ -51,8 +81,8 @@
   },
   {
     "id": "controller.clearFilter.implementation.returns",
-    "hash": "91cbccf99a6662b75489e144acd780ff8633dedd165f5836f1b7abb24e3c56b1",
-    "text": "Risultato della cancellazione dei filtri."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
     "id": "controller.clearFilter.params.includeHeaderFilters",
@@ -61,8 +91,8 @@
   },
   {
     "id": "controller.clearFilter.returns",
-    "hash": "91cbccf99a6662b75489e144acd780ff8633dedd165f5836f1b7abb24e3c56b1",
-    "text": "Risultato della cancellazione dei filtri."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
     "id": "controller.clearHeaderFilter.description",
@@ -115,9 +145,14 @@
     "text": "Restituisce i filtri programmatici correnti, escludendo il filtro interno della ricerca globale AMB. I filtri di intestazione sono inclusi solo se richiesti tramite l’argomento opzionale. Il risultato descrive i filtri correnti e i gruppi annidati; trattalo come sola lettura."
   },
   {
-    "id": "controller.getFilters.implementation.params.args",
-    "hash": "071638a829c3fa57db8f2261b1565dbf4a1f3ba93a6fb02d04187ff5b0d1fae5",
-    "text": "Argomenti di lettura, ad esempio per includere i filtri di intestazione."
+    "id": "controller.getFilters.implementation.params.forRemote",
+    "hash": "476d8dbf53ea9e67be26a9c043ca6486dace1a0ef2fb356dd0725a2c1bf33c30",
+    "text": "Serializza i tipi funzione per l’uso remoto."
+  },
+  {
+    "id": "controller.getFilters.implementation.params.includeHeaderFilters",
+    "hash": "829b578e5015a3711eacd3cb38f312930a76b4fd4b56e5c1621d69270d79ea53",
+    "text": "Include i filtri di intestazione."
   },
   {
     "id": "controller.getFilters.implementation.returns",
@@ -125,9 +160,14 @@
     "text": "Filtri correnti visibili tramite l’API AMB Grid."
   },
   {
-    "id": "controller.getFilters.params.args",
-    "hash": "071638a829c3fa57db8f2261b1565dbf4a1f3ba93a6fb02d04187ff5b0d1fae5",
-    "text": "Argomenti di lettura, ad esempio per includere i filtri di intestazione."
+    "id": "controller.getFilters.params.forRemote",
+    "hash": "476d8dbf53ea9e67be26a9c043ca6486dace1a0ef2fb356dd0725a2c1bf33c30",
+    "text": "Serializza i tipi funzione per l’uso remoto."
+  },
+  {
+    "id": "controller.getFilters.params.includeHeaderFilters",
+    "hash": "829b578e5015a3711eacd3cb38f312930a76b4fd4b56e5c1621d69270d79ea53",
+    "text": "Include i filtri di intestazione."
   },
   {
     "id": "controller.getFilters.returns",
@@ -240,24 +280,54 @@
     "text": "Rimuove un filtro programmatico dalla griglia senza modificare lo stato della ricerca globale AMB. Restituisce il risultato della rimozione."
   },
   {
-    "id": "controller.removeFilter.implementation.params.args",
-    "hash": "0a04d3243007148f621c6f1c1feb9b974d7ee6c2007085df530dbadc4d0ef532",
-    "text": "Argomenti di rimozione del filtro."
+    "id": "controller.removeFilter.implementation.params.filter",
+    "hash": "831ca19883d6be9881f1584a21523f6cf0c443e2458621aef44579c3f2585526",
+    "text": "Campo, predicato o definizioni di filtri."
+  },
+  {
+    "id": "controller.removeFilter.implementation.params.params",
+    "hash": "0eac9da5aae0c9ecb871d3dcbac37557422a9c4727315bd3100fad938b326534",
+    "text": "Parametri aggiuntivi per l’aggiunta; ignorati durante la rimozione."
+  },
+  {
+    "id": "controller.removeFilter.implementation.params.typeOrParams",
+    "hash": "4bbd15d2c462fd1aa2fe8440b81196244c90ea8b3ba862d8192696243ae448fe",
+    "text": "Tipo di confronto o parametri del predicato."
+  },
+  {
+    "id": "controller.removeFilter.implementation.params.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
   },
   {
     "id": "controller.removeFilter.implementation.returns",
-    "hash": "ad2e9da7b48394ec9219a7c21cf1e4c1597fd7ae1263c66dbb4b54adb694f04b",
-    "text": "Risultato della rimozione del filtro."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
-    "id": "controller.removeFilter.params.args",
-    "hash": "0a04d3243007148f621c6f1c1feb9b974d7ee6c2007085df530dbadc4d0ef532",
-    "text": "Argomenti di rimozione del filtro."
+    "id": "controller.removeFilter.params.filter",
+    "hash": "831ca19883d6be9881f1584a21523f6cf0c443e2458621aef44579c3f2585526",
+    "text": "Campo, predicato o definizioni di filtri."
+  },
+  {
+    "id": "controller.removeFilter.params.params",
+    "hash": "0eac9da5aae0c9ecb871d3dcbac37557422a9c4727315bd3100fad938b326534",
+    "text": "Parametri aggiuntivi per l’aggiunta; ignorati durante la rimozione."
+  },
+  {
+    "id": "controller.removeFilter.params.typeOrParams",
+    "hash": "4bbd15d2c462fd1aa2fe8440b81196244c90ea8b3ba862d8192696243ae448fe",
+    "text": "Tipo di confronto o parametri del predicato."
+  },
+  {
+    "id": "controller.removeFilter.params.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
   },
   {
     "id": "controller.removeFilter.returns",
-    "hash": "ad2e9da7b48394ec9219a7c21cf1e4c1597fd7ae1263c66dbb4b54adb694f04b",
-    "text": "Risultato della rimozione del filtro."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
     "id": "controller.setFilter.description",
@@ -286,8 +356,8 @@
   },
   {
     "id": "controller.setFilter.implementation.returns",
-    "hash": "d6ca7629b3bb0bb212947a216464f24da46f35a5c014f3e8a509a0cb4f5e593a",
-    "text": "Risultato della sostituzione dei filtri."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
     "id": "controller.setFilter.params.filter",
@@ -311,8 +381,8 @@
   },
   {
     "id": "controller.setFilter.returns",
-    "hash": "d6ca7629b3bb0bb212947a216464f24da46f35a5c014f3e8a509a0cb4f5e593a",
-    "text": "Risultato della sostituzione dei filtri."
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
   },
   {
     "id": "controller.setHeaderFilterFocus.description",
@@ -535,6 +605,31 @@
     "text": "Definizioni di filtri programmatici annidati."
   },
   {
+    "id": "type.AMBFilterSnapshot.description",
+    "hash": "ea37199f5699e8d4d7dcd43d5a1bc9ff8c349e21a384325c46a10e5a50cff04a",
+    "text": "Un filtro restituito dalla griglia."
+  },
+  {
+    "id": "type.AMBFilterSnapshot.properties.field",
+    "hash": "e87c2c053f93ab3fa2a0b71ebbf1280e0707620a8d8481200e81b6a47b50a25e",
+    "text": "Campo o predicato personalizzato."
+  },
+  {
+    "id": "type.AMBFilterSnapshot.properties.type",
+    "hash": "4bbd15d2c462fd1aa2fe8440b81196244c90ea8b3ba862d8192696243ae448fe",
+    "text": "Tipo di confronto o parametri del predicato."
+  },
+  {
+    "id": "type.AMBFilterSnapshot.properties.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
+  },
+  {
+    "id": "type.AMBFilterSnapshotGroup.description",
+    "hash": "f9e2e43565bf0f6521b1c65129988dd245d892eff385cea5c4cbdfc79ac0b8c1",
+    "text": "Raccolta annidata di filtri restituiti."
+  },
+  {
     "id": "type.AMBHeaderFilter.description",
     "hash": "32266d00ab540f52a9431f64bff34657a26022d6915a5558965d150a3ef8db18",
     "text": "Un filtro di intestazione corrente."
@@ -595,6 +690,26 @@
     "text": "Indica se la ricerca di parole intere è attiva."
   },
   {
+    "id": "type.AMBSortDefinition.description",
+    "hash": "a106f28610602cc436e2ce587b30010c70d26843dfd908c538f4f0644908122a",
+    "text": "Un criterio di ordinamento fornito alla griglia."
+  },
+  {
+    "id": "type.AMBSortDefinition.properties.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "type.AMBSortDefinition.properties.dir",
+    "hash": "a51fdd1c68e203427827a257632054f6d3f855b764e2ccbdec5abcbcc3131a52",
+    "text": "Direzione richiesta; usa `asc` o `desc`."
+  },
+  {
+    "id": "type.AMBSortDirection.description",
+    "hash": "962a6702f74aca3e4976df134761da0339c10bf0d8889987c39d1fe905a964b0",
+    "text": "Nomi supportati per la direzione di ordinamento."
+  },
+  {
     "id": "type.AMBSorter.description",
     "hash": "4259baebf89985fd4a9a610343a4989946f80e2f243ac9866182fe205f16388d",
     "text": "Un criterio di ordinamento corrente."
@@ -606,12 +721,12 @@
   },
   {
     "id": "type.AMBSorter.properties.dir",
-    "hash": "43f0c87ef05c9b82276c6947d06171f93a82df33d3d67f95de7b59bd5edde39b",
-    "text": "Direzione di ordinamento richiesta."
+    "hash": "cea8029b07333d4f726385e40bf3342a5f8e9baea54144d372f4768f56fa5d69",
+    "text": "Direzione fornita per il criterio, eventualmente undefined."
   },
   {
     "id": "type.AMBSorter.properties.field",
-    "hash": "53a2babd6237c6a346201fa21ad526670d398a437d4b2e8724a4e4cbd87bd286",
-    "text": "Campo della colonna, se presente."
+    "hash": "b09bd912578c645dae25d7b85ad97754a2a947fe327e672bd9101c25ff1c5144",
+    "text": "Campo della colonna, eventualmente undefined o un altro valore configurato."
   }
 ]

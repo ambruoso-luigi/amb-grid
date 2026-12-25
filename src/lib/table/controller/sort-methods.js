@@ -1,4 +1,4 @@
-/** @import { AMBSorter } from '../table-factory.js' */
+/** @import { AMBSorter, AMBSortDefinition, AMBSortDirection } from '../table-factory.js' */
 /**
  * Creates the sorting methods exposed by the AMB Grid controller.
  *
@@ -32,8 +32,8 @@ export const createSortMethods = ({ table }) => ({
      * does not directly modify row data or CRUD state. Remote sorting behavior
      * depends on the grid configuration.
      *
-     * @param {unknown} sort - Column lookup or array of sorter definitions.
-     * @param {unknown} [dir] - Direction for a single column.
+     * @param {unknown|AMBSortDefinition[]} sort - Column lookup or array of sorter definitions.
+     * @param {AMBSortDirection|unknown} [dir] - Direction for a single column.
      * @returns {void} No return value.
      */
     setSort(...args) {

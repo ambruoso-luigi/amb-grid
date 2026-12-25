@@ -53,8 +53,11 @@
       "kind": "named-callback",
       "source": "src/lib/table/table-factory.js#AMBFilterCallback",
       "uses": [
+        "controller.addFilter",
+        "controller.removeFilter",
         "controller.setFilter",
         "type.AMBFilterDefinition",
+        "type.AMBGridFilterMutator",
         "type.AMBGridSetFilter"
       ],
       "references": [],
@@ -419,7 +422,11 @@
         "controller.removeFilter",
         "type.AMBTableController"
       ],
-      "references": [],
+      "references": [
+        "AMBFilterCallback",
+        "AMBFilterDefinition",
+        "AMBFilterGroup"
+      ],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -515,7 +522,10 @@
         "controller.getFilters",
         "type.AMBTableController"
       ],
-      "references": [],
+      "references": [
+        "AMBFilterSnapshot",
+        "AMBFilterSnapshotGroup"
+      ],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -1302,7 +1312,10 @@
         "controller.setSort",
         "type.AMBTableController"
       ],
-      "references": [],
+      "references": [
+        "AMBSortDefinition",
+        "AMBSortDirection"
+      ],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -3883,8 +3896,11 @@
       "kind": "typedef",
       "source": "src/lib/table/table-factory.js#AMBFilterDefinition",
       "uses": [
+        "controller.addFilter",
+        "controller.removeFilter",
         "controller.setFilter",
         "type.AMBFilterGroup",
+        "type.AMBGridFilterMutator",
         "type.AMBGridSetFilter"
       ],
       "references": [
@@ -3901,12 +3917,49 @@
       "kind": "typedef",
       "source": "src/lib/table/table-factory.js#AMBFilterGroup",
       "uses": [
+        "controller.addFilter",
+        "controller.removeFilter",
         "controller.setFilter",
+        "type.AMBGridFilterMutator",
         "type.AMBGridSetFilter"
       ],
       "references": [
         "AMBFilterDefinition",
         "AMBFilterGroup"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBFilterSnapshot",
+      "name": "AMBFilterSnapshot",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBFilterSnapshot",
+      "uses": [
+        "controller.getFilters",
+        "type.AMBFilterSnapshotGroup",
+        "type.AMBGridGetFilters"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBFilterSnapshotGroup",
+      "name": "AMBFilterSnapshotGroup",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBFilterSnapshotGroup",
+      "uses": [
+        "controller.getFilters",
+        "type.AMBGridGetFilters"
+      ],
+      "references": [
+        "AMBFilterSnapshot",
+        "AMBFilterSnapshotGroup"
       ],
       "classification": "PUBLIC",
       "documentation": "published"
@@ -4866,6 +4919,39 @@
       "references": [],
       "classification": "PUBLIC",
       "documentation": "not-published"
+    },
+    {
+      "id": "type.AMBSortDefinition",
+      "name": "AMBSortDefinition",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBSortDefinition",
+      "uses": [
+        "controller.setSort",
+        "type.AMBGridSetSort"
+      ],
+      "references": [
+        "AMBSortDirection"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBSortDirection",
+      "name": "AMBSortDirection",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBSortDirection",
+      "uses": [
+        "controller.setSort",
+        "type.AMBGridSetSort",
+        "type.AMBSortDefinition"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "type.AMBSorter",

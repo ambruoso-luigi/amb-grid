@@ -706,7 +706,7 @@ test('validates all real public inventories using one shared extraction', async 
   const validationMethods = ['hasErrors', 'getErrors', 'getRowErrors', 'getCellErrors', 'markCellError', 'markRowError', 'clearCellError', 'clearRowError', 'clearCellErrorsForRow', 'clearErrorsForRow', 'removeCellValidators', 'validate', 'validateRow'].map(name => `controller.${name}`).sort();
   const validationTypes = ['AMBRowError', 'AMBCellError', 'AMBErrorSummary', 'AMBValidationFieldError', 'AMBRowValidationReport', 'AMBValidationError', 'AMBValidationReport'].map(name => `type.${name}`);
   const searchMethods = ['setSearchQuery', 'clearSearch', 'getSearchState', 'setSearchFields', 'setSearchOptions', 'getHeaderFilters', 'getHeaderFilterValue', 'setHeaderFilterValue', 'setHeaderFilterFocus', 'reloadHeaderFilter', 'clearHeaderFilter', 'refreshFilter', 'getFilters', 'addFilter', 'setFilter', 'removeFilter', 'clearFilter', 'getSorters', 'setSort', 'clearSort'].map(name => `controller.${name}`).sort();
-  const searchTypes = ['AMBSearchState', 'AMBSearchMatchOptions', 'AMBHeaderFilter', 'AMBFilterDefinition', 'AMBFilterGroup', 'AMBSorter'].map(name => `type.${name}`);
+  const searchTypes = ['AMBSearchState', 'AMBSearchMatchOptions', 'AMBHeaderFilter', 'AMBFilterDefinition', 'AMBFilterGroup', 'AMBFilterSnapshot', 'AMBFilterSnapshotGroup', 'AMBSorter', 'AMBSortDefinition', 'AMBSortDirection'].map(name => `type.${name}`);
   const searchCallbacks = ['callback.AMBFilterCallback'];
   const columnTypes = ['type.AMBColumnOptions', 'type.AMBColumnRuntimeDefinition', 'type.AMBColumnLayoutItem'];
   assert.equal(selectedController.length, 184);
@@ -816,7 +816,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => [...columnMethods, ...columnTypes].some(id => entry.id.startsWith(`${id}.`))).length, 134);
   assert.equal(catalogEntries.filter(entry => editingMethods.some(id => entry.id.startsWith(`${id}.`))).length, 14);
   assert.equal(catalogEntries.filter(entry => [...validationMethods, ...validationTypes].some(id => entry.id.startsWith(`${id}.`))).length, 111);
-  assert.equal(catalogEntries.filter(entry => [...searchMethods, ...searchTypes, ...searchCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 123);
+  assert.equal(catalogEntries.filter(entry => [...searchMethods, ...searchTypes, ...searchCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 146);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);

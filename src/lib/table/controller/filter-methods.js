@@ -1,4 +1,4 @@
-/** @import { AMBHeaderFilter, AMBFilterCallback, AMBFilterDefinition, AMBFilterGroup } from '../table-factory.js' */
+/** @import { AMBHeaderFilter, AMBFilterCallback, AMBFilterDefinition, AMBFilterGroup, AMBFilterSnapshot, AMBFilterSnapshotGroup } from '../table-factory.js' */
 /**
  * Creates the filter methods exposed by the AMB Grid controller.
  *
@@ -19,8 +19,9 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * The result describes current filters, including nested groups; treat the
      * returned values as read-only.
      *
-     * @param {...unknown[]} args - Filter read arguments, such as including header filters.
-     * @returns {object[]} Current filters visible through the AMB Grid API.
+     * @param {boolean} [includeHeaderFilters] - Include header filters.
+     * @param {boolean} [forRemote] - Serialize function types for remote use.
+     * @returns {AMBFilterSnapshotGroup|AMBFilterSnapshot[]} Current filters visible through the AMB Grid API.
      */
     getFilters(...args) {
         const filters = table.getFilters(...args);
@@ -147,8 +148,11 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * remain active. The operation may change which rows are currently visible,
      * but it does not directly modify row data or CRUD state.
      *
-     * @param {...unknown[]} args - Filter definition arguments.
-     * @returns {unknown} Result of adding the filter.
+     * @param {unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup} filter - Field, predicate, or filter definitions.
+     * @param {unknown} [typeOrParams] - Comparison type or predicate parameters.
+     * @param {unknown} [value] - Filter value.
+     * @param {unknown} [params] - Additional filter parameters for addition; ignored on removal.
+     * @returns {void} No return value.
      */
     addFilter(...args) {
         return table.addFilter(...args);
@@ -166,7 +170,7 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * @param {string|object} [typeOrParams] - Comparison type or callback parameters.
      * @param {unknown} [value] - Filter value.
      * @param {object} [params] - Additional filter parameters.
-     * @returns {unknown} Result of replacing the filters.
+     * @returns {void} No return value.
      */
     setFilter(...args) {
         const result = table.setFilter(...args);
@@ -184,8 +188,11 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * The AMB Grid global search state is not modified. The operation returns
      * the result produced by the filter removal.
      *
-     * @param {...unknown[]} args - Filter removal arguments.
-     * @returns {unknown} Result of removing the filter.
+     * @param {unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup} filter - Field, predicate, or filter definitions.
+     * @param {unknown} [typeOrParams] - Comparison type or predicate parameters.
+     * @param {unknown} [value] - Filter value.
+     * @param {unknown} [params] - Additional filter parameters for addition; ignored on removal.
+     * @returns {void} No return value.
      */
     removeFilter(...args) {
         return table.removeFilter(...args);
@@ -199,7 +206,7 @@ export const createFilterMethods = ({ table, searchController = null }) => ({
      * Use `clearSearch()` to clear the AMB Grid global search query.
      *
      * @param {boolean} [includeHeaderFilters] - Also clear header filters.
-     * @returns {unknown} Result of clearing the filters.
+     * @returns {void} No return value.
      */
     clearFilter(...args) {
         const result = table.clearFilter(...args);

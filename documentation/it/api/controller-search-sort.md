@@ -33,7 +33,7 @@ Imposta la query globale AMB riutilizzando campi e opzioni correnti. Una query v
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L344) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L24)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L356) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L24)
 
 </div>
 
@@ -57,7 +57,7 @@ Cancella la query della ricerca globale AMB. I filtri di intestazione e quelli p
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L350) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L40)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L362) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L40)
 
 </div>
 
@@ -81,7 +81,7 @@ Restituisce lo stato della ricerca globale AMB: <code>query</code>, <code>select
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L355) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L57)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L367) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L57)
 
 </div>
 
@@ -111,7 +111,7 @@ Imposta i campi della ricerca globale AMB e può modificare immediatamente le ri
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L360) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L81)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L372) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L81)
 
 </div>
 
@@ -143,7 +143,7 @@ Imposta le opzioni <code>caseSensitive</code> e <code>wholeWord</code> della ric
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L366) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L99)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L378) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L99)
 
 </div>
 
@@ -201,7 +201,7 @@ Restituisce i filtri di intestazione correnti, separatamente dai filtri programm
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L372) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L41)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L384) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L42)
 
 </div>
 
@@ -231,7 +231,7 @@ Restituisce il valore corrente del filtro di intestazione della colonna individu
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L377) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L53)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L389) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L54)
 
 </div>
 
@@ -262,7 +262,7 @@ Imposta senza normalizzazione AMB il valore del filtro di intestazione della col
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L383) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L70)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L395) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L71)
 
 </div>
 
@@ -292,7 +292,7 @@ Sposta il focus sul filtro di intestazione della colonna individuata tramite un 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L390) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L83)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L402) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L84)
 
 </div>
 
@@ -322,7 +322,7 @@ Ricostruisce l’elemento del filtro di intestazione della colonna individuata, 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L390) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L103)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L402) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L104)
 
 </div>
 
@@ -346,7 +346,7 @@ Cancella tutti i filtri di intestazione delle colonne; i filtri programmatici e 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L396) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L123)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L408) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L124)
 
 </div>
 
@@ -388,7 +388,7 @@ Riesegue i filtri correnti, ad esempio dopo la modifica di valori esterni utiliz
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L467) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L139)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L496) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L140)
 
 </div>
 
@@ -397,7 +397,7 @@ Riesegue i filtri correnti, ad esempio dopo la modifica di valori esterni utiliz
 Firma documentale (non eseguibile):
 
 ```text
-grid.getFilters(...args: unknown[]): object[]
+grid.getFilters(includeHeaderFilters?: boolean, forRemote?: boolean): AMBFilterSnapshotGroup|AMBFilterSnapshot[]
 ```
 
 Restituisce i filtri programmatici correnti, escludendo il filtro interno della ricerca globale AMB. I filtri di intestazione sono inclusi solo se richiesti tramite l’argomento opzionale. Il risultato descrive i filtri correnti e i gruppi annidati; trattalo come sola lettura.
@@ -406,11 +406,12 @@ Restituisce i filtri programmatici correnti, escludendo il filtro interno della 
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>args</code> | <code>...unknown[]</code> | No | Argomenti di lettura, ad esempio per includere i filtri di intestazione. |
+| <code>includeHeaderFilters</code> | <code>boolean</code> | No | Include i filtri di intestazione. |
+| <code>forRemote</code> | <code>boolean</code> | No | Serializza i tipi funzione per l’uso remoto. |
 
 #### Valore restituito
 
-<code>object[]</code> — Filtri correnti visibili tramite l’API AMB Grid.
+<code>AMBFilterSnapshotGroup&#124;AMBFilterSnapshot[]</code> — Filtri correnti visibili tramite l’API AMB Grid.
 
 #### Approfondimenti
 
@@ -418,7 +419,7 @@ Restituisce i filtri programmatici correnti, escludendo il filtro interno della 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L440) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L25)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L465) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L26)
 
 </div>
 
@@ -427,7 +428,12 @@ Restituisce i filtri programmatici correnti, escludendo il filtro interno della 
 Firma documentale (non eseguibile):
 
 ```text
-grid.addFilter(...args: unknown[]): unknown
+grid.addFilter(
+  filter: unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup,
+  typeOrParams?: unknown,
+  value?: unknown,
+  params?: unknown
+): void
 ```
 
 Aggiunge un filtro programmatico alla griglia. I filtri applicativi esistenti, i filtri di intestazione e la ricerca globale AMB restano attivi. Può cambiare le righe visibili senza modificare direttamente dati o stato CRUD.
@@ -436,11 +442,14 @@ Aggiunge un filtro programmatico alla griglia. I filtri applicativi esistenti, i
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>args</code> | <code>...unknown[]</code> | No | Argomenti della definizione del filtro. |
+| <code>filter</code> | <code>unknown&#124;AMBFilterCallback&#124;AMBFilterDefinition[]&#124;AMBFilterGroup</code> | Sì | Campo, predicato o definizioni di filtri. |
+| <code>typeOrParams</code> | <code>unknown</code> | No | Tipo di confronto o parametri del predicato. |
+| <code>value</code> | <code>unknown</code> | No | Valore del filtro. |
+| <code>params</code> | <code>unknown</code> | No | Parametri aggiuntivi per l’aggiunta; ignorati durante la rimozione. |
 
 #### Valore restituito
 
-<code>unknown</code> — Risultato dell’aggiunta del filtro.
+<code>void</code> — Nessun valore restituito.
 
 #### Approfondimenti
 
@@ -448,7 +457,7 @@ Aggiunge un filtro programmatico alla griglia. I filtri applicativi esistenti, i
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L455) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L153)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L481) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L157)
 
 </div>
 
@@ -462,7 +471,7 @@ grid.setFilter(
   typeOrParams?: string|object,
   value?: unknown,
   params?: object
-): unknown
+): void
 ```
 
 Sostituisce i filtri programmatici applicativi, quindi riapplica la ricerca globale AMB. Le definizioni possono contenere gruppi OR annidati e predicati personalizzati. Può cambiare le righe visibili senza modificare direttamente dati o stato CRUD.
@@ -478,7 +487,7 @@ Sostituisce i filtri programmatici applicativi, quindi riapplica la ricerca glob
 
 #### Valore restituito
 
-<code>unknown</code> — Risultato della sostituzione dei filtri.
+<code>void</code> — Nessun valore restituito.
 
 #### Approfondimenti
 
@@ -486,7 +495,7 @@ Sostituisce i filtri programmatici applicativi, quindi riapplica la ricerca glob
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L446) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L171)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L472) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L175)
 
 </div>
 
@@ -495,7 +504,12 @@ Sostituisce i filtri programmatici applicativi, quindi riapplica la ricerca glob
 Firma documentale (non eseguibile):
 
 ```text
-grid.removeFilter(...args: unknown[]): unknown
+grid.removeFilter(
+  filter: unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup,
+  typeOrParams?: unknown,
+  value?: unknown,
+  params?: unknown
+): void
 ```
 
 Rimuove un filtro programmatico dalla griglia senza modificare lo stato della ricerca globale AMB. Restituisce il risultato della rimozione.
@@ -504,11 +518,14 @@ Rimuove un filtro programmatico dalla griglia senza modificare lo stato della ri
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>args</code> | <code>...unknown[]</code> | No | Argomenti di rimozione del filtro. |
+| <code>filter</code> | <code>unknown&#124;AMBFilterCallback&#124;AMBFilterDefinition[]&#124;AMBFilterGroup</code> | Sì | Campo, predicato o definizioni di filtri. |
+| <code>typeOrParams</code> | <code>unknown</code> | No | Tipo di confronto o parametri del predicato. |
+| <code>value</code> | <code>unknown</code> | No | Valore del filtro. |
+| <code>params</code> | <code>unknown</code> | No | Parametri aggiuntivi per l’aggiunta; ignorati durante la rimozione. |
 
 #### Valore restituito
 
-<code>unknown</code> — Risultato della rimozione del filtro.
+<code>void</code> — Nessun valore restituito.
 
 #### Approfondimenti
 
@@ -516,7 +533,7 @@ Rimuove un filtro programmatico dalla griglia senza modificare lo stato della ri
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L455) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L190)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L481) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L197)
 
 </div>
 
@@ -525,7 +542,7 @@ Rimuove un filtro programmatico dalla griglia senza modificare lo stato della ri
 Firma documentale (non eseguibile):
 
 ```text
-grid.clearFilter(includeHeaderFilters?: boolean): unknown
+grid.clearFilter(includeHeaderFilters?: boolean): void
 ```
 
 Rimuove i filtri programmatici applicativi. La ricerca globale AMB viene riapplicata dopo la cancellazione. Il valore <code>true</code> cancella anche i filtri di intestazione. Usa <code>clearSearch()</code> per cancellare la query globale.
@@ -538,7 +555,7 @@ Rimuove i filtri programmatici applicativi. La ricerca globale AMB viene riappli
 
 #### Valore restituito
 
-<code>unknown</code> — Risultato della cancellazione dei filtri.
+<code>void</code> — Nessun valore restituito.
 
 #### Approfondimenti
 
@@ -546,7 +563,7 @@ Rimuove i filtri programmatici applicativi. La ricerca globale AMB viene riappli
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L461) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L204)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L490) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L211)
 
 </div>
 
@@ -563,7 +580,7 @@ Un filtro programmatico di campo o un predicato personalizzato.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L426)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L438)
 
 </div>
 
@@ -577,7 +594,7 @@ type AMBFilterGroup = Array<AMBFilterDefinition|AMBFilterGroup>;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L447)
 
 </div>
 
@@ -596,7 +613,37 @@ type AMBFilterCallback = (data: object, params?: object) => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L418)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L430)
+
+</div>
+
+### AMBFilterSnapshot {#type-ambfiltersnapshot}
+
+Un filtro restituito dalla griglia.
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>field</code> | <code>unknown</code> | Sì | Campo o predicato personalizzato. |
+| <code>type</code> | <code>unknown</code> | Sì | Tipo di confronto o parametri del predicato. |
+| <code>value</code> | <code>unknown</code> | Sì | Valore del filtro. |
+
+<div class="amb-api-sources">
+
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L452)
+
+</div>
+
+### AMBFilterSnapshotGroup {#type-ambfiltersnapshotgroup}
+
+Raccolta annidata di filtri restituiti.
+
+```text
+type AMBFilterSnapshotGroup = Array<AMBFilterSnapshot|AMBFilterSnapshotGroup>;
+```
+
+<div class="amb-api-sources">
+
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
 
 </div>
 
@@ -622,7 +669,7 @@ Restituisce i criteri di ordinamento correnti, ciascuno con colonna, campo e dir
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L401) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L21)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L413) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L21)
 
 </div>
 
@@ -631,7 +678,7 @@ Restituisce i criteri di ordinamento correnti, ciascuno con colonna, campo e dir
 Firma documentale (non eseguibile):
 
 ```text
-grid.setSort(sort: unknown, dir?: unknown): void
+grid.setSort(sort: unknown|AMBSortDefinition[], dir?: AMBSortDirection|unknown): void
 ```
 
 Applica uno o più criteri di ordinamento: colonna e direzione oppure un elenco di oggetti <code>&#123;column, dir&#125;</code>. Le direzioni <code>asc</code> e <code>desc</code> indicano ordine crescente e decrescente. Le colonne non riconosciute sono ignorate. Può cambiare l’ordine delle righe senza modificare direttamente dati o stato CRUD; l’ordinamento remoto dipende dalla configurazione.
@@ -640,8 +687,8 @@ Applica uno o più criteri di ordinamento: colonna e direzione oppure un elenco 
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>sort</code> | <code>unknown</code> | Sì | Identificativo di colonna oppure array di criteri di ordinamento. |
-| <code>dir</code> | <code>unknown</code> | No | Direzione per una singola colonna. |
+| <code>sort</code> | <code>unknown&#124;AMBSortDefinition[]</code> | Sì | Identificativo di colonna oppure array di criteri di ordinamento. |
+| <code>dir</code> | <code>AMBSortDirection&#124;unknown</code> | No | Direzione per una singola colonna. |
 
 #### Valore restituito
 
@@ -653,7 +700,7 @@ Applica uno o più criteri di ordinamento: colonna e direzione oppure un elenco 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L406) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L39)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L418) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L39)
 
 </div>
 
@@ -677,7 +724,7 @@ Cancella l’ordinamento corrente. I filtri e la ricerca globale AMB restano att
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L413) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L51)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L425) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L51)
 
 </div>
 
@@ -688,8 +735,37 @@ Un criterio di ordinamento corrente.
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
 | <code>column</code> | <code>unknown</code> | Sì | Componente della colonna risolta. |
-| <code>field</code> | <code>unknown</code> | Sì | Campo della colonna, se presente. |
-| <code>dir</code> | <code>unknown</code> | Sì | Direzione di ordinamento richiesta. |
+| <code>field</code> | <code>unknown</code> | Sì | Campo della colonna, eventualmente undefined o un altro valore configurato. |
+| <code>dir</code> | <code>unknown</code> | Sì | Direzione fornita per il criterio, eventualmente undefined. |
+
+<div class="amb-api-sources">
+
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L348)
+
+</div>
+
+### AMBSortDefinition {#type-ambsortdefinition}
+
+Un criterio di ordinamento fornito alla griglia.
+
+| Parametro | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- |
+| <code>column</code> | <code>unknown</code> | Sì | Identificativo di colonna supportato. |
+| <code>dir</code> | <code>AMBSortDirection&#124;unknown</code> | No | Direzione richiesta; usa <code>asc</code> o <code>desc</code>. |
+
+<div class="amb-api-sources">
+
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L341)
+
+</div>
+
+### AMBSortDirection {#type-ambsortdirection}
+
+Nomi supportati per la direzione di ordinamento.
+
+```text
+type AMBSortDirection = 'asc'|'desc';
+```
 
 <div class="amb-api-sources">
 

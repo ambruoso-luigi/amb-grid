@@ -39,7 +39,7 @@ query, and other values are converted to strings.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L344) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L24)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L356) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L24)
 
 </div>
 
@@ -67,7 +67,7 @@ not directly modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L350) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L40)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L362) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L40)
 
 </div>
 
@@ -96,7 +96,7 @@ returned.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L355) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L57)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L367) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L57)
 
 </div>
 
@@ -131,7 +131,7 @@ available requested fields selects all available search fields.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L360) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L81)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L372) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L81)
 
 </div>
 
@@ -166,7 +166,7 @@ options may immediately change which rows are active or visible.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L366) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L99)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L378) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/search-methods.js#L99)
 
 </div>
 
@@ -227,7 +227,7 @@ from the AMB Grid global search state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L372) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L41)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L384) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L42)
 
 </div>
 
@@ -259,7 +259,7 @@ The column can be identified using any supported column lookup value.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L377) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L53)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L389) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L54)
 
 </div>
 
@@ -296,7 +296,7 @@ it does not directly modify CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L383) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L70)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L395) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L71)
 
 </div>
 
@@ -329,7 +329,7 @@ If no filter editor exists, focus is unchanged.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L390) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L83)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L402) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L84)
 
 </div>
 
@@ -369,7 +369,7 @@ or operation is unavailable. A missing header filter leaves the UI unchanged.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L390) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L103)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L402) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L104)
 
 </div>
 
@@ -395,7 +395,7 @@ Programmatic filters and the AMB Grid global search remain active.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L396) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L123)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L408) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L124)
 
 </div>
 
@@ -444,7 +444,7 @@ but it does not directly modify CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L467) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L139)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L496) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L140)
 
 </div>
 
@@ -453,7 +453,7 @@ but it does not directly modify CRUD state.
 Documentation signature (not executable):
 
 ```text
-grid.getFilters(...args: unknown[]): object[]
+grid.getFilters(includeHeaderFilters?: boolean, forRemote?: boolean): AMBFilterSnapshotGroup|AMBFilterSnapshot[]
 ```
 
 Returns the current developer-managed filters.
@@ -468,11 +468,12 @@ returned values as read-only.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>args</code> | <code>...unknown[]</code> | No | Filter read arguments, such as including header filters. |
+| <code>includeHeaderFilters</code> | <code>boolean</code> | No | Include header filters. |
+| <code>forRemote</code> | <code>boolean</code> | No | Serialize function types for remote use. |
 
 #### Returns
 
-<code>object[]</code> — Current filters visible through the AMB Grid API.
+<code>AMBFilterSnapshotGroup&#124;AMBFilterSnapshot[]</code> — Current filters visible through the AMB Grid API.
 
 #### Further reading
 
@@ -480,7 +481,7 @@ returned values as read-only.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L440) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L25)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L465) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L26)
 
 </div>
 
@@ -489,7 +490,12 @@ returned values as read-only.
 Documentation signature (not executable):
 
 ```text
-grid.addFilter(...args: unknown[]): unknown
+grid.addFilter(
+  filter: unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup,
+  typeOrParams?: unknown,
+  value?: unknown,
+  params?: unknown
+): void
 ```
 
 Adds a programmatic filter to the grid.
@@ -502,11 +508,14 @@ but it does not directly modify row data or CRUD state.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>args</code> | <code>...unknown[]</code> | No | Filter definition arguments. |
+| <code>filter</code> | <code>unknown&#124;AMBFilterCallback&#124;AMBFilterDefinition[]&#124;AMBFilterGroup</code> | Yes | Field, predicate, or filter definitions. |
+| <code>typeOrParams</code> | <code>unknown</code> | No | Comparison type or predicate parameters. |
+| <code>value</code> | <code>unknown</code> | No | Filter value. |
+| <code>params</code> | <code>unknown</code> | No | Additional filter parameters for addition; ignored on removal. |
 
 #### Returns
 
-<code>unknown</code> — Result of adding the filter.
+<code>void</code> — No return value.
 
 #### Further reading
 
@@ -514,7 +523,7 @@ but it does not directly modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L455) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L153)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L481) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L157)
 
 </div>
 
@@ -528,7 +537,7 @@ grid.setFilter(
   typeOrParams?: string|object,
   value?: unknown,
   params?: object
-): unknown
+): void
 ```
 
 Replaces the developer-managed programmatic filters.
@@ -549,7 +558,7 @@ or visible, but it does not directly modify row data or CRUD state.
 
 #### Returns
 
-<code>unknown</code> — Result of replacing the filters.
+<code>void</code> — No return value.
 
 #### Further reading
 
@@ -557,7 +566,7 @@ or visible, but it does not directly modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L446) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L171)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L472) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L175)
 
 </div>
 
@@ -566,7 +575,12 @@ or visible, but it does not directly modify row data or CRUD state.
 Documentation signature (not executable):
 
 ```text
-grid.removeFilter(...args: unknown[]): unknown
+grid.removeFilter(
+  filter: unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup,
+  typeOrParams?: unknown,
+  value?: unknown,
+  params?: unknown
+): void
 ```
 
 Removes a programmatic filter from the grid.
@@ -578,11 +592,14 @@ the result produced by the filter removal.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>args</code> | <code>...unknown[]</code> | No | Filter removal arguments. |
+| <code>filter</code> | <code>unknown&#124;AMBFilterCallback&#124;AMBFilterDefinition[]&#124;AMBFilterGroup</code> | Yes | Field, predicate, or filter definitions. |
+| <code>typeOrParams</code> | <code>unknown</code> | No | Comparison type or predicate parameters. |
+| <code>value</code> | <code>unknown</code> | No | Filter value. |
+| <code>params</code> | <code>unknown</code> | No | Additional filter parameters for addition; ignored on removal. |
 
 #### Returns
 
-<code>unknown</code> — Result of removing the filter.
+<code>void</code> — No return value.
 
 #### Further reading
 
@@ -590,7 +607,7 @@ the result produced by the filter removal.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L455) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L190)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L481) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L197)
 
 </div>
 
@@ -599,7 +616,7 @@ the result produced by the filter removal.
 Documentation signature (not executable):
 
 ```text
-grid.clearFilter(includeHeaderFilters?: boolean): unknown
+grid.clearFilter(includeHeaderFilters?: boolean): void
 ```
 
 Clears developer-managed programmatic filters.
@@ -616,7 +633,7 @@ Use <code>clearSearch()</code> to clear the AMB Grid global search query.
 
 #### Returns
 
-<code>unknown</code> — Result of clearing the filters.
+<code>void</code> — No return value.
 
 #### Further reading
 
@@ -624,7 +641,7 @@ Use <code>clearSearch()</code> to clear the AMB Grid global search query.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L461) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L204)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L490) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/filter-methods.js#L211)
 
 </div>
 
@@ -641,7 +658,7 @@ A programmatic field filter or custom predicate.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L426)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L438)
 
 </div>
 
@@ -655,7 +672,7 @@ type AMBFilterGroup = Array<AMBFilterDefinition|AMBFilterGroup>;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L435)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L447)
 
 </div>
 
@@ -674,7 +691,37 @@ type AMBFilterCallback = (data: object, params?: object) => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L418)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L430)
+
+</div>
+
+### AMBFilterSnapshot {#type-ambfiltersnapshot}
+
+A filter returned by the grid.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>field</code> | <code>unknown</code> | Yes | Field or custom predicate. |
+| <code>type</code> | <code>unknown</code> | Yes | Comparison type or predicate parameters. |
+| <code>value</code> | <code>unknown</code> | Yes | Filter value. |
+
+<div class="amb-api-sources">
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L452)
+
+</div>
+
+### AMBFilterSnapshotGroup {#type-ambfiltersnapshotgroup}
+
+A nested collection of returned filter snapshots.
+
+```text
+type AMBFilterSnapshotGroup = Array<AMBFilterSnapshot|AMBFilterSnapshotGroup>;
+```
+
+<div class="amb-api-sources">
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L460)
 
 </div>
 
@@ -704,7 +751,7 @@ as read-only.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L401) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L21)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L413) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L21)
 
 </div>
 
@@ -713,7 +760,7 @@ as read-only.
 Documentation signature (not executable):
 
 ```text
-grid.setSort(sort: unknown, dir?: unknown): void
+grid.setSort(sort: unknown|AMBSortDefinition[], dir?: AMBSortDirection|unknown): void
 ```
 
 Applies one or more grid sorters.
@@ -729,8 +776,8 @@ depends on the grid configuration.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>sort</code> | <code>unknown</code> | Yes | Column lookup or array of sorter definitions. |
-| <code>dir</code> | <code>unknown</code> | No | Direction for a single column. |
+| <code>sort</code> | <code>unknown&#124;AMBSortDefinition[]</code> | Yes | Column lookup or array of sorter definitions. |
+| <code>dir</code> | <code>AMBSortDirection&#124;unknown</code> | No | Direction for a single column. |
 
 #### Returns
 
@@ -742,7 +789,7 @@ depends on the grid configuration.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L406) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L39)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L418) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L39)
 
 </div>
 
@@ -769,7 +816,7 @@ not directly modify row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L413) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L51)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L425) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/sort-methods.js#L51)
 
 </div>
 
@@ -780,8 +827,37 @@ A current sort criterion.
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | <code>column</code> | <code>unknown</code> | Yes | Resolved column component. |
-| <code>field</code> | <code>unknown</code> | Yes | Column field, if present. |
-| <code>dir</code> | <code>unknown</code> | Yes | Requested sorting direction. |
+| <code>field</code> | <code>unknown</code> | Yes | Column field, possibly undefined or another configured value. |
+| <code>dir</code> | <code>unknown</code> | Yes | Direction supplied for the criterion, possibly undefined. |
+
+<div class="amb-api-sources">
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L348)
+
+</div>
+
+### AMBSortDefinition {#type-ambsortdefinition}
+
+A sort criterion supplied to the grid.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>column</code> | <code>unknown</code> | Yes | Supported column lookup. |
+| <code>dir</code> | <code>AMBSortDirection&#124;unknown</code> | No | Requested direction; use <code>asc</code> or <code>desc</code>. |
+
+<div class="amb-api-sources">
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L341)
+
+</div>
+
+### AMBSortDirection {#type-ambsortdirection}
+
+Supported sort direction names.
+
+```text
+type AMBSortDirection = 'asc'|'desc';
+```
 
 <div class="amb-api-sources">
 

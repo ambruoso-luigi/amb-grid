@@ -973,6 +973,16 @@
               "id": "callback.AMBFilterCallback",
               "selected": true,
               "published": true
+            },
+            {
+              "id": "type.AMBFilterSnapshot",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBFilterSnapshotGroup",
+              "selected": true,
+              "published": true
             }
           ]
         },
@@ -998,6 +1008,16 @@
             },
             {
               "id": "type.AMBSorter",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBSortDefinition",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBSortDirection",
               "selected": true,
               "published": true
             }

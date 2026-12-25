@@ -80,7 +80,7 @@ watch(language, locale => {
   if (!table) return;
   languageUpdate = languageUpdate.catch(error => { console.error('Catalog language update failed', error); }).then(async () => {
     if (grid !== table) return;
-    const sorters = table.getSorters().map((sorter: { field: string; dir: string }) => ({ column: sorter.field, dir: sorter.dir }));
+    const sorters = table.getSorters().map(sorter => ({ column: sorter.field, dir: sorter.dir }));
     for (const [index, field] of fields.entries()) {
       const patch = { title: titles[locale][index], ...(field === 'price' ? { formatter: currency[locale] } : {}), ...(field === 'images' ? { formatter: imageFormatter(locale) } : {}), ...(field === 'notes' ? notesOptions(locale) : {}) };
       await table.updateColumnDefinition(field, patch);
