@@ -361,7 +361,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#getSelectedRows",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getSelectedData",
@@ -372,7 +372,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#getSelectedData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getSelectedRowComponents",
@@ -395,7 +395,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#clearSelection",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.isRowSelected",
@@ -406,7 +406,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#isRowSelected",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.selectRow",
@@ -417,7 +417,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#selectRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.deselectRow",
@@ -428,7 +428,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#deselectRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.toggleSelectRow",
@@ -439,7 +439,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#toggleSelectRow",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.addRange",

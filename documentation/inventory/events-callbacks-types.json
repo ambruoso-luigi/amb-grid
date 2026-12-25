@@ -252,6 +252,21 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridClearSelection",
+      "name": "AMBGridClearSelection",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridClearSelection",
+      "uses": [
+        "controller.clearSelection",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridClearSort",
       "name": "AMBGridClearSort",
       "family": "Callbacks",
@@ -625,6 +640,22 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridGetSelectedData",
+      "name": "AMBGridGetSelectedData",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetSelectedData",
+      "uses": [
+        "controller.getSelectedData",
+        "controller.getSelectedRows",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridGetSorters",
       "name": "AMBGridGetSorters",
       "family": "Callbacks",
@@ -922,10 +953,14 @@
       "source": "src/lib/table/table-factory.js#AMBGridRowBooleanOperation",
       "uses": [
         "controller.collapseTreeRow",
+        "controller.deselectRow",
         "controller.expandTreeRow",
         "controller.freezeRow",
         "controller.isRowFrozen",
+        "controller.isRowSelected",
         "controller.isTreeExpanded",
+        "controller.selectRow",
+        "controller.toggleSelectRow",
         "controller.toggleTreeRow",
         "controller.unfreezeRow",
         "type.AMBTableController"
@@ -5270,6 +5305,7 @@
         "AMBGridClearData",
         "AMBGridClearFilter",
         "AMBGridClearHeaderFilter",
+        "AMBGridClearSelection",
         "AMBGridClearSort",
         "AMBGridColumnVisibilityOperation",
         "AMBGridColumnVisible",
@@ -5292,6 +5328,7 @@
         "AMBGridGetPageSize",
         "AMBGridGetRowPosition",
         "AMBGridGetSearchState",
+        "AMBGridGetSelectedData",
         "AMBGridGetSorters",
         "AMBGridHeaderFilterAction",
         "AMBGridImport",

@@ -481,5 +481,47 @@
     "path": "guides/changes-save-payload",
     "anchor": "payload",
     "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+  },
+  {
+    "symbol": "controller.getSelectedRows",
+    "path": "guides/selection-ranges",
+    "anchor": "rows",
+    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+  },
+  {
+    "symbol": "controller.getSelectedData",
+    "path": "guides/selection-ranges",
+    "anchor": "rows",
+    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+  },
+  {
+    "symbol": "controller.isRowSelected",
+    "path": "guides/selection-ranges",
+    "anchor": "rows",
+    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+  },
+  {
+    "symbol": "controller.selectRow",
+    "path": "guides/selection-ranges",
+    "anchor": "rows",
+    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+  },
+  {
+    "symbol": "controller.deselectRow",
+    "path": "guides/selection-ranges",
+    "anchor": "rows",
+    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+  },
+  {
+    "symbol": "controller.toggleSelectRow",
+    "path": "guides/selection-ranges",
+    "anchor": "rows",
+    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+  },
+  {
+    "symbol": "controller.clearSelection",
+    "path": "guides/selection-ranges",
+    "anchor": "rows",
+    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
   }
 ]

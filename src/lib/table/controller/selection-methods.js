@@ -19,9 +19,10 @@ export const createSelectionMethods = ({ table, crud, selectionMode }) => {
     /**
      * Returns the data objects for the selected rows.
      *
-     * This AMB Grid compatibility method returns selected row data rather than
-     * row components. Use `getSelectedRowComponents()` when component access is
-     * required.
+     * This method returns data, not components; `getSelectedRowComponents()`
+     * provides component access. The data are in selection order, retain
+     * technical fields and do not constitute a save payload. Treat them as
+     * read-only: direct mutation can bypass CRUD tracking.
      *
      * @returns {object[]} Data objects for the selected rows.
      */
@@ -32,14 +33,11 @@ export const createSelectionMethods = ({ table, crud, selectionMode }) => {
     },
 
     /**
-     * Returns the data objects for the selected rows.
+     * Returns the runtime data objects for the selected rows in selection order.
      *
-     * Rows are returned in their selection order. The method returns runtime
-     * grid data as-is and does not create an AMB Grid save payload or remove
-     * technical fields.
-     *
-     * Returned objects should be treated as read-only because direct mutation
-     * may bypass CRUD tracking.
+     * Technical fields are retained and no save payload is produced. Treat the
+     * returned data as read-only: direct mutation can bypass CRUD tracking.
+     * Row selection is distinct from cell ranges, data changes and save confirmation.
      *
      * @returns {object[]} Data objects for the selected rows.
      */
@@ -63,8 +61,9 @@ export const createSelectionMethods = ({ table, crud, selectionMode }) => {
     /**
      * Clears the current row selection.
      *
-     * All selected rows are deselected. The method performs no operation when
-     * row deselection is not available.
+     * All selected rows are deselected when the runtime operation is available;
+     * otherwise this method does nothing. Selection is distinct from cell ranges,
+     * data changes and save confirmation.
      *
      * @returns {void}
      */
@@ -75,14 +74,12 @@ export const createSelectionMethods = ({ table, crud, selectionMode }) => {
     },
 
     /**
-     * Reports whether one managed row component is currently selected.
+     * Reports whether one row is currently selected.
      *
-     * The AMB Grid row identifier can be a backend id or an AMB temporary
-     * identifier. The managed row component is resolved through the CRUD layer,
-     * then its runtime selection state is read without changing the selection.
-     * This method does not modify row data or AMB Grid CRUD state.
+     * Backend and AMB temporary identifiers are resolved through the CRUD layer.
+     * The runtime selection state is read without changing data or confirming a save.
      *
-     * @param {*} identifier - AMB Grid row identifier.
+     * @param {unknown} identifier - Backend id or AMB temporary id.
      * @returns {boolean} `true` when selected; `false` when not selected or when the row or operation is unavailable.
      */
     isRowSelected(identifier) {
@@ -96,14 +93,14 @@ export const createSelectionMethods = ({ table, crud, selectionMode }) => {
     /**
      * Selects one row using an AMB Grid row identifier.
      *
-     * Backend identifiers and AMB Grid temporary identifiers are resolved
-     * through the CRUD layer.
+     * Backend and AMB temporary identifiers are resolved through the CRUD layer.
+     * In managed single selection, selecting a new row can deselect other rows;
+     * an already selected row needs no new operation. Arrays, ranges and select-all
+     * are not supported by this single-row method. Selection does not change data
+     * or confirm a save and is distinct from cell ranges.
      *
-     * This method currently selects one row at a time. Arrays, row ranges and
-     * select-all behavior are not part of this AMB Grid method contract.
-     *
-     * @param {*} identifier - Backend id or AMB temporary id.
-     * @returns {boolean} `true` when the row is selected, otherwise `false`.
+     * @param {unknown} identifier - Backend id or AMB temporary id.
+     * @returns {boolean} `true` if the operation was invoked or the row was already selected in managed single mode; `false` if unavailable. The final state is not verified.
      */
     selectRow(identifier) {
         const row = crud.findRowByKey(identifier);
@@ -123,15 +120,13 @@ export const createSelectionMethods = ({ table, crud, selectionMode }) => {
     /**
      * Deselects one row using an AMB Grid row identifier.
      *
-     * Backend identifiers and AMB Grid temporary identifiers are resolved
-     * through the CRUD layer.
+     * Backend and AMB temporary identifiers are resolved through the CRUD layer.
+     * Arrays, ranges and deselect-all are not supported by this single-row method;
+     * use `clearSelection()` for all rows. Selection does not change data or
+     * confirm a save and is distinct from cell ranges.
      *
-     * This method currently deselects one row at a time. Arrays, row ranges and
-     * deselect-all behavior are not part of this method; use `clearSelection()`
-     * to clear the complete selection.
-     *
-     * @param {*} identifier - Backend id or AMB temporary id.
-     * @returns {boolean} `true` when the row is deselected, otherwise `false`.
+     * @param {unknown} identifier - Backend id or AMB temporary id.
+     * @returns {boolean} `true` if the runtime operation was invoked; `false` if unavailable. The final state is not verified.
      */
     deselectRow(identifier) {
         const row = crud.findRowByKey(identifier);
@@ -143,16 +138,16 @@ export const createSelectionMethods = ({ table, crud, selectionMode }) => {
     },
 
     /**
-     * Toggles the selection state of one row using an AMB Grid identifier.
+     * Toggles the selection of one row using an AMB Grid row identifier.
      *
-     * Backend identifiers and AMB Grid temporary identifiers are resolved
-     * through the CRUD layer before the runtime Row Component is toggled.
+     * Backend and AMB temporary identifiers are resolved through the CRUD layer.
+     * The operation respects the configured selection mode; in managed single
+     * mode selecting a new row can deselect other rows. Arrays, ranges and global
+     * selection are not supported by this single-row method. Selection does not
+     * change data or confirm a save and is distinct from cell ranges.
      *
-     * This operation changes only row selection and does not modify row data,
-     * snapshots or AMB Grid CRUD state.
-     *
-     * @param {*} identifier - Backend id or AMB temporary id.
-     * @returns {boolean} `true` when the row selection is toggled, otherwise `false`.
+     * @param {unknown} identifier - Backend id or AMB temporary id.
+     * @returns {boolean} `true` if the runtime operation was invoked; `false` if unavailable. The final state is not verified.
      */
     toggleSelectRow(identifier) {
         const row = crud.findRowByKey(identifier);

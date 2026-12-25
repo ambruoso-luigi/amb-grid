@@ -64,6 +64,7 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Validazione' : 'Validation', link: `/${lang}/api/controller-validation` },
     { text: lang === 'it' ? 'Ricerca, filtri e ordinamento' : 'Search, Filters and Sorting', link: `/${lang}/api/controller-search-sort` },
     { text: lang === 'it' ? 'Paginazione' : 'Pagination', link: `/${lang}/api/controller-pagination` },
+    { text: lang === 'it' ? 'Selezione' : 'Selection', link: `/${lang}/api/controller-selection` },
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.

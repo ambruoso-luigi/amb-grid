@@ -1119,47 +1119,58 @@
       "titleIt": "Selezione",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "reading",
+          "title": "Reading selection state",
+          "titleIt": "Consultazione della selezione",
           "symbols": [
             {
               "id": "controller.getSelectedRows",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getSelectedData",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.clearSelection",
-              "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.isRowSelected",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "managing",
+          "title": "Managing selection",
+          "titleIt": "Gestione della selezione",
+          "symbols": [
             {
               "id": "controller.selectRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.deselectRow",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.toggleSelectRow",
               "selected": true,
-              "published": false
+              "published": true
+            },
+            {
+              "id": "controller.clearSelection",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload"
       ]
     },
     {

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "controller.clearSelection.description",
+    "hash": "e6f93ff1541509bb611c5d1a159691bc543c8ca2e524db7546d4f93fbb8143ba",
+    "text": "Cancella la selezione corrente delle righe.\n\nTutte le righe selezionate vengono deselezionate se l’operazione runtime è disponibile; altrimenti il metodo non esegue alcuna azione. La selezione è distinta dagli intervalli di celle, dalle modifiche ai dati e dalla conferma del salvataggio."
+  },
+  {
+    "id": "controller.deselectRow.description",
+    "hash": "7de003e7cb5c8bf232a140b4a631c7209c7def8d00fc290e43d7874213d6ce57",
+    "text": "Deseleziona una riga tramite un identificativo AMB Grid.\n\nGli identificativi backend e temporanei AMB sono risolti tramite il livello CRUD. Array, intervalli e deselezione globale non sono supportati da questo metodo per una singola riga; usa `clearSelection()` per tutte le righe. La selezione non modifica i dati né conferma il salvataggio ed è distinta dagli intervalli di celle."
+  },
+  {
+    "id": "controller.deselectRow.implementation.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.deselectRow.implementation.returns",
+    "hash": "eb5206336caa0ee1abda9e4df5f22aab94e703a1ba8731346d9b7ca79380862d",
+    "text": "`true` se l’operazione runtime è stata invocata; `false` se non è disponibile. Lo stato finale non viene verificato."
+  },
+  {
+    "id": "controller.deselectRow.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.deselectRow.returns",
+    "hash": "eb5206336caa0ee1abda9e4df5f22aab94e703a1ba8731346d9b7ca79380862d",
+    "text": "`true` se l’operazione runtime è stata invocata; `false` se non è disponibile. Lo stato finale non viene verificato."
+  },
+  {
+    "id": "controller.getSelectedData.description",
+    "hash": "1a800f5dfee1fae4f54a6a97c46561b89f54e69ea771a96525ff06b6d4242174",
+    "text": "Restituisce gli oggetti dati runtime delle righe selezionate nell’ordine di selezione.\n\nI campi tecnici sono mantenuti e non viene prodotto un payload di salvataggio. Tratta i dati restituiti come sola lettura: la modifica diretta può aggirare il tracciamento CRUD. La selezione delle righe è distinta dagli intervalli di celle, dalle modifiche ai dati e dalla conferma del salvataggio."
+  },
+  {
+    "id": "controller.getSelectedData.implementation.returns",
+    "hash": "979e420b7fb3e04b06d388a07927d55a05e19f5e299281c4f3ba14622ddb10f5",
+    "text": "Oggetti dati delle righe selezionate."
+  },
+  {
+    "id": "controller.getSelectedData.returns",
+    "hash": "979e420b7fb3e04b06d388a07927d55a05e19f5e299281c4f3ba14622ddb10f5",
+    "text": "Oggetti dati delle righe selezionate."
+  },
+  {
+    "id": "controller.getSelectedRows.description",
+    "hash": "0c2acd245c40a887b9fa07a6514353dfab9f90708beca351729325d69feffb2f",
+    "text": "Restituisce gli oggetti dati delle righe selezionate.\n\nQuesto metodo restituisce dati, non componenti; `getSelectedRowComponents()` consente l’accesso ai componenti. I dati sono nell’ordine di selezione, mantengono i campi tecnici e non costituiscono un payload di salvataggio. Trattali come sola lettura: la modifica diretta può aggirare il tracciamento CRUD."
+  },
+  {
+    "id": "controller.getSelectedRows.implementation.returns",
+    "hash": "979e420b7fb3e04b06d388a07927d55a05e19f5e299281c4f3ba14622ddb10f5",
+    "text": "Oggetti dati delle righe selezionate."
+  },
+  {
+    "id": "controller.getSelectedRows.returns",
+    "hash": "979e420b7fb3e04b06d388a07927d55a05e19f5e299281c4f3ba14622ddb10f5",
+    "text": "Oggetti dati delle righe selezionate."
+  },
+  {
+    "id": "controller.isRowSelected.description",
+    "hash": "4fd4692ba8538021ea15535ffa57b86a2c8753bba7fef27b0ede631c46712bbc",
+    "text": "Indica se una riga è attualmente selezionata.\n\nGli identificativi backend e temporanei AMB sono risolti tramite il livello CRUD. Lo stato di selezione runtime viene letto senza modificare i dati o confermare un salvataggio."
+  },
+  {
+    "id": "controller.isRowSelected.implementation.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.isRowSelected.implementation.returns",
+    "hash": "d6572cbb15efba7ffe8d11afdc05ae563bf202aa6c4bbd4e1561e7fcf43ff73c",
+    "text": "`true` se selezionata; `false` se non selezionata oppure se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.isRowSelected.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.isRowSelected.returns",
+    "hash": "d6572cbb15efba7ffe8d11afdc05ae563bf202aa6c4bbd4e1561e7fcf43ff73c",
+    "text": "`true` se selezionata; `false` se non selezionata oppure se la riga o l’operazione non è disponibile."
+  },
+  {
+    "id": "controller.selectRow.description",
+    "hash": "325918905ef6e25c4d486f636c2c86a607320752392b0be29a052cdbe7181126",
+    "text": "Seleziona una riga tramite un identificativo AMB Grid.\n\nGli identificativi backend e temporanei AMB sono risolti tramite il livello CRUD. Nella selezione singola gestita, selezionare una nuova riga può deselezionare le altre; una riga già selezionata non richiede una nuova operazione. Array, intervalli e selezione globale non sono supportati da questo metodo per una singola riga. La selezione non modifica i dati né conferma un salvataggio ed è distinta dagli intervalli di celle."
+  },
+  {
+    "id": "controller.selectRow.implementation.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.selectRow.implementation.returns",
+    "hash": "24f25a7be70bdee83bb116a040dc7e1c813c015a8349f4efd01e23ec3559a9bf",
+    "text": "`true` se l’operazione è stata invocata o la riga era già selezionata nella modalità singola gestita; `false` se non è disponibile. Lo stato finale non viene verificato."
+  },
+  {
+    "id": "controller.selectRow.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.selectRow.returns",
+    "hash": "24f25a7be70bdee83bb116a040dc7e1c813c015a8349f4efd01e23ec3559a9bf",
+    "text": "`true` se l’operazione è stata invocata o la riga era già selezionata nella modalità singola gestita; `false` se non è disponibile. Lo stato finale non viene verificato."
+  },
+  {
+    "id": "controller.toggleSelectRow.description",
+    "hash": "9cc4ea85d4e2624d53250400e19d1b938f904c02f8514380279fc62accf16e09",
+    "text": "Inverte la selezione di una riga tramite un identificativo AMB Grid.\n\nGli identificativi backend e temporanei AMB sono risolti tramite il livello CRUD. L’operazione rispetta la modalità di selezione configurata; nella modalità singola gestita, selezionare una nuova riga può deselezionare le altre. Array, intervalli e selezione globale non sono supportati da questo metodo per una singola riga. La selezione non modifica i dati né conferma un salvataggio ed è distinta dagli intervalli di celle."
+  },
+  {
+    "id": "controller.toggleSelectRow.implementation.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.toggleSelectRow.implementation.returns",
+    "hash": "eb5206336caa0ee1abda9e4df5f22aab94e703a1ba8731346d9b7ca79380862d",
+    "text": "`true` se l’operazione runtime è stata invocata; `false` se non è disponibile. Lo stato finale non viene verificato."
+  },
+  {
+    "id": "controller.toggleSelectRow.params.identifier",
+    "hash": "bc7368cf9b865ffe685014177eea77c1e78b18cb842f8c89d5fb98f18fb24b72",
+    "text": "Identificativo backend o identificativo temporaneo AMB."
+  },
+  {
+    "id": "controller.toggleSelectRow.returns",
+    "hash": "eb5206336caa0ee1abda9e4df5f22aab94e703a1ba8731346d9b7ca79380862d",
+    "text": "`true` se l’operazione runtime è stata invocata; `false` se non è disponibile. Lo stato finale non viene verificato."
+  }
+]

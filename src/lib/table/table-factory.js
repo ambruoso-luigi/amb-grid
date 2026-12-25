@@ -669,6 +669,18 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Read the data objects of selected rows.
+ * @callback AMBGridGetSelectedData
+ * @returns {object[]} Selected row data.
+ */
+
+/**
+ * Clear the row selection.
+ * @callback AMBGridClearSelection
+ * @returns {void}
+ */
+
+/**
  * Read or change runtime state for one row.
  * @callback AMBGridRowBooleanOperation
  * @param {unknown} identifier - Row identifier or supported lookup.
@@ -946,14 +958,14 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridColumnVisibilityOperation} toggleColumn - Toggle a grid column's visibility.
  * @property {AMBGridScrollToColumn} scrollToColumn - Scroll horizontally to a grid column.
  * @property {AMBGridMoveColumn} moveColumn - Move a grid column relative to another column.
- * @property {Function} getSelectedRows - Return selected row data using the existing AMB Grid compatibility behavior.
- * @property {Function} getSelectedData - Return the data objects for the selected rows.
+ * @property {AMBGridGetSelectedData} getSelectedRows - Return selected row data using the existing AMB Grid compatibility behavior.
+ * @property {AMBGridGetSelectedData} getSelectedData - Return the data objects for the selected rows.
  * @property {Function} getSelectedRowComponents - Return the components for the selected rows.
- * @property {Function} clearSelection - Clear the complete row selection.
- * @property {Function} isRowSelected - Return whether one AMB Grid row is selected.
- * @property {Function} selectRow - Select one row by backend id or AMB temporary id.
- * @property {Function} deselectRow - Deselect one row by backend id or AMB temporary id.
- * @property {Function} toggleSelectRow - Toggle one row using a backend or AMB temporary identifier.
+ * @property {AMBGridClearSelection} clearSelection - Clear the complete row selection.
+ * @property {AMBGridRowBooleanOperation} isRowSelected - Return whether one AMB Grid row is selected.
+ * @property {AMBGridRowBooleanOperation} selectRow - Select one row by backend id or AMB temporary id.
+ * @property {AMBGridRowBooleanOperation} deselectRow - Deselect one row by backend id or AMB temporary id.
+ * @property {AMBGridRowBooleanOperation} toggleSelectRow - Toggle one row using a backend or AMB temporary identifier.
  * @property {Function} addRange - Add a selected range between two cell components.
  * @property {Function} getRanges - Return the current selected cell-range components.
  * @property {Function} getRangesData - Return data grouped by selected cell range.
