@@ -66,6 +66,7 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Paginazione' : 'Pagination', link: `/${lang}/api/controller-pagination` },
     { text: lang === 'it' ? 'Selezione' : 'Selection', link: `/${lang}/api/controller-selection` },
     { text: lang === 'it' ? 'Navigazione e focus' : 'Navigation and Focus', link: `/${lang}/api/controller-navigation` },
+    { text: lang === 'it' ? 'Eventi' : 'Events', link: `/${lang}/api/controller-events` },
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.

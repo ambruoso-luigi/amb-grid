@@ -667,5 +667,23 @@
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
     "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.offCrud",
+    "path": "guides/events-application-interaction",
+    "anchor": "events",
+    "labels": { "it": "Eventi e interazione applicativa", "en": "Events and application interaction" }
+  },
+  {
+    "symbol": "controller.on",
+    "path": "guides/events-application-interaction",
+    "anchor": "events",
+    "labels": { "it": "Eventi e interazione applicativa", "en": "Events and application interaction" }
+  },
+  {
+    "symbol": "controller.off",
+    "path": "guides/events-application-interaction",
+    "anchor": "events",
+    "labels": { "it": "Eventi e interazione applicativa", "en": "Events and application interaction" }
   }
 ]

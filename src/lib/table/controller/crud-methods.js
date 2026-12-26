@@ -1,3 +1,5 @@
+/** @import { AMBGridEventCallback } from '../table-factory.js' */
+
 /** @import { AMBErrorSummary, AMBRowError, AMBCellError } from '../../crud-helper.js' */
 /** @import { StateReport } from '../../crud-helper.js' */
 
@@ -520,14 +522,16 @@ export const createCrudMethods = ({ crud }) => ({
     /**
      * Removes one specific AMB CRUD application-event callback.
      *
-     * The event name and previously registered callback are required and
-     * forwarded unchanged. This does not affect engine listeners registered
-     * through `grid.on(...)`. Remaining CRUD subscriptions are released by the
-     * AMB lifecycle when `grid.destroy()` runs.
+     * Pass the same event name and function registered with `onCrud()`.
+     * An unregistered event or callback has no effect. This does not affect
+     * grid event listeners managed by `on()` and `off()`. To remove the
+     * subscription when it is no longer needed, use this method or the
+     * unsubscribe function returned by `onCrud()`. Remaining CRUD subscriptions
+     * are released when the controller is destroyed.
      *
      * @param {string} eventName - CRUD event name forwarded unchanged.
-     * @param {Function} callback - Specific registered callback to remove.
-     * @returns {undefined} Result returned directly by `CrudHelper`.
+     * @param {AMBGridEventCallback} callback - Specific registered callback to remove.
+     * @returns {void} No return value.
      */
     offCrud(eventName, callback) {
         return crud.off(

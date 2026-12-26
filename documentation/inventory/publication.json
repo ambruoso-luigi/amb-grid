@@ -1266,27 +1266,39 @@
       "titleIt": "Eventi",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "crud-events",
+          "title": "CRUD events",
+          "titleIt": "Eventi CRUD",
           "symbols": [
             {
               "id": "controller.offCrud",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "grid-events",
+          "title": "Grid events",
+          "titleIt": "Eventi della griglia",
+          "symbols": [
             {
               "id": "controller.on",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.off",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.onCrud",
+        "controller.getChanges",
+        "controller.getSavePayload"
       ]
     },
     {

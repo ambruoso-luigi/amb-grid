@@ -33,7 +33,7 @@ the native Cell Component validation state exposed by
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L1924) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L300)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L1924) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L302)
 
 </div>
 
@@ -66,7 +66,7 @@ snapshot and do not mutate it expecting to update AMB Grid state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2311) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L319)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2311) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L321)
 
 </div>
 
@@ -98,7 +98,7 @@ result and do not mutate it expecting to update AMB Grid state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2327) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L336)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2327) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L338)
 
 </div>
 
@@ -130,7 +130,7 @@ result and do not mutate it expecting to update AMB Grid state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2347) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L353)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2347) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L355)
 
 </div>
 
@@ -175,7 +175,7 @@ validation state. The boolean result is returned directly from
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2377) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L376)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2377) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L378)
 
 </div>
 
@@ -212,7 +212,7 @@ validation and does not change the row lifecycle state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2526) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L420)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2526) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L422)
 
 </div>
 
@@ -254,7 +254,7 @@ guarantee that an error was previously registered for the field.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2428) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L400)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2428) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L402)
 
 </div>
 
@@ -292,7 +292,7 @@ guarantee that a row-level error was previously registered.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2568) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L441)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2568) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L443)
 
 </div>
 
@@ -334,7 +334,7 @@ errors.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2480) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L463)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2480) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L465)
 
 </div>
 
@@ -375,7 +375,7 @@ from <code>CrudHelper</code>.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2608) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L484)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L2608) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L486)
 
 </div>
 

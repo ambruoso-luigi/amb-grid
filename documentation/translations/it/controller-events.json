@@ -1,0 +1,87 @@
+[
+  {
+    "id": "controller.off.description",
+    "hash": "29054e7e6271e6a7caa58ff9179d095e91fbe5de68290300b70a979b1b14ea06",
+    "text": "Rimuove i listener applicativi registrati tramite `grid.on`.\n\nSe viene fornito un callback, rimuove una registrazione corrispondente alla stessa funzione. Un evento o callback non registrato non ha effetto. Se il callback è omesso, rimuove tutti i listener applicativi registrati tramite `grid.on` per l’evento.\n\nI collegamenti interni di AMB Grid e i listener registrati tramite accesso diretto avanzato al motore sono preservati. La distruzione rilascia anche le registrazioni gestite da questa API pubblica."
+  },
+  {
+    "id": "controller.off.implementation.params.callback",
+    "hash": "8099649e4d87336e8a3410a4935d1d1adaa48abd3438b427e0cc748591fb8e0a",
+    "text": "Callback applicativo specifico da rimuovere."
+  },
+  {
+    "id": "controller.off.implementation.params.eventName",
+    "hash": "3ec8ef82fe445b8c1ad00ab05c3ee7327afd1cd202933d5168b8e5ad23596b29",
+    "text": "Nome dell’evento pubblico della griglia."
+  },
+  {
+    "id": "controller.off.params.callback",
+    "hash": "8099649e4d87336e8a3410a4935d1d1adaa48abd3438b427e0cc748591fb8e0a",
+    "text": "Callback applicativo specifico da rimuovere."
+  },
+  {
+    "id": "controller.off.params.eventName",
+    "hash": "3ec8ef82fe445b8c1ad00ab05c3ee7327afd1cd202933d5168b8e5ad23596b29",
+    "text": "Nome dell’evento pubblico della griglia."
+  },
+  {
+    "id": "controller.offCrud.description",
+    "hash": "4025681831282c466255c89ed9c01f5c29dc3b47632bf69019b7523cf8d749f9",
+    "text": "Rimuove uno specifico callback applicativo per eventi CRUD AMB.\n\nPassa lo stesso nome dell’evento e la stessa funzione registrata con `onCrud()`. Un evento o callback non registrato non ha effetto. Questo non influisce sui listener degli eventi della griglia gestiti da `on()` e `off()`. Per rimuovere la sottoscrizione quando non serve più, usa questo metodo oppure la funzione di disiscrizione restituita da `onCrud()`. Le sottoscrizioni CRUD rimanenti vengono rilasciate alla distruzione del controller."
+  },
+  {
+    "id": "controller.offCrud.implementation.params.callback",
+    "hash": "19ecac2e5676289a0c82896b8cc2f8e1d38a5f5bdf0bdcc591c3b4fdca4153a8",
+    "text": "Callback registrato specifico da rimuovere."
+  },
+  {
+    "id": "controller.offCrud.implementation.params.eventName",
+    "hash": "d32e33c8eb8597aea51deaa544d0faeb50497c48ca955245757d68ae46cbd866",
+    "text": "Nome dell’evento CRUD inoltrato invariato."
+  },
+  {
+    "id": "controller.offCrud.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.offCrud.params.callback",
+    "hash": "19ecac2e5676289a0c82896b8cc2f8e1d38a5f5bdf0bdcc591c3b4fdca4153a8",
+    "text": "Callback registrato specifico da rimuovere."
+  },
+  {
+    "id": "controller.offCrud.params.eventName",
+    "hash": "d32e33c8eb8597aea51deaa544d0faeb50497c48ca955245757d68ae46cbd866",
+    "text": "Nome dell’evento CRUD inoltrato invariato."
+  },
+  {
+    "id": "controller.offCrud.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.on.description",
+    "hash": "699702b8b726b87ee425705953ce3a62b3edd0381ce470417d3c9d90c233f450",
+    "text": "Registra un callback applicativo per un evento pubblico della griglia.\n\nIl callback è gestito da AMB Grid per consentirne la successiva rimozione senza influire sui collegamenti interni. Gli argomenti degli eventi sono dinamici e dipendono dal nome dell’evento. Questo canale è distinto dagli eventi CRUD sottoscritti tramite `onCrud()`. Gestisci le sottoscrizioni quando la vista applicativa non ne ha più bisogno.\n\nDopo l’invalidazione del controller non sono accettate nuove registrazioni. Durante la distruzione i callback esistenti non ricevono gli eventi normali, incluso cellEditCancelled dalla pulizia dell’editor interno. tableDestroyed è l’eccezione conclusiva durante la distruzione. Queste regole non descrivono il canale separato onCrud o i listener diretti del motore. Abbina le sottoscrizioni a off(), non a table.off().\n\nIl codice applicativo dovrebbe usare un riferimento `grid` acquisito invece di dipendere dal valore `this` del callback."
+  },
+  {
+    "id": "controller.on.implementation.params.callback",
+    "hash": "e2548488ce8b3a078e5532f53ab60f9014aba9d91a04ba005c449dce5bfcbc2f",
+    "text": "Callback dell’evento."
+  },
+  {
+    "id": "controller.on.implementation.params.eventName",
+    "hash": "3ec8ef82fe445b8c1ad00ab05c3ee7327afd1cd202933d5168b8e5ad23596b29",
+    "text": "Nome dell’evento pubblico della griglia."
+  },
+  {
+    "id": "controller.on.params.callback",
+    "hash": "e2548488ce8b3a078e5532f53ab60f9014aba9d91a04ba005c449dce5bfcbc2f",
+    "text": "Callback dell’evento."
+  },
+  {
+    "id": "controller.on.params.eventName",
+    "hash": "3ec8ef82fe445b8c1ad00ab05c3ee7327afd1cd202933d5168b8e5ad23596b29",
+    "text": "Nome dell’evento pubblico della griglia."
+  }
+]

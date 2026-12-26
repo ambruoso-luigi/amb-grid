@@ -415,7 +415,9 @@
       "kind": "named-callback",
       "source": "src/lib/table/table-factory.js#AMBGridEventCallback",
       "uses": [
+        "controller.off",
         "controller.offCrud",
+        "controller.on",
         "type.AMBGridOff",
         "type.AMBGridOn",
         "type.AMBGridOnCrud",

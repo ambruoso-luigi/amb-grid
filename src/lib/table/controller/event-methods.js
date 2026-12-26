@@ -1,3 +1,5 @@
+/** @import { AMBGridEventCallback } from '../table-factory.js' */
+
 /**
  * Creates the event methods exposed by the AMB Grid controller.
  *
@@ -33,7 +35,10 @@ export const createEventMethods = ({ table, lifecycle, registerCleanup = () => {
          * Subscribes an application callback to a public grid event.
          *
          * The callback is tracked by AMB Grid so it can later be
-         * removed without affecting internal event bindings.
+         * removed without affecting internal event bindings. Event arguments are
+         * dynamic and depend on the event name. This is separate from CRUD events
+         * subscribed through `onCrud()`. Manage subscriptions when the application
+         * view no longer needs them.
          *
          * No registrations are accepted after controller invalidation. Existing
          * callbacks stop receiving normal events during destruction, including
@@ -46,7 +51,7 @@ export const createEventMethods = ({ table, lifecycle, registerCleanup = () => {
          * on the callback `this` value.
          *
          * @param {string} eventName - Public grid event name.
-         * @param {Function} callback - Event callback.
+         * @param {AMBGridEventCallback} callback - Event callback.
          * @returns {void}
          */
         on(eventName, callback) {
@@ -66,7 +71,8 @@ export const createEventMethods = ({ table, lifecycle, registerCleanup = () => {
         /**
          * Removes application event listeners registered through `grid.on`.
          *
-         * When a callback is supplied, one matching registration is removed.
+         * When a callback is supplied, one registration matching the same function
+         * is removed. An unregistered event or callback has no effect.
          * When it is omitted, all application listeners registered through `grid.on`
          * for the event are removed.
          *
@@ -75,7 +81,7 @@ export const createEventMethods = ({ table, lifecycle, registerCleanup = () => {
          * Destruction also releases registrations tracked by this public API.
          *
          * @param {string} eventName - Public grid event name.
-         * @param {Function} [callback] - Specific application callback to remove.
+         * @param {AMBGridEventCallback} [callback] - Specific application callback to remove.
          * @returns {void}
          */
         off(eventName, callback) {

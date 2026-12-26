@@ -1725,7 +1725,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/crud-methods.js#offCrud",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.addCellValidator",
@@ -3125,7 +3125,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/event-methods.js#on",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.off",
@@ -3136,7 +3136,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/event-methods.js#off",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.destroy",
