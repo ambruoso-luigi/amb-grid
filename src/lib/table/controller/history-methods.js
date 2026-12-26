@@ -41,90 +41,85 @@ export const createHistoryMethods = ({
 
     return {
     /**
-     * Clears the interaction history maintained by the internal table engine.
+     * Clears the interaction history available for undo and redo.
      *
-     * This removes the actions available through the native undo and redo
-     * history, but does not revert row data, clear validation errors or reset
-     * AMB Grid CRUD state. Use `rollbackRow()` when an AMB-managed row must be
-     * restored through the CRUD workflow.
+     * This does not restore data, roll back CRUD changes, clear validation
+     * errors, reset snapshots or confirm a save. Use `rollbackRow()` to restore
+     * a managed row through the CRUD workflow.
      *
-     * @returns {void}
+     * @returns {void} No return value.
      */
     clearHistory() {
         return table.clearHistory();
     },
 
     /**
-     * Returns the number of interaction-history actions currently available
-     * for undo.
+     * Returns the number of interaction-history actions available for undo.
      *
-     * This is a read-only runtime count. It does not execute an undo operation
-     * or modify row data and AMB Grid CRUD state.
+     * This reads the runtime count without changing data or CRUD state. The
+     * history module starts empty and ordinary interactions are recorded when
+     * history is enabled; with history disabled the count normally remains zero.
      *
-     * The count is meaningful when interaction history is enabled in the grid
-     * configuration.
-     *
-     * @returns {number} Number of actions currently available for undo.
+     * @returns {number} Number of actions available for undo.
      */
     getHistoryUndoSize() {
         return table.getHistoryUndoSize();
     },
 
     /**
-     * Returns the number of interaction-history actions currently available
-     * for redo.
+     * Returns the number of interaction-history actions available for redo.
      *
-     * This is a read-only runtime count. It does not execute a redo operation
-     * or modify row data and AMB Grid CRUD state.
+     * This reads the runtime count without changing data or CRUD state. The
+     * history module starts empty and ordinary interactions are recorded when
+     * history is enabled; with history disabled the count normally remains zero.
      *
-     * The count is meaningful when interaction history is enabled in the grid
-     * configuration.
-     *
-     * @returns {number} Number of actions currently available for redo.
+     * @returns {number} Number of actions available for redo.
      */
     getHistoryRedoSize() {
         return table.getHistoryRedoSize();
     },
 
     /**
-     * Undoes one interaction-history action and reconciles its affected AMB
-     * Grid validation and CRUD tracking.
+     * Undoes one interaction-history action and reconciles affected CRUD state.
      *
-     * Interaction history must be enabled. The result is asynchronous because
-     * AMB Grid waits for the runtime event and reconciles the affected cell or
-     * row before resolving. The Promise resolves `true` after both phases
-     * complete, or `false` when no undo action is available. The CRUD baseline
-     * is not replaced.
+     * Returns `false` immediately when history or its coordinator is unavailable,
+     * including after destruction. Otherwise the action is queued and a Promise
+     * is returned. The Promise resolves `false` if no action is available, the
+     * runtime declines it, or destruction prevents completion. It resolves `true`
+     * after the runtime event is received and affected CRUD state is reconciled.
      *
-     * Cell validation is recalculated only for the affected data, while manual
-     * row errors are not historical state. A reconciliation failure does not
-     * roll back an action already applied by the runtime. Advanced direct
-     * engine access can create actions that the normal CRUD lifecycle cannot
-     * represent.
+     * Reconciliation updates relevant tracking and recalculates affected cell
+     * validation where applicable, without replacing the CRUD baseline. Manual
+     * row errors are not necessarily historical state.
+     * A runtime exception, missing event or reconciliation failure rejects the
+     * Promise; an action already applied is not automatically undone. Direct
+     * engine access can create actions outside the normal CRUD lifecycle. This is
+     * not an atomic transaction or a rollback to the backend saved state.
      *
-     * @returns {Promise<boolean>|false} Coordinated undo result, or `false` when unavailable.
+     * @returns {Promise<boolean>|false} Coordinated undo result, or false when unavailable.
      */
     undo() {
         return runHistoryAction('undo');
     },
 
     /**
-     * Redoes one interaction-history action and reconciles its affected AMB
-     * Grid validation and CRUD tracking.
+     * Redoes one interaction-history action and reconciles affected CRUD state.
      *
-     * Interaction history must be enabled. The result is asynchronous because
-     * AMB Grid waits for the runtime event and reconciles the affected cell or
-     * row before resolving. The Promise resolves `true` after both phases
-     * complete, or `false` when no redo action is available. The CRUD baseline
-     * is not replaced.
+     * Returns `false` immediately when history or its coordinator is unavailable,
+     * including after destruction. Otherwise the action is queued and a Promise
+     * is returned. The Promise resolves `false` if no action is available, the
+     * runtime declines it, or destruction prevents completion. It resolves `true`
+     * after the runtime event is received and affected CRUD state is reconciled.
      *
-     * Cell validation is recalculated only for the affected data, while manual
-     * row errors are not historical state. A reconciliation failure does not
-     * roll back an action already applied by the runtime. Advanced direct
-     * engine access can create actions that the normal CRUD lifecycle cannot
-     * represent.
+     * Reconciliation updates relevant tracking and recalculates affected cell
+     * validation where applicable, without replacing the CRUD baseline. Manual
+     * row errors are not necessarily historical state.
+     * A runtime exception, missing event or reconciliation failure rejects the
+     * Promise; an action already applied is not automatically undone. Direct
+     * engine access can create actions outside the normal CRUD lifecycle. This is
+     * not an atomic transaction or a rollback to the backend saved state.
      *
-     * @returns {Promise<boolean>|false} Coordinated redo result, or `false` when unavailable.
+     * @returns {Promise<boolean>|false} Coordinated redo result, or false when unavailable.
      */
     redo() {
         return runHistoryAction('redo');

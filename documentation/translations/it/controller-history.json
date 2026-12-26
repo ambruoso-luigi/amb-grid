@@ -1,0 +1,77 @@
+[
+  {
+    "id": "controller.clearHistory.description",
+    "hash": "ae60ce56ecb16e26cfc7b2aa624cd96d00f19990f024cb0d1af781609dbc3484",
+    "text": "Cancella la cronologia delle interazioni disponibili per undo e redo.\n\nNon ripristina i dati, non esegue rollback delle modifiche CRUD, non cancella gli errori di validazione, non ripristina gli snapshot e non conferma un salvataggio. Usa `rollbackRow()` per ripristinare una riga gestita tramite il flusso CRUD."
+  },
+  {
+    "id": "controller.clearHistory.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.clearHistory.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.getHistoryRedoSize.description",
+    "hash": "1452d58bdd674966da4e6c72aca655beb0d4c32386db0359bc925805a357bbb2",
+    "text": "Restituisce il numero di operazioni della cronologia delle interazioni disponibili per redo.\n\nLegge il conteggio runtime senza modificare i dati o lo stato CRUD. Il modulo della cronologia parte vuoto e registra le interazioni ordinarie quando è abilitato; con la cronologia disabilitata il conteggio rimane normalmente zero."
+  },
+  {
+    "id": "controller.getHistoryRedoSize.implementation.returns",
+    "hash": "bae9919b7054fd0bd929ed2625ea82bc394baaec72be9db82d26e8472f5d0c2d",
+    "text": "Numero di operazioni disponibili per redo."
+  },
+  {
+    "id": "controller.getHistoryRedoSize.returns",
+    "hash": "bae9919b7054fd0bd929ed2625ea82bc394baaec72be9db82d26e8472f5d0c2d",
+    "text": "Numero di operazioni disponibili per redo."
+  },
+  {
+    "id": "controller.getHistoryUndoSize.description",
+    "hash": "f663a00e119d486d4e33ef55b312ee82bbacdffeba09e40cb8e2e938f2939f53",
+    "text": "Restituisce il numero di operazioni della cronologia delle interazioni disponibili per undo.\n\nLegge il conteggio runtime senza modificare i dati o lo stato CRUD. Il modulo della cronologia parte vuoto e registra le interazioni ordinarie quando è abilitato; con la cronologia disabilitata il conteggio rimane normalmente zero."
+  },
+  {
+    "id": "controller.getHistoryUndoSize.implementation.returns",
+    "hash": "7f27fb429ef283505d3db754445b0ca930abe2347ef9a35265a840f1e3d9f5f5",
+    "text": "Numero di operazioni disponibili per undo."
+  },
+  {
+    "id": "controller.getHistoryUndoSize.returns",
+    "hash": "7f27fb429ef283505d3db754445b0ca930abe2347ef9a35265a840f1e3d9f5f5",
+    "text": "Numero di operazioni disponibili per undo."
+  },
+  {
+    "id": "controller.redo.description",
+    "hash": "e3387b5bdfcbfab3383ce90890d0985e40e6ced3d368f36b00faad0700ac5e84",
+    "text": "Ripete un’operazione della cronologia delle interazioni e riconcilia lo stato CRUD interessato.\n\nRestituisce immediatamente `false` se la cronologia o il coordinatore non è disponibile, anche dopo la distruzione. Altrimenti l’operazione viene accodata e viene restituita una Promise. La Promise si risolve con `false` se non vi sono operazioni disponibili, il runtime le rifiuta o la distruzione ne impedisce il completamento. Si risolve con `true` dopo la ricezione dell’evento runtime e la riconciliazione dello stato CRUD interessato.\n\nLa riconciliazione aggiorna il tracciamento pertinente e ricalcola la validazione delle celle interessate quando applicabile, senza sostituire la baseline CRUD. Gli errori manuali di riga non sono necessariamente uno stato storico. Un’eccezione runtime, un evento mancante o un errore di riconciliazione rifiuta la Promise; un’operazione già applicata non viene annullata automaticamente. L’accesso diretto al motore può creare operazioni fuori dal normale ciclo CRUD. Non si tratta di una transazione atomica né di un rollback allo stato salvato sul backend."
+  },
+  {
+    "id": "controller.redo.implementation.returns",
+    "hash": "83cd7b596b2338386bb83d5cb3f7a99941a45cac5d8dc9c8db1be64bc517f0cb",
+    "text": "Risultato coordinato di redo, oppure false se non disponibile."
+  },
+  {
+    "id": "controller.redo.returns",
+    "hash": "83cd7b596b2338386bb83d5cb3f7a99941a45cac5d8dc9c8db1be64bc517f0cb",
+    "text": "Risultato coordinato di redo, oppure false se non disponibile."
+  },
+  {
+    "id": "controller.undo.description",
+    "hash": "f3407da6a90eca41bdee64214055c929c3c375b1dc2fca4345d50f231659f31c",
+    "text": "Annulla un’operazione della cronologia delle interazioni e riconcilia lo stato CRUD interessato.\n\nRestituisce immediatamente `false` se la cronologia o il coordinatore non è disponibile, anche dopo la distruzione. Altrimenti l’operazione viene accodata e viene restituita una Promise. La Promise si risolve con `false` se non vi sono operazioni disponibili, il runtime le rifiuta o la distruzione ne impedisce il completamento. Si risolve con `true` dopo la ricezione dell’evento runtime e la riconciliazione dello stato CRUD interessato.\n\nLa riconciliazione aggiorna il tracciamento pertinente e ricalcola la validazione delle celle interessate quando applicabile, senza sostituire la baseline CRUD. Gli errori manuali di riga non sono necessariamente uno stato storico. Un’eccezione runtime, un evento mancante o un errore di riconciliazione rifiuta la Promise; un’operazione già applicata non viene annullata automaticamente. L’accesso diretto al motore può creare operazioni fuori dal normale ciclo CRUD. Non si tratta di una transazione atomica né di un rollback allo stato salvato sul backend."
+  },
+  {
+    "id": "controller.undo.implementation.returns",
+    "hash": "72189d104a9faf4e395609ee9aede29da46ecf5a471b19ceab74b8e05cae50ba",
+    "text": "Risultato coordinato di undo, oppure false se non disponibile."
+  },
+  {
+    "id": "controller.undo.returns",
+    "hash": "72189d104a9faf4e395609ee9aede29da46ecf5a471b19ceab74b8e05cae50ba",
+    "text": "Risultato coordinato di undo, oppure false se non disponibile."
+  }
+]

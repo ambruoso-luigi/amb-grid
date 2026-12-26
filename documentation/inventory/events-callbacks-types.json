@@ -252,6 +252,21 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridClearHistory",
+      "name": "AMBGridClearHistory",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridClearHistory",
+      "uses": [
+        "controller.clearHistory",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridClearSelection",
       "name": "AMBGridClearSelection",
       "family": "Callbacks",
@@ -684,6 +699,40 @@
       "uses": [
         "controller.reloadHeaderFilter",
         "controller.setHeaderFilterFocus",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridHistoryAction",
+      "name": "AMBGridHistoryAction",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridHistoryAction",
+      "uses": [
+        "controller.redo",
+        "controller.undo",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "Promise"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridHistoryCount",
+      "name": "AMBGridHistoryCount",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridHistoryCount",
+      "uses": [
+        "controller.getHistoryRedoSize",
+        "controller.getHistoryUndoSize",
         "type.AMBTableController"
       ],
       "references": [],
@@ -5347,6 +5396,7 @@
         "AMBGridClearData",
         "AMBGridClearFilter",
         "AMBGridClearHeaderFilter",
+        "AMBGridClearHistory",
         "AMBGridClearSelection",
         "AMBGridClearSort",
         "AMBGridColumnVisibilityOperation",
@@ -5373,6 +5423,8 @@
         "AMBGridGetSelectedData",
         "AMBGridGetSorters",
         "AMBGridHeaderFilterAction",
+        "AMBGridHistoryAction",
+        "AMBGridHistoryCount",
         "AMBGridImport",
         "AMBGridMoveColumn",
         "AMBGridMoveRow",
@@ -5987,6 +6039,7 @@
         "type.AMBGridClearData",
         "type.AMBGridDataRebase",
         "type.AMBGridDeleteColumn",
+        "type.AMBGridHistoryAction",
         "type.AMBGridImport",
         "type.AMBGridScrollToColumn",
         "type.AMBGridScrollToRow",
@@ -8583,6 +8636,19 @@
       "source": "src/lib/table/table-factory.js#AMBGridHeaderFilterAction",
       "uses": [
         "type.AMBGridHeaderFilterAction"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridHistoryAction.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridHistoryAction",
+      "uses": [
+        "type.AMBGridHistoryAction"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

@@ -1308,37 +1308,50 @@
       "titleIt": "Cronologia",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "reading",
+          "title": "Reading history state",
+          "titleIt": "Consultazione della cronologia",
           "symbols": [
             {
               "id": "controller.getHistoryUndoSize",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getHistoryRedoSize",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "managing",
+          "title": "Managing history",
+          "titleIt": "Gestione della cronologia",
+          "symbols": [
             {
               "id": "controller.clearHistory",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.undo",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.redo",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.rollbackRow",
+        "controller.validateRow",
+        "controller.getChanges",
+        "controller.editCell"
       ]
     },
     {

@@ -267,6 +267,24 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
 /** @typedef {ImageViewerOrigin} AMBImageViewerOrigin */
 
 /**
+ * Read the number of available interaction-history actions.
+ * @callback AMBGridHistoryCount
+ * @returns {number} Available actions.
+ */
+
+/**
+ * Clear the interaction history.
+ * @callback AMBGridClearHistory
+ * @returns {void}
+ */
+
+/**
+ * Coordinate one interaction-history action with CRUD state.
+ * @callback AMBGridHistoryAction
+ * @returns {Promise<boolean>|false} Coordinated result or false when unavailable.
+ */
+
+/**
  * A page number, numeric string, or named navigation target.
  * @typedef {number|string} AMBPageSelector
  */
@@ -1178,11 +1196,11 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} setGroupValues - Change the allowed values for grouping levels.
  * @property {Function} setGroupStartOpen - Change the initial group opening definition.
  * @property {Function} setGroupHeader - Change the group-header formatter definition.
- * @property {Function} getHistoryUndoSize - Return the number of actions available for undo.
- * @property {Function} getHistoryRedoSize - Return the number of actions available for redo.
- * @property {Function} clearHistory - Clear the native interaction history without changing AMB Grid CRUD state.
- * @property {Function} undo - Undo one interaction-history action and reconcile the affected AMB Grid CRUD state.
- * @property {Function} redo - Redo one interaction-history action and reconcile the affected AMB Grid CRUD state.
+ * @property {AMBGridHistoryCount} getHistoryUndoSize - Return the number of actions available for undo.
+ * @property {AMBGridHistoryCount} getHistoryRedoSize - Return the number of actions available for redo.
+ * @property {AMBGridClearHistory} clearHistory - Clear the native interaction history without changing AMB Grid CRUD state.
+ * @property {AMBGridHistoryAction} undo - Undo one interaction-history action and reconcile the affected AMB Grid CRUD state.
+ * @property {AMBGridHistoryAction} redo - Redo one interaction-history action and reconcile the affected AMB Grid CRUD state.
  * @property {AMBGridGetPage} getPage - Return the current page number.
  * @property {AMBGridGetPage} getPageMax - Return the maximum available page number.
  * @property {AMBGridGetPageSize} getPageSize - Return the number of rows allowed per page.

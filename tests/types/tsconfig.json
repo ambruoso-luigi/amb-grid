@@ -8,5 +8,5 @@
     "lib": ["ES2022", "DOM"],
     "skipLibCheck": true
   },
-  "files": ["validation-scopes.ts", "multifield-lookup.ts", "image-formatter.ts", "floating-messages.ts", "large-text-readonly.ts", "checkbox.ts", "lookup-dialog.ts", "numeric-formatters.ts", "column-calculations.ts", "controller-rows-cells.ts", "controller-columns-layout.ts", "controller-editing.ts", "controller-validation.ts", "controller-search-sort.ts", "controller-pagination.ts", "controller-selection.ts", "controller-navigation.ts", "controller-events.ts"]
+  "files": ["validation-scopes.ts", "multifield-lookup.ts", "image-formatter.ts", "floating-messages.ts", "large-text-readonly.ts", "checkbox.ts", "lookup-dialog.ts", "numeric-formatters.ts", "column-calculations.ts", "controller-rows-cells.ts", "controller-columns-layout.ts", "controller-editing.ts", "controller-validation.ts", "controller-search-sort.ts", "controller-pagination.ts", "controller-selection.ts", "controller-navigation.ts", "controller-events.ts", "controller-history.ts"]
 }

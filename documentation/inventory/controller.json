@@ -2703,7 +2703,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/history-methods.js#getHistoryUndoSize",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getHistoryRedoSize",
@@ -2714,7 +2714,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/history-methods.js#getHistoryRedoSize",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearHistory",
@@ -2725,7 +2725,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/history-methods.js#clearHistory",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.undo",
@@ -2736,7 +2736,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/history-methods.js#undo",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.redo",
@@ -2747,7 +2747,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/history-methods.js#redo",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getPage",

@@ -685,5 +685,59 @@
     "path": "guides/events-application-interaction",
     "anchor": "events",
     "labels": { "it": "Eventi e interazione applicativa", "en": "Events and application interaction" }
+  },
+  {
+    "symbol": "controller.clearHistory",
+    "path": "guides/crud-operations",
+    "anchor": "rollback",
+    "labels": { "it": "Rollback CRUD", "en": "CRUD rollback" }
+  },
+  {
+    "symbol": "controller.clearHistory",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.clearHistory",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "validation",
+    "labels": { "it": "Validazione", "en": "Validation" }
+  },
+  {
+    "symbol": "controller.undo",
+    "path": "guides/crud-operations",
+    "anchor": "rollback",
+    "labels": { "it": "Rollback CRUD", "en": "CRUD rollback" }
+  },
+  {
+    "symbol": "controller.undo",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.undo",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "validation",
+    "labels": { "it": "Validazione", "en": "Validation" }
+  },
+  {
+    "symbol": "controller.redo",
+    "path": "guides/crud-operations",
+    "anchor": "rollback",
+    "labels": { "it": "Rollback CRUD", "en": "CRUD rollback" }
+  },
+  {
+    "symbol": "controller.redo",
+    "path": "guides/editing-configuration-lifecycle",
+    "anchor": "lifecycle",
+    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+  },
+  {
+    "symbol": "controller.redo",
+    "path": "guides/validation-lifecycle-errors",
+    "anchor": "validation",
+    "labels": { "it": "Validazione", "en": "Validation" }
   }
 ]
