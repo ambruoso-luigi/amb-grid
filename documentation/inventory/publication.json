@@ -2746,7 +2746,7 @@
       "titleIt": "Riferimenti runtime",
       "sections": [
         {
-          "id": "runtime-references",
+          "id": "runtime-access",
           "title": "Runtime references",
           "titleIt": "Riferimenti runtime",
           "symbols": [
@@ -2756,7 +2756,7 @@
               "published": true,
               "notice": {
                 "en": "Advanced access to the underlying engine is tied to the grid lifecycle. Direct data or structural mutations can bypass AMB Grid CRUD tracking, validation and managed synchronization. Prefer controller data, update and validation methods.",
-                "it": "L?accesso avanzato al motore sottostante dipende dal ciclo di vita della griglia. Le modifiche dirette a dati o struttura possono aggirare il tracciamento CRUD, la validazione e la sincronizzazione gestita di AMB Grid. Preferire i metodi del controller per dati, aggiornamenti e validazione."
+                "it": "L’accesso avanzato al motore sottostante dipende dal ciclo di vita della griglia. Le modifiche dirette a dati o struttura possono aggirare il tracciamento CRUD, la validazione e la sincronizzazione gestita di AMB Grid. Preferire i metodi del controller per dati, aggiornamenti e validazione."
               }
             },
             {
@@ -2765,7 +2765,7 @@
               "published": true,
               "notice": {
                 "en": "Advanced access to the CRUD layer is tied to the grid lifecycle. Direct manipulation of its internal state or row data can bypass managed validation and synchronization. Prefer controller methods for updates, validation, reports and save payloads.",
-                "it": "L?accesso avanzato al livello CRUD dipende dal ciclo di vita della griglia. La manipolazione diretta del suo stato interno o dei dati delle righe pu? aggirare validazione e sincronizzazione gestite. Preferire i metodi del controller per aggiornamenti, validazione, report e payload di salvataggio."
+                "it": "L’accesso avanzato al livello CRUD dipende dal ciclo di vita della griglia. La manipolazione diretta del suo stato interno o dei dati delle righe può aggirare validazione e sincronizzazione gestite. Preferire i metodi del controller per aggiornamenti, validazione, report e payload di salvataggio."
               }
             },
             {
@@ -2774,7 +2774,7 @@
               "published": true,
               "notice": {
                 "en": "The optional toolbar is tied to the grid lifecycle and may be absent. Avoid direct state or DOM changes that bypass managed toolbar behavior.",
-                "it": "La barra degli strumenti opzionale dipende dal ciclo di vita della griglia e pu? essere assente. Evitare modifiche dirette allo stato o al DOM che aggirino il comportamento gestito della barra."
+                "it": "La barra degli strumenti opzionale dipende dal ciclo di vita della griglia e può essere assente. Evitare modifiche dirette allo stato o al DOM che aggirino il comportamento gestito della barra."
               }
             },
             {

@@ -79,7 +79,7 @@ grid.getColumnElement(columnLookup: unknown): Element|false
 
 Restituisce l'elemento DOM runtime di un componente di colonna gestito.
 
-<code>columnLookup</code> ? inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I nodi DOM sono oggetti runtime avanzati; la manipolazione diretta pu? aggirare il comportamento del controller AMB Grid. Dati e stato CRUD non sono modificati. Per le operazioni ordinarie usare i metodi pubblici AMB Grid. <code>false</code> indica indisponibilit?.
+<code>columnLookup</code> è inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I nodi DOM sono oggetti runtime avanzati; la manipolazione diretta può aggirare il comportamento del controller AMB Grid. Dati e stato CRUD non sono modificati. Per le operazioni ordinarie usare i metodi pubblici AMB Grid. <code>false</code> indica indisponibilità.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -109,7 +109,7 @@ grid.getColumnCells(columnLookup: unknown): object[]|false
 
 Restituisce i componenti delle celle attualmente associate a una colonna.
 
-<code>columnLookup</code> ? inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I componenti e gli array sono oggetti runtime avanzati e non vengono copiati, riordinati o normalizzati. Dati e stato CRUD non sono modificati. Per le normali operazioni applicative usare i metodi pubblici AMB Grid. <code>false</code> indica indisponibilit?.
+<code>columnLookup</code> è inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I componenti e gli array sono oggetti runtime avanzati e non vengono copiati, riordinati o normalizzati. Dati e stato CRUD non sono modificati. Per le normali operazioni applicative usare i metodi pubblici AMB Grid. <code>false</code> indica indisponibilità.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -141,7 +141,7 @@ Esegue la validazione nativa runtime di tutte le celle di una colonna risolta.
 
 Viene eseguita una nuova validazione con i validatori della definizione nativa della colonna; non si tratta della lettura di uno stato precedentemente calcolato. <code>true</code> indica che tutte le celle sono valide, mentre un array contiene i componenti nativi delle celle non valide. L'array e i componenti sono restituiti senza copie.
 
-La validazione nativa della colonna ? distinta da <code>grid.validate()</code>, <code>grid.validateRow(...)</code> e <code>grid.validateChanges()</code>: non produce un report di validazione AMB n? registra automaticamente errori applicativi CRUD. Dati delle righe e stato del ciclo di vita non sono modificati direttamente. <code>false</code> indica che la colonna o l'operazione di validazione non ? disponibile.
+La validazione nativa della colonna è distinta da <code>grid.validate()</code>, <code>grid.validateRow(...)</code> e <code>grid.validateChanges()</code>: non produce un report di validazione AMB né registra automaticamente errori applicativi CRUD. Dati delle righe e stato del ciclo di vita non sono modificati direttamente. <code>false</code> indica che la colonna o l'operazione di validazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -171,9 +171,9 @@ grid.getColumnRanges(columnLookup: unknown): object[]|false
 
 Restituisce i componenti degli intervalli selezionati che si sovrappongono a una colonna.
 
-<code>columnLookup</code> ? inoltrato senza modifiche alla normale ricerca della colonna. Diversamente da <code>grid.getRanges()</code>, il risultato contiene solo gli intervalli che coinvolgono la colonna risolta.
+<code>columnLookup</code> è inoltrato senza modifiche alla normale ricerca della colonna. Diversamente da <code>grid.getRanges()</code>, il risultato contiene solo gli intervalli che coinvolgono la colonna risolta.
 
-L'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla colonna. La lettura non modifica intervalli, valori, dati o stato CRUD. <code>false</code> indica che la colonna o l'operazione non ? disponibile.
+L'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla colonna. La lettura non modifica intervalli, valori, dati o stato CRUD. <code>false</code> indica che la colonna o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -203,7 +203,7 @@ grid.getColumnSubColumns(columnLookup: unknown): object[]|false
 
 Restituisce i componenti runtime delle colonne figlie di una colonna gestita.
 
-<code>columnLookup</code> ? inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime e restituisce l'array e i componenti senza copie. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che la colonna o l'operazione non ? disponibile.
+<code>columnLookup</code> è inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime e restituisce l'array e i componenti senza copie. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che la colonna o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -233,7 +233,7 @@ grid.getColumnParent(columnLookup: unknown): object|false
 
 Restituisce il componente runtime della colonna padre di una colonna gestita.
 
-<code>columnLookup</code> ? inoltrato senza modifiche al sistema di ricerca supportato. Le colonne padre sono componenti runtime avanzati, restituiti senza conversione in definizioni, campi o identificativi. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica indisponibilit? o assenza della colonna padre quando segnalata in questo modo.
+<code>columnLookup</code> è inoltrato senza modifiche al sistema di ricerca supportato. Le colonne padre sono componenti runtime avanzati, restituiti senza conversione in definizioni, campi o identificativi. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica indisponibilità o assenza della colonna padre quando segnalata in questo modo.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -263,7 +263,7 @@ grid.getNextColumn(columnLookup: unknown): object|false
 
 Restituisce il componente runtime della colonna successiva a una colonna gestita.
 
-<code>columnLookup</code> ? inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta n? scorre le colonne. Il componente adiacente ? restituito per identit?. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che la colonna, la relazione o l'operazione non ? disponibile.
+<code>columnLookup</code> è inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta né scorre le colonne. Il componente adiacente è restituito per identità. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che la colonna, la relazione o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -293,7 +293,7 @@ grid.getPrevColumn(columnLookup: unknown): object|false
 
 Restituisce il componente runtime della colonna precedente a una colonna gestita.
 
-<code>columnLookup</code> ? inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta n? scorre le colonne. Il componente adiacente ? restituito per identit?. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che la colonna, la relazione o l'operazione non ? disponibile.
+<code>columnLookup</code> è inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta né scorre le colonne. Il componente adiacente è restituito per identità. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che la colonna, la relazione o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -345,7 +345,7 @@ Firma documentale (non eseguibile):
 grid.clearCellEdited(cells?: object|object[]|false|null|0|''): void
 ```
 
-Cancella il marcatore nativo di modifica della griglia da una o pi? celle.
+Cancella il marcatore nativo di modifica della griglia da una o più celle.
 
 Passare un componente di cella, un array di componenti oppure omettere l'argomento per ripulire tutte le celle attualmente contrassegnate come modificate.
 
@@ -377,7 +377,7 @@ Firma documentale (non eseguibile):
 grid.clearCellEditedMarker(rowIdentifier: unknown, column: unknown): boolean
 ```
 
-Risolve un componente di cella e cancella solo il suo marcatore nativo di modifica. Non ripristina il valore n? cambia lo stato CRUD o il payload AMB Grid; restituisce <code>true</code> se delegato e <code>false</code> se non disponibile.
+Risolve un componente di cella e cancella solo il suo marcatore nativo di modifica. Non ripristina il valore né cambia lo stato CRUD o il payload AMB Grid; restituisce <code>true</code> se delegato e <code>false</code> se non disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -390,7 +390,7 @@ Risolve un componente di cella e cancella solo il suo marcatore nativo di modifi
 
 #### Valore restituito
 
-<code>boolean</code> — Indica se la rimozione del marcatore ? stata delegata.
+<code>boolean</code> — Indica se la rimozione del marcatore è stata delegata.
 
 <div class="amb-api-sources">
 
@@ -406,7 +406,7 @@ Firma documentale (non eseguibile):
 grid.clearCellValidation(cells?: object|object[]|false|null|0|''): void
 ```
 
-Cancella il marcatore nativo di validazione della griglia da una o pi? celle.
+Cancella il marcatore nativo di validazione della griglia da una o più celle.
 
 Passare un componente di cella, un array di componenti oppure omettere l'argomento per ripulire tutte le celle attualmente contrassegnate come non valide.
 
@@ -438,7 +438,7 @@ Firma documentale (non eseguibile):
 grid.clearCellValidationMarker(rowIdentifier: unknown, column: unknown): boolean
 ```
 
-Cancella solo il marcatore nativo di validazione di una cella risolta da AMB Grid. Non esegue la validazione n? cancella gli errori AMB Grid; restituisce <code>true</code> se delegato e <code>false</code> se non disponibile.
+Cancella solo il marcatore nativo di validazione di una cella risolta da AMB Grid. Non esegue la validazione né cancella gli errori AMB Grid; restituisce <code>true</code> se delegato e <code>false</code> se non disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -451,7 +451,7 @@ Cancella solo il marcatore nativo di validazione di una cella risolta da AMB Gri
 
 #### Valore restituito
 
-<code>boolean</code> — Indica se la rimozione del marcatore ? stata delegata.
+<code>boolean</code> — Indica se la rimozione del marcatore è stata delegata.
 
 <div class="amb-api-sources">
 
@@ -469,7 +469,7 @@ grid.getEditedCells(): object[]
 
 Restituisce i componenti delle celle attualmente contrassegnate come modificate dalla griglia.
 
-Questo elenco nativo ? distinto dallo stato delle righe, dagli snapshot e dalla generazione del payload di salvataggio AMB Grid. L'array e i componenti mantengono la loro identit? runtime e richiedono attenzione.
+Questo elenco nativo è distinto dallo stato delle righe, dagli snapshot e dalla generazione del payload di salvataggio AMB Grid. L'array e i componenti mantengono la loro identità runtime e richiedono attenzione.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -493,7 +493,7 @@ grid.getInvalidCells(): object[]
 
 Restituisce i componenti delle celle attualmente contrassegnate come non valide dallo stato nativo della griglia.
 
-Questo elenco ? distinto dagli errori di validazione AMB Grid e dai metadati <code>_errors</code>. Il metodo legge lo stato nativo corrente senza avviare una nuova validazione.
+Questo elenco è distinto dagli errori di validazione AMB Grid e dai metadati <code>_errors</code>. Il metodo legge lo stato nativo corrente senza avviare una nuova validazione.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -517,7 +517,7 @@ grid.isCellEdited(rowIdentifier: unknown, column: unknown): boolean
 
 Legge il marcatore nativo runtime di modifica di una cella gestita.
 
-Il controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Il marcatore ? distinto dallo stato CRUD e dall'inclusione nel payload di salvataggio; la lettura non modifica il valore della cella.
+Il controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Il marcatore è distinto dallo stato CRUD e dall'inclusione nel payload di salvataggio; la lettura non modifica il valore della cella.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -548,9 +548,9 @@ grid.isCellValid(rowIdentifier: unknown, column: unknown): boolean|object[]
 
 Legge lo stato nativo runtime di validazione precedentemente calcolato per una cella gestita.
 
-Il controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Non viene eseguita una nuova validazione: <code>true</code> indica uno stato runtime valido, mentre un array identifica i validatori non superati. <code>false</code> indica che la cella o l'operazione non ? disponibile.
+Il controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Non viene eseguita una nuova validazione: <code>true</code> indica uno stato runtime valido, mentre un array identifica i validatori non superati. <code>false</code> indica che la cella o l'operazione non è disponibile.
 
-Il risultato non ? un report di validazione AMB Grid e non sostituisce <code>validate()</code>, <code>validateRow()</code> o <code>validateChanges()</code> nella validazione applicativa AMB Grid.
+Il risultato non è un report di validazione AMB Grid e non sostituisce <code>validate()</code>, <code>validateRow()</code> o <code>validateChanges()</code> nella validazione applicativa AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -563,7 +563,7 @@ Il risultato non ? un report di validazione AMB Grid e non sostituisce <code>val
 
 #### Valore restituito
 
-<code>boolean&#124;object[]</code> — Stato nativo, validatori non superati restituiti per identit?, oppure <code>false</code> se non disponibile.
+<code>boolean&#124;object[]</code> — Stato nativo, validatori non superati restituiti per identità, oppure <code>false</code> se non disponibile.
 
 <div class="amb-api-sources">
 
@@ -615,7 +615,7 @@ Restituisce il componente della riga richiesta.
 
 Gli identificativi backend e temporanei AMB Grid sono risolti tramite il livello CRUD. Altri valori di ricerca supportati mantengono il comportamento standard.
 
-Il componente espone operazioni avanzate sulle righe. La modifica diretta pu? aggirare o interferire con il tracciamento CRUD AMB Grid.
+Il componente espone operazioni avanzate sulle righe. La modifica diretta può aggirare o interferire con il tracciamento CRUD AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -645,9 +645,9 @@ grid.getRowGroup(identifier: unknown): object|false
 
 Restituisce il gruppo runtime corrente di una riga gestita.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati mantengono il fallback del motore.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati mantengono il fallback del motore.
 
-Il componente di gruppo ? restituito per identit? per l'uso avanzato. Le normali operazioni sui gruppi restano disponibili tramite i metodi dedicati del controller AMB Grid. Il metodo restituisce <code>false</code> quando la riga non ? raggruppata o l'operazione non ? disponibile e non modifica raggruppamento, dati delle righe o stato CRUD.
+Il componente di gruppo è restituito per identità per l'uso avanzato. Le normali operazioni sui gruppi restano disponibili tramite i metodi dedicati del controller AMB Grid. Il metodo restituisce <code>false</code> quando la riga non è raggruppata o l'operazione non è disponibile e non modifica raggruppamento, dati delle righe o stato CRUD.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -677,9 +677,9 @@ grid.getNextRow(identifier: unknown): object|false
 
 Restituisce il componente della riga gestita successiva a una riga.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
 
-Il risultato ? restituito per identit?: il componente successivo oppure <code>false</code> se non esiste. Il metodo restituisce <code>false</code> anche se la riga o l'operazione non ? disponibile.
+Il risultato è restituito per identità: il componente successivo oppure <code>false</code> se non esiste. Il metodo restituisce <code>false</code> anche se la riga o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -709,9 +709,9 @@ grid.getPrevRow(identifier: unknown): object|false
 
 Restituisce il componente della riga gestita precedente a una riga.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
 
-Il risultato ? restituito per identit?: il componente precedente oppure <code>false</code> se non esiste. Il metodo restituisce <code>false</code> anche se la riga o l'operazione non ? disponibile.
+Il risultato è restituito per identità: il componente precedente oppure <code>false</code> se non esiste. Il metodo restituisce <code>false</code> anche se la riga o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -741,9 +741,9 @@ grid.getRowElement(identifier: unknown): Element|false
 
 Restituisce l'elemento DOM runtime di una riga.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
 
-Il nodo DOM runtime ? esposto per identit?. La modifica diretta pu? aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato ? restituito per identit?, inclusi i valori falsy prodotti dal motore. <code>false</code> indica che la riga o l'operazione non ? disponibile.
+Il nodo DOM runtime è esposto per identità. La modifica diretta può aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato è restituito per identità, inclusi i valori falsy prodotti dal motore. <code>false</code> indica che la riga o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -773,9 +773,9 @@ grid.getRowCells(identifier: unknown): object[]|false
 
 Restituisce i componenti delle celle di una riga.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
 
-I componenti di cella sono oggetti runtime avanzati restituiti per identit?, inclusi gli array vuoti. La modifica diretta pu? aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato ? restituito per identit?, inclusi i valori falsy prodotti dal motore. <code>false</code> indica che la riga o l'operazione non ? disponibile.
+I componenti di cella sono oggetti runtime avanzati restituiti per identità, inclusi gli array vuoti. La modifica diretta può aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato è restituito per identità, inclusi i valori falsy prodotti dal motore. <code>false</code> indica che la riga o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -805,7 +805,7 @@ grid.validateRowCells(identifier: unknown): true|object[]|false
 
 Esegue una nuova validazione nativa delle celle di una riga risolta.
 
-<code>true</code> indica che tutte le celle sono valide; un array contiene i componenti delle celle native non valide. Il risultato non ? quello strutturato AMB restituito da <code>grid.validateRow(...)</code>. <code>false</code> indica che la riga o l'operazione non ? disponibile.
+<code>true</code> indica che tutte le celle sono valide; un array contiene i componenti delle celle native non valide. Il risultato non è quello strutturato AMB restituito da <code>grid.validateRow(...)</code>. <code>false</code> indica che la riga o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -835,9 +835,9 @@ grid.getRowRanges(identifier: unknown): object[]|false
 
 Restituisce i componenti degli intervalli selezionati che si sovrappongono a una riga gestita.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e temporanei. Diversamente da <code>grid.getRanges()</code>, il risultato contiene solo gli intervalli che coinvolgono la riga risolta.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e temporanei. Diversamente da <code>grid.getRanges()</code>, il risultato contiene solo gli intervalli che coinvolgono la riga risolta.
 
-L'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla riga. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. <code>false</code> indica che la riga o l'operazione non ? disponibile.
+L'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla riga. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. <code>false</code> indica che la riga o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -867,9 +867,9 @@ grid.getRowCell(identifier: unknown, column: unknown): object|false
 
 Restituisce un componente di cella da una riga.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
 
-La ricerca della colonna ? inoltrata senza modifiche al componente di riga. I componenti di cella sono oggetti runtime avanzati restituiti per identit?. La modifica diretta pu? aggirare il normale comportamento AMB Grid; per modificare i dati applicativi preferire le API pubbliche AMB Grid. Il risultato mantiene anche <code>false</code> quando la colonna o la cella non ? disponibile. Il metodo restituisce <code>false</code> anche quando la riga o l'operazione non ? disponibile.
+La ricerca della colonna è inoltrata senza modifiche al componente di riga. I componenti di cella sono oggetti runtime avanzati restituiti per identità. La modifica diretta può aggirare il normale comportamento AMB Grid; per modificare i dati applicativi preferire le API pubbliche AMB Grid. Il risultato mantiene anche <code>false</code> quando la colonna o la cella non è disponibile. Il metodo restituisce <code>false</code> anche quando la riga o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -900,9 +900,9 @@ grid.getCellRanges(rowIdentifier: unknown, column: unknown): object[]|false
 
 Restituisce i componenti degli intervalli selezionati che si sovrappongono a una cella gestita.
 
-L'identificativo della riga ? risolto dal livello delle righe AMB Grid e la ricerca della colonna ? inoltrata senza modifiche a <code>rowMethods.getRowCell</code>. Diversamente da <code>grid.getRanges()</code>, il risultato contiene solo gli intervalli che coinvolgono la cella risolta.
+L'identificativo della riga è risolto dal livello delle righe AMB Grid e la ricerca della colonna è inoltrata senza modifiche a <code>rowMethods.getRowCell</code>. Diversamente da <code>grid.getRanges()</code>, il risultato contiene solo gli intervalli che coinvolgono la cella risolta.
 
-L'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla cella. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. <code>false</code> indica che la cella o l'operazione non ? disponibile.
+L'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla cella. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. <code>false</code> indica che la cella o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -933,7 +933,7 @@ grid.validateCell(rowIdentifier: unknown, column: unknown): true|object[]|false
 
 Esegue la validazione nativa runtime di una cella risolta.
 
-Diversamente da <code>isCellValid</code>, avvia una nuova validazione nativa. Il risultato ? distinto dai report di validazione AMB Grid e dagli errori applicativi CRUD.
+Diversamente da <code>isCellValid</code>, avvia una nuova validazione nativa. Il risultato è distinto dai report di validazione AMB Grid e dagli errori applicativi CRUD.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -964,7 +964,7 @@ grid.getCellElement(rowIdentifier: unknown, column: unknown): Element|false
 
 Restituisce l'elemento DOM runtime di una cella.
 
-I nodi DOM sono oggetti runtime avanzati; la manipolazione diretta pu? aggirare il comportamento AMB Grid. La ricerca della riga ? gestita da AMB Grid, quella della colonna ? inoltrata senza modifiche e <code>false</code> indica indisponibilit?.
+I nodi DOM sono oggetti runtime avanzati; la manipolazione diretta può aggirare il comportamento AMB Grid. La ricerca della riga è gestita da AMB Grid, quella della colonna è inoltrata senza modifiche e <code>false</code> indica indisponibilità.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -995,7 +995,7 @@ grid.getCellColumn(rowIdentifier: unknown, column: unknown): object|false
 
 Restituisce il componente della colonna di una cella.
 
-I componenti di colonna sono oggetti runtime avanzati; le operazioni dirette possono aggirare il comportamento AMB Grid. La ricerca della riga ? gestita da AMB Grid, quella della colonna ? inoltrata senza modifiche e <code>false</code> indica indisponibilit?.
+I componenti di colonna sono oggetti runtime avanzati; le operazioni dirette possono aggirare il comportamento AMB Grid. La ricerca della riga è gestita da AMB Grid, quella della colonna è inoltrata senza modifiche e <code>false</code> indica indisponibilità.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -1026,7 +1026,7 @@ grid.getCellRow(rowIdentifier: unknown, column: unknown): object|false
 
 Restituisce il componente della riga di una cella.
 
-La riga ? risolta tramite identificativo backend, <code>_ambTempId</code> o altra ricerca supportata dai metodi AMB Grid. La ricerca della colonna ? inoltrata senza modifiche. I componenti di riga sono oggetti runtime avanzati; per modifiche ordinarie ai dati usare le API AMB Grid. <code>false</code> indica indisponibilit?.
+La riga è risolta tramite identificativo backend, <code>_ambTempId</code> o altra ricerca supportata dai metodi AMB Grid. La ricerca della colonna è inoltrata senza modifiche. I componenti di riga sono oggetti runtime avanzati; per modifiche ordinarie ai dati usare le API AMB Grid. <code>false</code> indica indisponibilità.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -1057,9 +1057,9 @@ grid.getTreeParent(identifier: unknown): object|false
 
 Restituisce il componente della riga padre di una riga Data Tree.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
 
-Data Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. Restituisce il componente padre per identit? oppure <code>false</code> quando Data Tree, la riga o l'operazione non sono disponibili, oppure quando il motore segnala che la riga ? una radice.
+Data Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. Restituisce il componente padre per identità oppure <code>false</code> quando Data Tree, la riga o l'operazione non sono disponibili, oppure quando il motore segnala che la riga è una radice.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -1089,9 +1089,9 @@ grid.getTreeChildren(identifier: unknown): object[]|false
 
 Restituisce i componenti delle righe figlie dirette di una riga Data Tree.
 
-L'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
+L'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e <code>_ambTempId</code>. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.
 
-Data Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. I componenti delle righe figlie dirette sono restituiti per identit?, preservando l'array del motore, gli array vuoti e i riferimenti. Restituisce <code>false</code> quando Data Tree, la riga o l'operazione non sono disponibili.
+Data Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. I componenti delle righe figlie dirette sono restituiti per identità, preservando l'array del motore, gli array vuoti e i riferimenti. Restituisce <code>false</code> quando Data Tree, la riga o l'operazione non sono disponibili.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -1151,7 +1151,7 @@ grid.searchRows(...args: unknown[]): object[]
 
 Restituisce i componenti delle righe corrispondenti a una definizione di filtro.
 
-La ricerca ? occasionale e non modifica i filtri programmatici, quelli delle intestazioni o lo stato di ricerca globale AMB Grid.
+La ricerca è occasionale e non modifica i filtri programmatici, quelli delle intestazioni o lo stato di ricerca globale AMB Grid.
 
 I componenti restituiti espongono operazioni runtime avanzate. Le modifiche dirette possono aggirare o compromettere il tracciamento CRUD AMB Grid.
 

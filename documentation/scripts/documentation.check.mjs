@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { readTags, matchTags, sourceComment } from './source.mjs';
 import { resolveContract, normalize, mergeParameterLists, assertUniqueParameterPaths } from './normalize.mjs';
 import { description, formatType, renderPage } from './render.mjs';
-import { checkPages, explicitAnchors } from './check.mjs';
+import { checkPages, explicitAnchors, markdownOutsideFences } from './check.mjs';
 import { descriptions, fingerprint, translate, loadCatalogs } from './translate.mjs';
 import { checkInventory } from './controller-inventory.mjs';
 import { indexInventories, loadInventories, root as repositoryRoot } from './inventory-system.mjs';
@@ -288,6 +288,25 @@ test('preserves nested types, paragraphs and localized anchor parity', () => {
   assert.throws(() => checkPages({ it: page + '\n\n[Missing](#missing)' }), /Unresolved/);
   assert.deepEqual(explicitAnchors('## Real {#real}\n```md\n## Fake {#fake}\n[bad](#missing)\n```\n~~~\n## Fake {#real}\n~~~'), ['real']);
   assert.throws(() => explicitAnchors('## One {#same}\n### Two {#same}'), /Duplicate anchor/);
+});
+
+test('VitePress headings do not collide with explicit API anchors', async () => {
+  const { createMarkdownRenderer } = await import('../node_modules/vitepress/dist/node/index.js');
+  const markdown = await createMarkdownRenderer(join(repositoryRoot, 'documentation'), { highlight: () => '' });
+  assert.throws(
+    () => markdown.render('# Runtime References\n\n## Runtime references {#runtime-references}'),
+    /not unique/i
+  );
+  const pages = [
+    'controller-advanced-components', 'controller-advanced-groups',
+    'controller-advanced-ranges', 'controller-advanced-spreadsheet',
+    'controller-runtime-references'
+  ];
+  for (const locale of ['it', 'en']) for (const page of pages) {
+    const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
+    const headings = markdownOutsideFences(source).split('\n').filter(line => /^ {0,3}#{1,6}\s/.test(line)).join('\n\n');
+    assert.doesNotThrow(() => markdown.render(headings), `${locale}/${page}`);
+  }
 });
 
 test('requires current, unique translations and preserves technical identifiers', () => {

@@ -19,7 +19,7 @@ Restituisce i componenti correnti dei gruppi di primo livello.
 
 I componenti espongono la struttura runtime corrente e operazioni avanzate per esaminare o controllare i singoli gruppi. I gruppi annidati restano disponibili tramite i rispettivi genitori.
 
-L'array e i componenti mantengono la propria identit? runtime e richiedono attenzione. Le operazioni dirette possono influire sulla griglia al di fuori dei flussi di alto livello AMB Grid.
+L'array e i componenti mantengono la propria identità runtime e richiedono attenzione. Le operazioni dirette possono influire sulla griglia al di fuori dei flussi di alto livello AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -43,7 +43,7 @@ grid.getGroupKey(group: unknown): unknown
 
 Restituisce la chiave runtime di un componente di gruppo ottenuto tramite AMB Grid.
 
-Il componente ? letto direttamente e la chiave ? restituita senza conversioni, anche quando ? falsy. I componenti di gruppo sono oggetti avanzati; la modifica diretta dei valori associati pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non ? disponibile.
+Il componente è letto direttamente e la chiave è restituita senza conversioni, anche quando è falsy. I componenti di gruppo sono oggetti avanzati; la modifica diretta dei valori associati può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -73,7 +73,7 @@ grid.getGroupField(group: unknown): unknown
 
 Restituisce il campo runtime di raggruppamento di un componente di gruppo ottenuto tramite AMB Grid.
 
-Il campo ? letto direttamente dal componente senza ricostruirlo dalla configurazione della tabella. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta dei valori associati pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non ? disponibile.
+Il campo è letto direttamente dal componente senza ricostruirlo dalla configurazione della tabella. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta dei valori associati può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -103,7 +103,7 @@ grid.getGroupElement(group: unknown): Element|false
 
 Restituisce l'elemento DOM runtime di un componente di gruppo ottenuto tramite AMB Grid.
 
-L'elemento ? restituito per identit? e senza copie. Il nodo DOM ? un oggetto runtime avanzato; la manipolazione diretta pu? aggirare il comportamento e i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non ? disponibile.
+L'elemento è restituito per identità e senza copie. Il nodo DOM è un oggetto runtime avanzato; la manipolazione diretta può aggirare il comportamento e i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -133,7 +133,7 @@ grid.getGroupRows(group: unknown): object[]|false
 
 Restituisce i componenti runtime delle righe di un gruppo ottenuto tramite AMB Grid.
 
-L'array, i componenti e l'ordine runtime sono restituiti senza copie o trasformazioni, anche quando l'array ? vuoto. I componenti di riga sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non ? disponibile.
+L'array, i componenti e l'ordine runtime sono restituiti senza copie o trasformazioni, anche quando l'array è vuoto. I componenti di riga sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -163,7 +163,7 @@ grid.getGroupSubGroups(group: unknown): object[]|false
 
 Restituisce i componenti runtime dei gruppi figli di un gruppo ottenuto tramite AMB Grid.
 
-L'array e i componenti sono restituiti senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente, la relazione o l'operazione non ? disponibile.
+L'array e i componenti sono restituiti senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente, la relazione o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -193,7 +193,7 @@ grid.getGroupParent(group: unknown): object|false
 
 Restituisce il componente runtime del gruppo padre di un componente ottenuto tramite AMB Grid.
 
-Il padre ? restituito per identit? e senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente, la relazione o l'operazione non ? disponibile.
+Il padre è restituito per identità e senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente, la relazione o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -221,9 +221,9 @@ Firma documentale (non eseguibile):
 grid.isGroupVisible(group: unknown): boolean
 ```
 
-Restituisce lo stato runtime di visibilit? di un gruppo ottenuto tramite AMB Grid.
+Restituisce lo stato runtime di visibilità di un gruppo ottenuto tramite AMB Grid.
 
-Il valore ? letto direttamente dal componente e preserva sia <code>true</code> sia <code>false</code>. Il metodo non mostra, nasconde, commuta n? scorre il gruppo. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non ? disponibile oppure che il gruppo non ? visibile.
+Il valore è letto direttamente dal componente e preserva sia <code>true</code> sia <code>false</code>. Il metodo non mostra, nasconde, commuta né scorre il gruppo. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. <code>false</code> indica che il componente o l'operazione non è disponibile oppure che il gruppo non è visibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -235,7 +235,7 @@ Il valore ? letto direttamente dal componente e preserva sia <code>true</code> s
 
 #### Valore restituito
 
-<code>boolean</code> — Stato runtime di visibilit?, oppure <code>false</code> se non disponibile.
+<code>boolean</code> — Stato runtime di visibilità, oppure <code>false</code> se non disponibile.
 
 <div class="amb-api-sources">
 
@@ -253,7 +253,7 @@ grid.showGroup(group: unknown): boolean
 
 Mostra un componente di gruppo ottenuto tramite AMB Grid.
 
-L'operazione ? delegata al componente runtime e pu? cambiare soltanto lo stato di apertura e visibilit? del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non ? disponibile. <code>true</code> indica che l'azione ? stata delegata al componente runtime.
+L'operazione è delegata al componente runtime e può cambiare soltanto lo stato di apertura e visibilità del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non è disponibile. <code>true</code> indica che l'azione è stata delegata al componente runtime.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -283,7 +283,7 @@ grid.hideGroup(group: unknown): boolean
 
 Nasconde un componente di gruppo ottenuto tramite AMB Grid.
 
-L'operazione ? delegata al componente runtime e pu? cambiare soltanto lo stato di apertura e visibilit? del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non ? disponibile. <code>true</code> indica che l'azione ? stata delegata al componente runtime.
+L'operazione è delegata al componente runtime e può cambiare soltanto lo stato di apertura e visibilità del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non è disponibile. <code>true</code> indica che l'azione è stata delegata al componente runtime.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -311,9 +311,9 @@ Firma documentale (non eseguibile):
 grid.toggleGroup(group: unknown): boolean
 ```
 
-Commuta la visibilit? di un componente di gruppo ottenuto tramite AMB Grid.
+Commuta la visibilità di un componente di gruppo ottenuto tramite AMB Grid.
 
-L'operazione ? delegata al componente runtime e pu? cambiare soltanto lo stato di apertura e visibilit? del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non ? disponibile. <code>true</code> indica che l'azione ? stata delegata al componente runtime.
+L'operazione è delegata al componente runtime e può cambiare soltanto lo stato di apertura e visibilità del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non è disponibile. <code>true</code> indica che l'azione è stata delegata al componente runtime.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -343,7 +343,7 @@ grid.scrollToGroup(group: unknown, position?: unknown, ifVisible?: unknown): Pro
 
 Scorre fino a un componente di gruppo ottenuto tramite AMB Grid.
 
-I valori <code>position</code> e <code>ifVisible</code> sono inoltrati senza modifiche affinch? il motore runtime applichi i propri valori predefiniti quando sono <code>undefined</code>. L'operazione pu? cambiare solo la posizione di scorrimento visualizzata. Non ricostruisce il raggruppamento n? modifica dati delle righe o stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non ? disponibile. Altrimenti, la Promise restituita si risolve dopo lo scorrimento oppure viene rifiutata se il gruppo non ? visibile nelle righe correntemente visualizzate.
+I valori <code>position</code> e <code>ifVisible</code> sono inoltrati senza modifiche affinché il motore runtime applichi i propri valori predefiniti quando sono <code>undefined</code>. L'operazione può cambiare solo la posizione di scorrimento visualizzata. Non ricostruisce il raggruppamento né modifica dati delle righe o stato CRUD AMB Grid. <code>false</code> indica che il componente o l'operazione non è disponibile. Altrimenti, la Promise restituita si risolve dopo lo scorrimento oppure viene rifiutata se il gruppo non è visibile nelle righe correntemente visualizzate.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -353,7 +353,7 @@ I valori <code>position</code> e <code>ifVisible</code> sono inoltrati senza mod
 | --- | --- | --- | --- |
 | <code>group</code> | <code>unknown</code> | Sì | Componente del gruppo ottenuto tramite AMB Grid. |
 | <code>position</code> | <code>unknown</code> | No | Posizione runtime di scorrimento inoltrata senza modifiche. |
-| <code>ifVisible</code> | <code>unknown</code> | No | Comportamento runtime di visibilit? inoltrato senza modifiche. |
+| <code>ifVisible</code> | <code>unknown</code> | No | Comportamento runtime di visibilità inoltrato senza modifiche. |
 
 #### Valore restituito
 
@@ -375,9 +375,9 @@ grid.showGroupPopup(group: unknown, contents: AMBPopupContent, position?: AMBPop
 
 Apre un popup ancorato al componente di gruppo fornito.
 
-Il componente runtime avanzato ? ricevuto direttamente, normalmente da <code>grid.getGroups()</code>, <code>grid.getRowGroup(...)</code> o <code>grid.getGroupSubGroups(...)</code>. <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore interno gestisce rendering, posizionamento, chiusura ed eventi del popup.
+Il componente runtime avanzato è ricevuto direttamente, normalmente da <code>grid.getGroups()</code>, <code>grid.getRowGroup(...)</code> o <code>grid.getGroupSubGroups(...)</code>. <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore interno gestisce rendering, posizionamento, chiusura ed eventi del popup.
 
-HTML e nodi DOM sono contenuti avanzati: chi li fornisce deve usare valori attendibili o opportunamente sanitizzati. L'operazione non modifica i dati raggruppati o lo stato CRUD AMB Grid. <code>true</code> indica che l'apertura ? stata delegata; <code>false</code> indica che il componente o l'operazione non ? disponibile.
+HTML e nodi DOM sono contenuti avanzati: chi li fornisce deve usare valori attendibili o opportunamente sanitizzati. L'operazione non modifica i dati raggruppati o lo stato CRUD AMB Grid. <code>true</code> indica che l'apertura è stata delegata; <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -413,7 +413,7 @@ grid.getCalcData(calc: unknown, transform?: unknown): unknown
 
 Restituisce i dati runtime di una riga di calcolo.
 
-<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. <code>transform</code> ? inoltrato senza modifiche al motore interno e il risultato ? restituito senza copie. Questa lettura riguarda un componente di calcolo: diversamente da <code>getCalcResults()</code>, non restituisce i risultati aggregati della tabella e non ? un payload CRUD o uno snapshot AMB Grid.
+<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. <code>transform</code> è inoltrato senza modifiche al motore interno e il risultato è restituito senza copie. Questa lettura riguarda un componente di calcolo: diversamente da <code>getCalcResults()</code>, non restituisce i risultati aggregati della tabella e non è un payload CRUD o uno snapshot AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -444,7 +444,7 @@ grid.getCalcElement(calc: unknown): Element|false
 
 Restituisce l'elemento DOM runtime di una riga di calcolo.
 
-<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. Il nodo DOM ? restituito per identit?, senza copie. La manipolazione diretta ? una tecnica avanzata che pu? aggirare il normale comportamento AMB Grid.
+<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. Il nodo DOM è restituito per identità, senza copie. La manipolazione diretta è una tecnica avanzata che può aggirare il normale comportamento AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -474,7 +474,7 @@ grid.getCalcCells(calc: unknown): object[]|false
 
 Restituisce i componenti di cella runtime di una riga di calcolo.
 
-<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. L'array, i componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array ? vuoto.
+<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. L'array, i componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array è vuoto.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -504,7 +504,7 @@ grid.getCalcCell(calc: unknown, column: unknown): object|false
 
 Restituisce un componente di cella runtime da una riga di calcolo.
 
-<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. <code>column</code> ? inoltrato senza modifiche al motore interno e il componente ? restituito per identit?. <code>false</code> ? preservato quando la cella non esiste o l'operazione non ? disponibile.
+<code>calc</code> deve essere un componente di calcolo fornito dal runtime AMB Grid. <code>column</code> è inoltrato senza modifiche al motore interno e il componente è restituito per identità. <code>false</code> è preservato quando la cella non esiste o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 

@@ -17,7 +17,7 @@ grid.getSheetDefinitions(): object[]
 
 Restituisce le definizioni correnti dei fogli Spreadsheet.
 
-Le definizioni contengono i metadati e i dati runtime esposti dal modulo Spreadsheet della griglia. La struttura restituita mantiene la propria identit? runtime e va trattata come di sola lettura.
+Le definizioni contengono i metadati e i dati runtime esposti dal modulo Spreadsheet della griglia. La struttura restituita mantiene la propria identità runtime e va trattata come di sola lettura.
 
 I dati Spreadsheet usano un formato matriciale distinto dal contratto CRUD AMB Grid basato su righe oggetto.
 
@@ -43,7 +43,7 @@ grid.getSheets(): object[]
 
 Restituisce i componenti correnti dei fogli Spreadsheet.
 
-I componenti espongono operazioni runtime avanzate che possono modificare i fogli. L'array e i componenti mantengono la loro identit? runtime e richiedono attenzione.
+I componenti espongono operazioni runtime avanzate che possono modificare i fogli. L'array e i componenti mantengono la loro identità runtime e richiedono attenzione.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -97,7 +97,7 @@ grid.getSheetTitle(sheet: unknown): unknown
 
 Restituisce il titolo runtime di un foglio Spreadsheet.
 
-<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. Il titolo runtime ? restituito senza trasformazioni, anche quando ? una stringa vuota. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid.
+<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. Il titolo runtime è restituito senza trasformazioni, anche quando è una stringa vuota. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -127,7 +127,7 @@ grid.setSheetTitle(sheet: unknown, title: unknown): void|false
 
 Imposta il titolo runtime di un foglio Spreadsheet.
 
-<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. <code>title</code> ? inoltrato senza trasformazioni. L'operazione aggiorna il titolo e la sua rappresentazione runtime, preservando gli eventi Spreadsheet del motore sottostante. Dati del foglio, righe, colonne e stato CRUD AMB Grid non sono modificati direttamente. Il risultato del componente ? restituito senza modifiche; <code>false</code> indica che il componente o l'operazione non ? disponibile.
+<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. <code>title</code> è inoltrato senza trasformazioni. L'operazione aggiorna il titolo e la sua rappresentazione runtime, preservando gli eventi Spreadsheet del motore sottostante. Dati del foglio, righe, colonne e stato CRUD AMB Grid non sono modificati direttamente. Il risultato del componente è restituito senza modifiche; <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -158,7 +158,7 @@ grid.setSheetRows(sheet: unknown, rows: unknown): void|false
 
 Imposta il numero runtime di righe di un foglio Spreadsheet.
 
-<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. <code>rows</code> ? inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo pu? essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. L'operazione non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente ? restituito direttamente; <code>false</code> indica che il componente o l'operazione non ? disponibile.
+<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. <code>rows</code> è inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo può essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. L'operazione non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente è restituito direttamente; <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -189,7 +189,7 @@ grid.setSheetColumns(sheet: unknown, columns: unknown): void|false
 
 Imposta il numero runtime di colonne di un foglio Spreadsheet.
 
-<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. <code>columns</code> ? inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo pu? essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. Questa struttura ? distinta da quella generale delle colonne della tabella e non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente ? restituito direttamente; <code>false</code> indica che il componente o l'operazione non ? disponibile.
+<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. <code>columns</code> è inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo può essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. Questa struttura è distinta da quella generale delle colonne della tabella e non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente è restituito direttamente; <code>false</code> indica che il componente o l'operazione non è disponibile.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -220,7 +220,7 @@ grid.getSheetKey(sheet: unknown): unknown
 
 Restituisce la chiave runtime di un foglio Spreadsheet.
 
-<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. La chiave runtime ? restituita senza conversioni in stringhe, numeri o altri valori. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid.
+<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. La chiave runtime è restituita senza conversioni in stringhe, numeri o altri valori. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -250,7 +250,7 @@ grid.getSheetDefinition(sheet: unknown): object|false
 
 Restituisce la definizione runtime di un foglio Spreadsheet.
 
-<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. La configurazione runtime ? restituita per identit?, senza trasformazioni, e va trattata come di sola lettura. Le modifiche strutturali dirette possono aggirare i normali flussi AMB Grid; usare le API AMB Grid predisposte. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid.
+<code>sheet</code> deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con <code>getSheet()</code> o <code>getSheets()</code>. La configurazione runtime è restituita per identità, senza trasformazioni, e va trattata come di sola lettura. Le modifiche strutturali dirette possono aggirare i normali flussi AMB Grid; usare le API AMB Grid predisposte. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -282,7 +282,7 @@ Restituisce i dati matriciali di un foglio Spreadsheet.
 
 Omettere la ricerca per leggere il foglio attivo oppure specificare una ricerca supportata. Le righe Spreadsheet sono rappresentate come array, diversamente dalle righe oggetto del normale flusso CRUD AMB Grid.
 
-La lettura non genera un payload CRUD n? modifica lo stato del foglio.
+La lettura non genera un payload CRUD né modifica lo stato del foglio.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -326,7 +326,7 @@ I dati Spreadsheet sono distinti dal normale flusso CRUD AMB Grid basato su righ
 
 #### Valore restituito
 
-<code>void&#124;false</code> — False se non ? disponibile un foglio corrispondente.
+<code>void&#124;false</code> — False se non è disponibile un foglio corrispondente.
 
 <div class="amb-api-sources">
 
@@ -356,7 +356,7 @@ Omettere la ricerca per cancellare il foglio attivo oppure specificare una ricer
 
 #### Valore restituito
 
-<code>void&#124;false</code> — False se non ? disponibile un foglio corrispondente.
+<code>void&#124;false</code> — False se non è disponibile un foglio corrispondente.
 
 <div class="amb-api-sources">
 
@@ -442,7 +442,7 @@ Attiva un foglio Spreadsheet.
 
 #### Valore restituito
 
-<code>void&#124;false</code> — False se non ? disponibile un foglio corrispondente.
+<code>void&#124;false</code> — False se non è disponibile un foglio corrispondente.
 
 <div class="amb-api-sources">
 

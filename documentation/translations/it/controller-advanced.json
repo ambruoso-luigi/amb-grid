@@ -12,7 +12,7 @@
   {
     "id": "controller.activeSheet.implementation.returns",
     "hash": "fa939238c05f53378d4d45d9f4c7584fcd39dfb3ed42a49f5976857efbe760c7",
-    "text": "False se non ? disponibile un foglio corrispondente."
+    "text": "False se non è disponibile un foglio corrispondente."
   },
   {
     "id": "controller.activeSheet.params.sheetLookup",
@@ -22,12 +22,12 @@
   {
     "id": "controller.activeSheet.returns",
     "hash": "fa939238c05f53378d4d45d9f4c7584fcd39dfb3ed42a49f5976857efbe760c7",
-    "text": "False se non ? disponibile un foglio corrispondente."
+    "text": "False se non è disponibile un foglio corrispondente."
   },
   {
     "id": "controller.addRange.description",
     "hash": "9349b537c0a8a0ef76c2c39fdd60fab754dc31ccdd5579fdfe6dc8188bbbda5b",
-    "text": "Aggiunge un intervallo selezionato tra due componenti di cella.\n\nLe celle specificate definiscono i limiti superiore sinistro e inferiore destro. La griglia gestisce l'intervallo attivo, la selezione visiva, i limiti configurati e l'eventuale focus.\n\nIl valore restituito ? un riferimento interno all'intervallo, non un componente di intervallo. Usare `getRanges()` per ottenere i componenti compatibili con i metodi del controller. L'aggiunta non modifica direttamente i dati delle righe o lo stato CRUD."
+    "text": "Aggiunge un intervallo selezionato tra due componenti di cella.\n\nLe celle specificate definiscono i limiti superiore sinistro e inferiore destro. La griglia gestisce l'intervallo attivo, la selezione visiva, i limiti configurati e l'eventuale focus.\n\nIl valore restituito è un riferimento interno all'intervallo, non un componente di intervallo. Usare `getRanges()` per ottenere i componenti compatibili con i metodi del controller. L'aggiunta non modifica direttamente i dati delle righe o lo stato CRUD."
   },
   {
     "id": "controller.addRange.implementation.params.bottomRightCell",
@@ -87,7 +87,7 @@
   {
     "id": "controller.clearCellEdited.description",
     "hash": "9c2c45d957fa5b658e2965d96944b4bd8a80ca7bdca6c5a7cf5d2c669a8590db",
-    "text": "Cancella il marcatore nativo di modifica della griglia da una o pi? celle.\n\nPassare un componente di cella, un array di componenti oppure omettere l'argomento per ripulire tutte le celle attualmente contrassegnate come modificate.\n\nL'operazione non ripristina i valori precedenti e non azzera lo stato delle righe AMB Grid, gli snapshot o le informazioni del payload di salvataggio. Gli eventi nativi di modifica e validazione restano gestiti dal motore runtime."
+    "text": "Cancella il marcatore nativo di modifica della griglia da una o più celle.\n\nPassare un componente di cella, un array di componenti oppure omettere l'argomento per ripulire tutte le celle attualmente contrassegnate come modificate.\n\nL'operazione non ripristina i valori precedenti e non azzera lo stato delle righe AMB Grid, gli snapshot o le informazioni del payload di salvataggio. Gli eventi nativi di modifica e validazione restano gestiti dal motore runtime."
   },
   {
     "id": "controller.clearCellEdited.implementation.params.cells",
@@ -102,7 +102,7 @@
   {
     "id": "controller.clearCellEditedMarker.description",
     "hash": "1b056275a39da4265ab562f654932c27a484f4d155c080eb121410eb6d6631df",
-    "text": "Risolve un componente di cella e cancella solo il suo marcatore nativo di modifica. Non ripristina il valore n? cambia lo stato CRUD o il payload AMB Grid; restituisce `true` se delegato e `false` se non disponibile."
+    "text": "Risolve un componente di cella e cancella solo il suo marcatore nativo di modifica. Non ripristina il valore né cambia lo stato CRUD o il payload AMB Grid; restituisce `true` se delegato e `false` se non disponibile."
   },
   {
     "id": "controller.clearCellEditedMarker.implementation.params.column",
@@ -117,7 +117,7 @@
   {
     "id": "controller.clearCellEditedMarker.implementation.returns",
     "hash": "78c0f8b767f560ab3573287092725a91818db167e39e2940e8bb4c273ab801f5",
-    "text": "Indica se la rimozione del marcatore ? stata delegata."
+    "text": "Indica se la rimozione del marcatore è stata delegata."
   },
   {
     "id": "controller.clearCellEditedMarker.params.column",
@@ -132,12 +132,12 @@
   {
     "id": "controller.clearCellEditedMarker.returns",
     "hash": "78c0f8b767f560ab3573287092725a91818db167e39e2940e8bb4c273ab801f5",
-    "text": "Indica se la rimozione del marcatore ? stata delegata."
+    "text": "Indica se la rimozione del marcatore è stata delegata."
   },
   {
     "id": "controller.clearCellValidation.description",
     "hash": "0fe12dcb1cb716a631d0fa0a2a7217c41c5a03e4500bd7cb63efdb2ade964441",
-    "text": "Cancella il marcatore nativo di validazione della griglia da una o pi? celle.\n\nPassare un componente di cella, un array di componenti oppure omettere l'argomento per ripulire tutte le celle attualmente contrassegnate come non valide.\n\nL'operazione non esegue una nuova validazione e non cancella `_errors`, i messaggi di validazione o lo stato applicativo delle righe AMB Grid."
+    "text": "Cancella il marcatore nativo di validazione della griglia da una o più celle.\n\nPassare un componente di cella, un array di componenti oppure omettere l'argomento per ripulire tutte le celle attualmente contrassegnate come non valide.\n\nL'operazione non esegue una nuova validazione e non cancella `_errors`, i messaggi di validazione o lo stato applicativo delle righe AMB Grid."
   },
   {
     "id": "controller.clearCellValidation.implementation.params.cells",
@@ -152,7 +152,7 @@
   {
     "id": "controller.clearCellValidationMarker.description",
     "hash": "69ee66fb13a712e4d128a04eec26927796177604ddb263a48fb81ca36146ebc6",
-    "text": "Cancella solo il marcatore nativo di validazione di una cella risolta da AMB Grid. Non esegue la validazione n? cancella gli errori AMB Grid; restituisce `true` se delegato e `false` se non disponibile."
+    "text": "Cancella solo il marcatore nativo di validazione di una cella risolta da AMB Grid. Non esegue la validazione né cancella gli errori AMB Grid; restituisce `true` se delegato e `false` se non disponibile."
   },
   {
     "id": "controller.clearCellValidationMarker.implementation.params.column",
@@ -167,7 +167,7 @@
   {
     "id": "controller.clearCellValidationMarker.implementation.returns",
     "hash": "78c0f8b767f560ab3573287092725a91818db167e39e2940e8bb4c273ab801f5",
-    "text": "Indica se la rimozione del marcatore ? stata delegata."
+    "text": "Indica se la rimozione del marcatore è stata delegata."
   },
   {
     "id": "controller.clearCellValidationMarker.params.column",
@@ -182,12 +182,12 @@
   {
     "id": "controller.clearCellValidationMarker.returns",
     "hash": "78c0f8b767f560ab3573287092725a91818db167e39e2940e8bb4c273ab801f5",
-    "text": "Indica se la rimozione del marcatore ? stata delegata."
+    "text": "Indica se la rimozione del marcatore è stata delegata."
   },
   {
     "id": "controller.clearRangeValues.description",
     "hash": "1d93d6f535c8f72731eb0ea463f3ca46edba6a9e34e854cceb09fa7b03882be2",
-    "text": "Cancella i campi applicativi di un componente di intervallo ottenuto tramite AMB Grid.\n\nLe celle sono lette con `getCells` e raggruppate in una modifica per riga. Il valore configurato `selectableRangeClearCellsValue`, oppure `undefined` per impostazione predefinita, viene applicato tramite `crud.updateRowFields`; i campi tecnici AMB sono esclusi. Questo evita la cancellazione nativa dell'intervallo e preserva il ciclo CRUD AMB. L'operazione avanzata `range.clearValues()` resta disponibile sui componenti di intervallo, ma pu? aggirare il tracciamento AMB."
+    "text": "Cancella i campi applicativi di un componente di intervallo ottenuto tramite AMB Grid.\n\nLe celle sono lette con `getCells` e raggruppate in una modifica per riga. Il valore configurato `selectableRangeClearCellsValue`, oppure `undefined` per impostazione predefinita, viene applicato tramite `crud.updateRowFields`; i campi tecnici AMB sono esclusi. Questo evita la cancellazione nativa dell'intervallo e preserva il ciclo CRUD AMB. L'operazione avanzata `range.clearValues()` resta disponibile sui componenti di intervallo, ma può aggirare il tracciamento AMB."
   },
   {
     "id": "controller.clearRangeValues.implementation.params.range",
@@ -222,7 +222,7 @@
   {
     "id": "controller.clearSheet.implementation.returns",
     "hash": "fa939238c05f53378d4d45d9f4c7584fcd39dfb3ed42a49f5976857efbe760c7",
-    "text": "False se non ? disponibile un foglio corrispondente."
+    "text": "False se non è disponibile un foglio corrispondente."
   },
   {
     "id": "controller.clearSheet.params.sheetLookup",
@@ -232,7 +232,7 @@
   {
     "id": "controller.clearSheet.returns",
     "hash": "fa939238c05f53378d4d45d9f4c7584fcd39dfb3ed42a49f5976857efbe760c7",
-    "text": "False se non ? disponibile un foglio corrispondente."
+    "text": "False se non è disponibile un foglio corrispondente."
   },
   {
     "id": "controller.crud.description",
@@ -247,7 +247,7 @@
   {
     "id": "controller.getCalcCell.description",
     "hash": "e7360169c6fa685a93064743d20d21a3de3ed779df52a5758e57913d03997e02",
-    "text": "Restituisce un componente di cella runtime da una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. `column` ? inoltrato senza modifiche al motore interno e il componente ? restituito per identit?. `false` ? preservato quando la cella non esiste o l'operazione non ? disponibile."
+    "text": "Restituisce un componente di cella runtime da una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. `column` è inoltrato senza modifiche al motore interno e il componente è restituito per identità. `false` è preservato quando la cella non esiste o l'operazione non è disponibile."
   },
   {
     "id": "controller.getCalcCell.implementation.params.calc",
@@ -282,7 +282,7 @@
   {
     "id": "controller.getCalcCells.description",
     "hash": "f1435f5b083a7e5f576041c7712f4c951b53c25b3eb35ca59babfde2f5ec4a36",
-    "text": "Restituisce i componenti di cella runtime di una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. L'array, i componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array ? vuoto."
+    "text": "Restituisce i componenti di cella runtime di una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. L'array, i componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array è vuoto."
   },
   {
     "id": "controller.getCalcCells.implementation.params.calc",
@@ -307,7 +307,7 @@
   {
     "id": "controller.getCalcData.description",
     "hash": "d1bfac73541aea355ff35f841bb4c3d17e28f780e75f406315c3eec78074ff8f",
-    "text": "Restituisce i dati runtime di una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. `transform` ? inoltrato senza modifiche al motore interno e il risultato ? restituito senza copie. Questa lettura riguarda un componente di calcolo: diversamente da `getCalcResults()`, non restituisce i risultati aggregati della tabella e non ? un payload CRUD o uno snapshot AMB Grid."
+    "text": "Restituisce i dati runtime di una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. `transform` è inoltrato senza modifiche al motore interno e il risultato è restituito senza copie. Questa lettura riguarda un componente di calcolo: diversamente da `getCalcResults()`, non restituisce i risultati aggregati della tabella e non è un payload CRUD o uno snapshot AMB Grid."
   },
   {
     "id": "controller.getCalcData.implementation.params.calc",
@@ -342,7 +342,7 @@
   {
     "id": "controller.getCalcElement.description",
     "hash": "370f0f0ef71748a446f956baed480cc179845a9eb8d5f108f3214efbfe4d9126",
-    "text": "Restituisce l'elemento DOM runtime di una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. Il nodo DOM ? restituito per identit?, senza copie. La manipolazione diretta ? una tecnica avanzata che pu? aggirare il normale comportamento AMB Grid."
+    "text": "Restituisce l'elemento DOM runtime di una riga di calcolo.\n\n`calc` deve essere un componente di calcolo fornito dal runtime AMB Grid. Il nodo DOM è restituito per identità, senza copie. La manipolazione diretta è una tecnica avanzata che può aggirare il normale comportamento AMB Grid."
   },
   {
     "id": "controller.getCalcElement.implementation.params.calc",
@@ -367,7 +367,7 @@
   {
     "id": "controller.getCellColumn.description",
     "hash": "120391726fc09d7f8f6e84e70cdfce6e433158047e014d8de9411c2770a3d84b",
-    "text": "Restituisce il componente della colonna di una cella.\n\nI componenti di colonna sono oggetti runtime avanzati; le operazioni dirette possono aggirare il comportamento AMB Grid. La ricerca della riga ? gestita da AMB Grid, quella della colonna ? inoltrata senza modifiche e `false` indica indisponibilit?."
+    "text": "Restituisce il componente della colonna di una cella.\n\nI componenti di colonna sono oggetti runtime avanzati; le operazioni dirette possono aggirare il comportamento AMB Grid. La ricerca della riga è gestita da AMB Grid, quella della colonna è inoltrata senza modifiche e `false` indica indisponibilità."
   },
   {
     "id": "controller.getCellColumn.implementation.params.column",
@@ -402,7 +402,7 @@
   {
     "id": "controller.getCellElement.description",
     "hash": "8a9bd8427b310815bbd97f540da0df57ace227de23936e1b725d04958e8a0ac0",
-    "text": "Restituisce l'elemento DOM runtime di una cella.\n\nI nodi DOM sono oggetti runtime avanzati; la manipolazione diretta pu? aggirare il comportamento AMB Grid. La ricerca della riga ? gestita da AMB Grid, quella della colonna ? inoltrata senza modifiche e `false` indica indisponibilit?."
+    "text": "Restituisce l'elemento DOM runtime di una cella.\n\nI nodi DOM sono oggetti runtime avanzati; la manipolazione diretta può aggirare il comportamento AMB Grid. La ricerca della riga è gestita da AMB Grid, quella della colonna è inoltrata senza modifiche e `false` indica indisponibilità."
   },
   {
     "id": "controller.getCellElement.implementation.params.column",
@@ -437,7 +437,7 @@
   {
     "id": "controller.getCellRanges.description",
     "hash": "f0340e9cb187374d86489e482f4ecb66864020e22ceb51132decba9597177f18",
-    "text": "Restituisce i componenti degli intervalli selezionati che si sovrappongono a una cella gestita.\n\nL'identificativo della riga ? risolto dal livello delle righe AMB Grid e la ricerca della colonna ? inoltrata senza modifiche a `rowMethods.getRowCell`. Diversamente da `grid.getRanges()`, il risultato contiene solo gli intervalli che coinvolgono la cella risolta.\n\nL'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla cella. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. `false` indica che la cella o l'operazione non ? disponibile."
+    "text": "Restituisce i componenti degli intervalli selezionati che si sovrappongono a una cella gestita.\n\nL'identificativo della riga è risolto dal livello delle righe AMB Grid e la ricerca della colonna è inoltrata senza modifiche a `rowMethods.getRowCell`. Diversamente da `grid.getRanges()`, il risultato contiene solo gli intervalli che coinvolgono la cella risolta.\n\nL'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla cella. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. `false` indica che la cella o l'operazione non è disponibile."
   },
   {
     "id": "controller.getCellRanges.implementation.params.column",
@@ -472,7 +472,7 @@
   {
     "id": "controller.getCellRow.description",
     "hash": "ee2149a5767c65b09770541ca1ea07cc5f9c921f2506dcf178cd85e13c0413ab",
-    "text": "Restituisce il componente della riga di una cella.\n\nLa riga ? risolta tramite identificativo backend, `_ambTempId` o altra ricerca supportata dai metodi AMB Grid. La ricerca della colonna ? inoltrata senza modifiche. I componenti di riga sono oggetti runtime avanzati; per modifiche ordinarie ai dati usare le API AMB Grid. `false` indica indisponibilit?."
+    "text": "Restituisce il componente della riga di una cella.\n\nLa riga è risolta tramite identificativo backend, `_ambTempId` o altra ricerca supportata dai metodi AMB Grid. La ricerca della colonna è inoltrata senza modifiche. I componenti di riga sono oggetti runtime avanzati; per modifiche ordinarie ai dati usare le API AMB Grid. `false` indica indisponibilità."
   },
   {
     "id": "controller.getCellRow.implementation.params.column",
@@ -532,7 +532,7 @@
   {
     "id": "controller.getColumnCells.description",
     "hash": "252696a7f974fa728929e8cd877a5f6314c8bb1c3128531bdede0895b252657a",
-    "text": "Restituisce i componenti delle celle attualmente associate a una colonna.\n\n`columnLookup` ? inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I componenti e gli array sono oggetti runtime avanzati e non vengono copiati, riordinati o normalizzati. Dati e stato CRUD non sono modificati. Per le normali operazioni applicative usare i metodi pubblici AMB Grid. `false` indica indisponibilit?."
+    "text": "Restituisce i componenti delle celle attualmente associate a una colonna.\n\n`columnLookup` è inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I componenti e gli array sono oggetti runtime avanzati e non vengono copiati, riordinati o normalizzati. Dati e stato CRUD non sono modificati. Per le normali operazioni applicative usare i metodi pubblici AMB Grid. `false` indica indisponibilità."
   },
   {
     "id": "controller.getColumnCells.implementation.params.columnLookup",
@@ -557,7 +557,7 @@
   {
     "id": "controller.getColumnElement.description",
     "hash": "46a0650bf7a1871c287f287e1f82740c0fac8d6b1fb429b437a0f1c0f44fee1e",
-    "text": "Restituisce l'elemento DOM runtime di un componente di colonna gestito.\n\n`columnLookup` ? inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I nodi DOM sono oggetti runtime avanzati; la manipolazione diretta pu? aggirare il comportamento del controller AMB Grid. Dati e stato CRUD non sono modificati. Per le operazioni ordinarie usare i metodi pubblici AMB Grid. `false` indica indisponibilit?."
+    "text": "Restituisce l'elemento DOM runtime di un componente di colonna gestito.\n\n`columnLookup` è inoltrato al sistema di ricerca delle colonne supportato dal motore sottostante. I nodi DOM sono oggetti runtime avanzati; la manipolazione diretta può aggirare il comportamento del controller AMB Grid. Dati e stato CRUD non sono modificati. Per le operazioni ordinarie usare i metodi pubblici AMB Grid. `false` indica indisponibilità."
   },
   {
     "id": "controller.getColumnElement.implementation.params.columnLookup",
@@ -582,7 +582,7 @@
   {
     "id": "controller.getColumnParent.description",
     "hash": "a4fb19c1ee8b5ad01ed142a690896dfb395a636e541ddeb536ae14246e8790bc",
-    "text": "Restituisce il componente runtime della colonna padre di una colonna gestita.\n\n`columnLookup` ? inoltrato senza modifiche al sistema di ricerca supportato. Le colonne padre sono componenti runtime avanzati, restituiti senza conversione in definizioni, campi o identificativi. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica indisponibilit? o assenza della colonna padre quando segnalata in questo modo."
+    "text": "Restituisce il componente runtime della colonna padre di una colonna gestita.\n\n`columnLookup` è inoltrato senza modifiche al sistema di ricerca supportato. Le colonne padre sono componenti runtime avanzati, restituiti senza conversione in definizioni, campi o identificativi. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica indisponibilità o assenza della colonna padre quando segnalata in questo modo."
   },
   {
     "id": "controller.getColumnParent.implementation.params.columnLookup",
@@ -607,7 +607,7 @@
   {
     "id": "controller.getColumnRanges.description",
     "hash": "986784053d157a712d8b48432676f94de8f0c3c599bdc206e3b99074d911b9b2",
-    "text": "Restituisce i componenti degli intervalli selezionati che si sovrappongono a una colonna.\n\n`columnLookup` ? inoltrato senza modifiche alla normale ricerca della colonna. Diversamente da `grid.getRanges()`, il risultato contiene solo gli intervalli che coinvolgono la colonna risolta.\n\nL'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla colonna. La lettura non modifica intervalli, valori, dati o stato CRUD. `false` indica che la colonna o l'operazione non ? disponibile."
+    "text": "Restituisce i componenti degli intervalli selezionati che si sovrappongono a una colonna.\n\n`columnLookup` è inoltrato senza modifiche alla normale ricerca della colonna. Diversamente da `grid.getRanges()`, il risultato contiene solo gli intervalli che coinvolgono la colonna risolta.\n\nL'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla colonna. La lettura non modifica intervalli, valori, dati o stato CRUD. `false` indica che la colonna o l'operazione non è disponibile."
   },
   {
     "id": "controller.getColumnRanges.implementation.params.columnLookup",
@@ -657,7 +657,7 @@
   {
     "id": "controller.getColumnSubColumns.description",
     "hash": "8f154aa799fcf8cfc7c7f049083e7e7b94528c96f477757156920c3122298094",
-    "text": "Restituisce i componenti runtime delle colonne figlie di una colonna gestita.\n\n`columnLookup` ? inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime e restituisce l'array e i componenti senza copie. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che la colonna o l'operazione non ? disponibile."
+    "text": "Restituisce i componenti runtime delle colonne figlie di una colonna gestita.\n\n`columnLookup` è inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime e restituisce l'array e i componenti senza copie. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che la colonna o l'operazione non è disponibile."
   },
   {
     "id": "controller.getColumnSubColumns.implementation.params.columnLookup",
@@ -682,7 +682,7 @@
   {
     "id": "controller.getEditedCells.description",
     "hash": "dd65aa96d82de144a9e71b162ec57c0e6f124f7ac187ec6aae91a35c20187a7b",
-    "text": "Restituisce i componenti delle celle attualmente contrassegnate come modificate dalla griglia.\n\nQuesto elenco nativo ? distinto dallo stato delle righe, dagli snapshot e dalla generazione del payload di salvataggio AMB Grid. L'array e i componenti mantengono la loro identit? runtime e richiedono attenzione."
+    "text": "Restituisce i componenti delle celle attualmente contrassegnate come modificate dalla griglia.\n\nQuesto elenco nativo è distinto dallo stato delle righe, dagli snapshot e dalla generazione del payload di salvataggio AMB Grid. L'array e i componenti mantengono la loro identità runtime e richiedono attenzione."
   },
   {
     "id": "controller.getEditedCells.implementation.returns",
@@ -697,7 +697,7 @@
   {
     "id": "controller.getGroupElement.description",
     "hash": "574bc387ed288313cdc416b03daf78d6d015aa3ea204fdb48c86efb3143a8e53",
-    "text": "Restituisce l'elemento DOM runtime di un componente di gruppo ottenuto tramite AMB Grid.\n\nL'elemento ? restituito per identit? e senza copie. Il nodo DOM ? un oggetto runtime avanzato; la manipolazione diretta pu? aggirare il comportamento e i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Restituisce l'elemento DOM runtime di un componente di gruppo ottenuto tramite AMB Grid.\n\nL'elemento è restituito per identità e senza copie. Il nodo DOM è un oggetto runtime avanzato; la manipolazione diretta può aggirare il comportamento e i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.getGroupElement.implementation.params.group",
@@ -722,7 +722,7 @@
   {
     "id": "controller.getGroupField.description",
     "hash": "8600499db06e9bb92f0fb85e95e59cbf9e2d155db323f2a36dde699f67b71555",
-    "text": "Restituisce il campo runtime di raggruppamento di un componente di gruppo ottenuto tramite AMB Grid.\n\nIl campo ? letto direttamente dal componente senza ricostruirlo dalla configurazione della tabella. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta dei valori associati pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Restituisce il campo runtime di raggruppamento di un componente di gruppo ottenuto tramite AMB Grid.\n\nIl campo è letto direttamente dal componente senza ricostruirlo dalla configurazione della tabella. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta dei valori associati può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.getGroupField.implementation.params.group",
@@ -747,7 +747,7 @@
   {
     "id": "controller.getGroupKey.description",
     "hash": "ab99812a4f84bcec18825201cb09b4277e5558e44a6437222075eb4cf06575fa",
-    "text": "Restituisce la chiave runtime di un componente di gruppo ottenuto tramite AMB Grid.\n\nIl componente ? letto direttamente e la chiave ? restituita senza conversioni, anche quando ? falsy. I componenti di gruppo sono oggetti avanzati; la modifica diretta dei valori associati pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Restituisce la chiave runtime di un componente di gruppo ottenuto tramite AMB Grid.\n\nIl componente è letto direttamente e la chiave è restituita senza conversioni, anche quando è falsy. I componenti di gruppo sono oggetti avanzati; la modifica diretta dei valori associati può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.getGroupKey.implementation.params.group",
@@ -772,7 +772,7 @@
   {
     "id": "controller.getGroupParent.description",
     "hash": "c1d96a486325b733d3bee43b6d200cae4e9212fba3235b85bcf3bce915e5cb15",
-    "text": "Restituisce il componente runtime del gruppo padre di un componente ottenuto tramite AMB Grid.\n\nIl padre ? restituito per identit? e senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente, la relazione o l'operazione non ? disponibile."
+    "text": "Restituisce il componente runtime del gruppo padre di un componente ottenuto tramite AMB Grid.\n\nIl padre è restituito per identità e senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente, la relazione o l'operazione non è disponibile."
   },
   {
     "id": "controller.getGroupParent.implementation.params.group",
@@ -797,7 +797,7 @@
   {
     "id": "controller.getGroupRows.description",
     "hash": "18707cefbddb55d9b3f430e6e30f95ee252902bdc560aef7910bb8d85ba3c80f",
-    "text": "Restituisce i componenti runtime delle righe di un gruppo ottenuto tramite AMB Grid.\n\nL'array, i componenti e l'ordine runtime sono restituiti senza copie o trasformazioni, anche quando l'array ? vuoto. I componenti di riga sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Restituisce i componenti runtime delle righe di un gruppo ottenuto tramite AMB Grid.\n\nL'array, i componenti e l'ordine runtime sono restituiti senza copie o trasformazioni, anche quando l'array è vuoto. I componenti di riga sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.getGroupRows.implementation.params.group",
@@ -822,7 +822,7 @@
   {
     "id": "controller.getGroups.description",
     "hash": "1f36357698c2bfb440dae437751c2b32ac2345f7641c3861ef9e4c67061c253e",
-    "text": "Restituisce i componenti correnti dei gruppi di primo livello.\n\nI componenti espongono la struttura runtime corrente e operazioni avanzate per esaminare o controllare i singoli gruppi. I gruppi annidati restano disponibili tramite i rispettivi genitori.\n\nL'array e i componenti mantengono la propria identit? runtime e richiedono attenzione. Le operazioni dirette possono influire sulla griglia al di fuori dei flussi di alto livello AMB Grid."
+    "text": "Restituisce i componenti correnti dei gruppi di primo livello.\n\nI componenti espongono la struttura runtime corrente e operazioni avanzate per esaminare o controllare i singoli gruppi. I gruppi annidati restano disponibili tramite i rispettivi genitori.\n\nL'array e i componenti mantengono la propria identità runtime e richiedono attenzione. Le operazioni dirette possono influire sulla griglia al di fuori dei flussi di alto livello AMB Grid."
   },
   {
     "id": "controller.getGroups.implementation.returns",
@@ -837,7 +837,7 @@
   {
     "id": "controller.getGroupSubGroups.description",
     "hash": "0fe8a90d010669ea04879f8a5db808ec240cbb0a062a8fa62e810992c71c8ed2",
-    "text": "Restituisce i componenti runtime dei gruppi figli di un gruppo ottenuto tramite AMB Grid.\n\nL'array e i componenti sono restituiti senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente, la relazione o l'operazione non ? disponibile."
+    "text": "Restituisce i componenti runtime dei gruppi figli di un gruppo ottenuto tramite AMB Grid.\n\nL'array e i componenti sono restituiti senza copie. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente, la relazione o l'operazione non è disponibile."
   },
   {
     "id": "controller.getGroupSubGroups.implementation.params.group",
@@ -862,7 +862,7 @@
   {
     "id": "controller.getInvalidCells.description",
     "hash": "89db5334e6d8c489ec1c377176ba2a5974e113e506b4b08523227219419579e1",
-    "text": "Restituisce i componenti delle celle attualmente contrassegnate come non valide dallo stato nativo della griglia.\n\nQuesto elenco ? distinto dagli errori di validazione AMB Grid e dai metadati `_errors`. Il metodo legge lo stato nativo corrente senza avviare una nuova validazione."
+    "text": "Restituisce i componenti delle celle attualmente contrassegnate come non valide dallo stato nativo della griglia.\n\nQuesto elenco è distinto dagli errori di validazione AMB Grid e dai metadati `_errors`. Il metodo legge lo stato nativo corrente senza avviare una nuova validazione."
   },
   {
     "id": "controller.getInvalidCells.implementation.returns",
@@ -877,7 +877,7 @@
   {
     "id": "controller.getNextColumn.description",
     "hash": "9b5d7ca94dcaed8222ed560349ff093745344122d53d7ca64fac78c67c19b437",
-    "text": "Restituisce il componente runtime della colonna successiva a una colonna gestita.\n\n`columnLookup` ? inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta n? scorre le colonne. Il componente adiacente ? restituito per identit?. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che la colonna, la relazione o l'operazione non ? disponibile."
+    "text": "Restituisce il componente runtime della colonna successiva a una colonna gestita.\n\n`columnLookup` è inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta né scorre le colonne. Il componente adiacente è restituito per identità. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che la colonna, la relazione o l'operazione non è disponibile."
   },
   {
     "id": "controller.getNextColumn.implementation.params.columnLookup",
@@ -902,7 +902,7 @@
   {
     "id": "controller.getNextRow.description",
     "hash": "f2059221347532a595ca7c3e5d3c961fc5da56a345cc4209bd005b4cee8d6815",
-    "text": "Restituisce il componente della riga gestita successiva a una riga.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nIl risultato ? restituito per identit?: il componente successivo oppure `false` se non esiste. Il metodo restituisce `false` anche se la riga o l'operazione non ? disponibile."
+    "text": "Restituisce il componente della riga gestita successiva a una riga.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nIl risultato è restituito per identità: il componente successivo oppure `false` se non esiste. Il metodo restituisce `false` anche se la riga o l'operazione non è disponibile."
   },
   {
     "id": "controller.getNextRow.implementation.params.identifier",
@@ -927,7 +927,7 @@
   {
     "id": "controller.getPrevColumn.description",
     "hash": "df51620b137b3269082a55e6636b007929734d33fe104579a22ddb4ba4938142",
-    "text": "Restituisce il componente runtime della colonna precedente a una colonna gestita.\n\n`columnLookup` ? inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta n? scorre le colonne. Il componente adiacente ? restituito per identit?. La modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che la colonna, la relazione o l'operazione non ? disponibile."
+    "text": "Restituisce il componente runtime della colonna precedente a una colonna gestita.\n\n`columnLookup` è inoltrato senza modifiche al sistema di ricerca supportato. Il metodo legge solo la struttura runtime: non sposta né scorre le colonne. Il componente adiacente è restituito per identità. La modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che la colonna, la relazione o l'operazione non è disponibile."
   },
   {
     "id": "controller.getPrevColumn.implementation.params.columnLookup",
@@ -952,7 +952,7 @@
   {
     "id": "controller.getPrevRow.description",
     "hash": "49dcab1b6b270660d1c24fe10144c95e41ccadb88b9b70c3da0049b5df237b6a",
-    "text": "Restituisce il componente della riga gestita precedente a una riga.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nIl risultato ? restituito per identit?: il componente precedente oppure `false` se non esiste. Il metodo restituisce `false` anche se la riga o l'operazione non ? disponibile."
+    "text": "Restituisce il componente della riga gestita precedente a una riga.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso di identificativi backend e temporanei. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nIl risultato è restituito per identità: il componente precedente oppure `false` se non esiste. Il metodo restituisce `false` anche se la riga o l'operazione non è disponibile."
   },
   {
     "id": "controller.getPrevRow.implementation.params.identifier",
@@ -977,7 +977,7 @@
   {
     "id": "controller.getRangeBottomEdge.description",
     "hash": "b7cd0ace66618ee43d04db0c95bbc07594a95083746ca7d38c3525d99c85b534",
-    "text": "Restituisce il valore runtime del bordo inferiore di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso `0`; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce il valore runtime del bordo inferiore di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso `0`; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeBottomEdge.implementation.params.range",
@@ -1002,7 +1002,7 @@
   {
     "id": "controller.getRangeBounds.description",
     "hash": "ccb8bcf8ead6c4bf65fc1f539e2c67643dbe9275ed4726cc7edc7533f6960c01",
-    "text": "Restituisce la struttura runtime dei limiti di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti prodotti dal motore installato sono restituiti senza normalizzazione o copie. La modifica diretta dei componenti restituiti pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce la struttura runtime dei limiti di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti prodotti dal motore installato sono restituiti senza normalizzazione o copie. La modifica diretta dei componenti restituiti può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeBounds.implementation.params.range",
@@ -1027,7 +1027,7 @@
   {
     "id": "controller.getRangeCells.description",
     "hash": "8a51b80e4bb60303389bb48b69460f2975e15028f1bde63ce6938139f2f2774f",
-    "text": "Restituisce i componenti runtime delle celle contenute in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura, l'ordine e i riferimenti del motore sono restituiti senza copie. La modifica diretta dei componenti pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce i componenti runtime delle celle contenute in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura, l'ordine e i riferimenti del motore sono restituiti senza copie. La modifica diretta dei componenti può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeCells.implementation.params.range",
@@ -1052,7 +1052,7 @@
   {
     "id": "controller.getRangeColumns.description",
     "hash": "d07a54601b77af0c0c9772b6e9d1415e7cdc70685e089702868b7ac92d64afed",
-    "text": "Restituisce i componenti runtime delle colonne contenute in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array ? vuoto. La modifica diretta pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce i componenti runtime delle colonne contenute in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array è vuoto. La modifica diretta può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeColumns.implementation.params.range",
@@ -1077,7 +1077,7 @@
   {
     "id": "controller.getRangeData.description",
     "hash": "4461f7e06e7025ec1fff956ec1bccc9b1ef83211412c1e868f07e82f888bb6bb",
-    "text": "Restituisce i dati runtime contenuti in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti del motore sono restituiti senza copie o normalizzazione. Sono dati runtime dell'intervallo, non un payload CRUD AMB Grid; la modifica diretta pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce i dati runtime contenuti in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti del motore sono restituiti senza copie o normalizzazione. Sono dati runtime dell'intervallo, non un payload CRUD AMB Grid; la modifica diretta può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeData.implementation.params.range",
@@ -1102,7 +1102,7 @@
   {
     "id": "controller.getRangeElement.description",
     "hash": "8945bace3dac7f36784fd33a3b60a944cf3d4359e0668b59d4fb00d598d69cfc",
-    "text": "Restituisce l'elemento DOM runtime di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid, ad esempio da `getRanges()`. L'elemento ? restituito senza copie; la modifica diretta pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce l'elemento DOM runtime di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid, ad esempio da `getRanges()`. L'elemento è restituito senza copie; la modifica diretta può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeElement.implementation.params.range",
@@ -1127,7 +1127,7 @@
   {
     "id": "controller.getRangeLeftEdge.description",
     "hash": "dfac59b887a5a2b3aeeaf398507e0942b2756f26461ed546b6b69e61770fbfd8",
-    "text": "Restituisce il valore runtime del bordo sinistro di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso `0`; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce il valore runtime del bordo sinistro di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso `0`; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeLeftEdge.implementation.params.range",
@@ -1152,7 +1152,7 @@
   {
     "id": "controller.getRangeRightEdge.description",
     "hash": "458a4b8ce0c21b3c4ea352bc5571e5d8a20833bfd224108f4d35b7d1ba8b63b1",
-    "text": "Restituisce il valore runtime del bordo destro di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso `0`; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce il valore runtime del bordo destro di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso `0`; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeRightEdge.implementation.params.range",
@@ -1177,7 +1177,7 @@
   {
     "id": "controller.getRangeRows.description",
     "hash": "09cbb9af6fbd8e1a46f75e1cd964b564c97d07397fc35477411791277000e063",
-    "text": "Restituisce i componenti runtime delle righe contenute in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array ? vuoto. La modifica diretta pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce i componenti runtime delle righe contenute in un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array è vuoto. La modifica diretta può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeRows.implementation.params.range",
@@ -1202,7 +1202,7 @@
   {
     "id": "controller.getRanges.description",
     "hash": "aa920dd999716ef2eafe1f3e87b994940a0eb30c9b75a249cacfb814dc07f838",
-    "text": "Restituisce i componenti degli intervalli di celle attualmente selezionati.\n\nGli intervalli sono distinti dalla selezione delle righe AMB Grid. L'array e i componenti mantengono la loro identit? runtime e richiedono attenzione perch? le operazioni sui componenti possono modificare la selezione attiva.\n\nIl risultato ? significativo quando la selezione degli intervalli di celle ? abilitata nella configurazione della griglia."
+    "text": "Restituisce i componenti degli intervalli di celle attualmente selezionati.\n\nGli intervalli sono distinti dalla selezione delle righe AMB Grid. L'array e i componenti mantengono la loro identità runtime e richiedono attenzione perché le operazioni sui componenti possono modificare la selezione attiva.\n\nIl risultato è significativo quando la selezione degli intervalli di celle è abilitata nella configurazione della griglia."
   },
   {
     "id": "controller.getRanges.implementation.returns",
@@ -1217,7 +1217,7 @@
   {
     "id": "controller.getRangesData.description",
     "hash": "34aef5d182d2431f456f898abc63e01d71fab453866fb6cd0993117b7cec3dbe",
-    "text": "Restituisce i dati attualmente contenuti negli intervalli di celle selezionati.\n\nL'array esterno contiene una voce per ogni intervallo. Ogni voce contiene oggetti con la struttura delle righe e i soli campi inclusi nell'intervallo.\n\nIl risultato ? distinto dalla selezione delle righe, dallo stato CRUD e dalla generazione del payload di salvataggio AMB Grid."
+    "text": "Restituisce i dati attualmente contenuti negli intervalli di celle selezionati.\n\nL'array esterno contiene una voce per ogni intervallo. Ogni voce contiene oggetti con la struttura delle righe e i soli campi inclusi nell'intervallo.\n\nIl risultato è distinto dalla selezione delle righe, dallo stato CRUD e dalla generazione del payload di salvataggio AMB Grid."
   },
   {
     "id": "controller.getRangesData.implementation.returns",
@@ -1232,7 +1232,7 @@
   {
     "id": "controller.getRangeStructuredCells.description",
     "hash": "38db75a504e41459e4d8f311f246622a95e6aad1b0c342c6ccd9225688ab00ac",
-    "text": "Restituisce i componenti runtime strutturati delle celle di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il risultato della lettura strutturata ? restituito per identit?, senza copie o trasformazioni AMB. La modifica diretta dei componenti pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce i componenti runtime strutturati delle celle di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il risultato della lettura strutturata è restituito per identità, senza copie o trasformazioni AMB. La modifica diretta dei componenti può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeStructuredCells.implementation.params.range",
@@ -1257,7 +1257,7 @@
   {
     "id": "controller.getRangeTopEdge.description",
     "hash": "f8626c5797bddcf029e5ea2470d6ecaa97de2afa89781fdd7c6479bbbe82053f",
-    "text": "Restituisce il valore runtime del bordo superiore di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso `0`; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid."
+    "text": "Restituisce il valore runtime del bordo superiore di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso `0`; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid."
   },
   {
     "id": "controller.getRangeTopEdge.implementation.params.range",
@@ -1282,7 +1282,7 @@
   {
     "id": "controller.getRow.description",
     "hash": "aecfa4a75eaf088704ec3850918df761670735e93e3a47614d826efea5ec47cb",
-    "text": "Restituisce il componente della riga richiesta.\n\nGli identificativi backend e temporanei AMB Grid sono risolti tramite il livello CRUD. Altri valori di ricerca supportati mantengono il comportamento standard.\n\nIl componente espone operazioni avanzate sulle righe. La modifica diretta pu? aggirare o interferire con il tracciamento CRUD AMB Grid."
+    "text": "Restituisce il componente della riga richiesta.\n\nGli identificativi backend e temporanei AMB Grid sono risolti tramite il livello CRUD. Altri valori di ricerca supportati mantengono il comportamento standard.\n\nIl componente espone operazioni avanzate sulle righe. La modifica diretta può aggirare o interferire con il tracciamento CRUD AMB Grid."
   },
   {
     "id": "controller.getRow.implementation.params.identifier",
@@ -1307,7 +1307,7 @@
   {
     "id": "controller.getRowCell.description",
     "hash": "93218671a09cfa9eeec61eb5fe90bcb449df12d800460aaf854fae3d961a43b6",
-    "text": "Restituisce un componente di cella da una riga.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nLa ricerca della colonna ? inoltrata senza modifiche al componente di riga. I componenti di cella sono oggetti runtime avanzati restituiti per identit?. La modifica diretta pu? aggirare il normale comportamento AMB Grid; per modificare i dati applicativi preferire le API pubbliche AMB Grid. Il risultato mantiene anche `false` quando la colonna o la cella non ? disponibile. Il metodo restituisce `false` anche quando la riga o l'operazione non ? disponibile."
+    "text": "Restituisce un componente di cella da una riga.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nLa ricerca della colonna è inoltrata senza modifiche al componente di riga. I componenti di cella sono oggetti runtime avanzati restituiti per identità. La modifica diretta può aggirare il normale comportamento AMB Grid; per modificare i dati applicativi preferire le API pubbliche AMB Grid. Il risultato mantiene anche `false` quando la colonna o la cella non è disponibile. Il metodo restituisce `false` anche quando la riga o l'operazione non è disponibile."
   },
   {
     "id": "controller.getRowCell.implementation.params.column",
@@ -1342,7 +1342,7 @@
   {
     "id": "controller.getRowCells.description",
     "hash": "6d6b73eeb0117e2a697af77d58aeaa458d45967c8f97a2cd1486c90da47e681a",
-    "text": "Restituisce i componenti delle celle di una riga.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nI componenti di cella sono oggetti runtime avanzati restituiti per identit?, inclusi gli array vuoti. La modifica diretta pu? aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato ? restituito per identit?, inclusi i valori falsy prodotti dal motore. `false` indica che la riga o l'operazione non ? disponibile."
+    "text": "Restituisce i componenti delle celle di una riga.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nI componenti di cella sono oggetti runtime avanzati restituiti per identità, inclusi gli array vuoti. La modifica diretta può aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato è restituito per identità, inclusi i valori falsy prodotti dal motore. `false` indica che la riga o l'operazione non è disponibile."
   },
   {
     "id": "controller.getRowCells.implementation.params.identifier",
@@ -1367,7 +1367,7 @@
   {
     "id": "controller.getRowElement.description",
     "hash": "04973de286767c0ff29773fbacd9ec0891b2aa17fa9dc91eae5a50cb3565e9e5",
-    "text": "Restituisce l'elemento DOM runtime di una riga.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nIl nodo DOM runtime ? esposto per identit?. La modifica diretta pu? aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato ? restituito per identit?, inclusi i valori falsy prodotti dal motore. `false` indica che la riga o l'operazione non ? disponibile."
+    "text": "Restituisce l'elemento DOM runtime di una riga.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nIl nodo DOM runtime è esposto per identità. La modifica diretta può aggirare il normale comportamento AMB Grid; per modificare i dati preferire le API pubbliche AMB Grid. Il risultato è restituito per identità, inclusi i valori falsy prodotti dal motore. `false` indica che la riga o l'operazione non è disponibile."
   },
   {
     "id": "controller.getRowElement.implementation.params.identifier",
@@ -1417,7 +1417,7 @@
   {
     "id": "controller.getRowGroup.description",
     "hash": "d34643b827077da2c87346064c316b1863552848f3e507abebc7bc12680a02f2",
-    "text": "Restituisce il gruppo runtime corrente di una riga gestita.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati mantengono il fallback del motore.\n\nIl componente di gruppo ? restituito per identit? per l'uso avanzato. Le normali operazioni sui gruppi restano disponibili tramite i metodi dedicati del controller AMB Grid. Il metodo restituisce `false` quando la riga non ? raggruppata o l'operazione non ? disponibile e non modifica raggruppamento, dati delle righe o stato CRUD."
+    "text": "Restituisce il gruppo runtime corrente di una riga gestita.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati mantengono il fallback del motore.\n\nIl componente di gruppo è restituito per identità per l'uso avanzato. Le normali operazioni sui gruppi restano disponibili tramite i metodi dedicati del controller AMB Grid. Il metodo restituisce `false` quando la riga non è raggruppata o l'operazione non è disponibile e non modifica raggruppamento, dati delle righe o stato CRUD."
   },
   {
     "id": "controller.getRowGroup.implementation.params.identifier",
@@ -1442,7 +1442,7 @@
   {
     "id": "controller.getRowRanges.description",
     "hash": "1787a3b178b7d461a8784c41c3193a241467c7f7f04db577ae1d86c8453c136b",
-    "text": "Restituisce i componenti degli intervalli selezionati che si sovrappongono a una riga gestita.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e temporanei. Diversamente da `grid.getRanges()`, il risultato contiene solo gli intervalli che coinvolgono la riga risolta.\n\nL'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla riga. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. `false` indica che la riga o l'operazione non ? disponibile."
+    "text": "Restituisce i componenti degli intervalli selezionati che si sovrappongono a una riga gestita.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e temporanei. Diversamente da `grid.getRanges()`, il risultato contiene solo gli intervalli che coinvolgono la riga risolta.\n\nL'array e i componenti runtime avanzati sono restituiti senza copie e nell'ordine del motore; un array vuoto indica che nessun intervallo si sovrappone alla riga. La lettura non modifica intervalli, valori, dati delle righe o stato CRUD. `false` indica che la riga o l'operazione non è disponibile."
   },
   {
     "id": "controller.getRowRanges.implementation.params.identifier",
@@ -1532,7 +1532,7 @@
   {
     "id": "controller.getSheetData.description",
     "hash": "cf39539e1f34a36116197a34f1f3f3fd254d841fd6464f2983aceef5db3b7c94",
-    "text": "Restituisce i dati matriciali di un foglio Spreadsheet.\n\nOmettere la ricerca per leggere il foglio attivo oppure specificare una ricerca supportata. Le righe Spreadsheet sono rappresentate come array, diversamente dalle righe oggetto del normale flusso CRUD AMB Grid.\n\nLa lettura non genera un payload CRUD n? modifica lo stato del foglio."
+    "text": "Restituisce i dati matriciali di un foglio Spreadsheet.\n\nOmettere la ricerca per leggere il foglio attivo oppure specificare una ricerca supportata. Le righe Spreadsheet sono rappresentate come array, diversamente dalle righe oggetto del normale flusso CRUD AMB Grid.\n\nLa lettura non genera un payload CRUD né modifica lo stato del foglio."
   },
   {
     "id": "controller.getSheetData.implementation.params.sheetLookup",
@@ -1557,7 +1557,7 @@
   {
     "id": "controller.getSheetDefinition.description",
     "hash": "35bccd2b035e4f8633d4d9ed575622c1dc235c22d5c5889a2983cde804a3bcd1",
-    "text": "Restituisce la definizione runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. La configurazione runtime ? restituita per identit?, senza trasformazioni, e va trattata come di sola lettura. Le modifiche strutturali dirette possono aggirare i normali flussi AMB Grid; usare le API AMB Grid predisposte. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid."
+    "text": "Restituisce la definizione runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. La configurazione runtime è restituita per identità, senza trasformazioni, e va trattata come di sola lettura. Le modifiche strutturali dirette possono aggirare i normali flussi AMB Grid; usare le API AMB Grid predisposte. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid."
   },
   {
     "id": "controller.getSheetDefinition.implementation.params.sheet",
@@ -1582,7 +1582,7 @@
   {
     "id": "controller.getSheetDefinitions.description",
     "hash": "dfea577b2b7e0b2809d7338ce0bd1f006bd9866bc527ba55726abd04c240e4e0",
-    "text": "Restituisce le definizioni correnti dei fogli Spreadsheet.\n\nLe definizioni contengono i metadati e i dati runtime esposti dal modulo Spreadsheet della griglia. La struttura restituita mantiene la propria identit? runtime e va trattata come di sola lettura.\n\nI dati Spreadsheet usano un formato matriciale distinto dal contratto CRUD AMB Grid basato su righe oggetto."
+    "text": "Restituisce le definizioni correnti dei fogli Spreadsheet.\n\nLe definizioni contengono i metadati e i dati runtime esposti dal modulo Spreadsheet della griglia. La struttura restituita mantiene la propria identità runtime e va trattata come di sola lettura.\n\nI dati Spreadsheet usano un formato matriciale distinto dal contratto CRUD AMB Grid basato su righe oggetto."
   },
   {
     "id": "controller.getSheetDefinitions.implementation.returns",
@@ -1597,7 +1597,7 @@
   {
     "id": "controller.getSheetKey.description",
     "hash": "ac14a872659a0539c49d486f8ea7dd89999dc7d9d1f8ba165b8d05118b33d8cc",
-    "text": "Restituisce la chiave runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. La chiave runtime ? restituita senza conversioni in stringhe, numeri o altri valori. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid."
+    "text": "Restituisce la chiave runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. La chiave runtime è restituita senza conversioni in stringhe, numeri o altri valori. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid."
   },
   {
     "id": "controller.getSheetKey.implementation.params.sheet",
@@ -1622,7 +1622,7 @@
   {
     "id": "controller.getSheets.description",
     "hash": "04393a30ac072e560bb9a4dc4a930a19df014dde4965c556b58701fa137b5d9a",
-    "text": "Restituisce i componenti correnti dei fogli Spreadsheet.\n\nI componenti espongono operazioni runtime avanzate che possono modificare i fogli. L'array e i componenti mantengono la loro identit? runtime e richiedono attenzione."
+    "text": "Restituisce i componenti correnti dei fogli Spreadsheet.\n\nI componenti espongono operazioni runtime avanzate che possono modificare i fogli. L'array e i componenti mantengono la loro identità runtime e richiedono attenzione."
   },
   {
     "id": "controller.getSheets.implementation.returns",
@@ -1637,7 +1637,7 @@
   {
     "id": "controller.getSheetTitle.description",
     "hash": "a3d74f233bb1a84e7fe2632e860965a33f1365162f09cede828f2c65beaf8698",
-    "text": "Restituisce il titolo runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. Il titolo runtime ? restituito senza trasformazioni, anche quando ? una stringa vuota. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid."
+    "text": "Restituisce il titolo runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. Il titolo runtime è restituito senza trasformazioni, anche quando è una stringa vuota. La lettura non modifica i dati del foglio o lo stato CRUD AMB Grid."
   },
   {
     "id": "controller.getSheetTitle.implementation.params.sheet",
@@ -1662,7 +1662,7 @@
   {
     "id": "controller.getTreeChildren.description",
     "hash": "c2bc19af106577c3deddacb49359bbc1800d5772e891b6c15633eb7fdadce03f",
-    "text": "Restituisce i componenti delle righe figlie dirette di una riga Data Tree.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. I componenti delle righe figlie dirette sono restituiti per identit?, preservando l'array del motore, gli array vuoti e i riferimenti. Restituisce `false` quando Data Tree, la riga o l'operazione non sono disponibili."
+    "text": "Restituisce i componenti delle righe figlie dirette di una riga Data Tree.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. I componenti delle righe figlie dirette sono restituiti per identità, preservando l'array del motore, gli array vuoti e i riferimenti. Restituisce `false` quando Data Tree, la riga o l'operazione non sono disponibili."
   },
   {
     "id": "controller.getTreeChildren.implementation.params.identifier",
@@ -1687,7 +1687,7 @@
   {
     "id": "controller.getTreeParent.description",
     "hash": "0f1fbb3953d5cc9eca28ac02ba9d90d32a7c800113c80425dfb8a0311ee24343",
-    "text": "Restituisce il componente della riga padre di una riga Data Tree.\n\nL'identificativo AMB Grid ? risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. Restituisce il componente padre per identit? oppure `false` quando Data Tree, la riga o l'operazione non sono disponibili, oppure quando il motore segnala che la riga ? una radice."
+    "text": "Restituisce il componente della riga padre di una riga Data Tree.\n\nL'identificativo AMB Grid è risolto prima dal livello CRUD, per consentire l'uso degli identificativi backend e `_ambTempId`. Altri valori di ricerca supportati possono essere risolti dal motore sottostante.\n\nData Tree deve essere abilitato. Il metodo legge lo stato runtime Data Tree dal motore sottostante e non modifica dati delle righe, snapshot, stato CRUD o payload di salvataggio AMB Grid. Restituisce il componente padre per identità oppure `false` quando Data Tree, la riga o l'operazione non sono disponibili, oppure quando il motore segnala che la riga è una radice."
   },
   {
     "id": "controller.getTreeParent.implementation.params.identifier",
@@ -1712,7 +1712,7 @@
   {
     "id": "controller.hideGroup.description",
     "hash": "4ba835d2c0f8d144df9e91d11f89b15b129a0d96bd4039a30426af45f84d70e7",
-    "text": "Nasconde un componente di gruppo ottenuto tramite AMB Grid.\n\nL'operazione ? delegata al componente runtime e pu? cambiare soltanto lo stato di apertura e visibilit? del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. `false` indica che il componente o l'operazione non ? disponibile. `true` indica che l'azione ? stata delegata al componente runtime."
+    "text": "Nasconde un componente di gruppo ottenuto tramite AMB Grid.\n\nL'operazione è delegata al componente runtime e può cambiare soltanto lo stato di apertura e visibilità del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. `false` indica che il componente o l'operazione non è disponibile. `true` indica che l'azione è stata delegata al componente runtime."
   },
   {
     "id": "controller.hideGroup.implementation.params.group",
@@ -1737,7 +1737,7 @@
   {
     "id": "controller.isCellEdited.description",
     "hash": "457abd288f789d84c67a607736ed6d695270a7455fa068a11564f69cb913a3aa",
-    "text": "Legge il marcatore nativo runtime di modifica di una cella gestita.\n\nIl controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Il marcatore ? distinto dallo stato CRUD e dall'inclusione nel payload di salvataggio; la lettura non modifica il valore della cella."
+    "text": "Legge il marcatore nativo runtime di modifica di una cella gestita.\n\nIl controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Il marcatore è distinto dallo stato CRUD e dall'inclusione nel payload di salvataggio; la lettura non modifica il valore della cella."
   },
   {
     "id": "controller.isCellEdited.implementation.params.column",
@@ -1772,7 +1772,7 @@
   {
     "id": "controller.isCellValid.description",
     "hash": "b8c83307c477d32eda27a2407147d499d5449663125399268b77e70ff295fe05",
-    "text": "Legge lo stato nativo runtime di validazione precedentemente calcolato per una cella gestita.\n\nIl controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Non viene eseguita una nuova validazione: `true` indica uno stato runtime valido, mentre un array identifica i validatori non superati. `false` indica che la cella o l'operazione non ? disponibile.\n\nIl risultato non ? un report di validazione AMB Grid e non sostituisce `validate()`, `validateRow()` o `validateChanges()` nella validazione applicativa AMB Grid."
+    "text": "Legge lo stato nativo runtime di validazione precedentemente calcolato per una cella gestita.\n\nIl controller AMB Grid risolve la cella tramite un identificativo di riga AMB Grid e una ricerca della colonna supportata. Non viene eseguita una nuova validazione: `true` indica uno stato runtime valido, mentre un array identifica i validatori non superati. `false` indica che la cella o l'operazione non è disponibile.\n\nIl risultato non è un report di validazione AMB Grid e non sostituisce `validate()`, `validateRow()` o `validateChanges()` nella validazione applicativa AMB Grid."
   },
   {
     "id": "controller.isCellValid.implementation.params.column",
@@ -1787,7 +1787,7 @@
   {
     "id": "controller.isCellValid.implementation.returns",
     "hash": "9dd24d4437bfabc0c8d7e6dc9c4ea1f33e425e3ab51e0c68683c676991be6029",
-    "text": "Stato nativo, validatori non superati restituiti per identit?, oppure `false` se non disponibile."
+    "text": "Stato nativo, validatori non superati restituiti per identità, oppure `false` se non disponibile."
   },
   {
     "id": "controller.isCellValid.params.column",
@@ -1802,12 +1802,12 @@
   {
     "id": "controller.isCellValid.returns",
     "hash": "9dd24d4437bfabc0c8d7e6dc9c4ea1f33e425e3ab51e0c68683c676991be6029",
-    "text": "Stato nativo, validatori non superati restituiti per identit?, oppure `false` se non disponibile."
+    "text": "Stato nativo, validatori non superati restituiti per identità, oppure `false` se non disponibile."
   },
   {
     "id": "controller.isGroupVisible.description",
     "hash": "d44908d89e44d76ff4e555bba6881f7557389861030e308785efa950e26f1dc0",
-    "text": "Restituisce lo stato runtime di visibilit? di un gruppo ottenuto tramite AMB Grid.\n\nIl valore ? letto direttamente dal componente e preserva sia `true` sia `false`. Il metodo non mostra, nasconde, commuta n? scorre il gruppo. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta pu? aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non ? disponibile oppure che il gruppo non ? visibile."
+    "text": "Restituisce lo stato runtime di visibilità di un gruppo ottenuto tramite AMB Grid.\n\nIl valore è letto direttamente dal componente e preserva sia `true` sia `false`. Il metodo non mostra, nasconde, commuta né scorre il gruppo. I componenti di gruppo sono oggetti runtime avanzati; la modifica diretta può aggirare i flussi AMB Grid. Dati e stato CRUD non sono modificati. `false` indica che il componente o l'operazione non è disponibile oppure che il gruppo non è visibile."
   },
   {
     "id": "controller.isGroupVisible.implementation.params.group",
@@ -1817,7 +1817,7 @@
   {
     "id": "controller.isGroupVisible.implementation.returns",
     "hash": "2e5e5c031540e9360a7fb4e8928813613c4c88553e21f004aa12e8e2d1f6f458",
-    "text": "Stato runtime di visibilit?, oppure `false` se non disponibile."
+    "text": "Stato runtime di visibilità, oppure `false` se non disponibile."
   },
   {
     "id": "controller.isGroupVisible.params.group",
@@ -1827,7 +1827,7 @@
   {
     "id": "controller.isGroupVisible.returns",
     "hash": "2e5e5c031540e9360a7fb4e8928813613c4c88553e21f004aa12e8e2d1f6f458",
-    "text": "Stato runtime di visibilit?, oppure `false` se non disponibile."
+    "text": "Stato runtime di visibilità, oppure `false` se non disponibile."
   },
   {
     "id": "controller.removeRange.description",
@@ -1842,7 +1842,7 @@
   {
     "id": "controller.removeRange.implementation.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.removeRange.params.range",
@@ -1852,7 +1852,7 @@
   {
     "id": "controller.removeRange.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.removeSheet.description",
@@ -1872,7 +1872,7 @@
   {
     "id": "controller.scrollToGroup.description",
     "hash": "35dda2f1d15082f0454b6d842f6110aecaaeeb05e80127d1bec680460c7bc3e9",
-    "text": "Scorre fino a un componente di gruppo ottenuto tramite AMB Grid.\n\nI valori `position` e `ifVisible` sono inoltrati senza modifiche affinch? il motore runtime applichi i propri valori predefiniti quando sono `undefined`. L'operazione pu? cambiare solo la posizione di scorrimento visualizzata. Non ricostruisce il raggruppamento n? modifica dati delle righe o stato CRUD AMB Grid. `false` indica che il componente o l'operazione non ? disponibile. Altrimenti, la Promise restituita si risolve dopo lo scorrimento oppure viene rifiutata se il gruppo non ? visibile nelle righe correntemente visualizzate."
+    "text": "Scorre fino a un componente di gruppo ottenuto tramite AMB Grid.\n\nI valori `position` e `ifVisible` sono inoltrati senza modifiche affinché il motore runtime applichi i propri valori predefiniti quando sono `undefined`. L'operazione può cambiare solo la posizione di scorrimento visualizzata. Non ricostruisce il raggruppamento né modifica dati delle righe o stato CRUD AMB Grid. `false` indica che il componente o l'operazione non è disponibile. Altrimenti, la Promise restituita si risolve dopo lo scorrimento oppure viene rifiutata se il gruppo non è visibile nelle righe correntemente visualizzate."
   },
   {
     "id": "controller.scrollToGroup.implementation.params.group",
@@ -1882,7 +1882,7 @@
   {
     "id": "controller.scrollToGroup.implementation.params.ifVisible",
     "hash": "8f04e00031b350eceec39863d6d72bccc72850a0a467a38d8f04b7a9745662b8",
-    "text": "Comportamento runtime di visibilit? inoltrato senza modifiche."
+    "text": "Comportamento runtime di visibilità inoltrato senza modifiche."
   },
   {
     "id": "controller.scrollToGroup.implementation.params.position",
@@ -1902,7 +1902,7 @@
   {
     "id": "controller.scrollToGroup.params.ifVisible",
     "hash": "8f04e00031b350eceec39863d6d72bccc72850a0a467a38d8f04b7a9745662b8",
-    "text": "Comportamento runtime di visibilit? inoltrato senza modifiche."
+    "text": "Comportamento runtime di visibilità inoltrato senza modifiche."
   },
   {
     "id": "controller.scrollToGroup.params.position",
@@ -1917,7 +1917,7 @@
   {
     "id": "controller.searchRows.description",
     "hash": "37f8aa6c9ac95ff8f6ff3969252d689f97ce6a84a90e57b540a2e7595a191384",
-    "text": "Restituisce i componenti delle righe corrispondenti a una definizione di filtro.\n\nLa ricerca ? occasionale e non modifica i filtri programmatici, quelli delle intestazioni o lo stato di ricerca globale AMB Grid.\n\nI componenti restituiti espongono operazioni runtime avanzate. Le modifiche dirette possono aggirare o compromettere il tracciamento CRUD AMB Grid."
+    "text": "Restituisce i componenti delle righe corrispondenti a una definizione di filtro.\n\nLa ricerca è occasionale e non modifica i filtri programmatici, quelli delle intestazioni o lo stato di ricerca globale AMB Grid.\n\nI componenti restituiti espongono operazioni runtime avanzate. Le modifiche dirette possono aggirare o compromettere il tracciamento CRUD AMB Grid."
   },
   {
     "id": "controller.searchRows.implementation.params.args",
@@ -1962,7 +1962,7 @@
   {
     "id": "controller.setRangeBounds.implementation.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.setRangeBounds.params.end",
@@ -1982,12 +1982,12 @@
   {
     "id": "controller.setRangeBounds.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.setRangeEndBound.description",
     "hash": "97c3d09022e8f074101d7b9b1e103a5f7f711e221ad012f7c86314b0ae273a5d",
-    "text": "Aggiorna il limite finale runtime di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. `end` ? inoltrato senza modifiche al motore interno. L'operazione modifica solo la selezione runtime dell'intervallo; dati delle righe e stato CRUD AMB Grid non sono modificati."
+    "text": "Aggiorna il limite finale runtime di un intervallo selezionato.\n\n`range` deve essere un componente di intervallo ottenuto tramite AMB Grid. `end` è inoltrato senza modifiche al motore interno. L'operazione modifica solo la selezione runtime dell'intervallo; dati delle righe e stato CRUD AMB Grid non sono modificati."
   },
   {
     "id": "controller.setRangeEndBound.implementation.params.end",
@@ -2002,7 +2002,7 @@
   {
     "id": "controller.setRangeEndBound.implementation.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.setRangeEndBound.params.end",
@@ -2017,7 +2017,7 @@
   {
     "id": "controller.setRangeEndBound.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.setRangeStartBound.description",
@@ -2037,7 +2037,7 @@
   {
     "id": "controller.setRangeStartBound.implementation.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.setRangeStartBound.params.range",
@@ -2052,12 +2052,12 @@
   {
     "id": "controller.setRangeStartBound.returns",
     "hash": "4fda11679e79dcb539a0b371374163ebbc9b50acd18c35d7c27816042efa7ce8",
-    "text": "`true` se l'operazione ? stata delegata; `false` se il componente o l'operazione non sono disponibili."
+    "text": "`true` se l'operazione è stata delegata; `false` se il componente o l'operazione non sono disponibili."
   },
   {
     "id": "controller.setSheetColumns.description",
     "hash": "ff54bf3f2d77c8f20565aacbfa66f47dbf0eb1928369f8475ef688dd99a0973a",
-    "text": "Imposta il numero runtime di colonne di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. `columns` ? inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo pu? essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. Questa struttura ? distinta da quella generale delle colonne della tabella e non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente ? restituito direttamente; `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Imposta il numero runtime di colonne di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. `columns` è inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo può essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. Questa struttura è distinta da quella generale delle colonne della tabella e non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente è restituito direttamente; `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.setSheetColumns.implementation.params.columns",
@@ -2102,7 +2102,7 @@
   {
     "id": "controller.setSheetData.implementation.returns",
     "hash": "fa939238c05f53378d4d45d9f4c7584fcd39dfb3ed42a49f5976857efbe760c7",
-    "text": "False se non ? disponibile un foglio corrispondente."
+    "text": "False se non è disponibile un foglio corrispondente."
   },
   {
     "id": "controller.setSheetData.params.args",
@@ -2112,12 +2112,12 @@
   {
     "id": "controller.setSheetData.returns",
     "hash": "fa939238c05f53378d4d45d9f4c7584fcd39dfb3ed42a49f5976857efbe760c7",
-    "text": "False se non ? disponibile un foglio corrispondente."
+    "text": "False se non è disponibile un foglio corrispondente."
   },
   {
     "id": "controller.setSheetRows.description",
     "hash": "5538f6efb235e3f1f1bb6c12d055e6e551e025918442905c60d85d0f74cfa171",
-    "text": "Imposta il numero runtime di righe di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. `rows` ? inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo pu? essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. L'operazione non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente ? restituito direttamente; `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Imposta il numero runtime di righe di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. `rows` è inoltrato senza trasformazioni. L'operazione ridimensiona la struttura runtime Spreadsheet e preserva gli eventi Spreadsheet del motore. Un foglio attivo può essere ricostruito internamente: i componenti di riga, colonna e cella e gli elementi DOM acquisiti in precedenza possono quindi diventare obsoleti e vanno riacquisiti tramite l'API AMB Grid. L'operazione non aggiorna il normale stato CRUD delle righe oggetto. Il risultato del componente è restituito direttamente; `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.setSheetRows.implementation.params.rows",
@@ -2177,7 +2177,7 @@
   {
     "id": "controller.setSheetTitle.description",
     "hash": "051efd3f901b34ac892c2eae384e97faee50c39ada56d6f93fab3de12236a0de",
-    "text": "Imposta il titolo runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. `title` ? inoltrato senza trasformazioni. L'operazione aggiorna il titolo e la sua rappresentazione runtime, preservando gli eventi Spreadsheet del motore sottostante. Dati del foglio, righe, colonne e stato CRUD AMB Grid non sono modificati direttamente. Il risultato del componente ? restituito senza modifiche; `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Imposta il titolo runtime di un foglio Spreadsheet.\n\n`sheet` deve essere un componente ottenuto tramite l'API AMB Grid, ad esempio con `getSheet()` o `getSheets()`. `title` è inoltrato senza trasformazioni. L'operazione aggiorna il titolo e la sua rappresentazione runtime, preservando gli eventi Spreadsheet del motore sottostante. Dati del foglio, righe, colonne e stato CRUD AMB Grid non sono modificati direttamente. Il risultato del componente è restituito senza modifiche; `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.setSheetTitle.implementation.params.sheet",
@@ -2212,7 +2212,7 @@
   {
     "id": "controller.showGroup.description",
     "hash": "b044ab55fff05eebf23b0383e4942435995433ab6be535a1109d56f178dba937",
-    "text": "Mostra un componente di gruppo ottenuto tramite AMB Grid.\n\nL'operazione ? delegata al componente runtime e pu? cambiare soltanto lo stato di apertura e visibilit? del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. `false` indica che il componente o l'operazione non ? disponibile. `true` indica che l'azione ? stata delegata al componente runtime."
+    "text": "Mostra un componente di gruppo ottenuto tramite AMB Grid.\n\nL'operazione è delegata al componente runtime e può cambiare soltanto lo stato di apertura e visibilità del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. `false` indica che il componente o l'operazione non è disponibile. `true` indica che l'azione è stata delegata al componente runtime."
   },
   {
     "id": "controller.showGroup.implementation.params.group",
@@ -2237,7 +2237,7 @@
   {
     "id": "controller.showGroupPopup.description",
     "hash": "dc854bf721cf0e142e02b6918fc5c808f670aa2e40e947f39fbd944fb8563311",
-    "text": "Apre un popup ancorato al componente di gruppo fornito.\n\nIl componente runtime avanzato ? ricevuto direttamente, normalmente da `grid.getGroups()`, `grid.getRowGroup(...)` o `grid.getGroupSubGroups(...)`. `contents` e `position` sono inoltrati senza trasformazioni. Il motore interno gestisce rendering, posizionamento, chiusura ed eventi del popup.\n\nHTML e nodi DOM sono contenuti avanzati: chi li fornisce deve usare valori attendibili o opportunamente sanitizzati. L'operazione non modifica i dati raggruppati o lo stato CRUD AMB Grid. `true` indica che l'apertura ? stata delegata; `false` indica che il componente o l'operazione non ? disponibile."
+    "text": "Apre un popup ancorato al componente di gruppo fornito.\n\nIl componente runtime avanzato è ricevuto direttamente, normalmente da `grid.getGroups()`, `grid.getRowGroup(...)` o `grid.getGroupSubGroups(...)`. `contents` e `position` sono inoltrati senza trasformazioni. Il motore interno gestisce rendering, posizionamento, chiusura ed eventi del popup.\n\nHTML e nodi DOM sono contenuti avanzati: chi li fornisce deve usare valori attendibili o opportunamente sanitizzati. L'operazione non modifica i dati raggruppati o lo stato CRUD AMB Grid. `true` indica che l'apertura è stata delegata; `false` indica che il componente o l'operazione non è disponibile."
   },
   {
     "id": "controller.showGroupPopup.implementation.params.contents",
@@ -2287,7 +2287,7 @@
   {
     "id": "controller.toggleGroup.description",
     "hash": "934ee1499b81ff0571d3fafc4c73aab9ac2bc0e7e5c1276ac9407376bac68388",
-    "text": "Commuta la visibilit? di un componente di gruppo ottenuto tramite AMB Grid.\n\nL'operazione ? delegata al componente runtime e pu? cambiare soltanto lo stato di apertura e visibilit? del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. `false` indica che il componente o l'operazione non ? disponibile. `true` indica che l'azione ? stata delegata al componente runtime."
+    "text": "Commuta la visibilità di un componente di gruppo ottenuto tramite AMB Grid.\n\nL'operazione è delegata al componente runtime e può cambiare soltanto lo stato di apertura e visibilità del gruppo. Non ricostruisce il raggruppamento, non ridisegna la tabella e non modifica i dati delle righe o lo stato CRUD AMB Grid. `false` indica che il componente o l'operazione non è disponibile. `true` indica che l'azione è stata delegata al componente runtime."
   },
   {
     "id": "controller.toggleGroup.implementation.params.group",
@@ -2317,7 +2317,7 @@
   {
     "id": "controller.validateCell.description",
     "hash": "5d601e525926186415c8a69b2827cc821be1472d2df9f62c31c7af6ebd0e8ec6",
-    "text": "Esegue la validazione nativa runtime di una cella risolta.\n\nDiversamente da `isCellValid`, avvia una nuova validazione nativa. Il risultato ? distinto dai report di validazione AMB Grid e dagli errori applicativi CRUD."
+    "text": "Esegue la validazione nativa runtime di una cella risolta.\n\nDiversamente da `isCellValid`, avvia una nuova validazione nativa. Il risultato è distinto dai report di validazione AMB Grid e dagli errori applicativi CRUD."
   },
   {
     "id": "controller.validateCell.implementation.params.column",
@@ -2352,7 +2352,7 @@
   {
     "id": "controller.validateColumnCells.description",
     "hash": "41da179e68e4b1b260552f9fb037bee883521a7dddf49cce8dd7181d10cf02ca",
-    "text": "Esegue la validazione nativa runtime di tutte le celle di una colonna risolta.\n\nViene eseguita una nuova validazione con i validatori della definizione nativa della colonna; non si tratta della lettura di uno stato precedentemente calcolato. `true` indica che tutte le celle sono valide, mentre un array contiene i componenti nativi delle celle non valide. L'array e i componenti sono restituiti senza copie.\n\nLa validazione nativa della colonna ? distinta da `grid.validate()`, `grid.validateRow(...)` e `grid.validateChanges()`: non produce un report di validazione AMB n? registra automaticamente errori applicativi CRUD. Dati delle righe e stato del ciclo di vita non sono modificati direttamente. `false` indica che la colonna o l'operazione di validazione non ? disponibile."
+    "text": "Esegue la validazione nativa runtime di tutte le celle di una colonna risolta.\n\nViene eseguita una nuova validazione con i validatori della definizione nativa della colonna; non si tratta della lettura di uno stato precedentemente calcolato. `true` indica che tutte le celle sono valide, mentre un array contiene i componenti nativi delle celle non valide. L'array e i componenti sono restituiti senza copie.\n\nLa validazione nativa della colonna è distinta da `grid.validate()`, `grid.validateRow(...)` e `grid.validateChanges()`: non produce un report di validazione AMB né registra automaticamente errori applicativi CRUD. Dati delle righe e stato del ciclo di vita non sono modificati direttamente. `false` indica che la colonna o l'operazione di validazione non è disponibile."
   },
   {
     "id": "controller.validateColumnCells.implementation.params.columnLookup",
@@ -2377,7 +2377,7 @@
   {
     "id": "controller.validateRowCells.description",
     "hash": "bbd84518ecbb16fd8c679d27308b33fb770183346a9ab233a084409872a2757f",
-    "text": "Esegue una nuova validazione nativa delle celle di una riga risolta.\n\n`true` indica che tutte le celle sono valide; un array contiene i componenti delle celle native non valide. Il risultato non ? quello strutturato AMB restituito da `grid.validateRow(...)`. `false` indica che la riga o l'operazione non ? disponibile."
+    "text": "Esegue una nuova validazione nativa delle celle di una riga risolta.\n\n`true` indica che tutte le celle sono valide; un array contiene i componenti delle celle native non valide. Il risultato non è quello strutturato AMB restituito da `grid.validateRow(...)`. `false` indica che la riga o l'operazione non è disponibile."
   },
   {
     "id": "controller.validateRowCells.implementation.params.identifier",

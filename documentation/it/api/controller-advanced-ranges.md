@@ -19,7 +19,7 @@ Aggiunge un intervallo selezionato tra due componenti di cella.
 
 Le celle specificate definiscono i limiti superiore sinistro e inferiore destro. La griglia gestisce l'intervallo attivo, la selezione visiva, i limiti configurati e l'eventuale focus.
 
-Il valore restituito ? un riferimento interno all'intervallo, non un componente di intervallo. Usare <code>getRanges()</code> per ottenere i componenti compatibili con i metodi del controller. L'aggiunta non modifica direttamente i dati delle righe o lo stato CRUD.
+Il valore restituito è un riferimento interno all'intervallo, non un componente di intervallo. Usare <code>getRanges()</code> per ottenere i componenti compatibili con i metodi del controller. L'aggiunta non modifica direttamente i dati delle righe o lo stato CRUD.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -54,9 +54,9 @@ grid.getRanges(): object[]
 
 Restituisce i componenti degli intervalli di celle attualmente selezionati.
 
-Gli intervalli sono distinti dalla selezione delle righe AMB Grid. L'array e i componenti mantengono la loro identit? runtime e richiedono attenzione perch? le operazioni sui componenti possono modificare la selezione attiva.
+Gli intervalli sono distinti dalla selezione delle righe AMB Grid. L'array e i componenti mantengono la loro identità runtime e richiedono attenzione perché le operazioni sui componenti possono modificare la selezione attiva.
 
-Il risultato ? significativo quando la selezione degli intervalli di celle ? abilitata nella configurazione della griglia.
+Il risultato è significativo quando la selezione degli intervalli di celle è abilitata nella configurazione della griglia.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -82,7 +82,7 @@ Restituisce i dati attualmente contenuti negli intervalli di celle selezionati.
 
 L'array esterno contiene una voce per ogni intervallo. Ogni voce contiene oggetti con la struttura delle righe e i soli campi inclusi nell'intervallo.
 
-Il risultato ? distinto dalla selezione delle righe, dallo stato CRUD e dalla generazione del payload di salvataggio AMB Grid.
+Il risultato è distinto dalla selezione delle righe, dallo stato CRUD e dalla generazione del payload di salvataggio AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -106,7 +106,7 @@ grid.getRangeElement(range: unknown): Element|false
 
 Restituisce l'elemento DOM runtime di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid, ad esempio da <code>getRanges()</code>. L'elemento ? restituito senza copie; la modifica diretta pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid, ad esempio da <code>getRanges()</code>. L'elemento è restituito senza copie; la modifica diretta può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -136,7 +136,7 @@ grid.getRangeData(range: unknown): unknown
 
 Restituisce i dati runtime contenuti in un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti del motore sono restituiti senza copie o normalizzazione. Sono dati runtime dell'intervallo, non un payload CRUD AMB Grid; la modifica diretta pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti del motore sono restituiti senza copie o normalizzazione. Sono dati runtime dell'intervallo, non un payload CRUD AMB Grid; la modifica diretta può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -166,7 +166,7 @@ grid.clearRangeValues(range: unknown): object[]|false
 
 Cancella i campi applicativi di un componente di intervallo ottenuto tramite AMB Grid.
 
-Le celle sono lette con <code>getCells</code> e raggruppate in una modifica per riga. Il valore configurato <code>selectableRangeClearCellsValue</code>, oppure <code>undefined</code> per impostazione predefinita, viene applicato tramite <code>crud.updateRowFields</code>; i campi tecnici AMB sono esclusi. Questo evita la cancellazione nativa dell'intervallo e preserva il ciclo CRUD AMB. L'operazione avanzata <code>range.clearValues()</code> resta disponibile sui componenti di intervallo, ma pu? aggirare il tracciamento AMB.
+Le celle sono lette con <code>getCells</code> e raggruppate in una modifica per riga. Il valore configurato <code>selectableRangeClearCellsValue</code>, oppure <code>undefined</code> per impostazione predefinita, viene applicato tramite <code>crud.updateRowFields</code>; i campi tecnici AMB sono esclusi. Questo evita la cancellazione nativa dell'intervallo e preserva il ciclo CRUD AMB. L'operazione avanzata <code>range.clearValues()</code> resta disponibile sui componenti di intervallo, ma può aggirare il tracciamento AMB.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -200,7 +200,7 @@ grid.getRangeCells(range: unknown): object[][]|false
 
 Restituisce i componenti runtime delle celle contenute in un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura, l'ordine e i riferimenti del motore sono restituiti senza copie. La modifica diretta dei componenti pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura, l'ordine e i riferimenti del motore sono restituiti senza copie. La modifica diretta dei componenti può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -230,7 +230,7 @@ grid.getRangeStructuredCells(range: unknown): object[][]|false
 
 Restituisce i componenti runtime strutturati delle celle di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il risultato della lettura strutturata ? restituito per identit?, senza copie o trasformazioni AMB. La modifica diretta dei componenti pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il risultato della lettura strutturata è restituito per identità, senza copie o trasformazioni AMB. La modifica diretta dei componenti può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -260,7 +260,7 @@ grid.getRangeRows(range: unknown): object[]|false
 
 Restituisce i componenti runtime delle righe contenute in un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array ? vuoto. La modifica diretta pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array è vuoto. La modifica diretta può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -290,7 +290,7 @@ grid.getRangeColumns(range: unknown): object[]|false
 
 Restituisce i componenti runtime delle colonne contenute in un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array ? vuoto. La modifica diretta pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. L'array, i riferimenti ai componenti e l'ordine runtime sono restituiti senza copie, anche quando l'array è vuoto. La modifica diretta può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -320,7 +320,7 @@ grid.getRangeBounds(range: unknown): unknown
 
 Restituisce la struttura runtime dei limiti di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti prodotti dal motore installato sono restituiti senza normalizzazione o copie. La modifica diretta dei componenti restituiti pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. La struttura e i riferimenti prodotti dal motore installato sono restituiti senza normalizzazione o copie. La modifica diretta dei componenti restituiti può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -350,7 +350,7 @@ grid.getRangeTopEdge(range: unknown): number|false
 
 Restituisce il valore runtime del bordo superiore di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso <code>0</code>; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso <code>0</code>; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -380,7 +380,7 @@ grid.getRangeBottomEdge(range: unknown): number|false
 
 Restituisce il valore runtime del bordo inferiore di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso <code>0</code>; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso <code>0</code>; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -410,7 +410,7 @@ grid.getRangeLeftEdge(range: unknown): number|false
 
 Restituisce il valore runtime del bordo sinistro di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso <code>0</code>; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso <code>0</code>; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -440,7 +440,7 @@ grid.getRangeRightEdge(range: unknown): number|false
 
 Restituisce il valore runtime del bordo destro di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore ? restituito senza modifiche, incluso <code>0</code>; ? un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito pu? aggirare i normali flussi AMB Grid.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. Il valore è restituito senza modifiche, incluso <code>0</code>; è un valore del bordo, non un componente. L'uso diretto dello stato runtime restituito può aggirare i normali flussi AMB Grid.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -484,7 +484,7 @@ Aggiorna entrambi i limiti runtime di un intervallo selezionato.
 
 #### Valore restituito
 
-<code>boolean</code> — <code>true</code> se l'operazione ? stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
+<code>boolean</code> — <code>true</code> se l'operazione è stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
 
 <div class="amb-api-sources">
 
@@ -515,7 +515,7 @@ Aggiorna il limite iniziale runtime di un intervallo selezionato.
 
 #### Valore restituito
 
-<code>boolean</code> — <code>true</code> se l'operazione ? stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
+<code>boolean</code> — <code>true</code> se l'operazione è stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
 
 <div class="amb-api-sources">
 
@@ -533,7 +533,7 @@ grid.setRangeEndBound(range: unknown, end: unknown): boolean
 
 Aggiorna il limite finale runtime di un intervallo selezionato.
 
-<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. <code>end</code> ? inoltrato senza modifiche al motore interno. L'operazione modifica solo la selezione runtime dell'intervallo; dati delle righe e stato CRUD AMB Grid non sono modificati.
+<code>range</code> deve essere un componente di intervallo ottenuto tramite AMB Grid. <code>end</code> è inoltrato senza modifiche al motore interno. L'operazione modifica solo la selezione runtime dell'intervallo; dati delle righe e stato CRUD AMB Grid non sono modificati.
 
 > I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller.
 
@@ -546,7 +546,7 @@ Aggiorna il limite finale runtime di un intervallo selezionato.
 
 #### Valore restituito
 
-<code>boolean</code> — <code>true</code> se l'operazione ? stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
+<code>boolean</code> — <code>true</code> se l'operazione è stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
 
 <div class="amb-api-sources">
 
@@ -576,7 +576,7 @@ Rimuove un intervallo selezionato dalla selezione runtime.
 
 #### Valore restituito
 
-<code>boolean</code> — <code>true</code> se l'operazione ? stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
+<code>boolean</code> — <code>true</code> se l'operazione è stata delegata; <code>false</code> se il componente o l'operazione non sono disponibili.
 
 <div class="amb-api-sources">
 

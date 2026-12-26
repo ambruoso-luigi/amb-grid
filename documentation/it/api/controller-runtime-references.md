@@ -5,13 +5,13 @@ outline: [2, 3]
 
 # Riferimenti runtime
 
-## Riferimenti runtime {#runtime-references}
+## Riferimenti runtime {#runtime-access}
 
 ### table {#table}
 
 Istanza interna del motore della tabella per integrazioni avanzate. Per l'uso ordinario preferire i metodi del controller.
 
-> L?accesso avanzato al motore sottostante dipende dal ciclo di vita della griglia. Le modifiche dirette a dati o struttura possono aggirare il tracciamento CRUD, la validazione e la sincronizzazione gestita di AMB Grid. Preferire i metodi del controller per dati, aggiornamenti e validazione.
+> L’accesso avanzato al motore sottostante dipende dal ciclo di vita della griglia. Le modifiche dirette a dati o struttura possono aggirare il tracciamento CRUD, la validazione e la sincronizzazione gestita di AMB Grid. Preferire i metodi del controller per dati, aggiornamenti e validazione.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Istanza interna del motore della tabella per integrazioni avanzate. Per l'uso or
 
 Accesso avanzato compatibile al livello CRUD. Per i normali report e payload di salvataggio preferire i metodi diretti del controller.
 
-> L?accesso avanzato al livello CRUD dipende dal ciclo di vita della griglia. La manipolazione diretta del suo stato interno o dei dati delle righe pu? aggirare validazione e sincronizzazione gestite. Preferire i metodi del controller per aggiornamenti, validazione, report e payload di salvataggio.
+> L’accesso avanzato al livello CRUD dipende dal ciclo di vita della griglia. La manipolazione diretta del suo stato interno o dei dati delle righe può aggirare validazione e sincronizzazione gestite. Preferire i metodi del controller per aggiornamenti, validazione, report e payload di salvataggio.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Accesso avanzato compatibile al livello CRUD. Per i normali report e payload di 
 
 Controller opzionale della barra degli strumenti CRUD AMB.
 
-> La barra degli strumenti opzionale dipende dal ciclo di vita della griglia e pu? essere assente. Evitare modifiche dirette allo stato o al DOM che aggirino il comportamento gestito della barra.
+> La barra degli strumenti opzionale dipende dal ciclo di vita della griglia e può essere assente. Evitare modifiche dirette allo stato o al DOM che aggirino il comportamento gestito della barra.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
