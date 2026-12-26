@@ -31,7 +31,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L711) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L20)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L787) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L20)
 
 </div>
 
@@ -59,7 +59,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L711) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L32)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L787) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L32)
 
 </div>
 
@@ -87,7 +87,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L711) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L44)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L787) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L44)
 
 </div>
 
@@ -115,7 +115,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L711) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L56)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L787) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L56)
 
 </div>
 
@@ -143,7 +143,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L711) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L68)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L787) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L68)
 
 </div>
 
@@ -171,7 +171,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L711) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L80)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L787) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/navigation-methods.js#L80)
 
 </div>
 
@@ -208,7 +208,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L717) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L305)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L793) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L305)
 
 </div>
 
@@ -243,7 +243,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L717) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L319)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L793) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L319)
 
 </div>
 
@@ -278,7 +278,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L717) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L333)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L793) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L333)
 
 </div>
 
@@ -313,7 +313,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L717) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L347)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L793) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L347)
 
 </div>
 
@@ -348,7 +348,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L717) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L361)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L793) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L361)
 
 </div>
 
@@ -383,7 +383,7 @@ The runtime attempts to focus and edit the destination and may scroll it into vi
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L717) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L375)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L793) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/cell-methods.js#L375)
 
 </div>
 

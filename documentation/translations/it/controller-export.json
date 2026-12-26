@@ -1,0 +1,307 @@
+[
+  {
+    "id": "callback.AMBExportDownloader.description",
+    "hash": "5bb72850ff2817b8474ac10719f2528a0f858b2e293a73a4dc531173819f211f",
+    "text": "Produce i dati di download dall’elenco di esportazione runtime."
+  },
+  {
+    "id": "callback.AMBExportDownloader.params.list",
+    "hash": "ad9f736b5d162d7c44a6a7b2a677fcf66c329d788402f7f596f3c1705d606e06",
+    "text": "Righe di esportazione runtime opache."
+  },
+  {
+    "id": "callback.AMBExportDownloader.params.options",
+    "hash": "b1e54732ca472bb507e2132762e2ab027bd47c0f83f5baf3c38c13f17db41b7f",
+    "text": "Opzioni specifiche del downloader."
+  },
+  {
+    "id": "callback.AMBExportDownloader.params.setFileContents",
+    "hash": "12a35986d748ca2008eac1f08fc1699081ea1ec0e8ff15e9c91f171d2fc34339",
+    "text": "Fornisce i dati e il tipo MIME opzionale. TypeScript: <code>(data: unknown, mime?: string) =&gt; void</code>."
+  },
+  {
+    "id": "callback.AMBExportIntercept.description",
+    "hash": "c0adb8a2c6792fbf7d8172e0d00b76d109b2ada0fbc1e3792b37ec00798f1915",
+    "text": "Riceve i dati generati invece di avviare un download."
+  },
+  {
+    "id": "callback.AMBExportIntercept.params.data",
+    "hash": "746c2dc4726aedee056d8247ca96687e179aeff7139cb9dc8c67cef439ef8b41",
+    "text": "Dati generati dal downloader."
+  },
+  {
+    "id": "callback.AMBExportRowLookup.description",
+    "hash": "6bf3beb53b9c121918a9206bf0293b96e12af6c1a85c2e8360ad014cc1a3332e",
+    "text": "Seleziona le righe da includere in un’esportazione."
+  },
+  {
+    "id": "callback.AMBExportRowLookup.returns",
+    "hash": "157da43da12893bcb1afdadb8eba019ed83455788acdda9d505c6e1bce3c6e15",
+    "text": "Valori di ricerca delle righe risolti dalla griglia."
+  },
+  {
+    "id": "controller.copyToClipboard.description",
+    "hash": "24db6b8b4b047350ec08bcac4c56950701b6050dd9013ed4207c13ad67fb77fb",
+    "text": "Copia i dati della griglia negli appunti di sistema.\n\nL’intervallo predefinito è quello configurato per gli appunti. Visibilità delle colonne, accessor e formatter degli appunti influenzano il risultato. Gli appunti devono essere abilitati e permessi o funzionalità del browser possono impedire la copia. Il flag interno opzionale conserva una selezione esistente, se presente. Le righe selezionate possono includere righe marcate CRUD `deleted`; il risultato non è un payload di salvataggio né un report delle modifiche pendenti e non conferma un salvataggio backend né modifica direttamente lo stato CRUD. Il valore void non conferma la copia."
+  },
+  {
+    "id": "controller.copyToClipboard.implementation.params.internal",
+    "hash": "0be74a05937dd8cad2ca4a25d73b44092fa198adfc14a7996cd127a2f193ea88",
+    "text": "Mantiene una selezione esistente per la copia interna."
+  },
+  {
+    "id": "controller.copyToClipboard.implementation.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.copyToClipboard.implementation.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "controller.copyToClipboard.params.internal",
+    "hash": "0be74a05937dd8cad2ca4a25d73b44092fa198adfc14a7996cd127a2f193ea88",
+    "text": "Mantiene una selezione esistente per la copia interna."
+  },
+  {
+    "id": "controller.copyToClipboard.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.copyToClipboard.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "controller.download.description",
+    "hash": "a97790ee9d995964b39a64d217d10110b5220629586bbc140abb60fd2c6f3f5b",
+    "text": "Genera e avvia un download usando un downloader configurato.\n\nI nomi integrati sono `csv`, `json`, `jsonLines`, `html`, `xlsx` e `pdf`; sono supportati anche callback downloader personalizzati. XLSX richiede SheetJS e PDF richiede jsPDF con AutoTable. Le opzioni e la gestione delle colonne variano secondo il formato. L’intervallo predefinito è quello configurato per il download. Il callback opzionale di intercettazione riceve i dati generati al posto del file; `true` apre una scheda. Le restrizioni del browser possono bloccare download o schede. Le righe selezionate possono includere righe marcate CRUD `deleted`; il risultato non è un payload di salvataggio né un report delle modifiche pendenti e non conferma un salvataggio backend né modifica direttamente lo stato CRUD. Il valore void non conferma il completamento."
+  },
+  {
+    "id": "controller.download.implementation.params.filename",
+    "hash": "7934ee853f2991a1cb85fd6ef83519d3578bc55776259fc96eaf39f86c951df1",
+    "text": "Nome del file di download."
+  },
+  {
+    "id": "controller.download.implementation.params.intercept",
+    "hash": "684bc6519ebe48850f1b0407ae94a73562f18e0bacfda9d514aa6426a01d6ea7",
+    "text": "Intercetta i dati o apre una scheda."
+  },
+  {
+    "id": "controller.download.implementation.params.options",
+    "hash": "85d20aaf88961f7a04590853d8ce5e7e53fe4fb2f95efc7e5b650a460216e435",
+    "text": "Opzioni del downloader."
+  },
+  {
+    "id": "controller.download.implementation.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.download.implementation.params.type",
+    "hash": "f7f072f576f448fa7fadf170f18f606d2036acdacd095fa6a5a09c6bf6c69326",
+    "text": "Nome o callback del downloader."
+  },
+  {
+    "id": "controller.download.implementation.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "controller.download.params.filename",
+    "hash": "7934ee853f2991a1cb85fd6ef83519d3578bc55776259fc96eaf39f86c951df1",
+    "text": "Nome del file di download."
+  },
+  {
+    "id": "controller.download.params.intercept",
+    "hash": "684bc6519ebe48850f1b0407ae94a73562f18e0bacfda9d514aa6426a01d6ea7",
+    "text": "Intercetta i dati o apre una scheda."
+  },
+  {
+    "id": "controller.download.params.options",
+    "hash": "85d20aaf88961f7a04590853d8ce5e7e53fe4fb2f95efc7e5b650a460216e435",
+    "text": "Opzioni del downloader."
+  },
+  {
+    "id": "controller.download.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.download.params.type",
+    "hash": "f7f072f576f448fa7fadf170f18f606d2036acdacd095fa6a5a09c6bf6c69326",
+    "text": "Nome o callback del downloader."
+  },
+  {
+    "id": "controller.download.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "controller.downloadToTab.description",
+    "hash": "228d2fc1c9c8144e9524b5a7489ea7839fc6e3829bdaed684b1c275e142167cb",
+    "text": "Genera i dati di esportazione e li apre in una nuova scheda del browser.\n\nI primi quattro argomenti sono inoltrati come downloader, filename, opzioni e intervallo delle righe. Le restrizioni popup del browser possono bloccare la scheda. Il formato integrato `xlsx` richiede SheetJS; `pdf` richiede jsPDF con AutoTable. Le righe selezionate possono includere righe marcate CRUD `deleted`; il risultato non è un payload di salvataggio né un report delle modifiche pendenti e non conferma un salvataggio backend né modifica direttamente lo stato CRUD. Il valore void non conferma il completamento."
+  },
+  {
+    "id": "controller.downloadToTab.implementation.params.filename",
+    "hash": "9798e27905b2404fda1bfdeb0d82a065480b301bd103a29b5b5b4845ad0975d3",
+    "text": "Nome del file inoltrato alla procedura di download."
+  },
+  {
+    "id": "controller.downloadToTab.implementation.params.options",
+    "hash": "85d20aaf88961f7a04590853d8ce5e7e53fe4fb2f95efc7e5b650a460216e435",
+    "text": "Opzioni del downloader."
+  },
+  {
+    "id": "controller.downloadToTab.implementation.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.downloadToTab.implementation.params.type",
+    "hash": "f7f072f576f448fa7fadf170f18f606d2036acdacd095fa6a5a09c6bf6c69326",
+    "text": "Nome o callback del downloader."
+  },
+  {
+    "id": "controller.downloadToTab.implementation.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "controller.downloadToTab.params.filename",
+    "hash": "9798e27905b2404fda1bfdeb0d82a065480b301bd103a29b5b5b4845ad0975d3",
+    "text": "Nome del file inoltrato alla procedura di download."
+  },
+  {
+    "id": "controller.downloadToTab.params.options",
+    "hash": "85d20aaf88961f7a04590853d8ce5e7e53fe4fb2f95efc7e5b650a460216e435",
+    "text": "Opzioni del downloader."
+  },
+  {
+    "id": "controller.downloadToTab.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.downloadToTab.params.type",
+    "hash": "f7f072f576f448fa7fadf170f18f606d2036acdacd095fa6a5a09c6bf6c69326",
+    "text": "Nome o callback del downloader."
+  },
+  {
+    "id": "controller.downloadToTab.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "controller.getHtml.description",
+    "hash": "7f9f16d5cb50dae6083f5f95416ea0d200a0d085463c933c0a462ed51d3d2ee8",
+    "text": "Restituisce i dati della griglia come stringa di tabella HTML.\n\nL’intervallo seleziona le righe; se omesso o non riconosciuto vengono usate le righe attive. Visibilità, opzioni delle colonne, accessor e formatter HTML influenzano il risultato. Si possono fornire stile e configurazione; il quarto argomento seleziona la proprietà di visibilità delle colonne. Le righe selezionate possono includere righe marcate CRUD `deleted`; il risultato non è un payload di salvataggio né un report delle modifiche pendenti e non conferma un salvataggio backend né modifica direttamente lo stato CRUD. L’applicazione deve gestire in sicurezza i contenuti HTML."
+  },
+  {
+    "id": "controller.getHtml.implementation.params.columnVisibilityProperty",
+    "hash": "d89e7373f9c8980dbc86fc23f4224c358acb2b1abce7c1948559d6e4b88066f3",
+    "text": "Proprietà di visibilità delle colonne per l’esportazione."
+  },
+  {
+    "id": "controller.getHtml.implementation.params.config",
+    "hash": "804e8bb2d08b1184087c97d2b02a528c9894f4a13e4eb8a105416f3ecb43dbc7",
+    "text": "Configurazione dell’output HTML."
+  },
+  {
+    "id": "controller.getHtml.implementation.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.getHtml.implementation.params.style",
+    "hash": "941c42cbb5c60a982458174a361339e6bf269074b667578e2fff87b6ab92952f",
+    "text": "Include gli stili della griglia."
+  },
+  {
+    "id": "controller.getHtml.implementation.returns",
+    "hash": "33ce04f6c839e664e7673401ab994c5d48659935e5bb671f104f42566859b114",
+    "text": "Stringa della tabella HTML generata."
+  },
+  {
+    "id": "controller.getHtml.params.columnVisibilityProperty",
+    "hash": "d89e7373f9c8980dbc86fc23f4224c358acb2b1abce7c1948559d6e4b88066f3",
+    "text": "Proprietà di visibilità delle colonne per l’esportazione."
+  },
+  {
+    "id": "controller.getHtml.params.config",
+    "hash": "804e8bb2d08b1184087c97d2b02a528c9894f4a13e4eb8a105416f3ecb43dbc7",
+    "text": "Configurazione dell’output HTML."
+  },
+  {
+    "id": "controller.getHtml.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.getHtml.params.style",
+    "hash": "941c42cbb5c60a982458174a361339e6bf269074b667578e2fff87b6ab92952f",
+    "text": "Include gli stili della griglia."
+  },
+  {
+    "id": "controller.getHtml.returns",
+    "hash": "33ce04f6c839e664e7673401ab994c5d48659935e5bb671f104f42566859b114",
+    "text": "Stringa della tabella HTML generata."
+  },
+  {
+    "id": "controller.print.description",
+    "hash": "c30ba6eb74b1ff98ef39b3d09902e7b65ba25c1ce0f42c3c1f065404f61bf4b3",
+    "text": "Avvia la stampa dei dati della griglia con la configurazione selezionata.\n\nL’intervallo predefinito è quello configurato per la stampa. Visibilità, impostazioni delle colonne, accessor e formatter di stampa influenzano il risultato; si possono fornire stile e configurazione. Il browser controlla la finestra di stampa. L’HTML fornito dall’applicazione deve essere gestito in sicurezza. Le righe selezionate possono includere righe marcate CRUD `deleted`; il risultato non è un payload di salvataggio né un report delle modifiche pendenti e non conferma un salvataggio backend né modifica direttamente lo stato CRUD. Il valore void non conferma la stampa."
+  },
+  {
+    "id": "controller.print.implementation.params.config",
+    "hash": "e9d503cfb4a7d161cf9a624b1469b988141105d7749bfbd8e7b33790a4ea17b7",
+    "text": "Configurazione di stampa."
+  },
+  {
+    "id": "controller.print.implementation.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.print.implementation.params.style",
+    "hash": "941c42cbb5c60a982458174a361339e6bf269074b667578e2fff87b6ab92952f",
+    "text": "Include gli stili della griglia."
+  },
+  {
+    "id": "controller.print.implementation.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "controller.print.params.config",
+    "hash": "e9d503cfb4a7d161cf9a624b1469b988141105d7749bfbd8e7b33790a4ea17b7",
+    "text": "Configurazione di stampa."
+  },
+  {
+    "id": "controller.print.params.rowRange",
+    "hash": "88a9a388d2ecf7d1190d58f79ccad11ba596ace594336e3340f03b66c8dbc1cd",
+    "text": "Intervallo delle righe o callback di ricerca."
+  },
+  {
+    "id": "controller.print.params.style",
+    "hash": "941c42cbb5c60a982458174a361339e6bf269074b667578e2fff87b6ab92952f",
+    "text": "Include gli stili della griglia."
+  },
+  {
+    "id": "controller.print.returns",
+    "hash": "dc840d94df7b1c6e177261da4bc6a9d37efd575a893905a3e37acefccdb4d05f",
+    "text": "Nessun risultato di completamento."
+  },
+  {
+    "id": "type.AMBExportConfig.description",
+    "hash": "4fce93724bc93d9a93baf05dfdc55e306acbda4e8c32dade9fd4a2bbbd866106",
+    "text": "Configurazione dell’output HTML, degli appunti o della stampa.\nLe ulteriori chiavi stringa accettano valori unknown."
+  },
+  {
+    "id": "type.AMBExportRowRange.description",
+    "hash": "3a6405553eb96d3c7cf79eeb9d4c881b6cdcab7c8ab0a285ff71c6264f61f536",
+    "text": "Intervallo di righe: active, visible, all o selected, un nome registrato, un valore booleano di compatibilità o un callback di ricerca. I nomi sconosciuti usano active."
+  }
+]

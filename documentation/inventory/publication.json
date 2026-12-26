@@ -1459,37 +1459,82 @@
       "titleIt": "Esportazione e stampa",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "html-clipboard",
+          "title": "HTML and clipboard",
+          "titleIt": "HTML e appunti",
           "symbols": [
             {
               "id": "controller.getHtml",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.copyToClipboard",
               "selected": true,
-              "published": false
+              "published": true
             },
+            {
+              "id": "type.AMBExportRowRange",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBExportConfig",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBExportRowLookup",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "download-export",
+          "title": "Download and export",
+          "titleIt": "Download ed esportazione",
+          "symbols": [
             {
               "id": "controller.download",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.downloadToTab",
               "selected": true,
-              "published": false
+              "published": true
             },
+            {
+              "id": "callback.AMBExportDownloader",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBExportIntercept",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "printing",
+          "title": "Printing",
+          "titleIt": "Stampa",
+          "symbols": [
             {
               "id": "controller.print",
               "selected": true,
-              "published": false
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getChanges",
+        "controller.getSavePayload",
+        "type.AMBColumnOptions"
       ]
     },
     {

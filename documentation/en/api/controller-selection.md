@@ -32,7 +32,7 @@ read-only: direct mutation can bypass CRUD tracking.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L783) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L29)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L859) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L29)
 
 </div>
 
@@ -60,7 +60,7 @@ Row selection is distinct from cell ranges, data changes and save confirmation.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L783) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L44)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L859) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L44)
 
 </div>
 
@@ -93,7 +93,7 @@ The runtime selection state is read without changing data or confirming a save.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L795) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L85)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L871) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L85)
 
 </div>
 
@@ -131,7 +131,7 @@ or confirm a save and is distinct from cell ranges.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L795) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L105)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L871) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L105)
 
 </div>
 
@@ -166,7 +166,7 @@ confirm a save and is distinct from cell ranges.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L795) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L131)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L871) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L131)
 
 </div>
 
@@ -202,7 +202,7 @@ change data or confirm a save and is distinct from cell ranges.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L795) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L152)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L871) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L152)
 
 </div>
 
@@ -230,7 +230,7 @@ data changes and save confirmation.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L789) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L70)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L865) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/selection-methods.js#L70)
 
 </div>
 

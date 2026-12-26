@@ -756,5 +756,90 @@
     "symbol": "controller.setGroupHeader",
     "path": "guides/security",
     "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.getHtml",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.getHtml",
+    "path": "guides/reading-loading-data",
+    "anchor": "reading",
+    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+  },
+  {
+    "symbol": "controller.getHtml",
+    "path": "guides/changes-save-payload",
+    "anchor": "payload",
+    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+  },
+  {
+    "symbol": "controller.copyToClipboard",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.copyToClipboard",
+    "path": "guides/reading-loading-data",
+    "anchor": "reading",
+    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+  },
+  {
+    "symbol": "controller.copyToClipboard",
+    "path": "guides/changes-save-payload",
+    "anchor": "payload",
+    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+  },
+  {
+    "symbol": "controller.download",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.download",
+    "path": "guides/reading-loading-data",
+    "anchor": "reading",
+    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+  },
+  {
+    "symbol": "controller.download",
+    "path": "guides/changes-save-payload",
+    "anchor": "payload",
+    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+  },
+  {
+    "symbol": "controller.downloadToTab",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.downloadToTab",
+    "path": "guides/reading-loading-data",
+    "anchor": "reading",
+    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+  },
+  {
+    "symbol": "controller.downloadToTab",
+    "path": "guides/changes-save-payload",
+    "anchor": "payload",
+    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+  },
+  {
+    "symbol": "controller.print",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.print",
+    "path": "guides/reading-loading-data",
+    "anchor": "reading",
+    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+  },
+  {
+    "symbol": "controller.print",
+    "path": "guides/changes-save-payload",
+    "anchor": "payload",
+    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
   }
 ]

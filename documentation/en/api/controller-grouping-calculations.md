@@ -29,7 +29,7 @@ state report. Treat returned runtime data as read-only.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L623) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L59)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L699) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L59)
 
 </div>
 
@@ -59,7 +59,7 @@ organization without directly modifying row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L628) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L271)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L704) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L271)
 
 </div>
 
@@ -89,7 +89,7 @@ from the grouped structure are not deleted or marked CRUD deleted.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L634) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L285)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L710) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L285)
 
 </div>
 
@@ -120,7 +120,7 @@ This configures initial opening, not direct control of individual groups.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L640) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L298)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L716) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L298)
 
 </div>
 
@@ -157,7 +157,7 @@ can be returned. The application must sanitize untrusted HTML.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L646) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L315)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L722) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L315)
 
 </div>
 
@@ -173,7 +173,7 @@ A generated group header in the flat grouped data output.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L577)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L653)
 
 </div>
 
@@ -193,7 +193,7 @@ type AMBGroupByFunction = (data: object) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1437)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1513)
 
 </div>
 
@@ -216,7 +216,7 @@ type AMBGroupOpenCallback = (value: unknown, count: number, data: object[], grou
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L603)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L679)
 
 </div>
 
@@ -239,7 +239,7 @@ type AMBGroupHeaderCallback = (value: unknown, count: number, data: unknown[], g
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L613)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L689)
 
 </div>
 
@@ -276,7 +276,7 @@ CRUD state report.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L652) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/calculation-methods.js#L38)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L728) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/calculation-methods.js#L38)
 
 </div>
 
@@ -308,7 +308,7 @@ needed.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L657) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/calculation-methods.js#L116)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L733) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/calculation-methods.js#L116)
 
 </div>
 
@@ -322,7 +322,7 @@ type AMBCalcValues = Record<string, unknown>;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L585)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L661)
 
 </div>
 
@@ -338,7 +338,7 @@ Calculation results for a group and its child groups.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L590)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L666)
 
 </div>
 
@@ -353,7 +353,7 @@ type AMBCalcResults = {[key: string]: AMBGroupCalcResult|AMBCalcValues|undefined
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L598)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L674)
 
 </div>
 

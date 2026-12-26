@@ -69,6 +69,7 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Eventi' : 'Events', link: `/${lang}/api/controller-events` },
     { text: lang === 'it' ? 'Cronologia' : 'History', link: `/${lang}/api/controller-history` },
     { text: lang === 'it' ? 'Raggruppamento e calcoli' : 'Grouping and Calculations', link: `/${lang}/api/controller-grouping-calculations` },
+    { text: lang === 'it' ? 'Esportazione e stampa' : 'Export and Printing', link: `/${lang}/api/controller-export` },
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.

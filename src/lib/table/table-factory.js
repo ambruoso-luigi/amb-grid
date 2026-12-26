@@ -575,6 +575,82 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Select rows to include in an export.
+ * @callback AMBExportRowLookup
+ * @returns {unknown[]} Row lookup values resolved by the grid.
+ */
+
+/**
+ * Row range: active, visible, all or selected, a registered name, a boolean
+ * compatibility value or a lookup callback. Unknown names fall back to active.
+ * @typedef {string|boolean|AMBExportRowLookup} AMBExportRowRange
+ */
+
+/**
+ * HTML, clipboard or print output configuration.
+ * @typedef {{[key: string]: unknown, columnHeaders?: boolean, columnGroups?: boolean, rowHeaders?: boolean, rowGroups?: boolean, columnCalcs?: boolean, dataTree?: boolean, formatCells?: boolean}} AMBExportConfig
+ */
+
+/**
+ * Produce download data from the runtime export list.
+ * @callback AMBExportDownloader
+ * @param {object[]} list - Opaque runtime export rows.
+ * @param {Record<string, unknown>} options - Downloader-specific options.
+ * @param {(data: unknown, mime?: string) => void} setFileContents - Supply data and optional MIME type.
+ * @returns {void}
+ */
+
+/**
+ * Receive generated download data instead of starting a download.
+ * @callback AMBExportIntercept
+ * @param {unknown} data - Generated downloader data.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridGetHtml
+ * @param {AMBExportRowRange} [rowRange] - Row range.
+ * @param {boolean} [style] - Include styles.
+ * @param {AMBExportConfig|false|null} [config] - HTML output configuration.
+ * @param {string} [columnVisibilityProperty] - Column export visibility property.
+ * @returns {string}
+ */
+
+/**
+ * @callback AMBGridCopyToClipboard
+ * @param {AMBExportRowRange} [rowRange] - Row range.
+ * @param {boolean} [internal] - Preserve an existing selection for internal copy.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridDownload
+ * @param {string|AMBExportDownloader} type - Downloader name or callback.
+ * @param {string} [filename] - Download file name.
+ * @param {object|null|false} [options] - Downloader options.
+ * @param {AMBExportRowRange} [rowRange] - Row range.
+ * @param {AMBExportIntercept|true} [intercept] - Intercept data or open a tab.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridDownloadToTab
+ * @param {string|AMBExportDownloader} type - Downloader name or callback.
+ * @param {string} [filename] - File name forwarded to the download routine.
+ * @param {object|null|false} [options] - Downloader options.
+ * @param {AMBExportRowRange} [rowRange] - Row range.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridPrint
+ * @param {AMBExportRowRange} [rowRange] - Row range.
+ * @param {boolean} [style] - Include styles.
+ * @param {AMBExportConfig|false|null} [config] - Print configuration.
+ * @returns {void}
+ */
+
+/**
  * A generated group header in the flat grouped data output.
  * @typedef {object} AMBGroupHeaderDescriptor
  * @property {number} level - Zero-based grouping level.
@@ -1292,11 +1368,11 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridSetPageToRow} setPageToRow - Show the local pagination page containing a row.
  * @property {Function} alert - Show a modal alert over the grid.
  * @property {Function} clearAlert - Clear the current modal grid alert.
- * @property {Function} getHtml - Return grid data as an HTML table string.
- * @property {Function} copyToClipboard - Copy grid data to the system clipboard.
- * @property {Function} download - Download grid data using a configured downloader.
- * @property {Function} downloadToTab - Open generated export data in a new browser tab.
- * @property {Function} print - Print grid data using the current print configuration.
+ * @property {AMBGridGetHtml} getHtml - Return grid data as an HTML table string.
+ * @property {AMBGridCopyToClipboard} copyToClipboard - Copy grid data to the system clipboard.
+ * @property {AMBGridDownload} download - Download grid data using a configured downloader.
+ * @property {AMBGridDownloadToTab} downloadToTab - Open generated export data in a new browser tab.
+ * @property {AMBGridPrint} print - Print grid data using the current print configuration.
  * @property {AMBGridGetCalcResults} getCalcResults - Return the current column calculation results.
  * @property {Function} getCalcData - Return runtime data for one calculation row.
  * @property {Function} getCalcElement - Return the runtime DOM element for one calculation row.

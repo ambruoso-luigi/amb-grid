@@ -46,6 +46,52 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBExportDownloader",
+      "name": "AMBExportDownloader",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBExportDownloader",
+      "uses": [
+        "controller.download",
+        "controller.downloadToTab",
+        "type.AMBGridDownload",
+        "type.AMBGridDownloadToTab"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "callback.AMBExportIntercept",
+      "name": "AMBExportIntercept",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBExportIntercept",
+      "uses": [
+        "controller.download",
+        "type.AMBGridDownload"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "callback.AMBExportRowLookup",
+      "name": "AMBExportRowLookup",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBExportRowLookup",
+      "uses": [
+        "type.AMBExportRowRange"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "callback.AMBFilterCallback",
       "name": "AMBFilterCallback",
       "family": "Callbacks",
@@ -329,6 +375,23 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridCopyToClipboard",
+      "name": "AMBGridCopyToClipboard",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridCopyToClipboard",
+      "uses": [
+        "controller.copyToClipboard",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBExportRowRange"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridCrudUnsubscribe",
       "name": "AMBGridCrudUnsubscribe",
       "family": "Callbacks",
@@ -419,6 +482,43 @@
         "type.AMBTableController"
       ],
       "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridDownload",
+      "name": "AMBGridDownload",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridDownload",
+      "uses": [
+        "controller.download",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBExportDownloader",
+        "AMBExportIntercept",
+        "AMBExportRowRange"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridDownloadToTab",
+      "name": "AMBGridDownloadToTab",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridDownloadToTab",
+      "uses": [
+        "controller.downloadToTab",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBExportDownloader",
+        "AMBExportRowRange"
+      ],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -624,6 +724,24 @@
         "type.AMBTableController"
       ],
       "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetHtml",
+      "name": "AMBGridGetHtml",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetHtml",
+      "uses": [
+        "controller.getHtml",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBExportConfig",
+        "AMBExportRowRange"
+      ],
       "classification": "PUBLIC",
       "documentation": "not-published"
     },
@@ -911,6 +1029,24 @@
       ],
       "classification": "PUBLIC",
       "documentation": "published"
+    },
+    {
+      "id": "callback.AMBGridPrint",
+      "name": "AMBGridPrint",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridPrint",
+      "uses": [
+        "controller.print",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBExportConfig",
+        "AMBExportRowRange"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
     },
     {
       "id": "callback.AMBGridReadCellData",
@@ -2716,6 +2852,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.inline.src.lib.table.table-factory.js.AMBExportDownloader.param.setFileContents",
+      "name": "param.setFileContents",
+      "family": "Callbacks",
+      "category": "Inline or generic",
+      "kind": "callback",
+      "source": "src/lib/table/table-factory.js#AMBExportDownloader",
+      "uses": [
+        "type.AMBExportDownloader"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBKeyboardNavigationOptions.property.resolveNavigation",
       "name": "property.resolveNavigation",
       "family": "Callbacks",
@@ -4143,6 +4292,48 @@
       "documentation": "published"
     },
     {
+      "id": "type.AMBExportConfig",
+      "name": "AMBExportConfig",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBExportConfig",
+      "uses": [
+        "controller.getHtml",
+        "controller.print",
+        "type.AMBGridGetHtml",
+        "type.AMBGridPrint"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBExportRowRange",
+      "name": "AMBExportRowRange",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBExportRowRange",
+      "uses": [
+        "controller.copyToClipboard",
+        "controller.download",
+        "controller.downloadToTab",
+        "controller.getHtml",
+        "controller.print",
+        "type.AMBGridCopyToClipboard",
+        "type.AMBGridDownload",
+        "type.AMBGridDownloadToTab",
+        "type.AMBGridGetHtml",
+        "type.AMBGridPrint"
+      ],
+      "references": [
+        "AMBExportRowLookup"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.AMBFilterDefinition",
       "name": "AMBFilterDefinition",
       "family": "Public Types",
@@ -5559,11 +5750,14 @@
         "AMBGridClearSort",
         "AMBGridColumnVisibilityOperation",
         "AMBGridColumnVisible",
+        "AMBGridCopyToClipboard",
         "AMBGridDataCountGetter",
         "AMBGridDataGetter",
         "AMBGridDataRebase",
         "AMBGridDeleteColumn",
         "AMBGridDestroy",
+        "AMBGridDownload",
+        "AMBGridDownloadToTab",
         "AMBGridEventCallback",
         "AMBGridFilterMutator",
         "AMBGridGetAjaxUrl",
@@ -5576,6 +5770,7 @@
         "AMBGridGetGroupedData",
         "AMBGridGetHeaderFilterValue",
         "AMBGridGetHeaderFilters",
+        "AMBGridGetHtml",
         "AMBGridGetPage",
         "AMBGridGetPageSize",
         "AMBGridGetRowPosition",
@@ -5593,6 +5788,7 @@
         "AMBGridOff",
         "AMBGridOn",
         "AMBGridOnCrud",
+        "AMBGridPrint",
         "AMBGridReadCellData",
         "AMBGridReadCellValue",
         "AMBGridReadColumnValue",
@@ -7982,6 +8178,71 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.export-methods.js.download.param.intercept",
+      "name": "param.intercept",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/export-methods.js#download",
+      "uses": [
+        "controller.download"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.export-methods.js.download.param.options",
+      "name": "param.options",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/export-methods.js#download",
+      "uses": [
+        "controller.download"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.export-methods.js.downloadToTab.param.options",
+      "name": "param.options",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/export-methods.js#downloadToTab",
+      "uses": [
+        "controller.downloadToTab"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.export-methods.js.getHtml.param.config",
+      "name": "param.config",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/export-methods.js#getHtml",
+      "uses": [
+        "controller.getHtml"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.export-methods.js.print.param.config",
+      "name": "param.config",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/export-methods.js#print",
+      "uses": [
+        "controller.print"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.filter-methods.js.reloadHeaderFilter.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8753,6 +9014,45 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridDownload.param.intercept",
+      "name": "param.intercept",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridDownload",
+      "uses": [
+        "type.AMBGridDownload"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridDownload.param.options",
+      "name": "param.options",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridDownload",
+      "uses": [
+        "type.AMBGridDownload"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridDownloadToTab.param.options",
+      "name": "param.options",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridDownloadToTab",
+      "uses": [
+        "type.AMBGridDownloadToTab"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetColumnDefinition.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8774,6 +9074,19 @@
       "source": "src/lib/table/table-factory.js#AMBGridGetColumnWidth",
       "uses": [
         "type.AMBGridGetColumnWidth"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetHtml.param.config",
+      "name": "param.config",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridGetHtml",
+      "uses": [
+        "type.AMBGridGetHtml"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -8852,6 +9165,19 @@
       "source": "src/lib/table/table-factory.js#AMBGridImport",
       "uses": [
         "type.AMBGridImport"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridPrint.param.config",
+      "name": "param.config",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridPrint",
+      "uses": [
+        "type.AMBGridPrint"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

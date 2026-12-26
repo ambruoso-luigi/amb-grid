@@ -2879,7 +2879,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/export-methods.js#getHtml",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.copyToClipboard",
@@ -2890,7 +2890,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/export-methods.js#copyToClipboard",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.download",
@@ -2901,7 +2901,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/export-methods.js#download",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.downloadToTab",
@@ -2912,7 +2912,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/export-methods.js#downloadToTab",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.print",
@@ -2923,7 +2923,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/export-methods.js#print",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCalcResults",

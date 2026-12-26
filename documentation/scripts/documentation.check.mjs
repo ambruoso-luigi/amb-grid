@@ -717,11 +717,14 @@ test('validates all real public inventories using one shared extraction', async 
   const groupingMethods = ['getGroupedData', 'setGroupBy', 'setGroupValues', 'setGroupStartOpen', 'setGroupHeader', 'getCalcResults', 'recalc'].map(name => `controller.${name}`).sort();
   const groupingTypes = ['AMBGroupHeaderDescriptor', 'AMBCalcValues', 'AMBGroupCalcResult', 'AMBCalcResults'].map(name => `type.${name}`);
   const groupingCallbacks = ['AMBGroupByFunction', 'AMBGroupOpenCallback', 'AMBGroupHeaderCallback'].map(name => `callback.${name}`);
+  const exportMethods = ['getHtml', 'copyToClipboard', 'download', 'downloadToTab', 'print'].map(name => `controller.${name}`).sort();
+  const exportTypes = ['AMBExportRowRange', 'AMBExportConfig'].map(name => `type.${name}`);
+  const exportCallbacks = ['AMBExportRowLookup', 'AMBExportDownloader', 'AMBExportIntercept'].map(name => `callback.${name}`);
   const columnTypes = ['type.AMBColumnOptions', 'type.AMBColumnRuntimeDefinition', 'type.AMBColumnLayoutItem'];
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 156);
-  assert.equal(selectedController.length - publishedController.length, 28);
-  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...paginationMethods, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods].sort());
+  assert.equal(publishedController.length, 161);
+  assert.equal(selectedController.length - publishedController.length, 23);
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...paginationMethods, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...exportMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
@@ -835,6 +838,19 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(destination.anchor, `type-${index.get(id).name.toLowerCase()}`);
     assert.ok(normalized.types.some(type => type.name === index.get(id).name));
   }
+  for (const id of exportMethods) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-export');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+    const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
+    assert.equal(method.publicContract.status, 'resolved', id);
+  }
+  for (const id of [...exportTypes, ...exportCallbacks]) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-export');
+    assert.equal(destination.anchor, `type-${index.get(id).name.toLowerCase()}`);
+    assert.ok(normalized.types.some(type => type.name === index.get(id).name));
+  }
   assert.deepEqual(system.publication.resolve('callback.AMBGridRowPositionCallback'), { pageId: 'controller-rows-cells', path: 'api/controller-rows-cells', anchor: 'type-ambgridrowpositioncallback' });
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());
@@ -842,9 +858,9 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...groupingTypes, ...groupingCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...groupingTypes, ...groupingCallbacks, ...exportMethods, ...exportTypes, ...exportCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
-        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, ...groupingCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes, ...groupingTypes].includes(symbol.id) ? 'typedef' : 'method');
+        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, ...groupingCallbacks, ...exportCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes, ...groupingTypes, ...exportTypes].includes(symbol.id) ? 'typedef' : 'method');
       }
     }
   }
@@ -885,6 +901,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => eventMethods.some(id => entry.id.startsWith(`${id}.`))).length, 17);
   assert.equal(catalogEntries.filter(entry => historyMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
   assert.equal(catalogEntries.filter(entry => [...groupingMethods, ...groupingTypes, ...groupingCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 52);
+  assert.equal(catalogEntries.filter(entry => [...exportMethods, ...exportTypes, ...exportCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 61);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -992,6 +1009,16 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(groupingOutput.content.includes('../guides/security.md'));
     assert.ok(groupingOutput.content.includes('grid-controller.md#rollbackrow'));
     assert.ok(groupingOutput.content.includes('controller-columns-layout.md#type-ambcolumnoptions'));
+    const exportOutput = generated.find(item => item.path === `${locale}/api/controller-export.md`);
+    assert.ok(exportOutput);
+    assert.equal(exportOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-export.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const id of exportMethods) assert.ok(exportOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
+    for (const id of [...exportTypes, ...exportCallbacks]) assert.ok(exportOutput.content.includes(`{#type-${index.get(id).name.toLowerCase()}}`));
+    for (const anchor of ['html-clipboard', 'download-export', 'printing']) assert.ok(exportOutput.content.includes(`{#${anchor}}`));
+    assert.ok(exportOutput.content.includes('../guides/security.md'));
+    assert.ok(exportOutput.content.includes('../guides/reading-loading-data.md#reading'));
+    assert.ok(exportOutput.content.includes('grid-controller.md#getsavepayload'));
+    assert.ok(exportOutput.content.includes('controller-columns-layout.md#type-ambcolumnoptions'));
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
     assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));
