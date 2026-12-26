@@ -53,7 +53,7 @@ Un campo o callback definisce un livello; un array definisce più livelli. Passa
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L713) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L271)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L713) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L272)
 
 </div>
 
@@ -81,7 +81,7 @@ Fornisci un array di array di valori, uno per livello; <code>false</code> o <cod
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L719) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L285)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L719) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L286)
 
 </div>
 
@@ -111,7 +111,7 @@ Fornisci un booleano o un callback, oppure un array di questi valori per livello
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L725) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L298)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L725) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L299)
 
 </div>
 
@@ -143,7 +143,7 @@ Fornisci un callback o uno per livello di raggruppamento; <code>false</code> o <
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L315)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L316)
 
 </div>
 

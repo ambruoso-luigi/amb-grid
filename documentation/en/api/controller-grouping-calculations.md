@@ -59,7 +59,7 @@ organization without directly modifying row data or CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L713) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L271)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L713) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L272)
 
 </div>
 
@@ -89,7 +89,7 @@ from the grouped structure are not deleted or marked CRUD deleted.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L719) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L285)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L719) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L286)
 
 </div>
 
@@ -120,7 +120,7 @@ This configures initial opening, not direct control of individual groups.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L725) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L298)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L725) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L299)
 
 </div>
 
@@ -157,7 +157,7 @@ can be returned. The application must sanitize untrusted HTML.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L315)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/grouping-methods.js#L316)
 
 </div>
 

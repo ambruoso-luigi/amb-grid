@@ -5177,6 +5177,7 @@
       "uses": [
         "controller.showCellPopup",
         "controller.showColumnPopup",
+        "controller.showGroupPopup",
         "controller.showRowPopup",
         "type.AMBTableController"
       ],
@@ -5197,6 +5198,7 @@
       "uses": [
         "controller.showCellPopup",
         "controller.showColumnPopup",
+        "controller.showGroupPopup",
         "controller.showRowPopup",
         "type.AMBTableController"
       ],
@@ -5937,7 +5939,9 @@
         "AMBImageViewerState",
         "AMBPopupContent",
         "AMBPopupPosition",
-        "CrudHelper"
+        "CrudHelper",
+        "Element",
+        "Promise"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -6314,7 +6318,8 @@
         "controller.getColumnElement",
         "controller.getGroupElement",
         "controller.getRangeElement",
-        "controller.getRowElement"
+        "controller.getRowElement",
+        "type.AMBTableController"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -6431,6 +6436,7 @@
         "controller.redo",
         "controller.replaceData",
         "controller.scrollToColumn",
+        "controller.scrollToGroup",
         "controller.scrollToRow",
         "controller.setColumnTitle",
         "controller.setData",
@@ -6517,6 +6523,7 @@
         "type.AMBGridUpdateData",
         "type.AMBGridUpdateOrAddData",
         "type.AMBGridUpdateOrAddRow",
+        "type.AMBTableController",
         "type.LookupLoader"
       ],
       "classification": "PUBLIC",
@@ -7893,6 +7900,32 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.cell-state-methods.js.clearCellEdited.param.cells",
+      "name": "param.cells",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/cell-state-methods.js#clearCellEdited",
+      "uses": [
+        "controller.clearCellEdited"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.cell-state-methods.js.clearCellValidation.param.cells",
+      "name": "param.cells",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/cell-state-methods.js#clearCellValidation",
+      "uses": [
+        "controller.clearCellValidation"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.column-methods.js.addColumn.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8439,14 +8472,14 @@
       "documentation": "not-published"
     },
     {
-      "id": "type.inline.src.lib.table.controller.grouping-methods.js.isGroupVisible.returns.return",
+      "id": "type.inline.src.lib.table.controller.grouping-methods.js.scrollToGroup.returns.return",
       "name": "returns.return",
       "family": "Public Types",
       "category": "Inline structured or literal",
       "kind": "inline-type",
-      "source": "src/lib/table/controller/grouping-methods.js#isGroupVisible",
+      "source": "src/lib/table/controller/grouping-methods.js#scrollToGroup",
       "uses": [
-        "controller.isGroupVisible"
+        "controller.scrollToGroup"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -8634,14 +8667,14 @@
       "documentation": "not-published"
     },
     {
-      "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeBounds.returns.return",
+      "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeCells.returns.return",
       "name": "returns.return",
       "family": "Public Types",
       "category": "Inline structured or literal",
       "kind": "inline-type",
-      "source": "src/lib/table/controller/range-methods.js#getRangeBounds",
+      "source": "src/lib/table/controller/range-methods.js#getRangeCells",
       "uses": [
-        "controller.getRangeBounds"
+        "controller.getRangeCells"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -8707,6 +8740,19 @@
       "source": "src/lib/table/controller/range-methods.js#getRangeRows",
       "uses": [
         "controller.getRangeRows"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeStructuredCells.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/range-methods.js#getRangeStructuredCells",
+      "uses": [
+        "controller.getRangeStructuredCells"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -8972,6 +9018,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.getSheetData.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/spreadsheet-methods.js#getSheetData",
+      "uses": [
+        "controller.getSheetData"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.getSheetDefinition.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8985,6 +9044,19 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetColumns.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/spreadsheet-methods.js#setSheetColumns",
+      "uses": [
+        "controller.setSheetColumns"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetData.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8993,6 +9065,32 @@
       "source": "src/lib/table/controller/spreadsheet-methods.js#setSheetData",
       "uses": [
         "controller.setSheetData"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetRows.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/spreadsheet-methods.js#setSheetRows",
+      "uses": [
+        "controller.setSheetRows"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetTitle.returns.return",
+      "name": "returns.return",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/spreadsheet-methods.js#setSheetTitle",
+      "uses": [
+        "controller.setSheetTitle"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

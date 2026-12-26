@@ -210,8 +210,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * does not modify cell values, row data or CRUD state. `false` means the
      * cell or operation is unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
      * @returns {object[]|false} Overlapping runtime Range Components, or `false`.
      */
     getCellRanges(rowIdentifier, column) {
@@ -229,8 +229,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * Unlike `isCellValid`, this starts a new native validation. The result is
      * separate from AMB Grid validation reports and CRUD application errors.
      *
-     * @param {*} rowIdentifier - AMB Grid row identifier or supported lookup.
-     * @param {*} column - Supported column lookup.
+     * @param {unknown} rowIdentifier - AMB Grid row identifier or supported lookup.
+     * @param {unknown} column - Supported column lookup.
      * @returns {true|object[]|false} Native validation result, or `false`.
      */
     validateCell(rowIdentifier, column) {
@@ -383,8 +383,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * AMB Grid behavior. The row lookup is AMB-aware, the column lookup is
      * forwarded unchanged, and `false` means unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
      * @returns {Element|false} Runtime cell DOM element, or `false` when unavailable.
      */
     getCellElement(rowIdentifier, column) {
@@ -412,8 +412,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * bypass AMB Grid behavior. The row lookup is AMB-aware, the column lookup
      * is forwarded unchanged, and `false` means unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
      * @returns {object|false} Runtime Column Component, or `false` when unavailable.
      */
     getCellColumn(rowIdentifier, column) {
@@ -428,8 +428,8 @@ export const createCellMethods = ({ rowMethods, crud }) => ({
      * forwarded unchanged. Row Components are advanced runtime objects; use
      * AMB Grid APIs for normal data changes. `false` means unavailable.
      *
-     * @param {*} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
-     * @param {*} column - Column lookup forwarded to the row component.
+     * @param {unknown} rowIdentifier - Backend id, AMB temporary id, or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded to the row component.
      * @returns {object|false} Runtime Row Component, or `false` when unavailable.
      */
     getCellRow(rowIdentifier, column) {

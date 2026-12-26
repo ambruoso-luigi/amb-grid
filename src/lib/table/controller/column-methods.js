@@ -42,8 +42,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * AMB-managed selection and action columns are included when they belong to
      * the current grid structure.
      *
-     * @param {boolean} [includeGroups=false] - Include the structured column hierarchy.
-     * @returns {Array<object>} Current column components.
+     * @param {boolean} [includeGroups] - Include the structured column hierarchy.
+     * @returns {object[]} Current column components.
      */
     getColumns(...args) {
         return table.getColumns(...args);
@@ -56,7 +56,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * on a component may affect grid configuration outside higher-level AMB
      * Grid workflows.
      *
-     * @param {*} columnLookup - Column field, component, header element or supported lookup.
+     * @param {unknown} columnLookup - Column field, component, header element or supported lookup.
      * @returns {object|false} Matching column component, or `false` when not found.
      */
     getColumn(columnLookup) {
@@ -216,7 +216,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * CRUD state are not modified. Use public AMB Grid methods for normal
      * application operations. `false` means unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {Element|false} Runtime column DOM element, or `false` when unavailable.
      */
     getColumnElement(columnLookup) {
@@ -247,8 +247,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * Data and CRUD state are not modified. Use public AMB Grid methods for
      * normal application operations. `false` means unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @returns {Array<object>|false} Runtime Cell Components, or `false` when unavailable.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @returns {object[]|false} Runtime Cell Components, or `false` when unavailable.
      */
     getColumnCells(columnLookup) {
         return readColumn(table, columnLookup, 'getCells');
@@ -268,7 +268,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * errors. Row data and lifecycle state are not directly modified. `false`
      * means that the column or validation operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {true|object[]|false} Native validation result, or `false`.
      */
     validateColumnCells(columnLookup) {
@@ -297,7 +297,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * does not modify cell values, data or CRUD state. `false` means the column
      * or operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {object[]|false} Overlapping runtime Range Components, or `false`.
      */
     getColumnRanges(columnLookup) {
@@ -397,8 +397,8 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * mutation can bypass AMB Grid workflows. Data and CRUD state are not
      * modified. `false` means the column or operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @returns {Array<object>|false} Runtime child Column Components, or `false` when unavailable.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @returns {object[]|false} Runtime child Column Components, or `false` when unavailable.
      */
     getColumnSubColumns(columnLookup) {
         return readColumn(table, columnLookup, 'getSubColumns');
@@ -413,7 +413,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * mutation can bypass AMB Grid workflows. Data and CRUD state are not
      * modified. `false` means unavailable or no parent when reported that way.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {object|false} Runtime parent Column Component, or `false` when unavailable.
      */
     getColumnParent(columnLookup) {
@@ -429,7 +429,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * mutation can bypass AMB Grid workflows. Data and CRUD state are not
      * modified. `false` means the column, relation or operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {object|false} Next runtime Column Component, or `false` when unavailable.
      */
     getNextColumn(columnLookup) {
@@ -445,7 +445,7 @@ export const createColumnMethods = ({ table, columnRuntime = null }) => ({
      * mutation can bypass AMB Grid workflows. Data and CRUD state are not
      * modified. `false` means the column, relation or operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
      * @returns {object|false} Previous runtime Column Component, or `false` when unavailable.
      */
     getPrevColumn(columnLookup) {

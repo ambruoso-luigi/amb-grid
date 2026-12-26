@@ -114,13 +114,13 @@ export const createRangeMethods = ({
      * range. The grid manages the active range, visual selection, configured
      * range limits and optional focus behavior.
      *
-     * The returned Range Component exposes advanced runtime operations. Adding a
-     * range is separate from row selection and does not directly modify row data
-     * or AMB Grid CRUD state.
+     * The returned value is an internal range reference, not a Range Component.
+     * Use `getRanges()` to obtain Range Components for the controller range
+     * methods. Adding a range does not directly modify row data or CRUD state.
      *
-     * @param {object} topLeftCell - Cell component at the top-left range bound.
-     * @param {object} bottomRightCell - Cell component at the bottom-right range bound.
-     * @returns {object} Newly created Range Component.
+     * @param {unknown} [topLeftCell] - Cell component at the top-left range bound.
+     * @param {unknown} [bottomRightCell] - Cell component at the bottom-right range bound.
+     * @returns {object} Internal range reference.
      */
     addRange(...args) {
         return table.addRange(...args);
@@ -153,7 +153,7 @@ export const createRangeMethods = ({
      * This result is separate from AMB Grid row selection, CRUD state and save
      * payload generation.
      *
-     * @returns {Array<object[]>} Data grouped by selected cell range.
+     * @returns {Record<string, unknown>[][]} Data grouped by selected cell range.
      */
     getRangesData() {
         return table.getRangesData();
@@ -163,10 +163,10 @@ export const createRangeMethods = ({
      * Returns the runtime DOM element of one selected range.
      *
      * `range` must be a Range Component obtained through AMB Grid, for example
-     * from `addRange()` or `getRanges()`. The element is returned without a copy;
+     * from `getRanges()`. The element is returned without a copy;
      * modifying it directly can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {Element|false} Runtime DOM element, or `false` when the component or operation is unavailable.
      */
     getRangeElement(range) {
@@ -181,8 +181,8 @@ export const createRangeMethods = ({
      * normalization. This is runtime range data, not an AMB Grid CRUD payload;
      * modifying it directly can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
-     * @returns {*|false} Runtime range data, or `false` when the component or operation is unavailable.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
+     * @returns {unknown} Runtime range data, or `false` when the component or operation is unavailable.
      */
     getRangeData(range) {
         return readRange(range, 'getData');
@@ -198,7 +198,7 @@ export const createRangeMethods = ({
      * lifecycle. Advanced `range.clearValues()` remains available on Range
      * Components but can bypass AMB tracking.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {object[]|false} Updated Row Components, or `false` when unavailable.
      */
     clearRangeValues(range) {
@@ -281,8 +281,8 @@ export const createRangeMethods = ({
      * structure, order and references are returned without copies. Modifying
      * returned components directly can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
-     * @returns {*|false} Runtime Cell Component structure, or `false` when the component or operation is unavailable.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
+     * @returns {object[][]|false} Runtime Cell Component structure, or `false` when the component or operation is unavailable.
      */
     getRangeCells(range) {
         return readRange(range, 'getCells');
@@ -296,8 +296,8 @@ export const createRangeMethods = ({
      * or AMB transformations. Modifying returned components directly can bypass
      * normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
-     * @returns {*|false} Runtime structured Cell Component result, or `false` when the component or operation is unavailable.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
+     * @returns {object[][]|false} Runtime structured Cell Component result, or `false` when the component or operation is unavailable.
      */
     getRangeStructuredCells(range) {
         return readRange(range, 'getStructuredCells');
@@ -311,7 +311,7 @@ export const createRangeMethods = ({
      * including an empty array. Modifying them directly can bypass normal AMB
      * Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {object[]|false} Runtime Row Components, or `false` when the component or operation is unavailable.
      */
     getRangeRows(range) {
@@ -326,7 +326,7 @@ export const createRangeMethods = ({
      * including an empty array. Modifying them directly can bypass normal AMB
      * Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {object[]|false} Runtime Column Components, or `false` when the component or operation is unavailable.
      */
     getRangeColumns(range) {
@@ -341,8 +341,8 @@ export const createRangeMethods = ({
      * without normalization or copies. Modifying returned components directly
      * can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
-     * @returns {object|false} Runtime bounds structure, or `false` when the component or operation is unavailable.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
+     * @returns {unknown} Runtime bounds structure, or `false` when the component or operation is unavailable.
      */
     getRangeBounds(range) {
         return readRange(range, 'getBounds');
@@ -355,7 +355,7 @@ export const createRangeMethods = ({
      * returned unchanged, including `0`; it is an edge value, not a component.
      * Direct use of returned runtime state can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {number|false} Runtime top edge, or `false` when the component or operation is unavailable.
      */
     getRangeTopEdge(range) {
@@ -369,7 +369,7 @@ export const createRangeMethods = ({
      * returned unchanged, including `0`; it is an edge value, not a component.
      * Direct use of returned runtime state can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {number|false} Runtime bottom edge, or `false` when the component or operation is unavailable.
      */
     getRangeBottomEdge(range) {
@@ -383,7 +383,7 @@ export const createRangeMethods = ({
      * returned unchanged, including `0`; it is an edge value, not a component.
      * Direct use of returned runtime state can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {number|false} Runtime left edge, or `false` when the component or operation is unavailable.
      */
     getRangeLeftEdge(range) {
@@ -397,7 +397,7 @@ export const createRangeMethods = ({
      * returned unchanged, including `0`; it is an edge value, not a component.
      * Direct use of returned runtime state can bypass normal AMB Grid workflows.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {number|false} Runtime right edge, or `false` when the component or operation is unavailable.
      */
     getRangeRightEdge(range) {
@@ -412,9 +412,9 @@ export const createRangeMethods = ({
      * modifies only the runtime range selection; row data and AMB Grid CRUD
      * state are not modified.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
-     * @param {*} start - Runtime start bound supported by the internal engine.
-     * @param {*} end - Runtime end bound supported by the internal engine.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
+     * @param {unknown} start - Runtime start bound supported by the internal engine.
+     * @param {unknown} end - Runtime end bound supported by the internal engine.
      * @returns {boolean} `true` when the operation was delegated; `false` when the component or operation is unavailable.
      */
     setRangeBounds(range, start, end) {
@@ -430,8 +430,8 @@ export const createRangeMethods = ({
      * operation that updates both bounds. This operation modifies only the
      * runtime range selection; row data and AMB Grid CRUD state are not modified.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
-     * @param {*} start - Runtime start bound supported by the internal engine.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
+     * @param {unknown} start - Runtime start bound supported by the internal engine.
      * @returns {boolean} `true` when the operation was delegated; `false` when the component or operation is unavailable.
      */
     setRangeStartBound(range, start) {
@@ -460,8 +460,8 @@ export const createRangeMethods = ({
      * the runtime range selection; row data and AMB Grid CRUD state are not
      * modified.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
-     * @param {*} end - Runtime end bound supported by the internal engine.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
+     * @param {unknown} end - Runtime end bound supported by the internal engine.
      * @returns {boolean} `true` when the operation was delegated; `false` when the component or operation is unavailable.
      */
     setRangeEndBound(range, end) {
@@ -475,7 +475,7 @@ export const createRangeMethods = ({
      * removes only the selected runtime interval; it does not remove rows or
      * data and does not modify AMB Grid CRUD state.
      *
-     * @param {object} range - Range Component obtained through AMB Grid.
+     * @param {unknown} range - Range Component obtained through AMB Grid.
      * @returns {boolean} `true` when the operation was delegated; `false` when the component or operation is unavailable.
      */
     removeRange(range) {

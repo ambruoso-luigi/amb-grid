@@ -140,7 +140,7 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
       if (!(source instanceof Element)) return;
       const target = source.closest('.tabulator-cell');
       if (target?.getAttribute('tabulator-field') !== 'supplierCode') return;
-      const row = intentGrid?.getRows().find((row: { getElement: () => HTMLElement }) => row.getElement().contains(target));
+      const row = (intentGrid?.getRows() as Array<{ getElement: () => HTMLElement; getData: () => Record<string, unknown> }> | undefined)?.find((row: { getElement: () => HTMLElement }) => row.getElement().contains(target));
       if (!row) return;
       dialogIntent = { ticket: tutorialRef.current?.capture() ?? null, code: String(row.getData().itemCode), field: 'supplierCode', before: row.getData().supplierCode, after: null };
       if (editing?.code === dialogIntent.code && editing.field === 'supplierCode') editing.ticket = dialogIntent.ticket;

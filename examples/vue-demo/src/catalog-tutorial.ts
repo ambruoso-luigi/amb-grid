@@ -71,7 +71,7 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
     try {
       await table.scrollToRow(TUTORIAL_ITEM_ID, 'nearest', false);
       if (!alive || grid !== table || state?.hidden || state?.stepId !== step) return;
-      const getCell = () => table.getRows().find((item: { getData: () => { id: number } }) => item.getData().id === TUTORIAL_ITEM_ID)?.getCell(field)?.getElement() as HTMLElement | undefined;
+      const getCell = () => (table.getRows() as Array<{ getData: () => { id: number }; getCell: (field: string) => { getElement: () => HTMLElement } | undefined }>).find((item: { getData: () => { id: number } }) => item.getData().id === TUTORIAL_ITEM_ID)?.getCell(field)?.getElement() as HTMLElement | undefined;
       getCell()?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       if (!alive || grid !== table || state?.hidden || state?.stepId !== step) return;
@@ -174,7 +174,7 @@ export function createCatalogTutorial(host: HTMLElement, launcher: HTMLButtonEle
     if (!grid || !state || state.hidden || state.complete) return;
     const field = state.stepId === 'gallery' ? 'images' : state.stepId === 'notes' ? 'notes' : null;
     if (!field) return;
-    const row = grid.getRows().find((item: { getData: () => { id: number } }) => item.getData().id === TUTORIAL_ITEM_ID);
+    const row = (grid.getRows() as Array<{ getData: () => { id: number }; getCell: (field: string) => { getElement: () => HTMLElement } | undefined }>).find((item: { getData: () => { id: number } }) => item.getData().id === TUTORIAL_ITEM_ID);
     const element = row?.getCell(field)?.getElement() as HTMLElement | undefined;
     if (!element || element === highlighted) return;
     clearHighlight(); highlighted = element;

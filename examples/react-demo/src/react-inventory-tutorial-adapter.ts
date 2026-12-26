@@ -115,7 +115,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   };
   const cell = (code: string, field: string) => {
     const { grid } = surface();
-    const row = grid?.getRows().find((row: { getData: () => object }) => value(row.getData(), 'itemCode') === code);
+    const row = (grid?.getRows() as Array<{ getData: () => object; getCell: (field: string) => { getElement: () => HTMLElement } | undefined }> | undefined)?.find((row: { getData: () => object }) => value(row.getData(), 'itemCode') === code);
     return row?.getCell(field)?.getElement() as HTMLElement | undefined;
   };
   const resultValues = (grid: InventoryGridController, code: string): ResultValues => {
@@ -253,7 +253,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   const synchronize = (grid: InventoryGridController, root: HTMLElement, rendered: InventorySnapshot, shownPayload: Pick<SavePayload, 'changes'>) => {
     const report = grid.getStateReport();
     const expected = inventorySnapshot(report);
-    const visibleOrder: unknown[] = grid.getRows('active').map((row: { getData: () => object }) => value(row.getData(), 'itemCode'));
+    const visibleOrder: unknown[] = (grid.getRows('active') as Array<{ getData: () => object }>).map((row: { getData: () => object }) => value(row.getData(), 'itemCode'));
     const standardOrder = visibleOrder.length === inventoryRows.length && visibleOrder.every((code, index) => code === inventoryRows[index].itemCode);
     const statusRow = report.rows.find(row => value(row.after, 'itemCode') === 'ITM-1005');
     presentation?.(standardOrder, expected.onHold === 1 && value(statusRow?.after ?? {}, 'status') === 'HOLD');

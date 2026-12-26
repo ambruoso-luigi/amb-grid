@@ -117,9 +117,9 @@ export const createPopupMethods = ({ rowMethods, columnMethods }) => ({
      * modify grouped data or AMB Grid CRUD state. `true` means opening was
      * delegated; `false` means the component or popup operation is unavailable.
      *
-     * @param {object} group - Runtime Group Component obtained through AMB Grid APIs.
-     * @param {*} contents - Supported popup contents forwarded unchanged.
-     * @param {*} [position] - Popup position forwarded unchanged.
+     * @param {unknown} group - Runtime Group Component obtained through AMB Grid APIs.
+     * @param {AMBPopupContent} contents - Supported popup contents forwarded unchanged.
+     * @param {AMBPopupPosition} [position] - Popup position forwarded unchanged.
      * @returns {boolean} `true` when delegated, otherwise `false`.
      */
     showGroupPopup(group, contents, position) {

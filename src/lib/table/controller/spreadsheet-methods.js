@@ -53,7 +53,7 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * key or Sheet Component. The method returns false when no matching sheet
      * is available according to the runtime Spreadsheet implementation.
      *
-     * @param {*} [sheetLookup] - Sheet key, Sheet Component or supported lookup.
+     * @param {unknown} [sheetLookup] - Sheet key, Sheet Component or supported lookup.
      * @returns {object|false} Matching Sheet Component, or false when unavailable.
      */
     getSheet(...args) {
@@ -68,8 +68,8 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * without transformations, including an empty string. Reading it does not
      * modify sheet data or AMB Grid CRUD state.
      *
-     * @param {object} sheet - Sheet Component obtained through the AMB Grid API.
-     * @returns {*|false} Runtime sheet title, or `false` when the component or operation is unavailable.
+     * @param {unknown} sheet - Sheet Component obtained through the AMB Grid API.
+     * @returns {unknown} Runtime sheet title, or `false` when the component or operation is unavailable.
      */
     getSheetTitle(sheet) {
         return readSheet(sheet, 'getTitle');
@@ -86,9 +86,9 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * not modified directly. The component result is returned unchanged;
      * `false` means the component or operation is unavailable.
      *
-     * @param {object} sheet - Sheet Component obtained through the AMB Grid API.
-     * @param {*} title - Runtime sheet title forwarded unchanged.
-     * @returns {*|false} Sheet Component result, or `false` when unavailable.
+     * @param {unknown} sheet - Sheet Component obtained through the AMB Grid API.
+     * @param {unknown} title - Runtime sheet title forwarded unchanged.
+     * @returns {void|false} No return value on delegation, or `false` when unavailable.
      */
     setSheetTitle(sheet, title) {
         if (!sheet || typeof sheet.setTitle !== 'function') return false;
@@ -109,9 +109,9 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * CRUD state. The component result is returned directly; `false` means the
      * component or operation is unavailable.
      *
-     * @param {object} sheet - Sheet Component obtained through the AMB Grid API.
-     * @param {*} rows - Runtime spreadsheet row count forwarded unchanged.
-     * @returns {*|false} Sheet Component result, or `false` when unavailable.
+     * @param {unknown} sheet - Sheet Component obtained through the AMB Grid API.
+     * @param {unknown} rows - Runtime spreadsheet row count forwarded unchanged.
+     * @returns {void|false} No return value on delegation, or `false` when unavailable.
      */
     setSheetRows(sheet, rows) {
         if (!sheet || typeof sheet.setRows !== 'function') return false;
@@ -133,9 +133,9 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * component result is returned directly; `false` means the component or
      * operation is unavailable.
      *
-     * @param {object} sheet - Sheet Component obtained through the AMB Grid API.
-     * @param {*} columns - Runtime spreadsheet column count forwarded unchanged.
-     * @returns {*|false} Sheet Component result, or `false` when unavailable.
+     * @param {unknown} sheet - Sheet Component obtained through the AMB Grid API.
+     * @param {unknown} columns - Runtime spreadsheet column count forwarded unchanged.
+     * @returns {void|false} No return value on delegation, or `false` when unavailable.
      */
     setSheetColumns(sheet, columns) {
         if (!sheet || typeof sheet.setColumns !== 'function') return false;
@@ -151,8 +151,8 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * without string, number or other transformations. Reading it does not
      * modify sheet data or AMB Grid CRUD state.
      *
-     * @param {object} sheet - Sheet Component obtained through the AMB Grid API.
-     * @returns {*|false} Runtime sheet key, or `false` when the component or operation is unavailable.
+     * @param {unknown} sheet - Sheet Component obtained through the AMB Grid API.
+     * @returns {unknown} Runtime sheet key, or `false` when the component or operation is unavailable.
      */
     getSheetKey(sheet) {
         return readSheet(sheet, 'getKey');
@@ -168,7 +168,7 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * use explicitly designed AMB Grid APIs instead. Reading the definition does
      * not modify sheet data or AMB Grid CRUD state.
      *
-     * @param {object} sheet - Sheet Component obtained through the AMB Grid API.
+     * @param {unknown} sheet - Sheet Component obtained through the AMB Grid API.
      * @returns {object|false} Runtime sheet definition, or `false` when the component or operation is unavailable.
      */
     getSheetDefinition(sheet) {
@@ -185,8 +185,8 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * Reading sheet data does not generate a CRUD payload or modify sheet
      * state.
      *
-     * @param {*} [sheetLookup] - Sheet key, Sheet Component or supported lookup.
-     * @returns {Array<Array<*>>|false} Sheet matrix data, or false when unavailable.
+     * @param {unknown} [sheetLookup] - Sheet key, Sheet Component or supported lookup.
+     * @returns {unknown[][]|false} Sheet matrix data, or false when unavailable.
      */
     getSheetData(...args) {
         return table.getSheetData(...args);
@@ -201,7 +201,7 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * Spreadsheet data is separate from the standard AMB Grid object-row CRUD
      * workflow and does not synchronize row state or save payloads.
      *
-     * @param {...*} args - Sheet lookup and matrix data, or only matrix data.
+     * @param {...unknown[]} args - Sheet lookup and matrix data, or only matrix data.
      * @returns {void|false} False when no matching sheet is available.
      */
     setSheetData(...args) {
@@ -214,7 +214,7 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * Omit the lookup to clear the active sheet, or pass a supported sheet
      * lookup. Clearing spreadsheet data does not reset AMB Grid CRUD state.
      *
-     * @param {*} [sheetLookup] - Sheet key, Sheet Component or supported lookup.
+     * @param {unknown} [sheetLookup] - Sheet key, Sheet Component or supported lookup.
      * @returns {void|false} False when no matching sheet is available.
      */
     clearSheet(...args) {
@@ -247,7 +247,7 @@ export const createSpreadsheetMethods = ({ table }) => ({
     /**
      * Makes a spreadsheet sheet active.
      *
-     * @param {*} [sheetLookup] - Sheet key, component or supported lookup.
+     * @param {unknown} [sheetLookup] - Sheet key, component or supported lookup.
      * @returns {void|false} False when no matching sheet is available.
      */
     activeSheet(...args) {
@@ -260,7 +260,7 @@ export const createSpreadsheetMethods = ({ table }) => ({
      * The runtime keeps at least one sheet available and manages any change to
      * the active sheet.
      *
-     * @param {*} [sheetLookup] - Sheet key, component or supported lookup.
+     * @param {unknown} [sheetLookup] - Sheet key, component or supported lookup.
      * @returns {void}
      */
     removeSheet(...args) {

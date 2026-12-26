@@ -86,8 +86,8 @@ export const createGroupingMethods = ({ table }) => ({
      * normal AMB Grid workflows. Data and CRUD state are not modified. `false`
      * indicates the component or operation is unavailable.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
-     * @returns {*|false} Runtime group key, or `false` when unavailable.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
+     * @returns {unknown} Runtime group key, or `false` when unavailable.
      */
     getGroupKey(group) {
         return readGroup(group, 'getKey');
@@ -102,8 +102,8 @@ export const createGroupingMethods = ({ table }) => ({
      * Grid workflows. Data and CRUD state are not modified. `false` indicates
      * the component or operation is unavailable.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
-     * @returns {*|false} Runtime grouping field, or `false` when unavailable.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
+     * @returns {unknown} Runtime grouping field, or `false` when unavailable.
      */
     getGroupField(group) {
         return readGroup(group, 'getField');
@@ -117,7 +117,7 @@ export const createGroupingMethods = ({ table }) => ({
      * Grid behavior and workflows. Data and CRUD state are not modified. `false`
      * indicates the component or operation is unavailable.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
      * @returns {Element|false} Runtime group DOM element, or `false` when unavailable.
      */
     getGroupElement(group) {
@@ -133,8 +133,8 @@ export const createGroupingMethods = ({ table }) => ({
      * workflows. Data and CRUD state are not modified. `false` indicates the
      * component or operation is unavailable.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
-     * @returns {Array<object>|false} Runtime Row Components, or `false` when unavailable.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
+     * @returns {object[]|false} Runtime Row Components, or `false` when unavailable.
      */
     getGroupRows(group) {
         return readGroup(group, 'getRows');
@@ -148,8 +148,8 @@ export const createGroupingMethods = ({ table }) => ({
      * bypass normal AMB Grid workflows. Data and CRUD state are not modified.
      * `false` indicates the component, relation or operation is unavailable.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
-     * @returns {Array<object>|false} Runtime child Group Components, or `false` when unavailable.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
+     * @returns {object[]|false} Runtime child Group Components, or `false` when unavailable.
      */
     getGroupSubGroups(group) {
         return readGroup(group, 'getSubGroups');
@@ -163,7 +163,7 @@ export const createGroupingMethods = ({ table }) => ({
      * AMB Grid workflows. Data and CRUD state are not modified. `false`
      * indicates the component, relation or operation is unavailable.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
      * @returns {object|false} Runtime parent Group Component, or `false` when unavailable.
      */
     getGroupParent(group) {
@@ -180,8 +180,8 @@ export const createGroupingMethods = ({ table }) => ({
      * modified. `false` indicates the component or operation is unavailable, or
      * the group is currently not visible.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
-     * @returns {boolean|false} Runtime visibility state, or `false` when unavailable.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
+     * @returns {boolean} Runtime visibility state, or `false` when unavailable.
      */
     isGroupVisible(group) {
         return readGroup(group, 'isVisible');
@@ -196,7 +196,7 @@ export const createGroupingMethods = ({ table }) => ({
      * indicates the component or operation is unavailable. `true` indicates the
      * action was delegated to the runtime component.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
      * @returns {boolean} `true` when delegated, or `false` when unavailable.
      */
     showGroup(group) {
@@ -212,7 +212,7 @@ export const createGroupingMethods = ({ table }) => ({
      * indicates the component or operation is unavailable. `true` indicates the
      * action was delegated to the runtime component.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
      * @returns {boolean} `true` when delegated, or `false` when unavailable.
      */
     hideGroup(group) {
@@ -228,7 +228,7 @@ export const createGroupingMethods = ({ table }) => ({
      * indicates the component or operation is unavailable. `true` indicates the
      * action was delegated to the runtime component.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
      * @returns {boolean} `true` when delegated, or `false` when unavailable.
      */
     toggleGroup(group) {
@@ -243,12 +243,13 @@ export const createGroupingMethods = ({ table }) => ({
      * `undefined`. This can only change the displayed scroll position. It does
      * not rebuild grouping or modify row data and AMB Grid CRUD state. `false`
      * indicates the component or operation is unavailable. Otherwise, the
-     * runtime scroll result is returned directly.
+     * returned Promise resolves after scrolling or rejects when the group is
+     * not visible in the current display rows.
      *
-     * @param {object} group - Group Component obtained through AMB Grid.
-     * @param {*} position - Runtime scroll position forwarded unchanged.
-     * @param {*} ifVisible - Runtime visibility behavior forwarded unchanged.
-     * @returns {*|false} Runtime scroll result, or `false` when unavailable.
+     * @param {unknown} group - Group Component obtained through AMB Grid.
+     * @param {unknown} [position] - Runtime scroll position forwarded unchanged.
+     * @param {unknown} [ifVisible] - Runtime visibility behavior forwarded unchanged.
+     * @returns {Promise<void>|false} Scroll completion, or `false` when unavailable.
      */
     scrollToGroup(group, position, ifVisible) {
         if (!group || typeof group.scrollTo !== 'function') {

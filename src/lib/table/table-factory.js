@@ -1157,26 +1157,26 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {object} table - Internal table engine instance for advanced integrations. Prefer controller methods for normal usage.
  * @property {CrudHelper} crud - Advanced, compatible access to the CRUD layer. Prefer direct controller methods for normal reports and save payloads.
  * @property {AMBGridGetColumnDefinitions} getColumnDefinitions - Return the current grid column definitions.
- * @property {Function} getColumns - Return current column components.
- * @property {Function} getColumn - Return one column component using a supported lookup.
+ * @property {(includeGroups?: boolean) => object[]} getColumns - Return current column components.
+ * @property {(columnLookup: unknown) => object|false} getColumn - Return one column component using a supported lookup.
  * @property {AMBGridUpdateColumnDefinition} updateColumnDefinition - Update one application data column and synchronize its AMB Grid runtime configuration.
  * @property {AMBGridAddColumn} addColumn - Add one top-level application data column through the managed AMB Grid column pipeline.
  * @property {AMBGridDeleteColumn} deleteColumn - Remove one top-level application data column while preserving AMB Grid row data and CRUD tracking.
  * @property {AMBGridSetColumns} setColumns - Replace the complete application column tree through the managed AMB Grid column pipeline.
  * @property {AMBGridGetColumnDefinition} getColumnDefinition - Return the runtime definition for one column.
- * @property {Function} getColumnElement - Return the runtime DOM element for one column.
+ * @property {(columnLookup: unknown) => Element|false} getColumnElement - Return the runtime DOM element for one column.
  * @property {AMBGridReadColumnValue} getColumnField - Return the runtime field for one column.
- * @property {Function} getColumnCells - Return runtime Cell Components for one column.
- * @property {Function} validateColumnCells - Run native validation for one column's cells and return true or the failed Cell Components, not an AMB report.
- * @property {Function} getColumnRanges - Return selected Range Components overlapping one column.
+ * @property {(columnLookup: unknown) => object[]|false} getColumnCells - Return runtime Cell Components for one column.
+ * @property {(columnLookup: unknown) => true|object[]|false} validateColumnCells - Run native validation for one column's cells and return true or the failed Cell Components, not an AMB report.
+ * @property {(columnLookup: unknown) => object[]|false} getColumnRanges - Return selected Range Components overlapping one column.
  * @property {AMBGridColumnVisible} isColumnVisible - Return the runtime visibility state for one column.
  * @property {AMBGridGetColumnWidth} getColumnWidth - Return the runtime width for one column.
  * @property {AMBGridSetColumnWidth} setColumnWidth - Set the runtime width for one column.
  * @property {AMBGridSetColumnTitle} setColumnTitle - Update only the runtime title of one resolved column.
- * @property {Function} getColumnSubColumns - Return runtime child Column Components for one column.
- * @property {Function} getColumnParent - Return the runtime parent Column Component for one column.
- * @property {Function} getNextColumn - Return the next runtime Column Component.
- * @property {Function} getPrevColumn - Return the previous runtime Column Component.
+ * @property {(columnLookup: unknown) => object[]|false} getColumnSubColumns - Return runtime child Column Components for one column.
+ * @property {(columnLookup: unknown) => object|false} getColumnParent - Return the runtime parent Column Component for one column.
+ * @property {(columnLookup: unknown) => object|false} getNextColumn - Return the next runtime Column Component.
+ * @property {(columnLookup: unknown) => object|false} getPrevColumn - Return the previous runtime Column Component.
  * @property {AMBGridReadColumnValue} getColumnDownloadTitle - Return the runtime title used for column downloads.
  * @property {AMBGridGetColumnLayout} getColumnLayout - Return the current persistable column layout.
  * @property {AMBGridSetColumnLayout} setColumnLayout - Apply a persistent column layout.
@@ -1187,31 +1187,31 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridMoveColumn} moveColumn - Move a grid column relative to another column.
  * @property {AMBGridGetSelectedData} getSelectedRows - Return selected row data using the existing AMB Grid compatibility behavior.
  * @property {AMBGridGetSelectedData} getSelectedData - Return the data objects for the selected rows.
- * @property {Function} getSelectedRowComponents - Return the components for the selected rows.
+ * @property {() => object[]} getSelectedRowComponents - Return the components for the selected rows.
  * @property {AMBGridClearSelection} clearSelection - Clear the complete row selection.
  * @property {AMBGridRowBooleanOperation} isRowSelected - Return whether one AMB Grid row is selected.
  * @property {AMBGridRowBooleanOperation} selectRow - Select one row by backend id or AMB temporary id.
  * @property {AMBGridRowBooleanOperation} deselectRow - Deselect one row by backend id or AMB temporary id.
  * @property {AMBGridRowBooleanOperation} toggleSelectRow - Toggle one row using a backend or AMB temporary identifier.
- * @property {Function} addRange - Add a selected range between two cell components.
- * @property {Function} getRanges - Return the current selected cell-range components.
- * @property {Function} getRangesData - Return data grouped by selected cell range.
- * @property {Function} getRangeElement - Return the runtime DOM element for one selected range.
- * @property {Function} getRangeData - Return runtime data for one selected range.
- * @property {Function} clearRangeValues - Clear application fields in one selected range through grouped AMB CRUD updates.
- * @property {Function} getRangeCells - Return runtime Cell Components for one selected range.
- * @property {Function} getRangeStructuredCells - Return structured runtime Cell Components for one selected range.
- * @property {Function} getRangeRows - Return runtime Row Components for one selected range.
- * @property {Function} getRangeColumns - Return runtime Column Components for one selected range.
- * @property {Function} getRangeBounds - Return the runtime bounds structure for one selected range.
- * @property {Function} getRangeTopEdge - Return the runtime top edge value for one selected range.
- * @property {Function} getRangeBottomEdge - Return the runtime bottom edge value for one selected range.
- * @property {Function} getRangeLeftEdge - Return the runtime left edge value for one selected range.
- * @property {Function} getRangeRightEdge - Return the runtime right edge value for one selected range.
- * @property {Function} setRangeBounds - Update both runtime bounds of one selected range.
- * @property {Function} setRangeStartBound - Update the runtime start bound of one selected range.
- * @property {Function} setRangeEndBound - Update the runtime end bound of one selected range.
- * @property {Function} removeRange - Remove one selected range from the runtime selection.
+ * @property {(topLeftCell?: unknown, bottomRightCell?: unknown) => object} addRange - Add a selected range between two cell components.
+ * @property {() => object[]} getRanges - Return the current selected cell-range components.
+ * @property {() => Record<string, unknown>[][]} getRangesData - Return data grouped by selected cell range.
+ * @property {(range: unknown) => Element|false} getRangeElement - Return the runtime DOM element for one selected range.
+ * @property {(range: unknown) => unknown} getRangeData - Return runtime data for one selected range.
+ * @property {(range: unknown) => object[]|false} clearRangeValues - Clear application fields in one selected range through grouped AMB CRUD updates.
+ * @property {(range: unknown) => object[][]|false} getRangeCells - Return runtime Cell Components for one selected range.
+ * @property {(range: unknown) => object[][]|false} getRangeStructuredCells - Return structured runtime Cell Components for one selected range.
+ * @property {(range: unknown) => object[]|false} getRangeRows - Return runtime Row Components for one selected range.
+ * @property {(range: unknown) => object[]|false} getRangeColumns - Return runtime Column Components for one selected range.
+ * @property {(range: unknown) => unknown} getRangeBounds - Return the runtime bounds structure for one selected range.
+ * @property {(range: unknown) => number|false} getRangeTopEdge - Return the runtime top edge value for one selected range.
+ * @property {(range: unknown) => number|false} getRangeBottomEdge - Return the runtime bottom edge value for one selected range.
+ * @property {(range: unknown) => number|false} getRangeLeftEdge - Return the runtime left edge value for one selected range.
+ * @property {(range: unknown) => number|false} getRangeRightEdge - Return the runtime right edge value for one selected range.
+ * @property {(range: unknown, start: unknown, end: unknown) => boolean} setRangeBounds - Update both runtime bounds of one selected range.
+ * @property {(range: unknown, start: unknown) => boolean} setRangeStartBound - Update the runtime start bound of one selected range.
+ * @property {(range: unknown, end: unknown) => boolean} setRangeEndBound - Update the runtime end bound of one selected range.
+ * @property {(range: unknown) => boolean} removeRange - Remove one selected range from the runtime selection.
  * @property {AMBGridSetSearchQuery} setSearchQuery - Set the global search query.
  * @property {AMBGridSearchAction} clearSearch - Clear global search state.
  * @property {AMBGridGetSearchState} getSearchState - Return search query and selected search fields.
@@ -1243,30 +1243,30 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridUpdateOrAddData} updateOrAddData - Update existing managed rows or add missing rows through the AMB Grid CRUD lifecycle.
  * @property {AMBGridClearData} clearData - Remove every runtime row and register an empty AMB Grid CRUD baseline.
  * @property {AMBGridSearchData} searchData - Return row data matching a filter definition.
- * @property {Function} getSheetDefinitions - Return the current spreadsheet sheet definitions.
- * @property {Function} getSheets - Return the current spreadsheet Sheet Components.
- * @property {Function} getSheet - Return one spreadsheet Sheet Component.
- * @property {Function} getSheetTitle - Return the runtime title of one spreadsheet sheet.
- * @property {Function} setSheetTitle - Set the runtime title of one spreadsheet sheet.
- * @property {Function} setSheetRows - Set the runtime row count of one spreadsheet sheet.
- * @property {Function} setSheetColumns - Set the runtime column count of one spreadsheet sheet.
- * @property {Function} getSheetKey - Return the runtime key of one spreadsheet sheet.
- * @property {Function} getSheetDefinition - Return the runtime definition of one spreadsheet sheet.
- * @property {Function} getSheetData - Return matrix data for a spreadsheet sheet.
- * @property {Function} setSheetData - Replace matrix data for a spreadsheet sheet.
- * @property {Function} clearSheet - Clear matrix data from a spreadsheet sheet.
- * @property {Function} setSheets - Replace the current spreadsheet sheets.
- * @property {Function} addSheet - Add a spreadsheet sheet.
- * @property {Function} activeSheet - Make a spreadsheet sheet active.
- * @property {Function} removeSheet - Remove a spreadsheet sheet.
- * @property {Function} clearCellEdited - Clear native edited markers from cells.
- * @property {Function} clearCellEditedMarker - Clear the native edited marker of one AMB-resolved cell without changing CRUD state.
- * @property {Function} clearCellValidation - Clear native validation markers from cells.
- * @property {Function} clearCellValidationMarker - Clear the native validation marker of one AMB-resolved cell without clearing AMB errors.
- * @property {Function} getEditedCells - Return cells marked as edited by the grid.
- * @property {Function} getInvalidCells - Return cells marked as invalid by the grid.
- * @property {Function} isCellEdited - Read a native edited marker independently from CRUD state and save payloads.
- * @property {Function} isCellValid - Read native runtime validation state independently from AMB Grid validation.
+ * @property {() => object[]} getSheetDefinitions - Return the current spreadsheet sheet definitions.
+ * @property {() => object[]} getSheets - Return the current spreadsheet Sheet Components.
+ * @property {(sheetLookup?: unknown) => object|false} getSheet - Return one spreadsheet Sheet Component.
+ * @property {(sheet: unknown) => unknown} getSheetTitle - Return the runtime title of one spreadsheet sheet.
+ * @property {(sheet: unknown, title: unknown) => void|false} setSheetTitle - Set the runtime title of one spreadsheet sheet.
+ * @property {(sheet: unknown, rows: unknown) => void|false} setSheetRows - Set the runtime row count of one spreadsheet sheet.
+ * @property {(sheet: unknown, columns: unknown) => void|false} setSheetColumns - Set the runtime column count of one spreadsheet sheet.
+ * @property {(sheet: unknown) => unknown} getSheetKey - Return the runtime key of one spreadsheet sheet.
+ * @property {(sheet: unknown) => object|false} getSheetDefinition - Return the runtime definition of one spreadsheet sheet.
+ * @property {(sheetLookup?: unknown) => unknown[][]|false} getSheetData - Return matrix data for a spreadsheet sheet.
+ * @property {(...args: unknown[]) => void|false} setSheetData - Replace matrix data for a spreadsheet sheet.
+ * @property {(sheetLookup?: unknown) => void|false} clearSheet - Clear matrix data from a spreadsheet sheet.
+ * @property {(sheets: object[]) => object[]} setSheets - Replace the current spreadsheet sheets.
+ * @property {(sheetDefinition: object) => object} addSheet - Add a spreadsheet sheet.
+ * @property {(sheetLookup?: unknown) => void|false} activeSheet - Make a spreadsheet sheet active.
+ * @property {(sheetLookup?: unknown) => void} removeSheet - Remove a spreadsheet sheet.
+ * @property {(cells?: object|object[]|false|null|0|'') => void} clearCellEdited - Clear native edited markers from cells.
+ * @property {(rowIdentifier: unknown, column: unknown) => boolean} clearCellEditedMarker - Clear the native edited marker of one AMB-resolved cell without changing CRUD state.
+ * @property {(cells?: object|object[]|false|null|0|'') => void} clearCellValidation - Clear native validation markers from cells.
+ * @property {(rowIdentifier: unknown, column: unknown) => boolean} clearCellValidationMarker - Clear the native validation marker of one AMB-resolved cell without clearing AMB errors.
+ * @property {() => object[]} getEditedCells - Return cells marked as edited by the grid.
+ * @property {() => object[]} getInvalidCells - Return cells marked as invalid by the grid.
+ * @property {(rowIdentifier: unknown, column: unknown) => boolean} isCellEdited - Read a native edited marker independently from CRUD state and save payloads.
+ * @property {(rowIdentifier: unknown, column: unknown) => boolean|object[]} isCellValid - Read native runtime validation state independently from AMB Grid validation.
  * @property {(rowId: string|number, field: string, index?: number) => boolean} openImageViewer - Synchronously request opening of a connected rendered cell by backend or temporary row id and zero-based index. Returns false if invalid, unavailable or closed by a reentrant callback; no scrolling or image-load completion is implied.
  * @property {() => boolean} imageViewerNext - Request the next photograph without wrapping; false when unavailable or at the last photograph. Does not wait for loading.
  * @property {() => boolean} imageViewerPrevious - Request the previous photograph without wrapping; false when unavailable or at the first photograph. Does not wait for loading.
@@ -1311,26 +1311,26 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {CrudHelper['validateAll']} validate - Validate AMB-managed rows and return the structured AMB Grid validation report.
  * @property {CrudHelper['validateChanges']} validateChanges - Validate AMB rows with pending insert or update changes.
  * @property {CrudHelper['validateRow']} validateRow - Validate one AMB-managed row by backend or temporary identifier.
- * @property {Function} getRows - Return row components in the requested range.
- * @property {Function} getRow - Return a row component by backend id, AMB temporary id, or supported lookup value.
- * @property {Function} getRowGroup - Return the row's runtime Group Component, or `false`.
+ * @property {(...args: unknown[]) => object[]} getRows - Return row components in the requested range.
+ * @property {(identifier: unknown) => object|false} getRow - Return a row component by backend id, AMB temporary id, or supported lookup value.
+ * @property {(identifier: unknown) => object|false} getRowGroup - Return the row's runtime Group Component, or `false`.
  * @property {AMBGridReadRowData} getRowData - Return managed data for one row by backend id, AMB temporary id, or supported lookup value.
  * @property {AMBGridReadRowIndex} getRowIndex - Return the identifying index value for one row.
- * @property {Function} getNextRow - Return the next row component relative to one row, or `false`.
- * @property {Function} getPrevRow - Return the previous row component relative to one row, or `false`.
- * @property {Function} getRowElement - Return the runtime DOM element for one row.
- * @property {Function} getRowCells - Return the Cell Components for one row.
- * @property {Function} validateRowCells - Run native cell validation for one row, distinct from the structured AMB `validateRow` result.
- * @property {Function} getRowRanges - Return selected Range Components overlapping one row.
- * @property {Function} getRowCell - Return one Cell Component from a row.
+ * @property {(identifier: unknown) => object|false} getNextRow - Return the next row component relative to one row, or `false`.
+ * @property {(identifier: unknown) => object|false} getPrevRow - Return the previous row component relative to one row, or `false`.
+ * @property {(identifier: unknown) => Element|false} getRowElement - Return the runtime DOM element for one row.
+ * @property {(identifier: unknown) => object[]|false} getRowCells - Return the Cell Components for one row.
+ * @property {(identifier: unknown) => true|object[]|false} validateRowCells - Run native cell validation for one row, distinct from the structured AMB `validateRow` result.
+ * @property {(identifier: unknown) => object[]|false} getRowRanges - Return selected Range Components overlapping one row.
+ * @property {(identifier: unknown, column: unknown) => object|false} getRowCell - Return one Cell Component from a row.
  * @property {AMBGridReadCellValue} getCellValue - Return the runtime value for one cell.
  * @property {AMBGridSetCellValue} setCellValue - Update one resolved cell through AMB CRUD tracking and validation.
  * @property {AMBGridReadCellValue} getCellOldValue - Return the previous runtime value for one cell.
  * @property {AMBGridRestoreCellValue} restoreCellOldValue - Apply the previous runtime cell value through AMB CRUD tracking.
  * @property {AMBGridReadCellValue} getCellInitialValue - Return the initial runtime value for one cell.
  * @property {AMBGridRestoreCellValue} restoreCellInitialValue - Apply the initial runtime cell value through AMB CRUD tracking.
- * @property {Function} getCellRanges - Return selected Range Components overlapping one cell.
- * @property {Function} validateCell - Run native validation for one cell, distinct from AMB validation reports.
+ * @property {(rowIdentifier: unknown, column: unknown) => object[]|false} getCellRanges - Return selected Range Components overlapping one cell.
+ * @property {(rowIdentifier: unknown, column: unknown) => true|object[]|false} validateCell - Run native validation for one cell, distinct from AMB validation reports.
  * @property {AMBGridCellEditOperation} editCell - Attempt runtime editing with normal AMB editability checks, without replacing CRUD APIs.
  * @property {AMBGridCellEditOperation} cancelCellEdit - Cancel only the active runtime cell editor, without replacing CRUD APIs.
  * @property {AMBGridNavigateCell} navigateCellPrev - Navigate to the previous editable cell starting from the cell resolved through its row and column.
@@ -1339,10 +1339,10 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridNavigateCell} navigateCellRight - Navigate right from the cell resolved through its row and column.
  * @property {AMBGridNavigateCell} navigateCellUp - Navigate upward from the cell resolved through its row and column.
  * @property {AMBGridNavigateCell} navigateCellDown - Navigate downward from the cell resolved through its row and column.
- * @property {Function} getCellElement - Return the runtime DOM element for one cell.
+ * @property {(rowIdentifier: unknown, column: unknown) => Element|false} getCellElement - Return the runtime DOM element for one cell.
  * @property {AMBGridReadCellValue} getCellField - Return the runtime field for one cell.
- * @property {Function} getCellColumn - Return the Column Component for one cell.
- * @property {Function} getCellRow - Return the Row Component for one cell.
+ * @property {(rowIdentifier: unknown, column: unknown) => object|false} getCellColumn - Return the Column Component for one cell.
+ * @property {(rowIdentifier: unknown, column: unknown) => object|false} getCellRow - Return the Row Component for one cell.
  * @property {AMBGridReadCellData} getCellData - Return runtime row data in the context of one cell.
  * @property {AMBGridReadCellValue} getCellType - Return the runtime type for one cell.
  * @property {AMBGridCheckCellHeight} checkCellHeight - Check the runtime height for one cell.
@@ -1355,15 +1355,15 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridRowBooleanOperation} collapseTreeRow - Collapse one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
  * @property {AMBGridRowBooleanOperation} toggleTreeRow - Toggle one Data Tree row when Data Tree is enabled, returning `true` only when delegated.
  * @property {AMBGridAddTreeChild} addTreeChild - Add a managed child row through the AMB Grid CRUD lifecycle.
- * @property {Function} getTreeParent - Return the Data Tree parent Row Component, or `false` when unavailable or at a root row.
- * @property {Function} getTreeChildren - Return the direct Data Tree child Row Components, or `false` when unavailable.
+ * @property {(identifier: unknown) => object|false} getTreeParent - Return the Data Tree parent Row Component, or `false` when unavailable or at a root row.
+ * @property {(identifier: unknown) => object[]|false} getTreeChildren - Return the direct Data Tree child Row Components, or `false` when unavailable.
  * @property {AMBGridRowBooleanOperation} isTreeExpanded - Return the Data Tree runtime expanded state, or `false` when unavailable.
  * @property {AMBGridWatchRowPosition} watchRowPosition - Register a callback for runtime display-position changes of one AMB-resolved row.
  * @property {AMBGridGetRowPosition} getRowPosition - Return the one-based position of a row.
- * @property {Function} getRowFromPosition - Return the row component at a numerical position.
+ * @property {(...args: unknown[]) => object|false} getRowFromPosition - Return the row component at a numerical position.
  * @property {AMBGridMoveRow} moveRow - Move one managed row relative to another in a flat grid and realign technical row numbering.
  * @property {AMBGridScrollToRow} scrollToRow - Scroll vertically to a grid row.
- * @property {Function} searchRows - Return row components matching a filter definition.
+ * @property {(...args: unknown[]) => object[]} searchRows - Return row components matching a filter definition.
  * @property {AMBGridNavigate} navigatePrev - Move to the previous editable cell.
  * @property {AMBGridNavigate} navigateNext - Move to the next editable cell.
  * @property {AMBGridNavigate} navigateLeft - Move to the editable cell on the left.
@@ -1371,22 +1371,22 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridNavigate} navigateUp - Move to the corresponding cell in the previous row.
  * @property {AMBGridNavigate} navigateDown - Move to the corresponding cell in the next row.
  * @property {AMBGridGetGroupedData} getGroupedData - Return data in the current grouped output order.
- * @property {Function} getGroups - Return the current top-level group components.
- * @property {Function} getGroupKey - Return the runtime key for a group.
- * @property {Function} getGroupField - Return the runtime grouping field for a group.
- * @property {Function} getGroupElement - Return the runtime DOM element for a group.
- * @property {Function} getGroupRows - Return runtime Row Components for a group.
- * @property {Function} getGroupSubGroups - Return runtime child Group Components for a group.
- * @property {Function} getGroupParent - Return the runtime parent Group Component for a group.
- * @property {Function} isGroupVisible - Return the runtime visibility state for a group.
- * @property {Function} showGroup - Show a runtime group component.
- * @property {Function} hideGroup - Hide a runtime group component.
- * @property {Function} toggleGroup - Toggle a runtime group component.
- * @property {Function} scrollToGroup - Scroll to a runtime group component.
+ * @property {() => object[]} getGroups - Return the current top-level group components.
+ * @property {(group: unknown) => unknown} getGroupKey - Return the runtime key for a group.
+ * @property {(group: unknown) => unknown} getGroupField - Return the runtime grouping field for a group.
+ * @property {(group: unknown) => Element|false} getGroupElement - Return the runtime DOM element for a group.
+ * @property {(group: unknown) => object[]|false} getGroupRows - Return runtime Row Components for a group.
+ * @property {(group: unknown) => object[]|false} getGroupSubGroups - Return runtime child Group Components for a group.
+ * @property {(group: unknown) => object|false} getGroupParent - Return the runtime parent Group Component for a group.
+ * @property {(group: unknown) => boolean} isGroupVisible - Return the runtime visibility state for a group.
+ * @property {(group: unknown) => boolean} showGroup - Show a runtime group component.
+ * @property {(group: unknown) => boolean} hideGroup - Hide a runtime group component.
+ * @property {(group: unknown) => boolean} toggleGroup - Toggle a runtime group component.
+ * @property {(group: unknown, position?: unknown, ifVisible?: unknown) => Promise<void>|false} scrollToGroup - Scroll to a runtime group component.
  * @property {(identifier: unknown, contents: AMBPopupContent, position?: AMBPopupPosition) => boolean} showRowPopup - Show a popup anchored to one resolved Row Component.
  * @property {(columnLookup: unknown, contents: AMBPopupContent, position?: AMBPopupPosition) => boolean} showColumnPopup - Show a popup anchored to one resolved Column Component.
  * @property {(rowIdentifier: unknown, column: unknown, contents: AMBPopupContent, position?: AMBPopupPosition) => boolean} showCellPopup - Show a popup anchored to one resolved Cell Component.
- * @property {Function} showGroupPopup - Show a popup anchored to a supplied Group Component.
+ * @property {(group: unknown, contents: AMBPopupContent, position?: AMBPopupPosition) => boolean} showGroupPopup - Show a popup anchored to a supplied Group Component.
  * @property {AMBGridSetGroupBy} setGroupBy - Change the runtime row grouping definition.
  * @property {AMBGridSetGroupValues} setGroupValues - Change the allowed values for grouping levels.
  * @property {AMBGridSetGroupStartOpen} setGroupStartOpen - Change the initial group opening definition.
@@ -1413,10 +1413,10 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridDownloadToTab} downloadToTab - Open generated export data in a new browser tab.
  * @property {AMBGridPrint} print - Print grid data using the current print configuration.
  * @property {AMBGridGetCalcResults} getCalcResults - Return the current column calculation results.
- * @property {Function} getCalcData - Return runtime data for one calculation row.
- * @property {Function} getCalcElement - Return the runtime DOM element for one calculation row.
- * @property {Function} getCalcCells - Return runtime Cell Components for one calculation row.
- * @property {Function} getCalcCell - Return one runtime Cell Component from a calculation row.
+ * @property {(calc: unknown, transform?: unknown) => unknown} getCalcData - Return runtime data for one calculation row.
+ * @property {(calc: unknown) => Element|false} getCalcElement - Return the runtime DOM element for one calculation row.
+ * @property {(calc: unknown) => object[]|false} getCalcCells - Return runtime Cell Components for one calculation row.
+ * @property {(calc: unknown, column: unknown) => object|false} getCalcCell - Return one runtime Cell Component from a calculation row.
  * @property {AMBGridRecalc} recalc - Recalculate the configured column calculations.
  * @property {(locale?: string|boolean) => void} setLocale - Change the locale used by the grid.
  * @property {() => string} getLocale - Return the current resolved grid locale.

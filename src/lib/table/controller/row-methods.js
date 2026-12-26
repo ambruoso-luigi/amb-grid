@@ -49,7 +49,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * Row components expose advanced operations. Mutating rows directly through
      * those components may bypass or interfere with AMB Grid CRUD tracking.
      *
-     * @param {...any} args - Optional arguments used to select the row range.
+     * @param {...unknown[]} args - Optional arguments used to select the row range.
      * @returns {object[]} Row components in the requested range.
      */
     getRows(...args) {
@@ -67,7 +67,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * directly through that component may bypass or interfere with AMB Grid CRUD
      * tracking.
      *
-     * @param {*} identifier - Backend id, AMB temporary id, or supported row lookup value.
+     * @param {unknown} identifier - Backend id, AMB temporary id, or supported row lookup value.
      * @returns {object|false} Matching row component, or `false` when no row is found.
      */
     getRow(identifier) {
@@ -87,7 +87,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * grouped or the operation is unavailable, and it does not modify grouping,
      * row data or CRUD state.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {object|false} Runtime Group Component, or `false`.
      */
     getRowGroup(identifier) {
@@ -162,7 +162,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * next row. The method also returns `false` when the row or operation is not
      * available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {object|false} Next managed row component, or `false`.
      */
     getNextRow(identifier) {
@@ -186,7 +186,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * previous row. The method also returns `false` when the row or operation is
      * not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {object|false} Previous managed row component, or `false`.
      */
     getPrevRow(identifier) {
@@ -211,7 +211,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * returned by identity, including falsy values produced by the engine. The
      * method returns `false` when the row or operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {Element|false} Runtime row DOM element, or `false` when unavailable.
      */
     getRowElement(identifier) {
@@ -237,7 +237,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * identity, including falsy values produced by the engine. The method
      * returns `false` when the row or operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {object[]|false} Row Cell Components, or `false` when unavailable.
      */
     getRowCells(identifier) {
@@ -255,7 +255,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * Cell Components. This is not the structured AMB result from
      * `grid.validateRow(...)`. `false` means the row or operation is unavailable.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {true|object[]|false} Native validation result, or `false`.
      */
     validateRowCells(identifier) {
@@ -289,7 +289,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * does not modify cell values, row data or CRUD state. `false` means the
      * row or operation is unavailable.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {object[]|false} Overlapping runtime Range Components, or `false`.
      */
     getRowRanges(identifier) {
@@ -316,8 +316,8 @@ export const createRowMethods = ({ table, crud }) => ({
      * column or cell is not available. The method also returns `false` when the
      * row or operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
-     * @param {*} column - Column lookup supported by the row component.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} column - Column lookup supported by the row component.
      * @returns {object|false} Matching Cell Component, or `false`.
      */
     getRowCell(identifier, column) {
@@ -608,7 +608,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * operation is not available, or when the underlying table engine reports
      * that the row is a root.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {object|false} Parent Row Component, or `false`.
      */
     getTreeParent(identifier) {
@@ -634,7 +634,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * component references. `false` is returned when Data Tree, the row or the
      * operation is not available.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup value.
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup value.
      * @returns {object[]|false} Direct child Row Components, or `false`.
      */
     getTreeChildren(identifier) {
@@ -737,7 +737,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * operations, so direct mutations may bypass or interfere with AMB Grid CRUD
      * tracking.
      *
-     * @param {...any} args - Position lookup arguments.
+     * @param {...unknown[]} args - Position lookup arguments.
      * @returns {object|false} Row component at the requested position, or `false`.
      */
     getRowFromPosition(...args) {
@@ -805,7 +805,7 @@ export const createRowMethods = ({ table, crud }) => ({
      * Returned components expose advanced runtime operations. Direct mutations
      * may bypass or interfere with AMB Grid CRUD tracking.
      *
-     * @param {...*} args - Filter definition arguments.
+     * @param {...unknown[]} args - Filter definition arguments.
      * @returns {object[]} Matching row components.
      */
     searchRows(...args) {
