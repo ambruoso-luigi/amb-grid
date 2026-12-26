@@ -40,7 +40,9 @@ const entries = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/even
 const typeSection = page.sections.find(section => section.id === 'related-types');
 if (!typeSection) throw new Error('Missing related types section');
 export const relatedTypes = {};
-for (const symbol of typeSection.symbols.filter(item => item.published)) {
+const publishedTypes = pages.flatMap(item => item.sections.flatMap(section => section.symbols))
+  .filter(symbol => symbol.published && /^(type|callback)\./.test(symbol.id));
+for (const symbol of publishedTypes) {
   const entry = entries.find(item => item.id === symbol.id);
   if (!entry || !['typedef', 'named-callback'].includes(entry.kind)) throw new Error(`Invalid related type ${symbol.id}`);
   const file = entry.source.split('#')[0];

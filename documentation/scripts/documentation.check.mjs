@@ -714,11 +714,14 @@ test('validates all real public inventories using one shared extraction', async 
   const navigationMethods = ['navigatePrev', 'navigateNext', 'navigateLeft', 'navigateRight', 'navigateUp', 'navigateDown', 'navigateCellPrev', 'navigateCellNext', 'navigateCellLeft', 'navigateCellRight', 'navigateCellUp', 'navigateCellDown'].map(name => `controller.${name}`).sort();
   const eventMethods = ['offCrud', 'on', 'off'].map(name => `controller.${name}`).sort();
   const historyMethods = ['getHistoryUndoSize', 'getHistoryRedoSize', 'clearHistory', 'undo', 'redo'].map(name => `controller.${name}`).sort();
+  const groupingMethods = ['getGroupedData', 'setGroupBy', 'setGroupValues', 'setGroupStartOpen', 'setGroupHeader', 'getCalcResults', 'recalc'].map(name => `controller.${name}`).sort();
+  const groupingTypes = ['AMBGroupHeaderDescriptor', 'AMBCalcValues', 'AMBGroupCalcResult', 'AMBCalcResults'].map(name => `type.${name}`);
+  const groupingCallbacks = ['AMBGroupByFunction', 'AMBGroupOpenCallback', 'AMBGroupHeaderCallback'].map(name => `callback.${name}`);
   const columnTypes = ['type.AMBColumnOptions', 'type.AMBColumnRuntimeDefinition', 'type.AMBColumnLayoutItem'];
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 149);
-  assert.equal(selectedController.length - publishedController.length, 35);
-  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...paginationMethods, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods].sort());
+  assert.equal(publishedController.length, 156);
+  assert.equal(selectedController.length - publishedController.length, 28);
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...paginationMethods, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
@@ -819,6 +822,19 @@ test('validates all real public inventories using one shared extraction', async 
     const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
     assert.equal(method.publicContract.status, 'resolved', id);
   }
+  for (const id of groupingMethods) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-grouping-calculations');
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase());
+    const method = normalized.categories.flatMap(group => group.methods).find(item => item.name === index.get(id).name);
+    assert.equal(method.publicContract.status, 'resolved', id);
+  }
+  for (const id of [...groupingTypes, ...groupingCallbacks]) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-grouping-calculations');
+    assert.equal(destination.anchor, `type-${index.get(id).name.toLowerCase()}`);
+    assert.ok(normalized.types.some(type => type.name === index.get(id).name));
+  }
   assert.deepEqual(system.publication.resolve('callback.AMBGridRowPositionCallback'), { pageId: 'controller-rows-cells', path: 'api/controller-rows-cells', anchor: 'type-ambgridrowpositioncallback' });
   for (const page of manifest.pages.filter(page => page.id !== 'grid-controller')) {
     assert.ok(page.title?.trim() && page.titleIt?.trim());
@@ -826,9 +842,9 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...groupingTypes, ...groupingCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
-        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes].includes(symbol.id) ? 'typedef' : 'method');
+        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, ...groupingCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes, ...groupingTypes].includes(symbol.id) ? 'typedef' : 'method');
       }
     }
   }
@@ -868,6 +884,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => navigationMethods.some(id => entry.id.startsWith(`${id}.`))).length, 60);
   assert.equal(catalogEntries.filter(entry => eventMethods.some(id => entry.id.startsWith(`${id}.`))).length, 17);
   assert.equal(catalogEntries.filter(entry => historyMethods.some(id => entry.id.startsWith(`${id}.`))).length, 15);
+  assert.equal(catalogEntries.filter(entry => [...groupingMethods, ...groupingTypes, ...groupingCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 52);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -965,6 +982,16 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(historyOutput.content.includes('../guides/validation-lifecycle-errors.md#validation'));
     assert.ok(historyOutput.content.includes('grid-controller.md#rollbackrow'));
     assert.ok(historyOutput.content.includes('controller-validation.md#validaterow'));
+    const groupingOutput = generated.find(item => item.path === `${locale}/api/controller-grouping-calculations.md`);
+    assert.ok(groupingOutput);
+    assert.equal(groupingOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-grouping-calculations.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const id of groupingMethods) assert.ok(groupingOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
+    for (const id of [...groupingTypes, ...groupingCallbacks]) assert.ok(groupingOutput.content.includes(`{#type-${index.get(id).name.toLowerCase()}}`));
+    for (const anchor of ['grouping', 'calculations']) assert.ok(groupingOutput.content.includes(`{#${anchor}}`));
+    assert.ok(groupingOutput.content.includes('../guides/column-calculations.md#lifecycle'));
+    assert.ok(groupingOutput.content.includes('../guides/security.md'));
+    assert.ok(groupingOutput.content.includes('grid-controller.md#rollbackrow'));
+    assert.ok(groupingOutput.content.includes('controller-columns-layout.md#type-ambcolumnoptions'));
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
     assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));

@@ -1,3 +1,5 @@
+/** @import { AMBGroupHeaderDescriptor, AMBGroupByFunction, AMBGroupOpenCallback, AMBGroupHeaderCallback } from '../table-factory.js' */
+
 /**
  * Reads a value from an AMB-provided runtime Group Component.
  *
@@ -44,17 +46,15 @@ const runGroupAction = (group, methodName) => {
  */
 export const createGroupingMethods = ({ table }) => ({
     /**
-     * Returns the current data in the runtime grouped output order.
+     * Returns the current data in grouped output order.
      *
-     * When grouping is active, the result contains group-header descriptors and
-     * row data in grouped display order. When grouping is inactive, the runtime
-     * returns the normal table data representation.
+     * Grouped output is a flat list of header descriptors and row data; nested
+     * group levels are represented by successive descriptors. Each descriptor
+     * contains `level`, `rowCount` and `headerContent`. Without grouping,
+     * normal row data are returned. This is neither a save payload nor a CRUD
+     * state report. Treat returned runtime data as read-only.
      *
-     * Group-header descriptors can contain properties such as `level`,
-     * `rowCount` and `headerContent`. This output is not an AMB Grid save payload
-     * and must not be used to infer CRUD state.
-     *
-     * @returns {Array} Current grouped data output.
+     * @returns {Array<object|AMBGroupHeaderDescriptor>} Grouped output or row data.
      */
     getGroupedData() {
         return table.getGroupedData();
@@ -261,14 +261,12 @@ export const createGroupingMethods = ({ table }) => ({
     /**
      * Changes the fields or functions used to group grid rows.
      *
-     * A string or function creates one grouping level, while an array creates
-     * multiple levels. Pass `false` to remove the current grouping.
+     * A field or callback defines one level; an array defines multiple levels.
+     * Pass `false` or `null` to disable grouping. Grouping changes the runtime
+     * organization without directly modifying row data or CRUD state.
      *
-     * Grouping changes the runtime row organization but does not directly
-     * modify row data or AMB Grid CRUD state.
-     *
-     * @param {string|Function|Array|false} groupBy - Runtime grouping definition.
-     * @returns {*} Result of changing the grouping definition.
+     * @param {string|AMBGroupByFunction|Array<string|AMBGroupByFunction>|false|null} groupBy - Runtime grouping definition.
+     * @returns {void} No return value.
      */
     setGroupBy(groupBy) {
         return table.setGroupBy(groupBy);
@@ -277,12 +275,12 @@ export const createGroupingMethods = ({ table }) => ({
     /**
      * Changes the allowed group values for each grouping level.
      *
-     * Rows whose values are outside the configured lists can be excluded from
-     * the visible grouped structure according to the runtime grouping behavior.
-     * This does not delete those rows or change their AMB Grid CRUD state.
+     * Provide an array of value arrays, one per level; `false` or `null`
+     * leaves a level unrestricted or clears the configuration. Rows excluded
+     * from the grouped structure are not deleted or marked CRUD deleted.
      *
-     * @param {Array} groupValues - Allowed values for each grouping level.
-     * @returns {*} Result of updating the allowed group values.
+     * @param {Array<unknown[]|false|null>|false|null} groupValues - Allowed values by level.
+     * @returns {void} No return value.
      */
     setGroupValues(groupValues) {
         return table.setGroupValues(groupValues);
@@ -291,26 +289,28 @@ export const createGroupingMethods = ({ table }) => ({
     /**
      * Changes the initial open state used when groups are generated.
      *
-     * The value can be a boolean, a callback, or a list of values for
-     * multi-level grouping. Existing and future group rendering follows the
-     * runtime grouping behavior.
+     * Supply a boolean or callback, or an array of those values by grouping level.
+     * This configures initial opening, not direct control of individual groups.
      *
-     * @param {boolean|Function|Array} groupStartOpen - Group opening definition.
-     * @returns {*} Result of updating the opening definition.
+     * @param {boolean|AMBGroupOpenCallback|Array<boolean|AMBGroupOpenCallback>|null} groupStartOpen - Initial opening definition.
+     * @returns {void} No return value.
      */
     setGroupStartOpen(groupStartOpen) {
         return table.setGroupStartOpen(groupStartOpen);
     },
 
     /**
-     * Changes the formatter used to generate group headers.
+     * Changes the generator used for group header content.
      *
-     * A callback can be supplied for one grouping level, or an array of
-     * callbacks for multi-level grouping. Callback identities and returned
-     * content are forwarded without AMB Grid transformations.
+     * Supply a callback or one per grouping level; `false` or `null` restores
+     * the default. Callbacks receive the key, row count, row values and runtime
+     * group value. During `getGroupedData()`, the latter two values can be
+     * runtime objects rather than row data and a public group component. Treat
+     * them as opaque. The returned string is interpreted as HTML, or a DOM node
+     * can be returned. The application must sanitize untrusted HTML.
      *
-     * @param {Function|Function[]} groupHeader - Group-header formatter definition.
-     * @returns {*} Result of updating the group-header definition.
+     * @param {AMBGroupHeaderCallback|AMBGroupHeaderCallback[]|false|null} groupHeader - Header generation definition.
+     * @returns {void} No return value.
      */
     setGroupHeader(groupHeader) {
         return table.setGroupHeader(groupHeader);

@@ -2459,7 +2459,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroupedData",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getGroups",
@@ -2659,7 +2659,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#setGroupBy",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setGroupValues",
@@ -2670,7 +2670,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#setGroupValues",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setGroupStartOpen",
@@ -2681,7 +2681,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#setGroupStartOpen",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setGroupHeader",
@@ -2692,7 +2692,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#setGroupHeader",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getHistoryUndoSize",
@@ -2934,7 +2934,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/calculation-methods.js#getCalcResults",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getCalcData",
@@ -2993,7 +2993,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/calculation-methods.js#recalc",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setLocale",

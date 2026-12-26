@@ -1,3 +1,5 @@
+/** @import { AMBCalcResults } from '../table-factory.js' */
+
 const readCalc = (calc, methodName, args = []) => {
     if (!calc) return false;
 
@@ -20,9 +22,10 @@ export const createCalculationMethods = ({ table }) => ({
     /**
      * Returns the current column calculation results.
      *
-     * For an ungrouped grid the result normally contains `top` and `bottom`
-     * calculation objects. Grouped grids can return a nested object keyed by
-     * group values.
+     * An ungrouped grid returns `top` and `bottom` field-value objects, empty
+     * when no calculations are present. With grouping, group keys map to objects
+     * containing `top`, `bottom` and recursive `groups`. Individual results
+     * depend on the configured column aggregations.
      *
      * The result reflects the current runtime calculation configuration and
      * dataset, excluding rows currently marked as CRUD `deleted`. Such rows
@@ -30,7 +33,7 @@ export const createCalculationMethods = ({ table }) => ({
      * should be treated as read-only and is not an AMB Grid save payload or
      * CRUD state report.
      *
-     * @returns {object} Current column calculation results.
+     * @returns {AMBCalcResults} Current column calculation results.
      */
     getCalcResults() {
         return table.getCalcResults();

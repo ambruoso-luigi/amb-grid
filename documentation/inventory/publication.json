@@ -1361,47 +1361,95 @@
       "titleIt": "Raggruppamento e calcoli",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "grouping",
+          "title": "Grouping",
+          "titleIt": "Raggruppamento",
           "symbols": [
             {
               "id": "controller.getGroupedData",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setGroupBy",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setGroupValues",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setGroupStartOpen",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.setGroupHeader",
               "selected": true,
-              "published": false
+              "published": true
             },
+            {
+              "id": "type.AMBGroupHeaderDescriptor",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBGroupByFunction",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBGroupOpenCallback",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBGroupHeaderCallback",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "calculations",
+          "title": "Column calculations",
+          "titleIt": "Calcoli delle colonne",
+          "symbols": [
             {
               "id": "controller.getCalcResults",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.recalc",
               "selected": true,
-              "published": false
+              "published": true
+            },
+            {
+              "id": "type.AMBCalcValues",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBGroupCalcResult",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBCalcResults",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload",
+        "controller.rollbackRow",
+        "type.AMBColumnOptions"
       ]
     },
     {

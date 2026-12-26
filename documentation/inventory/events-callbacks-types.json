@@ -478,6 +478,23 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridGetCalcResults",
+      "name": "AMBGridGetCalcResults",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetCalcResults",
+      "uses": [
+        "controller.getCalcResults",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBCalcResults"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridGetColumnDefinition",
       "name": "AMBGridGetColumnDefinition",
       "family": "Callbacks",
@@ -557,6 +574,23 @@
       "references": [
         "AMBFilterSnapshot",
         "AMBFilterSnapshotGroup"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridGetGroupedData",
+      "name": "AMBGridGetGroupedData",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridGetGroupedData",
+      "uses": [
+        "controller.getGroupedData",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBGroupHeaderDescriptor"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -1256,6 +1290,72 @@
       "documentation": "not-published"
     },
     {
+      "id": "callback.AMBGridSetGroupBy",
+      "name": "AMBGridSetGroupBy",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetGroupBy",
+      "uses": [
+        "controller.setGroupBy",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBGroupByFunction"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetGroupHeader",
+      "name": "AMBGridSetGroupHeader",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetGroupHeader",
+      "uses": [
+        "controller.setGroupHeader",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBGroupHeaderCallback"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetGroupStartOpen",
+      "name": "AMBGridSetGroupStartOpen",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetGroupStartOpen",
+      "uses": [
+        "controller.setGroupStartOpen",
+        "type.AMBTableController"
+      ],
+      "references": [
+        "AMBGroupOpenCallback"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "callback.AMBGridSetGroupValues",
+      "name": "AMBGridSetGroupValues",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGridSetGroupValues",
+      "uses": [
+        "controller.setGroupValues",
+        "type.AMBTableController"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "callback.AMBGridSetHeaderFilterValue",
       "name": "AMBGridSetHeaderFilterValue",
       "family": "Callbacks",
@@ -1541,6 +1641,7 @@
       "kind": "named-callback",
       "source": "src/lib/table/table-factory.js#AMBGroupByFunction",
       "uses": [
+        "controller.setGroupBy",
         "table.cellEditing",
         "table.columns",
         "table.data",
@@ -1563,11 +1664,42 @@
         "table.selectionColumn",
         "table.selector",
         "table.toolbar",
+        "type.AMBGridSetGroupBy",
         "type.AMBTableOptions"
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
+    },
+    {
+      "id": "callback.AMBGroupHeaderCallback",
+      "name": "AMBGroupHeaderCallback",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGroupHeaderCallback",
+      "uses": [
+        "controller.setGroupHeader",
+        "type.AMBGridSetGroupHeader"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "callback.AMBGroupOpenCallback",
+      "name": "AMBGroupOpenCallback",
+      "family": "Callbacks",
+      "category": "Named callable",
+      "kind": "named-callback",
+      "source": "src/lib/table/table-factory.js#AMBGroupOpenCallback",
+      "uses": [
+        "controller.setGroupStartOpen",
+        "type.AMBGridSetGroupStartOpen"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
     },
     {
       "id": "callback.AMBMultifieldApplyRecord",
@@ -2566,45 +2698,6 @@
         "detail.parsers.timeToPayload.option.options.emptyAs",
         "detail.parsers.timeToPayload.parameter.options",
         "namespace.parsers.timeToPayload"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "callback.inline.src.lib.table.controller.grouping-methods.js.setGroupBy.param.groupBy",
-      "name": "param.groupBy",
-      "family": "Callbacks",
-      "category": "Inline or generic",
-      "kind": "callback",
-      "source": "src/lib/table/controller/grouping-methods.js#setGroupBy",
-      "uses": [
-        "controller.setGroupBy"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "callback.inline.src.lib.table.controller.grouping-methods.js.setGroupHeader.param.groupHeader",
-      "name": "param.groupHeader",
-      "family": "Callbacks",
-      "category": "Inline or generic",
-      "kind": "callback",
-      "source": "src/lib/table/controller/grouping-methods.js#setGroupHeader",
-      "uses": [
-        "controller.setGroupHeader"
-      ],
-      "classification": "PUBLIC",
-      "documentation": "not-published"
-    },
-    {
-      "id": "callback.inline.src.lib.table.controller.grouping-methods.js.setGroupStartOpen.param.groupStartOpen",
-      "name": "param.groupStartOpen",
-      "family": "Callbacks",
-      "category": "Inline or generic",
-      "kind": "callback",
-      "source": "src/lib/table/controller/grouping-methods.js#setGroupStartOpen",
-      "uses": [
-        "controller.setGroupStartOpen"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"
@@ -3696,6 +3789,39 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.AMBCalcResults",
+      "name": "AMBCalcResults",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBCalcResults",
+      "uses": [
+        "controller.getCalcResults",
+        "type.AMBGridGetCalcResults"
+      ],
+      "references": [
+        "AMBCalcValues",
+        "AMBGroupCalcResult"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBCalcValues",
+      "name": "AMBCalcValues",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBCalcValues",
+      "uses": [
+        "type.AMBCalcResults",
+        "type.AMBGroupCalcResult"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
       "id": "type.AMBCellEditingOptions",
       "name": "AMBCellEditingOptions",
       "family": "Public Types",
@@ -4142,6 +4268,38 @@
       "source": "src/lib/table/table-factory.js#AMBGridValidationResult",
       "uses": [
         "type.AMBGridCellValidator"
+      ],
+      "references": [],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBGroupCalcResult",
+      "name": "AMBGroupCalcResult",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBGroupCalcResult",
+      "uses": [
+        "type.AMBCalcResults"
+      ],
+      "references": [
+        "AMBCalcValues",
+        "AMBGroupCalcResult"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "published"
+    },
+    {
+      "id": "type.AMBGroupHeaderDescriptor",
+      "name": "AMBGroupHeaderDescriptor",
+      "family": "Public Types",
+      "category": "Named AMB type",
+      "kind": "typedef",
+      "source": "src/lib/table/table-factory.js#AMBGroupHeaderDescriptor",
+      "uses": [
+        "controller.getGroupedData",
+        "type.AMBGridGetGroupedData"
       ],
       "references": [],
       "classification": "PUBLIC",
@@ -5409,11 +5567,13 @@
         "AMBGridEventCallback",
         "AMBGridFilterMutator",
         "AMBGridGetAjaxUrl",
+        "AMBGridGetCalcResults",
         "AMBGridGetColumnDefinition",
         "AMBGridGetColumnDefinitions",
         "AMBGridGetColumnLayout",
         "AMBGridGetColumnWidth",
         "AMBGridGetFilters",
+        "AMBGridGetGroupedData",
         "AMBGridGetHeaderFilterValue",
         "AMBGridGetHeaderFilters",
         "AMBGridGetPage",
@@ -5455,6 +5615,10 @@
         "AMBGridSetColumnWidth",
         "AMBGridSetColumns",
         "AMBGridSetFilter",
+        "AMBGridSetGroupBy",
+        "AMBGridSetGroupHeader",
+        "AMBGridSetGroupStartOpen",
+        "AMBGridSetGroupValues",
         "AMBGridSetHeaderFilterValue",
         "AMBGridSetHeight",
         "AMBGridSetMaxHeight",
@@ -7935,6 +8099,32 @@
       "documentation": "not-published"
     },
     {
+      "id": "type.inline.src.lib.table.controller.grouping-methods.js.setGroupHeader.param.groupHeader",
+      "name": "param.groupHeader",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/grouping-methods.js#setGroupHeader",
+      "uses": [
+        "controller.setGroupHeader"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.controller.grouping-methods.js.setGroupValues.param.groupValues",
+      "name": "param.groupValues",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/controller/grouping-methods.js#setGroupValues",
+      "uses": [
+        "controller.setGroupValues"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
       "id": "type.inline.src.lib.table.controller.history-methods.js.redo.returns.return",
       "name": "returns.return",
       "family": "Public Types",
@@ -8701,6 +8891,45 @@
       "source": "src/lib/table/table-factory.js#AMBGridSetColumnTitle",
       "uses": [
         "type.AMBGridSetColumnTitle"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetGroupBy.param.groupBy",
+      "name": "param.groupBy",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetGroupBy",
+      "uses": [
+        "type.AMBGridSetGroupBy"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetGroupHeader.param.groupHeader",
+      "name": "param.groupHeader",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetGroupHeader",
+      "uses": [
+        "type.AMBGridSetGroupHeader"
+      ],
+      "classification": "PUBLIC",
+      "documentation": "not-published"
+    },
+    {
+      "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetGroupValues.param.groupValues",
+      "name": "param.groupValues",
+      "family": "Public Types",
+      "category": "Inline structured or literal",
+      "kind": "inline-type",
+      "source": "src/lib/table/table-factory.js#AMBGridSetGroupValues",
+      "uses": [
+        "type.AMBGridSetGroupValues"
       ],
       "classification": "PUBLIC",
       "documentation": "not-published"

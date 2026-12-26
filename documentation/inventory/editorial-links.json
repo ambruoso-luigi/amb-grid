@@ -739,5 +739,22 @@
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
     "labels": { "it": "Validazione", "en": "Validation" }
+  },
+  {
+    "symbol": "controller.getCalcResults",
+    "path": "guides/column-calculations",
+    "anchor": "lifecycle",
+    "labels": { "it": "Calcoli delle colonne", "en": "Column calculations" }
+  },
+  {
+    "symbol": "controller.recalc",
+    "path": "guides/column-calculations",
+    "anchor": "lifecycle",
+    "labels": { "it": "Calcoli delle colonne", "en": "Column calculations" }
+  },
+  {
+    "symbol": "controller.setGroupHeader",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
   }
 ]

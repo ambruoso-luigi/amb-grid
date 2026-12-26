@@ -575,6 +575,86 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * A generated group header in the flat grouped data output.
+ * @typedef {object} AMBGroupHeaderDescriptor
+ * @property {number} level - Zero-based grouping level.
+ * @property {number} rowCount - Count supplied by the grouping engine.
+ * @property {string|Node} headerContent - Generated header content.
+ */
+
+/**
+ * Aggregation values keyed by column field.
+ * @typedef {Record<string, unknown>} AMBCalcValues
+ */
+
+/**
+ * Calculation results for a group and its child groups.
+ * @typedef {object} AMBGroupCalcResult
+ * @property {AMBCalcValues} top - Top calculations.
+ * @property {AMBCalcValues} bottom - Bottom calculations.
+ * @property {Record<string, AMBGroupCalcResult>} groups - Child groups keyed by group value.
+ */
+
+/**
+ * Table calculations or group results keyed by group value.
+ * @typedef {{[key: string]: AMBGroupCalcResult|AMBCalcValues|undefined, top?: AMBCalcValues, bottom?: AMBCalcValues}} AMBCalcResults
+ */
+
+/**
+ * Determine the initial open state of a group.
+ * @callback AMBGroupOpenCallback
+ * @param {unknown} value - Group key.
+ * @param {number} count - Number of rows.
+ * @param {object[]} data - Row data.
+ * @param {unknown} group - Runtime group value.
+ * @returns {boolean} Whether the group starts open.
+ */
+
+/**
+ * Generate content for a group header.
+ * @callback AMBGroupHeaderCallback
+ * @param {unknown} value - Group key.
+ * @param {number} count - Row count supplied by the runtime.
+ * @param {unknown[]} data - Runtime row values.
+ * @param {unknown} group - Runtime group value.
+ * @returns {string|Node} HTML string or DOM node.
+ */
+
+/**
+ * @callback AMBGridGetGroupedData
+ * @returns {Array<object|AMBGroupHeaderDescriptor>} Grouped output or row data.
+ */
+
+/**
+ * @callback AMBGridSetGroupBy
+ * @param {string|AMBGroupByFunction|Array<string|AMBGroupByFunction>|false|null} groupBy - Grouping definition.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridSetGroupValues
+ * @param {Array<unknown[]|false|null>|false|null} groupValues - Allowed values by level.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridSetGroupStartOpen
+ * @param {boolean|AMBGroupOpenCallback|Array<boolean|AMBGroupOpenCallback>|null} groupStartOpen - Initial opening definition.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridSetGroupHeader
+ * @param {AMBGroupHeaderCallback|AMBGroupHeaderCallback[]|false|null} groupHeader - Header generation definition.
+ * @returns {void}
+ */
+
+/**
+ * @callback AMBGridGetCalcResults
+ * @returns {AMBCalcResults} Current calculation results.
+ */
+
+/**
  * @callback AMBGridRecalc
  * @returns {void}
  */
@@ -1175,7 +1255,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridNavigate} navigateRight - Move to the editable cell on the right.
  * @property {AMBGridNavigate} navigateUp - Move to the corresponding cell in the previous row.
  * @property {AMBGridNavigate} navigateDown - Move to the corresponding cell in the next row.
- * @property {Function} getGroupedData - Return data in the current grouped output order.
+ * @property {AMBGridGetGroupedData} getGroupedData - Return data in the current grouped output order.
  * @property {Function} getGroups - Return the current top-level group components.
  * @property {Function} getGroupKey - Return the runtime key for a group.
  * @property {Function} getGroupField - Return the runtime grouping field for a group.
@@ -1192,10 +1272,10 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} showColumnPopup - Show a popup anchored to one resolved Column Component.
  * @property {Function} showCellPopup - Show a popup anchored to one resolved Cell Component.
  * @property {Function} showGroupPopup - Show a popup anchored to a supplied Group Component.
- * @property {Function} setGroupBy - Change the runtime row grouping definition.
- * @property {Function} setGroupValues - Change the allowed values for grouping levels.
- * @property {Function} setGroupStartOpen - Change the initial group opening definition.
- * @property {Function} setGroupHeader - Change the group-header formatter definition.
+ * @property {AMBGridSetGroupBy} setGroupBy - Change the runtime row grouping definition.
+ * @property {AMBGridSetGroupValues} setGroupValues - Change the allowed values for grouping levels.
+ * @property {AMBGridSetGroupStartOpen} setGroupStartOpen - Change the initial group opening definition.
+ * @property {AMBGridSetGroupHeader} setGroupHeader - Change the group-header formatter definition.
  * @property {AMBGridHistoryCount} getHistoryUndoSize - Return the number of actions available for undo.
  * @property {AMBGridHistoryCount} getHistoryRedoSize - Return the number of actions available for redo.
  * @property {AMBGridClearHistory} clearHistory - Clear the native interaction history without changing AMB Grid CRUD state.
@@ -1217,7 +1297,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} download - Download grid data using a configured downloader.
  * @property {Function} downloadToTab - Open generated export data in a new browser tab.
  * @property {Function} print - Print grid data using the current print configuration.
- * @property {Function} getCalcResults - Return the current column calculation results.
+ * @property {AMBGridGetCalcResults} getCalcResults - Return the current column calculation results.
  * @property {Function} getCalcData - Return runtime data for one calculation row.
  * @property {Function} getCalcElement - Return the runtime DOM element for one calculation row.
  * @property {Function} getCalcCells - Return runtime Cell Components for one calculation row.
@@ -1355,6 +1435,7 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Compute the grouping key for one row.
  * @callback AMBGroupByFunction
  * @param {object} data - Row data.
  * @returns {unknown} Group key.

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "callback.AMBGroupByFunction.description",
+    "hash": "e48a7a735565417a22f622d17316b13851778c9f4474ef47b36a66d21a8278f7",
+    "text": "Calcola la chiave di raggruppamento per una riga."
+  },
+  {
+    "id": "callback.AMBGroupByFunction.params.data",
+    "hash": "b934b6bb883062bfb1cbb299096b55a86f4d027e91c53f4420a2e4640ff9551c",
+    "text": "Dati della riga."
+  },
+  {
+    "id": "callback.AMBGroupByFunction.returns",
+    "hash": "3b56816389d75c8f7dffbb1b4495fe89db681ed251b510c4371411e93eaa7d6c",
+    "text": "Chiave del gruppo."
+  },
+  {
+    "id": "callback.AMBGroupHeaderCallback.description",
+    "hash": "802f5721ed597b4c2be39b756e255df10cba750ef0e474d909778800062e3fd3",
+    "text": "Genera il contenuto dell’intestazione di un gruppo."
+  },
+  {
+    "id": "callback.AMBGroupHeaderCallback.params.count",
+    "hash": "9f463971273f0e65a24ecc3adc0dd3b2e2ff24f81c534dfdff6b943d41395d1d",
+    "text": "Conteggio delle righe fornito dal runtime."
+  },
+  {
+    "id": "callback.AMBGroupHeaderCallback.params.data",
+    "hash": "29267e3cf8a00b7e2dcc07e92345f704115f3e481a97dbd12f91fe61b3c7e4b8",
+    "text": "Valori runtime delle righe."
+  },
+  {
+    "id": "callback.AMBGroupHeaderCallback.params.group",
+    "hash": "9dd117c1b785d17c654a4917ec209d4c68618297840467dcbd3b295bb5bb3ea7",
+    "text": "Valore runtime del gruppo."
+  },
+  {
+    "id": "callback.AMBGroupHeaderCallback.params.value",
+    "hash": "3b56816389d75c8f7dffbb1b4495fe89db681ed251b510c4371411e93eaa7d6c",
+    "text": "Chiave del gruppo."
+  },
+  {
+    "id": "callback.AMBGroupHeaderCallback.returns",
+    "hash": "20f736838991221a323ffff0fbfa579f388deb047b8725dbc8259d4fde5e8096",
+    "text": "Stringa HTML o nodo DOM."
+  },
+  {
+    "id": "callback.AMBGroupOpenCallback.description",
+    "hash": "7f9b9a64a932f8ae2450c4bb64c9a75db594d6b118d41609773a7e76ae79ed3b",
+    "text": "Determina lo stato iniziale di apertura di un gruppo."
+  },
+  {
+    "id": "callback.AMBGroupOpenCallback.params.count",
+    "hash": "4a87694026610506946de708db28d5c4d60cc914fbbc5779a8d90a5505de2c21",
+    "text": "Numero di righe."
+  },
+  {
+    "id": "callback.AMBGroupOpenCallback.params.data",
+    "hash": "b934b6bb883062bfb1cbb299096b55a86f4d027e91c53f4420a2e4640ff9551c",
+    "text": "Dati della riga."
+  },
+  {
+    "id": "callback.AMBGroupOpenCallback.params.group",
+    "hash": "9dd117c1b785d17c654a4917ec209d4c68618297840467dcbd3b295bb5bb3ea7",
+    "text": "Valore runtime del gruppo."
+  },
+  {
+    "id": "callback.AMBGroupOpenCallback.params.value",
+    "hash": "3b56816389d75c8f7dffbb1b4495fe89db681ed251b510c4371411e93eaa7d6c",
+    "text": "Chiave del gruppo."
+  },
+  {
+    "id": "callback.AMBGroupOpenCallback.returns",
+    "hash": "f82514126d239e7f7696309e1d9575451d81112a1ccee53b2bc586c160ea085f",
+    "text": "Indica se il gruppo inizia aperto."
+  },
+  {
+    "id": "controller.getCalcResults.description",
+    "hash": "28b7b2598ad31394059745a74f68341bd0311850bb3257afd25061338e98b378",
+    "text": "Restituisce i risultati correnti dei calcoli delle colonne.\n\nUna griglia non raggruppata restituisce oggetti campo-valore `top` e `bottom`, vuoti quando non ci sono calcoli. Con il raggruppamento, le chiavi dei gruppi corrispondono a oggetti contenenti `top`, `bottom` e `groups` ricorsivi. I singoli risultati dipendono dalle aggregazioni configurate nelle colonne.\n\nIl risultato riflette la configurazione runtime e il dataset corrente, escluse le righe marcate CRUD `deleted`. Queste restano disponibili per report CRUD, payload di salvataggio e rollback. Tratta il risultato come sola lettura: non è un payload AMB Grid né un report dello stato CRUD."
+  },
+  {
+    "id": "controller.getCalcResults.implementation.returns",
+    "hash": "68c92d1d871b2b80b6da0ab98b3292b55131cea72da24944aee03efff51507f1",
+    "text": "Risultati correnti dei calcoli delle colonne."
+  },
+  {
+    "id": "controller.getCalcResults.returns",
+    "hash": "68c92d1d871b2b80b6da0ab98b3292b55131cea72da24944aee03efff51507f1",
+    "text": "Risultati correnti dei calcoli delle colonne."
+  },
+  {
+    "id": "controller.getGroupedData.description",
+    "hash": "57eb16f645effa473dfe3f3a0b4aa7d3523645b52718f7b307463f1ff5421585",
+    "text": "Restituisce i dati correnti nell’ordine raggruppato.\n\nIl risultato raggruppato è un elenco piatto di descrittori delle intestazioni e dati delle righe; i livelli annidati sono rappresentati da descrittori successivi. Ogni descrittore contiene `level`, `rowCount` e `headerContent`. Senza raggruppamento sono restituiti i normali dati delle righe. Non è un payload di salvataggio né un report dello stato CRUD. Tratta i dati runtime restituiti come sola lettura."
+  },
+  {
+    "id": "controller.getGroupedData.implementation.returns",
+    "hash": "13aa8b79859e7040a92ef64b5a670f1385c99fd12d72c915eece262aa4811523",
+    "text": "Risultato raggruppato o dati delle righe."
+  },
+  {
+    "id": "controller.getGroupedData.returns",
+    "hash": "13aa8b79859e7040a92ef64b5a670f1385c99fd12d72c915eece262aa4811523",
+    "text": "Risultato raggruppato o dati delle righe."
+  },
+  {
+    "id": "controller.recalc.description",
+    "hash": "13bb500de5e50ec95a45f2169a1dc23ce4bf5cc8e150062df6c5e384a9633e60",
+    "text": "Ricalcola i calcoli configurati sulle colonne.\n\nLa griglia risolve righe, gruppi, funzioni di calcolo e parametri secondo la configurazione runtime corrente, escluse le righe marcate CRUD `deleted`. L’operazione non modifica direttamente i dati delle righe o lo stato CRUD di AMB Grid.\n\nUsa separatamente `getCalcResults()` per ottenere l’oggetto aggiornato dei risultati."
+  },
+  {
+    "id": "controller.setGroupBy.description",
+    "hash": "35d43e4372ec4c838965f3b0ddc88801d0ce232a20b434eb3082ccbd1f3c19a3",
+    "text": "Modifica i campi o le funzioni usati per raggruppare le righe della griglia.\n\nUn campo o callback definisce un livello; un array definisce più livelli. Passa `false` o `null` per disabilitare il raggruppamento. Il raggruppamento cambia l’organizzazione runtime senza modificare direttamente i dati delle righe o lo stato CRUD."
+  },
+  {
+    "id": "controller.setGroupBy.implementation.params.groupBy",
+    "hash": "e25640343133d1077d5d20a182d183ffd83c4f72802eda0df142373c07975a5f",
+    "text": "Definizione di raggruppamento runtime."
+  },
+  {
+    "id": "controller.setGroupBy.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setGroupBy.params.groupBy",
+    "hash": "e25640343133d1077d5d20a182d183ffd83c4f72802eda0df142373c07975a5f",
+    "text": "Definizione di raggruppamento runtime."
+  },
+  {
+    "id": "controller.setGroupBy.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setGroupHeader.description",
+    "hash": "3115ff205f740c6c8158a44e2fad6bfed3e4e51d370a031944d28cd161ed489a",
+    "text": "Modifica il generatore del contenuto delle intestazioni dei gruppi.\n\nFornisci un callback o uno per livello di raggruppamento; `false` o `null` ripristina il valore predefinito. I callback ricevono la chiave, il conteggio delle righe, i valori delle righe e il valore runtime del gruppo. Durante `getGroupedData()`, gli ultimi due valori possono essere oggetti runtime anziché dati delle righe e un componente pubblico del gruppo. Trattali come opachi. La stringa restituita viene interpretata come HTML; in alternativa si può restituire un nodo DOM. L’applicazione deve sanificare l’HTML non attendibile."
+  },
+  {
+    "id": "controller.setGroupHeader.implementation.params.groupHeader",
+    "hash": "4c820ef35d512fc7ffcad12a4629b56648e0b5159afbddb2546d7507fb92adbb",
+    "text": "Definizione per generare le intestazioni."
+  },
+  {
+    "id": "controller.setGroupHeader.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setGroupHeader.params.groupHeader",
+    "hash": "4c820ef35d512fc7ffcad12a4629b56648e0b5159afbddb2546d7507fb92adbb",
+    "text": "Definizione per generare le intestazioni."
+  },
+  {
+    "id": "controller.setGroupHeader.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setGroupStartOpen.description",
+    "hash": "74088175b904889839eec1017616aa6882fd335e8dee660b85e2a9dce095dd10",
+    "text": "Modifica lo stato iniziale di apertura usato quando i gruppi vengono generati.\n\nFornisci un booleano o un callback, oppure un array di questi valori per livello di raggruppamento. Configura l’apertura iniziale, non il controllo diretto dei singoli gruppi."
+  },
+  {
+    "id": "controller.setGroupStartOpen.implementation.params.groupStartOpen",
+    "hash": "40065a2c94ed11e28bc1c40311840a8237f4af47ebbc8a48458c008176afc4f8",
+    "text": "Definizione di apertura iniziale."
+  },
+  {
+    "id": "controller.setGroupStartOpen.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setGroupStartOpen.params.groupStartOpen",
+    "hash": "40065a2c94ed11e28bc1c40311840a8237f4af47ebbc8a48458c008176afc4f8",
+    "text": "Definizione di apertura iniziale."
+  },
+  {
+    "id": "controller.setGroupStartOpen.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setGroupValues.description",
+    "hash": "d0b10707f0d11d6e3d7e8a19f584b5d5ab22449f6c8764b515c16028b21317a3",
+    "text": "Modifica i valori ammessi per ciascun livello di raggruppamento.\n\nFornisci un array di array di valori, uno per livello; `false` o `null` lascia un livello senza restrizioni o cancella la configurazione. Le righe escluse dalla struttura raggruppata non sono eliminate né marcate CRUD deleted."
+  },
+  {
+    "id": "controller.setGroupValues.implementation.params.groupValues",
+    "hash": "be354c5ae36a3db75a08c31ab402a6a390f4be4f89c38cdc874013b13a8e9bf2",
+    "text": "Valori ammessi per livello."
+  },
+  {
+    "id": "controller.setGroupValues.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.setGroupValues.params.groupValues",
+    "hash": "be354c5ae36a3db75a08c31ab402a6a390f4be4f89c38cdc874013b13a8e9bf2",
+    "text": "Valori ammessi per livello."
+  },
+  {
+    "id": "controller.setGroupValues.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "type.AMBCalcResults.description",
+    "hash": "b71c0a215bf3fa2d109a035f0c95dd9481a53c7b08d9872542bf396564a344cc",
+    "text": "Calcoli della tabella o risultati dei gruppi indicizzati per valore del gruppo.\nLe ulteriori chiavi stringa accettano valori (AMBGroupCalcResult|AMBCalcValues|undefined)."
+  },
+  {
+    "id": "type.AMBCalcValues.description",
+    "hash": "ba361f9c1fbe66872cc43217c885dcd8fff2a60b872031f1167ce7b39ffc3fe3",
+    "text": "Valori aggregati indicizzati per campo della colonna."
+  },
+  {
+    "id": "type.AMBGroupCalcResult.description",
+    "hash": "ccf18f3f3c2ca96dd6fda476abfa91669b5d877aa4c109944ed2df63df0bf012",
+    "text": "Risultati dei calcoli per un gruppo e i suoi sottogruppi."
+  },
+  {
+    "id": "type.AMBGroupCalcResult.properties.bottom",
+    "hash": "48e83929772dacc51b0a545f189389024ab2d9dd81cd95fbdb24ec32d348c2f2",
+    "text": "Calcoli inferiori."
+  },
+  {
+    "id": "type.AMBGroupCalcResult.properties.groups",
+    "hash": "41cbe033dff06acb71f29591a898f80cffb480a5c98be7d9ff85dd8cb5be1abc",
+    "text": "Sottogruppi indicizzati per valore del gruppo."
+  },
+  {
+    "id": "type.AMBGroupCalcResult.properties.top",
+    "hash": "7af72ddbaed7eb2913a2b8495a74917ece0979aa7ddb9c2823ce694b5eb72b67",
+    "text": "Calcoli superiori."
+  },
+  {
+    "id": "type.AMBGroupHeaderDescriptor.description",
+    "hash": "9f4b1d9cad8457a72044d4a8baee4e7651478833f83b709841a144e7855e69b4",
+    "text": "Intestazione di gruppo generata nell’elenco piatto dei dati raggruppati."
+  },
+  {
+    "id": "type.AMBGroupHeaderDescriptor.properties.headerContent",
+    "hash": "f2769451c151b2cb8bf9f9f66af6779dda52b89a28e5a21decb42991e309d1be",
+    "text": "Contenuto generato dell’intestazione."
+  },
+  {
+    "id": "type.AMBGroupHeaderDescriptor.properties.level",
+    "hash": "e51117f8e5655f652e86bf2d2bef9a75ab1a5f88921c99942db9ea0e75fb43e0",
+    "text": "Livello di raggruppamento a partire da zero."
+  },
+  {
+    "id": "type.AMBGroupHeaderDescriptor.properties.rowCount",
+    "hash": "8b545aff2f7ec9b71964717b42894523cdd692691da6689965be108fbb8ee231",
+    "text": "Conteggio fornito dal motore di raggruppamento."
+  }
+]
