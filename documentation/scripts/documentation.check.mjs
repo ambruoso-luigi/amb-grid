@@ -681,7 +681,7 @@ test('controller publication retains notices for advanced methods and runtime re
     { id: 'controller.table', name: 'table', family: 'Grid Controller', kind: 'property', classification: 'RUNTIME_REFERENCE' }
   ];
   const index = new Map(entries.map(entry => [entry.id, entry]));
-  const manifest = { pages: [{ id: 'grid-controller', path: 'api/grid-controller', sections: [{ id: 'advanced', symbols: entries.map(entry => ({ id: entry.id, published: true, notice })) }] }] };
+  const manifest = { pages: [{ id: 'grid-controller', path: 'api/grid-controller', sections: [{ id: 'advanced-access', symbols: entries.map(entry => ({ id: entry.id, published: true, notice })) }] }] };
   const model = { categories: [{ methods: [{ name: 'advanced' }] }], types: [], properties: [{ name: 'table' }] };
   const state = publication(model, index, manifest);
   assert.deepEqual([...state.publishedMethods], ['advanced']);
