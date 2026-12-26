@@ -1,3 +1,5 @@
+/** @import { AMBPopupContent, AMBPopupPosition } from '../table-factory.js' */
+
 const showComponentPopup = (component, contents, position) => {
     if (!component || typeof component.popup !== 'function') return false;
 
@@ -29,9 +31,11 @@ export const createPopupMethods = ({ rowMethods, columnMethods }) => ({
      * modify row data or AMB Grid CRUD state. `true` means opening was
      * delegated; `false` means the row or popup operation is unavailable.
      *
-     * @param {*} identifier - AMB Grid row identifier or supported row lookup.
-     * @param {*} contents - Supported popup contents forwarded unchanged.
-     * @param {*} [position] - Popup position forwarded unchanged.
+     * This operation does not directly modify snapshots.
+     *
+     * @param {unknown} identifier - AMB Grid row identifier or supported row lookup.
+     * @param {AMBPopupContent} contents - Supported popup contents forwarded unchanged.
+     * @param {AMBPopupPosition} [position] - Popup position forwarded unchanged.
      * @returns {boolean} `true` when delegated, otherwise `false`.
      */
     showRowPopup(identifier, contents, position) {
@@ -55,9 +59,11 @@ export const createPopupMethods = ({ rowMethods, columnMethods }) => ({
      * modify data or AMB Grid CRUD state. `true` means opening was delegated;
      * `false` means the column or popup operation is unavailable.
      *
-     * @param {*} columnLookup - Supported column lookup forwarded unchanged.
-     * @param {*} contents - Supported popup contents forwarded unchanged.
-     * @param {*} [position] - Popup position forwarded unchanged.
+     * This operation does not directly modify snapshots.
+     *
+     * @param {unknown} columnLookup - Supported column lookup forwarded unchanged.
+     * @param {AMBPopupContent} contents - Supported popup contents forwarded unchanged.
+     * @param {AMBPopupPosition} [position] - Popup position forwarded unchanged.
      * @returns {boolean} `true` when delegated, otherwise `false`.
      */
     showColumnPopup(columnLookup, contents, position) {
@@ -81,10 +87,12 @@ export const createPopupMethods = ({ rowMethods, columnMethods }) => ({
      * modify cell values, row data or AMB Grid CRUD state. `true` means opening
      * was delegated; `false` means the cell or popup operation is unavailable.
      *
-     * @param {*} rowIdentifier - AMB Grid row identifier or supported row lookup.
-     * @param {*} column - Column lookup forwarded unchanged.
-     * @param {*} contents - Supported popup contents forwarded unchanged.
-     * @param {*} [position] - Popup position forwarded unchanged.
+     * This operation does not directly modify snapshots.
+     *
+     * @param {unknown} rowIdentifier - AMB Grid row identifier or supported row lookup.
+     * @param {unknown} column - Column lookup forwarded unchanged.
+     * @param {AMBPopupContent} contents - Supported popup contents forwarded unchanged.
+     * @param {AMBPopupPosition} [position] - Popup position forwarded unchanged.
      * @returns {boolean} `true` when delegated, otherwise `false`.
      */
     showCellPopup(rowIdentifier, column, contents, position) {

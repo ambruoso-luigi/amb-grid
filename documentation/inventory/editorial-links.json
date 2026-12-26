@@ -937,5 +937,25 @@
     "path": "guides/image-large-text-preview",
     "anchor": "images",
     "labels": { "it": "Formatter immagini", "en": "Image formatter" }
+  },
+  {
+    "symbol": "controller.showRowPopup",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.showColumnPopup",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.showCellPopup",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.alert",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
   }
 ]

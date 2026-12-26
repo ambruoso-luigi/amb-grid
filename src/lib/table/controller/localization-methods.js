@@ -12,13 +12,17 @@ export const createLocalizationMethods = ({ table }) => ({
      * Changes the locale used by the grid.
      *
      * The requested locale is resolved against the current `langs`
-     * configuration and the grid's built-in localization fallback behavior.
+     * configuration. `true` selects the browser language; false, an empty value,
+     * or an omitted value selects the default. Missing exact matches fall back
+     * to the language prefix, then to the default. The configured language
+     * overlays the default dictionary. No row data, snapshots or CRUD state
+     * is modified directly.
      *
      * This method updates localized table content only. AMB Grid validation,
      * toolbar, confirmation and floating-message texts remain controlled by
      * their dedicated configuration.
      *
-     * @param {string|boolean} locale - Locale code, default locale request or automatic detection flag.
+     * @param {string|boolean} [locale] - Locale code, default locale request or automatic detection flag.
      * @returns {void}
      */
     setLocale(...args) {
@@ -30,6 +34,8 @@ export const createLocalizationMethods = ({ table }) => ({
      *
      * The result represents the resolved runtime locale and can differ from
      * the original locale option when fallback or automatic detection is used.
+     *
+     * This operation does not directly modify row data, snapshots or CRUD state.
      *
      * @returns {string} Current resolved locale code.
      */
@@ -45,7 +51,9 @@ export const createLocalizationMethods = ({ table }) => ({
      * The returned object retains its runtime identity and should be treated
      * as read-only.
      *
-     * @returns {object} Current runtime language definition.
+     * This operation does not directly modify row data, snapshots or CRUD state.
+     *
+     * @returns {Record<string, unknown>} Current runtime language definition.
      */
     getLang() {
         return table.getLang();

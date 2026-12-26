@@ -1,0 +1,272 @@
+[
+  {
+    "id": "callback.AMBAlertContentFactory.description",
+    "hash": "8b0d2c9ec843de0dc797b9ba45aaf5e138eaf1d004235188f59afe1decbb928a",
+    "text": "Produce il contenuto dell?avviso."
+  },
+  {
+    "id": "callback.AMBAlertContentFactory.returns",
+    "hash": "48af0311059f2d82c8c48c342700dd5a043eb738125a6e40e855255240767c32",
+    "text": "HTML o elemento."
+  },
+  {
+    "id": "callback.AMBPopupContentFactory.description",
+    "hash": "e2fa941f961994652280a7f4ee667d6fd59ed6cd2d37cde882ca4ab4f44c91df",
+    "text": "Produce il contenuto del popup contestuale per il componente risolto."
+  },
+  {
+    "id": "callback.AMBPopupContentFactory.params.component",
+    "hash": "71ab7f6ae2a5088ed62583ad61cb4734c8cee8baaae1d712978718e26fe0d63a",
+    "text": "Componente risolto."
+  },
+  {
+    "id": "callback.AMBPopupContentFactory.params.event",
+    "hash": "190a1d68d577b5f8ad94402e000d7385d4bf8f0da0ef4548d2ac20b837354b71",
+    "text": "Evento del popup programmato."
+  },
+  {
+    "id": "callback.AMBPopupContentFactory.params.onRendered",
+    "hash": "048f17720fc13792f0606d1d96a516ce5b3aed4b2ae0f53529590a8ede3e5c75",
+    "text": "Registra una callback di rendering. TypeScript: <code>(callback: () =&gt; void) =&gt; void</code>."
+  },
+  {
+    "id": "callback.AMBPopupContentFactory.returns",
+    "hash": "48af0311059f2d82c8c48c342700dd5a043eb738125a6e40e855255240767c32",
+    "text": "HTML o elemento."
+  },
+  {
+    "id": "controller.alert.description",
+    "hash": "51a39a1b1dd6da0f446c780bc7983fa12f68d16b0785ed3e64b7846d5bf9c2cd",
+    "text": "Mostra un avviso modale sulla griglia.\n\nIl contenuto ? HTML, un elemento o una callback che restituisce uno di questi valori. Chi chiama deve sanitizzare l?HTML non attendibile. Il nome opzionale dello stile ? `msg` per impostazione predefinita. L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.\n\nGli avvisi della griglia sono distinti dai messaggi flottanti, dal feedback accessibile, dai dialoghi di conferma e dai messaggi di validazione AMB Grid."
+  },
+  {
+    "id": "controller.alert.implementation.params.content",
+    "hash": "9cf3ee70db49e8d331e7da4df56f0729ffa02b5bd55d01ddffc76528a4e1d2a3",
+    "text": "Testo, contenuto HTML o nodo DOM dell?avviso."
+  },
+  {
+    "id": "controller.alert.implementation.params.style",
+    "hash": "c1f0c2a0195b10b48902bac50893dd375574e09d5eb8c892c426fb4a3eb79eb5",
+    "text": "Nome opzionale dello stile dell?avviso."
+  },
+  {
+    "id": "controller.alert.params.content",
+    "hash": "9cf3ee70db49e8d331e7da4df56f0729ffa02b5bd55d01ddffc76528a4e1d2a3",
+    "text": "Testo, contenuto HTML o nodo DOM dell?avviso."
+  },
+  {
+    "id": "controller.alert.params.style",
+    "hash": "c1f0c2a0195b10b48902bac50893dd375574e09d5eb8c892c426fb4a3eb79eb5",
+    "text": "Nome opzionale dello stile dell?avviso."
+  },
+  {
+    "id": "controller.clearAlert.description",
+    "hash": "82dbafed1c0485c3351060300925ffd73798a184dc1c3d2b55a4e9befdfe9abe",
+    "text": "Rimuove l?avviso modale corrente della griglia.\n\nL?operazione agisce solo sull?overlay degli avvisi della griglia. Non cancella i messaggi flottanti, il feedback accessibile, i dialoghi di conferma o gli errori di validazione delle celle AMB Grid.\n\nL?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD."
+  },
+  {
+    "id": "controller.getLang.description",
+    "hash": "000f3902eb58a0ff4ee0e2c826b15f08e6c78260d8b2b157d8c3e09aee470212",
+    "text": "Restituisce il dizionario della lingua corrente.\n\nL?oggetto contiene i valori localizzati risolti per la lingua attiva, incluse le propriet? personalizzate della configurazione `langs`. L?oggetto mantiene la propria identit? e deve essere trattato come di sola lettura.\n\nL?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD."
+  },
+  {
+    "id": "controller.getLang.implementation.returns",
+    "hash": "ce40c2622397dc8440869cea8151f4af978b4d5403c18e02b202e2b61aa70a88",
+    "text": "Definizione della lingua corrente."
+  },
+  {
+    "id": "controller.getLang.returns",
+    "hash": "ce40c2622397dc8440869cea8151f4af978b4d5403c18e02b202e2b61aa70a88",
+    "text": "Definizione della lingua corrente."
+  },
+  {
+    "id": "controller.getLocale.description",
+    "hash": "13f3219dd9e9d90d4c65f5d640c5b3273736f51982b305cc2586e28922fff547",
+    "text": "Restituisce la lingua attualmente usata dalla griglia.\n\nIl risultato ? il codice risolto e pu? differire dall?opzione originale in caso di fallback o rilevamento automatico.\n\nL?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD."
+  },
+  {
+    "id": "controller.getLocale.implementation.returns",
+    "hash": "788fc6e33c9835c3cf19fbc7c14705717029bb3c4cbdb84893a57223386c0626",
+    "text": "Codice della lingua corrente risolta."
+  },
+  {
+    "id": "controller.getLocale.returns",
+    "hash": "788fc6e33c9835c3cf19fbc7c14705717029bb3c4cbdb84893a57223386c0626",
+    "text": "Codice della lingua corrente risolta."
+  },
+  {
+    "id": "controller.setLocale.description",
+    "hash": "221c227c0fd10aad8cd25739ce1a41d15450fcd7cffba82aa301dca3ca4e8d1c",
+    "text": "Cambia la lingua usata dalla griglia.\n\nLa lingua richiesta viene risolta rispetto alla configurazione `langs`. `true` seleziona la lingua del browser; false, un valore vuoto o omesso seleziona quella predefinita. Se manca una corrispondenza esatta si usa il prefisso della lingua, quindi la lingua predefinita. La lingua configurata integra il dizionario predefinito. Non modifica direttamente dati delle righe, snapshot o stato CRUD.\n\nIl metodo aggiorna solo i contenuti localizzati della griglia. I testi di validazione, barra degli strumenti, conferma e messaggi flottanti AMB Grid restano gestiti dalle rispettive configurazioni."
+  },
+  {
+    "id": "controller.setLocale.implementation.params.locale",
+    "hash": "b08274865ee161e739730dc55e0820a7af18052aaa382138dbebcfe76fda2de7",
+    "text": "Codice della lingua, richiesta della lingua predefinita o indicatore di rilevamento automatico."
+  },
+  {
+    "id": "controller.setLocale.params.locale",
+    "hash": "b08274865ee161e739730dc55e0820a7af18052aaa382138dbebcfe76fda2de7",
+    "text": "Codice della lingua, richiesta della lingua predefinita o indicatore di rilevamento automatico."
+  },
+  {
+    "id": "controller.showCellPopup.description",
+    "hash": "e34fa70f46d2f57b9ef98c523b27a6cdad503fb7c52c951e6eee06ca27e82487",
+    "text": "Apre un popup ancorato a una cella gestita.\n\nLa riga e la cella sono risolte tramite l?API delle righe AMB Grid, inoltrando senza modifiche identificativo e ricerca della colonna. Anche `contents` e `position` sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.\n\nHTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L?operazione non modifica valori delle celle, dati delle righe o stato CRUD AMB Grid. `true` indica la delega dell?apertura; `false` indica che la cella o l?operazione non ? disponibile.\n\nL?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD."
+  },
+  {
+    "id": "controller.showCellPopup.implementation.params.column",
+    "hash": "cb2f9f3c80b6f0fc004557d5bdff6a642bf9fed39b3b59f6f1dfe3f1e135a312",
+    "text": "Ricerca della colonna inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showCellPopup.implementation.params.contents",
+    "hash": "a491adbc0bca07685110dd27e835281788230275ff0d2ef6f505cfc7e3cff643",
+    "text": "Contenuti del popup supportati, inoltrati senza modifiche."
+  },
+  {
+    "id": "controller.showCellPopup.implementation.params.position",
+    "hash": "ffc71e15f2160ebc8c7fd754154f210e3a614144856937f2dc650d7f13431a73",
+    "text": "Posizione del popup inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showCellPopup.implementation.params.rowIdentifier",
+    "hash": "c1f489fe321e6ae7d2f12d8acfdcc241de75a7b2a8335ab3c0677842b8770028",
+    "text": "Identificativo AMB Grid o ricerca supportata della riga."
+  },
+  {
+    "id": "controller.showCellPopup.implementation.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` se delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.showCellPopup.params.column",
+    "hash": "cb2f9f3c80b6f0fc004557d5bdff6a642bf9fed39b3b59f6f1dfe3f1e135a312",
+    "text": "Ricerca della colonna inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showCellPopup.params.contents",
+    "hash": "a491adbc0bca07685110dd27e835281788230275ff0d2ef6f505cfc7e3cff643",
+    "text": "Contenuti del popup supportati, inoltrati senza modifiche."
+  },
+  {
+    "id": "controller.showCellPopup.params.position",
+    "hash": "ffc71e15f2160ebc8c7fd754154f210e3a614144856937f2dc650d7f13431a73",
+    "text": "Posizione del popup inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showCellPopup.params.rowIdentifier",
+    "hash": "c1f489fe321e6ae7d2f12d8acfdcc241de75a7b2a8335ab3c0677842b8770028",
+    "text": "Identificativo AMB Grid o ricerca supportata della riga."
+  },
+  {
+    "id": "controller.showCellPopup.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` se delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.showColumnPopup.description",
+    "hash": "2da0d431ac1aacfb919444a1649e1707067c7c6945383fbbd8c69d87d6405466",
+    "text": "Apre un popup ancorato a una colonna gestita.\n\nLa colonna ? risolta tramite la normale ricerca pubblica. `contents` e `position` sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.\n\nHTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L?operazione non modifica dati o stato CRUD AMB Grid. `true` indica la delega dell?apertura; `false` indica che la colonna o l?operazione non ? disponibile.\n\nL?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD."
+  },
+  {
+    "id": "controller.showColumnPopup.implementation.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Ricerca della colonna supportata, inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showColumnPopup.implementation.params.contents",
+    "hash": "a491adbc0bca07685110dd27e835281788230275ff0d2ef6f505cfc7e3cff643",
+    "text": "Contenuti del popup supportati, inoltrati senza modifiche."
+  },
+  {
+    "id": "controller.showColumnPopup.implementation.params.position",
+    "hash": "ffc71e15f2160ebc8c7fd754154f210e3a614144856937f2dc650d7f13431a73",
+    "text": "Posizione del popup inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showColumnPopup.implementation.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` se delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.showColumnPopup.params.columnLookup",
+    "hash": "b6be2fa6e030b8dff16a30ba9b90b22c0cd755924716e478720a3ceeed91aafa",
+    "text": "Ricerca della colonna supportata, inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showColumnPopup.params.contents",
+    "hash": "a491adbc0bca07685110dd27e835281788230275ff0d2ef6f505cfc7e3cff643",
+    "text": "Contenuti del popup supportati, inoltrati senza modifiche."
+  },
+  {
+    "id": "controller.showColumnPopup.params.position",
+    "hash": "ffc71e15f2160ebc8c7fd754154f210e3a614144856937f2dc650d7f13431a73",
+    "text": "Posizione del popup inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showColumnPopup.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` se delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.showRowPopup.description",
+    "hash": "1a3efc199aed6bd4819fcc13ce1a524dc28e3afdd3804b1be46a7ab542ca1929",
+    "text": "Apre un popup ancorato a una riga gestita.\n\nL?identificativo ? risolto tramite l?API delle righe AMB Grid. `contents` e `position` sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.\n\nHTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L?operazione non modifica dati delle righe o stato CRUD AMB Grid. `true` indica la delega dell?apertura; `false` indica che la riga o l?operazione non ? disponibile.\n\nL?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD."
+  },
+  {
+    "id": "controller.showRowPopup.implementation.params.contents",
+    "hash": "a491adbc0bca07685110dd27e835281788230275ff0d2ef6f505cfc7e3cff643",
+    "text": "Contenuti del popup supportati, inoltrati senza modifiche."
+  },
+  {
+    "id": "controller.showRowPopup.implementation.params.identifier",
+    "hash": "c1f489fe321e6ae7d2f12d8acfdcc241de75a7b2a8335ab3c0677842b8770028",
+    "text": "Identificativo AMB Grid o ricerca supportata della riga."
+  },
+  {
+    "id": "controller.showRowPopup.implementation.params.position",
+    "hash": "ffc71e15f2160ebc8c7fd754154f210e3a614144856937f2dc650d7f13431a73",
+    "text": "Posizione del popup inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showRowPopup.implementation.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` se delegata, altrimenti `false`."
+  },
+  {
+    "id": "controller.showRowPopup.params.contents",
+    "hash": "a491adbc0bca07685110dd27e835281788230275ff0d2ef6f505cfc7e3cff643",
+    "text": "Contenuti del popup supportati, inoltrati senza modifiche."
+  },
+  {
+    "id": "controller.showRowPopup.params.identifier",
+    "hash": "c1f489fe321e6ae7d2f12d8acfdcc241de75a7b2a8335ab3c0677842b8770028",
+    "text": "Identificativo AMB Grid o ricerca supportata della riga."
+  },
+  {
+    "id": "controller.showRowPopup.params.position",
+    "hash": "ffc71e15f2160ebc8c7fd754154f210e3a614144856937f2dc650d7f13431a73",
+    "text": "Posizione del popup inoltrata senza modifiche."
+  },
+  {
+    "id": "controller.showRowPopup.returns",
+    "hash": "56b5b88dfeaabdc5864099541f39b0873e300266f5cfaa10bd53b32088d650fc",
+    "text": "`true` se delegata, altrimenti `false`."
+  },
+  {
+    "id": "type.AMBAlertContent.description",
+    "hash": "1d3a00a9ac6237b9064f64d379a1d476a477b236bf3b7ae5eb42bead6bc88135",
+    "text": "HTML, elemento o funzione che produce il contenuto dell?avviso."
+  },
+  {
+    "id": "type.AMBPopupContent.description",
+    "hash": "8a8935993c2cba66a57f9a6b497a63d5db2f24566170edc2fafc892cd35b5cf3",
+    "text": "HTML, elemento o funzione che produce il contenuto del popup."
+  },
+  {
+    "id": "type.AMBPopupPosition.description",
+    "hash": "dd3261163363a539796a26f3217cd207de5f477c459306f81e574cfdb390091b",
+    "text": "Posizione del popup contestuale rispetto al componente. Il valore predefinito ? `center`."
+  }
+]

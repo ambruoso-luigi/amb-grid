@@ -723,11 +723,20 @@ test('validates all real public inventories using one shared extraction', async 
   const imageMethods = ['openImageViewer', 'closeImageViewer', 'isImageViewerOpen', 'getImageViewerState', 'imageViewerNext', 'imageViewerPrevious', 'imageViewerGoTo', 'imageViewerZoomIn', 'imageViewerZoomOut', 'imageViewerZoomTo', 'imageViewerActualSize', 'imageViewerReset', 'imageViewerPan', 'onImageViewer', 'offImageViewer'].map(name => `controller.${name}`).sort();
   const imageTypes = ['ImageViewerState', 'ImageItem', 'AMBImageViewerState', 'ImageViewerOrigin', 'ImageViewerEventName', 'ImageViewerSessionEvent', 'ImageViewerChangedEvent', 'ImageViewerLoadedEvent', 'ImageViewerErrorEvent', 'ImageViewerZoomedEvent', 'ImageViewerActualSizeEvent', 'ImageViewerResetEvent', 'ImageViewerActionEvent', 'ImageViewerPannedEvent', 'ImageViewerEvent', 'AMBImageViewerEventName', 'AMBImageViewerCallback'].map(name => `type.${name}`);
   const imageCallbacks = ['callback.ImageViewerCallback'];
+  const interfaceMethods = ['showRowPopup', 'showColumnPopup', 'showCellPopup', 'alert', 'clearAlert', 'setLocale', 'getLocale', 'getLang'].map(name => `controller.${name}`).sort();
+  const interfaceTypes = ['AMBPopupPosition', 'AMBPopupContent', 'AMBAlertContent'].map(name => `type.${name}`);
+  const interfaceCallbacks = ['AMBPopupContentFactory', 'AMBAlertContentFactory'].map(name => `callback.${name}`);
   const columnTypes = ['type.AMBColumnOptions', 'type.AMBColumnRuntimeDefinition', 'type.AMBColumnLayoutItem'];
   assert.equal(selectedController.length, 184);
-  assert.equal(publishedController.length, 176);
-  assert.equal(selectedController.length - publishedController.length, 8);
-  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...paginationMethods, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...exportMethods, ...imageMethods].sort());
+  assert.equal(publishedController.length, 184);
+  assert.deepEqual(publishedController, expectedPublicMethods);
+  const controllerDeclaration = docs.find(doc => doc.kind === 'typedef' && doc.name === 'AMBTableController');
+  for (const id of expectedPublicMethods) {
+    const property = controllerDeclaration.properties.find(item => item.name === index.get(id).name);
+    assert.ok(property, id);
+    assert.ok(!property.type?.names?.includes('Function'), `${id} must not use a generic Function type`);
+  }
+  assert.deepEqual(publishedController, [...existingMethods, ...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...paginationMethods, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...exportMethods, ...imageMethods, ...interfaceMethods].sort());
   for (const id of existingMethods) {
     const destination = system.publication.resolve(id);
     assert.equal(destination.path, 'api/grid-controller');
@@ -867,6 +876,11 @@ test('validates all real public inventories using one shared extraction', async 
     assert.equal(destination.anchor, `type-${index.get(id).name.toLowerCase()}`);
     assert.ok(normalized.types.some(type => type.name === index.get(id).name));
   }
+  for (const id of [...interfaceMethods, ...interfaceTypes, ...interfaceCallbacks]) {
+    const destination = system.publication.resolve(id);
+    assert.equal(destination.path, 'api/controller-interface');
+    assert.equal(destination.anchor, `${id.startsWith('controller.') ? '' : 'type-'}${index.get(id).name.toLowerCase()}`);
+  }
   assert.equal(normalized.types.find(type => type.name === 'ImageViewerChangedEvent').type, "ImageViewerState & {type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin}");
   assert.match(normalized.types.find(type => type.name === 'ImageViewerEvent').type, /ImageViewerActionEvent/);
   assert.deepEqual(system.publication.resolve('callback.AMBGridRowPositionCallback'), { pageId: 'controller-rows-cells', path: 'api/controller-rows-cells', anchor: 'type-ambgridrowpositioncallback' });
@@ -876,9 +890,9 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...groupingTypes, ...groupingCallbacks, ...exportMethods, ...exportTypes, ...exportCallbacks, ...imageMethods, ...imageTypes, ...imageCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
+        assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...groupingTypes, ...groupingCallbacks, ...exportMethods, ...exportTypes, ...exportCallbacks, ...imageMethods, ...imageTypes, ...imageCallbacks, ...interfaceMethods, ...interfaceTypes, ...interfaceCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
-        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, ...groupingCallbacks, ...exportCallbacks, ...imageCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes, ...groupingTypes, ...exportTypes, ...imageTypes].includes(symbol.id) ? 'typedef' : 'method');
+        assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, ...groupingCallbacks, ...exportCallbacks, ...imageCallbacks, ...interfaceCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes, ...groupingTypes, ...exportTypes, ...imageTypes, ...interfaceTypes].includes(symbol.id) ? 'typedef' : 'method');
       }
     }
   }
@@ -921,6 +935,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => [...groupingMethods, ...groupingTypes, ...groupingCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 52);
   assert.equal(catalogEntries.filter(entry => [...exportMethods, ...exportTypes, ...exportCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 61);
   assert.equal(catalogEntries.filter(entry => [...imageMethods, ...imageTypes, ...imageCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 106);
+  assert.equal(catalogEntries.filter(entry => [...interfaceMethods, ...interfaceTypes, ...interfaceCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 54);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -1049,6 +1064,13 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(imageOutput.content.includes("type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin"));
     assert.ok(imageOutput.content.includes("action: 'actualSize'"));
     assert.ok(imageOutput.content.includes("action: 'reset'"));
+    const interfaceOutput = generated.find(item => item.path === `${locale}/api/controller-interface.md`);
+    assert.ok(interfaceOutput);
+    assert.equal(interfaceOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-interface.md`), 'utf8').replace(/\r\n/g, '\n'));
+    for (const id of interfaceMethods) assert.ok(interfaceOutput.content.includes(`{#${index.get(id).name.toLowerCase()}}`));
+    for (const id of [...interfaceTypes, ...interfaceCallbacks]) assert.ok(interfaceOutput.content.includes(`{#type-${index.get(id).name.toLowerCase()}}`));
+    for (const anchor of ['contextual-popups', 'alerts', 'localization']) assert.ok(interfaceOutput.content.includes(`{#${anchor}}`));
+    assert.ok(interfaceOutput.content.includes('../guides/security.md'));
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
     assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));

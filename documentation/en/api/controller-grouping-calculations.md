@@ -193,7 +193,7 @@ type AMBGroupByFunction = (data: object) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1522)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1552)
 
 </div>
 

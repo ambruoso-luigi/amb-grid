@@ -1108,6 +1108,36 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Position of a contextual popup relative to its component. The default is `center`.
+ * @typedef {'left'|'right'|'top'|'bottom'|'center'} AMBPopupPosition
+ */
+
+/**
+ * Produces contextual popup content for the resolved component.
+ * @callback AMBPopupContentFactory
+ * @param {null} event - Programmatic popup event.
+ * @param {unknown} component - Resolved component.
+ * @param {(callback: () => void) => void} onRendered - Registers a rendering callback.
+ * @returns {string|HTMLElement} HTML or element.
+ */
+
+/**
+ * Popup HTML, element, or content factory.
+ * @typedef {string|HTMLElement|AMBPopupContentFactory} AMBPopupContent
+ */
+
+/**
+ * Produces alert content.
+ * @callback AMBAlertContentFactory
+ * @returns {string|HTMLElement} HTML or element.
+ */
+
+/**
+ * Alert HTML, element, or content factory.
+ * @typedef {string|HTMLElement|AMBAlertContentFactory} AMBAlertContent
+ */
+
+/**
  * Public controller returned by `AMB.table(...)`.
  *
  * The controller is the main AMB Grid API for data access, row operations,
@@ -1353,9 +1383,9 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} hideGroup - Hide a runtime group component.
  * @property {Function} toggleGroup - Toggle a runtime group component.
  * @property {Function} scrollToGroup - Scroll to a runtime group component.
- * @property {Function} showRowPopup - Show a popup anchored to one resolved Row Component.
- * @property {Function} showColumnPopup - Show a popup anchored to one resolved Column Component.
- * @property {Function} showCellPopup - Show a popup anchored to one resolved Cell Component.
+ * @property {(identifier: unknown, contents: AMBPopupContent, position?: AMBPopupPosition) => boolean} showRowPopup - Show a popup anchored to one resolved Row Component.
+ * @property {(columnLookup: unknown, contents: AMBPopupContent, position?: AMBPopupPosition) => boolean} showColumnPopup - Show a popup anchored to one resolved Column Component.
+ * @property {(rowIdentifier: unknown, column: unknown, contents: AMBPopupContent, position?: AMBPopupPosition) => boolean} showCellPopup - Show a popup anchored to one resolved Cell Component.
  * @property {Function} showGroupPopup - Show a popup anchored to a supplied Group Component.
  * @property {AMBGridSetGroupBy} setGroupBy - Change the runtime row grouping definition.
  * @property {AMBGridSetGroupValues} setGroupValues - Change the allowed values for grouping levels.
@@ -1375,8 +1405,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {AMBGridSetPageSize} setPageSize - Change the number of rows displayed on each page.
  * @property {AMBGridSetMaxPage} setMaxPage - Change the maximum page available to the grid.
  * @property {AMBGridSetPageToRow} setPageToRow - Show the local pagination page containing a row.
- * @property {Function} alert - Show a modal alert over the grid.
- * @property {Function} clearAlert - Clear the current modal grid alert.
+ * @property {(content: AMBAlertContent, style?: string) => void} alert - Show a modal alert over the grid.
+ * @property {() => void} clearAlert - Clear the current modal grid alert.
  * @property {AMBGridGetHtml} getHtml - Return grid data as an HTML table string.
  * @property {AMBGridCopyToClipboard} copyToClipboard - Copy grid data to the system clipboard.
  * @property {AMBGridDownload} download - Download grid data using a configured downloader.
@@ -1388,9 +1418,9 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {Function} getCalcCells - Return runtime Cell Components for one calculation row.
  * @property {Function} getCalcCell - Return one runtime Cell Component from a calculation row.
  * @property {AMBGridRecalc} recalc - Recalculate the configured column calculations.
- * @property {Function} setLocale - Change the locale used by the grid.
- * @property {Function} getLocale - Return the current resolved grid locale.
- * @property {Function} getLang - Return the current runtime language definition.
+ * @property {(locale?: string|boolean) => void} setLocale - Change the locale used by the grid.
+ * @property {() => string} getLocale - Return the current resolved grid locale.
+ * @property {() => Record<string, unknown>} getLang - Return the current runtime language definition.
  * @property {AMBGridSetHeight} setHeight - Change the runtime grid height.
  * @property {AMBGridSetMinHeight} setMinHeight - Change the runtime minimum grid height.
  * @property {AMBGridSetMaxHeight} setMaxHeight - Change the runtime maximum grid height.

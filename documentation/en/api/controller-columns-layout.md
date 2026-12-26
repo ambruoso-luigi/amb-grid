@@ -910,7 +910,7 @@ type AMBColumnOptions = {[key: string]: unknown, field?: string, validation?: AM
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1605)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1635)
 
 </div>
 

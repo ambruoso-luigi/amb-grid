@@ -2614,7 +2614,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/popup-methods.js#showRowPopup",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.showColumnPopup",
@@ -2625,7 +2625,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/popup-methods.js#showColumnPopup",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.showCellPopup",
@@ -2636,7 +2636,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/popup-methods.js#showCellPopup",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.showGroupPopup",
@@ -2857,7 +2857,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/alert-methods.js#alert",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.clearAlert",
@@ -2868,7 +2868,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/alert-methods.js#clearAlert",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getHtml",
@@ -3004,7 +3004,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/localization-methods.js#setLocale",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getLocale",
@@ -3015,7 +3015,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/localization-methods.js#getLocale",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getLang",
@@ -3026,7 +3026,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/localization-methods.js#getLang",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.setHeight",

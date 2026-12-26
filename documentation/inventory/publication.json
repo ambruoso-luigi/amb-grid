@@ -1756,52 +1756,101 @@
       "titleIt": "Lingua e interfaccia",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "contextual-popups",
+          "title": "Contextual popups",
+          "titleIt": "Popup contestuali",
           "symbols": [
             {
               "id": "controller.showRowPopup",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.showColumnPopup",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.showCellPopup",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "alerts",
+          "title": "Alerts",
+          "titleIt": "Avvisi",
+          "symbols": [
             {
               "id": "controller.alert",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.clearAlert",
               "selected": true,
-              "published": false
-            },
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "localization",
+          "title": "Localization",
+          "titleIt": "Localizzazione",
+          "symbols": [
             {
               "id": "controller.setLocale",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getLocale",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getLang",
               "selected": true,
-              "published": false
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "interface-types",
+          "title": "Related types",
+          "titleIt": "Tipi correlati",
+          "symbols": [
+            {
+              "id": "type.AMBPopupPosition",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBPopupContent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBAlertContent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBPopupContentFactory",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.AMBAlertContentFactory",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getSavePayload"
       ]
     }
   ]
