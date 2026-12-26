@@ -1,4 +1,4 @@
-import { groups, relatedTypes } from './catalog.mjs';
+import { controllerProperties, groups, relatedTypes } from './catalog.mjs';
 import { sourceComment, readTags, matchTags } from './source.mjs';
 import { annotate, mergeParameterLists, resolveContract, unique } from './normalize-contract.mjs';
 
@@ -41,6 +41,12 @@ export function normalize(root, docs) {
     } else warnings.push({ method: name, code: 'unresolvedContract', args: [property.originalType, publicContract.status], text: `Public contract ${property.originalType} is ${publicContract.status}; signature details below come from implementation documentation.` });
     return method;
   }) }));
+  const properties = controllerProperties.map(name => {
+    const property = publicProperties.get(name);
+    if (!property || ids.has(name)) throw new Error(`Missing or duplicate controller property: ${name}`);
+    ids.add(name);
+    return { ...property, name, type: property.originalType, source: contractFile, line: contract.meta.lineno };
+  });
   const types = Object.entries(relatedTypes).flatMap(([file, names]) => names.map(name => annotate(root, unique(docs, root, name, file))));
   // Include uniquely resolved typedefs referenced by the selected signatures and types.
   const known = new Set(types.map(type => type.name));
@@ -65,5 +71,5 @@ export function normalize(root, docs) {
       }
     }
   }
-  return { categories, types, warnings, deferredCount: [...publicProperties.keys()].filter(name => !ids.has(name)).length };
+  return { categories, types, properties, warnings, deferredCount: [...publicProperties.keys()].filter(name => !ids.has(name)).length };
 }

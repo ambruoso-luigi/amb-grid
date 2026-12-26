@@ -80,7 +80,7 @@ export function createInventorySystem({docs, inventories = loadInventories(), ex
   docs = docs ?? extractor(root);
   const reader = createSourceReader(root), model = normalize(root,docs), index = indexInventories(inventories), state = publication(model,index);
   const controller = inventories.controller, configuration = inventories.configuration, factory = inventories['factory-helpers'], events = inventories['events-callbacks-types'];
-  checkController(controller,controllerCandidates(docs),state.publishedMethods,model.warnings);
+  checkController(controller,controllerCandidates(docs),new Set([...state.publishedMethods, ...state.publishedProperties]),model.warnings);
   checkConfiguration(configuration,configurationCandidates(docs,reader),state.publishedIds);
   checkFactory(factory,factoryCandidates(docs,configuration,reader),configuration,undefined,state.publishedIds);
   checkEvents(events,eventCandidates(docs,[controller,configuration,factory],reader),[controller,configuration,factory],state.publishedIds);

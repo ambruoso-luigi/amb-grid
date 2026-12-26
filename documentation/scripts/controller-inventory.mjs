@@ -62,7 +62,8 @@ function run() {
   const docs = extract(root);
   const items = candidates(docs);
   const model = normalize(root, docs);
-  const sample = publication(model).publishedMethods;
+  const state = publication(model);
+  const sample = new Set([...state.publishedMethods, ...state.publishedProperties]);
   const warnings = model.warnings;
   const inventory = JSON.parse(readFileSync(resolve(root, 'documentation/inventory/controller.json'), 'utf8'));
   const unresolved = checkInventory(inventory, items, sample, warnings);

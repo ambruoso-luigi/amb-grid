@@ -72,6 +72,11 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Esportazione e stampa' : 'Export and Printing', link: `/${lang}/api/controller-export` },
     { text: lang === 'it' ? 'Visualizzatore immagini' : 'Image Viewer', link: `/${lang}/api/controller-image-viewer` },
     { text: lang === 'it' ? 'Lingua e interfaccia' : 'Locale and Interface', link: `/${lang}/api/controller-interface` },
+    { text: lang === 'it' ? 'Componenti runtime' : 'Runtime Components', link: `/${lang}/api/controller-advanced-components` },
+    { text: lang === 'it' ? 'Intervalli avanzati' : 'Advanced Ranges', link: `/${lang}/api/controller-advanced-ranges` },
+    { text: lang === 'it' ? 'Runtime Spreadsheet' : 'Spreadsheet Runtime', link: `/${lang}/api/controller-advanced-spreadsheet` },
+    { text: lang === 'it' ? 'Gruppi e calcoli' : 'Groups and Calculations', link: `/${lang}/api/controller-advanced-groups` },
+    { text: lang === 'it' ? 'Riferimenti runtime' : 'Runtime References', link: `/${lang}/api/controller-runtime-references` },
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.

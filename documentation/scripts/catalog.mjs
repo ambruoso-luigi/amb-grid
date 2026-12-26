@@ -21,12 +21,15 @@ export const groups = page.sections.filter(section => section.id !== 'related-ty
   }) };
 });
 const controllerEntries = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/controller.json', import.meta.url)), 'utf8')).entries;
+export const controllerProperties = pages.flatMap(item => item.sections.flatMap(section => section.symbols))
+  .filter(symbol => symbol.published && controllerEntries.some(entry => entry.id === symbol.id && entry.kind === 'property'))
+  .map(symbol => controllerEntries.find(entry => entry.id === symbol.id).name);
 export const controllerPages = pages.filter(item => item.id !== 'grid-controller').map(item => ({
   id: item.id, title: item.title, titleIt: item.titleIt,
   sections: item.sections.map(section => ({ id: section.id, title: section.title, titleIt: section.titleIt }))
 }));
 for (const other of pages.filter(item => item.id !== 'grid-controller')) for (const section of other.sections) {
-  const methods = section.symbols.filter(symbol => symbol.published && symbol.id.startsWith('controller.'));
+  const methods = section.symbols.filter(symbol => symbol.published && controllerEntries.some(entry => entry.id === symbol.id && entry.kind === 'method'));
   if (!methods.length) continue;
   const files = {};
   for (const symbol of methods) {

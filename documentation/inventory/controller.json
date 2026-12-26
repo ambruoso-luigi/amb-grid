@@ -9,7 +9,7 @@
       "kind": "property",
       "classification": "RUNTIME_REFERENCE",
       "source": "src/lib/table/table-factory.js#AMBTableController",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Underlying table engine reference for advanced integrations; prefer public controller methods and avoid bypassing AMB tracking and lifecycle."
     },
     {
@@ -20,7 +20,7 @@
       "kind": "property",
       "classification": "RUNTIME_REFERENCE",
       "source": "src/lib/table/table-factory.js#AMBTableController",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Advanced compatible CRUD-layer reference; prefer controller methods for reports, updates and save payloads."
     },
     {
@@ -43,7 +43,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumns",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -55,7 +55,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumn",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -122,7 +122,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnElement",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -145,7 +145,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -157,7 +157,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#validateColumnCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Native runtime validation or markers are separate from AMB CRUD validation and error state."
     },
     {
@@ -169,7 +169,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnRanges",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -225,7 +225,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnSubColumns",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -237,7 +237,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getColumnParent",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -249,7 +249,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getNextColumn",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -261,7 +261,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/column-methods.js#getPrevColumn",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -383,7 +383,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/selection-methods.js#getSelectedRowComponents",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -450,7 +450,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#addRange",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -462,7 +462,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRanges",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -474,7 +474,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangesData",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -486,7 +486,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeElement",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -498,7 +498,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeData",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -510,7 +510,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#clearRangeValues",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -522,7 +522,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -534,7 +534,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeStructuredCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -546,7 +546,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeRows",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -558,7 +558,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeColumns",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -570,7 +570,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeBounds",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -582,7 +582,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeTopEdge",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -594,7 +594,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeBottomEdge",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -606,7 +606,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeLeftEdge",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -618,7 +618,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#getRangeRightEdge",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -630,7 +630,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#setRangeBounds",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -642,7 +642,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#setRangeStartBound",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -654,7 +654,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#setRangeEndBound",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -666,7 +666,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/range-methods.js#removeRange",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -1019,7 +1019,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#getSheetDefinitions",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1031,7 +1031,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#getSheets",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1043,7 +1043,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#getSheet",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1055,7 +1055,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#getSheetTitle",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1067,7 +1067,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#setSheetTitle",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1079,7 +1079,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#setSheetRows",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1091,7 +1091,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#setSheetColumns",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1103,7 +1103,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#getSheetKey",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1115,7 +1115,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#getSheetDefinition",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1127,7 +1127,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#getSheetData",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1139,7 +1139,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#setSheetData",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1151,7 +1151,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#clearSheet",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1163,7 +1163,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#setSheets",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1175,7 +1175,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#addSheet",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1187,7 +1187,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#activeSheet",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1199,7 +1199,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/spreadsheet-methods.js#removeSheet",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Specialized matrix-based spreadsheet API; distinct from object-row AMB CRUD tracking."
     },
     {
@@ -1211,7 +1211,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#clearCellEdited",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1223,7 +1223,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#clearCellEditedMarker",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1235,7 +1235,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#clearCellValidation",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Native runtime validation or markers are separate from AMB CRUD validation and error state."
     },
     {
@@ -1247,7 +1247,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#clearCellValidationMarker",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Native runtime validation or markers are separate from AMB CRUD validation and error state."
     },
     {
@@ -1259,7 +1259,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#getEditedCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1271,7 +1271,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#getInvalidCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Native runtime validation or markers are separate from AMB CRUD validation and error state."
     },
     {
@@ -1283,7 +1283,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#isCellEdited",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1295,7 +1295,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-state-methods.js#isCellValid",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Native runtime validation or markers are separate from AMB CRUD validation and error state."
     },
     {
@@ -1791,7 +1791,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRows",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1803,7 +1803,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRow",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1815,7 +1815,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowGroup",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1849,7 +1849,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getNextRow",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1861,7 +1861,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getPrevRow",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1873,7 +1873,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowElement",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1885,7 +1885,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1897,7 +1897,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#validateRowCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Native runtime validation or markers are separate from AMB CRUD validation and error state."
     },
     {
@@ -1909,7 +1909,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowRanges",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -1921,7 +1921,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowCell",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -1999,7 +1999,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellRanges",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses runtime range or component references; direct component mutations can bypass AMB tracking."
     },
     {
@@ -2011,7 +2011,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#validateCell",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Native runtime validation or markers are separate from AMB CRUD validation and error state."
     },
     {
@@ -2111,7 +2111,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellElement",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2134,7 +2134,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellColumn",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2146,7 +2146,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/cell-methods.js#getCellRow",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2290,7 +2290,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getTreeParent",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2302,7 +2302,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getTreeChildren",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2347,7 +2347,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#getRowFromPosition",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2381,7 +2381,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/row-methods.js#searchRows",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2470,7 +2470,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroups",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2482,7 +2482,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroupKey",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2494,7 +2494,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroupField",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2506,7 +2506,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroupElement",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2518,7 +2518,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroupRows",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2530,7 +2530,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroupSubGroups",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2542,7 +2542,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#getGroupParent",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2554,7 +2554,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#isGroupVisible",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2566,7 +2566,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#showGroup",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2578,7 +2578,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#hideGroup",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2590,7 +2590,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#toggleGroup",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2602,7 +2602,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/grouping-methods.js#scrollToGroup",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2647,7 +2647,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/popup-methods.js#showGroupPopup",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2945,7 +2945,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/calculation-methods.js#getCalcData",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2957,7 +2957,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/calculation-methods.js#getCalcElement",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2969,7 +2969,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/calculation-methods.js#getCalcCells",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -2981,7 +2981,7 @@
       "classification": "ADVANCED",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/calculation-methods.js#getCalcCell",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Uses or exposes runtime components or DOM; direct mutation can bypass AMB-managed behavior."
     },
     {
@@ -3102,7 +3102,7 @@
       "kind": "property",
       "classification": "RUNTIME_REFERENCE",
       "source": "src/lib/table/table-factory.js#AMBTableController",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "Optional AMB-managed toolbar controller; may be null and is owned by the grid lifecycle."
     },
     {
@@ -3113,7 +3113,7 @@
       "kind": "property",
       "classification": "RUNTIME_REFERENCE",
       "source": "src/lib/table/table-factory.js#AMBTableController",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "AMB-managed accessible feedback region; its lifecycle belongs to the grid."
     },
     {

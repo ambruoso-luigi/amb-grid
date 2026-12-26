@@ -24,6 +24,12 @@ export function controllerDocumentInputs(model, index) {
     if (!entry || entry.family !== 'Grid Controller' || entry.kind !== 'method' || entry.implementation?.split('#')[0] !== contract.source) throw new Error(`Incompatible controller contract: ${id}`);
     contracts.push({ id, kind: entry.kind, contract, warnings: model.warnings.filter(warning => warning.method === contract.name) });
   }
+  for (const contract of model.properties || []) {
+    const id = `controller.${contract.name}`;
+    const entry = index.get(id);
+    if (!entry || entry.family !== 'Grid Controller' || entry.kind !== 'property' || entry.source.split('#')[0] !== contract.source) throw new Error(`Incompatible controller property: ${id}`);
+    contracts.push({ id, kind: entry.kind, contract });
+  }
   for (const contract of model.types) {
     const candidates = [`type.${contract.name}`, `callback.${contract.name}`].map(id => index.get(id)).filter(entry => entry && ['typedef', 'named-callback'].includes(entry.kind) && entry.source.split('#')[0] === contract.source);
     if (candidates.length > 1) throw new Error(`Ambiguous controller type contract: ${contract.name}`);

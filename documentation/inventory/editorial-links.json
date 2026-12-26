@@ -957,5 +957,22 @@
     "symbol": "controller.alert",
     "path": "guides/security",
     "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.showGroupPopup",
+    "path": "guides/security",
+    "labels": { "it": "Sicurezza", "en": "Security" }
+  },
+  {
+    "symbol": "controller.addRange",
+    "path": "guides/selection-ranges",
+    "anchor": "ranges",
+    "labels": { "it": "Intervalli di celle", "en": "Cell ranges" }
+  },
+  {
+    "symbol": "controller.clearRangeValues",
+    "path": "guides/selection-ranges",
+    "anchor": "ranges",
+    "labels": { "it": "Intervalli di celle", "en": "Cell ranges" }
   }
 ]

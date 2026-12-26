@@ -673,6 +673,26 @@ test('validates editorial associations and renders localized notices and seconda
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('controller publication retains notices for advanced methods and runtime references', async () => {
+  const { publication } = await import('./publication.mjs');
+  const notice = { en: 'Advanced runtime access.', it: 'Accesso runtime avanzato.' };
+  const entries = [
+    { id: 'controller.advanced', name: 'advanced', family: 'Grid Controller', kind: 'method', classification: 'ADVANCED' },
+    { id: 'controller.table', name: 'table', family: 'Grid Controller', kind: 'property', classification: 'RUNTIME_REFERENCE' }
+  ];
+  const index = new Map(entries.map(entry => [entry.id, entry]));
+  const manifest = { pages: [{ id: 'grid-controller', path: 'api/grid-controller', sections: [{ id: 'advanced', symbols: entries.map(entry => ({ id: entry.id, published: true, notice })) }] }] };
+  const model = { categories: [{ methods: [{ name: 'advanced' }] }], types: [], properties: [{ name: 'table' }] };
+  const state = publication(model, index, manifest);
+  assert.deepEqual([...state.publishedMethods], ['advanced']);
+  assert.deepEqual([...state.publishedProperties], ['table']);
+  assert.deepEqual(state.resolve('controller.table').notice, notice);
+  assert.throws(() => publication({ ...model, properties: [] }, index, manifest), /property selection differs/);
+  const withoutNotice = structuredClone(manifest);
+  delete withoutNotice.pages[0].sections[0].symbols[0].notice;
+  assert.throws(() => publication(model, index, withoutNotice), /notice/i);
+});
+
 test('validates all real public inventories using one shared extraction', async t => {
   const { createInventorySystem } = await import('./inventory-system.mjs');
   const { extract } = await import('./extract.mjs');
@@ -693,10 +713,21 @@ test('validates all real public inventories using one shared extraction', async 
   assert.deepEqual(savedRows.implementation.params.map(param => param.name), ['identifiers']);
   const manifest = loadPublicationManifest();
   const expectedPublicMethods = [...index.values()].filter(entry => entry.family === 'Grid Controller' && entry.kind === 'method' && entry.classification === 'PUBLIC').map(entry => entry.id).sort();
-  const selectedController = [...system.publication.selectedIds].filter(id => id.startsWith('controller.')).sort();
+  const expectedAdvancedMethods = [...index.values()].filter(entry => entry.family === 'Grid Controller' && entry.kind === 'method' && entry.classification === 'ADVANCED').map(entry => entry.id).sort();
+  const expectedRuntimeReferences = [...index.values()].filter(entry => entry.family === 'Grid Controller' && entry.kind === 'property' && entry.classification === 'RUNTIME_REFERENCE').map(entry => entry.id).sort();
+  const allController = [...system.publication.publishedIds].filter(id => id.startsWith('controller.')).sort();
+  assert.deepEqual(allController, [...expectedPublicMethods, ...expectedAdvancedMethods, ...expectedRuntimeReferences].sort());
+  assert.equal(expectedAdvancedMethods.length, 90);
+  assert.equal(expectedRuntimeReferences.length, 4);
+  for (const id of [...expectedAdvancedMethods, ...expectedRuntimeReferences]) {
+    const destination = system.publication.resolve(id);
+    assert.ok(destination?.notice?.en && destination.notice.it, id);
+    assert.equal(destination.anchor, index.get(id).name.toLowerCase(), id);
+  }
+  const selectedController = [...system.publication.selectedIds].filter(id => id.startsWith('controller.') && index.get(id).classification === 'PUBLIC').sort();
   assert.deepEqual(selectedController, expectedPublicMethods);
-  const publishedController = [...system.publication.publishedIds].filter(id => id.startsWith('controller.')).sort();
-  assert.deepEqual(normalized.warnings.filter(warning => publishedController.includes(`controller.${warning.method}`)), []);
+  const publishedController = [...system.publication.publishedIds].filter(id => id.startsWith('controller.') && index.get(id).classification === 'PUBLIC').sort();
+  assert.deepEqual(normalized.warnings.filter(warning => allController.includes(`controller.${warning.method}`)), []);
   const existingMethods = ['destroy', 'getChanges', 'getStateReport', 'getSavePayload', 'addRow', 'updateRow', 'deleteRow', 'rollbackRow', 'applyBackendIds', 'markRowSaved', 'validateChanges', 'addCellValidator', 'onCrud'].map(name => `controller.${name}`).sort();
   const newMethods = ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].map(name => `controller.${name}`).sort();
   const dataMethods = ['getAjaxUrl', 'getData', 'getDataCount', 'searchData', 'setData', 'replaceData', 'clearData', 'addData', 'updateData', 'updateOrAddData', 'import'].map(name => `controller.${name}`).sort();
@@ -731,7 +762,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(publishedController.length, 184);
   assert.deepEqual(publishedController, expectedPublicMethods);
   const controllerDeclaration = docs.find(doc => doc.kind === 'typedef' && doc.name === 'AMBTableController');
-  for (const id of expectedPublicMethods) {
+  for (const id of [...expectedPublicMethods, ...expectedAdvancedMethods]) {
     const property = controllerDeclaration.properties.find(item => item.name === index.get(id).name);
     assert.ok(property, id);
     assert.ok(!property.type?.names?.includes('Function'), `${id} must not use a generic Function type`);
@@ -890,6 +921,12 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
+        if (index.get(symbol.id)?.classification !== 'PUBLIC') {
+          assert.ok([...expectedAdvancedMethods, ...expectedRuntimeReferences].includes(symbol.id));
+          assert.equal(symbol.published, true);
+          assert.ok(symbol.notice?.en && symbol.notice.it);
+          continue;
+        }
         assert.equal(symbol.published, [...newMethods, ...dataMethods, ...rowMethods, ...columnMethods, ...editingMethods, ...validationMethods, ...searchMethods, ...columnTypes, ...validationTypes, ...searchTypes, ...searchCallbacks, ...paginationMethods, ...paginationTypes, ...selectionMethods, ...navigationMethods, ...eventMethods, ...historyMethods, ...groupingMethods, ...groupingTypes, ...groupingCallbacks, ...exportMethods, ...exportTypes, ...exportCallbacks, ...imageMethods, ...imageTypes, ...imageCallbacks, ...interfaceMethods, ...interfaceTypes, ...interfaceCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id));
         assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
         assert.equal(index.get(symbol.id)?.kind, [...searchCallbacks, ...groupingCallbacks, ...exportCallbacks, ...imageCallbacks, ...interfaceCallbacks, 'callback.AMBGridRowPositionCallback'].includes(symbol.id) ? 'named-callback' : [...columnTypes, ...validationTypes, ...searchTypes, ...paginationTypes, ...groupingTypes, ...exportTypes, ...imageTypes, ...interfaceTypes].includes(symbol.id) ? 'typedef' : 'method');
@@ -936,6 +973,7 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(catalogEntries.filter(entry => [...exportMethods, ...exportTypes, ...exportCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 61);
   assert.equal(catalogEntries.filter(entry => [...imageMethods, ...imageTypes, ...imageCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 106);
   assert.equal(catalogEntries.filter(entry => [...interfaceMethods, ...interfaceTypes, ...interfaceCallbacks].some(id => entry.id.startsWith(`${id}.`))).length, 54);
+  assert.equal(catalogEntries.filter(entry => [...expectedAdvancedMethods, ...expectedRuntimeReferences].some(id => entry.id.startsWith(`${id}.`))).length, 480);
   const englishDocument = createDocumentModel(system.publication, index, contracts, editorial, realEditorialLinks(system.publication, index));
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
@@ -1071,6 +1109,20 @@ test('validates all real public inventories using one shared extraction', async 
     for (const id of [...interfaceTypes, ...interfaceCallbacks]) assert.ok(interfaceOutput.content.includes(`{#type-${index.get(id).name.toLowerCase()}}`));
     for (const anchor of ['contextual-popups', 'alerts', 'localization']) assert.ok(interfaceOutput.content.includes(`{#${anchor}}`));
     assert.ok(interfaceOutput.content.includes('../guides/security.md'));
+    for (const page of manifest.pages.filter(item => item.id.startsWith('controller-advanced-') || item.id === 'controller-runtime-references')) {
+      const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
+      assert.ok(output, page.id);
+      assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
+      for (const section of page.sections) for (const symbol of section.symbols) {
+        assert.ok(output.content.includes(`{#${index.get(symbol.id).name.toLowerCase()}}`), symbol.id);
+        assert.ok(output.content.includes(symbol.notice[locale]), symbol.id);
+      }
+    }
+    const runtimeOutput = generated.find(item => item.path === `${locale}/api/controller-runtime-references.md`);
+    for (const anchor of ['table', 'crud', 'toolbar', 'feedback']) assert.ok(runtimeOutput.content.includes(`{#${anchor}}`));
+    assert.ok(runtimeOutput.content.includes('grid-controller.md#validatechanges'));
+    assert.ok(generated.find(item => item.path === `${locale}/api/controller-advanced-ranges.md`).content.includes('../guides/selection-ranges.md#ranges'));
+    assert.ok(generated.find(item => item.path === `${locale}/api/controller-advanced-groups.md`).content.includes('../guides/security.md'));
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
     assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));

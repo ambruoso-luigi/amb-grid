@@ -1852,6 +1852,949 @@
       "references": [
         "controller.getSavePayload"
       ]
+    },
+    {
+      "id": "controller-advanced-components",
+      "path": "api/controller-advanced-components",
+      "title": "Runtime Components",
+      "titleIt": "Componenti runtime",
+      "sections": [
+        {
+          "id": "advanced-methods",
+          "title": "Advanced methods",
+          "titleIt": "Metodi avanzati",
+          "symbols": [
+            {
+              "id": "controller.getColumns",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getColumn",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getColumnElement",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getColumnCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.validateColumnCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getColumnRanges",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getColumnSubColumns",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getColumnParent",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getNextColumn",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getPrevColumn",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getSelectedRowComponents",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.clearCellEdited",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.clearCellEditedMarker",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.clearCellValidation",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.clearCellValidationMarker",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getEditedCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getInvalidCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.isCellEdited",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.isCellValid",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRows",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRow",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRowGroup",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getNextRow",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getPrevRow",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRowElement",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRowCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.validateRowCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRowRanges",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRowCell",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCellRanges",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.validateCell",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCellElement",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCellColumn",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCellRow",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getTreeParent",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getTreeChildren",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRowFromPosition",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.searchRows",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload"
+      ]
+    },
+    {
+      "id": "controller-advanced-ranges",
+      "path": "api/controller-advanced-ranges",
+      "title": "Advanced Ranges",
+      "titleIt": "Intervalli avanzati",
+      "sections": [
+        {
+          "id": "advanced-methods",
+          "title": "Advanced methods",
+          "titleIt": "Metodi avanzati",
+          "symbols": [
+            {
+              "id": "controller.addRange",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRanges",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangesData",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeElement",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeData",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.clearRangeValues",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeStructuredCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeRows",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeColumns",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeBounds",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeTopEdge",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeBottomEdge",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeLeftEdge",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getRangeRightEdge",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setRangeBounds",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setRangeStartBound",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setRangeEndBound",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.removeRange",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload"
+      ]
+    },
+    {
+      "id": "controller-advanced-spreadsheet",
+      "path": "api/controller-advanced-spreadsheet",
+      "title": "Spreadsheet Runtime",
+      "titleIt": "Runtime Spreadsheet",
+      "sections": [
+        {
+          "id": "advanced-methods",
+          "title": "Advanced methods",
+          "titleIt": "Metodi avanzati",
+          "symbols": [
+            {
+              "id": "controller.getSheetDefinitions",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getSheets",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getSheet",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getSheetTitle",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setSheetTitle",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setSheetRows",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setSheetColumns",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getSheetKey",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getSheetDefinition",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getSheetData",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setSheetData",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.clearSheet",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.setSheets",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.addSheet",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.activeSheet",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.removeSheet",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload"
+      ]
+    },
+    {
+      "id": "controller-advanced-groups",
+      "path": "api/controller-advanced-groups",
+      "title": "Groups and Calculations",
+      "titleIt": "Gruppi e calcoli",
+      "sections": [
+        {
+          "id": "advanced-methods",
+          "title": "Advanced methods",
+          "titleIt": "Metodi avanzati",
+          "symbols": [
+            {
+              "id": "controller.getGroups",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getGroupKey",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getGroupField",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getGroupElement",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getGroupRows",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getGroupSubGroups",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getGroupParent",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.isGroupVisible",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.showGroup",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.hideGroup",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.toggleGroup",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.scrollToGroup",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.showGroupPopup",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCalcData",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCalcElement",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCalcCells",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            },
+            {
+              "id": "controller.getCalcCell",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced runtime references are tied to the grid lifecycle and can become stale. Direct mutations can bypass CRUD tracking and validation; prefer the public controller APIs.",
+                "it": "I riferimenti runtime avanzati dipendono dal ciclo di vita della griglia e possono diventare obsoleti. Le modifiche dirette possono aggirare il tracciamento CRUD e la validazione; preferire le API pubbliche del controller."
+              }
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload"
+      ]
+    },
+    {
+      "id": "controller-runtime-references",
+      "path": "api/controller-runtime-references",
+      "title": "Runtime References",
+      "titleIt": "Riferimenti runtime",
+      "sections": [
+        {
+          "id": "runtime-references",
+          "title": "Runtime references",
+          "titleIt": "Riferimenti runtime",
+          "symbols": [
+            {
+              "id": "controller.table",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced access to the underlying engine is tied to the grid lifecycle. Direct data or structural mutations can bypass AMB Grid CRUD tracking, validation and managed synchronization. Prefer controller data, update and validation methods.",
+                "it": "L?accesso avanzato al motore sottostante dipende dal ciclo di vita della griglia. Le modifiche dirette a dati o struttura possono aggirare il tracciamento CRUD, la validazione e la sincronizzazione gestita di AMB Grid. Preferire i metodi del controller per dati, aggiornamenti e validazione."
+              }
+            },
+            {
+              "id": "controller.crud",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "Advanced access to the CRUD layer is tied to the grid lifecycle. Direct manipulation of its internal state or row data can bypass managed validation and synchronization. Prefer controller methods for updates, validation, reports and save payloads.",
+                "it": "L?accesso avanzato al livello CRUD dipende dal ciclo di vita della griglia. La manipolazione diretta del suo stato interno o dei dati delle righe pu? aggirare validazione e sincronizzazione gestite. Preferire i metodi del controller per aggiornamenti, validazione, report e payload di salvataggio."
+              }
+            },
+            {
+              "id": "controller.toolbar",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "The optional toolbar is tied to the grid lifecycle and may be absent. Avoid direct state or DOM changes that bypass managed toolbar behavior.",
+                "it": "La barra degli strumenti opzionale dipende dal ciclo di vita della griglia e pu? essere assente. Evitare modifiche dirette allo stato o al DOM che aggirino il comportamento gestito della barra."
+              }
+            },
+            {
+              "id": "controller.feedback",
+              "selected": true,
+              "published": true,
+              "notice": {
+                "en": "The feedback region is tied to the grid lifecycle. Direct DOM or state changes can interfere with accessible status announcements; use supported feedback operations.",
+                "it": "La regione di feedback dipende dal ciclo di vita della griglia. Modifiche dirette al DOM o allo stato possono interferire con gli annunci accessibili; usare le operazioni di feedback supportate."
+              }
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.updateRow",
+        "controller.validateChanges",
+        "controller.getSavePayload"
+      ]
     }
   ]
 }

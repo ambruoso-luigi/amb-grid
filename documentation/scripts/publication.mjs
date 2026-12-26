@@ -79,16 +79,16 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
   const page = state.pages.find(item => item.id === 'grid-controller');
   if (!page) throw new Error('Missing controller page');
   if (page.path !== 'api/grid-controller') throw new Error('Unsupported controller renderer path');
-  const selectedMethods = new Set(), selectedTypes = new Set(), publishedMethods = new Set(), publishedTypes = new Set();
+  const selectedMethods = new Set(), selectedTypes = new Set(), publishedMethods = new Set(), publishedTypes = new Set(), selectedProperties = new Set(), publishedProperties = new Set();
   for (const current of state.pages) for (const section of current.sections) for (const symbol of section.symbols) {
     const entry = index.get(symbol.id);
     const method = entry.family === 'Grid Controller' && entry.kind === 'method';
     const type = ['typedef', 'named-callback'].includes(entry.kind);
-    if (!method && !type) { if (symbol.published) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
-    if (symbol.published && entry.classification !== 'PUBLIC') throw new Error(`Controller renderer cannot display required publication notice: ${symbol.id}`);
+    const property = entry.family === 'Grid Controller' && entry.kind === 'property';
+    if (!method && !type && !property) { if (symbol.published) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
     if (symbol.published && symbol.anchor !== `${type ? 'type-' : ''}${entry.name.toLowerCase()}`) throw new Error(`Controller renderer anchor differs from manifest: ${symbol.id}`);
-    if (symbol.selected) (method ? selectedMethods : selectedTypes).add(entry.name);
-    if (symbol.published) (method ? publishedMethods : publishedTypes).add(entry.name);
+    if (symbol.selected) (method ? selectedMethods : type ? selectedTypes : selectedProperties).add(entry.name);
+    if (symbol.published) (method ? publishedMethods : type ? publishedTypes : publishedProperties).add(entry.name);
   }
   const renderedMethods = model.categories.flatMap(group => group.methods.map(method => method.name));
   // Normalization can discover supporting types that remain unpublished. The
@@ -96,7 +96,9 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
   const renderedTypes = model.types.filter(type => publishedTypes.has(type.name)).map(type => type.name);
   if (JSON.stringify(renderedMethods) !== JSON.stringify([...publishedMethods])) throw new Error('Controller rendered method selection differs from manifest');
   if (renderedTypes.length !== publishedTypes.size || new Set(renderedTypes).size !== publishedTypes.size) throw new Error('Controller rendered type selection differs from manifest');
-  return { ...state, selectedMethods, selectedTypes, publishedMethods, publishedTypes };
+  const renderedProperties = (model.properties || []).map(property => property.name);
+  if (JSON.stringify(renderedProperties) !== JSON.stringify([...publishedProperties])) throw new Error('Controller rendered property selection differs from manifest');
+  return { ...state, selectedMethods, selectedTypes, publishedMethods, publishedTypes, selectedProperties, publishedProperties };
 }
 export function publicationForEntry(entry, state) {
   return { inventoried: true, classified: typeof entry.classification === 'string', selected: state.selectedIds.has(entry.id), published: state.publishedIds.has(entry.id) };
