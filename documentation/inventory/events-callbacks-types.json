@@ -1997,14 +1997,13 @@
       "kind": "named-callback",
       "source": "src/lib/table/controller/image-viewer-methods.js#ImageViewerCallback",
       "uses": [
-        "controller.onImageViewer",
         "type.AMBImageViewerCallback"
       ],
       "references": [
         "ImageViewerEvent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "callback.ImageViewerContext",
@@ -4527,7 +4526,7 @@
         "ImageViewerCallback"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBImageViewerEvent",
@@ -4561,7 +4560,7 @@
         "ImageViewerEventName"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBImageViewerOrigin",
@@ -4595,7 +4594,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBKeyboardNavigationAction",
@@ -6479,7 +6478,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageValue",
@@ -6513,7 +6512,7 @@
         "ImageViewerResetEvent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerActualSizeEvent",
@@ -6531,7 +6530,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerChangedEvent",
@@ -6549,7 +6548,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerContextResult",
@@ -6582,7 +6581,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerEvent",
@@ -6605,7 +6604,7 @@
         "ImageViewerZoomedEvent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerEventName",
@@ -6615,12 +6614,11 @@
       "kind": "typedef",
       "source": "src/lib/table/controller/image-viewer-methods.js#ImageViewerEventName",
       "uses": [
-        "controller.onImageViewer",
         "type.AMBImageViewerEventName"
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerLoadedEvent",
@@ -6637,7 +6635,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerOrigin",
@@ -6656,7 +6654,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerPannedEvent",
@@ -6674,7 +6672,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerResetEvent",
@@ -6692,7 +6690,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerSessionEvent",
@@ -6709,7 +6707,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerState",
@@ -6733,7 +6731,7 @@
         "ImageItem"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerZoomedEvent",
@@ -6751,7 +6749,7 @@
         "ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#addCellValidator.param.options.dependsOn",

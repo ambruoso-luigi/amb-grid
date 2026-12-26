@@ -104,3 +104,26 @@ imageGrid.imageViewerZoomTo('1');
 void zoomAccepted;
 void accepted;
 void navigationAccepted;
+
+// Additional controller coverage: default index, lifecycle and subscription removal.
+type ImageMethods = 'openImageViewer' | 'closeImageViewer' | 'isImageViewerOpen' | 'getImageViewerState' | 'imageViewerNext' | 'imageViewerPrevious' | 'imageViewerGoTo' | 'imageViewerZoomIn' | 'imageViewerZoomOut' | 'imageViewerZoomTo' | 'imageViewerActualSize' | 'imageViewerReset' | 'imageViewerPan' | 'onImageViewer' | 'offImageViewer';
+type IsAnyImage<T> = 0 extends (1 & T) ? true : false;
+type GenericImageMethods = { [K in ImageMethods]: IsAnyImage<(typeof imageGrid)[K]> extends true ? K : Function extends (typeof imageGrid)[K] ? K : never }[ImageMethods];
+type NoGenericImageMethods<T extends never> = T;
+type ImageMethodsAreSpecific = NoGenericImageMethods<GenericImageMethods>;
+const defaultIndex: boolean = imageGrid.openImageViewer('temporary-id', 'photos');
+const opened: boolean = imageGrid.isImageViewerOpen();
+const closed: boolean = imageGrid.closeImageViewer();
+const listener: Parameters<typeof imageGrid.onImageViewer>[1] = event => { const id: number = event.sessionId; void id; };
+const unsubscribeViewer: () => void = imageGrid.onImageViewer('closed', listener);
+const removedViewer: void = imageGrid.offImageViewer('closed', listener);
+unsubscribeViewer();
+// @ts-expect-error The image field is required.
+imageGrid.openImageViewer(1);
+// @ts-expect-error An event name and callback are required.
+imageGrid.offImageViewer('closed');
+// @ts-expect-error Only supported image viewer events are accepted.
+imageGrid.onImageViewer('unsupported', listener);
+// @ts-expect-error Both pan offsets are required.
+imageGrid.imageViewerPan(1);
+void [defaultIndex, opened, closed, removedViewer];

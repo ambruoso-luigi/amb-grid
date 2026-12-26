@@ -841,5 +841,101 @@
     "path": "guides/changes-save-payload",
     "anchor": "payload",
     "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+  },
+  {
+    "symbol": "controller.openImageViewer",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.closeImageViewer",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.isImageViewerOpen",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.getImageViewerState",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerNext",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerPrevious",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerGoTo",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerZoomIn",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerZoomOut",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerZoomTo",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerActualSize",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerReset",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.imageViewerPan",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.onImageViewer",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.offImageViewer",
+    "path": "guides/image-large-text-preview",
+    "anchor": "viewer",
+    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+  },
+  {
+    "symbol": "controller.openImageViewer",
+    "path": "guides/image-large-text-preview",
+    "anchor": "images",
+    "labels": { "it": "Formatter immagini", "en": "Image formatter" }
   }
 ]

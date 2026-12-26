@@ -1544,87 +1544,209 @@
       "titleIt": "Visualizzatore immagini",
       "sections": [
         {
-          "id": "methods",
-          "title": "Methods",
-          "titleIt": "Metodi",
+          "id": "opening",
+          "title": "Opening, closing and state",
+          "titleIt": "Apertura, chiusura e stato",
           "symbols": [
             {
               "id": "controller.openImageViewer",
               "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerNext",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerPrevious",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerGoTo",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerZoomIn",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerZoomOut",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerZoomTo",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerActualSize",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerReset",
-              "selected": true,
-              "published": false
-            },
-            {
-              "id": "controller.imageViewerPan",
-              "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.closeImageViewer",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.isImageViewerOpen",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.getImageViewerState",
               "selected": true,
-              "published": false
+              "published": true
             },
+            {
+              "id": "type.ImageViewerState",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageItem",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBImageViewerState",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "navigation",
+          "title": "Image navigation",
+          "titleIt": "Navigazione tra immagini",
+          "symbols": [
+            {
+              "id": "controller.imageViewerNext",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.imageViewerPrevious",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.imageViewerGoTo",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "zoom",
+          "title": "Zoom and reset",
+          "titleIt": "Zoom e ripristino",
+          "symbols": [
+            {
+              "id": "controller.imageViewerZoomIn",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.imageViewerZoomOut",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.imageViewerZoomTo",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.imageViewerActualSize",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "controller.imageViewerReset",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "panning",
+          "title": "Image panning",
+          "titleIt": "Spostamento dell’immagine",
+          "symbols": [
+            {
+              "id": "controller.imageViewerPan",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "subscriptions",
+          "title": "Events and subscriptions",
+          "titleIt": "Eventi e sottoscrizioni",
+          "symbols": [
             {
               "id": "controller.onImageViewer",
               "selected": true,
-              "published": false
+              "published": true
             },
             {
               "id": "controller.offImageViewer",
               "selected": true,
-              "published": false
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerOrigin",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerEventName",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerSessionEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerChangedEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerLoadedEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerErrorEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerZoomedEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerActualSizeEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerResetEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerActionEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerPannedEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.ImageViewerEvent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBImageViewerEventName",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "type.AMBImageViewerCallback",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "callback.ImageViewerCallback",
+              "selected": true,
+              "published": true
             }
           ]
         }
+      ],
+      "references": [
+        "controller.getData",
+        "controller.getSavePayload"
       ]
     },
     {

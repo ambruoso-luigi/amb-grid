@@ -49,7 +49,7 @@ HTML content must be handled safely by the application.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L610) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L28)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L619) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L28)
 
 </div>
 
@@ -88,7 +88,7 @@ The selected rows can include rows marked CRUD <code>deleted</code>; this is not
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L619) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L45)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L628) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L45)
 
 </div>
 
@@ -103,7 +103,7 @@ type AMBExportRowRange = string|boolean|AMBExportRowLookup;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L583)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L592)
 
 </div>
 
@@ -118,7 +118,7 @@ type AMBExportConfig = {[key: string]: unknown, columnHeaders?: boolean, columnG
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L589)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L598)
 
 </div>
 
@@ -134,7 +134,7 @@ type AMBExportRowLookup = () => unknown[];
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L577)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L586)
 
 </div>
 
@@ -186,7 +186,7 @@ The selected rows can include rows marked CRUD <code>deleted</code>; this is not
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L626) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L67)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L635) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L67)
 
 </div>
 
@@ -231,7 +231,7 @@ The selected rows can include rows marked CRUD <code>deleted</code>; this is not
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L636) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L85)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L85)
 
 </div>
 
@@ -251,7 +251,7 @@ type AMBExportDownloader = (list: object[], options: Record<string, unknown>, se
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L594)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L603)
 
 </div>
 
@@ -269,7 +269,7 @@ type AMBExportIntercept = (data: unknown) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L603)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L612)
 
 </div>
 
@@ -315,7 +315,7 @@ The selected rows can include rows marked CRUD <code>deleted</code>; this is not
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L103)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L654) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/export-methods.js#L103)
 
 </div>
 

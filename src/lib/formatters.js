@@ -10,6 +10,7 @@ import { renderImage } from './image-renderer.js';
  */
 
 /**
+ * Metadata for one image.
  * @typedef {object} ImageItem
  * @property {string} src - Relative or HTTP(S) image URL.
  * @property {string} [thumbnail] - Optional thumbnail URL.

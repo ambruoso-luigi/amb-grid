@@ -31,7 +31,7 @@ CRUD state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L520) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L88)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L529) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L88)
 
 </div>
 
@@ -134,7 +134,7 @@ as read-only. Direct mutations may bypass AMB Grid CRUD tracking.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L571) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L354)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L580) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L354)
 
 </div>
 
@@ -181,7 +181,7 @@ Already delegated work is not rolled back and HTTP requests are not aborted.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L525) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L148)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L534) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L148)
 
 </div>
 
@@ -227,7 +227,7 @@ Already delegated work is not rolled back and HTTP requests are not aborted.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L525) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L174)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L534) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L174)
 
 </div>
 
@@ -265,7 +265,7 @@ removed by the engine are not automatically restored.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L539) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L243)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L548) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L243)
 
 </div>
 
@@ -309,7 +309,7 @@ select, change pages, or expand managed rows.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L544) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L271)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L553) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L271)
 
 </div>
 
@@ -351,7 +351,7 @@ advanced engine access.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L552) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L308)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L561) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L308)
 
 </div>
 
@@ -393,7 +393,7 @@ access and can bypass the AMB CRUD lifecycle.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L558) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L334)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L567) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L334)
 
 </div>
 
@@ -443,7 +443,7 @@ application callbacks and external requests need application cancellation.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L531) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L202)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L540) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/data-methods.js#L202)
 
 </div>
 

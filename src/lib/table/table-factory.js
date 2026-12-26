@@ -260,10 +260,19 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /** @import { ImageViewerState, ImageViewerEventName, ImageViewerEvent, ImageViewerCallback, ImageViewerOrigin } from './controller/image-viewer-methods.js' */
-/** @typedef {ImageViewerState} AMBImageViewerState */
-/** @typedef {ImageViewerEventName} AMBImageViewerEventName */
+/**
+ * Public alias of the image viewer session snapshot.
+ * @typedef {ImageViewerState} AMBImageViewerState
+ */
+/**
+ * Public alias of supported viewer event names.
+ * @typedef {ImageViewerEventName} AMBImageViewerEventName
+ */
 /** @typedef {ImageViewerEvent} AMBImageViewerEvent */
-/** @typedef {ImageViewerCallback} AMBImageViewerCallback */
+/**
+ * Public alias of the viewer event listener.
+ * @typedef {ImageViewerCallback} AMBImageViewerCallback
+ */
 /** @typedef {ImageViewerOrigin} AMBImageViewerOrigin */
 
 /**

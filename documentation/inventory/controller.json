@@ -1307,7 +1307,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#openImageViewer",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerNext",
@@ -1318,7 +1318,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerNext",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerPrevious",
@@ -1329,7 +1329,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerPrevious",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerGoTo",
@@ -1340,7 +1340,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerGoTo",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerZoomIn",
@@ -1351,7 +1351,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerZoomIn",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerZoomOut",
@@ -1362,7 +1362,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerZoomOut",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerZoomTo",
@@ -1373,7 +1373,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerZoomTo",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerActualSize",
@@ -1384,7 +1384,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerActualSize",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerReset",
@@ -1395,7 +1395,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerReset",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.imageViewerPan",
@@ -1406,7 +1406,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#imageViewerPan",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.closeImageViewer",
@@ -1417,7 +1417,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#closeImageViewer",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.isImageViewerOpen",
@@ -1428,7 +1428,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#isImageViewerOpen",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getImageViewerState",
@@ -1439,7 +1439,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#getImageViewerState",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.onImageViewer",
@@ -1450,7 +1450,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#onImageViewer",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.offImageViewer",
@@ -1461,7 +1461,7 @@
       "classification": "PUBLIC",
       "source": "src/lib/table/table-factory.js#AMBTableController",
       "implementation": "src/lib/table/controller/image-viewer-methods.js#offImageViewer",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "controller.getChanges",

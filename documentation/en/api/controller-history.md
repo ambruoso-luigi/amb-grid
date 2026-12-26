@@ -27,7 +27,7 @@ history is enabled; with history disabled the count normally remains zero.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L269) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L65)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L278) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L65)
 
 </div>
 
@@ -51,7 +51,7 @@ history is enabled; with history disabled the count normally remains zero.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L269) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L78)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L278) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L78)
 
 </div>
 
@@ -83,7 +83,7 @@ a managed row through the CRUD workflow.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L275) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L52)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L284) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L52)
 
 </div>
 
@@ -123,7 +123,7 @@ not an atomic transaction or a rollback to the backend saved state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L281) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L101)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L290) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L101)
 
 </div>
 
@@ -163,7 +163,7 @@ not an atomic transaction or a rollback to the backend saved state.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L281) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L124)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L290) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/history-methods.js#L124)
 
 </div>
 

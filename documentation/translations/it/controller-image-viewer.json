@@ -1,0 +1,532 @@
+[
+  {
+    "id": "callback.ImageViewerCallback.description",
+    "hash": "28076db1825e4be0ffcf8c2226e1f7551b58adf5ccf30c53e94009e6ab2d2ce8",
+    "text": "Listener che riceve uno snapshot indipendente dell’evento del visualizzatore."
+  },
+  {
+    "id": "callback.ImageViewerCallback.params.event",
+    "hash": "e70cc4244bb02368c7254ee02254753eba254944bcae0837f77fe4bc8cde0b17",
+    "text": "Snapshot indipendente dell’evento."
+  },
+  {
+    "id": "callback.ImageViewerCallback.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.closeImageViewer.description",
+    "hash": "80bdd40b4cd352c0f3b335fc20b1eaef4030d8f465c06429bb5f0994443379b0",
+    "text": "Chiude il visualizzatore di questo controller."
+  },
+  {
+    "id": "controller.closeImageViewer.implementation.returns",
+    "hash": "28809adffb809d875666a94ef40931ed846bfe1ed393451faf61895ac6cbafab",
+    "text": "Indica se la chiusura è stata richiesta; false se non disponibile."
+  },
+  {
+    "id": "controller.closeImageViewer.returns",
+    "hash": "28809adffb809d875666a94ef40931ed846bfe1ed393451faf61895ac6cbafab",
+    "text": "Indica se la chiusura è stata richiesta; false se non disponibile."
+  },
+  {
+    "id": "controller.getImageViewerState.description",
+    "hash": "b545bb098f393026c2bef073a1b847f7ea91e42212b743481c7bdc336ea9abb0",
+    "text": "Restituisce uno snapshot indipendente della sessione."
+  },
+  {
+    "id": "controller.getImageViewerState.implementation.returns",
+    "hash": "a60f17ef5e9eff0951f4aa41b7d0784cb990541d6073144af59265952905b630",
+    "text": "Snapshot, oppure null durante l’inizializzazione o se non disponibile."
+  },
+  {
+    "id": "controller.getImageViewerState.returns",
+    "hash": "a60f17ef5e9eff0951f4aa41b7d0784cb990541d6073144af59265952905b630",
+    "text": "Snapshot, oppure null durante l’inizializzazione o se non disponibile."
+  },
+  {
+    "id": "controller.imageViewerActualSize.description",
+    "hash": "34843a79db699fd1efbdd65369fd522c6e637eda4ac990d447fa381e0f3287fe",
+    "text": "Richiede la dimensione originale al rapporto 1 senza alternare lo stato.\n\nUna richiesta disponibile emette action anche se non produce variazioni."
+  },
+  {
+    "id": "controller.imageViewerActualSize.implementation.returns",
+    "hash": "a2ead87994e906c1682d0df8aa8de1b3b354623b8cbf24faeb79046f33db6c25",
+    "text": "Indica se il rapporto è cambiato."
+  },
+  {
+    "id": "controller.imageViewerActualSize.returns",
+    "hash": "a2ead87994e906c1682d0df8aa8de1b3b354623b8cbf24faeb79046f33db6c25",
+    "text": "Indica se il rapporto è cambiato."
+  },
+  {
+    "id": "controller.imageViewerGoTo.description",
+    "hash": "fcedeea9e92be53d4d1934236d908a2469a99a145455d32df617ae3074d3e6ea",
+    "text": "Richiede una fotografia tramite indice a partire da zero. Restituisce false per un indice non intero, fuori intervallo o già corrente, oppure senza una sessione propria. Non attende il caricamento dell’immagine."
+  },
+  {
+    "id": "controller.imageViewerGoTo.implementation.params.index",
+    "hash": "030e85107b5e32ac858bd757de5fe5756197cbfbe29524727397fe276259c5f5",
+    "text": "Indice della fotografia a partire da zero."
+  },
+  {
+    "id": "controller.imageViewerGoTo.implementation.returns",
+    "hash": "7afceb5421096c225ea847642e5e49f030ac079b13dffdb9fff5c6a2d26ce44a",
+    "text": "Richiesta accettata; imageChanged indica la selezione e imageLoaded/error il caricamento."
+  },
+  {
+    "id": "controller.imageViewerGoTo.params.index",
+    "hash": "030e85107b5e32ac858bd757de5fe5756197cbfbe29524727397fe276259c5f5",
+    "text": "Indice della fotografia a partire da zero."
+  },
+  {
+    "id": "controller.imageViewerGoTo.returns",
+    "hash": "7afceb5421096c225ea847642e5e49f030ac079b13dffdb9fff5c6a2d26ce44a",
+    "text": "Richiesta accettata; imageChanged indica la selezione e imageLoaded/error il caricamento."
+  },
+  {
+    "id": "controller.imageViewerNext.description",
+    "hash": "3b083c9acc7f6cc36ad293910f548344208937e5cc751ecd1e4016d1421032eb",
+    "text": "Richiede la fotografia successiva senza tornare all’inizio. Il caricamento e gli errori degli originali non disabilitano la navigazione. Restituisce false senza una sessione propria o all’ultima fotografia."
+  },
+  {
+    "id": "controller.imageViewerNext.implementation.returns",
+    "hash": "36e1a64a09f9c49103d73ef75daa7a72937b2391627765d954262352deabedc4",
+    "text": "Richiesta accettata; il completamento è segnalato da imageLoaded o error."
+  },
+  {
+    "id": "controller.imageViewerNext.returns",
+    "hash": "36e1a64a09f9c49103d73ef75daa7a72937b2391627765d954262352deabedc4",
+    "text": "Richiesta accettata; il completamento è segnalato da imageLoaded o error."
+  },
+  {
+    "id": "controller.imageViewerPan.description",
+    "hash": "d745e00dfef1cb19b9a93972351298107058b1e01e7f5590a635d36f8753166d",
+    "text": "Sposta l’immagine di offset finiti in pixel CSS entro i limiti geometrici.\n\nLe variazioni entro 0.5 pixel sono considerate invariate."
+  },
+  {
+    "id": "controller.imageViewerPan.implementation.params.dx",
+    "hash": "0e6b8e65a45a96b44946bb0cbf52d03312a462796818e6a702f046cb780d15c8",
+    "text": "Offset orizzontale."
+  },
+  {
+    "id": "controller.imageViewerPan.implementation.params.dy",
+    "hash": "6c2927b5e8b8137739a9d736d5c4bee69ca05b1dddd77e4fbc94d27ac98795aa",
+    "text": "Offset verticale."
+  },
+  {
+    "id": "controller.imageViewerPan.implementation.returns",
+    "hash": "2fcf7fefe5e30a08332ffd57e7777d78b5109bb6aa87b592687e9534ff2f6314",
+    "text": "Indica se la posizione è cambiata."
+  },
+  {
+    "id": "controller.imageViewerPan.params.dx",
+    "hash": "0e6b8e65a45a96b44946bb0cbf52d03312a462796818e6a702f046cb780d15c8",
+    "text": "Offset orizzontale."
+  },
+  {
+    "id": "controller.imageViewerPan.params.dy",
+    "hash": "6c2927b5e8b8137739a9d736d5c4bee69ca05b1dddd77e4fbc94d27ac98795aa",
+    "text": "Offset verticale."
+  },
+  {
+    "id": "controller.imageViewerPan.returns",
+    "hash": "2fcf7fefe5e30a08332ffd57e7777d78b5109bb6aa87b592687e9534ff2f6314",
+    "text": "Indica se la posizione è cambiata."
+  },
+  {
+    "id": "controller.imageViewerPrevious.description",
+    "hash": "cb9841c350c1711929385c6da71694f3085f14db04c7262e73768648d437668d",
+    "text": "Richiede la fotografia precedente senza tornare alla fine. Il caricamento e gli errori degli originali non disabilitano la navigazione. Restituisce false senza una sessione propria o alla prima fotografia."
+  },
+  {
+    "id": "controller.imageViewerPrevious.implementation.returns",
+    "hash": "36e1a64a09f9c49103d73ef75daa7a72937b2391627765d954262352deabedc4",
+    "text": "Richiesta accettata; il completamento è segnalato da imageLoaded o error."
+  },
+  {
+    "id": "controller.imageViewerPrevious.returns",
+    "hash": "36e1a64a09f9c49103d73ef75daa7a72937b2391627765d954262352deabedc4",
+    "text": "Richiesta accettata; il completamento è segnalato da imageLoaded o error."
+  },
+  {
+    "id": "controller.imageViewerReset.description",
+    "hash": "e313e19e9eb2ed7f85bc83f7d7df5408a21c06c86d80a7b5a77b4ecfd2cc9c13",
+    "text": "Ripristina il rapporto adattato e la posizione iniziale.\n\nUna richiesta disponibile emette action anche se non produce variazioni."
+  },
+  {
+    "id": "controller.imageViewerReset.implementation.returns",
+    "hash": "1c9c1c24b37213cc26fc02a1a38e742139833f5ac93eef36c323f3d8aab751c6",
+    "text": "Indica se il rapporto o la posizione è cambiato."
+  },
+  {
+    "id": "controller.imageViewerReset.returns",
+    "hash": "1c9c1c24b37213cc26fc02a1a38e742139833f5ac93eef36c323f3d8aab751c6",
+    "text": "Indica se il rapporto o la posizione è cambiato."
+  },
+  {
+    "id": "controller.imageViewerZoomIn.description",
+    "hash": "ff86ddcbacd73ee8b23e6f144bfcb49112208b7ce9da8a014dfab9d807466206",
+    "text": "Ingrandisce usando il passo standard +0.1 del visualizzatore."
+  },
+  {
+    "id": "controller.imageViewerZoomIn.implementation.returns",
+    "hash": "02dc9deb66f144016b3e5d20cfb9f92fcb0c80bdac7bdd3600ea514a0667a87f",
+    "text": "Indica se il rapporto è cambiato; false se non disponibile o invariato."
+  },
+  {
+    "id": "controller.imageViewerZoomIn.returns",
+    "hash": "02dc9deb66f144016b3e5d20cfb9f92fcb0c80bdac7bdd3600ea514a0667a87f",
+    "text": "Indica se il rapporto è cambiato; false se non disponibile o invariato."
+  },
+  {
+    "id": "controller.imageViewerZoomOut.description",
+    "hash": "228594769bedb155ebf085548ed755f91c0b236abf80e3656b2b84e32fcee754",
+    "text": "Riduce usando il passo standard -0.1 del visualizzatore."
+  },
+  {
+    "id": "controller.imageViewerZoomOut.implementation.returns",
+    "hash": "02dc9deb66f144016b3e5d20cfb9f92fcb0c80bdac7bdd3600ea514a0667a87f",
+    "text": "Indica se il rapporto è cambiato; false se non disponibile o invariato."
+  },
+  {
+    "id": "controller.imageViewerZoomOut.returns",
+    "hash": "02dc9deb66f144016b3e5d20cfb9f92fcb0c80bdac7bdd3600ea514a0667a87f",
+    "text": "Indica se il rapporto è cambiato; false se non disponibile o invariato."
+  },
+  {
+    "id": "controller.imageViewerZoomTo.description",
+    "hash": "2878a4a4055ee88de2ce1b9e03b04b121330efbc342b00e2aabd16bb37dccc41",
+    "text": "Richiede un rapporto di zoom assoluto positivo e finito entro i limiti del visualizzatore."
+  },
+  {
+    "id": "controller.imageViewerZoomTo.implementation.params.ratio",
+    "hash": "2b863840c7acaa93bafea9f449a3a78ecc3864906f0572fc5c466139d8be6007",
+    "text": "Rapporto richiesto."
+  },
+  {
+    "id": "controller.imageViewerZoomTo.implementation.returns",
+    "hash": "02dc9deb66f144016b3e5d20cfb9f92fcb0c80bdac7bdd3600ea514a0667a87f",
+    "text": "Indica se il rapporto è cambiato; false se non disponibile o invariato."
+  },
+  {
+    "id": "controller.imageViewerZoomTo.params.ratio",
+    "hash": "2b863840c7acaa93bafea9f449a3a78ecc3864906f0572fc5c466139d8be6007",
+    "text": "Rapporto richiesto."
+  },
+  {
+    "id": "controller.imageViewerZoomTo.returns",
+    "hash": "02dc9deb66f144016b3e5d20cfb9f92fcb0c80bdac7bdd3600ea514a0667a87f",
+    "text": "Indica se il rapporto è cambiato; false se non disponibile o invariato."
+  },
+  {
+    "id": "controller.isImageViewerOpen.description",
+    "hash": "7ceb4fb871f1d82c178b9b955c38d6a85ab8e64e76ca6dbf22136da66e8b787b",
+    "text": "Indica se questo controller possiede una sessione aperta."
+  },
+  {
+    "id": "controller.isImageViewerOpen.implementation.returns",
+    "hash": "873be96b5a3313ef1d63fe3f329dc16c0202d55becf78ca1b40f5a1bf0b08c35",
+    "text": "Stato di apertura."
+  },
+  {
+    "id": "controller.isImageViewerOpen.returns",
+    "hash": "873be96b5a3313ef1d63fe3f329dc16c0202d55becf78ca1b40f5a1bf0b08c35",
+    "text": "Stato di apertura."
+  },
+  {
+    "id": "controller.offImageViewer.description",
+    "hash": "bf9896d7ec27bd88ddd9e020cee787a71cfa610d8e3db87cead9ce0440b20abb",
+    "text": "Rimuove un listener del visualizzatore usando l’identità del callback registrato.\n\nUn listener non registrato non ha effetto. Il sistema è distinto dagli eventi della griglia e CRUD."
+  },
+  {
+    "id": "controller.offImageViewer.implementation.params.callback",
+    "hash": "7bdc39ead6244e38e66ac64bc91717712ed342da1ec8a702b8c30d5417f0dae3",
+    "text": "Listener."
+  },
+  {
+    "id": "controller.offImageViewer.implementation.params.eventName",
+    "hash": "1fca9a4629c4415a0af0070fa561420df55374944438ae1b6a0482e93873a082",
+    "text": "Nome dell’evento."
+  },
+  {
+    "id": "controller.offImageViewer.implementation.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.offImageViewer.params.callback",
+    "hash": "7bdc39ead6244e38e66ac64bc91717712ed342da1ec8a702b8c30d5417f0dae3",
+    "text": "Listener."
+  },
+  {
+    "id": "controller.offImageViewer.params.eventName",
+    "hash": "1fca9a4629c4415a0af0070fa561420df55374944438ae1b6a0482e93873a082",
+    "text": "Nome dell’evento."
+  },
+  {
+    "id": "controller.offImageViewer.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "controller.onImageViewer.description",
+    "hash": "915353df032dfd1a78e45c753e8c38e723035022c4c3d1eaec046bab67364e36",
+    "text": "Sottoscrive gli eventi opened, closed, imageChanged, imageLoaded, error, zoomed, action o panned. Le sottoscrizioni sopravvivono alle modifiche delle colonne immagini.\nclosed viene emesso una volta dopo la pulizia del contesto, anche durante la distruzione del controller; tutte le sottoscrizioni vengono poi rimosse. Ogni listener riceve uno snapshot profondo indipendente. Le notifiche rientranti sono consegnate in ordine dopo quella corrente. Le eccezioni dei callback vengono segnalate e non fermano gli altri listener. Argomenti non validi causano TypeError. Questi eventi sono distinti dagli eventi della griglia e CRUD."
+  },
+  {
+    "id": "controller.onImageViewer.implementation.params.callback",
+    "hash": "fa14222d4f96c842fc669f61fa8b9c2c98c52d332b814a55bb35b89871a59595",
+    "text": "Listener dell’evento."
+  },
+  {
+    "id": "controller.onImageViewer.implementation.params.eventName",
+    "hash": "1fca9a4629c4415a0af0070fa561420df55374944438ae1b6a0482e93873a082",
+    "text": "Nome dell’evento."
+  },
+  {
+    "id": "controller.onImageViewer.implementation.returns",
+    "hash": "6ea1b8bf9f60b7ae49e8b2dc5cb60928404d32c56aed3876d573299cd565bbdc",
+    "text": "Funzione di disiscrizione idempotente. TypeScript: <code>() =&gt; void</code>."
+  },
+  {
+    "id": "controller.onImageViewer.params.callback",
+    "hash": "fa14222d4f96c842fc669f61fa8b9c2c98c52d332b814a55bb35b89871a59595",
+    "text": "Listener dell’evento."
+  },
+  {
+    "id": "controller.onImageViewer.params.eventName",
+    "hash": "1fca9a4629c4415a0af0070fa561420df55374944438ae1b6a0482e93873a082",
+    "text": "Nome dell’evento."
+  },
+  {
+    "id": "controller.onImageViewer.returns",
+    "hash": "6ea1b8bf9f60b7ae49e8b2dc5cb60928404d32c56aed3876d573299cd565bbdc",
+    "text": "Funzione di disiscrizione idempotente. TypeScript: <code>() =&gt; void</code>."
+  },
+  {
+    "id": "controller.openImageViewer.description",
+    "hash": "ae51babddeb7583f035a0bfc6eb736ee46feea59d5087c51aa824f1157cef0f7",
+    "text": "Apre una cella immagine renderizzata senza scorrere. Restituisce true se l’apertura è stata accettata; opened viene emesso solo dopo l’inizializzazione riuscita. Identificativi, campi o indici non validi, celle non disponibili o visualizzatori disabilitati restituiscono false. La sessione appartiene a questo controller. La visualizzazione non modifica né salva i dati CRUD."
+  },
+  {
+    "id": "controller.openImageViewer.implementation.params.field",
+    "hash": "1f8453cbf39a25d1edf0fd65b6cc233c5ad25a24e35687506ff7274f29c9e8e1",
+    "text": "Campo della colonna immagini."
+  },
+  {
+    "id": "controller.openImageViewer.implementation.params.index",
+    "hash": "e880b4c0aab2578b30ac888a7d017976137c28746c775772c49647aab6f6249f",
+    "text": "Indice dell’immagine a partire da zero."
+  },
+  {
+    "id": "controller.openImageViewer.implementation.params.rowId",
+    "hash": "712d1ddcb379e60a7ff45863a5f96071366bad18f0df84a50e346c4bed7db168",
+    "text": "Identificativo backend o temporaneo della riga."
+  },
+  {
+    "id": "controller.openImageViewer.implementation.returns",
+    "hash": "34871e5f35da0a9d3e167e91f34f6a1682f1f510af116c34d40c5c46860885b2",
+    "text": "Indica se la richiesta è stata accettata."
+  },
+  {
+    "id": "controller.openImageViewer.params.field",
+    "hash": "1f8453cbf39a25d1edf0fd65b6cc233c5ad25a24e35687506ff7274f29c9e8e1",
+    "text": "Campo della colonna immagini."
+  },
+  {
+    "id": "controller.openImageViewer.params.index",
+    "hash": "e880b4c0aab2578b30ac888a7d017976137c28746c775772c49647aab6f6249f",
+    "text": "Indice dell’immagine a partire da zero."
+  },
+  {
+    "id": "controller.openImageViewer.params.rowId",
+    "hash": "712d1ddcb379e60a7ff45863a5f96071366bad18f0df84a50e346c4bed7db168",
+    "text": "Identificativo backend o temporaneo della riga."
+  },
+  {
+    "id": "controller.openImageViewer.returns",
+    "hash": "34871e5f35da0a9d3e167e91f34f6a1682f1f510af116c34d40c5c46860885b2",
+    "text": "Indica se la richiesta è stata accettata."
+  },
+  {
+    "id": "type.AMBImageViewerCallback.description",
+    "hash": "f840fe45f1643e0d8d87e89863bb6185e596c1ad58184f7d7578441fe0386e08",
+    "text": "Alias pubblico del listener degli eventi del visualizzatore."
+  },
+  {
+    "id": "type.AMBImageViewerEventName.description",
+    "hash": "3e00945abbe57c71889645a6fe1fb3a825c79e68a246ee69e581e53792c65d8a",
+    "text": "Alias pubblico dei nomi degli eventi supportati dal visualizzatore."
+  },
+  {
+    "id": "type.AMBImageViewerState.description",
+    "hash": "084a13698d649ef65479d0307f7632bd5c30da0292af34f86173129d46af1dc2",
+    "text": "Alias pubblico dello snapshot della sessione del visualizzatore immagini."
+  },
+  {
+    "id": "type.ImageItem.description",
+    "hash": "a00863e4ec0f62958e24ac560e7f4fcee2ecbceda96c513c5a3052a2864861d3",
+    "text": "Metadati di un’immagine."
+  },
+  {
+    "id": "type.ImageItem.properties.alt",
+    "hash": "404ba66a273193eb05078bb4d70f74d944d00c8c2dc92f247f34711835b03d99",
+    "text": "Testo alternativo."
+  },
+  {
+    "id": "type.ImageItem.properties.caption",
+    "hash": "f35a922a73434db721ebe32fd652e6d926727e420c3500d81ece50dc7d2d642d",
+    "text": "Didascalia mostrata con il conteggio delle immagini nel visualizzatore."
+  },
+  {
+    "id": "type.ImageItem.properties.src",
+    "hash": "8cb605de57694d100ffbeb85fc68e97beaf93f1dc85b299953a915191dd5bfe3",
+    "text": "URL relativo o HTTP(S) dell’immagine."
+  },
+  {
+    "id": "type.ImageItem.properties.thumbnail",
+    "hash": "3997fdac7d08c3c49f0d6faf067d9ea1f47c18c94be392e5aefa61ef306aeadc",
+    "text": "URL opzionale della miniatura."
+  },
+  {
+    "id": "type.ImageViewerActionEvent.description",
+    "hash": "e7029dca2dae4aa7c3d5a33a033e46396c983e529c37dfca40c4a4189c67e6c2",
+    "text": "Esito di un’azione di dimensione originale o ripristino."
+  },
+  {
+    "id": "type.ImageViewerActualSizeEvent.description",
+    "hash": "c26448dbaf1598b065f15bfea9bbc3cd8da8f0b5c21f584ca4c2e919d7013043",
+    "text": "Esito di un’azione di dimensione originale."
+  },
+  {
+    "id": "type.ImageViewerChangedEvent.description",
+    "hash": "be3949eb5798f627be111108eaafc40cea92f07aba5b3b46c32cee190c8cb773",
+    "text": "Snapshot emesso quando cambia l’immagine selezionata."
+  },
+  {
+    "id": "type.ImageViewerErrorEvent.description",
+    "hash": "aa993e16ba7443466ba9a757d6352ac7bbb8a2fe76920897efd14e7966f09348",
+    "text": "Snapshot emesso quando l’immagine originale non è disponibile."
+  },
+  {
+    "id": "type.ImageViewerEvent.description",
+    "hash": "5d970ad2bf599e37902e1804d3a786c7e0042907b00ed0937d9c5c4c0ed47f25",
+    "text": "Union discriminata degli snapshot degli eventi del visualizzatore."
+  },
+  {
+    "id": "type.ImageViewerEventName.description",
+    "hash": "1c6db1f7f18594c45f39e871250298ef349277ba88b6cdd758101e8717fa2517",
+    "text": "Nomi degli eventi supportati dal visualizzatore immagini."
+  },
+  {
+    "id": "type.ImageViewerLoadedEvent.description",
+    "hash": "0fc4e9f6c86fd08e27c08ca4254dca36863d503d3a4e08cd0a60d32c15d4270b",
+    "text": "Snapshot emesso quando l’immagine originale viene caricata."
+  },
+  {
+    "id": "type.ImageViewerOrigin.description",
+    "hash": "1b1c9e45904690185936c38d471841b42e89b34b1b37fe25ab2b9dc5fcdcbed9",
+    "text": "Origine di un’interazione con il visualizzatore."
+  },
+  {
+    "id": "type.ImageViewerPannedEvent.description",
+    "hash": "ca983a17638c216d3dadf5acb49dac910eadeb2543b86a9cf223c6d6bf2e093d",
+    "text": "Snapshot emesso quando cambia la posizione dell’immagine."
+  },
+  {
+    "id": "type.ImageViewerResetEvent.description",
+    "hash": "66bb731bf44dddf804554b70d6e190c9fe7bdacc531f8240d9c67812d3eeeb82",
+    "text": "Esito di un’azione di ripristino."
+  },
+  {
+    "id": "type.ImageViewerSessionEvent.description",
+    "hash": "bcbd82a4d408ce8c0b2e1c4756aa37bdb21ce10e679dc0157ed404ce0ff2a7bb",
+    "text": "Snapshot emesso all’apertura o chiusura di una sessione del visualizzatore."
+  },
+  {
+    "id": "type.ImageViewerState.description",
+    "hash": "95e256c2bfef5197d6a6df1d8b086a24ca9a33ec5cd80c88ae2b47fb034f1c16",
+    "text": "Snapshot indipendente di una sessione del visualizzatore immagini appartenente al controller."
+  },
+  {
+    "id": "type.ImageViewerState.properties.canGoNext",
+    "hash": "663a8d6724516f2de478635c300f50920df7046575e6d4dc52e66ff3ad19b7f1",
+    "text": "Esiste una fotografia successiva, anche durante il caricamento o in caso di errore."
+  },
+  {
+    "id": "type.ImageViewerState.properties.canGoPrevious",
+    "hash": "4e2fece81ad7351eb4eb8b0d9a46ede6c8876c5f0ea05ccbdfbaa9ea55a473c8",
+    "text": "Esiste una fotografia precedente, anche durante il caricamento o in caso di errore."
+  },
+  {
+    "id": "type.ImageViewerState.properties.count",
+    "hash": "627b3d699828930ef3d26892f70aecbd264d107c385047e669733bf516cec017",
+    "text": "Numero di immagini valide."
+  },
+  {
+    "id": "type.ImageViewerState.properties.currentImage",
+    "hash": "438a353a9ecb466f0807b9f14bfabde3be5ab93cc60e09339e899ccca18a9875",
+    "text": "Metadati indipendenti della fotografia corrente."
+  },
+  {
+    "id": "type.ImageViewerState.properties.field",
+    "hash": "1f8453cbf39a25d1edf0fd65b6cc233c5ad25a24e35687506ff7274f29c9e8e1",
+    "text": "Campo della colonna immagini."
+  },
+  {
+    "id": "type.ImageViewerState.properties.hasContext",
+    "hash": "c5696fa80faaa1fa2b74538a92c67e44b3043116872efe0564819a851993a6fb",
+    "text": "Indica se è stato installato il contesto applicativo."
+  },
+  {
+    "id": "type.ImageViewerState.properties.index",
+    "hash": "8124043a6367218f9b568174b837c20519c5e8e3c6b6ae056ba0341c11e791f2",
+    "text": "Indice corrente dell’immagine a partire da zero."
+  },
+  {
+    "id": "type.ImageViewerState.properties.initialZoomRatio",
+    "hash": "075aeaa23a7378d5091dc36d13f2ff8316c7b2e0a030fbcd4b0330ce5f40ff86",
+    "text": "Rapporto adattato dell’immagine corrente quando la geometria è pronta, altrimenti null."
+  },
+  {
+    "id": "type.ImageViewerState.properties.loadState",
+    "hash": "dc44351d912d09bdc0fbc9d3bbd5c583e65292aa45d0867979a91921f88b097d",
+    "text": "Disponibilità dell’originale corrente, non della miniatura alternativa."
+  },
+  {
+    "id": "type.ImageViewerState.properties.locale",
+    "hash": "42919d704eb60bfd8dfadfc954b9b3233d83300c4add59f99c4e536014608dc2",
+    "text": "Lingua della sessione."
+  },
+  {
+    "id": "type.ImageViewerState.properties.naturalHeight",
+    "hash": "4c1f3a6f9b04a557f0f34adf2fe0551c7c231080ed55f8dc0fc785cbf970c6de",
+    "text": "Altezza originale in pixel dopo il caricamento, altrimenti null."
+  },
+  {
+    "id": "type.ImageViewerState.properties.naturalWidth",
+    "hash": "d83bfeb24a57afd0642f93ae472c08603e2a6eb4c82fd36817791b78ebd4fee8",
+    "text": "Larghezza originale in pixel dopo il caricamento, altrimenti null."
+  },
+  {
+    "id": "type.ImageViewerState.properties.rowId",
+    "hash": "a8c930ab3eeae9d685da022f4bac955d111397b218345ed28be0c3844bb11287",
+    "text": "Identificativo backend o temporaneo della riga."
+  },
+  {
+    "id": "type.ImageViewerState.properties.sessionId",
+    "hash": "408bd3c6895cb4a20a43d6ce7714f20f2c12139d5cb5db73a10d63a918581ca2",
+    "text": "Identificativo univoco della sessione."
+  },
+  {
+    "id": "type.ImageViewerState.properties.zoomRatio",
+    "hash": "cb5991c17f606331ead4c4b2ba7ef82e7e24a998e34e017645c36498241b1071",
+    "text": "Rapporto corrente dell’immagine visualizzata quando la geometria è pronta, altrimenti null."
+  },
+  {
+    "id": "type.ImageViewerZoomedEvent.description",
+    "hash": "3a044f20c3250ec8d8354fa7e1c1a132b585d877a25a455a7506ed803d613f04",
+    "text": "Snapshot emesso quando cambia il rapporto di zoom."
+  }
+]

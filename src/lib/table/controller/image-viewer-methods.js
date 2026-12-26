@@ -1,6 +1,8 @@
 /** @import { ImageItem } from '../../formatters.js' */
+/** @import { AMBImageViewerState, AMBImageViewerEventName, AMBImageViewerCallback } from '../table-factory.js' */
 
 /**
+ * Independent snapshot of an owned image viewer session.
  * @typedef {object} ImageViewerState
  * @property {number} sessionId - Unique session identifier.
  * @property {string|number} rowId - Backend or temporary row identifier.
@@ -18,19 +20,60 @@
  * @property {number|null} zoomRatio - Current displayed image ratio when geometry is ready, otherwise null.
  * @property {number|null} initialZoomRatio - Fitted ratio for the current image when geometry is ready, otherwise null.
  */
-/** @typedef {'user'|'api'|'automatic'|'unknown'} ImageViewerOrigin */
-/** @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'|'zoomed'|'action'|'panned'} ImageViewerEventName */
-/** @typedef {ImageViewerState & {type: 'opened'|'closed'}} ImageViewerSessionEvent */
-/** @typedef {ImageViewerState & {type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin}} ImageViewerChangedEvent */
-/** @typedef {ImageViewerState & {type: 'imageLoaded', origin: 'automatic'}} ImageViewerLoadedEvent */
-/** @typedef {ImageViewerState & {type: 'error', origin: 'automatic', code: 'original-unavailable'}} ImageViewerErrorEvent */
-/** @typedef {ImageViewerState & {type: 'zoomed', previousRatio: number, ratio: number, origin: ImageViewerOrigin}} ImageViewerZoomedEvent */
-/** @typedef {ImageViewerState & {type: 'action', action: 'actualSize', previousRatio: number, ratio: number, changed: boolean, reachedActualSize: boolean, origin: ImageViewerOrigin}} ImageViewerActualSizeEvent */
-/** @typedef {ImageViewerState & {type: 'action', action: 'reset', previousRatio: number, ratio: number, changed: boolean, reachedInitialState: boolean, origin: ImageViewerOrigin}} ImageViewerResetEvent */
-/** @typedef {ImageViewerActualSizeEvent|ImageViewerResetEvent} ImageViewerActionEvent */
-/** @typedef {ImageViewerState & {type: 'panned', deltaX: number, deltaY: number, origin: ImageViewerOrigin}} ImageViewerPannedEvent */
-/** @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent|ImageViewerActionEvent|ImageViewerPannedEvent} ImageViewerEvent */
-/** @typedef {(event: ImageViewerEvent) => void} ImageViewerCallback */
+/**
+ * Origin of a viewer interaction.
+ * @typedef {'user'|'api'|'automatic'|'unknown'} ImageViewerOrigin
+ */
+/**
+ * Supported image viewer event names.
+ * @typedef {'opened'|'closed'|'imageChanged'|'imageLoaded'|'error'|'zoomed'|'action'|'panned'} ImageViewerEventName
+ */
+/**
+ * Snapshot emitted when a viewer session opens or closes.
+ * @typedef {ImageViewerState & {type: 'opened'|'closed'}} ImageViewerSessionEvent
+ */
+/**
+ * Snapshot emitted when the selected image changes.
+ * @typedef {ImageViewerState & {type: 'imageChanged', previousIndex: number, origin: ImageViewerOrigin}} ImageViewerChangedEvent
+ */
+/**
+ * Snapshot emitted when the original image loads.
+ * @typedef {ImageViewerState & {type: 'imageLoaded', origin: 'automatic'}} ImageViewerLoadedEvent
+ */
+/**
+ * Snapshot emitted when the original image is unavailable.
+ * @typedef {ImageViewerState & {type: 'error', origin: 'automatic', code: 'original-unavailable'}} ImageViewerErrorEvent
+ */
+/**
+ * Snapshot emitted when the zoom ratio changes.
+ * @typedef {ImageViewerState & {type: 'zoomed', previousRatio: number, ratio: number, origin: ImageViewerOrigin}} ImageViewerZoomedEvent
+ */
+/**
+ * Outcome of an actual-size action.
+ * @typedef {ImageViewerState & {type: 'action', action: 'actualSize', previousRatio: number, ratio: number, changed: boolean, reachedActualSize: boolean, origin: ImageViewerOrigin}} ImageViewerActualSizeEvent
+ */
+/**
+ * Outcome of a reset action.
+ * @typedef {ImageViewerState & {type: 'action', action: 'reset', previousRatio: number, ratio: number, changed: boolean, reachedInitialState: boolean, origin: ImageViewerOrigin}} ImageViewerResetEvent
+ */
+/**
+ * Outcome of an actual-size or reset action.
+ * @typedef {ImageViewerActualSizeEvent|ImageViewerResetEvent} ImageViewerActionEvent
+ */
+/**
+ * Snapshot emitted when the image position changes.
+ * @typedef {ImageViewerState & {type: 'panned', deltaX: number, deltaY: number, origin: ImageViewerOrigin}} ImageViewerPannedEvent
+ */
+/**
+ * Discriminated union of viewer event snapshots.
+ * @typedef {ImageViewerSessionEvent|ImageViewerChangedEvent|ImageViewerLoadedEvent|ImageViewerErrorEvent|ImageViewerZoomedEvent|ImageViewerActionEvent|ImageViewerPannedEvent} ImageViewerEvent
+ */
+/**
+ * Listener receiving an independent viewer event snapshot.
+ * @callback ImageViewerCallback
+ * @param {ImageViewerEvent} event - Independent event snapshot.
+ * @returns {void} No return value.
+ */
 
 /**
  * @private
@@ -72,7 +115,8 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
         /**
          * Opens a rendered image cell without scrolling. Returns true if the opening was accepted;
          * opened is emitted only after successful initialization. Invalid identifiers, fields,
-         * indexes, unavailable cells or disabled viewers return false.
+         * indexes, unavailable cells or disabled viewers return false. The session belongs
+         * to this controller. Viewing does not modify or save CRUD data.
          * @param {string|number} rowId Backend or temporary row id.
          * @param {string} field Image column field.
          * @param {number} [index=0] Zero-based image index.
@@ -85,11 +129,23 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
             const cell = row && row.getCell?.(field);
             return current.open(cell?.getElement?.(), index);
         },
-        /** Closes this controller's viewer, returning false if unavailable. @returns {boolean} Whether closure was requested. */
+        /**
+         * Closes this controller's viewer.
+         *
+         * @returns {boolean} Whether closure was requested; false when unavailable.
+         */
         closeImageViewer() { return runtime()?.close() ?? false; },
-        /** Returns whether this controller has a successfully opened session. @returns {boolean} Open state. */
+        /**
+         * Returns whether this controller owns an opened session.
+         *
+         * @returns {boolean} Open state.
+         */
         isImageViewerOpen() { return Boolean(runtime()?.getState()); },
-        /** Returns an independent session snapshot, or null during initialization or when closed. @returns {ImageViewerState|null} Session snapshot. */
+        /**
+         * Returns an independent session snapshot.
+         *
+         * @returns {AMBImageViewerState|null} Snapshot, or null during initialization or when unavailable.
+         */
         getImageViewerState() { return runtime()?.getState() ?? null; },
         /**
          * Requests the next photograph without wrapping. Loading and failed originals do not
@@ -110,26 +166,57 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
          * @returns {boolean} Request accepted; imageChanged identifies selection and imageLoaded/error identifies loading.
          */
         imageViewerGoTo(index) { return runtime()?.navigateTo(index) ?? false; },
-        /** Zooms in by the viewer's standard step. False if unavailable or unchanged. @returns {boolean} Whether the ratio changed. */
+        /**
+         * Zooms in using the viewer's standard +0.1 step.
+         *
+         * @returns {boolean} Whether the ratio changed; false when unavailable or unchanged.
+         */
         imageViewerZoomIn() { return runtime()?.zoom('in') ?? false; },
-        /** Zooms out by the viewer's standard step. False if unavailable or unchanged. @returns {boolean} Whether the ratio changed. */
+        /**
+         * Zooms out using the viewer's standard -0.1 step.
+         *
+         * @returns {boolean} Whether the ratio changed; false when unavailable or unchanged.
+         */
         imageViewerZoomOut() { return runtime()?.zoom('out') ?? false; },
-        /** Requests a positive finite absolute ratio, subject to existing limits. False if unavailable or unchanged. @param {number} ratio Requested ratio. @returns {boolean} Whether the ratio changed. */
+        /**
+         * Requests a positive finite absolute zoom ratio subject to viewer limits.
+         *
+         * @param {number} ratio Requested ratio.
+         * @returns {boolean} Whether the ratio changed; false when unavailable or unchanged.
+         */
         imageViewerZoomTo(ratio) { return runtime()?.zoom('to', ratio) ?? false; },
-        /** Requests natural size (ratio 1), without toggling. Emits action when available, even if unchanged. @returns {boolean} Whether the ratio changed. */
+        /**
+         * Requests natural size at ratio 1 without toggling.
+         *
+         * An available request emits action even when unchanged.
+         * @returns {boolean} Whether the ratio changed.
+         */
         imageViewerActualSize() { return runtime()?.actualSize() ?? false; },
-        /** Restores the fitted ratio and initial position. False if unavailable or unchanged; an available request emits action. @returns {boolean} Whether ratio or position changed. */
+        /**
+         * Restores the fitted ratio and initial position.
+         *
+         * An available request emits action even when unchanged.
+         * @returns {boolean} Whether the ratio or position changed.
+         */
         imageViewerReset() { return runtime()?.resetImage() ?? false; },
-        /** Moves the photograph by finite CSS pixel offsets, subject to bounds. False if unavailable or unchanged within 0.5px. @param {number} dx Horizontal offset. @param {number} dy Vertical offset. @returns {boolean} Whether the position changed. */
+        /**
+         * Moves the image by finite CSS pixel offsets subject to geometric bounds.
+         *
+         * Changes within 0.5 pixels are treated as unchanged.
+         * @param {number} dx Horizontal offset.
+         * @param {number} dy Vertical offset.
+         * @returns {boolean} Whether the position changed.
+         */
         imageViewerPan(dx, dy) { return runtime()?.pan(dx, dy) ?? false; },
         /**
          * Subscribes to opened, closed, imageChanged, imageLoaded, error, zoomed, action or panned events. Subscriptions survive image column changes.
          * Closed is emitted once after context cleanup, including during controller destruction;
          * all subscriptions are then removed. Each listener receives an independent deep snapshot.
          * Reentrant notifications are delivered in order after the current notification.
-         * Invalid arguments throw TypeError.
-         * @param {ImageViewerEventName} eventName Event name.
-         * @param {ImageViewerCallback} callback Event listener.
+         * Callback exceptions are reported and do not stop other listeners. Invalid
+         * arguments throw TypeError. These events are separate from grid and CRUD events.
+         * @param {AMBImageViewerEventName} eventName Event name.
+         * @param {AMBImageViewerCallback} callback Event listener.
          * @returns {() => void} Idempotent unsubscribe function.
          */
         onImageViewer(eventName, callback) {
@@ -138,7 +225,14 @@ export const createImageViewerMethods = ({ resources, lifecycle, getRow }) => {
             const set = listeners.get(eventName); set.add(callback);
             return () => set.delete(callback);
         },
-        /** Removes a specific image viewer listener. @param {ImageViewerEventName} eventName Event name. @param {ImageViewerCallback} callback Listener. @returns {void} */
+        /**
+         * Removes one image viewer listener using the registered callback identity.
+         *
+         * An unregistered listener has no effect. This is separate from grid and CRUD events.
+         * @param {AMBImageViewerEventName} eventName Event name.
+         * @param {AMBImageViewerCallback} callback Listener.
+         * @returns {void} No return value.
+         */
         offImageViewer(eventName, callback) { listeners.get(eventName)?.delete(callback); }
     };
     return { methods, events, releaseImageViewerSubscriptions };

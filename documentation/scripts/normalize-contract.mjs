@@ -59,7 +59,8 @@ export function annotate(root, doc) {
   const typedef = get(['typedef'])[0]?.type;
   // Inline record typedefs already carry their fields in the original type;
   // JSDoc may synthesize properties without corresponding @property tags.
-  const inlineRecord = doc.kind === 'typedef' && !props.length && typedef?.startsWith('{');
+  const inlineRecord = doc.kind === 'typedef' && !props.length
+    && (typedef?.startsWith('{') || (typedef?.includes('&') && typedef?.includes('{')));
   if (inlineRecord && (doc.properties || []).some(property => property.description?.trim())) throw new Error(`Inline properties have separate descriptions: ${doc.name}`);
   if (returns.length !== (doc.returns || []).length || returns.length > 1 || returns.some(tag => !tag.type)) throw new Error(`Ambiguous return annotation for ${doc.name}`);
   const matchedParams = matchTags(doc.params || [], params, ['param'], doc.name);

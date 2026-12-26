@@ -70,6 +70,7 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Cronologia' : 'History', link: `/${lang}/api/controller-history` },
     { text: lang === 'it' ? 'Raggruppamento e calcoli' : 'Grouping and Calculations', link: `/${lang}/api/controller-grouping-calculations` },
     { text: lang === 'it' ? 'Esportazione e stampa' : 'Export and Printing', link: `/${lang}/api/controller-export` },
+    { text: lang === 'it' ? 'Visualizzatore immagini' : 'Image Viewer', link: `/${lang}/api/controller-image-viewer` },
   ] },
 ];
 // Future areas: Integrations, Resources & Releases.
