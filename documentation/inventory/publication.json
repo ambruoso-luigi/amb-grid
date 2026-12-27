@@ -3460,6 +3460,11 @@
               "id": "table.cellEditing",
               "selected": true,
               "published": true
+            },
+            {
+              "id": "editing.mouseTrigger",
+              "selected": true,
+              "published": true
             }
           ]
         }
@@ -3803,6 +3808,172 @@
             },
             {
               "id": "table.errorStyle.highlightRowOnCellError",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column-configuration",
+      "path": "api/column-configuration",
+      "title": "Column Configuration",
+      "titleIt": "Configurazione delle colonne",
+      "sections": [
+        {
+          "id": "column-definition",
+          "title": "Column definition",
+          "titleIt": "Definizione delle colonne",
+          "symbols": [
+            {
+              "id": "column.field",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.columns",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "column-validation",
+          "title": "Validation",
+          "titleIt": "Validazione",
+          "symbols": [
+            {
+              "id": "column.validation",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.validation.custom",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.validation.custom.message",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.validation.custom.validate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.validation.custom.scope",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.validation.custom.dependsOn",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "column-floating-messages",
+          "title": "Floating messages",
+          "titleIt": "Floating messages",
+          "symbols": [
+            {
+              "id": "column.floatingMessages",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.validationErrors",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.validationErrors.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.validationErrors.title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.validationErrors.className",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.lookupDescriptions",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.lookupDescriptions.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.lookupDescriptions.title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.lookupDescriptions.className",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.largeTextPreviews",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.largeTextPreviews.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.largeTextPreviews.title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.largeTextPreviews.className",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.floatingMessages.largeTextPreviews.maxLength",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "column-calculations",
+          "title": "Column calculations",
+          "titleIt": "Calcoli delle colonne",
+          "symbols": [
+            {
+              "id": "column.topCalc",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.bottomCalc",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.topCalcParams",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "column.bottomCalcParams",
               "selected": true,
               "published": true
             }

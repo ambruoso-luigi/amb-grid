@@ -1,0 +1,137 @@
+[
+  {
+    "id": "column.bottomCalc.description",
+    "hash": "0ee8e6bdad17c31687057e1b79bb92eb003201c551a8cd1542b41e5bba5dc464",
+    "text": "Calcolo inferiore della colonna."
+  },
+  {
+    "id": "column.bottomCalcParams.description",
+    "hash": "aec8e584fbbc4221046999352b21d7f4ed2ea48dc295960756350d1ea6ffa99b",
+    "text": "Parametri per il calcolo inferiore della colonna."
+  },
+  {
+    "id": "column.columns.description",
+    "hash": "81d8bbfe1a62ce7575aa7576f7c6164b5f5922e30c61d932cb67f7d138a97d17",
+    "text": "Definizioni delle colonne annidate."
+  },
+  {
+    "id": "column.field.description",
+    "hash": "b2328ebb7405db26fe8b8a27c5ba9f4c3b66c0e72f0562c75c418d8a393f8167",
+    "text": "Campo associato alla colonna."
+  },
+  {
+    "id": "column.floatingMessages.description",
+    "hash": "0fb6c0590c5356aef5f2fb6e56293a43ca3b1e3e8b086e1f97a96a17dcad77fc",
+    "text": "Configurazione dei messaggi flottanti della colonna."
+  },
+  {
+    "id": "column.floatingMessages.largeTextPreviews.className.description",
+    "hash": "9183698e1e10b3880f7262ea393392968c248aac341862a322c7a31183745b95",
+    "text": "Classi CSS separate da spazi per questo messaggio."
+  },
+  {
+    "id": "column.floatingMessages.largeTextPreviews.description",
+    "hash": "1acc37c825266bb6fdaebe0ad674127061de745a3b86f653aa91743b515d7368",
+    "text": "Presentazione delle anteprime dei testi lunghi e limite opzionale della lunghezza del messaggio."
+  },
+  {
+    "id": "column.floatingMessages.largeTextPreviews.enabled.description",
+    "hash": "8e07d38a5095a58f73a27752a1697602e932756b6374b82a38be7cdbc2fcf053",
+    "text": "Sovrascrive il valore globale per i testi lunghi; non può sovrascrivere la disattivazione generale della tabella."
+  },
+  {
+    "id": "column.floatingMessages.largeTextPreviews.maxLength.description",
+    "hash": "75d03bc000d4fe44f1425d2622db97f73a9389f33b3df43ad12a4f99935c5e5a",
+    "text": "Intero positivo che limita la lunghezza del messaggio flottante, inclusi i puntini di sospensione finali quando viene troncato. Se omesso o non valido, viene mantenuto il testo completo; le anteprime delle celle e il contenuto degli editor restano invariati."
+  },
+  {
+    "id": "column.floatingMessages.largeTextPreviews.title.description",
+    "hash": "51fa69403dca47bd7dd809c9648fceac8059498015fc67501a3ca4b5b7557b6e",
+    "text": "Titolo in testo semplice; il valore predefinito è il titolo standard per i testi lunghi."
+  },
+  {
+    "id": "column.floatingMessages.lookupDescriptions.className.description",
+    "hash": "04ca823ff8447522095f1b7e35b48c489d92b180211a264199cbf38ae2d52f4a",
+    "text": "Classi CSS separate da spazi per questo messaggio; se omesse, rimane la presentazione standard."
+  },
+  {
+    "id": "column.floatingMessages.lookupDescriptions.description",
+    "hash": "25e0e80230fa8f9f76e7ab0b54cf94b88f9cfc825bb90da2cdbfd533572eb7e8",
+    "text": "Presentazione della descrizione lookup; rispetta showDescription:false dell'editor."
+  },
+  {
+    "id": "column.floatingMessages.lookupDescriptions.enabled.description",
+    "hash": "f77d1c2a7658f96625251134d2d534036caf548e06398dfad0634eb8950ce8f4",
+    "text": "Sovrascrive il valore globale di questo canale; non può sovrascrivere la disattivazione generale della tabella."
+  },
+  {
+    "id": "column.floatingMessages.lookupDescriptions.title.description",
+    "hash": "30aa1ce06743f29bebd022b594b2d2d43724a601e5e12b1a06b75a8c12f53aae",
+    "text": "Titolo in testo semplice; se omesso, rimane il titolo standard del canale."
+  },
+  {
+    "id": "column.floatingMessages.validationErrors.className.description",
+    "hash": "04ca823ff8447522095f1b7e35b48c489d92b180211a264199cbf38ae2d52f4a",
+    "text": "Classi CSS separate da spazi per questo messaggio; se omesse, rimane la presentazione standard."
+  },
+  {
+    "id": "column.floatingMessages.validationErrors.description",
+    "hash": "3228262f71590095e0779d3c4c1dbf827d8c8232503e9f75dd13f1ddd4931169",
+    "text": "Presentazione degli errori di validazione."
+  },
+  {
+    "id": "column.floatingMessages.validationErrors.enabled.description",
+    "hash": "f77d1c2a7658f96625251134d2d534036caf548e06398dfad0634eb8950ce8f4",
+    "text": "Sovrascrive il valore globale di questo canale; non può sovrascrivere la disattivazione generale della tabella."
+  },
+  {
+    "id": "column.floatingMessages.validationErrors.title.description",
+    "hash": "30aa1ce06743f29bebd022b594b2d2d43724a601e5e12b1a06b75a8c12f53aae",
+    "text": "Titolo in testo semplice; se omesso, rimane il titolo standard del canale."
+  },
+  {
+    "id": "column.topCalc.description",
+    "hash": "1f389e9bdd7b696bdd8e420b9e707d6ab037d8da96f3dea2ecc9aec7124ec744",
+    "text": "Calcolo superiore della colonna."
+  },
+  {
+    "id": "column.topCalcParams.description",
+    "hash": "f50247b759759e41f19ab1f9e36bef526151c4b7994f2778d5eb2ad7be6f9078",
+    "text": "Parametri per il calcolo superiore della colonna."
+  },
+  {
+    "id": "column.validation.custom.dependsOn.description",
+    "hash": "c346ab824a954aa5be4a3030da096dba611b04d36135645de6b64b85a38aa889",
+    "text": "Campi da cui dipende la validazione."
+  },
+  {
+    "id": "column.validation.custom.description",
+    "hash": "2efe1f4fd810c1884e087e5164fef063906097ad8e863ccf1c474e3b3fa0e929",
+    "text": "Configurazione della validazione personalizzata."
+  },
+  {
+    "id": "column.validation.custom.message.description",
+    "hash": "ccd9a18128aea808fc0ab2e33e812aea17c93fb4594216623d788631eadecaff",
+    "text": "Messaggio del validatore personalizzato."
+  },
+  {
+    "id": "column.validation.custom.scope.description",
+    "hash": "615b40413919725e09e29594aa97554c5829d20f1fc22431916b6e9ec4031f5c",
+    "text": "Ambito di validazione."
+  },
+  {
+    "id": "column.validation.custom.validate.description",
+    "hash": "29b467cf34753c33e9637fe743c3b245dd84fd3698a827d01a7875338b480668",
+    "text": "Callback di validazione personalizzata."
+  },
+  {
+    "id": "column.validation.description",
+    "hash": "59a039f7515786c82367edd50d96d6ddedb16ed950b7d931ef4c423d1262ce0c",
+    "text": "Configurazione della validazione della colonna."
+  },
+  {
+    "id": "editing.mouseTrigger.description",
+    "hash": "f291fd9c480ef365ca9d113451504c046e7f738366f43afcd423d4281e5bac13",
+    "text": "Controlla come il puntatore avvia la modifica della cella. Per impostazione predefinita, un clic porta il focus sulla cella per la navigazione e un doppio clic avvia la modifica. Valori supportati: `single-click` e `double-click`."
+  }
+]

@@ -87,7 +87,7 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
     const property = entry.family === 'Grid Controller' && entry.kind === 'property';
     const namespaceEntry = entry.family === 'AMB Namespace' && entry.kind === 'member';
     const packageExport = entry.family === 'Package Exports' && entry.kind === 'export';
-    const tableOption = entry.family === 'Table Options' && entry.kind === 'option';
+    const tableOption = ['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) && entry.kind === 'option';
     if (!method && !type && !property) { if (symbol.published && !namespaceEntry && !packageExport && !tableOption) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
     if (symbol.published && symbol.anchor !== `${type ? 'type-' : ''}${entry.name.toLowerCase()}`) throw new Error(`Controller renderer anchor differs from manifest: ${symbol.id}`);
     if (symbol.selected) (method ? selectedMethods : type ? selectedTypes : selectedProperties).add(entry.name);

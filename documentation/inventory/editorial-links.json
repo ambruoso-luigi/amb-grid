@@ -1,5 +1,25 @@
 [
   {
+    "symbol": "column.field",
+    "path": "guides/column-definitions",
+    "labels": { "it": "Definizioni delle colonne", "en": "Column definitions" }
+  },
+  {
+    "symbol": "column.validation",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": { "it": "Regole di validazione", "en": "Validation rules" }
+  },
+  {
+    "symbol": "column.floatingMessages",
+    "path": "guides/image-large-text-preview",
+    "labels": { "it": "Anteprima di immagini e testi estesi", "en": "Image and large text preview" }
+  },
+  {
+    "symbol": "column.topCalc",
+    "path": "guides/column-calculations",
+    "labels": { "it": "Calcoli delle colonne", "en": "Column calculations" }
+  },
+  {
     "symbol": "table.keyboardNavigation",
     "path": "guides/keyboard-navigation-focus",
     "labels": { "it": "Navigazione da tastiera e focus", "en": "Keyboard navigation and focus" }

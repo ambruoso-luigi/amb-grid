@@ -25,7 +25,7 @@ export function controllerDocumentInputs(model, index) {
   }
   for (const record of model.tableOptions || []) {
     const entry = index.get(record.id);
-    if (!entry || entry.family !== 'Table Options' || entry.kind !== 'option' || entry.name !== record.contract.name) throw new Error(`Incompatible table option: ${record.id}`);
+    if (!entry || !['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) || entry.kind !== 'option' || entry.name !== record.contract.name) throw new Error(`Incompatible configuration option: ${record.id}`);
     contracts.push(record);
   }
   for (const group of model.categories) for (const contract of group.methods) {

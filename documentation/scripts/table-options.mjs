@@ -24,28 +24,49 @@ const bindingDescriptions = {
   right: 'Key binding for moving right.', edit: 'Key binding for starting editing.',
   commit: 'Key binding for committing editing.', cancel: 'Key binding for cancelling editing.'
 };
+const columnDescriptions = {
+  field: 'Field associated with the column.', validation: 'Column validation configuration.',
+  custom: 'Custom validation configuration.', message: 'Message for the custom validator.',
+  validate: 'Custom validation callback.', scope: 'Validation scope.', dependsOn: 'Fields on which validation depends.',
+  floatingMessages: 'Column floating message configuration.', columns: 'Nested column definitions.',
+  topCalc: 'Top column calculation.', bottomCalc: 'Bottom column calculation.',
+  topCalcParams: 'Parameters for the top column calculation.', bottomCalcParams: 'Parameters for the bottom column calculation.'
+};
 
 export function tableOptionContracts(root, docs) {
   const file = 'src/lib/table/table-factory.js';
-  const owner = unique(docs, root, 'AMBTableOptions', file);
-  const original = readTags(sourceComment(owner)).find(tag => tag.tag === 'typedef').type.replace(/\.\s*</g, '<');
-  const ast = parsePublicType(original), literal = ast.types.find(node => node.type === 'TSTypeLiteral');
-  const prefix = 'type Contract = '.length;
-  const top = new Map(literal.members.map(member => [member.key.name, {
-    originalType: original.slice(member.typeAnnotation.typeAnnotation.start - prefix, member.typeAnnotation.typeAnnotation.end - prefix),
-    optional: !!member.optional, description: topDescriptions[member.key.name], source: file, line: owner.meta.lineno
-  }]));
+  const inlineTypes = new Map();
+  function inlineProperties(typeName) {
+    if (inlineTypes.has(typeName)) return inlineTypes.get(typeName);
+    const owner = unique(docs, root, typeName, file);
+    const original = readTags(sourceComment(owner)).find(tag => tag.tag === 'typedef').type.replace(/\.\s*</g, '<');
+    const ast = parsePublicType(original), literal = ast.type === 'TSTypeLiteral' ? ast : ast.types?.find(node => node.type === 'TSTypeLiteral');
+    if (!literal) throw new Error(`Missing inline option type: ${typeName}`);
+    const prefix = 'type Contract = '.length, descriptions = typeName === 'AMBTableOptions' ? topDescriptions : columnDescriptions;
+    const properties = new Map(literal.members.filter(member => member.type === 'TSPropertySignature').map(member => [member.key.name, {
+      originalType: original.slice(member.typeAnnotation.typeAnnotation.start - prefix, member.typeAnnotation.typeAnnotation.end - prefix),
+      optional: !!member.optional, description: descriptions[member.key.name], source: file, line: owner.meta.lineno
+    }]));
+    inlineTypes.set(typeName, properties);
+    return properties;
+  }
   const resolved = new Map();
-  return inventory.entries.filter(entry => entry.family === 'Table Options' && selected.has(entry.id)).map(entry => {
+  return inventory.entries.filter(entry => ['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) && selected.has(entry.id)).map(entry => {
     const typeName = entry.source.split('#')[1], name = entry.name.split('.').at(-1);
     let property;
-    if (typeName === 'AMBTableOptions') property = top.get(name);
+    if (['AMBTableOptions', 'AMBColumnOptions', 'AMBColumnValidationOptions'].includes(typeName)) property = inlineProperties(typeName).get(name);
     else {
       if (!resolved.has(typeName)) resolved.set(typeName, annotate(root, unique(docs, root, typeName, file)));
       const contract = resolved.get(typeName), item = contract.properties.find(value => value.name === name);
-      if (item) property = { ...item, description: item.description?.replace(/\s+TypeScript: <code>[\s\S]*?<\/code>\.$/, '') || (typeName === 'AMBKeyboardNavigationBindings' ? bindingDescriptions[name] : ''), source: contract.source, line: contract.line };
+      if (item) property = { ...item, description: item.description?.replace(/\s+TypeScript: <code>[\s\S]*?<\/code>\.$/, '') || (typeName === 'AMBKeyboardNavigationBindings' ? bindingDescriptions[name] : columnDescriptions[name]), source: contract.source, line: contract.line };
     }
     if (!property?.originalType || !property.description) throw new Error(`Missing table option contract: ${entry.id}`);
+    if (entry.id === 'editing.mouseTrigger') {
+      const trigger = unique(docs, root, 'AMBMouseEditTrigger', file);
+      const values = readTags(sourceComment(trigger)).find(tag => tag.tag === 'typedef')?.type;
+      if (values !== "'double-click'|'single-click'") throw new Error('Unexpected mouse editing trigger contract');
+      property.description += ' Supported values: `single-click` and `double-click`.';
+    }
     return { id: entry.id, kind: entry.kind, contract: { ...property, name: entry.name } };
   });
 }

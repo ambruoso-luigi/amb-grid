@@ -208,3 +208,15 @@ outline: [2, 3]
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
 
 </div>
+
+### mouseTrigger {#mousetrigger}
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| <code>mouseTrigger</code> | <code>AMBMouseEditTrigger</code> | No | <code>'double-click'</code> | Controls how pointer interaction starts cell editing. By default, a single click focuses a cell for navigation and a double click starts editing. Supported values: <code>single-click</code> and <code>double-click</code>. |
+
+<div class="amb-api-sources">
+
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1641)
+
+</div>

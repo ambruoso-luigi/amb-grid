@@ -1619,7 +1619,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.validation",
@@ -1629,7 +1629,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.validation.custom",
@@ -1639,7 +1639,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnValidationOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.validation.custom.message",
@@ -1649,7 +1649,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.validation.custom.validate",
@@ -1659,7 +1659,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.validation.custom.scope",
@@ -1669,7 +1669,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.validation.custom.dependsOn",
@@ -1679,7 +1679,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBDeclarativeCustomValidatorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages",
@@ -1689,7 +1689,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.validationErrors",
@@ -1699,7 +1699,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessagesOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.validationErrors.enabled",
@@ -1709,7 +1709,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.validationErrors.title",
@@ -1719,7 +1719,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.validationErrors.className",
@@ -1729,7 +1729,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.lookupDescriptions",
@@ -1739,7 +1739,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessagesOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.lookupDescriptions.enabled",
@@ -1749,7 +1749,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.lookupDescriptions.title",
@@ -1759,7 +1759,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.lookupDescriptions.className",
@@ -1769,7 +1769,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessageOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.largeTextPreviews",
@@ -1779,7 +1779,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnFloatingMessagesOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.largeTextPreviews.enabled",
@@ -1789,7 +1789,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.largeTextPreviews.title",
@@ -1799,7 +1799,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.largeTextPreviews.className",
@@ -1809,7 +1809,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.floatingMessages.largeTextPreviews.maxLength",
@@ -1819,7 +1819,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnLargeTextPreviewOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.columns",
@@ -1829,7 +1829,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "editing.mouseTrigger",
@@ -1839,7 +1839,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBCellEditingOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.topCalc",
@@ -1849,7 +1849,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.bottomCalc",
@@ -1859,7 +1859,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.topCalcParams",
@@ -1869,7 +1869,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "column.bottomCalcParams",
@@ -1879,7 +1879,7 @@
       "kind": "option",
       "source": "src/lib/table/table-factory.js#AMBColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     }
   ]
 }
