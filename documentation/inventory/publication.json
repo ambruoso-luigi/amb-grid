@@ -3295,6 +3295,520 @@
           ]
         }
       ]
+    },
+    {
+      "id": "table-general",
+      "path": "api/table-general",
+      "title": "General Configuration",
+      "titleIt": "Configurazione generale",
+      "sections": [
+        {
+          "id": "grid-inputs",
+          "title": "Grid inputs",
+          "titleIt": "Dati della griglia",
+          "symbols": [
+            {
+              "id": "table.selector",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.data",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.columns",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "engine-layout",
+          "title": "Engine layout and grouping",
+          "titleIt": "Layout e raggruppamento del motore",
+          "symbols": [
+            {
+              "id": "table.layout",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.height",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.history",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.groupBy",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.responsiveLayout",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.movableColumns",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-navigation-editing",
+      "path": "api/table-navigation-editing",
+      "title": "Navigation and Editing",
+      "titleIt": "Navigazione e modifica",
+      "sections": [
+        {
+          "id": "keyboard-navigation",
+          "title": "Keyboard navigation",
+          "titleIt": "Navigazione da tastiera",
+          "symbols": [
+            {
+              "id": "table.keyboardNavigation",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.up",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.down",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.left",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.right",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.edit",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.commit",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.cancel",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.auxiliary",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.next",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.bindings.previous",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.shouldHandle",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.keyboardNavigation.resolveNavigation",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "cell-editing",
+          "title": "Cell editing",
+          "titleIt": "Modifica delle celle",
+          "symbols": [
+            {
+              "id": "table.cellEditing",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-pagination-search-selection",
+      "path": "api/table-pagination-search-selection",
+      "title": "Pagination, Search and Selection",
+      "titleIt": "Paginazione, ricerca e selezione",
+      "sections": [
+        {
+          "id": "pagination-options",
+          "title": "Pagination",
+          "titleIt": "Paginazione",
+          "symbols": [
+            {
+              "id": "table.pagination",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.pagination.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.pagination.mode",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.pagination.pageSize",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.pagination.pageSizeSelector",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.paginationMode",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.paginationSize",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.paginationSizeSelector",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "search-options",
+          "title": "Search",
+          "titleIt": "Ricerca",
+          "symbols": [
+            {
+              "id": "table.search",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.search.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.search.placeholder",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.search.caseSensitive",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.search.wholeWord",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.search.filters",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.search.filters.enabled",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "selection-options",
+          "title": "Selection",
+          "titleIt": "Selezione",
+          "symbols": [
+            {
+              "id": "table.selectionColumn",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.selectionColumn.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.selectionColumn.mode",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.selectionColumn.width",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-actions-feedback",
+      "path": "api/table-actions-feedback",
+      "title": "Actions and Feedback",
+      "titleIt": "Azioni e feedback",
+      "sections": [
+        {
+          "id": "row-actions",
+          "title": "Row actions",
+          "titleIt": "Azioni sulle righe",
+          "symbols": [
+            {
+              "id": "table.rowActionColumn",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.width",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.actions",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.actions.delete",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.actions.rollback",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.actions.removeNew",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.icons",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.icons.delete",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.icons.rollback",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.icons.removeNew",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.labels",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.labels.delete",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.labels.rollback",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.labels.removeNew",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.confirmDeleteMessage",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.confirmRollbackMessage",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.confirmRemoveNewMessage",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.rowActionColumn.confirmProvider",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "toolbar-options",
+          "title": "Toolbar",
+          "titleIt": "Barra degli strumenti",
+          "symbols": [
+            {
+              "id": "table.toolbar",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.toolbar.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.toolbar.buttons",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.toolbar.onAdd",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.toolbar.onSave",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.toolbar.onReload",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.toolbar.onValidate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.toolbar.onPayload",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "floating-message-options",
+          "title": "Floating messages",
+          "titleIt": "Messaggi flottanti",
+          "symbols": [
+            {
+              "id": "table.floatingMessages",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.floatingMessages.enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.floatingMessages.lookupDescriptions",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.floatingMessages.validationErrors",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.floatingMessages.largeTextPreviews",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.floatingMessages.searchFilterStatus",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validation-feedback",
+          "title": "Validation feedback",
+          "titleIt": "Feedback di validazione",
+          "symbols": [
+            {
+              "id": "table.messages",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.messages.required",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.errorStyle",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "table.errorStyle.highlightRowOnCellError",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

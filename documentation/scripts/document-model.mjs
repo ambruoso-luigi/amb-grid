@@ -23,6 +23,11 @@ export function controllerDocumentInputs(model, index) {
     if (!entry || ![['AMB Namespace', 'member'], ['Package Exports', 'export']].some(([family, kind]) => entry.family === family && entry.kind === kind) || entry.name !== record.contract.name) throw new Error(`Incompatible namespace contract: ${record.id}`);
     contracts.push(record);
   }
+  for (const record of model.tableOptions || []) {
+    const entry = index.get(record.id);
+    if (!entry || entry.family !== 'Table Options' || entry.kind !== 'option' || entry.name !== record.contract.name) throw new Error(`Incompatible table option: ${record.id}`);
+    contracts.push(record);
+  }
   for (const group of model.categories) for (const contract of group.methods) {
     const id = `controller.${contract.name}`;
     const entry = index.get(id);

@@ -126,10 +126,10 @@ function renderType(item, locale, types, anchor, notice, warnings = [], includeE
 }
 const localized = (editorial, key, locale) => locale === 'it' ? editorial[`${key}It`] : editorial[key];
 
-function renderProperty(item, locale, types, anchor, notice, warnings = [], links = []) {
+function renderProperty(item, locale, types, anchor, notice, warnings = [], links = [], includeLead = true) {
   if (!item.originalType && !item.type) throw new Error(`Missing property type: ${item.name}`);
   const out = [`### ${item.name} {#${anchor}}`, ''];
-  if (item.description) out.push(description(item.description), '');
+  if (includeLead && item.description) out.push(description(item.description), '');
   if (notice) out.push(`> ${description(notice)}`, '');
   for (const warning of warnings) {
     if (locale === 'it' && !warningIt[warning.code]) throw new Error(`Missing warning translation: ${warning.code}`);
@@ -174,7 +174,7 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       } else if (['typedef', 'named-callback', 'callback'].includes(symbol.kind)) {
         if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.properties) || ((item.params.length || ['named-callback', 'callback'].includes(symbol.kind)) && !item.returns[0]?.originalType) || (!item.type && !item.properties.length && !item.returns.length)) throw new Error(`Incomplete type: ${symbol.id}`);
         out.push(renderType(item, locale, types, symbol.anchor, notice, symbol.warnings, editorial.typeExamples !== false, links));
-      } else if (['property', 'option'].includes(symbol.kind)) out.push(renderProperty(item, locale, types, symbol.anchor, notice, symbol.warnings, links));
+      } else if (['property', 'option'].includes(symbol.kind)) out.push(renderProperty(item, locale, types, symbol.anchor, notice, symbol.warnings, links, symbol.kind !== 'option'));
       else if (['member', 'export'].includes(symbol.kind)) {
         const summary = [`### ${item.displayName || item.name} {#${symbol.anchor}}`, ''];
         if (item.description) summary.push(description(item.description), '');

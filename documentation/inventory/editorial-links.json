@@ -1,5 +1,25 @@
 [
   {
+    "symbol": "table.keyboardNavigation",
+    "path": "guides/keyboard-navigation-focus",
+    "labels": { "it": "Navigazione da tastiera e focus", "en": "Keyboard navigation and focus" }
+  },
+  {
+    "symbol": "table.cellEditing",
+    "path": "guides/editing-configuration-lifecycle",
+    "labels": { "it": "Configurazione della modifica", "en": "Editing configuration" }
+  },
+  {
+    "symbol": "table.pagination",
+    "path": "guides/sorting-pagination-filtering",
+    "labels": { "it": "Ordinamento, paginazione e filtri", "en": "Sorting, pagination and filters" }
+  },
+  {
+    "symbol": "table.rowActionColumn",
+    "path": "guides/crud-operations",
+    "labels": { "it": "Operazioni CRUD", "en": "CRUD operations" }
+  },
+  {
     "symbol": "namespace.editors",
     "path": "guides/built-in-editors",
     "labels": { "it": "Editor integrati", "en": "Built-in editors" }

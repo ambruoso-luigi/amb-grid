@@ -57,6 +57,10 @@ const sidebar = (lang: 'it' | 'en') => [
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [
     { text: lang === 'it' ? 'Namespace AMB' : 'AMB Namespace', link: `/${lang}/api/amb-namespace` },
     { text: lang === 'it' ? 'Esportazioni del pacchetto' : 'Package Exports', link: `/${lang}/api/package-exports` },
+    { text: lang === 'it' ? 'Configurazione generale' : 'General Configuration', link: `/${lang}/api/table-general` },
+    { text: lang === 'it' ? 'Navigazione e modifica' : 'Navigation and Editing', link: `/${lang}/api/table-navigation-editing` },
+    { text: lang === 'it' ? 'Paginazione, ricerca e selezione' : 'Pagination, Search and Selection', link: `/${lang}/api/table-pagination-search-selection` },
+    { text: lang === 'it' ? 'Azioni e feedback' : 'Actions and Feedback', link: `/${lang}/api/table-actions-feedback` },
     { text: lang === 'it' ? 'Controller della griglia' : 'Grid Controller', link: `/${lang}/api/grid-controller` },
     { text: lang === 'it' ? 'CRUD e salvataggio' : 'CRUD and Saving', link: `/${lang}/api/controller-crud-save` },
     { text: lang === 'it' ? 'Dati e importazione' : 'Data and Import', link: `/${lang}/api/controller-data` },

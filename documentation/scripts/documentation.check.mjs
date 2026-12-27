@@ -300,7 +300,8 @@ test('VitePress headings do not collide with explicit API anchors', async () => 
   const pages = [
     'controller-advanced-components', 'controller-advanced-groups',
     'controller-advanced-ranges', 'controller-advanced-spreadsheet',
-    'controller-runtime-references', 'amb-namespace', 'package-exports'
+    'controller-runtime-references', 'amb-namespace', 'package-exports',
+    'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback'
   ];
   for (const locale of ['it', 'en']) for (const page of pages) {
     const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
@@ -967,9 +968,9 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        if (['AMB Namespace', 'Package Exports'].includes(index.get(symbol.id)?.family)) {
+        if (['AMB Namespace', 'Package Exports', 'Table Options'].includes(index.get(symbol.id)?.family)) {
           assert.equal(index.get(symbol.id).classification, 'PUBLIC');
-          assert.equal(index.get(symbol.id).kind, index.get(symbol.id).family === 'AMB Namespace' ? 'member' : 'export');
+          assert.equal(index.get(symbol.id).kind, { 'AMB Namespace': 'member', 'Package Exports': 'export', 'Table Options': 'option' }[index.get(symbol.id).family]);
           assert.equal(symbol.published, true);
           continue;
         }
@@ -986,11 +987,18 @@ test('validates all real public inventories using one shared extraction', async 
     }
   }
   assert.deepEqual([...createPublication(manifest, index).assignments], [...system.publication.assignments]);
-  for (const [family, kind, expected] of [['AMB Namespace', 'member', 65], ['Package Exports', 'export', 15]]) {
+  for (const [family, kind, expected] of [['AMB Namespace', 'member', 65], ['Package Exports', 'export', 15], ['Table Options', 'option', 81]]) {
     const expectedIds = [...index.values()].filter(entry => entry.family === family && entry.kind === kind && entry.classification === 'PUBLIC').map(entry => entry.id).sort();
     assert.equal(expectedIds.length, expected);
     assert.deepEqual([...system.publication.publishedIds].filter(id => index.get(id)?.family === family).sort(), expectedIds);
   }
+  const options = new Map(normalized.tableOptions.map(record => [record.id, record.contract]));
+  assert.equal(options.get('table.selector').originalType, 'string|HTMLElement');
+  assert.equal(options.get('table.selector').optional, false);
+  assert.equal(options.get('table.pagination.mode').originalType, "'local'|'remote'");
+  assert.equal(options.get('table.pagination.mode').defaultvalue, "'local'");
+  assert.equal(options.get('table.keyboardNavigation.bindings.next').defaultvalue, "'Tab'");
+  assert.match(options.get('table.keyboardNavigation.shouldHandle').originalType, /AMBKeyboardNavigationContext/);
   const { contracts, editorial } = controllerDocumentInputs(normalized, index);
   const document = createDocumentModel(system.publication, index, contracts, editorial);
   const translationEntries = descriptions(document), catalogEntries = loadCatalogs(join(root, 'documentation/translations/it'));
@@ -1180,7 +1188,7 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(runtimeOutput.content.includes('grid-controller.md#validatechanges'));
     assert.ok(generated.find(item => item.path === `${locale}/api/controller-advanced-ranges.md`).content.includes('../guides/selection-ranges.md#ranges'));
     assert.ok(generated.find(item => item.path === `${locale}/api/controller-advanced-groups.md`).content.includes('../guides/security.md'));
-    for (const id of ['amb-namespace', 'package-exports']) {
+    for (const id of ['amb-namespace', 'package-exports', 'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback']) {
       const page = manifest.pages.find(item => item.id === id);
       const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
       assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));

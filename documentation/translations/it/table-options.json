@@ -1,0 +1,407 @@
+[
+  {
+    "id": "table.cellEditing.description",
+    "hash": "5271a501aa665c78f1ac80e224c3ca4606de5a947bfde332673d4e44243070e7",
+    "text": "Configurazione della modifica delle celle."
+  },
+  {
+    "id": "table.columns.description",
+    "hash": "f63677f4e187f6a50a2f4351c128616436a1de79bc033ed9ce4f8f20f3dac314",
+    "text": "Definizioni delle colonne."
+  },
+  {
+    "id": "table.data.description",
+    "hash": "d9a8349b855f31ebeb510923618c8659ae6afadb693944a91e120e7b71498337",
+    "text": "Dati iniziali delle righe."
+  },
+  {
+    "id": "table.errorStyle.description",
+    "hash": "26c1f6b05687262f57010c751c0486d203d30f2be0e044b0d688a78cc7cb91f7",
+    "text": "Configurazione dello stile degli errori di validazione."
+  },
+  {
+    "id": "table.errorStyle.highlightRowOnCellError.description",
+    "hash": "5a285e3b488019f40b8324ee8bbffc4d6532410eda302aea03cf815a8c67851b",
+    "text": "Evidenzia una riga quando una sua cella presenta un errore."
+  },
+  {
+    "id": "table.floatingMessages.description",
+    "hash": "6bda97c8ed2a15256e7dfa4b2dd7b582f29fff8fb3435df34ac4499b226c4912",
+    "text": "Configurazione o attivazione dei messaggi flottanti."
+  },
+  {
+    "id": "table.floatingMessages.enabled.description",
+    "hash": "8051734cb799fbbf523f04b546b2d9ec031e2d5555d9feb8aa89eb0c87d4ef91",
+    "text": "Abilita tutti i canali dei messaggi flottanti."
+  },
+  {
+    "id": "table.floatingMessages.largeTextPreviews.description",
+    "hash": "e4d9906198e3e78d49f8d314a9c396ccf323f2204beb6078a21f3085c7af52bb",
+    "text": "Mostra le anteprime dei testi lunghi al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "table.floatingMessages.lookupDescriptions.description",
+    "hash": "04c94e93495022273c671b032017945e322e32b6505f89502ca95442ef979ef5",
+    "text": "Mostra le descrizioni lookup al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "table.floatingMessages.searchFilterStatus.description",
+    "hash": "3f09ee6c10e9444ab5a0e2d192f9b1300855c25f040f1259b16ff2e71d728862",
+    "text": "Mostra i messaggi di stato dei filtri di ricerca al passaggio del puntatore."
+  },
+  {
+    "id": "table.floatingMessages.validationErrors.description",
+    "hash": "6f604a834a66d0e29961ba0e1e240cc8c24736c2b14202565960ade35957530e",
+    "text": "Mostra gli errori di validazione al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "table.groupBy.description",
+    "hash": "e1974b05bab3e268b7d3a69ef63f7bf945675399cef89b61179e82787586ae19",
+    "text": "Opzione di raggruppamento passata al motore della tabella."
+  },
+  {
+    "id": "table.height.description",
+    "hash": "9573cccc1ad398a0d2f2dd26f6e349917b2bc1ad742a9267148ab22d7bdae9e4",
+    "text": "Opzione di altezza passata al motore della tabella."
+  },
+  {
+    "id": "table.history.description",
+    "hash": "3eb0cc22742383e7e94fb640f999893bdbd4d9d1e9b369187503d73446702851",
+    "text": "Opzione della cronologia passata al motore della tabella."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.auxiliary.description",
+    "hash": "dc89248f58a2e80691b7bb1ceabe960370ff5715162c94c23fdb34ed8b207287",
+    "text": "Attiva un controllo ausiliario della cella, come una finestra Lookup."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.cancel.description",
+    "hash": "42d9c49e78ae4cb2e37fe7191dbdda27a905558c3b1503df7915e37723fed92a",
+    "text": "Tasto per annullare la modifica."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.commit.description",
+    "hash": "59d425744ffe1db8ddd6a0ab62aab4c4f7091750d915a5336a65ff6590010f38",
+    "text": "Tasto per confermare la modifica."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.description",
+    "hash": "f9cbe2f082cff117ae128357c33ed792409ad87d3af19ec217076a5b23c3670b",
+    "text": "Associazioni esatte dei tasti. Quando abilitate, next/previous spostano il focus tra i dati navigabili in Navigation e confermano la modifica aprendo il successivo editor disponibile in Editing, anche tra righe e pagine locali. I dati di sola lettura restano navigabili; i controlli gestiti e gli editor ausiliari mantengono il comportamento dedicato."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.down.description",
+    "hash": "4228d92810b6b262d4f6ddba72475949182e3ef2da61e4bc1c52f6291eb78828",
+    "text": "Tasto per spostarsi verso il basso."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.edit.description",
+    "hash": "40564dc8f083bfb0197c1a7ea94e740044bcdbf41d54f74f24ff9857df21ff93",
+    "text": "Tasto per iniziare la modifica."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.left.description",
+    "hash": "2b5637a47e219ecaad25351c7ecd8a502a513acad148e19cb9d2e7739de16b42",
+    "text": "Tasto per spostarsi a sinistra."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.next.description",
+    "hash": "902ad7dc4af77ba5d7906248e9d40afbba363d99cf2e892a4b44d1e74d122384",
+    "text": "Cella dati successiva in Navigation; conferma la modifica e apre il successivo editor disponibile in Editing."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.previous.description",
+    "hash": "b581af064994333d1d14e2951fd214ef77c5f02cbe492d6ff8ad22b38b2a500d",
+    "text": "Cella dati precedente in Navigation; conferma la modifica e apre il precedente editor disponibile in Editing."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.right.description",
+    "hash": "bb95443904b5e1dd26f3ac9cfbec3c46ed5ea3efbf468bf62e9f46c2ed871264",
+    "text": "Tasto per spostarsi a destra."
+  },
+  {
+    "id": "table.keyboardNavigation.bindings.up.description",
+    "hash": "706739752b7e9c44210a9157d492c79fb22a48d8c577bd1c14633e34e00e9d0a",
+    "text": "Tasto per spostarsi verso l'alto."
+  },
+  {
+    "id": "table.keyboardNavigation.description",
+    "hash": "4bd4796ded9069d0203927f7e40485a2154063ebba097aab37fdb907b46afb50",
+    "text": "Configurazione della navigazione da tastiera."
+  },
+  {
+    "id": "table.keyboardNavigation.enabled.description",
+    "hash": "a2ac1c9432977d7f6ff72b4f41ce3be753379137dce082f78c5db1759396cded",
+    "text": "Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano le scorciatoie storiche Tab/Shift+Tab e Alt+Page, mentre associazioni e hook personalizzati sono disabilitati."
+  },
+  {
+    "id": "table.keyboardNavigation.resolveNavigation.description",
+    "hash": "f90da981fa1dcb536804d9ec0c17f71450929cc00f4ed460ddb6c9df40271745",
+    "text": "Fornisce una destinazione direzionale nella stessa griglia. Celle nulle o non valide utilizzano la geometria; gli errori generati vengono propagati."
+  },
+  {
+    "id": "table.keyboardNavigation.shouldHandle.description",
+    "hash": "8b59618be543e10cd9ec82483eefee7209ead40ab3b71c22250daa4c73271fe9",
+    "text": "Chiamata solo quando abilitata per le azioni configurabili, comprese conferma e annullamento standard nell'editor attivo; false lascia l'evento invariato. Non viene chiamata per le scorciatoie di pagina o il flusso Tab precedente."
+  },
+  {
+    "id": "table.layout.description",
+    "hash": "d4b5d6d5338c999c0c810bf6d1ddbfe08ed7e565d89f027ad632e508c820812f",
+    "text": "Opzione di layout passata al motore della tabella."
+  },
+  {
+    "id": "table.messages.description",
+    "hash": "2e0a6483a868389757f5a23815e9e2f94703be643eb0a196ed7a49751beb2e62",
+    "text": "Messaggi predefiniti di validazione."
+  },
+  {
+    "id": "table.messages.required.description",
+    "hash": "8a1640b84ab762b73f2446156ec39b7f38695a4451bfcbd8a28e602e9b50ce31",
+    "text": "Messaggio predefinito per i campi obbligatori."
+  },
+  {
+    "id": "table.movableColumns.description",
+    "hash": "80d49041d7fdd60e8ca594822ce6118372b8df56ccb58fb591203d2f0bf75fad",
+    "text": "Opzione di spostamento delle colonne passata al motore della tabella."
+  },
+  {
+    "id": "table.pagination.description",
+    "hash": "0d8a9611268ce27e31a68c7fea524d8a216a455e83e59aef540af243b7489d50",
+    "text": "Interruttore della paginazione o oggetto di configurazione AMB. La configurazione a oggetto ha precedenza sulle opzioni equivalenti del motore; la paginazione remota viene delegata al motore senza aggiungere funzionalità backend."
+  },
+  {
+    "id": "table.pagination.enabled.description",
+    "hash": "228bd06cae1fbc1830e6a843cc81820d62ffc5609c8c7f8900ba4ba96ec7a92a",
+    "text": "Abilita la paginazione AMB configurata come oggetto."
+  },
+  {
+    "id": "table.pagination.mode.description",
+    "hash": "eedc147296671df0b3bd5c4d1323832bbb78c8c7309b52e7a434021736db2166",
+    "text": "Modalità di paginazione del motore."
+  },
+  {
+    "id": "table.pagination.pageSize.description",
+    "hash": "84e8285cb902fc0e385da0be688f2d8e663367a4b6030ecae27d8cc924d5cc55",
+    "text": "Dimensione della pagina nel motore."
+  },
+  {
+    "id": "table.pagination.pageSizeSelector.description",
+    "hash": "867f4d7fe5c4bf89a9bd7de84aba35d707d40545a247b169adf7cfeaa7d95431",
+    "text": "Scelte della dimensione della pagina nel motore."
+  },
+  {
+    "id": "table.paginationMode.description",
+    "hash": "7d15bbc881737ecb947aad388ee31993c6b2a0100f817f0a4561764a8b7bab93",
+    "text": "Modalità di paginazione passata al motore della tabella."
+  },
+  {
+    "id": "table.paginationSize.description",
+    "hash": "d2f0ff4e57e3a99f8b541cd6367cb40972e6ddce5939a634fed0385758fbf673",
+    "text": "Dimensione della pagina passata al motore della tabella."
+  },
+  {
+    "id": "table.paginationSizeSelector.description",
+    "hash": "3dff3e72e6b3a33ed07785d789160da9ca721e7187c30c7663eb77e5ca72ace7",
+    "text": "Selettore della dimensione della pagina passato al motore della tabella."
+  },
+  {
+    "id": "table.responsiveLayout.description",
+    "hash": "689e2a7e1c0c63fcf7caf853df0bce96163d78e390c6cb9655fa3d21a24717cb",
+    "text": "Opzione di layout responsive passata al motore della tabella."
+  },
+  {
+    "id": "table.rowActionColumn.actions.delete.description",
+    "hash": "f8ca2252a3ab869170ac1044f4765e0dbc725f9fa4be5965400dfc45e6938802",
+    "text": "Mostra l'eliminazione per le righe non modificate e salvate."
+  },
+  {
+    "id": "table.rowActionColumn.actions.description",
+    "hash": "d54c823e492441fe77d467bfebb2e85700e08c69b065dd3146d017ceab4b5ab3",
+    "text": "Indicatori di visibilità delle azioni."
+  },
+  {
+    "id": "table.rowActionColumn.actions.removeNew.description",
+    "hash": "17987c3d5699595f9e229f36f0511127d7cf86b45058aa7f36f39bb9ca6b4407",
+    "text": "Mostra la rimozione per le nuove righe."
+  },
+  {
+    "id": "table.rowActionColumn.actions.rollback.description",
+    "hash": "7e44f7555aca9084bea85ab350afd3c5d420f16a049f7b238c00b1d0c93a2fb8",
+    "text": "Mostra il ripristino per le righe modificate ed eliminate."
+  },
+  {
+    "id": "table.rowActionColumn.confirmDeleteMessage.description",
+    "hash": "99f08b537a64ffa473e4f7188d19e70a9543ffaad387b58f11ea412ae86e5c24",
+    "text": "Testo di conferma prima di eliminare una riga non modificata."
+  },
+  {
+    "id": "table.rowActionColumn.confirmProvider.description",
+    "hash": "e2c25442641c38a1924da6e72fa81010889cea7da84f310d44f9bb8058e87e32",
+    "text": "Funzione asincrona personalizzata per la conferma."
+  },
+  {
+    "id": "table.rowActionColumn.confirmRemoveNewMessage.description",
+    "hash": "0bd3d2efae58fadaffeb2d16ff73f443a83677de9ba937e214d7ab79b23e3060",
+    "text": "Testo di conferma prima di rimuovere una riga non salvata."
+  },
+  {
+    "id": "table.rowActionColumn.confirmRollbackMessage.description",
+    "hash": "d6564a3df79518fed18e7a3a9507ea8bb7456162ec3880be5b16a24c89dd2bb6",
+    "text": "Testo di conferma prima di ripristinare una riga modificata."
+  },
+  {
+    "id": "table.rowActionColumn.description",
+    "hash": "232cd0496ba452a2b9f138ab962ac371020ee67fda84904db74979dc29a23efb",
+    "text": "Configurazione della colonna gestita per le azioni sulle righe."
+  },
+  {
+    "id": "table.rowActionColumn.enabled.description",
+    "hash": "b209275694ffbca16b3443cd1f3898b65573740d440134f69f17c856b008d7e1",
+    "text": "Aggiunge la colonna gestita per le azioni sulle righe."
+  },
+  {
+    "id": "table.rowActionColumn.icons.delete.description",
+    "hash": "244c0de7cef0d124eaae0a4549fea2217b76b38df2addf57abc75c2417572907",
+    "text": "Testo o icona personalizzati per il pulsante di eliminazione."
+  },
+  {
+    "id": "table.rowActionColumn.icons.description",
+    "hash": "403726063aad89c14d0b1b7aec5159c1c5cd4df5020045ae446167ecaf3dde25",
+    "text": "Testi o icone personalizzati per i pulsanti delle azioni."
+  },
+  {
+    "id": "table.rowActionColumn.icons.removeNew.description",
+    "hash": "7fed034047da3e3c0c38f3fc6fa4032bbc0dcc890484caf9ad1db32b052b3c6d",
+    "text": "Testo o icona personalizzati per il pulsante di rimozione delle nuove righe."
+  },
+  {
+    "id": "table.rowActionColumn.icons.rollback.description",
+    "hash": "68ed8f5a7b48e4972d441f517923e7f835d728f731aec04388292d5f09955ce7",
+    "text": "Testo o icona personalizzati per il pulsante di ripristino."
+  },
+  {
+    "id": "table.rowActionColumn.labels.delete.description",
+    "hash": "bff636fc926af9c7599762e6f68df6549e8480e16c00602a9e8cca8c1935c329",
+    "text": "Etichetta del pulsante di eliminazione."
+  },
+  {
+    "id": "table.rowActionColumn.labels.description",
+    "hash": "cb7229c81a6c21fb6d19a6a079a8b7f85560916c15148bd5b37f1ecb3c90706e",
+    "text": "Etichette aria-label personalizzate per i pulsanti delle azioni."
+  },
+  {
+    "id": "table.rowActionColumn.labels.removeNew.description",
+    "hash": "fb8a31b729e0d94724604815f6b45989c40eb4ee3776863b2916aa4b3d6f641e",
+    "text": "Etichetta del pulsante di rimozione delle nuove righe."
+  },
+  {
+    "id": "table.rowActionColumn.labels.rollback.description",
+    "hash": "bed1e95e49f37191ac7c6b1f9f0a0e1660253b2ee36d19b9e8fc188468040f5a",
+    "text": "Etichetta del pulsante di ripristino."
+  },
+  {
+    "id": "table.rowActionColumn.width.description",
+    "hash": "28f4135a61e7211f7d90bc2c59da85e3969c1606f2e0bacb9ab268dfbd820b72",
+    "text": "Larghezza della colonna delle azioni sulle righe."
+  },
+  {
+    "id": "table.search.caseSensitive.description",
+    "hash": "7705559e63e8d131c4c4ff96a6f81ef4ac608e824638a8e5f3c66fb3d4381ec6",
+    "text": "Distingue maiuscole e minuscole nella ricerca."
+  },
+  {
+    "id": "table.search.description",
+    "hash": "c4e7580a1786607eb9d29ac481d8a109729e5fbaecfae036e9f39a204d3a11e6",
+    "text": "Configurazione della barra di ricerca."
+  },
+  {
+    "id": "table.search.enabled.description",
+    "hash": "ce9ee83c51bba03aeec9060e0fdcf48d420801c28a49761ac722e5e527960aca",
+    "text": "Mostra la barra di ricerca."
+  },
+  {
+    "id": "table.search.filters.description",
+    "hash": "59ea71439076fb44e89ffccc52dc7a79ba76172c85c345adcb0aca6809030267",
+    "text": "Opzioni dei filtri per i campi di ricerca."
+  },
+  {
+    "id": "table.search.filters.enabled.description",
+    "hash": "c73b0b1b1482f65a8c7b9f08616463c3c27934e627f04c05e47680bd6cc87499",
+    "text": "Mostra il pulsante dei filtri."
+  },
+  {
+    "id": "table.search.placeholder.description",
+    "hash": "b222828aef9a2d85bdc6b00fa515ec78c1aac014f5dac489ea67acb21e4242d6",
+    "text": "Testo segnaposto del campo di ricerca."
+  },
+  {
+    "id": "table.search.wholeWord.description",
+    "hash": "1d7be8ef0ffe11bb85bdd8e1b5ba2d0597c6a8c345912eb6345cc0bf4fff58ad",
+    "text": "Cerca la query come parola o frase completa."
+  },
+  {
+    "id": "table.selectionColumn.description",
+    "hash": "008ebdba93d07a7117e2c2fffe63998ff3930f2ab1243945427f3bfb62ae5a27",
+    "text": "Configurazione della colonna di selezione delle righe."
+  },
+  {
+    "id": "table.selectionColumn.enabled.description",
+    "hash": "b8ba415b22c8f0df229c72e3103c13ccd6c8b00c49158070750da350ef64366b",
+    "text": "Aggiunge una colonna di selezione delle righe."
+  },
+  {
+    "id": "table.selectionColumn.mode.description",
+    "hash": "28e096c74cb93d095f394234f096e97c5c83653e3dcfa775e09171a51dfd40ac",
+    "text": "Modalità di selezione."
+  },
+  {
+    "id": "table.selectionColumn.width.description",
+    "hash": "b889d281191687650d2f22e1d68d26f06faf83c9dd7cd1751f1b7cb572e3f1a8",
+    "text": "Larghezza della colonna di selezione."
+  },
+  {
+    "id": "table.selector.description",
+    "hash": "4ef2316abdd5c8159301cc4f6005cf36e7bb815de014c831c8e3b3806f40b8d5",
+    "text": "Elemento o selettore di destinazione della griglia."
+  },
+  {
+    "id": "table.toolbar.buttons.description",
+    "hash": "83ea8d0ada8a7da565a8e70f40752888d5e11bc1e168911e8c051a6129717ece",
+    "text": "Identificativi integrati o definizioni semplici di pulsanti personalizzati."
+  },
+  {
+    "id": "table.toolbar.description",
+    "hash": "defa752bd17fa035209a109a77675ca7879ff168e71d0664557b221ced81ef37",
+    "text": "Configurazione o attivazione della barra degli strumenti."
+  },
+  {
+    "id": "table.toolbar.enabled.description",
+    "hash": "75c3c70ab7a0e58323b7296f30c9920e862f8f5a0dd33cd09e2127aebdc3ebd5",
+    "text": "Mostra la barra degli strumenti."
+  },
+  {
+    "id": "table.toolbar.onAdd.description",
+    "hash": "bf767ec08c18da8bd9c886bcfd99ff00e5f0058560b6ae7cdbf1c9c508c0c08f",
+    "text": "Callback applicativa che riceve `{ grid, event }`."
+  },
+  {
+    "id": "table.toolbar.onPayload.description",
+    "hash": "5dc43ec2ebcee8bddc098b0c53820c5d360c0dc3ce48b4dbf573a7a7e40a724f",
+    "text": "Callback applicativa che riceve `{ grid, payload, event }`."
+  },
+  {
+    "id": "table.toolbar.onReload.description",
+    "hash": "bf767ec08c18da8bd9c886bcfd99ff00e5f0058560b6ae7cdbf1c9c508c0c08f",
+    "text": "Callback applicativa che riceve `{ grid, event }`."
+  },
+  {
+    "id": "table.toolbar.onSave.description",
+    "hash": "5dc43ec2ebcee8bddc098b0c53820c5d360c0dc3ce48b4dbf573a7a7e40a724f",
+    "text": "Callback applicativa che riceve `{ grid, payload, event }`."
+  },
+  {
+    "id": "table.toolbar.onValidate.description",
+    "hash": "bf767ec08c18da8bd9c886bcfd99ff00e5f0058560b6ae7cdbf1c9c508c0c08f",
+    "text": "Callback applicativa che riceve `{ grid, event }`."
+  }
+]
