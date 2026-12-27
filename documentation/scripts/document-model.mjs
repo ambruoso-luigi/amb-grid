@@ -28,9 +28,9 @@ export function controllerDocumentInputs(model, index) {
     if (!entry || !['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) || entry.kind !== 'option' || entry.name !== record.contract.name) throw new Error(`Incompatible configuration option: ${record.id}`);
     contracts.push(record);
   }
-  for (const record of [...['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup'].flatMap(family => model[family]?.records || []), ...(model.lookupMethods || [])]) {
+  for (const record of [...['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].flatMap(family => model[family]?.records || []), ...(model.lookupMethods || []), ...(model.multifieldMethods || [])]) {
     const entry = index.get(record.id);
-    if (!entry || !['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup'].includes(entry.family) || !['option', 'parameter', 'method'].includes(entry.kind) || entry.name !== record.contract.name) throw new Error(`Incompatible factory option: ${record.id}`);
+    if (!entry || !['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].includes(entry.family) || !['option', 'parameter', 'method'].includes(entry.kind) || entry.name !== record.contract.name) throw new Error(`Incompatible factory option: ${record.id}`);
     contracts.push(record);
   }
   for (const group of model.categories) for (const contract of group.methods) {
@@ -54,9 +54,9 @@ export function controllerDocumentInputs(model, index) {
   }
   const editorial = { 'grid-controller': controllerEditorial(model) };
   for (const page of controllerPages) editorial[page.id] = { title: page.title, titleIt: page.titleIt, ...(page.intro ? { intro: page.intro, introIt: page.introIt } : {}), signaturePrefix: 'grid', sections: Object.fromEntries(page.sections.map(section => [section.id, { title: section.title, titleIt: section.titleIt, ...(section.grouped ? { grouped: true } : {}) }])) };
-  for (const factory of ['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup'].flatMap(family => model[family]?.factories || [])) {
+  for (const factory of ['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].flatMap(family => model[family]?.factories || [])) {
     const group = factory.id.split('.')[1];
-    const sectionId = group === 'lookup' ? 'lookup-configuration' : `${group === 'date' ? 'date' : group.slice(0, -1)}-${factory.name.toLowerCase()}`;
+    const sectionId = group === 'lookup' ? 'lookup-configuration' : group === 'multifieldLookup' ? 'multifield-configuration' : `${group === 'date' ? 'date' : group.slice(0, -1)}-${factory.name.toLowerCase()}`;
     for (const page of controllerPages) if (editorial[page.id].sections[sectionId]) editorial[page.id].sections[sectionId].factory = factory;
   }
   return { contracts, editorial };

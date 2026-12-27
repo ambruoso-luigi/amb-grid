@@ -195,7 +195,7 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       if (item.parentMethod) continue;
       if (item.groupedMethod) {
         const params = section.symbols.filter(child => child.contract?.parentMethod === symbol.id).map(child => ({ ...child.contract, name: child.name.slice(symbol.name.length + 1), anchor: child.anchor }));
-        out.push(block({ ...item, params }, locale, types, symbol.warnings || [], symbol.anchor, 'lookup', notice, links));
+        out.push(block({ ...item, params }, locale, types, symbol.warnings || [], symbol.anchor, item.methodPrefix || 'lookup', notice, links));
         continue;
       }
       if (['method', 'function', 'factory'].includes(symbol.kind)) {

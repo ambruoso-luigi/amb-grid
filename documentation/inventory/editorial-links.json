@@ -1962,5 +1962,13 @@
       "it": "Parser e conversione dei valori",
       "en": "Parsers and value conversion"
     }
+  },
+  {
+    "symbol": "namespace.multifieldLookup",
+    "path": "guides/lookup-multifield",
+    "labels": {
+      "it": "Lookup e lookup multicampo",
+      "en": "Lookup and multifield lookup"
+    }
   }
 ]

@@ -3174,7 +3174,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#createMultifieldLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.id",
@@ -3185,7 +3185,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.lookup",
@@ -3196,7 +3196,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dialog",
@@ -3207,7 +3207,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField",
@@ -3218,7 +3218,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.field",
@@ -3229,7 +3229,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.from",
@@ -3240,7 +3240,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.title",
@@ -3251,7 +3251,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.required",
@@ -3262,7 +3262,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.autocomplete",
@@ -3273,7 +3273,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.dialog",
@@ -3284,7 +3284,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields",
@@ -3295,7 +3295,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].field",
@@ -3306,7 +3306,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].from",
@@ -3317,7 +3317,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].title",
@@ -3328,7 +3328,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].required",
@@ -3339,7 +3339,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].visibleInGrid",
@@ -3350,7 +3350,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].visibleInLookup",
@@ -3361,7 +3361,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].searchable",
@@ -3372,7 +3372,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].readonly",
@@ -3383,7 +3383,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.clearDependentsOnInvalidMaster",
@@ -3394,7 +3394,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.clearDependentsOnEmptyMaster",
@@ -3405,7 +3405,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.readonlyDependents",
@@ -3416,7 +3416,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.method.open",
@@ -4308,7 +4308,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupDefinition",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.createPatch.record",
@@ -4319,7 +4319,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldCreatePatch",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.method.createClearPatch",
@@ -4330,7 +4330,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupDefinition",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.createClearPatch.options",
@@ -4341,7 +4341,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldCreateClearPatch",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.createClearPatch.options.includeMaster",
@@ -4352,7 +4352,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldCreateClearPatch",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.createClearPatch.options.masterValue",
@@ -4363,7 +4363,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldCreateClearPatch",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.method.isRecordValid",
@@ -4374,7 +4374,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupDefinition",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.isRecordValid.record",
@@ -4385,7 +4385,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldIsRecordValid",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.method.validateMasterValue",
@@ -4396,7 +4396,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupDefinition",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.validateMasterValue.value",
@@ -4407,7 +4407,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldValidateMasterValue",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.validateMasterValue.rowData",
@@ -4418,7 +4418,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldValidateMasterValue",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.method.masterColumn",
@@ -4429,7 +4429,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupDefinition",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.masterColumn.columnOptions",
@@ -4440,7 +4440,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumn",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.width",
@@ -4451,7 +4451,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.title",
@@ -4462,7 +4462,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.dialog",
@@ -4473,7 +4473,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions",
@@ -4484,7 +4484,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.caseSensitive",
@@ -4495,7 +4495,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldEditorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.showDescription",
@@ -4506,7 +4506,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldEditorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.afterDialogSelection",
@@ -4517,7 +4517,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldEditorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.applyRecord",
@@ -4528,7 +4528,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldEditorOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.validation",
@@ -4539,7 +4539,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.validator",
@@ -4550,7 +4550,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.masterColumn.columnOptions.cssClass",
@@ -4561,7 +4561,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.method.dependentColumn",
@@ -4572,7 +4572,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldLookupDefinition",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.dependentColumn.field",
@@ -4583,7 +4583,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumn",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.dependentColumn.columnOptions",
@@ -4594,7 +4594,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumn",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.width",
@@ -4605,7 +4605,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.title",
@@ -4616,7 +4616,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.editable",
@@ -4627,7 +4627,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.editor",
@@ -4638,7 +4638,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.cssClass",
@@ -4649,7 +4649,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.validator",
@@ -4660,7 +4660,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentColumnOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.decimal.option.options.locale",
@@ -4759,7 +4759,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.autoCompleteOnTab",
@@ -4770,7 +4770,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.lookupWidth",
@@ -4781,7 +4781,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.width",
@@ -4792,7 +4792,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldMasterField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].lookupWidth",
@@ -4803,7 +4803,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.dependentFields[].width",
@@ -4814,7 +4814,7 @@
       "parent": "namespace.multifieldLookup",
       "source": "src/lib/multifield-lookup.js#AMBMultifieldDependentField",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     }
   ],
   "links": [

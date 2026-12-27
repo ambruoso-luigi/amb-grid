@@ -6149,6 +6149,419 @@
           ]
         }
       ]
+    },
+    {
+      "id": "multifield-lookup",
+      "path": "api/multifield-lookup",
+      "title": "Multifield Lookup",
+      "titleIt": "Multifield Lookup",
+      "sections": [
+        {
+          "id": "multifield-configuration",
+          "title": "General configuration",
+          "titleIt": "Configurazione generale",
+          "symbols": [
+            {
+              "id": "detail.multifieldLookup.parameter.options",
+              "anchor": "multifield-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.id",
+              "anchor": "multifield-options-id",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.lookup",
+              "anchor": "multifield-options-lookup",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dialog",
+              "anchor": "multifield-options-dialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.clearDependentsOnInvalidMaster",
+              "anchor": "multifield-options-cleardependentsoninvalidmaster",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.clearDependentsOnEmptyMaster",
+              "anchor": "multifield-options-cleardependentsonemptymaster",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.readonlyDependents",
+              "anchor": "multifield-options-readonlydependents",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "multifield-fields",
+          "title": "Master and dependent fields",
+          "titleIt": "Campo master e campi dipendenti",
+          "grouped": true,
+          "symbols": [
+            {
+              "id": "detail.multifieldLookup.option.options.masterField",
+              "anchor": "multifield-options-masterfield",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.field",
+              "anchor": "multifield-options-masterfield-field",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.from",
+              "anchor": "multifield-options-masterfield-from",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.title",
+              "anchor": "multifield-options-masterfield-title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.required",
+              "anchor": "multifield-options-masterfield-required",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.autocomplete",
+              "anchor": "multifield-options-masterfield-autocomplete",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.dialog",
+              "anchor": "multifield-options-masterfield-dialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields",
+              "anchor": "multifield-options-dependentfields",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].field",
+              "anchor": "multifield-options-dependentfields-field",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].from",
+              "anchor": "multifield-options-dependentfields-from",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].title",
+              "anchor": "multifield-options-dependentfields-title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].required",
+              "anchor": "multifield-options-dependentfields-required",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].visibleInGrid",
+              "anchor": "multifield-options-dependentfields-visibleingrid",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].visibleInLookup",
+              "anchor": "multifield-options-dependentfields-visibleinlookup",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].searchable",
+              "anchor": "multifield-options-dependentfields-searchable",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].readonly",
+              "anchor": "multifield-options-dependentfields-readonly",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.autoCompleteMinChars",
+              "anchor": "multifield-options-masterfield-autocompleteminchars",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.autoCompleteOnTab",
+              "anchor": "multifield-options-masterfield-autocompleteontab",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.lookupWidth",
+              "anchor": "multifield-options-masterfield-lookupwidth",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.masterField.width",
+              "anchor": "multifield-options-masterfield-width",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].lookupWidth",
+              "anchor": "multifield-options-dependentfields-lookupwidth",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.options.dependentFields[].width",
+              "anchor": "multifield-options-dependentfields-width",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "multifield-data-validation",
+          "title": "Data preparation and validation",
+          "titleIt": "Preparazione dei dati e validazione",
+          "symbols": [
+            {
+              "id": "detail.multifieldLookup.method.createPatch",
+              "anchor": "multifield-createpatch",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.createPatch.record",
+              "anchor": "multifield-createpatch-record",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.method.createClearPatch",
+              "anchor": "multifield-createclearpatch",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.createClearPatch.options",
+              "anchor": "multifield-createclearpatch-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.createClearPatch.options.includeMaster",
+              "anchor": "multifield-createclearpatch-options-includemaster",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.createClearPatch.options.masterValue",
+              "anchor": "multifield-createclearpatch-options-mastervalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.method.isRecordValid",
+              "anchor": "multifield-isrecordvalid",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.isRecordValid.record",
+              "anchor": "multifield-isrecordvalid-record",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.method.validateMasterValue",
+              "anchor": "multifield-validatemastervalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.validateMasterValue.value",
+              "anchor": "multifield-validatemastervalue-value",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.validateMasterValue.rowData",
+              "anchor": "multifield-validatemastervalue-rowdata",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "multifield-columns",
+          "title": "Column configuration",
+          "titleIt": "Configurazione delle colonne",
+          "symbols": [
+            {
+              "id": "detail.multifieldLookup.method.masterColumn",
+              "anchor": "multifield-mastercolumn",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.masterColumn.columnOptions",
+              "anchor": "multifield-mastercolumn-columnoptions",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.width",
+              "anchor": "multifield-mastercolumn-columnoptions-width",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.title",
+              "anchor": "multifield-mastercolumn-columnoptions-title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.dialog",
+              "anchor": "multifield-mastercolumn-columnoptions-dialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions",
+              "anchor": "multifield-mastercolumn-columnoptions-editoroptions",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.caseSensitive",
+              "anchor": "multifield-mastercolumn-columnoptions-editoroptions-casesensitive",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.showDescription",
+              "anchor": "multifield-mastercolumn-columnoptions-editoroptions-showdescription",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.afterDialogSelection",
+              "anchor": "multifield-mastercolumn-columnoptions-editoroptions-afterdialogselection",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.applyRecord",
+              "anchor": "multifield-mastercolumn-columnoptions-editoroptions-applyrecord",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.validation",
+              "anchor": "multifield-mastercolumn-columnoptions-validation",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.validator",
+              "anchor": "multifield-mastercolumn-columnoptions-validator",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.masterColumn.columnOptions.cssClass",
+              "anchor": "multifield-mastercolumn-columnoptions-cssclass",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.method.dependentColumn",
+              "anchor": "multifield-dependentcolumn",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.dependentColumn.field",
+              "anchor": "multifield-dependentcolumn-field",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.parameter.dependentColumn.columnOptions",
+              "anchor": "multifield-dependentcolumn-columnoptions",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.width",
+              "anchor": "multifield-dependentcolumn-columnoptions-width",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.title",
+              "anchor": "multifield-dependentcolumn-columnoptions-title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.editable",
+              "anchor": "multifield-dependentcolumn-columnoptions-editable",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.editor",
+              "anchor": "multifield-dependentcolumn-columnoptions-editor",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.cssClass",
+              "anchor": "multifield-dependentcolumn-columnoptions-cssclass",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.validator",
+              "anchor": "multifield-dependentcolumn-columnoptions-validator",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ],
+      "references": [
+        "detail.lookup.method.load",
+        "namespace.editors.lookup"
+      ]
     }
   ]
 }

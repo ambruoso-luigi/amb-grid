@@ -9,6 +9,7 @@ const selected = new Set(manifest.pages.flatMap(page => page.sections.flatMap(se
 const detailedFactories = new Set(manifest.pages.flatMap(page => page.sections.filter(section => section.symbols.some(symbol => symbol.published)).flatMap(section => {
   const match = /^(editor|formatter|parser|validator|date)-(.+)$/.exec(section.id);
   if (section.id === 'lookup-configuration') return ['lookup'];
+  if (section.id === 'multifield-configuration') return ['multifieldlookup'];
   return match ? [`${match[1] === 'date' ? 'date' : `${match[1]}s`}.${match[2]}`] : [];
 })));
 const aliases = {
@@ -28,7 +29,7 @@ export function namespaceContracts(root, docs) {
     return { id: entry.id, kind: entry.kind, contract: {
       name: entry.name, description, source, line: doc?.meta?.lineno || 1,
       ...(entry.kind === 'member' ? { displayName: `AMB.${entry.name}` } : {}),
-      ...(detailedFactories.has(entry.name.toLowerCase()) ? { factoryReference: entry.id } : {}),
+      ...(entry.family === 'AMB Namespace' && detailedFactories.has(entry.name.toLowerCase()) ? { factoryReference: entry.id } : {}),
       ...(target ? { canonicalId: `namespace.${target}`, canonicalLabel: `AMB.${target}` } : {})
     } };
   });

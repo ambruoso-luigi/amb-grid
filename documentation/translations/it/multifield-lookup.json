@@ -1,0 +1,322 @@
+[
+  {
+    "id": "detail.multifieldLookup.method.createClearPatch.description",
+    "hash": "0329173ae778600d0c30e6b5b112877d932fb41ef3005f615b5dffcc6a89c8c0",
+    "text": "Prepara una patch che svuota i campi dipendenti e, facoltativamente, il campo master. La patch non viene applicata."
+  },
+  {
+    "id": "detail.multifieldLookup.method.createPatch.description",
+    "hash": "5e9f352ee9b27a680afed59b64bfc7d944f1e94cb3f89d9b3e4f810bb68de7bb",
+    "text": "Prepara una patch di riga dai campi mappati del record; i valori mancanti diventano stringhe vuote. Restituisce null per un record che non è un oggetto. La patch non viene applicata."
+  },
+  {
+    "id": "detail.multifieldLookup.method.dependentColumn.description",
+    "hash": "dc17137d5278d20a9d53eab7718b82842efb81a1532ea5ec8930cad738429eb1",
+    "text": "Crea la configurazione di una colonna dipendente della griglia. Un campo dipendente sconosciuto genera un errore."
+  },
+  {
+    "id": "detail.multifieldLookup.method.isRecordValid.description",
+    "hash": "667cf36d5c2b5af6c491f4966b0036341c4f07e6b396f691ec48ba87ac6e315b",
+    "text": "Verifica che il record contenga un valore master non vuoto e tutti i valori dipendenti obbligatori."
+  },
+  {
+    "id": "detail.multifieldLookup.method.masterColumn.description",
+    "hash": "170ff1e2367d3c3978236a678cee2f89c55159b4355cd9982301b1c05bb5f71b",
+    "text": "Crea la configurazione della colonna master della griglia, inclusi l'editor lookup e la validazione."
+  },
+  {
+    "id": "detail.multifieldLookup.method.validateMasterValue.description",
+    "hash": "199ae889922668377316be257cb8cd3741309c8fc369f635e7cf560a873a7152",
+    "text": "Valida il valore master e i valori dipendenti obbligatori della riga; un master vuoto è valido solo se non è obbligatorio."
+  },
+  {
+    "id": "detail.multifieldLookup.option.createClearPatch.options.includeMaster.description",
+    "hash": "128e31557d5a86189f8fa473066ebc9b4e340e92b8924e3d6833b6316edd34e0",
+    "text": "Include il campo master nella patch."
+  },
+  {
+    "id": "detail.multifieldLookup.option.createClearPatch.options.masterValue.description",
+    "hash": "f604472a6a02011ea0eb2839f5216668ce3083464331a2043c134a53d16a2a62",
+    "text": "Valore assegnato al campo master quando viene incluso."
+  },
+  {
+    "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.cssClass.description",
+    "hash": "7438fc7fb22309f632a3f25f8a4a0ffe2becbd2386886ae39d2c1298f00b052c",
+    "text": "Classi CSS aggiuntive per la colonna."
+  },
+  {
+    "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.editable.description",
+    "hash": "f60ae5617056cbac99e34ee0a17beec3ac78b337bd8146a861dc8ac85087be92",
+    "text": "Impostazione alternativa della modificabilità della colonna dipendente della griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.editor.description",
+    "hash": "ef7c352c058c65212470697772d8df683f671e860ac3ee4a081f2d70d7f069a0",
+    "text": "Editor alternativo per la colonna dipendente della griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.title.description",
+    "hash": "0455bc830c894c821f208ed8493e38e73a6ef7b50cd0a81441190b0bf9ff999a",
+    "text": "Titolo alternativo per la colonna dipendente della griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.validator.description",
+    "hash": "a1c0fd620c4b2c2a123ab9d21979678871e2e0b54a3310994629fd15869cd177",
+    "text": "Validatore alternativo per la colonna."
+  },
+  {
+    "id": "detail.multifieldLookup.option.dependentColumn.columnOptions.width.description",
+    "hash": "ddfd1454f8ff96ce429064ec63b18e44354a9ff19a4f4009cf8903c2d05cf523",
+    "text": "Larghezza alternativa per la colonna dipendente della griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.cssClass.description",
+    "hash": "7438fc7fb22309f632a3f25f8a4a0ffe2becbd2386886ae39d2c1298f00b052c",
+    "text": "Classi CSS aggiuntive per la colonna."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.dialog.description",
+    "hash": "49150d70908a21a67b1303c47a9f62317c0ee2f05e805e68a6b75ed4994dfeee",
+    "text": "Finestra lookup alternativa."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.afterDialogSelection.description",
+    "hash": "f86f48281fca42919c5661126299089138640d99de43ba4dd32c6c87d8161f38",
+    "text": "Azione dopo una selezione confermata nella finestra."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.applyRecord.description",
+    "hash": "6a8966089dcc406bf816d330d1943ea9591baf646efae1acdec7df054a13906f",
+    "text": "Esamina il record e la riga prima di accettare o rifiutare la patch mappata."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.caseSensitive.description",
+    "hash": "249422b8177d5e38557f32aeb269f5566439f193deecb56f34cb29c50c9d57d8",
+    "text": "Sovrascrive la distinzione tra maiuscole e minuscole nel confronto lookup."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.description",
+    "hash": "5fc68173e59cb1ac2c3add6e9fc58e7422e2357d60d8cf69f3c14acba61dd27d",
+    "text": "Opzioni alternative dell'editor lookup."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.editorOptions.showDescription.description",
+    "hash": "9c486f6c05c560004471fe6d6c47229f9ce389fe9ec653fe64665739ea1f1383",
+    "text": "Controlla la visualizzazione della descrizione lookup."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.title.description",
+    "hash": "94c70b65d27b53f69894e6917d3dcfd07976bd5adaa46eb49198d66916fbfb63",
+    "text": "Titolo alternativo per la colonna master della griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.validation.description",
+    "hash": "054e01b532145171f19492544fb1842126b08462d2536082eda11ff1742926e1",
+    "text": "Opzioni di validazione della colonna."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.validator.description",
+    "hash": "a1c0fd620c4b2c2a123ab9d21979678871e2e0b54a3310994629fd15869cd177",
+    "text": "Validatore alternativo per la colonna."
+  },
+  {
+    "id": "detail.multifieldLookup.option.masterColumn.columnOptions.width.description",
+    "hash": "10d1c612789a6104b29fd711b3c4042f61beaa05c1ec6a1dd9405af85cdf9549",
+    "text": "Larghezza alternativa per la colonna master della griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.clearDependentsOnEmptyMaster.description",
+    "hash": "fbe024fcfad9ab671a497b7afff6fa23b19d2e9309858a0d32a59cbb31e60b55",
+    "text": "Svuota i valori dipendenti quando il valore master è vuoto."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.clearDependentsOnInvalidMaster.description",
+    "hash": "2ac8f9b4469fa01116d158175e306d955dffefdd483a11e9358f8d0f6ae0d840",
+    "text": "Svuota i valori dipendenti quando il valore master non è valido."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields.description",
+    "hash": "f6a09bb4d53bc8f6f651fe0747eafbb11805f6ca3303e97ac4fa7b5286b41494",
+    "text": "Mappature dei campi dipendenti."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].field.description",
+    "hash": "3f29b4833cf73ede415a6e6c1cb4535f6278609c07c3f070e7f5243e6c3bc742",
+    "text": "Campo della griglia che riceve il valore dipendente."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].from.description",
+    "hash": "5e3142929c5bb86b174d3e50c63d5ffb176dbcfe4d326b43e34bb467d78dd6cc",
+    "text": "Campo del record lookup che fornisce il valore dipendente."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].lookupWidth.description",
+    "hash": "295baa31335e5573ad1a257c46c93baa24fc6b88b429f5e195fb53a48296342b",
+    "text": "Larghezza in pixel della colonna nella finestra lookup; un valore truthy ha precedenza su width, mentre zero usa width. Non imposta la larghezza della colonna nella griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].readonly.description",
+    "hash": "398f16d804aa850750eded3608c10cdab2014164070768268b8b66b41959c2a0",
+    "text": "Contrassegna questo campo dipendente come di sola lettura."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].required.description",
+    "hash": "7bfca5ec40c4ab872c6c959cd56d691e81fcd6d027cef77710122dfa73b6bb69",
+    "text": "Richiede un valore dipendente non vuoto per un record valido."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].searchable.description",
+    "hash": "34de856dba9805dbf6932e085396669a51e6b6ff0681f7b8bac72e2c02f0a1ee",
+    "text": "Include il campo nella ricerca lookup."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].title.description",
+    "hash": "2c300b435bb3c09350a585b8e164de5f3cc13bcc4d9fb596f95d61dac21173ae",
+    "text": "Titolo visualizzato per il campo dipendente."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].visibleInGrid.description",
+    "hash": "ee797a18516d7b4cb37911595ea86c1c7a44943534f482a66c9a760176445b90",
+    "text": "Mostra la colonna dipendente della griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].visibleInLookup.description",
+    "hash": "92fd481851f95ff87a8d0c05566184491d2925a1662f258a63af1cddb650841a",
+    "text": "Mostra il campo dipendente nella finestra lookup."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dependentFields[].width.description",
+    "hash": "b3dc419da324bfa02a42368d0874903a54bcae1422fb848fba2079ace534a5f1",
+    "text": "Larghezza alternativa in pixel della colonna nella finestra lookup quando lookupWidth è assente o falsy. Non imposta la larghezza della colonna nella griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.dialog.description",
+    "hash": "49150d70908a21a67b1303c47a9f62317c0ee2f05e805e68a6b75ed4994dfeee",
+    "text": "Finestra lookup alternativa."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.id.description",
+    "hash": "acf78f4c3f822620c8d88fcaea0edef5eeee9d73c94281e2942cad03eb20cee8",
+    "text": "Identificativo di questa definizione."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.lookup.description",
+    "hash": "34699c430143893357f9763e328e9def2de708bd723c0c1179ed0d5b2be0d2c7",
+    "text": "Sorgente dati lookup basata su record."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.autoCompleteMinChars.description",
+    "hash": "d1cefd7ab20435deff2074a71a1e70bdf04800e42c15bf5cfb819da77375b0c2",
+    "text": "Lunghezza minima della query per i suggerimenti; zero usa il valore uno."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.autoCompleteOnTab.description",
+    "hash": "c7c511e605d2ad7daa7989a88e78c9bbd8ca7ab3a80f9994f19d4042dc0b1666",
+    "text": "Accetta il suggerimento migliore con Tab, anche quando una richiesta è in corso."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.autocomplete.description",
+    "hash": "96e42d7ba6e6234797155045ed92c722ddd5f24439fe17176bc7698687d9961c",
+    "text": "Abilita il completamento automatico lookup."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.description",
+    "hash": "ab21cb79b77ba057d45e8ca5e028825d8c9f9a9a4250d6e6215276260c82deed",
+    "text": "Mappatura del campo master."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.dialog.description",
+    "hash": "147ad9e341cd5c7c124a2315ea60c8a5bbc63905fe84ce88fd6971d76c3c12a1",
+    "text": "Abilita la finestra lookup predefinita."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.field.description",
+    "hash": "40f0994ab448397033ad7e9c88a0643292174acf85e4d7b67f3544d95bde9add",
+    "text": "Campo della griglia che riceve il valore master."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.from.description",
+    "hash": "579fd9418c84203b2f85e96187dee0ee6c441959a62a71987a1755740204ed87",
+    "text": "Campo del record lookup che fornisce il valore master."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.lookupWidth.description",
+    "hash": "295baa31335e5573ad1a257c46c93baa24fc6b88b429f5e195fb53a48296342b",
+    "text": "Larghezza in pixel della colonna nella finestra lookup; un valore truthy ha precedenza su width, mentre zero usa width. Non imposta la larghezza della colonna nella griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.required.description",
+    "hash": "c3065a4a8a1ebb4300debd4833f50729d12a5152801970bcbcace84dccf3e15f",
+    "text": "Richiede un valore master non vuoto."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.title.description",
+    "hash": "0658a15cb1a4d7aa39fdb86b14d7ee663ed62390473a9dcb3ae50895f5bf73c1",
+    "text": "Titolo visualizzato per il campo master."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.masterField.width.description",
+    "hash": "b3dc419da324bfa02a42368d0874903a54bcae1422fb848fba2079ace534a5f1",
+    "text": "Larghezza alternativa in pixel della colonna nella finestra lookup quando lookupWidth è assente o falsy. Non imposta la larghezza della colonna nella griglia."
+  },
+  {
+    "id": "detail.multifieldLookup.option.options.readonlyDependents.description",
+    "hash": "f44a6fa7fc8dc71d88255bdb01aeac84b1888083e97c4163a6c3ff236f703bfb",
+    "text": "Applica il comportamento di sola lettura ai campi dipendenti contrassegnati come tali."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.createClearPatch.options.description",
+    "hash": "0fbb50a10f97782ae2a7b0ccb9f11c24f7cdbc047a1c72f52173bc5e71e3fdbb",
+    "text": "Opzioni della patch di svuotamento."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.createPatch.record.description",
+    "hash": "483bb068dfa3da9acb850b306d0442da946273acaab5171a12f7366d233b397e",
+    "text": "Record lookup da mappare a una patch di riga."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.dependentColumn.columnOptions.description",
+    "hash": "200b1638eafdd65f93da63f1f06b07113cc83b4baacaee420039587afe1ba4cf",
+    "text": "Opzioni alternative per la colonna dipendente."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.dependentColumn.field.description",
+    "hash": "44f2c836213c97dad32ebaad1221a7b25561109c68ea27f11db2e086d5f75156",
+    "text": "Nome del campo dipendente configurato."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.isRecordValid.record.description",
+    "hash": "d083a66e747e43fe878dcf970df587b2449068f0d661fe1170a4ffcdc70e2906",
+    "text": "Record lookup da validare."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.masterColumn.columnOptions.description",
+    "hash": "659431dacf60d8ad45fe881ec5f41f0deed4ee7197b4bdbe1dc425b9ef0726dc",
+    "text": "Opzioni alternative per la colonna master."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.options.description",
+    "hash": "72643471b6f685e1dfce2a1349172bced248067182580dba91d185c1f3321b5e",
+    "text": "Opzioni Multifield Lookup."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.validateMasterValue.rowData.description",
+    "hash": "062ed665d67768034a6166fce2a9f2471cd80644a08ce0a77ccc3266639ed0e9",
+    "text": "Dati correnti delle righe."
+  },
+  {
+    "id": "detail.multifieldLookup.parameter.validateMasterValue.value.description",
+    "hash": "e3381403a8e489e39d54f1cd62a3e1af94c611c6fde3eff4b14e6fcee97c8e96",
+    "text": "Valore del campo master."
+  },
+  {
+    "id": "namespace.multifieldLookup.factory.description",
+    "hash": "1c310eaf0268b2c9c5df2d18dee0dd91d6e3e7773d7bf68b8193ebde841f8e2b",
+    "text": "Crea una definizione Multifield Lookup. `AMB.multifieldLookup(...)` collega una cella master modificabile a un record lookup completo. Un lookup normale risponde alla domanda sul valore da inserire nella cella; un Multifield Lookup individua il record esterno associato alla riga e i campi da aggiornare insieme. La mappatura è esplicita: ogni coppia `{ from, field }` associa `lookupRecord[from]` a `row[field]`. `masterColumn({ editorOptions: { applyRecord } })` può esaminare il record selezionato e la riga corrente prima di qualsiasi modifica. Restituire campi patch da unire ai campi mappati, `undefined` per accettarli invariati, oppure `null`/`false` per rifiutare e lasciare aperto l'editor. La callback non viene chiamata in caso di annullamento o di valori digitati non validi. AMB Grid applica una sola volta la patch accettata tramite il ciclo di validazione e CRUD. Il comportamento da tastiera è ereditato dall'editor lookup: quando la cella master è chiusa, `Enter` apre la finestra lookup e `Tab`/`Shift+Tab` navigano tra celle. A finestra aperta il focus rimane al suo interno, le frecce spostano la selezione, `Enter` seleziona ed `Escape` chiude. Anche la corrispondenza del completamento automatico lookup eredita `lookup.caseSensitive`, salvo sovrascrittura tramite `masterColumn({ editorOptions: { caseSensitive } })`. Passare `afterDialogSelection` tramite `masterColumn` e le sue `editorOptions` per configurare l'azione dell'editor lookup dopo una selezione confermata."
+  },
+  {
+    "id": "namespace.multifieldLookup.factory.returns",
+    "hash": "fadab4eaa5cca440c25ec462638f7bc98b4e2a4223cb81f4fa5a18a185bbd05f",
+    "text": "Definizione Multifield Lookup e funzioni di supporto per le colonne."
+  }
+]

@@ -305,7 +305,7 @@ test('VitePress headings do not collide with explicit API anchors', async () => 
     'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback', 'column-configuration',
     'editors-basic', 'editors-autocomplete-lookup', 'editors-large-text',
     'formatters-numeric-date', 'formatters-display', 'parsers', 'parsers-payload',
-    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup'
+    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup', 'multifield-lookup'
   ];
   for (const locale of ['it', 'en']) for (const page of pages) {
     const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
@@ -980,7 +980,7 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
-        if (['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup'].includes(index.get(symbol.id)?.family)) {
+        if (['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].includes(index.get(symbol.id)?.family)) {
           assert.equal(index.get(symbol.id).classification, 'PUBLIC');
           assert.ok(['parameter', 'option', 'method'].includes(index.get(symbol.id).kind));
           assert.equal(symbol.published, true);
@@ -1017,18 +1017,21 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(editorEntries.length, 105);
   assert.ok(editorEntries.every(entry => entry.documentation === 'published' && system.publication.resolve(entry.id)));
   assert.equal(new Set(editorEntries.map(entry => entry.parent)).size, 9);
-  for (const [family, expected] of [['formatters', 43], ['parsers', 37], ['validators', 58], ['date', 14], ['lookup', 25]]) {
+  for (const [family, expected] of [['formatters', 43], ['parsers', 37], ['validators', 58], ['date', 14], ['lookup', 25], ['multifieldLookup', 62]]) {
     const entries = [...index.values()].filter(entry => entry.family === family && entry.classification === 'PUBLIC');
     assert.equal(entries.length, expected);
     assert.ok(entries.every(entry => entry.documentation === 'published' && system.publication.resolve(entry.id)));
   }
   const factoryInventory = [...index.values()].filter(entry => entry.inventory === 'factory-helpers');
   assert.equal(factoryInventory.length, 416);
-  assert.equal(factoryInventory.filter(entry => system.publication.resolve(entry.id)).length, 282);
+  assert.equal(factoryInventory.filter(entry => system.publication.resolve(entry.id)).length, 344);
   const lookupMethods = new Map(normalized.lookupMethods.filter(record => record.kind === 'method').map(record => [record.contract.name, record.contract]));
   assert.equal(lookupMethods.get('getByKey').returns[0].originalType, 'object|null');
   assert.equal(normalized.lookupMethods.find(record => record.id === 'detail.lookup.parameter.getByKey.key').contract.originalType, 'unknown');
   assert.equal(lookupMethods.get('refresh').returns[0].originalType, 'Promise<Array<object|string>>');
+  assert.equal(normalized.multifieldMethods.filter(record => record.kind === 'method').length, 6);
+  assert.equal(normalized.multifieldMethods.find(record => record.id === 'detail.multifieldLookup.option.createClearPatch.options.includeMaster').contract.defaultvalue, false);
+  assert.equal(normalized.multifieldLookup.records.find(record => record.id === 'detail.multifieldLookup.option.options.masterField.lookupWidth').contract.originalType, 'number');
   const options = new Map(normalized.tableOptions.map(record => [record.id, record.contract]));
   assert.equal(options.get('table.selector').originalType, 'string|HTMLElement');
   assert.equal(options.get('table.selector').optional, false);
@@ -1250,7 +1253,7 @@ test('validates all real public inventories using one shared extraction', async 
         for (const symbol of section.symbols) assert.ok(output.content.includes(`<span id="${system.publication.resolve(symbol.id).anchor}"></span>`), symbol.id);
       }
     }
-    for (const id of ['date-configuration', 'lookup']) {
+    for (const id of ['date-configuration', 'lookup', 'multifield-lookup']) {
       const page = manifest.pages.find(item => item.id === id);
       const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
       assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
@@ -1265,6 +1268,7 @@ test('validates all real public inventories using one shared extraction', async 
     for (const [page, names] of [['validators-basic-format', ['required','pattern','email','iban','italianiban','codicefiscale','minlength','maxlength']], ['validators-numeric-date', ['number','integer','decimal','date','range','min','max']], ['validators-advanced', ['unique','allowedvalues','custom','anyof','allof']]]) for (const name of names) assert.ok(namespaceOutput.includes(`](${page}.md#validator-${name})`));
     assert.ok(namespaceOutput.includes('](date-configuration.md#date-createconfig)'));
     assert.ok(namespaceOutput.includes('](lookup.md#lookup-configuration)'));
+    assert.ok(namespaceOutput.includes('](multifield-lookup.md#multifield-configuration)'));
     const exportsOutput = generated.find(item => item.path === `${locale}/api/package-exports.md`).content;
     for (const target of ['validators', 'formatters', 'editors', 'parsers', 'date', 'lookup', 'multifieldlookup', 'confirmdialog', 'lookupdialog', 'searchfiltersdialog', 'feedbackregion']) assert.ok(exportsOutput.includes(`](amb-namespace.md#${target})`), target);
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);

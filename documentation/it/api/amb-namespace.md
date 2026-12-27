@@ -105,6 +105,12 @@ API dettagliata: [<code>AMB.lookup</code>](lookup.md#lookup-configuration)
 
 Factory per lookup multicampo.
 
+API dettagliata: [<code>AMB.multifieldLookup</code>](multifield-lookup.md#multifield-configuration)
+
+#### Approfondimenti
+
+- [Lookup e lookup multicampo](../guides/lookup-multifield.md)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/amb.js#L1)
