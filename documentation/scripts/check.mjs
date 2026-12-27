@@ -19,7 +19,7 @@ export function markdownOutsideFences(text) {
 }
 
 export function explicitAnchors(text) {
-  const anchors = [...markdownOutsideFences(text).matchAll(/^ {0,3}#{1,6}\s+.*?\s+\{#([^}\s]+)\}\s*$/gm)].map(match => match[1]);
+  const anchors = [...markdownOutsideFences(text).matchAll(/^ {0,3}#{1,6}\s+.*?\s+\{#([^}\s]+)\}\s*$|<span id="([a-z0-9][a-z0-9_-]*)"><\/span>/gm)].map(match => match[1] || match[2]);
   const seen = new Set();
   for (const anchor of anchors) { if (seen.has(anchor)) throw new Error(`Duplicate anchor #${anchor}`); seen.add(anchor); }
   return anchors;
@@ -56,6 +56,7 @@ export function checkDocumentModels(models, publication) {
     for (let j = 0; j < a.sections.length; j++) {
       const x = a.sections[j], y = b.sections[j];
       if (x.id !== y.id || x.symbols.length !== y.symbols.length) throw new Error(`Localized sections differ: ${a.id}`);
+      if (!same(x.editorial?.factory, y.editorial?.factory)) throw new Error(`Localized factory contract differs: ${a.id}#${x.id}`);
       for (let k = 0; k < x.symbols.length; k++) {
         const s = x.symbols[k], t = y.symbols[k];
         if (ids.has(s.id)) throw new Error(`Duplicate published symbol: ${s.id}`);

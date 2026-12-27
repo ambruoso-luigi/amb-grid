@@ -157,6 +157,12 @@ Classe della finestra dei filtri di ricerca.
 
 Editor di testo su una riga.
 
+API dettagliata: [<code>AMB.editors.text</code>](editors-basic.md#editor-text)
+
+#### Approfondimenti
+
+- [Editor integrati](../guides/built-in-editors.md)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/text-editor.js#L16)
@@ -166,6 +172,12 @@ Editor di testo su una riga.
 ### AMB.editors.integer {#editors-integer}
 
 Editor per numeri interi.
+
+API dettagliata: [<code>AMB.editors.integer</code>](editors-basic.md#editor-integer)
+
+#### Approfondimenti
+
+- [Editor integrati](../guides/built-in-editors.md)
 
 <div class="amb-api-sources">
 
@@ -177,6 +189,12 @@ Editor per numeri interi.
 
 Editor per numeri decimali.
 
+API dettagliata: [<code>AMB.editors.decimal</code>](editors-basic.md#editor-decimal)
+
+#### Approfondimenti
+
+- [Editor integrati](../guides/built-in-editors.md)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/number-editors.js#L230)
@@ -186,6 +204,12 @@ Editor per numeri decimali.
 ### AMB.editors.date {#editors-date}
 
 Editor per date.
+
+API dettagliata: [<code>AMB.editors.date</code>](editors-basic.md#editor-date)
+
+#### Approfondimenti
+
+- [Editor integrati](../guides/built-in-editors.md)
 
 <div class="amb-api-sources">
 
@@ -197,6 +221,12 @@ Editor per date.
 
 Editor con casella di selezione.
 
+API dettagliata: [<code>AMB.editors.checkbox</code>](editors-basic.md#editor-checkbox)
+
+#### Approfondimenti
+
+- [Editor integrati](../guides/built-in-editors.md)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/checkbox-editor.js#L50)
@@ -206,6 +236,12 @@ Editor con casella di selezione.
 ### AMB.editors.select {#editors-select}
 
 Editor di selezione.
+
+API dettagliata: [<code>AMB.editors.select</code>](editors-basic.md#editor-select)
+
+#### Approfondimenti
+
+- [Editor integrati](../guides/built-in-editors.md)
 
 <div class="amb-api-sources">
 
@@ -217,6 +253,12 @@ Editor di selezione.
 
 Editor di testo con suggerimenti.
 
+API dettagliata: [<code>AMB.editors.autocomplete</code>](editors-autocomplete-lookup.md#editor-autocomplete)
+
+#### Approfondimenti
+
+- [Completamento automatico](../guides/autocomplete.md)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/autocomplete-editor.js#L215)
@@ -227,6 +269,12 @@ Editor di testo con suggerimenti.
 
 Editor lookup con finestra di ricerca.
 
+API dettagliata: [<code>AMB.editors.lookup</code>](editors-autocomplete-lookup.md#editor-lookup)
+
+#### Approfondimenti
+
+- [Lookup e lookup multicampo](../guides/lookup-multifield.md)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L136)
@@ -236,6 +284,12 @@ Editor lookup con finestra di ricerca.
 ### AMB.editors.largeText {#editors-largetext}
 
 Editor di testo multilinea.
+
+API dettagliata: [<code>AMB.editors.largeText</code>](editors-large-text.md#editor-largetext)
+
+#### Approfondimenti
+
+- [Anteprima di immagini e testi estesi](../guides/image-large-text-preview.md)
 
 <div class="amb-api-sources">
 

@@ -1,7 +1,7 @@
 import { controllerPages } from './catalog.mjs';
 
 // Contract records are keyed by inventory IDs, never by a globally ambiguous name.
-const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'typedef', 'named-callback', 'callback', 'member', 'export']);
+const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'parameter', 'typedef', 'named-callback', 'callback', 'member', 'export']);
 
 export function controllerEditorial(model) {
   const sections = Object.fromEntries(model.categories.filter(group => !group.pageId).map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
@@ -28,6 +28,11 @@ export function controllerDocumentInputs(model, index) {
     if (!entry || !['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) || entry.kind !== 'option' || entry.name !== record.contract.name) throw new Error(`Incompatible configuration option: ${record.id}`);
     contracts.push(record);
   }
+  for (const record of model.editors?.records || []) {
+    const entry = index.get(record.id);
+    if (!entry || entry.family !== 'editors' || !['option', 'parameter'].includes(entry.kind) || entry.name !== record.contract.name) throw new Error(`Incompatible editor option: ${record.id}`);
+    contracts.push(record);
+  }
   for (const group of model.categories) for (const contract of group.methods) {
     const id = `controller.${contract.name}`;
     const entry = index.get(id);
@@ -49,6 +54,10 @@ export function controllerDocumentInputs(model, index) {
   }
   const editorial = { 'grid-controller': controllerEditorial(model) };
   for (const page of controllerPages) editorial[page.id] = { title: page.title, titleIt: page.titleIt, signaturePrefix: 'grid', sections: Object.fromEntries(page.sections.map(section => [section.id, { title: section.title, titleIt: section.titleIt }])) };
+  for (const factory of model.editors?.factories || []) {
+    const sectionId = `editor-${factory.name.toLowerCase()}`;
+    for (const page of controllerPages) if (editorial[page.id].sections[sectionId]) editorial[page.id].sections[sectionId].factory = factory;
+  }
   return { contracts, editorial };
 }
 
@@ -63,7 +72,10 @@ export function createDocumentModel(publication, index, records, editorial = {},
     id: page.id, path: page.path, editorial: editorial[page.id] || {},
     references: [...page.references],
     sections: page.sections.map(section => ({
-      id: section.id, editorial: editorial[page.id]?.sections?.[section.id] || {},
+      id: section.id, editorial: (() => {
+        const value = editorial[page.id]?.sections?.[section.id] || {};
+        return value.factory && editorialLinks.has(value.factory.id) ? { ...value, factoryLinks: editorialLinks.get(value.factory.id) } : value;
+      })(),
       symbols: section.symbols.filter(symbol => symbol.published).map(symbol => {
         if (seen.has(symbol.id)) throw new Error(`Duplicate published identifier: ${symbol.id}`);
         seen.add(symbol.id);

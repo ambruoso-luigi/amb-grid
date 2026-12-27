@@ -3980,6 +3980,723 @@
           ]
         }
       ]
+    },
+    {
+      "id": "editors-basic",
+      "path": "api/editors-basic",
+      "title": "Basic Editors",
+      "titleIt": "Editor di base",
+      "sections": [
+        {
+          "id": "editor-text",
+          "title": "AMB.editors.text",
+          "titleIt": "AMB.editors.text",
+          "symbols": [
+            {
+              "id": "detail.editors.text.parameter.options",
+              "anchor": "text-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.text.option.options.trim",
+              "anchor": "text-options-trim",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.text.option.options.uppercase",
+              "anchor": "text-options-uppercase",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.text.option.options.lowercase",
+              "anchor": "text-options-lowercase",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.text.option.options.maxLength",
+              "anchor": "text-options-maxlength",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.text.option.options.selectOnFocus",
+              "anchor": "text-options-selectonfocus",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "editor-integer",
+          "title": "AMB.editors.integer",
+          "titleIt": "AMB.editors.integer",
+          "symbols": [
+            {
+              "id": "detail.editors.integer.parameter.options",
+              "anchor": "integer-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.integer.option.options.allowEmpty",
+              "anchor": "integer-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.integer.option.options.emptyValue",
+              "anchor": "integer-options-emptyvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.integer.option.options.allowNegative",
+              "anchor": "integer-options-allownegative",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.integer.option.options.min",
+              "anchor": "integer-options-min",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.integer.option.options.max",
+              "anchor": "integer-options-max",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.integer.option.options.maxLength",
+              "anchor": "integer-options-maxlength",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.integer.option.options.selectOnFocus",
+              "anchor": "integer-options-selectonfocus",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "editor-decimal",
+          "title": "AMB.editors.decimal",
+          "titleIt": "AMB.editors.decimal",
+          "symbols": [
+            {
+              "id": "detail.editors.decimal.parameter.options",
+              "anchor": "decimal-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.decimalDigits",
+              "anchor": "decimal-options-decimaldigits",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.integerDigits",
+              "anchor": "decimal-options-integerdigits",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.allowEmpty",
+              "anchor": "decimal-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.emptyValue",
+              "anchor": "decimal-options-emptyvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.allowNegative",
+              "anchor": "decimal-options-allownegative",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.decimalSeparator",
+              "anchor": "decimal-options-decimalseparator",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.normalizeDotToComma",
+              "anchor": "decimal-options-normalizedottocomma",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.min",
+              "anchor": "decimal-options-min",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.max",
+              "anchor": "decimal-options-max",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.decimal.option.options.selectOnFocus",
+              "anchor": "decimal-options-selectonfocus",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "editor-date",
+          "title": "AMB.editors.date",
+          "titleIt": "AMB.editors.date",
+          "symbols": [
+            {
+              "id": "detail.editors.date.parameter.options",
+              "anchor": "date-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.format",
+              "anchor": "date-options-format",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.allowEmpty",
+              "anchor": "date-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.invalidBehavior",
+              "anchor": "date-options-invalidbehavior",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.minDate",
+              "anchor": "date-options-mindate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.maxDate",
+              "anchor": "date-options-maxdate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.mode",
+              "anchor": "date-options-mode",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.picker",
+              "anchor": "date-options-picker",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.date.option.options.selectOnFocus",
+              "anchor": "date-options-selectonfocus",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "editor-checkbox",
+          "title": "AMB.editors.checkbox",
+          "titleIt": "AMB.editors.checkbox",
+          "symbols": [
+            {
+              "id": "detail.editors.checkbox.parameter.options",
+              "anchor": "checkbox-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.checkedValue",
+              "anchor": "checkbox-options-checkedvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.uncheckedValue",
+              "anchor": "checkbox-options-uncheckedvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.checkedLabel",
+              "anchor": "checkbox-options-checkedlabel",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.uncheckedLabel",
+              "anchor": "checkbox-options-uncheckedlabel",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.toggleKeys",
+              "anchor": "checkbox-options-togglekeys",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.checkedKeys",
+              "anchor": "checkbox-options-checkedkeys",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.uncheckedKeys",
+              "anchor": "checkbox-options-uncheckedkeys",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.checkbox.option.options.mouseToggleTarget",
+              "anchor": "checkbox-options-mousetoggletarget",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "editor-select",
+          "title": "AMB.editors.select",
+          "titleIt": "AMB.editors.select",
+          "symbols": [
+            {
+              "id": "detail.editors.select.parameter.options",
+              "anchor": "select-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.select.option.options.options",
+              "anchor": "select-options-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.select.option.options.allowEmpty",
+              "anchor": "select-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.select.option.options.emptyLabel",
+              "anchor": "select-options-emptylabel",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.select.option.options.valueField",
+              "anchor": "select-options-valuefield",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.select.option.options.labelField",
+              "anchor": "select-options-labelfield",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editors-autocomplete-lookup",
+      "path": "api/editors-autocomplete-lookup",
+      "title": "Autocomplete and Lookup",
+      "titleIt": "Autocomplete e Lookup",
+      "sections": [
+        {
+          "id": "editor-autocomplete",
+          "title": "AMB.editors.autocomplete",
+          "titleIt": "AMB.editors.autocomplete",
+          "symbols": [
+            {
+              "id": "detail.editors.autocomplete.parameter.values",
+              "anchor": "autocomplete-values",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.parameter.options",
+              "anchor": "autocomplete-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.allowEmpty",
+              "anchor": "autocomplete-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.allowCustomValue",
+              "anchor": "autocomplete-options-allowcustomvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.invalidBehavior",
+              "anchor": "autocomplete-options-invalidbehavior",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.trimInput",
+              "anchor": "autocomplete-options-triminput",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.maxOptions",
+              "anchor": "autocomplete-options-maxoptions",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.dropdownWidth",
+              "anchor": "autocomplete-options-dropdownwidth",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.dropdownZIndex",
+              "anchor": "autocomplete-options-dropdownzindex",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.caseSensitive",
+              "anchor": "autocomplete-options-casesensitive",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.commitMatchedValue",
+              "anchor": "autocomplete-options-commitmatchedvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.autocomplete.option.options.placeholder",
+              "anchor": "autocomplete-options-placeholder",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "editor-lookup",
+          "title": "AMB.editors.lookup",
+          "titleIt": "AMB.editors.lookup",
+          "symbols": [
+            {
+              "id": "detail.editors.lookup.parameter.lookupInstance",
+              "anchor": "lookup-lookupinstance",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.parameter.options",
+              "anchor": "lookup-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.allowEmpty",
+              "anchor": "lookup-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.buttonText",
+              "anchor": "lookup-options-buttontext",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.placeholder",
+              "anchor": "lookup-options-placeholder",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.uppercase",
+              "anchor": "lookup-options-uppercase",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.trim",
+              "anchor": "lookup-options-trim",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.selectOnFocus",
+              "anchor": "lookup-options-selectonfocus",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.caseSensitive",
+              "anchor": "lookup-options-casesensitive",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.validateOnBlur",
+              "anchor": "lookup-options-validateonblur",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.autoComplete",
+              "anchor": "lookup-options-autocomplete",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.autoCompleteMinChars",
+              "anchor": "lookup-options-autocompleteminchars",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.autoCompleteOnTab",
+              "anchor": "lookup-options-autocompleteontab",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.showDescription",
+              "anchor": "lookup-options-showdescription",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.invalidMessage",
+              "anchor": "lookup-options-invalidmessage",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.context",
+              "anchor": "lookup-options-context",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.columns",
+              "anchor": "lookup-options-columns",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.valueField",
+              "anchor": "lookup-options-valuefield",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.labelField",
+              "anchor": "lookup-options-labelfield",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.dialog",
+              "anchor": "lookup-options-dialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.dialogTitle",
+              "anchor": "lookup-options-dialogtitle",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.dialogColumns",
+              "anchor": "lookup-options-dialogcolumns",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.searchPlaceholder",
+              "anchor": "lookup-options-searchplaceholder",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.mapToRow",
+              "anchor": "lookup-options-maptorow",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.applyRecord",
+              "anchor": "lookup-options-applyrecord",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.afterDialogSelection",
+              "anchor": "lookup-options-afterdialogselection",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.onOpenDialog",
+              "anchor": "lookup-options-onopendialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.onInvalidCode",
+              "anchor": "lookup-options-oninvalidcode",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.lookup.option.options.dialogOptions",
+              "anchor": "lookup-options-dialogoptions",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editors-large-text",
+      "path": "api/editors-large-text",
+      "title": "Large Text Editor",
+      "titleIt": "Editor di testi estesi",
+      "sections": [
+        {
+          "id": "editor-largetext",
+          "title": "AMB.editors.largeText",
+          "titleIt": "AMB.editors.largeText",
+          "symbols": [
+            {
+              "id": "detail.editors.largeText.parameter.options",
+              "anchor": "largetext-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.title",
+              "anchor": "largetext-options-title",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.rows",
+              "anchor": "largetext-options-rows",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.placeholder",
+              "anchor": "largetext-options-placeholder",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.saveText",
+              "anchor": "largetext-options-savetext",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.cancelText",
+              "anchor": "largetext-options-canceltext",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.readOnly",
+              "anchor": "largetext-options-readonly",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.closeText",
+              "anchor": "largetext-options-closetext",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.width",
+              "anchor": "largetext-options-width",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.maxWidth",
+              "anchor": "largetext-options-maxwidth",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.height",
+              "anchor": "largetext-options-height",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.textareaHeight",
+              "anchor": "largetext-options-textareaheight",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.horizontalScroll",
+              "anchor": "largetext-options-horizontalscroll",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.resize",
+              "anchor": "largetext-options-resize",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.editors.largeText.option.options.closeOnBackdropClick",
+              "anchor": "largetext-options-closeonbackdropclick",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

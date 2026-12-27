@@ -1,0 +1,617 @@
+[
+  {
+    "id": "detail.editors.autocomplete.option.options.allowCustomValue.description",
+    "hash": "a982cabfc8a49ee9a28252680390deb051efcd020f81b425d705f1ddaf0f943c",
+    "text": "Consente valori non presenti nei suggerimenti."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.allowEmpty.description",
+    "hash": "42a82127e8872618d80b527b301373a5e4b3e93349ff32131dcb0786bb09ab53",
+    "text": "Consente di salvare una stringa vuota."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.caseSensitive.description",
+    "hash": "ae59ac98afb189498ee16f1b9c53278156700d42778b1a6a0bdb2f001fab14d5",
+    "text": "Distingue maiuscole e minuscole nei suggerimenti. Per impostazione predefinita la distinzione non viene applicata."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.commitMatchedValue.description",
+    "hash": "ed8ebd11eed8ca0b1162db157be90a3aefb157cb232a588dfb0535380132f26f",
+    "text": "Conferma il valore canonico dell'elenco quando il testo digitato corrisponde esattamente o parzialmente a un suggerimento."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.dropdownWidth.description",
+    "hash": "8166e9e5eabfcfa9561b39256599a4305e8f16ed3c7967712ed14ac7701eebcd",
+    "text": "Larghezza preferita in pixel dei suggerimenti flottanti. L'elenco è sempre largo almeno quanto il campo di input."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.dropdownZIndex.description",
+    "hash": "1c7384644bd6a8157899a6f83a127e46df4e5a65181b69878bbd02f98bb7ca30",
+    "text": "Ordine di sovrapposizione dell'elenco flottante dei suggerimenti."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.invalidBehavior.description",
+    "hash": "5533e5c65646a8ba3fd83c515339269498d582d882cd9fc9198f6cce480890ca",
+    "text": "Comportamento per i valori digitati senza un suggerimento selezionato."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.maxOptions.description",
+    "hash": "6429e19af777132a04cb7ce3c1c821392761be6ce4089c1f4d28e1c75d8027bc",
+    "text": "Numero massimo di suggerimenti corrispondenti visualizzati."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.placeholder.description",
+    "hash": "8fd55c7e3c464741cf62a81c4ac0d87f360738378ac59298468703db8bd50e55",
+    "text": "Testo segnaposto del campo di input nativo."
+  },
+  {
+    "id": "detail.editors.autocomplete.option.options.trimInput.description",
+    "hash": "137533772830aa474a5dd92fed89758dfe74c6025c44c253217825b9988513d8",
+    "text": "Elimina gli spazi iniziali e finali del testo selezionato o digitato alla conferma; la ricerca durante la digitazione conserva gli spazi inseriti."
+  },
+  {
+    "id": "detail.editors.autocomplete.parameter.options.description",
+    "hash": "02a1e245a875ae2e1bde6c86239f0ce00d9a16740ef7f35b96b8e6f0b3f8a647",
+    "text": "Opzioni del completamento automatico."
+  },
+  {
+    "id": "detail.editors.autocomplete.parameter.values.description",
+    "hash": "baf1a5c3ad0e3debaa577c061b5085798dcd6866e8c215cc80e1353e34861ebf",
+    "text": "Valori testuali suggeriti."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.checkedKeys.description",
+    "hash": "a01391771f735b278617000ebe94d79554ecea6720e0850d7a22919da76ac664",
+    "text": "Tasti che impostano lo stato selezionato."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.checkedLabel.description",
+    "hash": "a0aaddff77475917e1a98e7e0543bf6bb2776566a558f86cc91b11488241c924",
+    "text": "Etichetta opzionale mostrata quando selezionato."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.checkedValue.description",
+    "hash": "bb0d917945590e0e1af657789626581e44974b61361f4960d82c45c3d725a35b",
+    "text": "Valore salvato per lo stato selezionato."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.mouseToggleTarget.description",
+    "hash": "b123e5f159bfc022a3d8aae2eecbfd6670d85c77af1f73601273c6f457b4ff1c",
+    "text": "Destinazione di attivazione con il mouse."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.toggleKeys.description",
+    "hash": "cae3faffc26b210320217fa0b87b6aa3f08859a38743da5d392ed72b77168f26",
+    "text": "Tasti che invertono lo stato corrente."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.uncheckedKeys.description",
+    "hash": "7871d783ba8f24a20ff0372332bb545602def79b9f1718d77bd7a487323b2863",
+    "text": "Tasti che impostano lo stato non selezionato."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.uncheckedLabel.description",
+    "hash": "f0209cb04c162ab041c3ccd465aaa5de1eda1f24588db9cd97b509df32d8b07a",
+    "text": "Etichetta opzionale mostrata quando non selezionato."
+  },
+  {
+    "id": "detail.editors.checkbox.option.options.uncheckedValue.description",
+    "hash": "45cd44d339fe7c881bb04505cb5391b7e5008df1c5f805e84f6e3cc427e51c51",
+    "text": "Valore salvato per lo stato non selezionato."
+  },
+  {
+    "id": "detail.editors.checkbox.parameter.options.description",
+    "hash": "f335fa5e21be17510840943e555a1f6e88dea6e8c7d6e2ebc400740c75961c5b",
+    "text": "Opzioni dell'editor con casella di selezione."
+  },
+  {
+    "id": "detail.editors.date.option.options.allowEmpty.description",
+    "hash": "ccf7f73810335b3157498a6f4d456063c5d7e6758f7125169c3a1b973cc8a3a3",
+    "text": "Salva una stringa vuota quando il campo è vuoto."
+  },
+  {
+    "id": "detail.editors.date.option.options.format.description",
+    "hash": "71d74988259c0aa61de4e9331a23133604f03eba3ab5e68a1af9512a1ef4d7b5",
+    "text": "Formato della data inserita e salvata."
+  },
+  {
+    "id": "detail.editors.date.option.options.invalidBehavior.description",
+    "hash": "0f3256a6b1ba34de44bd962c011237bb795823803539fcc72015133bbaa21781",
+    "text": "Comportamento quando il valore digitato non è valido."
+  },
+  {
+    "id": "detail.editors.date.option.options.maxDate.description",
+    "hash": "f030f55ce83783ac1cc5243d2130428c3e580bf980075ad45eb7f2d6428d323c",
+    "text": "Data massima passata al selettore quando è abilitato."
+  },
+  {
+    "id": "detail.editors.date.option.options.minDate.description",
+    "hash": "defdc67610c0dd88e8360128fee8a810f53db9d093684ce555adb70c4e58e779",
+    "text": "Data minima passata al selettore quando è abilitato."
+  },
+  {
+    "id": "detail.editors.date.option.options.mode.description",
+    "hash": "e400926d08cf685919f61aa71da58cf8bac4aa2cc3368f32d48421795219c48e",
+    "text": "Modalità di modifica. `manualWithPickerButton` apre il selettore dal pulsante laterale; `pickerOnly` lo apre immediatamente alla visualizzazione."
+  },
+  {
+    "id": "detail.editors.date.option.options.picker.description",
+    "hash": "54a1124b5b0965df15de5a9140003f85bfbdee1fbb6862592e0b8e7497721faf",
+    "text": "Scorciatoia retrocompatibile per `mode: 'manualWithPickerButton'`."
+  },
+  {
+    "id": "detail.editors.date.option.options.selectOnFocus.description",
+    "hash": "c5e2540d521df06c74b5494c24fc593ebda1406f8ce5e796141659254ed8680c",
+    "text": "Seleziona l'intero valore quando inizia la modifica."
+  },
+  {
+    "id": "detail.editors.date.parameter.options.description",
+    "hash": "c1cbcdf90b36ab9e91ad10e8bc3747da3acab78bdc85fb7810604acfc651ac13",
+    "text": "Opzioni dell'editor delle date."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.allowEmpty.description",
+    "hash": "ccf7f73810335b3157498a6f4d456063c5d7e6758f7125169c3a1b973cc8a3a3",
+    "text": "Salva una stringa vuota quando il campo è vuoto."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.allowNegative.description",
+    "hash": "487ed9404f94a6fd0c5ca024fc75a948d17902bb2ec8af1deb34096b017291a7",
+    "text": "Consente un segno meno iniziale."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.decimalDigits.description",
+    "hash": "f4e12aa018132c83cb038b437a1b5a8315b0298b6f63f155df2b4d26d0039c75",
+    "text": "Numero massimo di cifre dopo il separatore."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.decimalSeparator.description",
+    "hash": "89cbaee27969e9b242df578e2e0ae34e54021fd438860040df0064b578caf520",
+    "text": "Separatore decimale mostrato durante la modifica."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.emptyValue.description",
+    "hash": "3463e48dbdbd08e460bcbd07b15c41e7b7581d9a11457f10a463d3763328ca90",
+    "text": "Valore opzionale salvato quando il campo è lasciato vuoto, ad esempio `0`, `null` o `''`; se omesso, i valori predefiniti mantengono il comportamento corrente per i campi vuoti."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.integerDigits.description",
+    "hash": "4c3e1594cdb72852568d160c3100b497b762649302f4ab417ccab0066a7b8faf",
+    "text": "Numero massimo di cifre prima del separatore."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.max.description",
+    "hash": "6e671d2ccc88e9b759fad8cbe92e2648c8a893edefe1f72e23f620df7d6e9bf4",
+    "text": "Valore massimo accettato."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.min.description",
+    "hash": "02100a17c358a283b581d6203abb823259611690a6569b8864f4e228b34eca5f",
+    "text": "Valore minimo accettato."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.normalizeDotToComma.description",
+    "hash": "6081e6b6c189954cec09349717fdd5a118e4e5e0c5e9c3e265c128bd1a9d4632",
+    "text": "Converte il separatore alternativo durante la digitazione."
+  },
+  {
+    "id": "detail.editors.decimal.option.options.selectOnFocus.description",
+    "hash": "c5e2540d521df06c74b5494c24fc593ebda1406f8ce5e796141659254ed8680c",
+    "text": "Seleziona l'intero valore quando inizia la modifica."
+  },
+  {
+    "id": "detail.editors.decimal.parameter.options.description",
+    "hash": "e485e069123178ac5fcf2160bfbf6da025bc016112aa559b5e1677d13287649f",
+    "text": "Opzioni dell'editor decimale."
+  },
+  {
+    "id": "detail.editors.integer.option.options.allowEmpty.description",
+    "hash": "ccf7f73810335b3157498a6f4d456063c5d7e6758f7125169c3a1b973cc8a3a3",
+    "text": "Salva una stringa vuota quando il campo è vuoto."
+  },
+  {
+    "id": "detail.editors.integer.option.options.allowNegative.description",
+    "hash": "487ed9404f94a6fd0c5ca024fc75a948d17902bb2ec8af1deb34096b017291a7",
+    "text": "Consente un segno meno iniziale."
+  },
+  {
+    "id": "detail.editors.integer.option.options.emptyValue.description",
+    "hash": "3463e48dbdbd08e460bcbd07b15c41e7b7581d9a11457f10a463d3763328ca90",
+    "text": "Valore opzionale salvato quando il campo è lasciato vuoto, ad esempio `0`, `null` o `''`; se omesso, i valori predefiniti mantengono il comportamento corrente per i campi vuoti."
+  },
+  {
+    "id": "detail.editors.integer.option.options.max.description",
+    "hash": "6e671d2ccc88e9b759fad8cbe92e2648c8a893edefe1f72e23f620df7d6e9bf4",
+    "text": "Valore massimo accettato."
+  },
+  {
+    "id": "detail.editors.integer.option.options.maxLength.description",
+    "hash": "8f6fe54393c808184f1d8463dd786b2a2eafdce4f693cc779303cfb96d985f3b",
+    "text": "Lunghezza massima del campo di input nativo."
+  },
+  {
+    "id": "detail.editors.integer.option.options.min.description",
+    "hash": "02100a17c358a283b581d6203abb823259611690a6569b8864f4e228b34eca5f",
+    "text": "Valore minimo accettato."
+  },
+  {
+    "id": "detail.editors.integer.option.options.selectOnFocus.description",
+    "hash": "c5e2540d521df06c74b5494c24fc593ebda1406f8ce5e796141659254ed8680c",
+    "text": "Seleziona l'intero valore quando inizia la modifica."
+  },
+  {
+    "id": "detail.editors.integer.parameter.options.description",
+    "hash": "253f8e68e1b5c25066c911c1a753bbffb4150b0bc9e76f184bb265333395406a",
+    "text": "Opzioni dell'editor per numeri interi."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.cancelText.description",
+    "hash": "25c877d23c668b70bcd4524a5079e65dbe27972eb3b44a45e4c59153a45d7b55",
+    "text": "Testo del pulsante di annullamento."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.closeOnBackdropClick.description",
+    "hash": "ae8c9eb959619d272c139f0ab0a5c8524c1c0a6c1d4db1398f81b493ff48d748",
+    "text": "Chiude l'editor quando si preme lo sfondo."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.closeText.description",
+    "hash": "11d34e50240031f2bf73abb8887c79001541389f6dca7e24e01e25fa647c874e",
+    "text": "Testo dell'unico pulsante di azione in modalità di sola lettura."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.height.description",
+    "hash": "96b0c96f9179239d29077e0ae380f59463ca3804c4f7dbeaa03790660cb533d1",
+    "text": "Altezza del pannello. `auto` adatta il pannello al contenuto."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.horizontalScroll.description",
+    "hash": "0ae3f3592a763c29c3889ab95a363c6f3bfc2df63b04886997f7ba55714be68c",
+    "text": "Mantiene le righe lunghe su una sola riga."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.maxWidth.description",
+    "hash": "9e6985f5b0a4238c5470c4a98d98c196c69881c5d7a55bb6987ba2b55ca34fb4",
+    "text": "Larghezza massima del pannello."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.placeholder.description",
+    "hash": "60334b1bcbd0d227e67f5579aa474ad8dc843080274d93e8f5794e9dee65c459",
+    "text": "Testo segnaposto dell'area di testo."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.readOnly.description",
+    "hash": "d6a25d27c9dc3c3a18629813cd92a4b5279b3a7538aba63a69ffa59f7b9ed353",
+    "text": "Apre in consultazione con textarea.readOnly=true, senza disabilitare l'area di testo o confermare modifiche."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.resize.description",
+    "hash": "d8f3b606657c6cf72bc0b65a4f4d1b0e5e638b1fa815a33e65013da264793228",
+    "text": "Valore CSS resize per l'area di testo."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.rows.description",
+    "hash": "53f40fd71fae3c045769f674fa2344e3c0213f3f62e7f8d6376b66b54787d407",
+    "text": "Numero di righe dell'area di testo."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.saveText.description",
+    "hash": "8b6ae904bd02c6ebdd2a4db2cf0696e1fb5e952025a4da7255958758b1597afe",
+    "text": "Testo del pulsante di salvataggio."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.textareaHeight.description",
+    "hash": "9b40c93fa4ef5006c1e45e26fd2c4aea62acd86e40bdb3531fcbdc0dd25431d5",
+    "text": "Altezza dell'area di testo."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.title.description",
+    "hash": "554e444db74baf6a6bca2c38ee8e4a252dc8e00c8c01ba85a31bac390b619bd1",
+    "text": "Titolo della finestra."
+  },
+  {
+    "id": "detail.editors.largeText.option.options.width.description",
+    "hash": "e8fdd7dab9c392c497e78e72f0f83d911fb86e290a9afc7c33ea7bb2b1020312",
+    "text": "Larghezza del pannello."
+  },
+  {
+    "id": "detail.editors.largeText.parameter.options.description",
+    "hash": "44fdcbd7c0c641d59d8e44909304e62c39f78093cccb9f6175856ab35648b010",
+    "text": "Opzioni dell'editor per testi estesi."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.afterDialogSelection.description",
+    "hash": "42dfb01b5226ba832ce5c170a58be861c3b65e362a94d325625bf5fbc3b64c2f",
+    "text": "Azione dopo una selezione confermata nella finestra configurata: riaprire (`edit`), riportare il focus senza modificare (`focus`) o navigare in sequenza (`next`)."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.allowEmpty.description",
+    "hash": "42a82127e8872618d80b527b301373a5e4b3e93349ff32131dcb0786bb09ab53",
+    "text": "Consente di salvare una stringa vuota."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.applyRecord.description",
+    "hash": "c5628ed119a7ca8aa4c7aebc348d86717b37ae1ca558e491d5f39022f61ebc3c",
+    "text": "Esamina il record selezionato e la riga prima di qualsiasi aggiornamento. Restituisce una patch da unire ai campi mappati, `undefined` per accettarli invariati, oppure `null`/`false` per rifiutare senza modificare la riga; il rifiuto lascia aperto l'editor. Non viene chiamata in caso di annullamento o di valori digitati non validi. AMB Grid applica la patch accettata attraverso il normale ciclo di validazione e CRUD."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.autoComplete.description",
+    "hash": "685bf06e6f671efda7b6bb978afb5ea03d7b5fb6f6350985bffbecda33215c28",
+    "text": "Abilita i suggerimenti lookup nel campo."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.autoCompleteMinChars.description",
+    "hash": "925a0b271620203359def2e4c1199d0ce97fe759a5a393853762f707ab32356b",
+    "text": "Lunghezza minima della ricerca per i suggerimenti."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.autoCompleteOnTab.description",
+    "hash": "7541b2e60e9049893f0920034c1eb52a1903ab0a584f77031cc3f97c1bd1c3a2",
+    "text": "Accetta il suggerimento più pertinente con Tab, anche mentre una richiesta di completamento automatico è in corso."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.buttonText.description",
+    "hash": "86905c18d7fc43be7b1023bf5a8cdc54d9cdbdbbb462c05f1f7b5e2972e327c5",
+    "text": "Testo del pulsante della finestra."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.caseSensitive.description",
+    "hash": "5837efc7ee32f239435170beffa53f05d20c728d8505e70986d111a2ff394770",
+    "text": "Sovrascrive la distinzione tra maiuscole e minuscole della corrispondenza lookup. Il valore predefinito è `lookupInstance.caseSensitive`, quindi `false`."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.columns.description",
+    "hash": "9d1216d25711afca7d331a380478fd7471e25d1557efca9b5e2150415151e1f9",
+    "text": "Colonne della finestra."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.context.description",
+    "hash": "b7579c467dce0655479d1bfd0d814ff5c07118f442ecc7e338097a5397a1b4f3",
+    "text": "Contesto passato ai caricamenti lookup."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.dialog.description",
+    "hash": "a3c0a74bf197e5d1eee411d88d53a915b9d2420edb18f992074265065f170855",
+    "text": "Istanza della finestra lookup o oggetto compatibile usato per selezionare un valore."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.dialogColumns.description",
+    "hash": "68e087027e085eb0007c2c8d096018f09d99015329d95bfccaf2cae7d19ccee0",
+    "text": "Colonne alternative della finestra quando il lookup non definisce colonne."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.dialogOptions.description",
+    "hash": "002cc53017fdbdaa30f987f8b19fa9a3c7b1cc04fefb74935f61add1c01b8c86",
+    "text": "Opzioni passate a `LookupDialog.open`. Titolo, colonne, dati e campi di ricerca calcolati dall'editor hanno la precedenza."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.dialogTitle.description",
+    "hash": "b5b1b0c0f9d32dcb7d8ec2973489e385b0a0b4cd8c017fc0c8f32f50df888d87",
+    "text": "Titolo mostrato dalla finestra lookup."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.invalidMessage.description",
+    "hash": "74fb57edcf61980553ee0e3b48683d728c4699eef5606283e115bdb8387cee0a",
+    "text": "Messaggio di errore per codici digitati non validi."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.labelField.description",
+    "hash": "552b3476cfe537469de2bfe84b40451b254153cd1d58c7dcb1bb9918fcea5d57",
+    "text": "Campo alternativo per l'etichetta visualizzata."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.mapToRow.description",
+    "hash": "ad1807046ea9d4214a52158338eb662f877033f6b6e2d504e7be4572a569526e",
+    "text": "Mappatura dai campi della riga della griglia ai campi del record lookup."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.onInvalidCode.description",
+    "hash": "9c050f70e5e47f6d3c710d401c98175490e13794189b2489f7cae5a986709eb0",
+    "text": "Gestisce un codice lookup digitato non valido."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.onOpenDialog.description",
+    "hash": "6fd8cad2db43aafa5ac99302ea5c16daa15522fd52ad12d31f9970874dd57124",
+    "text": "Gestisce l'apertura della finestra lookup."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.placeholder.description",
+    "hash": "8fd55c7e3c464741cf62a81c4ac0d87f360738378ac59298468703db8bd50e55",
+    "text": "Testo segnaposto del campo di input nativo."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.searchPlaceholder.description",
+    "hash": "99dd49bd272b9a01d1069cb8212b7adbe458e6360932f9d8656361ffd39f4201",
+    "text": "Testo segnaposto del campo di ricerca nella finestra lookup."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.selectOnFocus.description",
+    "hash": "48ae012310896e4efff3cee8ee9f1cbae8a0cc448c637449603683b18227594e",
+    "text": "Seleziona il valore del campo quando l'editor riceve il focus."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.showDescription.description",
+    "hash": "0dc6e29e326ab9d6112b897aa37dbb3bae11db023e4ec716c2bc04004f541f51",
+    "text": "Mostra la descrizione lookup nel messaggio al passaggio del puntatore sulla cella. I metadati vengono conservati anche quando è disabilitata."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.trim.description",
+    "hash": "0ef6a7b42d917e5c7d78800227c28e74efd205e4160b72355575350bc8105e4f",
+    "text": "Elimina gli spazi iniziali e finali dei valori digitati prima del salvataggio."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.uppercase.description",
+    "hash": "1bdffbaaec366e99592865d3039521026a262f9fb7b8358e5fa4fd46970dbf37",
+    "text": "Converte i valori digitati in maiuscolo."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.validateOnBlur.description",
+    "hash": "894b3181cdc086a86351262ee8fff1567ce2f2cbb594b77b0bc2b4709391267c",
+    "text": "Valida i codici digitati alla perdita del focus."
+  },
+  {
+    "id": "detail.editors.lookup.option.options.valueField.description",
+    "hash": "410b7a7b330456abdecda7b49f59dbbd4b2fced5d665566ac767a23b8fbcb7e5",
+    "text": "Campo alternativo per il valore memorizzato."
+  },
+  {
+    "id": "detail.editors.lookup.parameter.lookupInstance.description",
+    "hash": "59d6f551e99e8bf05edd0294a7060f1b8f27db5b4d657c6abf6a41a47bf4ee9e",
+    "text": "Istanza lookup creata con `AMB.lookup`."
+  },
+  {
+    "id": "detail.editors.lookup.parameter.options.description",
+    "hash": "20661256b7ae178afb6a617a6cd095cb3e9b895c1637c5e8702995fe7d5b3a2a",
+    "text": "Opzioni dell'editor lookup."
+  },
+  {
+    "id": "detail.editors.select.option.options.allowEmpty.description",
+    "hash": "ab94f0bb264d64e9505fa676a45397b2db3c143d4ad50d020c05ee9198e1801b",
+    "text": "Aggiunge un'opzione vuota."
+  },
+  {
+    "id": "detail.editors.select.option.options.emptyLabel.description",
+    "hash": "8a9099acfadea76d8b1cebdfe0fe3a62a637d98a8c2b429c2c5232045fc068a3",
+    "text": "Etichetta dell'opzione vuota."
+  },
+  {
+    "id": "detail.editors.select.option.options.labelField.description",
+    "hash": "59904267000ffefadb80f85a93f2ad96ae2027d27b47d32982e503c7b2e6422b",
+    "text": "Campo etichetta per le opzioni oggetto."
+  },
+  {
+    "id": "detail.editors.select.option.options.options.description",
+    "hash": "c1ac21def9da2dff8968e5f5ae1eb1e35ef81fd98604a60bb857517a128dd892",
+    "text": "Opzioni disponibili."
+  },
+  {
+    "id": "detail.editors.select.option.options.valueField.description",
+    "hash": "c27783af62f58c4e9af80b3c5249209356b10f4804281e13db36b2a5d405935a",
+    "text": "Campo valore per le opzioni oggetto."
+  },
+  {
+    "id": "detail.editors.select.parameter.options.description",
+    "hash": "58c8fa9f935e2ec2ab07286ff804541d944946308769e1473b08aa70825b44ba",
+    "text": "Opzioni dell'editor di selezione."
+  },
+  {
+    "id": "detail.editors.text.option.options.lowercase.description",
+    "hash": "a04ba95516d38d1bfaf8d3ddb27f6e41cd1e3302d9f8b5992c7874c70a788869",
+    "text": "Converte l'input in minuscolo durante la modifica."
+  },
+  {
+    "id": "detail.editors.text.option.options.maxLength.description",
+    "hash": "8f6fe54393c808184f1d8463dd786b2a2eafdce4f693cc779303cfb96d985f3b",
+    "text": "Lunghezza massima del campo di input nativo."
+  },
+  {
+    "id": "detail.editors.text.option.options.selectOnFocus.description",
+    "hash": "c5e2540d521df06c74b5494c24fc593ebda1406f8ce5e796141659254ed8680c",
+    "text": "Seleziona l'intero valore quando inizia la modifica."
+  },
+  {
+    "id": "detail.editors.text.option.options.trim.description",
+    "hash": "b0e87ca453cb9491c85fee2bc27f3f7ddf470f76fb9102d3c470e122d8310a32",
+    "text": "Elimina gli spazi iniziali e finali prima del salvataggio."
+  },
+  {
+    "id": "detail.editors.text.option.options.uppercase.description",
+    "hash": "2ef1a9a3cd5c2bcdc45606a110ff3316cc070a3cb318ebc0d379ca2ffd09b2c1",
+    "text": "Converte l'input in maiuscolo durante la modifica."
+  },
+  {
+    "id": "detail.editors.text.parameter.options.description",
+    "hash": "2ff51efe29e082bd05028e7b7775edfa0d6bb86dde015d57819f58a77a8a7a85",
+    "text": "Opzioni dell'editor di testo."
+  },
+  {
+    "id": "namespace.editors.autocomplete.factory.description",
+    "hash": "c65e565b82b97f509421b25e723948b1afa05746b11cf9c82c997162d7954c03",
+    "text": "Editor di testo AMB Grid con suggerimenti da un elenco di stringhe. AMB Grid gestisce il valore del campo, le regole di corrispondenza e conferma, l'integrazione con la validazione, lo stato CRUD, il posizionamento flottante e la pulizia del ciclo di vita. Il componente interno gestisce la visualizzazione e la selezione da tastiera dei suggerimenti. I suggerimenti non hanno dati associati nascosti e questo editor non esegue lookup remoto o validazione asincrona. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); Tab mantiene il proprio flusso di conferma e navigazione. L'elenco dei suggerimenti è mostrato come sovrapposizione flottante sotto `document.body`, posizionata rispetto al campo attivo: non viene quindi ritagliato dall'area di scorrimento del motore interno e non modifica il layout della griglia."
+  },
+  {
+    "id": "namespace.editors.autocomplete.factory.returns",
+    "hash": "49455edb8be9f8feae7216b4e706813a6186fcee000ecf0b04b76865e6b12f1b",
+    "text": "Funzione editor della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.editors.checkbox.factory.description",
+    "hash": "5f95f4952864d4b2d57da97e2d68d791d45d5f55662f62ee82a5255658a0d694",
+    "text": "Crea un editor con casella di selezione che salva `checkedValue` o `uncheckedValue`. Tastiera: Enter inverte sempre lo stato e mantiene attiva la casella; Space lo inverte per impostazione predefinita tramite `toggleKeys`; 1, Y, y, S, s impostano lo stato selezionato tramite `checkedKeys`; 0, N, n impostano lo stato non selezionato tramite `uncheckedKeys`. Tab conferma e passa alla cella modificabile successiva; Shift+Tab conferma e passa alla precedente; Escape annulla la modifica. Una normale perdita del focus conferma il valore senza imporre la navigazione. Le opzioni `toggleKeys`, `checkedKeys` e `uncheckedKeys`, se fornite, sostituiscono i rispettivi elenchi predefiniti. L'opzione `mouseToggleTarget` vale `checkbox` per impostazione predefinita: un clic sul marcatore `[data-amb-checkbox-toggle]` del formatter cambia il valore; un clic altrove porta il focus sulla cella senza cambiarlo o aprire automaticamente l'editor. In questa modalità un formatter personalizzato privo del marcatore non può cambiare il valore con il mouse. Usare `cell` per abilitare l'intera cella senza marcatore. I tasti e le restrizioni di modifica rimangono invariati; valori non riconosciuti usano `checkbox`."
+  },
+  {
+    "id": "namespace.editors.checkbox.factory.returns",
+    "hash": "49455edb8be9f8feae7216b4e706813a6186fcee000ecf0b04b76865e6b12f1b",
+    "text": "Funzione editor della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.editors.date.factory.description",
+    "hash": "788e8a20f3fe1f50509a41ceec4f9540a123d55bd4ecc8285a33f53dac5124d2",
+    "text": "Editor per date. Salva una stringa nel formato configurato. Comportamento da tastiera: `Tab` e `Shift+Tab` confermano e navigano con il selettore aperto o chiuso. I campi manuali usano i tasti configurati di conferma e annullamento (`Enter` ed `Escape` per impostazione predefinita) e, alla chiusura, riportano il focus sulla cella originale. In `manualWithPickerButton`, `F2` apre il selettore; `pickerOnly` lo apre con `Enter` o `F2`. In `pickerOnly`, `Escape` chiude il selettore e riporta il focus sulla cella originale in navigazione senza riaprire la modifica; una chiusura con il puntatore conserva invece la destinazione scelta. La configurazione con solo selettore disabilita la gestione Escape propria del calendario, così la griglia gestisce la chiusura in modo coerente. Quando il selettore è aperto, le frecce non si propagano alla griglia, `Enter` è lasciato al selettore quando appropriato ed `Escape` mantiene il comportamento di chiusura configurato. La selezione aggiorna il valore dell'editor manuale; uscire dall'editor lo conferma, mentre `Tab` e `Shift+Tab` confermano e navigano. Gli editor manuali mantengono il pulsante del calendario dopo la chiusura per consentirne la riapertura."
+  },
+  {
+    "id": "namespace.editors.date.factory.returns",
+    "hash": "49455edb8be9f8feae7216b4e706813a6186fcee000ecf0b04b76865e6b12f1b",
+    "text": "Funzione editor della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.editors.decimal.factory.description",
+    "hash": "c7456ada662bbf69bb48cf65733366afdc76022ecb4eab3273bb42380c0146e6",
+    "text": "Editor decimale. Salva un numero o, se consentito, una stringa vuota. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella."
+  },
+  {
+    "id": "namespace.editors.decimal.factory.returns",
+    "hash": "49455edb8be9f8feae7216b4e706813a6186fcee000ecf0b04b76865e6b12f1b",
+    "text": "Funzione editor della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.editors.integer.factory.description",
+    "hash": "bdb461ac961967ed7f60b44e40d08b502f5ad80248f936572d6138c744d35c96",
+    "text": "Editor per numeri interi. Salva un numero o, se consentito, una stringa vuota. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella."
+  },
+  {
+    "id": "namespace.editors.integer.factory.returns",
+    "hash": "49455edb8be9f8feae7216b4e706813a6186fcee000ecf0b04b76865e6b12f1b",
+    "text": "Funzione editor della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.editors.largeText.factory.description",
+    "hash": "e88afd1fdc90f677eaa6c7da1f98882cfa9f9644718773af8ab62513a3cabf87",
+    "text": "Editor modale con area di testo per contenuti estesi. In modalità normale `Escape` annulla, `Ctrl+Enter` salva e la finestra mantiene `Tab`/`Shift+Tab` tra area di testo e azioni. Alla chiusura il focus torna alla cella di origine senza riaprire l'editor. Con `readOnly: true` la finestra resta apribile e l'area di testo è in sola lettura, non disabilitata: il testo può essere selezionato e copiato. È mostrata solo l'azione Chiudi; `Escape` e Chiudi terminano la sessione senza conferma e `Ctrl+Enter` non salva. Il focus torna alla cella originale. Diversamente da questa modalità della finestra, `editable: false` sulla colonna impedisce l'apertura dell'editor. La consultazione in sola lettura non limita gli aggiornamenti programmatici."
+  },
+  {
+    "id": "namespace.editors.largeText.factory.returns",
+    "hash": "49455edb8be9f8feae7216b4e706813a6186fcee000ecf0b04b76865e6b12f1b",
+    "text": "Funzione editor della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.editors.lookup.factory.description",
+    "hash": "7252ca3b9cad31f6ae7fe9bd8623911567551d11ca7ce332c7d23db35ab78411",
+    "text": "Editor di codici lookup con campo di testo e pulsante per la finestra di ricerca. Tastiera: `Tab` e `Shift+Tab` confermano e navigano quando la finestra lookup è chiusa. `Enter` conferma il valore manuale; `F2` apre la finestra configurata, se disponibile. Quando la finestra è aperta, il focus rimane al suo interno, le frecce spostano la selezione, `Enter` seleziona ed `Escape` annulla. I lookup basati su record possono aggiornare più campi della riga tramite `mapToRow`. Dopo una selezione confermata, l'opzione `afterDialogSelection` controlla l'azione successiva: `edit` torna alla cella e riapre l'editor, mantenendo il comportamento predefinito; `focus` riporta il focus senza riaprire l'editor o rendere la cella di sola lettura; `next` usa la navigazione sequenziale a editor chiuso, comprese le celle navigabili di sola lettura, la paginazione e la normale uscita dalla griglia. Se la navigazione da tastiera è disabilitata o il suo contesto non è disponibile, `next` non forza lo spostamento né riapre l'editor. Se la cella originale non è più disponibile, il focus non viene forzato. I valori non riconosciuti usano `edit`. L'opzione funziona anche tramite Multifield Lookup `masterColumn({ editorOptions: { afterDialogSelection } })`. Un `onOpenDialog` personalizzato mantiene il proprio contratto e non è automaticamente regolato da questa opzione."
+  },
+  {
+    "id": "namespace.editors.lookup.factory.returns",
+    "hash": "a7c0a4d7a0134664044753645376a774fb9c1d8bceb760bf9c8d260ca67680b5",
+    "text": "Funzione editor lookup di AMB Grid."
+  },
+  {
+    "id": "namespace.editors.select.factory.description",
+    "hash": "49c22e65d441200aab1bf515771a0fbdf4175db5825b3117e9d1e8d4733f4f68",
+    "text": "Crea una dichiarazione editor AMB Select. Valori ed etichette vengono normalizzati prima della creazione della tabella; la factory pubblica continua ad accettare le stesse opzioni Select. Tastiera: ArrowUp e ArrowDown scorrono le opzioni, Enter conferma quella evidenziata ed Escape annulla una selezione in sospeso mantenendo l'ultimo valore confermato. Dopo la chiusura, la cella torna alla normale navigazione AMB Grid; Tab e Shift+Tab continuano il normale flusso sequenziale della griglia."
+  },
+  {
+    "id": "namespace.editors.select.factory.returns",
+    "hash": "bcf60be85bd1dc33d0dd50bc40bfca7badf8cd915f42907a497eb3649b58e4be",
+    "text": "Dichiarazione editor AMB risolta internamente dalla pipeline della tabella."
+  },
+  {
+    "id": "namespace.editors.text.factory.description",
+    "hash": "e13ba9d56a1bc81f7eabceade15c9f687b195a4c8f8a6878ebc6e9b4b374996a",
+    "text": "Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); altrimenti si applica il comportamento precedente."
+  },
+  {
+    "id": "namespace.editors.text.factory.returns",
+    "hash": "49455edb8be9f8feae7216b4e706813a6186fcee000ecf0b04b76865e6b12f1b",
+    "text": "Funzione editor della griglia compatibile con il motore interno della tabella."
+  }
+]

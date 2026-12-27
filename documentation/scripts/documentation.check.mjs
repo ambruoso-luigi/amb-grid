@@ -288,6 +288,7 @@ test('preserves nested types, paragraphs and localized anchor parity', () => {
   assert.throws(() => checkPages({ it: page + '\n\n[Missing](#missing)' }), /Unresolved/);
   assert.deepEqual(explicitAnchors('## Real {#real}\n```md\n## Fake {#fake}\n[bad](#missing)\n```\n~~~\n## Fake {#real}\n~~~'), ['real']);
   assert.throws(() => explicitAnchors('## One {#same}\n### Two {#same}'), /Duplicate anchor/);
+  assert.throws(() => explicitAnchors('## One {#same}\n| <span id="same"></span> |'), /Duplicate anchor/);
 });
 
 test('VitePress headings do not collide with explicit API anchors', async () => {
@@ -301,7 +302,8 @@ test('VitePress headings do not collide with explicit API anchors', async () => 
     'controller-advanced-components', 'controller-advanced-groups',
     'controller-advanced-ranges', 'controller-advanced-spreadsheet',
     'controller-runtime-references', 'amb-namespace', 'package-exports',
-    'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback', 'column-configuration'
+    'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback', 'column-configuration',
+    'editors-basic', 'editors-autocomplete-lookup', 'editors-large-text'
   ];
   for (const locale of ['it', 'en']) for (const page of pages) {
     const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
@@ -751,6 +753,14 @@ test('validates all real public inventories using one shared extraction', async 
   const { controllerDocumentInputs, createDocumentModel } = await import('./document-model.mjs');
   const { renderPage } = await import('./render.mjs');
   const normalized = normalize(root, docs), index = indexInventories(loadInventories());
+  assert.equal(normalized.editors.factories.length, 9);
+  assert.equal(normalized.editors.records.length, 105);
+  for (const record of normalized.editors.records) {
+    const entry = index.get(record.id);
+    assert.equal(entry?.family, 'editors');
+    assert.equal(record.contract.name, entry.name);
+    assert.ok(record.contract.originalType);
+  }
   assert.deepEqual(normalized.warnings.filter(warning => ['updateOrAddRow', 'markRowsSaved', 'markValidChangesSaved'].includes(warning.method)), []);
   const updatedRow = normalized.categories.flatMap(group => group.methods).find(method => method.name === 'updateOrAddRow');
   assert.equal(updatedRow.params.find(param => param.name === 'identifier').originalType, 'unknown');
@@ -968,6 +978,12 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
+        if (index.get(symbol.id)?.family === 'editors') {
+          assert.equal(index.get(symbol.id).classification, 'PUBLIC');
+          assert.ok(['parameter', 'option'].includes(index.get(symbol.id).kind));
+          assert.equal(symbol.published, true);
+          continue;
+        }
         if (['AMB Namespace', 'Package Exports', 'Table Options', 'Column Options', 'Editing Options'].includes(index.get(symbol.id)?.family)) {
           assert.equal(index.get(symbol.id).classification, 'PUBLIC');
           assert.equal(index.get(symbol.id).kind, { 'AMB Namespace': 'member', 'Package Exports': 'export', 'Table Options': 'option', 'Column Options': 'option', 'Editing Options': 'option' }[index.get(symbol.id).family]);
@@ -995,6 +1011,10 @@ test('validates all real public inventories using one shared extraction', async 
   const configurationEntries = [...index.values()].filter(entry => entry.inventory === 'configuration');
   assert.equal(configurationEntries.length, 188);
   assert.ok(configurationEntries.every(entry => entry.classification === 'PUBLIC' && entry.documentation === 'published' && system.publication.resolve(entry.id)));
+  const editorEntries = [...index.values()].filter(entry => entry.family === 'editors' && entry.classification === 'PUBLIC');
+  assert.equal(editorEntries.length, 105);
+  assert.ok(editorEntries.every(entry => entry.documentation === 'published' && system.publication.resolve(entry.id)));
+  assert.equal(new Set(editorEntries.map(entry => entry.parent)).size, 9);
   const options = new Map(normalized.tableOptions.map(record => [record.id, record.contract]));
   assert.equal(options.get('table.selector').originalType, 'string|HTMLElement');
   assert.equal(options.get('table.selector').optional, false);
@@ -1201,6 +1221,21 @@ test('validates all real public inventories using one shared extraction', async 
       assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
       for (const section of page.sections) for (const symbol of section.symbols) assert.ok(output.content.includes(`{#${system.publication.resolve(symbol.id).anchor}}`), symbol.id);
     }
+    for (const id of ['editors-basic', 'editors-autocomplete-lookup', 'editors-large-text']) {
+      const page = manifest.pages.find(item => item.id === id);
+      const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
+      assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
+      for (const section of page.sections) {
+        assert.ok(output.content.includes(`{#${section.id}}`));
+        const factory = normalized.editors.factories.find(item => `editor-${item.name.toLowerCase()}` === section.id);
+        assert.ok(factory && output.content.includes(`AMB.editors.${factory.name}(`));
+        assert.ok(output.content.includes(locale === 'it' ? '### Parametri e opzioni' : '### Parameters and options'));
+        assert.ok(output.content.includes(locale === 'it' ? '### Valore restituito' : '### Returns'));
+        for (const symbol of section.symbols) assert.ok(output.content.includes(`<span id="${system.publication.resolve(symbol.id).anchor}"></span>`), symbol.id);
+      }
+    }
+    const namespaceOutput = generated.find(item => item.path === `${locale}/api/amb-namespace.md`).content;
+    for (const [page, names] of [['editors-basic', ['text', 'integer', 'decimal', 'date', 'checkbox', 'select']], ['editors-autocomplete-lookup', ['autocomplete', 'lookup']], ['editors-large-text', ['largetext']]]) for (const name of names) assert.ok(namespaceOutput.includes(`](${page}.md#editor-${name})`));
     const exportsOutput = generated.find(item => item.path === `${locale}/api/package-exports.md`).content;
     for (const target of ['validators', 'formatters', 'editors', 'parsers', 'date', 'lookup', 'multifieldlookup', 'confirmdialog', 'lookupdialog', 'searchfiltersdialog', 'feedbackregion']) assert.ok(exportsOutput.includes(`](amb-namespace.md#${target})`), target);
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);

@@ -1,4 +1,13 @@
 [
+  { "symbol": "namespace.editors.text", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
+  { "symbol": "namespace.editors.integer", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
+  { "symbol": "namespace.editors.decimal", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
+  { "symbol": "namespace.editors.date", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
+  { "symbol": "namespace.editors.checkbox", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
+  { "symbol": "namespace.editors.select", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
+  { "symbol": "namespace.editors.autocomplete", "path": "guides/autocomplete", "labels": { "it": "Completamento automatico", "en": "Autocomplete" } },
+  { "symbol": "namespace.editors.lookup", "path": "guides/lookup-multifield", "labels": { "it": "Lookup e lookup multicampo", "en": "Lookup and multifield lookup" } },
+  { "symbol": "namespace.editors.largeText", "path": "guides/image-large-text-preview", "labels": { "it": "Anteprima di immagini e testi estesi", "en": "Image and large text preview" } },
   {
     "symbol": "column.field",
     "path": "guides/column-definitions",

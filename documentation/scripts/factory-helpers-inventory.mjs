@@ -175,7 +175,9 @@ export function checkInventory(inventory, expected, previous, expectedLinks = li
 function run() {
   const prev = configuration(); const expected = derive(extract(root), prev);
   const inventory = JSON.parse(readFileSync(file('documentation/inventory/factory-helpers.json'), 'utf8'));
-  const unresolved = checkInventory(inventory, expected, prev);
+  const manifest = JSON.parse(readFileSync(file('documentation/inventory/publication.json'), 'utf8'));
+  const published = new Set(manifest.pages.flatMap(page => page.sections.flatMap(section => section.symbols.filter(symbol => symbol.published).map(symbol => symbol.id))));
+  const unresolved = checkInventory(inventory, expected, prev, undefined, published);
   const counts = key => Object.fromEntries([...new Set(inventory.entries.map(e => e[key]))].sort().map(k => [k,inventory.entries.filter(e => e[key] === k).length]));
   console.log(JSON.stringify({total:inventory.entries.length, contracts:inventory.contracts.length, families:counts('family'), classifications:counts('classification'), unresolved}, null, 2));
 }

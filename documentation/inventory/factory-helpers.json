@@ -248,7 +248,7 @@
       "parent": "namespace.editors.text",
       "source": "src/lib/editors/text-editor.js#editors.text",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.text.option.options.trim",
@@ -259,7 +259,7 @@
       "parent": "namespace.editors.text",
       "source": "src/lib/editors/text-editor.js#editors.text",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.text.option.options.uppercase",
@@ -270,7 +270,7 @@
       "parent": "namespace.editors.text",
       "source": "src/lib/editors/text-editor.js#editors.text",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.text.option.options.lowercase",
@@ -281,7 +281,7 @@
       "parent": "namespace.editors.text",
       "source": "src/lib/editors/text-editor.js#editors.text",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.text.option.options.maxLength",
@@ -292,7 +292,7 @@
       "parent": "namespace.editors.text",
       "source": "src/lib/editors/text-editor.js#editors.text",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.text.option.options.selectOnFocus",
@@ -303,7 +303,7 @@
       "parent": "namespace.editors.text",
       "source": "src/lib/editors/text-editor.js#editors.text",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.parameter.options",
@@ -314,7 +314,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.option.options.allowEmpty",
@@ -325,7 +325,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.option.options.emptyValue",
@@ -336,7 +336,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.option.options.allowNegative",
@@ -347,7 +347,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.option.options.min",
@@ -358,7 +358,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.option.options.max",
@@ -369,7 +369,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.option.options.maxLength",
@@ -380,7 +380,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.integer.option.options.selectOnFocus",
@@ -391,7 +391,7 @@
       "parent": "namespace.editors.integer",
       "source": "src/lib/editors/number-editors.js#editors.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.parameter.options",
@@ -402,7 +402,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.decimalDigits",
@@ -413,7 +413,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.integerDigits",
@@ -424,7 +424,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.allowEmpty",
@@ -435,7 +435,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.emptyValue",
@@ -446,7 +446,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.allowNegative",
@@ -457,7 +457,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.decimalSeparator",
@@ -468,7 +468,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.normalizeDotToComma",
@@ -479,7 +479,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.min",
@@ -490,7 +490,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.max",
@@ -501,7 +501,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.decimal.option.options.selectOnFocus",
@@ -512,7 +512,7 @@
       "parent": "namespace.editors.decimal",
       "source": "src/lib/editors/number-editors.js#editors.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.parameter.options",
@@ -523,7 +523,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.format",
@@ -534,7 +534,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.allowEmpty",
@@ -545,7 +545,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.invalidBehavior",
@@ -556,7 +556,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.minDate",
@@ -567,7 +567,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.maxDate",
@@ -578,7 +578,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.mode",
@@ -589,7 +589,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.picker",
@@ -600,7 +600,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.date.option.options.selectOnFocus",
@@ -611,7 +611,7 @@
       "parent": "namespace.editors.date",
       "source": "src/lib/editors/date-editor.js#editors.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.parameter.options",
@@ -622,7 +622,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.checkedValue",
@@ -633,7 +633,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.uncheckedValue",
@@ -644,7 +644,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.checkedLabel",
@@ -655,7 +655,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.uncheckedLabel",
@@ -666,7 +666,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.toggleKeys",
@@ -677,7 +677,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.checkedKeys",
@@ -688,7 +688,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.uncheckedKeys",
@@ -699,7 +699,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.checkbox.option.options.mouseToggleTarget",
@@ -710,7 +710,7 @@
       "parent": "namespace.editors.checkbox",
       "source": "src/lib/editors/checkbox-editor.js#editors.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.select.parameter.options",
@@ -721,7 +721,7 @@
       "parent": "namespace.editors.select",
       "source": "src/lib/editors/select-editor.js#editors.select",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.select.option.options.options",
@@ -732,7 +732,7 @@
       "parent": "namespace.editors.select",
       "source": "src/lib/editors/select-editor.js#editors.select",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.select.option.options.allowEmpty",
@@ -743,7 +743,7 @@
       "parent": "namespace.editors.select",
       "source": "src/lib/editors/select-editor.js#editors.select",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.select.option.options.emptyLabel",
@@ -754,7 +754,7 @@
       "parent": "namespace.editors.select",
       "source": "src/lib/editors/select-editor.js#editors.select",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.select.option.options.valueField",
@@ -765,7 +765,7 @@
       "parent": "namespace.editors.select",
       "source": "src/lib/editors/select-editor.js#editors.select",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.select.option.options.labelField",
@@ -776,7 +776,7 @@
       "parent": "namespace.editors.select",
       "source": "src/lib/editors/select-editor.js#editors.select",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.parameter.values",
@@ -787,7 +787,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.parameter.options",
@@ -798,7 +798,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.allowEmpty",
@@ -809,7 +809,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.allowCustomValue",
@@ -820,7 +820,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.invalidBehavior",
@@ -831,7 +831,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.trimInput",
@@ -842,7 +842,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.maxOptions",
@@ -853,7 +853,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.dropdownWidth",
@@ -864,7 +864,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.dropdownZIndex",
@@ -875,7 +875,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.caseSensitive",
@@ -886,7 +886,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.commitMatchedValue",
@@ -897,7 +897,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.autocomplete.option.options.placeholder",
@@ -908,7 +908,7 @@
       "parent": "namespace.editors.autocomplete",
       "source": "src/lib/editors/autocomplete-editor.js#editors.autocomplete",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.parameter.lookupInstance",
@@ -919,7 +919,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.parameter.options",
@@ -930,7 +930,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.allowEmpty",
@@ -941,7 +941,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.buttonText",
@@ -952,7 +952,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.placeholder",
@@ -963,7 +963,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.uppercase",
@@ -974,7 +974,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.trim",
@@ -985,7 +985,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.selectOnFocus",
@@ -996,7 +996,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.caseSensitive",
@@ -1007,7 +1007,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.validateOnBlur",
@@ -1018,7 +1018,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.autoComplete",
@@ -1029,7 +1029,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.autoCompleteMinChars",
@@ -1040,7 +1040,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.autoCompleteOnTab",
@@ -1051,7 +1051,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.showDescription",
@@ -1062,7 +1062,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.invalidMessage",
@@ -1073,7 +1073,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.context",
@@ -1084,7 +1084,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.columns",
@@ -1095,7 +1095,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.valueField",
@@ -1106,7 +1106,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.labelField",
@@ -1117,7 +1117,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.dialog",
@@ -1128,7 +1128,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.dialogTitle",
@@ -1139,7 +1139,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.dialogColumns",
@@ -1150,7 +1150,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.searchPlaceholder",
@@ -1161,7 +1161,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.mapToRow",
@@ -1172,7 +1172,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.applyRecord",
@@ -1183,7 +1183,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.afterDialogSelection",
@@ -1194,7 +1194,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.onOpenDialog",
@@ -1205,7 +1205,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.onInvalidCode",
@@ -1216,7 +1216,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.lookup.option.options.dialogOptions",
@@ -1227,7 +1227,7 @@
       "parent": "namespace.editors.lookup",
       "source": "src/lib/editors/lookup-editor.js#editors.lookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.parameter.options",
@@ -1238,7 +1238,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.title",
@@ -1249,7 +1249,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.rows",
@@ -1260,7 +1260,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.placeholder",
@@ -1271,7 +1271,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.saveText",
@@ -1282,7 +1282,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.cancelText",
@@ -1293,7 +1293,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.readOnly",
@@ -1304,7 +1304,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.closeText",
@@ -1315,7 +1315,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.width",
@@ -1326,7 +1326,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.maxWidth",
@@ -1337,7 +1337,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.height",
@@ -1348,7 +1348,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.textareaHeight",
@@ -1359,7 +1359,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.horizontalScroll",
@@ -1370,7 +1370,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.resize",
@@ -1381,7 +1381,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.editors.largeText.option.options.closeOnBackdropClick",
@@ -1392,7 +1392,7 @@
       "parent": "namespace.editors.largeText",
       "source": "src/lib/editors/large-text-editor.js#editors.largeText",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.parameter.options",

@@ -39,6 +39,8 @@ export function sourceComment(doc) {
     walk(ast.program, node => {
       if (['ObjectMethod', 'ClassMethod'].includes(node.type) && node.loc.start.line === doc.meta.lineno &&
           (node.key.name ?? node.key.value) === doc.name) nodes.push(node);
+      if (node.type === 'ExportNamedDeclaration' && node.declaration?.type === 'FunctionDeclaration' &&
+          node.declaration.loc.start.line === doc.meta.lineno && node.declaration.id?.name === doc.name) nodes.push(node);
     });
     matches = nodes.flatMap(node => (node.leadingComments || []).filter(c => c.type === 'CommentBlock' && c.value.startsWith('*') &&
       !source.slice(c.end, node.start).trim()));

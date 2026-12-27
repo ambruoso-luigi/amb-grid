@@ -22,11 +22,18 @@ export function descriptions(model) {
     returns.forEach((value, i) => add(`${prefix}.returns${returns.length > 1 ? `.${i + 1}` : ''}`, value, pageId));
   }
   const seen = new Set();
-  for (const page of model.pages) for (const section of page.sections) for (const symbol of section.symbols) {
+  for (const page of model.pages) for (const section of page.sections) {
+    const factory = section.editorial?.factory;
+    if (factory && section.symbols.length) {
+      add(`${factory.id}.factory.description`, factory, page.id);
+      (factory.returns || []).forEach((value, i) => add(`${factory.id}.factory.returns${factory.returns.length > 1 ? `.${i + 1}` : ''}`, value, page.id));
+    }
+    for (const symbol of section.symbols) {
     if (seen.has(symbol.id)) throw new Error(`Duplicate translation symbol: ${symbol.id}`);
     seen.add(symbol.id);
     fields(symbol.id, symbol.contract, page.id);
     fields(`${symbol.id}.implementation`, symbol.contract.implementation || {}, page.id);
+    }
   }
   return new Map([...entries].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
 }

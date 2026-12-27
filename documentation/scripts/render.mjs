@@ -76,7 +76,7 @@ function table(items, locale, types, callable = false) {
   const headers = locale === 'it' ? ['Parametro', 'Tipo', 'Obbligatorio', 'Predefinito', 'Descrizione'] : ['Parameter', 'Type', 'Required', 'Default', 'Description'];
   if (!hasDefault) headers.splice(3, 1);
   const rows = items.map(p => {
-    const row = [code(p.name), typeReference(p.originalType || '', types, p.referenceId), p.optional || (callable && p.originalType?.startsWith('...')) ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
+    const row = [`${p.anchor ? `<span id="${p.anchor}"></span>` : ''}${code(p.name)}`, typeReference(p.originalType || '', types, p.referenceId), p.optional || (callable && p.originalType?.startsWith('...')) ? 'No' : (locale === 'it' ? 'Sì' : 'Yes')];
     if (hasDefault) row.push(p.defaultvalue === undefined ? '—' : code(p.defaultvalue));
     row.push(description(p.description).replace(/\n+/g, '<br>'));
     return `| ${row.join(' | ')} |`;
@@ -161,6 +161,22 @@ export function renderPage(page, locale, context = createReferenceContext({ page
     const name = localized(section.editorial || {}, 'title', locale);
     if (!name) throw new Error(`Missing section title: ${section.id}`);
     out.push(`## ${name} {#${section.id}}`, '');
+    const factory = section.editorial?.factory;
+    if (factory) {
+      if (!Array.isArray(factory.params) || !Array.isArray(factory.returns) || !factory.source || !factory.line) throw new Error(`Incomplete factory: ${factory.id}`);
+      const prefix = `AMB.${factory.id.replace(/^namespace\./, '').split('.').slice(0, -1).join('.')}`;
+      out.push(locale === 'it' ? 'Firma documentale (non eseguibile):' : 'Documentation signature (not executable):', '', fence(signature(factory.name, factory.params, factory.returns, prefix)), '');
+      if (factory.description) out.push(description(factory.description), '');
+      const rows = section.symbols.map(symbol => {
+        if (!['parameter', 'option'].includes(symbol.kind) || symbol.classification !== 'PUBLIC' || !symbol.contract?.originalType) throw new Error(`Invalid factory detail: ${symbol.id}`);
+        return { ...symbol.contract, anchor: symbol.anchor };
+      });
+      out.push(`### ${locale === 'it' ? 'Parametri e opzioni' : 'Parameters and options'}`, '', table(rows, locale, types, true), '');
+      if (factory.returns.length) out.push(`### ${locale === 'it' ? 'Valore restituito' : 'Returns'}`, '', ...factory.returns.map(value => `${typeReference(value.originalType, types, value.referenceId)}${value.description ? ` — ${description(value.description)}` : ''}`), '');
+      const guideLinks = (section.editorial.factoryLinks || []).map(link => ({ label: link.labels[locale], href: `${posix.relative(posix.dirname(page.path), link.path)}.md${link.anchor ? `#${link.anchor}` : ''}` }));
+      out.push(...furtherReading(guideLinks, locale), ...sourceLinks(factory, locale));
+      continue;
+    }
     for (const symbol of section.symbols) {
       const item = symbol.contract;
       if (!item || item.name !== symbol.name || !symbol.anchor || !item.source || !item.line) throw new Error(`Incomplete contract: ${symbol.id}`);
@@ -182,6 +198,7 @@ export function renderPage(page, locale, context = createReferenceContext({ page
           const target = context.resolveSymbol(page, item.canonicalId);
           summary.push(`${locale === 'it' ? 'Riferimento canonico' : 'Canonical reference'}: [${code(item.canonicalLabel || item.canonicalId)}](${target.href})`, '');
         }
+        if (item.factoryReference) summary.push(`${locale === 'it' ? 'API dettagliata' : 'Detailed API'}: [${code(item.displayName || item.name)}](${context.resolveFactory(page, item.factoryReference)})`, '');
         summary.push(...furtherReading(links, locale), ...sourceLinks(item, locale));
         out.push(summary.join('\n'));
       }
