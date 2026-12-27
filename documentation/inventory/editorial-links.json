@@ -1794,5 +1794,165 @@
       "it": "Parser e conversione dei valori",
       "en": "Parsers and value conversion"
     }
+  },
+  {
+    "symbol": "namespace.validators.required",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.pattern",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.email",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.iban",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.italianIban",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.codiceFiscale",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.minLength",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.maxLength",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.number",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.integer",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.decimal",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.date",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.range",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.min",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.max",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.unique",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.allowedValues",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.custom",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.anyOf",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
+  },
+  {
+    "symbol": "namespace.validators.allOf",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": {
+      "it": "Regole di validazione e validatori personalizzati",
+      "en": "Validation rules and custom validators"
+    }
   }
 ]

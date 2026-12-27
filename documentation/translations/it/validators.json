@@ -1,0 +1,492 @@
+[
+  {
+    "id": "detail.validators.allOf.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.allOf.parameter.validatorsList.description",
+    "hash": "8e4e66337cd2d07bc8279498ebcab7d959c778c42f5f50d7ace4c31bb278e9a9",
+    "text": "Validatori da valutare."
+  },
+  {
+    "id": "detail.validators.allowedValues.option.options.caseSensitive.description",
+    "hash": "e1e9f88bd34173dfe2feb3f9ed3ff5432b4bea1a4e02a70c599757353504bd97",
+    "text": "Indica se il confronto tra stringhe distingue maiuscole e minuscole."
+  },
+  {
+    "id": "detail.validators.allowedValues.option.options.trim.description",
+    "hash": "2d5206c27fa7e33d3a2eabd91bdc4f5738e0ca1f06fbcf8b21e8163a32b5fc4a",
+    "text": "Elimina gli spazi iniziali e finali dalle stringhe prima del confronto."
+  },
+  {
+    "id": "detail.validators.allowedValues.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.allowedValues.parameter.options.description",
+    "hash": "df1d1e1b314d012bfa846ed96178595bedb0c187fd974468bfae0c2161a8bf18",
+    "text": "Opzioni di confronto."
+  },
+  {
+    "id": "detail.validators.allowedValues.parameter.values.description",
+    "hash": "312be37e41a20862e0c740a72959d5ec69f033803bddf7c3f94cf4ec3d04fd44",
+    "text": "Valori ammessi."
+  },
+  {
+    "id": "detail.validators.anyOf.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.anyOf.parameter.validatorsList.description",
+    "hash": "8e4e66337cd2d07bc8279498ebcab7d959c778c42f5f50d7ace4c31bb278e9a9",
+    "text": "Validatori da valutare."
+  },
+  {
+    "id": "detail.validators.codiceFiscale.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.custom.option.options.dependsOn.description",
+    "hash": "f988daddba7fa06ae9612e672f1d6f3a2a9b61c146b96dcda24e5a24db527c89",
+    "text": "Campi le cui modifiche possono invalidare il validatore."
+  },
+  {
+    "id": "detail.validators.custom.option.options.scope.description",
+    "hash": "615b40413919725e09e29594aa97554c5829d20f1fc22431916b6e9ec4031f5c",
+    "text": "Ambito di validazione."
+  },
+  {
+    "id": "detail.validators.custom.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.custom.parameter.options.description",
+    "hash": "1f99a663662ab6a24c0b83df4255e11868af9dd4284e5066d23b348bfe717838",
+    "text": "Metadati delle dipendenze di validazione."
+  },
+  {
+    "id": "detail.validators.custom.parameter.validateFn.description",
+    "hash": "f1ef897f7467b74d06da91b4c3850bf02b2a33a0ec68cc092bc556954a9403b6",
+    "text": "Funzione di validazione."
+  },
+  {
+    "id": "detail.validators.date.option.options.allowEmpty.description",
+    "hash": "21a400d6581401a3547e5713dffb63466f6f9eb24d13ea4dc31fe2a66e5c864c",
+    "text": "Indica se i valori vuoti sono validi."
+  },
+  {
+    "id": "detail.validators.date.option.options.format.description",
+    "hash": "618486c97940f65bfdb5fda9c765dc83403fee760008d50396d3cb2fd64ec838",
+    "text": "Formato atteso in ingresso."
+  },
+  {
+    "id": "detail.validators.date.option.options.maxDate.description",
+    "hash": "b2c7f6deb5dac30f6b9344a33872b3157f0b900edb5015b24d6cf855134aaffc",
+    "text": "Data massima consentita."
+  },
+  {
+    "id": "detail.validators.date.option.options.messages.calendar.description",
+    "hash": "e50739181903b29fe5ccfaf70b16d8dca4c34b385899d0cb23e3f0112322a401",
+    "text": "Messaggio per date di calendario impossibili."
+  },
+  {
+    "id": "detail.validators.date.option.options.messages.description",
+    "hash": "09dbce77380b22ad6f690c3dc195bfafeafdf36a659ed67f7d8b6334f5923608",
+    "text": "Messaggi di errore per le date, per categoria."
+  },
+  {
+    "id": "detail.validators.date.option.options.messages.maxDate.description",
+    "hash": "1d2420910c0590471ef4583bf6ee4c497ed8a4e34ffd62b2791303d1c15c561a",
+    "text": "Messaggio per date successive a `maxDate`."
+  },
+  {
+    "id": "detail.validators.date.option.options.messages.minDate.description",
+    "hash": "0f9963d3ff64325917f22c2a9937d90d502efb9fbd92dcf753ced111d7177556",
+    "text": "Messaggio per date precedenti a `minDate`."
+  },
+  {
+    "id": "detail.validators.date.option.options.messages.required.description",
+    "hash": "0736499cd5ebdea937446753cb1215d7f4d9c2160a227425c7f976125a9a4054",
+    "text": "Messaggio per valori vuoti quando `allowEmpty` è false."
+  },
+  {
+    "id": "detail.validators.date.option.options.messages.syntax.description",
+    "hash": "300efbade074ad35c9e12e4f44fd1f85564ac3a19fb3440f4bdf63b1f6bb5c41",
+    "text": "Messaggio per date inserite non riconosciute o incomplete."
+  },
+  {
+    "id": "detail.validators.date.option.options.minDate.description",
+    "hash": "66865088bfd894baa26ed89acf2fb83f1d9b3bc470adbb7dc65e69fc7eafacf5",
+    "text": "Data minima consentita."
+  },
+  {
+    "id": "detail.validators.date.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.date.parameter.options.description",
+    "hash": "070ca7b644c6525b7e2ce7022f5f84c7d234eac2b108a05c63700ec86100c1aa",
+    "text": "Opzioni di validazione delle date."
+  },
+  {
+    "id": "detail.validators.decimal.option.options.allowNegative.description",
+    "hash": "80d37f1d94892aaf32b7b2e961fc574e37596742b65d6f570cc1d3d9d5641bd5",
+    "text": "Consente numeri inferiori a zero."
+  },
+  {
+    "id": "detail.validators.decimal.option.options.decimalDigits.description",
+    "hash": "f4e12aa018132c83cb038b437a1b5a8315b0298b6f63f155df2b4d26d0039c75",
+    "text": "Numero massimo di cifre dopo il separatore."
+  },
+  {
+    "id": "detail.validators.decimal.option.options.decimalSeparator.description",
+    "hash": "ab487bb7239f56c95b792700ceda8fa71b8893a498c9824962e999c20250d374",
+    "text": "Separatore decimale accettato nelle stringhe."
+  },
+  {
+    "id": "detail.validators.decimal.option.options.integerDigits.description",
+    "hash": "4c3e1594cdb72852568d160c3100b497b762649302f4ab417ccab0066a7b8faf",
+    "text": "Numero massimo di cifre prima del separatore."
+  },
+  {
+    "id": "detail.validators.decimal.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.decimal.parameter.options.description",
+    "hash": "47e94d3bb7765a12556f231ab78b2acb903b2c7dc775a96f9da07b5a73b3e8e1",
+    "text": "Opzioni di validazione dei numeri decimali."
+  },
+  {
+    "id": "detail.validators.email.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.iban.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.integer.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.italianIban.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.max.parameter.maxValue.description",
+    "hash": "fba15bbefa0b42fa64903ecee548f1d7dae8afd12f16fcd23b31364e28ed46ef",
+    "text": "Valore massimo incluso."
+  },
+  {
+    "id": "detail.validators.max.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.maxLength.parameter.length.description",
+    "hash": "9f18c00e12ce7dc3d9eb6c9ece96719b9a5f633f9ec5e33ca2eb3ad08c123669",
+    "text": "Lunghezza massima."
+  },
+  {
+    "id": "detail.validators.maxLength.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.min.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.min.parameter.minValue.description",
+    "hash": "fb09913c7a47a68d3d8a15d33f48242193567b443c055fd902b1f20f5fbabf6a",
+    "text": "Valore minimo incluso."
+  },
+  {
+    "id": "detail.validators.minLength.parameter.length.description",
+    "hash": "e69c8e09e706e7b0131fc58d914d5fbdcb6d52191681cb04ed95c1aa23d7fd1c",
+    "text": "Lunghezza minima."
+  },
+  {
+    "id": "detail.validators.minLength.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.number.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.pattern.parameter.message.description",
+    "hash": "0f51fec4f372c787736d0e31915bca1881cc1e34dbdf2064e390c758372bfde5",
+    "text": "Messaggio mostrato quando il valore non corrisponde all'espressione."
+  },
+  {
+    "id": "detail.validators.pattern.parameter.regex.description",
+    "hash": "d29d6362befc027e84db7026ecc462b06d6d739f7b3362dadb08de959597e9e0",
+    "text": "Espressione da verificare."
+  },
+  {
+    "id": "detail.validators.range.parameter.max.description",
+    "hash": "0754ee27f6ba805857eac3ef05cb9d1478d1c6f682a82e11a772995e6b387372",
+    "text": "Valore massimo incluso, oppure `undefined` per non imporre un limite superiore."
+  },
+  {
+    "id": "detail.validators.range.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.range.parameter.min.description",
+    "hash": "e3ccdb3f75d75aee7a34bf42bdba9667896ed66157a414e653888963e62dd36f",
+    "text": "Valore minimo incluso, oppure `undefined` per non imporre un limite inferiore."
+  },
+  {
+    "id": "detail.validators.required.parameter.message.description",
+    "hash": "37fb1f6603d99a8d90e99f38e9b94604ef588b8d155ede543bda9ea4031fa4e0",
+    "text": "Messaggio mostrato quando il valore è vuoto."
+  },
+  {
+    "id": "detail.validators.unique.option.options.caseSensitive.description",
+    "hash": "da030ecacc48b8aa30b04ae79c147efb3e1bef946ac43034dfe912dbf5536708",
+    "text": "Indica se i confronti tra stringhe distinguono maiuscole e minuscole."
+  },
+  {
+    "id": "detail.validators.unique.option.options.field.description",
+    "hash": "80622b612d28a8800301c467b4d9f2bf595adec13897a356b1c32fba1d01337b",
+    "text": "Campo da confrontare. Per impostazione predefinita usa il campo della cella corrente."
+  },
+  {
+    "id": "detail.validators.unique.option.options.includeDeleted.description",
+    "hash": "3fe1734784a1edcb5491b2c00d6d436eb1d269680274e61c054be07d7ccdab21",
+    "text": "Include nel confronto le righe contrassegnate come eliminate."
+  },
+  {
+    "id": "detail.validators.unique.option.options.trim.description",
+    "hash": "a24d01cd1c8ab2f797677320c1aa557a731a95b329f9e270f8d50f5b345bce8f",
+    "text": "Indica se eliminare gli spazi iniziali e finali delle stringhe prima del confronto."
+  },
+  {
+    "id": "detail.validators.unique.parameter.message.description",
+    "hash": "86082c029810193cd71734bf809fd08aad50e7d3613bfaef9309c008b8d76042",
+    "text": "Messaggio di validazione."
+  },
+  {
+    "id": "detail.validators.unique.parameter.options.description",
+    "hash": "afad1986ef88a3249064ed78a353822b503962e4b62d706d6b1b50eb87e0d792",
+    "text": "Opzioni della validazione di unicità o nome esplicito del campo."
+  },
+  {
+    "id": "namespace.validators.allOf.factory.description",
+    "hash": "779fc04b0d6247b6bdb6c9fd732784d371960ee7a9bf0d26b2e76f096ea496d2",
+    "text": "Ha esito positivo solo quando ogni validatore associato accetta il valore. I validatori associati ricevono il normale contesto di validazione AMB."
+  },
+  {
+    "id": "namespace.validators.allOf.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.allowedValues.factory.description",
+    "hash": "038eb64b10c7ab87416d4d49d5847afdb417d3ba3ee2bb53bef7c62a864e2ed2",
+    "text": "Valida che un valore non vuoto appartenga a un elenco statico di valori ammessi. I valori vuoti restano validi se non è associato `required`. Il validatore è sincrono e non chiama caricatori lookup o servizi backend."
+  },
+  {
+    "id": "namespace.validators.allowedValues.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.anyOf.factory.description",
+    "hash": "97a16c5bdc6f54dc27f587a57d83e725a3515da7f360b53665c15c9befb452d5",
+    "text": "Ha esito positivo quando almeno un validatore associato accetta il valore. I validatori associati ricevono il normale contesto di validazione AMB."
+  },
+  {
+    "id": "namespace.validators.anyOf.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.codiceFiscale.factory.description",
+    "hash": "2fde87fd52c33685ece8e55e7f31f07e44e86ae0d1cf33f78cf772b661e4752a",
+    "text": "Valida la sintassi dei valori non vuoti come codici fiscali italiani. Prima della validazione elimina gli spazi iniziali e finali e converte i valori in maiuscolo. Non verifica omocodia, cifra di controllo, validità fiscale, ufficialità o esistenza."
+  },
+  {
+    "id": "namespace.validators.codiceFiscale.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.custom.factory.description",
+    "hash": "bce103fe1283717e29e15143cdfaff169461eb85375481af5c0e62b63d9d7a43",
+    "text": "Crea un validatore personalizzato."
+  },
+  {
+    "id": "namespace.validators.custom.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.date.factory.description",
+    "hash": "ddaaa28bed6e8610243ddfa9ea901ea5686b59f8f6f9dc564e018cbcf17d1abf",
+    "text": "Valida le date usando il parser AMB delle date."
+  },
+  {
+    "id": "namespace.validators.date.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.decimal.factory.description",
+    "hash": "0c128df643672aeafd8fe0b0f7bc9fc48c0702db15c025e7c23d74f2cc100e62",
+    "text": "Valida valori decimali non vuoti con limiti opzionali sul numero di cifre."
+  },
+  {
+    "id": "namespace.validators.decimal.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.email.factory.description",
+    "hash": "4478247e1b5bbaeab12bebab669c1730f005c928063e50d40cf049236ee35f57",
+    "text": "Valida i valori non vuoti come indirizzi email."
+  },
+  {
+    "id": "namespace.validators.email.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.iban.factory.description",
+    "hash": "3d991b76c30f0eb3512e4e4341cf162249cc443f0b1a4c916fb164612e358474",
+    "text": "Valida la sintassi dei valori non vuoti come IBAN. Gli spazi vengono ignorati e i valori convertiti in maiuscolo prima della validazione. Non verifica checksum, banca, conto, ufficialità o esistenza."
+  },
+  {
+    "id": "namespace.validators.iban.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.integer.factory.description",
+    "hash": "645f80abf81b21f5143d360f7beb90b98fbfaa443aac20fcc8137e9a384d6734",
+    "text": "Valida i valori non vuoti come numeri interi."
+  },
+  {
+    "id": "namespace.validators.integer.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.italianIban.factory.description",
+    "hash": "6c70f917fe617bd013844836e869e870ac57d3262578a1410467b9ae29bc62ff",
+    "text": "Valida la sintassi dei valori non vuoti come IBAN italiani. Gli spazi vengono ignorati e i valori convertiti in maiuscolo prima della validazione. Non verifica checksum, banca, conto, ufficialità o esistenza."
+  },
+  {
+    "id": "namespace.validators.italianIban.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.max.factory.description",
+    "hash": "18744f7151a1538c04a0e5ed5927a3f991f9cfc4fcd370f38527b5438ac42566",
+    "text": "Valida valori numerici non vuoti rispetto a un massimo incluso."
+  },
+  {
+    "id": "namespace.validators.max.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.maxLength.factory.description",
+    "hash": "4bfa4e1f0335bc210b950cfab293dc4087668fa10842f1d051fe5de44dc05e87",
+    "text": "Valida la lunghezza massima delle stringhe non vuote."
+  },
+  {
+    "id": "namespace.validators.maxLength.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.min.factory.description",
+    "hash": "b918a109b8d28597721a7fe0958cf25019ef2413c94a4516f9061b7b588367dd",
+    "text": "Valida valori numerici non vuoti rispetto a un minimo incluso."
+  },
+  {
+    "id": "namespace.validators.min.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.minLength.factory.description",
+    "hash": "3c0726dba9456522db5ff6a149066ab69d623d988cf4876f0c8693f3fb92b7b6",
+    "text": "Valida la lunghezza minima delle stringhe non vuote."
+  },
+  {
+    "id": "namespace.validators.minLength.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.number.factory.description",
+    "hash": "89932829707a95ebddd79378e01ebfc7430ad13989f692ba6bf31198f715c6df",
+    "text": "Valida i valori non vuoti come numeri JavaScript finiti."
+  },
+  {
+    "id": "namespace.validators.number.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.pattern.factory.description",
+    "hash": "967e4a374ae2a17ae63184916de2fcb702eb8cd90e652bec40c58d0509d1b352",
+    "text": "Valida i valori non vuoti rispetto a una espressione regolare. Le espressioni global e sticky con stato vengono valutate in modo deterministico."
+  },
+  {
+    "id": "namespace.validators.pattern.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.range.factory.description",
+    "hash": "f6cf5ade91c58a3efc17a36ce2d1e707e75181cbe7aa9aed9101f66dacdc3a02",
+    "text": "Valida valori numerici non vuoti entro limiti opzionali."
+  },
+  {
+    "id": "namespace.validators.range.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.required.factory.description",
+    "hash": "d8bdfa7d6971003952e59840ee1f30bb7dc894cd002df36aafc1bff6df0bc779",
+    "text": "Richiede un valore non vuoto."
+  },
+  {
+    "id": "namespace.validators.required.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  },
+  {
+    "id": "namespace.validators.unique.factory.description",
+    "hash": "5768acfa9ba782c7851d95bcc246d7f24b3dea02b3be8599cee0369ce116a302",
+    "text": "Valida che un valore non vuoto sia unico per lo stesso campo tra le righe gestite. Quando viene usato da AMB.table, il campo è ricavato dalla cella modificata. I valori vuoti sono validi se non è associato `required`. Le righe contrassegnate come eliminate sono ignorate per impostazione predefinita, così le eliminazioni in sospeso non impediscono di riutilizzare un valore. Questo validatore tra righe opera a livello di campo: AMB Grid riconcilia quindi i risultati in sospeso interessati quando cambiano i valori gestiti, lo stato del ciclo di vita o l'appartenenza delle righe."
+  },
+  {
+    "id": "namespace.validators.unique.factory.returns",
+    "hash": "665e18fbcd22c142e08cc299f2dc9e5d7e050e0fa490bb95915e1b0974672bad",
+    "text": "Oggetto validatore."
+  }
+]

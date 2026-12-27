@@ -5342,6 +5342,524 @@
           ]
         }
       ]
+    },
+    {
+      "id": "validators-basic-format",
+      "path": "api/validators-basic-format",
+      "title": "Basic and Format Validators",
+      "titleIt": "Validatori di base e formato",
+      "intro": "AMB Grid validators check values locally and participate in its validation and CRUD flows. Backend validation and acceptance remain the backend’s responsibility.",
+      "introIt": "I validatori AMB Grid controllano i valori localmente e partecipano ai flussi di validazione e CRUD. La validazione e l’accettazione sul backend restano responsabilità del backend.",
+      "sections": [
+        {
+          "id": "validator-required",
+          "title": "AMB.validators.required",
+          "titleIt": "AMB.validators.required",
+          "symbols": [
+            {
+              "id": "detail.validators.required.parameter.message",
+              "anchor": "validator-required-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-pattern",
+          "title": "AMB.validators.pattern",
+          "titleIt": "AMB.validators.pattern",
+          "symbols": [
+            {
+              "id": "detail.validators.pattern.parameter.regex",
+              "anchor": "validator-pattern-regex",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.pattern.parameter.message",
+              "anchor": "validator-pattern-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-email",
+          "title": "AMB.validators.email",
+          "titleIt": "AMB.validators.email",
+          "symbols": [
+            {
+              "id": "detail.validators.email.parameter.message",
+              "anchor": "validator-email-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-iban",
+          "title": "AMB.validators.iban",
+          "titleIt": "AMB.validators.iban",
+          "symbols": [
+            {
+              "id": "detail.validators.iban.parameter.message",
+              "anchor": "validator-iban-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-italianiban",
+          "title": "AMB.validators.italianIban",
+          "titleIt": "AMB.validators.italianIban",
+          "symbols": [
+            {
+              "id": "detail.validators.italianIban.parameter.message",
+              "anchor": "validator-italianiban-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-codicefiscale",
+          "title": "AMB.validators.codiceFiscale",
+          "titleIt": "AMB.validators.codiceFiscale",
+          "symbols": [
+            {
+              "id": "detail.validators.codiceFiscale.parameter.message",
+              "anchor": "validator-codicefiscale-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-minlength",
+          "title": "AMB.validators.minLength",
+          "titleIt": "AMB.validators.minLength",
+          "symbols": [
+            {
+              "id": "detail.validators.minLength.parameter.length",
+              "anchor": "validator-minlength-length",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.minLength.parameter.message",
+              "anchor": "validator-minlength-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-maxlength",
+          "title": "AMB.validators.maxLength",
+          "titleIt": "AMB.validators.maxLength",
+          "symbols": [
+            {
+              "id": "detail.validators.maxLength.parameter.length",
+              "anchor": "validator-maxlength-length",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.maxLength.parameter.message",
+              "anchor": "validator-maxlength-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validators-numeric-date",
+      "path": "api/validators-numeric-date",
+      "title": "Numeric and Date Validators",
+      "titleIt": "Validatori numerici e temporali",
+      "intro": "AMB Grid validators check values locally and participate in its validation and CRUD flows. Backend validation and acceptance remain the backend’s responsibility.",
+      "introIt": "I validatori AMB Grid controllano i valori localmente e partecipano ai flussi di validazione e CRUD. La validazione e l’accettazione sul backend restano responsabilità del backend.",
+      "sections": [
+        {
+          "id": "validator-number",
+          "title": "AMB.validators.number",
+          "titleIt": "AMB.validators.number",
+          "symbols": [
+            {
+              "id": "detail.validators.number.parameter.message",
+              "anchor": "validator-number-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-integer",
+          "title": "AMB.validators.integer",
+          "titleIt": "AMB.validators.integer",
+          "symbols": [
+            {
+              "id": "detail.validators.integer.parameter.message",
+              "anchor": "validator-integer-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-decimal",
+          "title": "AMB.validators.decimal",
+          "titleIt": "AMB.validators.decimal",
+          "symbols": [
+            {
+              "id": "detail.validators.decimal.parameter.options",
+              "anchor": "validator-decimal-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.decimal.option.options.allowNegative",
+              "anchor": "validator-decimal-options-allownegative",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.decimal.option.options.decimalSeparator",
+              "anchor": "validator-decimal-options-decimalseparator",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.decimal.option.options.integerDigits",
+              "anchor": "validator-decimal-options-integerdigits",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.decimal.option.options.decimalDigits",
+              "anchor": "validator-decimal-options-decimaldigits",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.decimal.parameter.message",
+              "anchor": "validator-decimal-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-date",
+          "title": "AMB.validators.date",
+          "titleIt": "AMB.validators.date",
+          "symbols": [
+            {
+              "id": "detail.validators.date.parameter.options",
+              "anchor": "validator-date-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.format",
+              "anchor": "validator-date-options-format",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.allowEmpty",
+              "anchor": "validator-date-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.minDate",
+              "anchor": "validator-date-options-mindate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.maxDate",
+              "anchor": "validator-date-options-maxdate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.messages",
+              "anchor": "validator-date-options-messages",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.messages.syntax",
+              "anchor": "validator-date-options-messages-syntax",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.messages.calendar",
+              "anchor": "validator-date-options-messages-calendar",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.messages.minDate",
+              "anchor": "validator-date-options-messages-mindate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.messages.maxDate",
+              "anchor": "validator-date-options-messages-maxdate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.option.options.messages.required",
+              "anchor": "validator-date-options-messages-required",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.date.parameter.message",
+              "anchor": "validator-date-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-range",
+          "title": "AMB.validators.range",
+          "titleIt": "AMB.validators.range",
+          "symbols": [
+            {
+              "id": "detail.validators.range.parameter.min",
+              "anchor": "validator-range-min",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.range.parameter.max",
+              "anchor": "validator-range-max",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.range.parameter.message",
+              "anchor": "validator-range-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-min",
+          "title": "AMB.validators.min",
+          "titleIt": "AMB.validators.min",
+          "symbols": [
+            {
+              "id": "detail.validators.min.parameter.minValue",
+              "anchor": "validator-min-minvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.min.parameter.message",
+              "anchor": "validator-min-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-max",
+          "title": "AMB.validators.max",
+          "titleIt": "AMB.validators.max",
+          "symbols": [
+            {
+              "id": "detail.validators.max.parameter.maxValue",
+              "anchor": "validator-max-maxvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.max.parameter.message",
+              "anchor": "validator-max-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validators-advanced",
+      "path": "api/validators-advanced",
+      "title": "Advanced and Composite Validators",
+      "titleIt": "Validatori avanzati e composizione",
+      "intro": "AMB Grid validators check values locally and participate in its validation and CRUD flows. Backend validation and acceptance remain the backend’s responsibility.",
+      "introIt": "I validatori AMB Grid controllano i valori localmente e partecipano ai flussi di validazione e CRUD. La validazione e l’accettazione sul backend restano responsabilità del backend.",
+      "sections": [
+        {
+          "id": "validator-unique",
+          "title": "AMB.validators.unique",
+          "titleIt": "AMB.validators.unique",
+          "symbols": [
+            {
+              "id": "detail.validators.unique.parameter.options",
+              "anchor": "validator-unique-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.unique.option.options.field",
+              "anchor": "validator-unique-options-field",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.unique.option.options.caseSensitive",
+              "anchor": "validator-unique-options-casesensitive",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.unique.option.options.trim",
+              "anchor": "validator-unique-options-trim",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.unique.option.options.includeDeleted",
+              "anchor": "validator-unique-options-includedeleted",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.unique.parameter.message",
+              "anchor": "validator-unique-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-allowedvalues",
+          "title": "AMB.validators.allowedValues",
+          "titleIt": "AMB.validators.allowedValues",
+          "symbols": [
+            {
+              "id": "detail.validators.allowedValues.parameter.values",
+              "anchor": "validator-allowedvalues-values",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.allowedValues.parameter.options",
+              "anchor": "validator-allowedvalues-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.allowedValues.option.options.caseSensitive",
+              "anchor": "validator-allowedvalues-options-casesensitive",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.allowedValues.option.options.trim",
+              "anchor": "validator-allowedvalues-options-trim",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.allowedValues.parameter.message",
+              "anchor": "validator-allowedvalues-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-custom",
+          "title": "AMB.validators.custom",
+          "titleIt": "AMB.validators.custom",
+          "symbols": [
+            {
+              "id": "detail.validators.custom.parameter.message",
+              "anchor": "validator-custom-message",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.custom.parameter.validateFn",
+              "anchor": "validator-custom-validatefn",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.custom.parameter.options",
+              "anchor": "validator-custom-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.custom.option.options.scope",
+              "anchor": "validator-custom-options-scope",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.custom.option.options.dependsOn",
+              "anchor": "validator-custom-options-dependson",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-anyof",
+          "title": "AMB.validators.anyOf",
+          "titleIt": "AMB.validators.anyOf",
+          "symbols": [
+            {
+              "id": "detail.validators.anyOf.parameter.validatorsList",
+              "anchor": "validator-anyof-validatorslist",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.anyOf.parameter.message",
+              "anchor": "validator-anyof-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-allof",
+          "title": "AMB.validators.allOf",
+          "titleIt": "AMB.validators.allOf",
+          "symbols": [
+            {
+              "id": "detail.validators.allOf.parameter.validatorsList",
+              "anchor": "validator-allof-validatorslist",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.validators.allOf.parameter.message",
+              "anchor": "validator-allof-message",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1810,7 +1810,7 @@
       "parent": "namespace.validators.required",
       "source": "src/lib/validators.js#validators.required",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.pattern.parameter.regex",
@@ -1821,7 +1821,7 @@
       "parent": "namespace.validators.pattern",
       "source": "src/lib/validators.js#validators.pattern",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.pattern.parameter.message",
@@ -1832,7 +1832,7 @@
       "parent": "namespace.validators.pattern",
       "source": "src/lib/validators.js#validators.pattern",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.email.parameter.message",
@@ -1843,7 +1843,7 @@
       "parent": "namespace.validators.email",
       "source": "src/lib/validators.js#validators.email",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.iban.parameter.message",
@@ -1854,7 +1854,7 @@
       "parent": "namespace.validators.iban",
       "source": "src/lib/validators.js#validators.iban",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.italianIban.parameter.message",
@@ -1865,7 +1865,7 @@
       "parent": "namespace.validators.italianIban",
       "source": "src/lib/validators.js#validators.italianIban",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.codiceFiscale.parameter.message",
@@ -1876,7 +1876,7 @@
       "parent": "namespace.validators.codiceFiscale",
       "source": "src/lib/validators.js#validators.codiceFiscale",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.number.parameter.message",
@@ -1887,7 +1887,7 @@
       "parent": "namespace.validators.number",
       "source": "src/lib/validators.js#validators.number",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.integer.parameter.message",
@@ -1898,7 +1898,7 @@
       "parent": "namespace.validators.integer",
       "source": "src/lib/validators.js#validators.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.decimal.parameter.options",
@@ -1909,7 +1909,7 @@
       "parent": "namespace.validators.decimal",
       "source": "src/lib/validators.js#validators.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.decimal.option.options.allowNegative",
@@ -1920,7 +1920,7 @@
       "parent": "namespace.validators.decimal",
       "source": "src/lib/validators.js#validators.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.decimal.option.options.decimalSeparator",
@@ -1931,7 +1931,7 @@
       "parent": "namespace.validators.decimal",
       "source": "src/lib/validators.js#validators.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.decimal.option.options.integerDigits",
@@ -1942,7 +1942,7 @@
       "parent": "namespace.validators.decimal",
       "source": "src/lib/validators.js#validators.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.decimal.option.options.decimalDigits",
@@ -1953,7 +1953,7 @@
       "parent": "namespace.validators.decimal",
       "source": "src/lib/validators.js#validators.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.decimal.parameter.message",
@@ -1964,7 +1964,7 @@
       "parent": "namespace.validators.decimal",
       "source": "src/lib/validators.js#validators.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.parameter.options",
@@ -1975,7 +1975,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.format",
@@ -1986,7 +1986,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.allowEmpty",
@@ -1997,7 +1997,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.minDate",
@@ -2008,7 +2008,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.maxDate",
@@ -2019,7 +2019,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.messages",
@@ -2030,7 +2030,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.messages.syntax",
@@ -2041,7 +2041,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.messages.calendar",
@@ -2052,7 +2052,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.messages.minDate",
@@ -2063,7 +2063,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.messages.maxDate",
@@ -2074,7 +2074,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.option.options.messages.required",
@@ -2085,7 +2085,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.date.parameter.message",
@@ -2096,7 +2096,7 @@
       "parent": "namespace.validators.date",
       "source": "src/lib/validators.js#validators.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.range.parameter.min",
@@ -2107,7 +2107,7 @@
       "parent": "namespace.validators.range",
       "source": "src/lib/validators.js#validators.range",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.range.parameter.max",
@@ -2118,7 +2118,7 @@
       "parent": "namespace.validators.range",
       "source": "src/lib/validators.js#validators.range",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.range.parameter.message",
@@ -2129,7 +2129,7 @@
       "parent": "namespace.validators.range",
       "source": "src/lib/validators.js#validators.range",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.min.parameter.minValue",
@@ -2140,7 +2140,7 @@
       "parent": "namespace.validators.min",
       "source": "src/lib/validators.js#validators.min",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.min.parameter.message",
@@ -2151,7 +2151,7 @@
       "parent": "namespace.validators.min",
       "source": "src/lib/validators.js#validators.min",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.max.parameter.maxValue",
@@ -2162,7 +2162,7 @@
       "parent": "namespace.validators.max",
       "source": "src/lib/validators.js#validators.max",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.max.parameter.message",
@@ -2173,7 +2173,7 @@
       "parent": "namespace.validators.max",
       "source": "src/lib/validators.js#validators.max",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.minLength.parameter.length",
@@ -2184,7 +2184,7 @@
       "parent": "namespace.validators.minLength",
       "source": "src/lib/validators.js#validators.minLength",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.minLength.parameter.message",
@@ -2195,7 +2195,7 @@
       "parent": "namespace.validators.minLength",
       "source": "src/lib/validators.js#validators.minLength",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.maxLength.parameter.length",
@@ -2206,7 +2206,7 @@
       "parent": "namespace.validators.maxLength",
       "source": "src/lib/validators.js#validators.maxLength",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.maxLength.parameter.message",
@@ -2217,7 +2217,7 @@
       "parent": "namespace.validators.maxLength",
       "source": "src/lib/validators.js#validators.maxLength",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.unique.parameter.options",
@@ -2228,7 +2228,7 @@
       "parent": "namespace.validators.unique",
       "source": "src/lib/validators.js#validators.unique",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.unique.option.options.field",
@@ -2239,7 +2239,7 @@
       "parent": "namespace.validators.unique",
       "source": "src/lib/validators.js#validators.unique",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.unique.option.options.caseSensitive",
@@ -2250,7 +2250,7 @@
       "parent": "namespace.validators.unique",
       "source": "src/lib/validators.js#validators.unique",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.unique.option.options.trim",
@@ -2261,7 +2261,7 @@
       "parent": "namespace.validators.unique",
       "source": "src/lib/validators.js#validators.unique",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.unique.option.options.includeDeleted",
@@ -2272,7 +2272,7 @@
       "parent": "namespace.validators.unique",
       "source": "src/lib/validators.js#validators.unique",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.unique.parameter.message",
@@ -2283,7 +2283,7 @@
       "parent": "namespace.validators.unique",
       "source": "src/lib/validators.js#validators.unique",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.allowedValues.parameter.values",
@@ -2294,7 +2294,7 @@
       "parent": "namespace.validators.allowedValues",
       "source": "src/lib/validators.js#validators.allowedValues",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.allowedValues.parameter.options",
@@ -2305,7 +2305,7 @@
       "parent": "namespace.validators.allowedValues",
       "source": "src/lib/validators.js#validators.allowedValues",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.allowedValues.option.options.caseSensitive",
@@ -2316,7 +2316,7 @@
       "parent": "namespace.validators.allowedValues",
       "source": "src/lib/validators.js#validators.allowedValues",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.allowedValues.option.options.trim",
@@ -2327,7 +2327,7 @@
       "parent": "namespace.validators.allowedValues",
       "source": "src/lib/validators.js#validators.allowedValues",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.allowedValues.parameter.message",
@@ -2338,7 +2338,7 @@
       "parent": "namespace.validators.allowedValues",
       "source": "src/lib/validators.js#validators.allowedValues",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.custom.parameter.message",
@@ -2349,7 +2349,7 @@
       "parent": "namespace.validators.custom",
       "source": "src/lib/validators.js#validators.custom",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.custom.parameter.validateFn",
@@ -2360,7 +2360,7 @@
       "parent": "namespace.validators.custom",
       "source": "src/lib/validators.js#validators.custom",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.custom.parameter.options",
@@ -2371,7 +2371,7 @@
       "parent": "namespace.validators.custom",
       "source": "src/lib/validators.js#validators.custom",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.custom.option.options.scope",
@@ -2382,7 +2382,7 @@
       "parent": "namespace.validators.custom",
       "source": "src/lib/validators.js#validators.custom",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.custom.option.options.dependsOn",
@@ -2393,7 +2393,7 @@
       "parent": "namespace.validators.custom",
       "source": "src/lib/validators.js#validators.custom",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.anyOf.parameter.validatorsList",
@@ -2404,7 +2404,7 @@
       "parent": "namespace.validators.anyOf",
       "source": "src/lib/validators.js#validators.anyOf",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.anyOf.parameter.message",
@@ -2415,7 +2415,7 @@
       "parent": "namespace.validators.anyOf",
       "source": "src/lib/validators.js#validators.anyOf",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.allOf.parameter.validatorsList",
@@ -2426,7 +2426,7 @@
       "parent": "namespace.validators.allOf",
       "source": "src/lib/validators.js#validators.allOf",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.allOf.parameter.message",
@@ -2437,7 +2437,7 @@
       "parent": "namespace.validators.allOf",
       "source": "src/lib/validators.js#validators.allOf",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.date.parameter.options",
