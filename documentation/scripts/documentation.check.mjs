@@ -1328,7 +1328,7 @@ test('validates all real public inventories using one shared extraction', async 
     const option = system.get(`detail.multifieldLookup.option.options.masterField.${name}`);
     const property = master.properties.find(item => item.name === name);
     assert.equal(option.classification, 'PUBLIC');
-    assert.equal(option.publication.published, false);
+    assert.equal(option.publication.published, true);
     assert.equal(option.source, 'src/lib/multifield-lookup.js#AMBMultifieldMasterField');
     assert.equal(property.optional, true);
     assert.ok(property.type.names.includes(type));
@@ -1340,7 +1340,7 @@ test('validates all real public inventories using one shared extraction', async 
       const option = system.get(`detail.multifieldLookup.option.options.${field}.${name}`);
       const property = type.properties.find(item => item.name === name);
       assert.equal(option.classification, 'PUBLIC');
-      assert.equal(option.publication.published, false);
+      assert.equal(option.publication.published, true);
       assert.equal(option.source, `src/lib/multifield-lookup.js#${typeName}`);
       assert.equal(property.optional, true);
       assert.ok(property.type.names.includes('number'));
