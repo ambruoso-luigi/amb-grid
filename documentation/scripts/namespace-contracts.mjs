@@ -7,8 +7,9 @@ const inventory = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/co
 const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../inventory/publication.json', import.meta.url)), 'utf8'));
 const selected = new Set(manifest.pages.flatMap(page => page.sections.flatMap(section => section.symbols.filter(symbol => symbol.published).map(symbol => symbol.id))));
 const detailedFactories = new Set(manifest.pages.flatMap(page => page.sections.filter(section => section.symbols.some(symbol => symbol.published)).flatMap(section => {
-  const match = /^(editor|formatter|parser|validator)-(.+)$/.exec(section.id);
-  return match ? [`${match[1]}s.${match[2]}`] : [];
+  const match = /^(editor|formatter|parser|validator|date)-(.+)$/.exec(section.id);
+  if (section.id === 'lookup-configuration') return ['lookup'];
+  return match ? [`${match[1] === 'date' ? 'date' : `${match[1]}s`}.${match[2]}`] : [];
 })));
 const aliases = {
   validators: 'validators', formatters: 'formatters', editors: 'editors', parsers: 'parsers', date: 'date',

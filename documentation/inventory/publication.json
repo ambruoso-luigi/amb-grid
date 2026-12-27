@@ -5860,6 +5860,295 @@
           ]
         }
       ]
+    },
+    {
+      "id": "date-configuration",
+      "path": "api/date-configuration",
+      "title": "Date Configuration",
+      "titleIt": "Configurazione delle date",
+      "sections": [
+        {
+          "id": "date-createconfig",
+          "title": "AMB.date.createConfig",
+          "titleIt": "AMB.date.createConfig",
+          "symbols": [
+            {
+              "id": "detail.date.createConfig.parameter.options",
+              "anchor": "date-createconfig-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.format",
+              "anchor": "date-createconfig-options-format",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.displayFormat",
+              "anchor": "date-createconfig-options-displayformat",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.editFormat",
+              "anchor": "date-createconfig-options-editformat",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.inputFormats",
+              "anchor": "date-createconfig-options-inputformats",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.payloadFormat",
+              "anchor": "date-createconfig-options-payloadformat",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.mode",
+              "anchor": "date-createconfig-options-mode",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.picker",
+              "anchor": "date-createconfig-options-picker",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.minDate",
+              "anchor": "date-createconfig-options-mindate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.maxDate",
+              "anchor": "date-createconfig-options-maxdate",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.allowEmpty",
+              "anchor": "date-createconfig-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.emptyAs",
+              "anchor": "date-createconfig-options-emptyas",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.invalidBehavior",
+              "anchor": "date-createconfig-options-invalidbehavior",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.date.createConfig.option.options.messages",
+              "anchor": "date-createconfig-options-messages",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lookup",
+      "path": "api/lookup",
+      "title": "Lookup",
+      "titleIt": "Lookup",
+      "intro": "By default, the in-memory cache uses the trimmed, lowercased query as its key; a custom key can account for context. Without a loader, load and refresh resolve to an empty array. Refresh invalidates one cached result; clearCache also clears the record index.",
+      "introIt": "Per impostazione predefinita, la cache in memoria usa come chiave la query senza spazi iniziali o finali e convertita in minuscolo; una chiave personalizzata può considerare il contesto. Senza un loader, load e refresh restituiscono una Promise risolta con un array vuoto. Refresh invalida un risultato nella cache; clearCache cancella anche l’indice dei record.",
+      "sections": [
+        {
+          "id": "lookup-configuration",
+          "title": "Data source configuration",
+          "titleIt": "Configurazione della sorgente dati",
+          "symbols": [
+            {
+              "id": "detail.lookup.parameter.options",
+              "anchor": "lookup-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.load",
+              "anchor": "lookup-options-load",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.context",
+              "anchor": "lookup-options-context",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "lookup-identification",
+          "title": "Identification, search and value mapping",
+          "titleIt": "Identificazione, ricerca e associazione dei valori",
+          "grouped": true,
+          "symbols": [
+            {
+              "id": "detail.lookup.option.options.valueField",
+              "anchor": "lookup-options-valuefield",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.labelField",
+              "anchor": "lookup-options-labelfield",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.keyField",
+              "anchor": "lookup-options-keyfield",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.columns",
+              "anchor": "lookup-options-columns",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.search",
+              "anchor": "lookup-options-search",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.mapToRow",
+              "anchor": "lookup-options-maptorow",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.caseSensitive",
+              "anchor": "lookup-options-casesensitive",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "lookup-cache",
+          "title": "Loading and cache",
+          "titleIt": "Caricamento e cache",
+          "grouped": true,
+          "symbols": [
+            {
+              "id": "detail.lookup.option.options.cache",
+              "anchor": "lookup-options-cache",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.cache.enabled",
+              "anchor": "lookup-options-cache-enabled",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.cache.ttl",
+              "anchor": "lookup-options-cache-ttl",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.options.cache.key",
+              "anchor": "lookup-options-cache-key",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "lookup-methods",
+          "title": "Returned object methods",
+          "titleIt": "Metodi dell’oggetto restituito",
+          "symbols": [
+            {
+              "id": "detail.lookup.method.load",
+              "anchor": "lookup-load",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.parameter.load.params",
+              "anchor": "lookup-load-params",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.load.params.query",
+              "anchor": "lookup-load-params-query",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.load.params.rowData",
+              "anchor": "lookup-load-params-rowdata",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.load.params.field",
+              "anchor": "lookup-load-params-field",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.option.load.params.context",
+              "anchor": "lookup-load-params-context",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.method.refresh",
+              "anchor": "lookup-refresh",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.parameter.refresh.params",
+              "anchor": "lookup-refresh-params",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.method.clearCache",
+              "anchor": "lookup-clearcache",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.method.getByKey",
+              "anchor": "lookup-getbykey",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.lookup.parameter.getByKey.key",
+              "anchor": "lookup-getbykey-key",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

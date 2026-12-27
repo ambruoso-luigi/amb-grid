@@ -2855,7 +2855,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.format",
@@ -2866,7 +2866,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.displayFormat",
@@ -2877,7 +2877,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.editFormat",
@@ -2888,7 +2888,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.inputFormats",
@@ -2899,7 +2899,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.payloadFormat",
@@ -2910,7 +2910,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.mode",
@@ -2921,7 +2921,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.picker",
@@ -2932,7 +2932,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.minDate",
@@ -2943,7 +2943,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.maxDate",
@@ -2954,7 +2954,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.allowEmpty",
@@ -2965,7 +2965,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.emptyAs",
@@ -2976,7 +2976,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.invalidBehavior",
@@ -2987,7 +2987,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.option.options.messages",
@@ -2998,7 +2998,7 @@
       "parent": "namespace.date.createConfig",
       "source": "src/lib/date.js#date.createConfig",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.parameter.options",
@@ -3009,7 +3009,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.parameter.getByKey.key",
@@ -3020,7 +3020,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#LookupGetByKey",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.valueField",
@@ -3031,7 +3031,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.labelField",
@@ -3042,7 +3042,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.keyField",
@@ -3053,7 +3053,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.columns",
@@ -3064,7 +3064,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.search",
@@ -3075,7 +3075,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.mapToRow",
@@ -3086,7 +3086,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.caseSensitive",
@@ -3097,7 +3097,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.context",
@@ -3108,7 +3108,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.load",
@@ -3119,7 +3119,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.cache",
@@ -3130,7 +3130,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.cache.enabled",
@@ -3141,7 +3141,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.cache.ttl",
@@ -3152,7 +3152,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.options.cache.key",
@@ -3163,7 +3163,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.parameter.options",
@@ -4198,7 +4198,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~load",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.parameter.load.params",
@@ -4209,7 +4209,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~load",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.load.params.query",
@@ -4220,7 +4220,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~load",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.load.params.rowData",
@@ -4231,7 +4231,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~load",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.load.params.field",
@@ -4242,7 +4242,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~load",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.option.load.params.context",
@@ -4253,7 +4253,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~load",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.method.refresh",
@@ -4264,7 +4264,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~refresh",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.parameter.refresh.params",
@@ -4275,7 +4275,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~refresh",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.method.clearCache",
@@ -4286,7 +4286,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup~clearCache",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.method.getByKey",
@@ -4297,7 +4297,7 @@
       "parent": "namespace.lookup",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.method.createPatch",

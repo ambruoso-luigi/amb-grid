@@ -41,6 +41,8 @@ export function sourceComment(doc) {
           (node.key.name ?? node.key.value) === doc.name) nodes.push(node);
       if (node.type === 'ExportNamedDeclaration' && node.declaration?.type === 'FunctionDeclaration' &&
           node.declaration.loc.start.line === doc.meta.lineno && node.declaration.id?.name === doc.name) nodes.push(node);
+      if (node.type === 'VariableDeclaration' && node.loc.start.line === doc.meta.lineno &&
+          node.declarations.some(declaration => declaration.id?.name === doc.name)) nodes.push(node);
     });
     matches = nodes.flatMap(node => (node.leadingComments || []).filter(c => c.type === 'CommentBlock' && c.value.startsWith('*') &&
       !source.slice(c.end, node.start).trim()));

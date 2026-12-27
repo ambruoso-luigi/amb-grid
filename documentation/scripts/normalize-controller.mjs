@@ -3,7 +3,7 @@ import { sourceComment, readTags, matchTags } from './source.mjs';
 import { annotate, mergeParameterLists, resolveContract, unique } from './normalize-contract.mjs';
 import { namespaceContracts } from './namespace-contracts.mjs';
 import { tableOptionContracts } from './table-options.mjs';
-import { editorContracts, factoryContracts } from './editor-contracts.mjs';
+import { editorContracts, factoryContracts, lookupMethodContracts } from './editor-contracts.mjs';
 
 export function normalize(root, docs) {
   const contractFile = 'src/lib/table/table-factory.js';
@@ -74,5 +74,5 @@ export function normalize(root, docs) {
       }
     }
   }
-  return { categories, types, properties, warnings, namespaceContracts: namespaceContracts(root, docs), tableOptions: tableOptionContracts(root, docs), editors: editorContracts(root, docs), formatters: factoryContracts(root, docs, 'formatters', ['decimal', 'integer', 'currency', 'date', 'percent', 'percentFromRatio', 'image', 'calculation', 'emptyPlaceholder', 'checkbox', 'largeTextPreview']), parsers: factoryContracts(root, docs, 'parsers', ['date', 'custom', 'decimalToPayload', 'integerToPayload', 'dateToPayload', 'dateTimeToPayload', 'timeToPayload', 'booleanToPayload']), validators: factoryContracts(root, docs, 'validators', ['required', 'pattern', 'email', 'iban', 'italianIban', 'codiceFiscale', 'minLength', 'maxLength', 'number', 'integer', 'decimal', 'date', 'range', 'min', 'max', 'unique', 'allowedValues', 'custom', 'anyOf', 'allOf']), deferredCount: [...publicProperties.keys()].filter(name => !ids.has(name)).length };
+  return { categories, types, properties, warnings, namespaceContracts: namespaceContracts(root, docs), tableOptions: tableOptionContracts(root, docs), editors: editorContracts(root, docs), formatters: factoryContracts(root, docs, 'formatters', ['decimal', 'integer', 'currency', 'date', 'percent', 'percentFromRatio', 'image', 'calculation', 'emptyPlaceholder', 'checkbox', 'largeTextPreview']), parsers: factoryContracts(root, docs, 'parsers', ['date', 'custom', 'decimalToPayload', 'integerToPayload', 'dateToPayload', 'dateTimeToPayload', 'timeToPayload', 'booleanToPayload']), validators: factoryContracts(root, docs, 'validators', ['required', 'pattern', 'email', 'iban', 'italianIban', 'codiceFiscale', 'minLength', 'maxLength', 'number', 'integer', 'decimal', 'date', 'range', 'min', 'max', 'unique', 'allowedValues', 'custom', 'anyOf', 'allOf']), date: factoryContracts(root, docs, 'date', ['createConfig']), lookup: factoryContracts(root, docs, 'lookup', ['lookup']), lookupMethods: lookupMethodContracts(root, docs), deferredCount: [...publicProperties.keys()].filter(name => !ids.has(name)).length };
 }

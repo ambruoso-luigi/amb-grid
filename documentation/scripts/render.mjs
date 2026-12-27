@@ -164,7 +164,7 @@ export function renderPage(page, locale, context = createReferenceContext({ page
     const factory = section.editorial?.factory;
     if (factory) {
       if (!Array.isArray(factory.params) || !Array.isArray(factory.returns) || !factory.source || !factory.line) throw new Error(`Incomplete factory: ${factory.id}`);
-      const prefix = `AMB.${factory.id.replace(/^namespace\./, '').split('.').slice(0, -1).join('.')}`;
+      const prefix = ['AMB', ...factory.id.replace(/^namespace\./, '').split('.').slice(0, -1)].join('.');
       out.push(locale === 'it' ? 'Firma documentale (non eseguibile):' : 'Documentation signature (not executable):', '', fence(signature(factory.name, factory.params, factory.returns, prefix)), '');
       if (factory.description) out.push(description(factory.description), '');
       const rows = section.symbols.map(symbol => {
@@ -177,6 +177,14 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       out.push(...furtherReading(guideLinks, locale), ...sourceLinks(factory, locale));
       continue;
     }
+    if (section.editorial?.grouped) {
+      const rows = section.symbols.map(symbol => {
+        if (!['parameter', 'option'].includes(symbol.kind) || symbol.classification !== 'PUBLIC' || !symbol.contract?.originalType) throw new Error(`Invalid grouped option: ${symbol.id}`);
+        return { ...symbol.contract, anchor: symbol.anchor };
+      });
+      out.push(table(rows, locale, types, true), '');
+      continue;
+    }
     for (const symbol of section.symbols) {
       const item = symbol.contract;
       if (!item || item.name !== symbol.name || !symbol.anchor || !item.source || !item.line) throw new Error(`Incomplete contract: ${symbol.id}`);
@@ -184,6 +192,12 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       if (symbol.classification !== 'PUBLIC' && !['it', 'en'].every(language => typeof symbol.notice?.[language] === 'string' && symbol.notice[language].trim())) throw new Error(`Missing publication notice: ${symbol.id}`);
       const notice = symbol.notice?.[locale];
       const links = (symbol.editorialLinks || []).map(link => ({ label: link.labels[locale], href: `${posix.relative(posix.dirname(page.path), link.path)}.md${link.anchor ? `#${link.anchor}` : ''}` }));
+      if (item.parentMethod) continue;
+      if (item.groupedMethod) {
+        const params = section.symbols.filter(child => child.contract?.parentMethod === symbol.id).map(child => ({ ...child.contract, name: child.name.slice(symbol.name.length + 1), anchor: child.anchor }));
+        out.push(block({ ...item, params }, locale, types, symbol.warnings || [], symbol.anchor, 'lookup', notice, links));
+        continue;
+      }
       if (['method', 'function', 'factory'].includes(symbol.kind)) {
         if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.examples)) throw new Error(`Incomplete callable: ${symbol.id}`);
         out.push(block(item, locale, types, symbol.warnings || [], symbol.anchor, editorial.signaturePrefix || '', notice, links));

@@ -69,6 +69,8 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Validatori di base e formato' : 'Basic and Format Validators', link: `/${lang}/api/validators-basic-format` },
     { text: lang === 'it' ? 'Validatori numerici e temporali' : 'Numeric and Date Validators', link: `/${lang}/api/validators-numeric-date` },
     { text: lang === 'it' ? 'Validatori avanzati e composizione' : 'Advanced and Composite Validators', link: `/${lang}/api/validators-advanced` },
+    { text: lang === 'it' ? 'Configurazione delle date' : 'Date Configuration', link: `/${lang}/api/date-configuration` },
+    { text: 'Lookup', link: `/${lang}/api/lookup` },
     { text: lang === 'it' ? 'Navigazione e modifica' : 'Navigation and Editing', link: `/${lang}/api/table-navigation-editing` },
     { text: lang === 'it' ? 'Paginazione, ricerca e selezione' : 'Pagination, Search and Selection', link: `/${lang}/api/table-pagination-search-selection` },
     { text: lang === 'it' ? 'Azioni e feedback' : 'Actions and Feedback', link: `/${lang}/api/table-actions-feedback` },

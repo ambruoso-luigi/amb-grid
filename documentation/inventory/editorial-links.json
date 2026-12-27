@@ -1954,5 +1954,13 @@
       "it": "Regole di validazione e validatori personalizzati",
       "en": "Validation rules and custom validators"
     }
+  },
+  {
+    "symbol": "namespace.date.createConfig",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
   }
 ]

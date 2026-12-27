@@ -26,7 +26,7 @@ export const controllerProperties = pages.flatMap(item => item.sections.flatMap(
   .map(symbol => controllerEntries.find(entry => entry.id === symbol.id).name);
 export const controllerPages = pages.filter(item => item.id !== 'grid-controller').map(item => ({
   id: item.id, title: item.title, titleIt: item.titleIt, intro: item.intro, introIt: item.introIt,
-  sections: item.sections.map(section => ({ id: section.id, title: section.title, titleIt: section.titleIt }))
+  sections: item.sections.map(section => ({ id: section.id, title: section.title, titleIt: section.titleIt, grouped: section.grouped }))
 }));
 for (const other of pages.filter(item => item.id !== 'grid-controller')) for (const section of other.sections) {
   const methods = section.symbols.filter(symbol => symbol.published && controllerEntries.some(entry => entry.id === symbol.id && entry.kind === 'method'));

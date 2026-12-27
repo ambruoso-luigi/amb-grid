@@ -89,6 +89,8 @@ Factory principale della griglia.
 
 Factory per sorgenti dati lookup.
 
+API dettagliata: [<code>AMB.lookup</code>](lookup.md#lookup-configuration)
+
 #### Approfondimenti
 
 - [Lookup e lookup multicampo](../guides/lookup-multifield.md)
@@ -972,6 +974,12 @@ Converte i valori vuoti in null.
 ### AMB.date.createConfig {#date-createconfig}
 
 Crea una configurazione condivisa per le date.
+
+API dettagliata: [<code>AMB.date.createConfig</code>](date-configuration.md#date-createconfig)
+
+#### Approfondimenti
+
+- [Parser e conversione dei valori](../guides/parsers-value-conversion.md)
 
 <div class="amb-api-sources">
 

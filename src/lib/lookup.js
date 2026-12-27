@@ -168,7 +168,7 @@ export function createLookup(options = {}) {
     };
 
     /**
-     * Load lookup rows for a query.
+     * Load lookup rows for a query. Without a configured loader, resolves to an empty array.
      *
      * @param {object} [params] - Load params.
      * @param {string} [params.query=''] - User query text.
@@ -206,7 +206,7 @@ export function createLookup(options = {}) {
     };
 
     /**
-     * Clear every cached lookup result.
+     * Clear every cached lookup result and the indexed records.
      *
      * @returns {void}
      */
@@ -219,7 +219,7 @@ export function createLookup(options = {}) {
      * Clear one cached result and load it again.
      *
      * @param {object} [params] - Same parameters accepted by `load`.
-     * @returns {Promise<object[]>} Fresh lookup rows.
+     * @returns {Promise<Array<object|string>>} Fresh lookup rows.
      */
     const refresh = async (params = {}) => {
         const normalizedParams = createParams(params);

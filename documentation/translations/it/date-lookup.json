@@ -1,0 +1,227 @@
+[
+  {
+    "id": "detail.date.createConfig.option.options.allowEmpty.description",
+    "hash": "a7f153bca39638680a57312274742580287fe67f65feff06288e37872b23fa5e",
+    "text": "Indica se i valori vuoti sono accettati."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.displayFormat.description",
+    "hash": "d5475072755d433d9dbb2029a1140d7a96289c9664d2401a9d4e88c9f770c821",
+    "text": "Formato in uscita del formatter."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.editFormat.description",
+    "hash": "a8657a85f8361d3433cfa61ff8806901465f8db370df5548beec8be26dd6a8bf",
+    "text": "Formato in ingresso per editor e validatore."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.emptyAs.description",
+    "hash": "34af814b27859e8c0ae14a7a0e4abb46b9367f46b2583be5d68e4926ee5d34bc",
+    "text": "Valore usato dal parser per gli input vuoti."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.format.description",
+    "hash": "582c27dd34a6843684b2ecb10b294603fa8be9f990c6d859a321bec98bc0a437",
+    "text": "Formato condiviso per visualizzazione e modifica."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.inputFormats.description",
+    "hash": "f360db1632c9629e7f4b361a85d84edf23578dd86bc2707a3e962ce370a21914",
+    "text": "Formati in ingresso per il parser."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.invalidBehavior.description",
+    "hash": "369180072cba5f92ceefcb7e800b8f9066ddc38d53c9b51373751c268b3948d3",
+    "text": "Comportamento per l'input manuale non valido."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.maxDate.description",
+    "hash": "b2c7f6deb5dac30f6b9344a33872b3157f0b900edb5015b24d6cf855134aaffc",
+    "text": "Data massima consentita."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.messages.description",
+    "hash": "d29bb8f8b08a6d6d5f7fd2feebd8bda4d43130c3cb086c570cf0fd15cad85de7",
+    "text": "Messaggi di validazione delle date per categoria."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.minDate.description",
+    "hash": "66865088bfd894baa26ed89acf2fb83f1d9b3bc470adbb7dc65e69fc7eafacf5",
+    "text": "Data minima consentita."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.mode.description",
+    "hash": "c4ceb6336ccf41375b05511c8a0874f1ee5843359a869ad84ee3e949659af386",
+    "text": "Modalità dell'editor delle date."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.payloadFormat.description",
+    "hash": "0fce166de9b62925f7744aa20d0619502f89c22f1e989ae178ca4ef89aaab829",
+    "text": "Formato della data nel payload."
+  },
+  {
+    "id": "detail.date.createConfig.option.options.picker.description",
+    "hash": "b5970167404e2d8b89d3c360635913ac791b0c503767395467973e2202d57108",
+    "text": "Alias di compatibilità: `true` seleziona `manualWithPickerButton` quando `mode` è omesso. Preferire `mode` nel nuovo codice; un `mode` esplicito ha la precedenza."
+  },
+  {
+    "id": "detail.date.createConfig.parameter.options.description",
+    "hash": "903d3b7403d36786cacff55fcb21dbff3cc9d6bd58f7f13f97be1c0c06d7a7b7",
+    "text": "Opzioni di configurazione delle date."
+  },
+  {
+    "id": "detail.lookup.method.clearCache.description",
+    "hash": "2e57dc979d623c548076bcec4ae971b32d88d6d5902aebc22608b334a4445552",
+    "text": "Cancella tutti i risultati lookup nella cache e i record indicizzati."
+  },
+  {
+    "id": "detail.lookup.method.getByKey.description",
+    "hash": "25ce285700f14a458f94d16a20255024326170a9a731bbb3fcd33c724c7e1298",
+    "text": "Legge un record lookup precedentemente indicizzato tramite la chiave senza convertirla. I caricamenti basati su record indicizzano i record tramite keyField; la corrispondenza usa l'uguaglianza delle chiavi Map. Caricamenti successivi possono sostituire un record indicizzato con la stessa chiave; clearCache cancella l'indice."
+  },
+  {
+    "id": "detail.lookup.method.getByKey.returns",
+    "hash": "bd2ca4b12cda8470ced8fc89a7eeb409ead459f8ffbffc675d1b98ecc63095c3",
+    "text": "Record indicizzato, oppure null quando la chiave non è indicizzata."
+  },
+  {
+    "id": "detail.lookup.method.load.description",
+    "hash": "0e3eac6a1ea6cac7379eea3928d7ca17c93b15411a2258084450c05564a7e378",
+    "text": "Carica righe lookup per una query. Senza un loader configurato, la Promise si risolve con un array vuoto."
+  },
+  {
+    "id": "detail.lookup.method.load.returns",
+    "hash": "646439c840d8e0c99dc0c47e6eda597d816f13e7f7bd7aca9d317940ab6ee2fb",
+    "text": "Suggerimenti lookup."
+  },
+  {
+    "id": "detail.lookup.method.refresh.description",
+    "hash": "90aaeb9d25a442d5a1d72b699400d15cd16dbd2bdd9e052de180242c585be2c9",
+    "text": "Cancella un risultato nella cache e lo carica nuovamente."
+  },
+  {
+    "id": "detail.lookup.method.refresh.returns",
+    "hash": "7b52ec02754eba8602dceb8c1e013ec92367dbf0e17cbbc37bc802d32565aea8",
+    "text": "Righe lookup ricaricate."
+  },
+  {
+    "id": "detail.lookup.option.load.params.context.description",
+    "hash": "dc36a224eea9039a26194e4dfea0d6ca123c486b8cc0bef39f55f955bf6be115",
+    "text": "Contesto della chiamata che sovrascrive il contesto predefinito."
+  },
+  {
+    "id": "detail.lookup.option.load.params.field.description",
+    "hash": "eb4548e78f7fe04697bd1c15f44155d2568fd02db2216898921162cd611a6a22",
+    "text": "Campo corrente della griglia, quando chiamato da un editor."
+  },
+  {
+    "id": "detail.lookup.option.load.params.query.description",
+    "hash": "58ed1f59dec4154a0f314cd34312dbc8879d8aae5cb0d11552dbd54ae566ced9",
+    "text": "Testo di ricerca utente."
+  },
+  {
+    "id": "detail.lookup.option.load.params.rowData.description",
+    "hash": "865362462280e3ccf68545d9a501b51b55e33974e9547d95817f3f29683a6148",
+    "text": "Dati della riga corrente della griglia, quando chiamato da un editor."
+  },
+  {
+    "id": "detail.lookup.option.options.cache.description",
+    "hash": "7e8187382d8997f42ee281bd31963301056f05bcb641dd5131ac2d6488fdc850",
+    "text": "Opzioni della cache."
+  },
+  {
+    "id": "detail.lookup.option.options.cache.enabled.description",
+    "hash": "72a0d58eeac12a256a113f26a2ac30b6593c62a286ba8dde1c82da01a96a9fc2",
+    "text": "Abilita la cache in memoria."
+  },
+  {
+    "id": "detail.lookup.option.options.cache.key.description",
+    "hash": "6d6bccc4ea34ba63d20a99d5c0c937d52bb1f2d8c7c58ecf3e7039b18f044894",
+    "text": "Funzione personalizzata per la chiave della cache che riceve i parametri normalizzati."
+  },
+  {
+    "id": "detail.lookup.option.options.cache.ttl.description",
+    "hash": "72fe2c4ad50a07942063c466bb86bde46446e7b0903932ebf06b4f54260e550f",
+    "text": "Durata della cache in millisecondi."
+  },
+  {
+    "id": "detail.lookup.option.options.caseSensitive.description",
+    "hash": "d49605f4287c32287b4bc37d65c94ca15619a6fe45582362b3af1616da2ad039",
+    "text": "Indica se il confronto dell'editor lookup distingue maiuscole e minuscole. Quando è `false`, il confronto ignora la distinzione, ma i valori confermati provengono comunque dal record corrispondente."
+  },
+  {
+    "id": "detail.lookup.option.options.columns.description",
+    "hash": "0a73d3d5b225b650321da36b76193ba49bd9e4a20eb04bb423e61732fe148d28",
+    "text": "Colonne della finestra lookup. I lookup basati su record richiedono almeno una colonna `visible: true`."
+  },
+  {
+    "id": "detail.lookup.option.options.context.description",
+    "hash": "062f51fecdf524e7baab3c4ee25d06252f6dfbea340385b8a81522faf54a9ea5",
+    "text": "Contesto predefinito unito ai parametri di caricamento."
+  },
+  {
+    "id": "detail.lookup.option.options.keyField.description",
+    "hash": "bb4a957aeea72fe94ff66ba65db6b88b21cc10973eeeb4ca75670bf5997e4ddd",
+    "text": "Chiave tecnica univoca obbligatoria per i lookup basati su record."
+  },
+  {
+    "id": "detail.lookup.option.options.labelField.description",
+    "hash": "214e66b4c6f1fbb5026768831e25d62380a16a868bcc078a45163a5ebf58064f",
+    "text": "Campo contenente l'etichetta visualizzata."
+  },
+  {
+    "id": "detail.lookup.option.options.load.description",
+    "hash": "399a40475fa840c479f0116775aeeddf45590986cb67978a33599cb899d3dd79",
+    "text": "Loader asincrono o sincrono che riceve parametri normalizzati."
+  },
+  {
+    "id": "detail.lookup.option.options.mapToRow.description",
+    "hash": "ad1807046ea9d4214a52158338eb662f877033f6b6e2d504e7be4572a569526e",
+    "text": "Mappatura dai campi della riga della griglia ai campi del record lookup."
+  },
+  {
+    "id": "detail.lookup.option.options.search.description",
+    "hash": "5fcedc1e9a2aab388631fae305944884c6bc77abfa5ec4afce71dfcaf5891678",
+    "text": "Configurazione della ricerca lookup."
+  },
+  {
+    "id": "detail.lookup.option.options.valueField.description",
+    "hash": "89f8bfc303fce7ea04493f7d6eecda6b86f8e34bda01c83ad0ccda8fb69613d9",
+    "text": "Campo contenente il codice o valore memorizzato."
+  },
+  {
+    "id": "detail.lookup.parameter.getByKey.key.description",
+    "hash": "8ffccf42fa71980418313783a07f4d1cc9f31890bd1bdabe88443177215bb7b9",
+    "text": "Valore della chiave da cercare nell'indice dei record."
+  },
+  {
+    "id": "detail.lookup.parameter.load.params.description",
+    "hash": "f86f606ccbc9fa434a31698e509539c3b07c0d04d0f3b2ce0187358691ce9e91",
+    "text": "Parametri di caricamento."
+  },
+  {
+    "id": "detail.lookup.parameter.options.description",
+    "hash": "3ac74b1ce101b1cc6e2116a5df291d9424337e232425401466072b0723706756",
+    "text": "Opzioni lookup."
+  },
+  {
+    "id": "detail.lookup.parameter.refresh.params.description",
+    "hash": "fde34622c55907e6b6b87afc7ea05d9e973a71d09fb6b2e222eefa2e0a2bf4ec",
+    "text": "Gli stessi parametri accettati da `load`."
+  },
+  {
+    "id": "namespace.date.createConfig.factory.description",
+    "hash": "267ad74530aec5be23669ac9cf163b8c9cd168fd425d2d668318c4cc1d0fa180",
+    "text": "Crea una configurazione condivisa delle date per formatter, editor, validatore e parser. `format` è una scorciatoia per i formati di visualizzazione e modifica. Il selettore facilita la scelta, ma AMB Grid mantiene input manuale, validazione, formattazione e normalizzazione del payload come passaggi distinti."
+  },
+  {
+    "id": "namespace.lookup.factory.description",
+    "hash": "be7e3460d033fb80029901ccd962f8c7ff58442e17e2c9c4f8663b8584877dfb",
+    "text": "Crea una sorgente dati per l'editor lookup specializzato. I risultati vengono conservati nella cache per query, salvo disattivazione. Le chiamate dell'editor passano `query`, `rowData`, `field` e `context` al loader."
+  },
+  {
+    "id": "namespace.lookup.factory.returns",
+    "hash": "7e4ba0b9b2d047a96e5f3aa252a459fea3a5aaac23396e6efb55c38fd12951c7",
+    "text": "Istanza lookup."
+  }
+]

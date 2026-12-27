@@ -89,6 +89,8 @@ Main grid factory.
 
 Factory for lookup data sources.
 
+Detailed API: [<code>AMB.lookup</code>](lookup.md#lookup-configuration)
+
 #### Further reading
 
 - [Lookup and multifield lookup](../guides/lookup-multifield.md)
@@ -972,6 +974,12 @@ Converts empty values to null.
 ### AMB.date.createConfig {#date-createconfig}
 
 Creates shared date configuration.
+
+Detailed API: [<code>AMB.date.createConfig</code>](date-configuration.md#date-createconfig)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
 
 <div class="amb-api-sources">
 
