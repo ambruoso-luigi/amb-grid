@@ -1403,7 +1403,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#formatters.image",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.width",
@@ -1414,7 +1414,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.height",
@@ -1425,7 +1425,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.fit",
@@ -1436,7 +1436,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.preview",
@@ -1447,7 +1447,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.viewer",
@@ -1458,7 +1458,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.openOn",
@@ -1469,7 +1469,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.locale",
@@ -1480,7 +1480,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.viewerContext",
@@ -1491,7 +1491,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.image.option.options.viewerClass",
@@ -1502,7 +1502,7 @@
       "parent": "namespace.formatters.image",
       "source": "src/lib/formatters.js#ImageFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.decimal.parameter.decimals",
@@ -1513,7 +1513,7 @@
       "parent": "namespace.formatters.decimal",
       "source": "src/lib/formatters.js#formatters.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.decimal.parameter.options",
@@ -1524,7 +1524,7 @@
       "parent": "namespace.formatters.decimal",
       "source": "src/lib/formatters.js#formatters.decimal",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.integer.parameter.options",
@@ -1535,7 +1535,7 @@
       "parent": "namespace.formatters.integer",
       "source": "src/lib/formatters.js#formatters.integer",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.currency.parameter.options",
@@ -1546,7 +1546,7 @@
       "parent": "namespace.formatters.currency",
       "source": "src/lib/formatters.js#formatters.currency",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.date.parameter.format",
@@ -1557,7 +1557,7 @@
       "parent": "namespace.formatters.date",
       "source": "src/lib/formatters.js#formatters.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.date.parameter.options",
@@ -1568,7 +1568,7 @@
       "parent": "namespace.formatters.date",
       "source": "src/lib/formatters.js#formatters.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.date.option.options.inputFormat",
@@ -1579,7 +1579,7 @@
       "parent": "namespace.formatters.date",
       "source": "src/lib/formatters.js#formatters.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.date.option.options.outputFormat",
@@ -1590,7 +1590,7 @@
       "parent": "namespace.formatters.date",
       "source": "src/lib/formatters.js#formatters.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.percent.parameter.decimals",
@@ -1601,7 +1601,7 @@
       "parent": "namespace.formatters.percent",
       "source": "src/lib/formatters.js#formatters.percent",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.percent.parameter.options",
@@ -1612,7 +1612,7 @@
       "parent": "namespace.formatters.percent",
       "source": "src/lib/formatters.js#formatters.percent",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.percentFromRatio.parameter.ratioDecimalDigits",
@@ -1623,7 +1623,7 @@
       "parent": "namespace.formatters.percentFromRatio",
       "source": "src/lib/formatters.js#formatters.percentFromRatio",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.percentFromRatio.parameter.options",
@@ -1634,7 +1634,7 @@
       "parent": "namespace.formatters.percentFromRatio",
       "source": "src/lib/formatters.js#formatters.percentFromRatio",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.calculation.parameter.options",
@@ -1645,7 +1645,7 @@
       "parent": "namespace.formatters.calculation",
       "source": "src/lib/formatters.js#formatters.calculation",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.calculation.option.options.label",
@@ -1656,7 +1656,7 @@
       "parent": "namespace.formatters.calculation",
       "source": "src/lib/formatters.js#formatters.calculation",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.calculation.option.options.className",
@@ -1667,7 +1667,7 @@
       "parent": "namespace.formatters.calculation",
       "source": "src/lib/formatters.js#formatters.calculation",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.calculation.option.options.formatValue",
@@ -1678,7 +1678,7 @@
       "parent": "namespace.formatters.calculation",
       "source": "src/lib/formatters.js#formatters.calculation",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.emptyPlaceholder.parameter.placeholder",
@@ -1689,7 +1689,7 @@
       "parent": "namespace.formatters.emptyPlaceholder",
       "source": "src/lib/formatters.js#formatters.emptyPlaceholder",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.checkbox.parameter.options",
@@ -1700,7 +1700,7 @@
       "parent": "namespace.formatters.checkbox",
       "source": "src/lib/formatters.js#formatters.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.checkbox.option.options.checkedValue",
@@ -1711,7 +1711,7 @@
       "parent": "namespace.formatters.checkbox",
       "source": "src/lib/formatters.js#formatters.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.checkbox.option.options.uncheckedValue",
@@ -1722,7 +1722,7 @@
       "parent": "namespace.formatters.checkbox",
       "source": "src/lib/formatters.js#formatters.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.checkbox.option.options.checkedLabel",
@@ -1733,7 +1733,7 @@
       "parent": "namespace.formatters.checkbox",
       "source": "src/lib/formatters.js#formatters.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.checkbox.option.options.uncheckedLabel",
@@ -1744,7 +1744,7 @@
       "parent": "namespace.formatters.checkbox",
       "source": "src/lib/formatters.js#formatters.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.checkbox.option.options.checkedSymbol",
@@ -1755,7 +1755,7 @@
       "parent": "namespace.formatters.checkbox",
       "source": "src/lib/formatters.js#formatters.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.checkbox.option.options.uncheckedSymbol",
@@ -1766,7 +1766,7 @@
       "parent": "namespace.formatters.checkbox",
       "source": "src/lib/formatters.js#formatters.checkbox",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.largeTextPreview.parameter.options",
@@ -1777,7 +1777,7 @@
       "parent": "namespace.formatters.largeTextPreview",
       "source": "src/lib/formatters.js#formatters.largeTextPreview",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.largeTextPreview.option.options.maxLength",
@@ -1788,7 +1788,7 @@
       "parent": "namespace.formatters.largeTextPreview",
       "source": "src/lib/formatters.js#formatters.largeTextPreview",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.largeTextPreview.option.options.ellipsis",
@@ -1799,7 +1799,7 @@
       "parent": "namespace.formatters.largeTextPreview",
       "source": "src/lib/formatters.js#formatters.largeTextPreview",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.validators.required.parameter.message",
@@ -2448,7 +2448,7 @@
       "parent": "namespace.parsers.date",
       "source": "src/lib/parsers.js#parsers.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.date.option.options.inputFormat",
@@ -2459,7 +2459,7 @@
       "parent": "namespace.parsers.date",
       "source": "src/lib/parsers.js#parsers.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.date.option.options.outputFormat",
@@ -2470,7 +2470,7 @@
       "parent": "namespace.parsers.date",
       "source": "src/lib/parsers.js#parsers.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.date.option.options.allowEmpty",
@@ -2481,7 +2481,7 @@
       "parent": "namespace.parsers.date",
       "source": "src/lib/parsers.js#parsers.date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.parameter.options",
@@ -2492,7 +2492,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.decimalSeparator",
@@ -2503,7 +2503,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.thousandSeparator",
@@ -2514,7 +2514,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.allowThousands",
@@ -2525,7 +2525,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.allowNegative",
@@ -2536,7 +2536,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.allowEmpty",
@@ -2547,7 +2547,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.emptyAs",
@@ -2558,7 +2558,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.strictThousands",
@@ -2569,7 +2569,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.decimalToPayload.option.options.allowNormalized",
@@ -2580,7 +2580,7 @@
       "parent": "namespace.parsers.decimalToPayload",
       "source": "src/lib/parsers.js#parsers.decimalToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.integerToPayload.parameter.options",
@@ -2591,7 +2591,7 @@
       "parent": "namespace.parsers.integerToPayload",
       "source": "src/lib/parsers.js#parsers.integerToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.integerToPayload.option.options.thousandSeparator",
@@ -2602,7 +2602,7 @@
       "parent": "namespace.parsers.integerToPayload",
       "source": "src/lib/parsers.js#parsers.integerToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.integerToPayload.option.options.allowThousands",
@@ -2613,7 +2613,7 @@
       "parent": "namespace.parsers.integerToPayload",
       "source": "src/lib/parsers.js#parsers.integerToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.integerToPayload.option.options.allowNegative",
@@ -2624,7 +2624,7 @@
       "parent": "namespace.parsers.integerToPayload",
       "source": "src/lib/parsers.js#parsers.integerToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.integerToPayload.option.options.allowEmpty",
@@ -2635,7 +2635,7 @@
       "parent": "namespace.parsers.integerToPayload",
       "source": "src/lib/parsers.js#parsers.integerToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.integerToPayload.option.options.emptyAs",
@@ -2646,7 +2646,7 @@
       "parent": "namespace.parsers.integerToPayload",
       "source": "src/lib/parsers.js#parsers.integerToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.integerToPayload.option.options.strictThousands",
@@ -2657,7 +2657,7 @@
       "parent": "namespace.parsers.integerToPayload",
       "source": "src/lib/parsers.js#parsers.integerToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateToPayload.parameter.options",
@@ -2668,7 +2668,7 @@
       "parent": "namespace.parsers.dateToPayload",
       "source": "src/lib/parsers.js#parsers.dateToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateToPayload.option.options.inputFormats",
@@ -2679,7 +2679,7 @@
       "parent": "namespace.parsers.dateToPayload",
       "source": "src/lib/parsers.js#parsers.dateToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateToPayload.option.options.allowEmpty",
@@ -2690,7 +2690,7 @@
       "parent": "namespace.parsers.dateToPayload",
       "source": "src/lib/parsers.js#parsers.dateToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateToPayload.option.options.emptyAs",
@@ -2701,7 +2701,7 @@
       "parent": "namespace.parsers.dateToPayload",
       "source": "src/lib/parsers.js#parsers.dateToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateTimeToPayload.parameter.options",
@@ -2712,7 +2712,7 @@
       "parent": "namespace.parsers.dateTimeToPayload",
       "source": "src/lib/parsers.js#parsers.dateTimeToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateTimeToPayload.option.options.inputFormats",
@@ -2723,7 +2723,7 @@
       "parent": "namespace.parsers.dateTimeToPayload",
       "source": "src/lib/parsers.js#parsers.dateTimeToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateTimeToPayload.option.options.allowEmpty",
@@ -2734,7 +2734,7 @@
       "parent": "namespace.parsers.dateTimeToPayload",
       "source": "src/lib/parsers.js#parsers.dateTimeToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.dateTimeToPayload.option.options.emptyAs",
@@ -2745,7 +2745,7 @@
       "parent": "namespace.parsers.dateTimeToPayload",
       "source": "src/lib/parsers.js#parsers.dateTimeToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.timeToPayload.parameter.options",
@@ -2756,7 +2756,7 @@
       "parent": "namespace.parsers.timeToPayload",
       "source": "src/lib/parsers.js#parsers.timeToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.timeToPayload.option.options.allowEmpty",
@@ -2767,7 +2767,7 @@
       "parent": "namespace.parsers.timeToPayload",
       "source": "src/lib/parsers.js#parsers.timeToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.timeToPayload.option.options.emptyAs",
@@ -2778,7 +2778,7 @@
       "parent": "namespace.parsers.timeToPayload",
       "source": "src/lib/parsers.js#parsers.timeToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.booleanToPayload.parameter.options",
@@ -2789,7 +2789,7 @@
       "parent": "namespace.parsers.booleanToPayload",
       "source": "src/lib/parsers.js#parsers.booleanToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.booleanToPayload.option.options.trueValue",
@@ -2800,7 +2800,7 @@
       "parent": "namespace.parsers.booleanToPayload",
       "source": "src/lib/parsers.js#parsers.booleanToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.booleanToPayload.option.options.falseValue",
@@ -2811,7 +2811,7 @@
       "parent": "namespace.parsers.booleanToPayload",
       "source": "src/lib/parsers.js#parsers.booleanToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.booleanToPayload.option.options.allowEmpty",
@@ -2822,7 +2822,7 @@
       "parent": "namespace.parsers.booleanToPayload",
       "source": "src/lib/parsers.js#parsers.booleanToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.booleanToPayload.option.options.emptyAs",
@@ -2833,7 +2833,7 @@
       "parent": "namespace.parsers.booleanToPayload",
       "source": "src/lib/parsers.js#parsers.booleanToPayload",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.parsers.custom.parameter.parseFn",
@@ -2844,7 +2844,7 @@
       "parent": "namespace.parsers.custom",
       "source": "src/lib/parsers.js#parsers.custom",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.date.createConfig.parameter.options",
@@ -4671,7 +4671,7 @@
       "parent": "namespace.formatters.decimal",
       "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.integer.option.options.locale",
@@ -4682,7 +4682,7 @@
       "parent": "namespace.formatters.integer",
       "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.currency.option.options.locale",
@@ -4693,7 +4693,7 @@
       "parent": "namespace.formatters.currency",
       "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.currency.option.options.currency",
@@ -4704,7 +4704,7 @@
       "parent": "namespace.formatters.currency",
       "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.percent.option.options.locale",
@@ -4715,7 +4715,7 @@
       "parent": "namespace.formatters.percent",
       "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.formatters.percentFromRatio.option.options.locale",
@@ -4726,7 +4726,7 @@
       "parent": "namespace.formatters.percentFromRatio",
       "source": "src/lib/formatters.js#AMBNumberFormatterOptions",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.columns[].visible",

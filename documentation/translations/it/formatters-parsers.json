@@ -1,0 +1,592 @@
+[
+  {
+    "id": "detail.formatters.calculation.option.options.className.description",
+    "hash": "6f31689ede6213c29076b95dbb58cda1a19921e1cf207817d9aa7a48e28795dc",
+    "text": "Classi CSS applicative opzionali per il contenitore del contenuto."
+  },
+  {
+    "id": "detail.formatters.calculation.option.options.formatValue.description",
+    "hash": "ad3e232fc06f1bc70aa0cb3ae76a9017342823ac4ce9337d0966855c87efc241",
+    "text": "Funzione opzionale che riceve il valore grezzo del calcolo e restituisce il testo da visualizzare."
+  },
+  {
+    "id": "detail.formatters.calculation.option.options.label.description",
+    "hash": "e8948dcb2e0653699770a08712898f1726fe4d9aa493324aa4c6b8ae3d6452fb",
+    "text": "Testo opzionale visualizzato prima del valore."
+  },
+  {
+    "id": "detail.formatters.calculation.parameter.options.description",
+    "hash": "3993d23189b89a7c59f1e43f5c44ac3a0372d8bda2ba66b18a37d7e5f34e4675",
+    "text": "Opzioni di presentazione del calcolo."
+  },
+  {
+    "id": "detail.formatters.checkbox.option.options.checkedLabel.description",
+    "hash": "7722849a7398c759929e46a70eff74875ee2fe55b2a250590e220faba69166d3",
+    "text": "Etichetta opzionale per i valori selezionati."
+  },
+  {
+    "id": "detail.formatters.checkbox.option.options.checkedSymbol.description",
+    "hash": "8c42af45d9f95cb3e3a333a26915ce59a67181f08187a3457ae22c2a9300e098",
+    "text": "Simbolo per i valori selezionati."
+  },
+  {
+    "id": "detail.formatters.checkbox.option.options.checkedValue.description",
+    "hash": "415dcba7b7bc355991ba29075eec0b7373d375a9ab0c7c963e10e8773d1c1039",
+    "text": "Valore memorizzato considerato selezionato."
+  },
+  {
+    "id": "detail.formatters.checkbox.option.options.uncheckedLabel.description",
+    "hash": "e9a7b9aa6ed39224db2e6c10c0763de69c5622c9b4945933a96c621c8956663c",
+    "text": "Etichetta opzionale per i valori non selezionati."
+  },
+  {
+    "id": "detail.formatters.checkbox.option.options.uncheckedSymbol.description",
+    "hash": "7eb159fc0e593aa1634d13abcbcf2d333ce4ebf452bcb78d72dd7657cb281811",
+    "text": "Simbolo per i valori non selezionati."
+  },
+  {
+    "id": "detail.formatters.checkbox.option.options.uncheckedValue.description",
+    "hash": "0ae4ed44ec560aae038614efeeb68dc0ec4d5a04ec75e9fbb4ff9678c22ecd57",
+    "text": "Valore memorizzato considerato non selezionato."
+  },
+  {
+    "id": "detail.formatters.checkbox.parameter.options.description",
+    "hash": "c466221f3599adef8e99b8cb3cb72ea0180c2aa11b04d616a46910963cd51d2a",
+    "text": "Opzioni di visualizzazione della casella di selezione."
+  },
+  {
+    "id": "detail.formatters.currency.option.options.currency.description",
+    "hash": "4e446af80e8f8dce9bad5dcd4aececa1aea69c0fcc7f2b1610499c5478bcbb36",
+    "text": "Codice valuta."
+  },
+  {
+    "id": "detail.formatters.currency.option.options.locale.description",
+    "hash": "9945ca3ea8f138a6c85ffb1909e93adeabe75c5501ff6131f99b52789bfe3b7e",
+    "text": "Lingua o elenco di lingue preferite."
+  },
+  {
+    "id": "detail.formatters.currency.parameter.options.description",
+    "hash": "aa1a9beacdd4c352549c3216542dcf0416a2ff3978c832cc9722fcf177fc2c8d",
+    "text": "Lingua, codice valuta e opzioni Intl."
+  },
+  {
+    "id": "detail.formatters.date.option.options.inputFormat.description",
+    "hash": "6cfdb352fb8b585f271d4f7ec7cba6b72a3deaeb5a2c490b653bfbe30904ab28",
+    "text": "Formato della data di origine."
+  },
+  {
+    "id": "detail.formatters.date.option.options.outputFormat.description",
+    "hash": "8f2f6833ed8549b3789aec570db0afff774eb9dfcfd03a59bdbd65cb08aad65b",
+    "text": "Formato della data visualizzata."
+  },
+  {
+    "id": "detail.formatters.date.parameter.format.description",
+    "hash": "9337772065b04408c3087d5ea63f8001b2fa71ee96759931e9e23230e2d51840",
+    "text": "Formato di visualizzazione."
+  },
+  {
+    "id": "detail.formatters.date.parameter.options.description",
+    "hash": "685c4f697246ee9c30988a4fd6fc0f06050fa494bb3463b7de0350b0568132d1",
+    "text": "Formati alternativi per il parser."
+  },
+  {
+    "id": "detail.formatters.decimal.option.options.locale.description",
+    "hash": "9945ca3ea8f138a6c85ffb1909e93adeabe75c5501ff6131f99b52789bfe3b7e",
+    "text": "Lingua o elenco di lingue preferite."
+  },
+  {
+    "id": "detail.formatters.decimal.parameter.decimals.description",
+    "hash": "d746cbde3153af47927b7cd77e02b58f9b75960186b30c5312a543f57ef121ad",
+    "text": "Numero minimo e massimo di cifre decimali."
+  },
+  {
+    "id": "detail.formatters.decimal.parameter.options.description",
+    "hash": "8e9118cb52030efe508bb339162986213e7232fa6c80df1403d62dd9adcd0eaf",
+    "text": "Lingua e opzioni Intl per la formattazione numerica."
+  },
+  {
+    "id": "detail.formatters.emptyPlaceholder.parameter.placeholder.description",
+    "hash": "6af5e5b4b3999fb0c2fe75d165f7d53eca4861ea5c3542a1bc1abac74c650747",
+    "text": "Testo usato per null, undefined o stringa vuota."
+  },
+  {
+    "id": "detail.formatters.image.option.options.fit.description",
+    "hash": "72a5e93aad29e7bef6930602889bba7139bebb96eba4f21df9dee6250322b812",
+    "text": "Modalità di dimensionamento della miniatura."
+  },
+  {
+    "id": "detail.formatters.image.option.options.height.description",
+    "hash": "b63cba51aa009d81736981ce3aa92acd46fa29ad42cd8ec84c4e95e2012a7f22",
+    "text": "Altezza della miniatura in pixel."
+  },
+  {
+    "id": "detail.formatters.image.option.options.locale.description",
+    "hash": "9b8dce079c185319a22b0408e00943f489ce7d9400ed9bd72c8743fed83f198a",
+    "text": "Lingua dei messaggi della libreria per le immagini; i valori non supportati generano TypeError. Testo alternativo e didascalie applicative restano invariati. Per cambiarla, creare un nuovo formatter e aggiornare la colonna."
+  },
+  {
+    "id": "detail.formatters.image.option.options.openOn.description",
+    "hash": "6941080f502a6ceeeffd380b88be4dab180cc1692663b3f80ae9fedae78e10cb",
+    "text": "Apre il visualizzatore con un doppio clic o tocco sulla cella, oppure immediatamente con un singolo clic o tocco. Enter e Space funzionano in entrambe le modalità."
+  },
+  {
+    "id": "detail.formatters.image.option.options.preview.description",
+    "hash": "f3f54226f66bf5fbae14cec3b3941352c0924f2bd500ecfd7c6acbef2df7378d",
+    "text": "Mostra la prima immagine al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "detail.formatters.image.option.options.viewer.description",
+    "hash": "935913e77d90bca8ed0d944d6a21116524d6af152f64357d9f85bb2bbfb1b54f",
+    "text": "Abilita dalla cella la visualizzazione di una singola immagine o di una galleria."
+  },
+  {
+    "id": "detail.formatters.image.option.options.viewerClass.description",
+    "hash": "7d259e20ceca20a670430425b72a6c741976f6cb1c691e92b42a90f539d71ce0",
+    "text": "Nomi di classi CSS ASCII separati da spazi, ciascuno iniziante con una lettera, un trattino basso oppure un trattino seguito da uno di questi; i caratteri successivi possono essere lettere, cifre, trattini bassi o trattini. Applicati al contenitore del visualizzatore della sessione; abilitano la variabile CSS --amb-image-viewer-controls-height. Le classi AMB documentate sono punti di personalizzazione pubblici."
+  },
+  {
+    "id": "detail.formatters.image.option.options.viewerContext.description",
+    "hash": "b91b596dd9c25a1e10d1f8cfc13da4a632f7b04124deaf39f6ab40d5bf6a1339",
+    "text": "Contenuto applicativo opzionale inserito nel pannello contestuale una volta per apertura del visualizzatore; contenuto e pulizia sono gestiti dall'applicazione. Ignorato quando viewer è false. Restituire null per il visualizzatore ordinario; gli errori di inizializzazione vengono registrati e viene usato il visualizzatore ordinario."
+  },
+  {
+    "id": "detail.formatters.image.option.options.width.description",
+    "hash": "93c88eaa93e7726488f6f442ed7c3d853c16c06e7522938ec6e435b70761be23",
+    "text": "Larghezza della miniatura in pixel."
+  },
+  {
+    "id": "detail.formatters.image.parameter.options.description",
+    "hash": "2e18e3eb904017921a921674b15943735b88e8209f9e793bbb6f8b13f73b65e2",
+    "text": "Opzioni di presentazione dell'immagine."
+  },
+  {
+    "id": "detail.formatters.integer.option.options.locale.description",
+    "hash": "9945ca3ea8f138a6c85ffb1909e93adeabe75c5501ff6131f99b52789bfe3b7e",
+    "text": "Lingua o elenco di lingue preferite."
+  },
+  {
+    "id": "detail.formatters.integer.parameter.options.description",
+    "hash": "8e9118cb52030efe508bb339162986213e7232fa6c80df1403d62dd9adcd0eaf",
+    "text": "Lingua e opzioni Intl per la formattazione numerica."
+  },
+  {
+    "id": "detail.formatters.largeTextPreview.option.options.ellipsis.description",
+    "hash": "84e577fd090d121e1c3a537575370f6ea28ba0144621112bfa46dc94d8dad992",
+    "text": "Testo aggiunto dopo le anteprime troncate."
+  },
+  {
+    "id": "detail.formatters.largeTextPreview.option.options.maxLength.description",
+    "hash": "6accae9e8272932aa126bf8046aed4aad97ea34799b5d5cd1506b36448dcba50",
+    "text": "Lunghezza massima dell'anteprima prima del troncamento."
+  },
+  {
+    "id": "detail.formatters.largeTextPreview.parameter.options.description",
+    "hash": "aee4e2ff4f06bda19e63e8e1cbbd2dcb219b7a07ee2f556161431880889e98a7",
+    "text": "Opzioni dell'anteprima."
+  },
+  {
+    "id": "detail.formatters.percent.option.options.locale.description",
+    "hash": "9945ca3ea8f138a6c85ffb1909e93adeabe75c5501ff6131f99b52789bfe3b7e",
+    "text": "Lingua o elenco di lingue preferite."
+  },
+  {
+    "id": "detail.formatters.percent.parameter.decimals.description",
+    "hash": "d746cbde3153af47927b7cd77e02b58f9b75960186b30c5312a543f57ef121ad",
+    "text": "Numero minimo e massimo di cifre decimali."
+  },
+  {
+    "id": "detail.formatters.percent.parameter.options.description",
+    "hash": "8d2a33a63f4a185efbdbb6caf87390e0d843cd64cffff533d4b60f21bed7b861",
+    "text": "Lingua e opzioni Intl."
+  },
+  {
+    "id": "detail.formatters.percentFromRatio.option.options.locale.description",
+    "hash": "9945ca3ea8f138a6c85ffb1909e93adeabe75c5501ff6131f99b52789bfe3b7e",
+    "text": "Lingua o elenco di lingue preferite."
+  },
+  {
+    "id": "detail.formatters.percentFromRatio.parameter.options.description",
+    "hash": "8d2a33a63f4a185efbdbb6caf87390e0d843cd64cffff533d4b60f21bed7b861",
+    "text": "Lingua e opzioni Intl."
+  },
+  {
+    "id": "detail.formatters.percentFromRatio.parameter.ratioDecimalDigits.description",
+    "hash": "0a6a153f4601483b7dcb954358d9f5a62668d22897752e9c0e0e2c0c71037560",
+    "text": "Numero massimo di cifre decimali memorizzate nel rapporto."
+  },
+  {
+    "id": "detail.parsers.booleanToPayload.option.options.allowEmpty.description",
+    "hash": "fefa63f1659e449e09cd5e4f203e1476fc14fa1e0d74b95aa991466c659bdc4a",
+    "text": "Consente valori vuoti."
+  },
+  {
+    "id": "detail.parsers.booleanToPayload.option.options.emptyAs.description",
+    "hash": "75b7eb9c5d05ccffb6df9afd08a3a0cb2d6f90b4280dc4b93454ef442643da96",
+    "text": "Valore restituito per un input vuoto."
+  },
+  {
+    "id": "detail.parsers.booleanToPayload.option.options.falseValue.description",
+    "hash": "4a5ce9a149af96ef7cfc93f576407c196dd150d20bb22d3782805f5ca6d30a23",
+    "text": "Valore del payload per `false`."
+  },
+  {
+    "id": "detail.parsers.booleanToPayload.option.options.trueValue.description",
+    "hash": "ca2a6d116d24db999df02fb3a8d743db112bd84fd8ba1fea0e5f7d4d93d27dcd",
+    "text": "Valore del payload per `true`."
+  },
+  {
+    "id": "detail.parsers.booleanToPayload.parameter.options.description",
+    "hash": "ee211208f0bef6c721a9447c5f52a1df9d57b13b13ed33f6bd255ca347866902",
+    "text": "Opzioni di normalizzazione del payload booleano."
+  },
+  {
+    "id": "detail.parsers.custom.parameter.parseFn.description",
+    "hash": "84b777136e04664cdbd6f24fb3ba1362b551263fa46403faec41c3b666c3f48d",
+    "text": "Callback applicativa che riceve il valore in ingresso."
+  },
+  {
+    "id": "detail.parsers.date.option.options.allowEmpty.description",
+    "hash": "81e7642234e3b29300f7870b5eaa4520fc2cb6c950d4759bacb1ba0284736a6c",
+    "text": "Indica se i valori vuoti vengono interpretati come stringa vuota."
+  },
+  {
+    "id": "detail.parsers.date.option.options.inputFormat.description",
+    "hash": "618486c97940f65bfdb5fda9c765dc83403fee760008d50396d3cb2fd64ec838",
+    "text": "Formato atteso in ingresso."
+  },
+  {
+    "id": "detail.parsers.date.option.options.outputFormat.description",
+    "hash": "667d878cc75343425bb08a2245413ffcb6f9b893889d80229900bb941fcfb9fc",
+    "text": "Formato restituito."
+  },
+  {
+    "id": "detail.parsers.date.parameter.options.description",
+    "hash": "1b9e5fadb8ed4b7ef2cf318e9ed0b75e3104793d75c67da811584fee06d95e35",
+    "text": "Opzioni del parser delle date."
+  },
+  {
+    "id": "detail.parsers.dateTimeToPayload.option.options.allowEmpty.description",
+    "hash": "fefa63f1659e449e09cd5e4f203e1476fc14fa1e0d74b95aa991466c659bdc4a",
+    "text": "Consente valori vuoti."
+  },
+  {
+    "id": "detail.parsers.dateTimeToPayload.option.options.emptyAs.description",
+    "hash": "75b7eb9c5d05ccffb6df9afd08a3a0cb2d6f90b4280dc4b93454ef442643da96",
+    "text": "Valore restituito per un input vuoto."
+  },
+  {
+    "id": "detail.parsers.dateTimeToPayload.option.options.inputFormats.description",
+    "hash": "11aa9da242402bbf74e42335f21b1e34099052bab086787a7788c68896353bc4",
+    "text": "Formati di data accettati in ingresso, in ordine di priorità."
+  },
+  {
+    "id": "detail.parsers.dateTimeToPayload.parameter.options.description",
+    "hash": "7f9382e610f1aa3dae3b5c48663e5c2487d859b002c319cd847c86c2031038ef",
+    "text": "Opzioni di normalizzazione del payload DateTime."
+  },
+  {
+    "id": "detail.parsers.dateToPayload.option.options.allowEmpty.description",
+    "hash": "fefa63f1659e449e09cd5e4f203e1476fc14fa1e0d74b95aa991466c659bdc4a",
+    "text": "Consente valori vuoti."
+  },
+  {
+    "id": "detail.parsers.dateToPayload.option.options.emptyAs.description",
+    "hash": "75b7eb9c5d05ccffb6df9afd08a3a0cb2d6f90b4280dc4b93454ef442643da96",
+    "text": "Valore restituito per un input vuoto."
+  },
+  {
+    "id": "detail.parsers.dateToPayload.option.options.inputFormats.description",
+    "hash": "c883e2cca8b5aeac79fc58c2fe08688f5cd720f6a502c67565265c94590ed916",
+    "text": "Formati accettati in ingresso, in ordine di priorità."
+  },
+  {
+    "id": "detail.parsers.dateToPayload.parameter.options.description",
+    "hash": "b8fb46e21a0ae04adb1fdb243d983bab906d477cdb40ebc46c514d6dc6a83fb9",
+    "text": "Opzioni di normalizzazione del payload data."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.allowEmpty.description",
+    "hash": "fefa63f1659e449e09cd5e4f203e1476fc14fa1e0d74b95aa991466c659bdc4a",
+    "text": "Consente valori vuoti."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.allowNegative.description",
+    "hash": "b17247629a6d5e1c656f20681941988613527e9a5a632ee3b59fcb56ed8077a2",
+    "text": "Consente valori negativi."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.allowNormalized.description",
+    "hash": "87c856f2a11207e2c5169e2fa76d5149fc88bc0f279bcbf7d5c0c64988aca8d3",
+    "text": "Accetta valori `123.45` già normalizzati."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.allowThousands.description",
+    "hash": "d0fbfeb2b1744d9543c451a39586a072cfae272557f9576edad40e8fb54a6e78",
+    "text": "Consente il raggruppamento delle migliaia."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.decimalSeparator.description",
+    "hash": "b8c248e070e088f036cd152bc7cc3cd255a8bdbee78ce6fd7a6cd868ccb879f7",
+    "text": "Separatore decimale visuale."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.emptyAs.description",
+    "hash": "75b7eb9c5d05ccffb6df9afd08a3a0cb2d6f90b4280dc4b93454ef442643da96",
+    "text": "Valore restituito per un input vuoto."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.strictThousands.description",
+    "hash": "f3ba9f688f92e7fc532763530f01d8d9ae81fe05cebb92054b4f6c153306f595",
+    "text": "Richiede un raggruppamento coerente delle migliaia."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.option.options.thousandSeparator.description",
+    "hash": "3bb68a3c90fbee336508f39389a07a82113dbf7bc43120916eb7dd93e40ccdc2",
+    "text": "Separatore visuale delle migliaia."
+  },
+  {
+    "id": "detail.parsers.decimalToPayload.parameter.options.description",
+    "hash": "5c020a6bca1491ef13eb7b5ebb91b21a15133d3a53a90cf92611d04b3d99efad",
+    "text": "Opzioni di normalizzazione decimale."
+  },
+  {
+    "id": "detail.parsers.integerToPayload.option.options.allowEmpty.description",
+    "hash": "fefa63f1659e449e09cd5e4f203e1476fc14fa1e0d74b95aa991466c659bdc4a",
+    "text": "Consente valori vuoti."
+  },
+  {
+    "id": "detail.parsers.integerToPayload.option.options.allowNegative.description",
+    "hash": "b17247629a6d5e1c656f20681941988613527e9a5a632ee3b59fcb56ed8077a2",
+    "text": "Consente valori negativi."
+  },
+  {
+    "id": "detail.parsers.integerToPayload.option.options.allowThousands.description",
+    "hash": "d0fbfeb2b1744d9543c451a39586a072cfae272557f9576edad40e8fb54a6e78",
+    "text": "Consente il raggruppamento delle migliaia."
+  },
+  {
+    "id": "detail.parsers.integerToPayload.option.options.emptyAs.description",
+    "hash": "75b7eb9c5d05ccffb6df9afd08a3a0cb2d6f90b4280dc4b93454ef442643da96",
+    "text": "Valore restituito per un input vuoto."
+  },
+  {
+    "id": "detail.parsers.integerToPayload.option.options.strictThousands.description",
+    "hash": "f3ba9f688f92e7fc532763530f01d8d9ae81fe05cebb92054b4f6c153306f595",
+    "text": "Richiede un raggruppamento coerente delle migliaia."
+  },
+  {
+    "id": "detail.parsers.integerToPayload.option.options.thousandSeparator.description",
+    "hash": "3bb68a3c90fbee336508f39389a07a82113dbf7bc43120916eb7dd93e40ccdc2",
+    "text": "Separatore visuale delle migliaia."
+  },
+  {
+    "id": "detail.parsers.integerToPayload.parameter.options.description",
+    "hash": "fb55017ea9f885f151344cfa8b07ce19b3087893d309e3084852acf824c988d0",
+    "text": "Opzioni di normalizzazione dei numeri interi."
+  },
+  {
+    "id": "detail.parsers.timeToPayload.option.options.allowEmpty.description",
+    "hash": "fefa63f1659e449e09cd5e4f203e1476fc14fa1e0d74b95aa991466c659bdc4a",
+    "text": "Consente valori vuoti."
+  },
+  {
+    "id": "detail.parsers.timeToPayload.option.options.emptyAs.description",
+    "hash": "75b7eb9c5d05ccffb6df9afd08a3a0cb2d6f90b4280dc4b93454ef442643da96",
+    "text": "Valore restituito per un input vuoto."
+  },
+  {
+    "id": "detail.parsers.timeToPayload.parameter.options.description",
+    "hash": "67d8972b549fcb1fdf5dfba635eedce684a726dcdc7d6cea438be78f7a0209e1",
+    "text": "Opzioni di normalizzazione del payload orario."
+  },
+  {
+    "id": "namespace.formatters.calculation.factory.description",
+    "hash": "c1ae4585b5bad9ab2743c7556f773668a6562ae6ac6afe4a096ab00a50f2b9b9",
+    "text": "Formatter per celle di calcolo AMB Grid con markup testuale sicuro."
+  },
+  {
+    "id": "namespace.formatters.calculation.factory.returns",
+    "hash": "538339d124d47fa09202049d6540704688d46dcc6b2039624f39529b13fdbaee",
+    "text": "Formatter AMB Grid da usare con `topCalcFormatter` e `bottomCalcFormatter`."
+  },
+  {
+    "id": "namespace.formatters.checkbox.factory.description",
+    "hash": "6fd9cf24693598f5ca07dd3f99c84c975d7bce749d4779ecb90bbdf90b484019",
+    "text": "Formatter in stile casella di selezione per valori simili ai booleani. Il formatter integrato contrassegna automaticamente il simbolo con `data-amb-checkbox-toggle`. I formatter personalizzati richiedono questo marcatore per la modifica con il mouse in modalità `checkbox`, ma non in modalità `cell`. Il marcatore non rende modificabile una colonna di sola lettura."
+  },
+  {
+    "id": "namespace.formatters.checkbox.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.currency.factory.description",
+    "hash": "9ceb557615547cad70560b9f346753797bb14a169a80498e4a76a04c368787e8",
+    "text": "Formatter per valute. I valori predefiniti sono `it-IT` e `EUR`; le opzioni Intl possono sovrascrivere lo stile valuta predefinito."
+  },
+  {
+    "id": "namespace.formatters.currency.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.date.factory.description",
+    "hash": "55d7fda6fd30436b4f0ac8063488f187ac808a91e4f55effc39657fdc3d3e97e",
+    "text": "Formatter per date che usa i parser AMB."
+  },
+  {
+    "id": "namespace.formatters.date.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.decimal.factory.description",
+    "hash": "6f9ec316c1ec4730626442d285378aea1d965628aafbc8b07672908e09bf3768",
+    "text": "Formatter numerico a decimali fissi. Le opzioni Intl fornite sovrascrivono le cifre decimali predefinite; la lingua predefinita è `it-IT`."
+  },
+  {
+    "id": "namespace.formatters.decimal.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.emptyPlaceholder.factory.description",
+    "hash": "13fe82b69aeb51a7b5af97a366c3fa0ac6f09cc831341c35211a08f9848ea5a9",
+    "text": "Formatter segnaposto per valori vuoti."
+  },
+  {
+    "id": "namespace.formatters.emptyPlaceholder.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.image.factory.description",
+    "hash": "b1dcd4aae3781061e5e58f94b7b0e2288253cc23f7e92151facaabc323904868",
+    "text": "Visualizza la prima immagine valida della cella come miniatura, con un conteggio delle immagini aggiuntive. Accetta una stringa URL, un oggetto immagine o un array di oggetti immagine; i valori vuoti o non validi mostrano un segnaposto. L'anteprima si apre al passaggio del puntatore o al focus. Con il visualizzatore abilitato, un clic seleziona la cella e, per impostazione predefinita, un doppio clic apre l'immagine o la galleria; Enter e Space la aprono dalla cella attiva. Impostare `openOn: 'singleClick'` per aprirla immediatamente. Il contenuto contestuale opzionale è inserito nella finestra del visualizzatore con scorrimento interno quando necessario. La funzione di pulizia fornita viene eseguita una volta al termine della sessione del visualizzatore. Il ridimensionamento del visualizzatore o la modifica delle dimensioni del contenuto contestuale possono ripristinare l'immagine alle dimensioni adattate."
+  },
+  {
+    "id": "namespace.formatters.image.factory.returns",
+    "hash": "dc6b2a0fbdc6777bbee7c003d2c9cd07674c9a6994eec3866ce7febc90a290cc",
+    "text": "Formatter per celle con immagini."
+  },
+  {
+    "id": "namespace.formatters.integer.factory.description",
+    "hash": "320813873b38562f462383bb59e6d68d911cf967ac4296ff8745cc79c576e301",
+    "text": "Formatter numerico per interi. Usa il formatter decimale con zero cifre decimali predefinite; le opzioni Intl possono modificarle."
+  },
+  {
+    "id": "namespace.formatters.integer.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.largeTextPreview.factory.description",
+    "hash": "4b41a64e9460009b922dfdd9f5f92669b1195d912f9fa43c5787929a6e381c46",
+    "text": "Formatter per anteprime brevi di celle con testo esteso."
+  },
+  {
+    "id": "namespace.formatters.largeTextPreview.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.percent.factory.description",
+    "hash": "bef24f795cad947de2e3b979967d6631a58b2564b7379bc9b68ffc9c2ee94f2b",
+    "text": "Formatter percentuale che usa la semantica percentuale di Intl.NumberFormat. Le opzioni Intl fornite sovrascrivono lo stile percentuale e le cifre decimali predefiniti."
+  },
+  {
+    "id": "namespace.formatters.percent.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.formatters.percentFromRatio.factory.description",
+    "hash": "b65afa5a5a14a1adbab43a68c701d8fae9f50dbebb52d76b63de6014f6b850a2",
+    "text": "Formatter percentuale per valori memorizzati come rapporti con precisione decimale fissa. La precisione percentuale massima visualizzata deriva dalla precisione del rapporto memorizzato: `max(0, ratioDecimalDigits - 2)`. Gli zeri decimali finali sono nascosti per impostazione predefinita. Le opzioni Intl fornite sovrascrivono questi valori predefiniti."
+  },
+  {
+    "id": "namespace.formatters.percentFromRatio.factory.returns",
+    "hash": "a1ea73380be467f596b8fb1f8601794445cb91e41d72401b61c2ed4f393c2bda",
+    "text": "Funzione formatter della griglia compatibile con il motore interno della tabella."
+  },
+  {
+    "id": "namespace.parsers.booleanToPayload.factory.description",
+    "hash": "5b2480cb5b9672adce61d842f4207b501246fb06d61fa4f49da8e3fc287504fb",
+    "text": "Converte un booleano applicativo in un valore di payload configurato."
+  },
+  {
+    "id": "namespace.parsers.booleanToPayload.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  },
+  {
+    "id": "namespace.parsers.custom.factory.description",
+    "hash": "42620640b57308878645426a7f03123c8861d048e1f1ca7c8e0e11cd4936cb41",
+    "text": "Crea un parser definito dalla applicazione per una regola di payload specifica del dominio. Il risultato della callback viene restituito invariato e gli errori della callback si propagano al chiamante."
+  },
+  {
+    "id": "namespace.parsers.custom.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  },
+  {
+    "id": "namespace.parsers.date.factory.description",
+    "hash": "2d3d0ca6da71f353953353b7d25f279bb512efd39785e3ba37c14528e15baabd",
+    "text": "Crea un parser rigoroso per le date. Supporta `dd/mm/yyyy`, `dd-mm-yyyy`, `dd.mm.yyyy`, `mm/dd/yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd`, `yyyy/mm/dd`, `yyyymmdd`, `Date` e gli alias `it`, `iso` e `legacy`. I formati con separatori accettano una o due cifre per giorno e mese; il formato compatto `yyyymmdd` richiede esattamente otto cifre. Le date non valide restituiscono `null`; i valori vuoti seguono `allowEmpty`."
+  },
+  {
+    "id": "namespace.parsers.date.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  },
+  {
+    "id": "namespace.parsers.dateTimeToPayload.factory.description",
+    "hash": "abe6737885157d14752a1b9271d42b665a7c84d10c86b7c092457b2223b2d4c2",
+    "text": "Normalizza i formati di data AMB Grid supportati con ora nel payload canonico `YYYY-MM-DD HH:MM:SS`. Il parsing dei fusi orari e dei timestamp Unix è intenzionalmente escluso da questo parser. Parser orientati ai timestamp potranno essere aggiunti in futuro."
+  },
+  {
+    "id": "namespace.parsers.dateTimeToPayload.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  },
+  {
+    "id": "namespace.parsers.dateToPayload.factory.description",
+    "hash": "cfa87bd47cbd533864972983f16df9dfb4a60602b6420f9c3cdd28c0b02eee20",
+    "text": "Normalizza i formati di data AMB Grid supportati nel payload canonico `YYYY-MM-DD`. I valori ambigui vengono interpretati secondo l'ordine `inputFormats` configurato. I parser non deducono l'intenzione dell'utente; configurare esplicitamente `inputFormats` quando una sorgente dati può essere ambigua."
+  },
+  {
+    "id": "namespace.parsers.dateToPayload.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  },
+  {
+    "id": "namespace.parsers.decimalToPayload.factory.description",
+    "hash": "157e7215316015496a881fad951d1d7929e2d9fa278f31b77c8c5a976e07c641",
+    "text": "Normalizza un valore decimale visuale in una stringa decimale per il payload. Il parser restituisce stringhe invece di numeri JavaScript per evitare sorprese di precisione con valori decimali e monetari. Esegue soltanto controlli sintattici e non sostituisce i validatori decimali o la validazione backend."
+  },
+  {
+    "id": "namespace.parsers.decimalToPayload.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  },
+  {
+    "id": "namespace.parsers.integerToPayload.factory.description",
+    "hash": "70b219ed26f47bee7c452eb8d9335d7b112ae4c777c55efb7b362752470612c8",
+    "text": "Normalizza un valore intero visuale in una stringa intera per il payload. Non usare questo parser per codici con zeri iniziali. Identificativi e codici devono rimanere stringhe applicative invece di essere normalizzati come valori numerici del payload."
+  },
+  {
+    "id": "namespace.parsers.integerToPayload.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  },
+  {
+    "id": "namespace.parsers.timeToPayload.factory.description",
+    "hash": "4061c2ee551df4a8fc8a7915d42549f650f8ffb5d1170efeb25bd168c33720b4",
+    "text": "Normalizza un valore orario visuale nel payload canonico `HH:MM:SS`."
+  },
+  {
+    "id": "namespace.parsers.timeToPayload.factory.returns",
+    "hash": "681c6fd093856a13f999873201bc98f359073de2949736751502b867afee0e1a",
+    "text": "Oggetto parser con metodo `parse(value)`."
+  }
+]

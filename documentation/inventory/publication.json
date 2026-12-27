@@ -4697,6 +4697,651 @@
           ]
         }
       ]
+    },
+    {
+      "id": "formatters-numeric-date",
+      "path": "api/formatters-numeric-date",
+      "title": "Numeric and Date Formatters",
+      "titleIt": "Formatter numerici e date",
+      "sections": [
+        {
+          "id": "formatter-decimal",
+          "title": "AMB.formatters.decimal",
+          "titleIt": "AMB.formatters.decimal",
+          "symbols": [
+            {
+              "id": "detail.formatters.decimal.parameter.decimals",
+              "anchor": "formatter-decimal-decimals",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.decimal.parameter.options",
+              "anchor": "formatter-decimal-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.decimal.option.options.locale",
+              "anchor": "formatter-decimal-options-locale",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-integer",
+          "title": "AMB.formatters.integer",
+          "titleIt": "AMB.formatters.integer",
+          "symbols": [
+            {
+              "id": "detail.formatters.integer.parameter.options",
+              "anchor": "formatter-integer-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.integer.option.options.locale",
+              "anchor": "formatter-integer-options-locale",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-currency",
+          "title": "AMB.formatters.currency",
+          "titleIt": "AMB.formatters.currency",
+          "symbols": [
+            {
+              "id": "detail.formatters.currency.parameter.options",
+              "anchor": "formatter-currency-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.currency.option.options.locale",
+              "anchor": "formatter-currency-options-locale",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.currency.option.options.currency",
+              "anchor": "formatter-currency-options-currency",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-date",
+          "title": "AMB.formatters.date",
+          "titleIt": "AMB.formatters.date",
+          "symbols": [
+            {
+              "id": "detail.formatters.date.parameter.format",
+              "anchor": "formatter-date-format",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.date.parameter.options",
+              "anchor": "formatter-date-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.date.option.options.inputFormat",
+              "anchor": "formatter-date-options-inputformat",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.date.option.options.outputFormat",
+              "anchor": "formatter-date-options-outputformat",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-percent",
+          "title": "AMB.formatters.percent",
+          "titleIt": "AMB.formatters.percent",
+          "symbols": [
+            {
+              "id": "detail.formatters.percent.parameter.decimals",
+              "anchor": "formatter-percent-decimals",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.percent.parameter.options",
+              "anchor": "formatter-percent-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.percent.option.options.locale",
+              "anchor": "formatter-percent-options-locale",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-percentfromratio",
+          "title": "AMB.formatters.percentFromRatio",
+          "titleIt": "AMB.formatters.percentFromRatio",
+          "symbols": [
+            {
+              "id": "detail.formatters.percentFromRatio.parameter.ratioDecimalDigits",
+              "anchor": "formatter-percentfromratio-ratiodecimaldigits",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.percentFromRatio.parameter.options",
+              "anchor": "formatter-percentfromratio-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.percentFromRatio.option.options.locale",
+              "anchor": "formatter-percentfromratio-options-locale",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formatters-display",
+      "path": "api/formatters-display",
+      "title": "Display Formatters",
+      "titleIt": "Formatter di visualizzazione",
+      "sections": [
+        {
+          "id": "formatter-image",
+          "title": "AMB.formatters.image",
+          "titleIt": "AMB.formatters.image",
+          "symbols": [
+            {
+              "id": "detail.formatters.image.parameter.options",
+              "anchor": "formatter-image-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.width",
+              "anchor": "formatter-image-options-width",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.height",
+              "anchor": "formatter-image-options-height",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.fit",
+              "anchor": "formatter-image-options-fit",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.preview",
+              "anchor": "formatter-image-options-preview",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.viewer",
+              "anchor": "formatter-image-options-viewer",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.openOn",
+              "anchor": "formatter-image-options-openon",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.locale",
+              "anchor": "formatter-image-options-locale",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.viewerContext",
+              "anchor": "formatter-image-options-viewercontext",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.image.option.options.viewerClass",
+              "anchor": "formatter-image-options-viewerclass",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-calculation",
+          "title": "AMB.formatters.calculation",
+          "titleIt": "AMB.formatters.calculation",
+          "symbols": [
+            {
+              "id": "detail.formatters.calculation.parameter.options",
+              "anchor": "formatter-calculation-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.calculation.option.options.label",
+              "anchor": "formatter-calculation-options-label",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.calculation.option.options.className",
+              "anchor": "formatter-calculation-options-classname",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.calculation.option.options.formatValue",
+              "anchor": "formatter-calculation-options-formatvalue",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-emptyplaceholder",
+          "title": "AMB.formatters.emptyPlaceholder",
+          "titleIt": "AMB.formatters.emptyPlaceholder",
+          "symbols": [
+            {
+              "id": "detail.formatters.emptyPlaceholder.parameter.placeholder",
+              "anchor": "formatter-emptyplaceholder-placeholder",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-checkbox",
+          "title": "AMB.formatters.checkbox",
+          "titleIt": "AMB.formatters.checkbox",
+          "symbols": [
+            {
+              "id": "detail.formatters.checkbox.parameter.options",
+              "anchor": "formatter-checkbox-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.checkbox.option.options.checkedValue",
+              "anchor": "formatter-checkbox-options-checkedvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.checkbox.option.options.uncheckedValue",
+              "anchor": "formatter-checkbox-options-uncheckedvalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.checkbox.option.options.checkedLabel",
+              "anchor": "formatter-checkbox-options-checkedlabel",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.checkbox.option.options.uncheckedLabel",
+              "anchor": "formatter-checkbox-options-uncheckedlabel",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.checkbox.option.options.checkedSymbol",
+              "anchor": "formatter-checkbox-options-checkedsymbol",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.checkbox.option.options.uncheckedSymbol",
+              "anchor": "formatter-checkbox-options-uncheckedsymbol",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-largetextpreview",
+          "title": "AMB.formatters.largeTextPreview",
+          "titleIt": "AMB.formatters.largeTextPreview",
+          "symbols": [
+            {
+              "id": "detail.formatters.largeTextPreview.parameter.options",
+              "anchor": "formatter-largetextpreview-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.largeTextPreview.option.options.maxLength",
+              "anchor": "formatter-largetextpreview-options-maxlength",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.formatters.largeTextPreview.option.options.ellipsis",
+              "anchor": "formatter-largetextpreview-options-ellipsis",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parsers",
+      "path": "api/parsers",
+      "title": "Parsers",
+      "titleIt": "Parser",
+      "sections": [
+        {
+          "id": "parser-date",
+          "title": "AMB.parsers.date",
+          "titleIt": "AMB.parsers.date",
+          "symbols": [
+            {
+              "id": "detail.parsers.date.parameter.options",
+              "anchor": "parser-date-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.date.option.options.inputFormat",
+              "anchor": "parser-date-options-inputformat",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.date.option.options.outputFormat",
+              "anchor": "parser-date-options-outputformat",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.date.option.options.allowEmpty",
+              "anchor": "parser-date-options-allowempty",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "parser-custom",
+          "title": "AMB.parsers.custom",
+          "titleIt": "AMB.parsers.custom",
+          "symbols": [
+            {
+              "id": "detail.parsers.custom.parameter.parseFn",
+              "anchor": "parser-custom-parsefn",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parsers-payload",
+      "path": "api/parsers-payload",
+      "title": "Payload Parsers",
+      "titleIt": "Parser per il payload",
+      "sections": [
+        {
+          "id": "parser-decimaltopayload",
+          "title": "AMB.parsers.decimalToPayload",
+          "titleIt": "AMB.parsers.decimalToPayload",
+          "symbols": [
+            {
+              "id": "detail.parsers.decimalToPayload.parameter.options",
+              "anchor": "parser-decimaltopayload-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.decimalSeparator",
+              "anchor": "parser-decimaltopayload-options-decimalseparator",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.thousandSeparator",
+              "anchor": "parser-decimaltopayload-options-thousandseparator",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.allowThousands",
+              "anchor": "parser-decimaltopayload-options-allowthousands",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.allowNegative",
+              "anchor": "parser-decimaltopayload-options-allownegative",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.allowEmpty",
+              "anchor": "parser-decimaltopayload-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.emptyAs",
+              "anchor": "parser-decimaltopayload-options-emptyas",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.strictThousands",
+              "anchor": "parser-decimaltopayload-options-strictthousands",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.decimalToPayload.option.options.allowNormalized",
+              "anchor": "parser-decimaltopayload-options-allownormalized",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "parser-integertopayload",
+          "title": "AMB.parsers.integerToPayload",
+          "titleIt": "AMB.parsers.integerToPayload",
+          "symbols": [
+            {
+              "id": "detail.parsers.integerToPayload.parameter.options",
+              "anchor": "parser-integertopayload-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.integerToPayload.option.options.thousandSeparator",
+              "anchor": "parser-integertopayload-options-thousandseparator",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.integerToPayload.option.options.allowThousands",
+              "anchor": "parser-integertopayload-options-allowthousands",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.integerToPayload.option.options.allowNegative",
+              "anchor": "parser-integertopayload-options-allownegative",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.integerToPayload.option.options.allowEmpty",
+              "anchor": "parser-integertopayload-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.integerToPayload.option.options.emptyAs",
+              "anchor": "parser-integertopayload-options-emptyas",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.integerToPayload.option.options.strictThousands",
+              "anchor": "parser-integertopayload-options-strictthousands",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "parser-datetopayload",
+          "title": "AMB.parsers.dateToPayload",
+          "titleIt": "AMB.parsers.dateToPayload",
+          "symbols": [
+            {
+              "id": "detail.parsers.dateToPayload.parameter.options",
+              "anchor": "parser-datetopayload-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.dateToPayload.option.options.inputFormats",
+              "anchor": "parser-datetopayload-options-inputformats",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.dateToPayload.option.options.allowEmpty",
+              "anchor": "parser-datetopayload-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.dateToPayload.option.options.emptyAs",
+              "anchor": "parser-datetopayload-options-emptyas",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "parser-datetimetopayload",
+          "title": "AMB.parsers.dateTimeToPayload",
+          "titleIt": "AMB.parsers.dateTimeToPayload",
+          "symbols": [
+            {
+              "id": "detail.parsers.dateTimeToPayload.parameter.options",
+              "anchor": "parser-datetimetopayload-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.dateTimeToPayload.option.options.inputFormats",
+              "anchor": "parser-datetimetopayload-options-inputformats",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.dateTimeToPayload.option.options.allowEmpty",
+              "anchor": "parser-datetimetopayload-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.dateTimeToPayload.option.options.emptyAs",
+              "anchor": "parser-datetimetopayload-options-emptyas",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "parser-timetopayload",
+          "title": "AMB.parsers.timeToPayload",
+          "titleIt": "AMB.parsers.timeToPayload",
+          "symbols": [
+            {
+              "id": "detail.parsers.timeToPayload.parameter.options",
+              "anchor": "parser-timetopayload-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.timeToPayload.option.options.allowEmpty",
+              "anchor": "parser-timetopayload-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.timeToPayload.option.options.emptyAs",
+              "anchor": "parser-timetopayload-options-emptyas",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "parser-booleantopayload",
+          "title": "AMB.parsers.booleanToPayload",
+          "titleIt": "AMB.parsers.booleanToPayload",
+          "symbols": [
+            {
+              "id": "detail.parsers.booleanToPayload.parameter.options",
+              "anchor": "parser-booleantopayload-options",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.booleanToPayload.option.options.trueValue",
+              "anchor": "parser-booleantopayload-options-truevalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.booleanToPayload.option.options.falseValue",
+              "anchor": "parser-booleantopayload-options-falsevalue",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.booleanToPayload.option.options.allowEmpty",
+              "anchor": "parser-booleantopayload-options-allowempty",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "detail.parsers.booleanToPayload.option.options.emptyAs",
+              "anchor": "parser-booleantopayload-options-emptyas",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

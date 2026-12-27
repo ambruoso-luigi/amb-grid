@@ -1,89 +1,197 @@
 [
-  { "symbol": "namespace.editors.text", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
-  { "symbol": "namespace.editors.integer", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
-  { "symbol": "namespace.editors.decimal", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
-  { "symbol": "namespace.editors.date", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
-  { "symbol": "namespace.editors.checkbox", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
-  { "symbol": "namespace.editors.select", "path": "guides/built-in-editors", "labels": { "it": "Editor integrati", "en": "Built-in editors" } },
-  { "symbol": "namespace.editors.autocomplete", "path": "guides/autocomplete", "labels": { "it": "Completamento automatico", "en": "Autocomplete" } },
-  { "symbol": "namespace.editors.lookup", "path": "guides/lookup-multifield", "labels": { "it": "Lookup e lookup multicampo", "en": "Lookup and multifield lookup" } },
-  { "symbol": "namespace.editors.largeText", "path": "guides/image-large-text-preview", "labels": { "it": "Anteprima di immagini e testi estesi", "en": "Image and large text preview" } },
+  {
+    "symbol": "namespace.editors.text",
+    "path": "guides/built-in-editors",
+    "labels": {
+      "it": "Editor integrati",
+      "en": "Built-in editors"
+    }
+  },
+  {
+    "symbol": "namespace.editors.integer",
+    "path": "guides/built-in-editors",
+    "labels": {
+      "it": "Editor integrati",
+      "en": "Built-in editors"
+    }
+  },
+  {
+    "symbol": "namespace.editors.decimal",
+    "path": "guides/built-in-editors",
+    "labels": {
+      "it": "Editor integrati",
+      "en": "Built-in editors"
+    }
+  },
+  {
+    "symbol": "namespace.editors.date",
+    "path": "guides/built-in-editors",
+    "labels": {
+      "it": "Editor integrati",
+      "en": "Built-in editors"
+    }
+  },
+  {
+    "symbol": "namespace.editors.checkbox",
+    "path": "guides/built-in-editors",
+    "labels": {
+      "it": "Editor integrati",
+      "en": "Built-in editors"
+    }
+  },
+  {
+    "symbol": "namespace.editors.select",
+    "path": "guides/built-in-editors",
+    "labels": {
+      "it": "Editor integrati",
+      "en": "Built-in editors"
+    }
+  },
+  {
+    "symbol": "namespace.editors.autocomplete",
+    "path": "guides/autocomplete",
+    "labels": {
+      "it": "Completamento automatico",
+      "en": "Autocomplete"
+    }
+  },
+  {
+    "symbol": "namespace.editors.lookup",
+    "path": "guides/lookup-multifield",
+    "labels": {
+      "it": "Lookup e lookup multicampo",
+      "en": "Lookup and multifield lookup"
+    }
+  },
+  {
+    "symbol": "namespace.editors.largeText",
+    "path": "guides/image-large-text-preview",
+    "labels": {
+      "it": "Anteprima di immagini e testi estesi",
+      "en": "Image and large text preview"
+    }
+  },
   {
     "symbol": "column.field",
     "path": "guides/column-definitions",
-    "labels": { "it": "Definizioni delle colonne", "en": "Column definitions" }
+    "labels": {
+      "it": "Definizioni delle colonne",
+      "en": "Column definitions"
+    }
   },
   {
     "symbol": "column.validation",
     "path": "guides/validation-rules-custom-validators",
-    "labels": { "it": "Regole di validazione", "en": "Validation rules" }
+    "labels": {
+      "it": "Regole di validazione",
+      "en": "Validation rules"
+    }
   },
   {
     "symbol": "column.floatingMessages",
     "path": "guides/image-large-text-preview",
-    "labels": { "it": "Anteprima di immagini e testi estesi", "en": "Image and large text preview" }
+    "labels": {
+      "it": "Anteprima di immagini e testi estesi",
+      "en": "Image and large text preview"
+    }
   },
   {
     "symbol": "column.topCalc",
     "path": "guides/column-calculations",
-    "labels": { "it": "Calcoli delle colonne", "en": "Column calculations" }
+    "labels": {
+      "it": "Calcoli delle colonne",
+      "en": "Column calculations"
+    }
   },
   {
     "symbol": "table.keyboardNavigation",
     "path": "guides/keyboard-navigation-focus",
-    "labels": { "it": "Navigazione da tastiera e focus", "en": "Keyboard navigation and focus" }
+    "labels": {
+      "it": "Navigazione da tastiera e focus",
+      "en": "Keyboard navigation and focus"
+    }
   },
   {
     "symbol": "table.cellEditing",
     "path": "guides/editing-configuration-lifecycle",
-    "labels": { "it": "Configurazione della modifica", "en": "Editing configuration" }
+    "labels": {
+      "it": "Configurazione della modifica",
+      "en": "Editing configuration"
+    }
   },
   {
     "symbol": "table.pagination",
     "path": "guides/sorting-pagination-filtering",
-    "labels": { "it": "Ordinamento, paginazione e filtri", "en": "Sorting, pagination and filters" }
+    "labels": {
+      "it": "Ordinamento, paginazione e filtri",
+      "en": "Sorting, pagination and filters"
+    }
   },
   {
     "symbol": "table.rowActionColumn",
     "path": "guides/crud-operations",
-    "labels": { "it": "Operazioni CRUD", "en": "CRUD operations" }
+    "labels": {
+      "it": "Operazioni CRUD",
+      "en": "CRUD operations"
+    }
   },
   {
     "symbol": "namespace.editors",
     "path": "guides/built-in-editors",
-    "labels": { "it": "Editor integrati", "en": "Built-in editors" }
+    "labels": {
+      "it": "Editor integrati",
+      "en": "Built-in editors"
+    }
   },
   {
     "symbol": "namespace.formatters",
     "path": "guides/formatters-custom",
-    "labels": { "it": "Formatter e formattazione personalizzata", "en": "Formatters and custom formatting" }
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
   },
   {
     "symbol": "namespace.validators",
     "path": "guides/validation-rules-custom-validators",
-    "labels": { "it": "Regole di validazione", "en": "Validation rules" }
+    "labels": {
+      "it": "Regole di validazione",
+      "en": "Validation rules"
+    }
   },
   {
     "symbol": "namespace.parsers",
     "path": "guides/parsers-value-conversion",
-    "labels": { "it": "Parser e conversione dei valori", "en": "Parsers and value conversion" }
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
   },
   {
     "symbol": "namespace.lookup",
     "path": "guides/lookup-multifield",
-    "labels": { "it": "Lookup e lookup multicampo", "en": "Lookup and multifield lookup" }
+    "labels": {
+      "it": "Lookup e lookup multicampo",
+      "en": "Lookup and multifield lookup"
+    }
   },
   {
     "symbol": "controller.editCell",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Apertura e chiusura dell’editor", "en": "Opening and closing the editor" }
+    "labels": {
+      "it": "Apertura e chiusura dell’editor",
+      "en": "Opening and closing the editor"
+    }
   },
   {
     "symbol": "controller.cancelCellEdit",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Apertura e chiusura dell’editor", "en": "Opening and closing the editor" }
+    "labels": {
+      "it": "Apertura e chiusura dell’editor",
+      "en": "Opening and closing the editor"
+    }
   },
   {
     "symbol": "controller.applyBackendIds",
@@ -96,957 +204,1595 @@
   {
     "symbol": "controller.updateOrAddRow",
     "path": "guides/crud-operations",
-    "labels": { "it": "Operazioni CRUD", "en": "CRUD operations" }
+    "labels": {
+      "it": "Operazioni CRUD",
+      "en": "CRUD operations"
+    }
   },
   {
     "symbol": "controller.markRowsSaved",
     "path": "guides/backend-partial-save",
-    "labels": { "it": "Salvataggio parziale e riconciliazione con il backend", "en": "Partial save and backend reconciliation" }
+    "labels": {
+      "it": "Salvataggio parziale e riconciliazione con il backend",
+      "en": "Partial save and backend reconciliation"
+    }
   },
   {
     "symbol": "controller.markValidChangesSaved",
     "path": "guides/backend-partial-save",
-    "labels": { "it": "Salvataggio parziale e riconciliazione con il backend", "en": "Partial save and backend reconciliation" }
+    "labels": {
+      "it": "Salvataggio parziale e riconciliazione con il backend",
+      "en": "Partial save and backend reconciliation"
+    }
   },
   {
     "symbol": "controller.getData",
     "path": "guides/reading-loading-data",
-    "labels": { "it": "Lettura e caricamento dei dati", "en": "Reading and loading data" }
+    "labels": {
+      "it": "Lettura e caricamento dei dati",
+      "en": "Reading and loading data"
+    }
   },
   {
     "symbol": "controller.setData",
     "path": "guides/reading-loading-data",
     "anchor": "replace",
-    "labels": { "it": "Sostituzione del dataset", "en": "Replacing the dataset" }
+    "labels": {
+      "it": "Sostituzione del dataset",
+      "en": "Replacing the dataset"
+    }
   },
   {
     "symbol": "controller.replaceData",
     "path": "guides/reading-loading-data",
     "anchor": "replace",
-    "labels": { "it": "Sostituzione del dataset", "en": "Replacing the dataset" }
+    "labels": {
+      "it": "Sostituzione del dataset",
+      "en": "Replacing the dataset"
+    }
   },
   {
     "symbol": "controller.clearData",
     "path": "guides/reading-loading-data",
     "anchor": "clear-import",
-    "labels": { "it": "Svuotamento e importazione", "en": "Clearing and importing" }
+    "labels": {
+      "it": "Svuotamento e importazione",
+      "en": "Clearing and importing"
+    }
   },
   {
     "symbol": "controller.import",
     "path": "guides/reading-loading-data",
     "anchor": "clear-import",
-    "labels": { "it": "Svuotamento e importazione", "en": "Clearing and importing" }
+    "labels": {
+      "it": "Svuotamento e importazione",
+      "en": "Clearing and importing"
+    }
   },
   {
     "symbol": "controller.addData",
     "path": "guides/batch-data-operations",
     "anchor": "add",
-    "labels": { "it": "Inserimento di righe", "en": "Adding rows" }
+    "labels": {
+      "it": "Inserimento di righe",
+      "en": "Adding rows"
+    }
   },
   {
     "symbol": "controller.updateData",
     "path": "guides/batch-data-operations",
     "anchor": "update",
-    "labels": { "it": "Aggiornamento di righe esistenti", "en": "Updating existing rows" }
+    "labels": {
+      "it": "Aggiornamento di righe esistenti",
+      "en": "Updating existing rows"
+    }
   },
   {
     "symbol": "controller.updateOrAddData",
     "path": "guides/batch-data-operations",
     "anchor": "upsert",
-    "labels": { "it": "Aggiornamento o inserimento", "en": "Updating or adding rows" }
+    "labels": {
+      "it": "Aggiornamento o inserimento",
+      "en": "Updating or adding rows"
+    }
   },
   {
     "symbol": "controller.reformatRow",
     "path": "guides/formatters-custom",
-    "labels": { "it": "Formatter e formattazione personalizzata", "en": "Formatters and custom formatting" }
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
   },
   {
     "symbol": "controller.setCellValue",
     "path": "guides/crud-operations",
     "anchor": "update",
-    "labels": { "it": "Modifica e stato CRUD", "en": "Updates and CRUD state" }
+    "labels": {
+      "it": "Modifica e stato CRUD",
+      "en": "Updates and CRUD state"
+    }
   },
   {
     "symbol": "controller.restoreCellOldValue",
     "path": "guides/crud-operations",
     "anchor": "update",
-    "labels": { "it": "Modifica e stato CRUD", "en": "Updates and CRUD state" }
+    "labels": {
+      "it": "Modifica e stato CRUD",
+      "en": "Updates and CRUD state"
+    }
   },
   {
     "symbol": "controller.restoreCellInitialValue",
     "path": "guides/crud-operations",
     "anchor": "update",
-    "labels": { "it": "Modifica e stato CRUD", "en": "Updates and CRUD state" }
+    "labels": {
+      "it": "Modifica e stato CRUD",
+      "en": "Updates and CRUD state"
+    }
   },
   {
     "symbol": "controller.getColumnDefinitions",
     "path": "guides/column-definitions",
     "anchor": "reading",
-    "labels": { "it": "Definizioni delle colonne", "en": "Column definitions" }
+    "labels": {
+      "it": "Definizioni delle colonne",
+      "en": "Column definitions"
+    }
   },
   {
     "symbol": "controller.getColumnDefinition",
     "path": "guides/column-definitions",
     "anchor": "reading",
-    "labels": { "it": "Definizioni delle colonne", "en": "Column definitions" }
+    "labels": {
+      "it": "Definizioni delle colonne",
+      "en": "Column definitions"
+    }
   },
   {
     "symbol": "controller.updateColumnDefinition",
     "path": "guides/column-definitions",
     "anchor": "update-add",
-    "labels": { "it": "Aggiornare e aggiungere colonne", "en": "Updating and adding columns" }
+    "labels": {
+      "it": "Aggiornare e aggiungere colonne",
+      "en": "Updating and adding columns"
+    }
   },
   {
     "symbol": "controller.addColumn",
     "path": "guides/column-definitions",
     "anchor": "update-add",
-    "labels": { "it": "Aggiornare e aggiungere colonne", "en": "Updating and adding columns" }
+    "labels": {
+      "it": "Aggiornare e aggiungere colonne",
+      "en": "Updating and adding columns"
+    }
   },
   {
     "symbol": "controller.deleteColumn",
     "path": "guides/column-definitions",
     "anchor": "remove-replace",
-    "labels": { "it": "Rimuovere o sostituire le colonne", "en": "Removing or replacing columns" }
+    "labels": {
+      "it": "Rimuovere o sostituire le colonne",
+      "en": "Removing or replacing columns"
+    }
   },
   {
     "symbol": "controller.setColumns",
     "path": "guides/column-definitions",
     "anchor": "remove-replace",
-    "labels": { "it": "Rimuovere o sostituire le colonne", "en": "Removing or replacing columns" }
+    "labels": {
+      "it": "Rimuovere o sostituire le colonne",
+      "en": "Removing or replacing columns"
+    }
   },
   {
     "symbol": "controller.showColumn",
     "path": "guides/column-layout",
     "anchor": "visibility",
-    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+    "labels": {
+      "it": "Visibilit? delle colonne",
+      "en": "Column visibility"
+    }
   },
   {
     "symbol": "controller.hideColumn",
     "path": "guides/column-layout",
     "anchor": "visibility",
-    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+    "labels": {
+      "it": "Visibilit? delle colonne",
+      "en": "Column visibility"
+    }
   },
   {
     "symbol": "controller.toggleColumn",
     "path": "guides/column-layout",
     "anchor": "visibility",
-    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+    "labels": {
+      "it": "Visibilit? delle colonne",
+      "en": "Column visibility"
+    }
   },
   {
     "symbol": "controller.isColumnVisible",
     "path": "guides/column-layout",
     "anchor": "visibility",
-    "labels": { "it": "Visibilit? delle colonne", "en": "Column visibility" }
+    "labels": {
+      "it": "Visibilit? delle colonne",
+      "en": "Column visibility"
+    }
   },
   {
     "symbol": "controller.scrollToColumn",
     "path": "guides/column-layout",
     "anchor": "presentation",
-    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+    "labels": {
+      "it": "Presentazione e ordine delle colonne",
+      "en": "Column presentation and order"
+    }
   },
   {
     "symbol": "controller.moveColumn",
     "path": "guides/column-layout",
     "anchor": "presentation",
-    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+    "labels": {
+      "it": "Presentazione e ordine delle colonne",
+      "en": "Column presentation and order"
+    }
   },
   {
     "symbol": "controller.setColumnTitle",
     "path": "guides/column-layout",
     "anchor": "presentation",
-    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+    "labels": {
+      "it": "Presentazione e ordine delle colonne",
+      "en": "Column presentation and order"
+    }
   },
   {
     "symbol": "controller.setColumnWidth",
     "path": "guides/column-layout",
     "anchor": "presentation",
-    "labels": { "it": "Presentazione e ordine delle colonne", "en": "Column presentation and order" }
+    "labels": {
+      "it": "Presentazione e ordine delle colonne",
+      "en": "Column presentation and order"
+    }
   },
   {
     "symbol": "controller.getColumnLayout",
     "path": "guides/column-layout",
     "anchor": "persistence",
-    "labels": { "it": "Salvataggio e ripristino del layout", "en": "Saving and restoring layout" }
+    "labels": {
+      "it": "Salvataggio e ripristino del layout",
+      "en": "Saving and restoring layout"
+    }
   },
   {
     "symbol": "controller.setColumnLayout",
     "path": "guides/column-layout",
     "anchor": "persistence",
-    "labels": { "it": "Salvataggio e ripristino del layout", "en": "Saving and restoring layout" }
+    "labels": {
+      "it": "Salvataggio e ripristino del layout",
+      "en": "Saving and restoring layout"
+    }
   },
   {
     "symbol": "controller.setHeight",
     "path": "guides/column-sizing-responsive",
     "anchor": "sizing",
-    "labels": { "it": "Dimensionamento", "en": "Sizing" }
+    "labels": {
+      "it": "Dimensionamento",
+      "en": "Sizing"
+    }
   },
   {
     "symbol": "controller.setMinHeight",
     "path": "guides/column-sizing-responsive",
     "anchor": "sizing",
-    "labels": { "it": "Dimensionamento", "en": "Sizing" }
+    "labels": {
+      "it": "Dimensionamento",
+      "en": "Sizing"
+    }
   },
   {
     "symbol": "controller.setMaxHeight",
     "path": "guides/column-sizing-responsive",
     "anchor": "sizing",
-    "labels": { "it": "Dimensionamento", "en": "Sizing" }
+    "labels": {
+      "it": "Dimensionamento",
+      "en": "Sizing"
+    }
   },
   {
     "symbol": "controller.hasErrors",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "errors",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.getErrors",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "errors",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.getRowErrors",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "errors",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.getCellErrors",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "errors",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.markCellError",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "errors",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.markRowError",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "errors",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.clearCellError",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "clear",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.clearRowError",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "clear",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.clearCellErrorsForRow",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "clear",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.clearErrorsForRow",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "clear",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.removeCellValidators",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.validate",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.validateRow",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
-    "labels": { "it": "Validazione ed errori", "en": "Validation and errors" }
+    "labels": {
+      "it": "Validazione ed errori",
+      "en": "Validation and errors"
+    }
   },
   {
     "symbol": "controller.setSearchQuery",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "search",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.clearSearch",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "search",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.getSearchState",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "search",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.setSearchFields",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "search",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.setSearchOptions",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "search",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.getHeaderFilters",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.getHeaderFilterValue",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.setHeaderFilterValue",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.setHeaderFilterFocus",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.reloadHeaderFilter",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.clearHeaderFilter",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.refreshFilter",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.getFilters",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.addFilter",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.setFilter",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.removeFilter",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.clearFilter",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "filters",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.getSorters",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "sorting",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.setSort",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "sorting",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.clearSort",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "sorting",
-    "labels": { "it": "Ricerca, filtri e ordinamento", "en": "Search, filtering and sorting" }
+    "labels": {
+      "it": "Ricerca, filtri e ordinamento",
+      "en": "Search, filtering and sorting"
+    }
   },
   {
     "symbol": "controller.getPage",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.getPageMax",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.getPageSize",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.setPage",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.nextPage",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.previousPage",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.setPageToRow",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.setPageSize",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.setMaxPage",
     "path": "guides/sorting-pagination-filtering",
     "anchor": "pagination",
-    "labels": { "it": "Paginazione", "en": "Pagination" }
+    "labels": {
+      "it": "Paginazione",
+      "en": "Pagination"
+    }
   },
   {
     "symbol": "controller.setPage",
     "path": "guides/reading-loading-data",
     "anchor": "replace",
-    "labels": { "it": "Caricamento dei dati", "en": "Loading data" }
+    "labels": {
+      "it": "Caricamento dei dati",
+      "en": "Loading data"
+    }
   },
   {
     "symbol": "controller.setPage",
     "path": "guides/changes-save-payload",
     "anchor": "payload",
-    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+    "labels": {
+      "it": "Payload di salvataggio",
+      "en": "Save payload"
+    }
   },
   {
     "symbol": "controller.getSelectedRows",
     "path": "guides/selection-ranges",
     "anchor": "rows",
-    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+    "labels": {
+      "it": "Selezione e intervalli",
+      "en": "Selection and ranges"
+    }
   },
   {
     "symbol": "controller.getSelectedData",
     "path": "guides/selection-ranges",
     "anchor": "rows",
-    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+    "labels": {
+      "it": "Selezione e intervalli",
+      "en": "Selection and ranges"
+    }
   },
   {
     "symbol": "controller.isRowSelected",
     "path": "guides/selection-ranges",
     "anchor": "rows",
-    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+    "labels": {
+      "it": "Selezione e intervalli",
+      "en": "Selection and ranges"
+    }
   },
   {
     "symbol": "controller.selectRow",
     "path": "guides/selection-ranges",
     "anchor": "rows",
-    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+    "labels": {
+      "it": "Selezione e intervalli",
+      "en": "Selection and ranges"
+    }
   },
   {
     "symbol": "controller.deselectRow",
     "path": "guides/selection-ranges",
     "anchor": "rows",
-    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+    "labels": {
+      "it": "Selezione e intervalli",
+      "en": "Selection and ranges"
+    }
   },
   {
     "symbol": "controller.toggleSelectRow",
     "path": "guides/selection-ranges",
     "anchor": "rows",
-    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+    "labels": {
+      "it": "Selezione e intervalli",
+      "en": "Selection and ranges"
+    }
   },
   {
     "symbol": "controller.clearSelection",
     "path": "guides/selection-ranges",
     "anchor": "rows",
-    "labels": { "it": "Selezione e intervalli", "en": "Selection and ranges" }
+    "labels": {
+      "it": "Selezione e intervalli",
+      "en": "Selection and ranges"
+    }
   },
   {
     "symbol": "controller.navigatePrev",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigatePrev",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateNext",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateNext",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateLeft",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateLeft",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateRight",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateRight",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateUp",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateUp",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateDown",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateDown",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateCellPrev",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateCellPrev",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateCellNext",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateCellNext",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateCellLeft",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateCellLeft",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateCellRight",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateCellRight",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateCellUp",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateCellUp",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.navigateCellDown",
     "path": "guides/keyboard-navigation-focus",
     "anchor": "focus",
-    "labels": { "it": "Navigazione e focus", "en": "Navigation and focus" }
+    "labels": {
+      "it": "Navigazione e focus",
+      "en": "Navigation and focus"
+    }
   },
   {
     "symbol": "controller.navigateCellDown",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.offCrud",
     "path": "guides/events-application-interaction",
     "anchor": "events",
-    "labels": { "it": "Eventi e interazione applicativa", "en": "Events and application interaction" }
+    "labels": {
+      "it": "Eventi e interazione applicativa",
+      "en": "Events and application interaction"
+    }
   },
   {
     "symbol": "controller.on",
     "path": "guides/events-application-interaction",
     "anchor": "events",
-    "labels": { "it": "Eventi e interazione applicativa", "en": "Events and application interaction" }
+    "labels": {
+      "it": "Eventi e interazione applicativa",
+      "en": "Events and application interaction"
+    }
   },
   {
     "symbol": "controller.off",
     "path": "guides/events-application-interaction",
     "anchor": "events",
-    "labels": { "it": "Eventi e interazione applicativa", "en": "Events and application interaction" }
+    "labels": {
+      "it": "Eventi e interazione applicativa",
+      "en": "Events and application interaction"
+    }
   },
   {
     "symbol": "controller.clearHistory",
     "path": "guides/crud-operations",
     "anchor": "rollback",
-    "labels": { "it": "Rollback CRUD", "en": "CRUD rollback" }
+    "labels": {
+      "it": "Rollback CRUD",
+      "en": "CRUD rollback"
+    }
   },
   {
     "symbol": "controller.clearHistory",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.clearHistory",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
-    "labels": { "it": "Validazione", "en": "Validation" }
+    "labels": {
+      "it": "Validazione",
+      "en": "Validation"
+    }
   },
   {
     "symbol": "controller.undo",
     "path": "guides/crud-operations",
     "anchor": "rollback",
-    "labels": { "it": "Rollback CRUD", "en": "CRUD rollback" }
+    "labels": {
+      "it": "Rollback CRUD",
+      "en": "CRUD rollback"
+    }
   },
   {
     "symbol": "controller.undo",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.undo",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
-    "labels": { "it": "Validazione", "en": "Validation" }
+    "labels": {
+      "it": "Validazione",
+      "en": "Validation"
+    }
   },
   {
     "symbol": "controller.redo",
     "path": "guides/crud-operations",
     "anchor": "rollback",
-    "labels": { "it": "Rollback CRUD", "en": "CRUD rollback" }
+    "labels": {
+      "it": "Rollback CRUD",
+      "en": "CRUD rollback"
+    }
   },
   {
     "symbol": "controller.redo",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",
-    "labels": { "it": "Ciclo di vita dell’editing", "en": "Editing lifecycle" }
+    "labels": {
+      "it": "Ciclo di vita dell’editing",
+      "en": "Editing lifecycle"
+    }
   },
   {
     "symbol": "controller.redo",
     "path": "guides/validation-lifecycle-errors",
     "anchor": "validation",
-    "labels": { "it": "Validazione", "en": "Validation" }
+    "labels": {
+      "it": "Validazione",
+      "en": "Validation"
+    }
   },
   {
     "symbol": "controller.getCalcResults",
     "path": "guides/column-calculations",
     "anchor": "lifecycle",
-    "labels": { "it": "Calcoli delle colonne", "en": "Column calculations" }
+    "labels": {
+      "it": "Calcoli delle colonne",
+      "en": "Column calculations"
+    }
   },
   {
     "symbol": "controller.recalc",
     "path": "guides/column-calculations",
     "anchor": "lifecycle",
-    "labels": { "it": "Calcoli delle colonne", "en": "Column calculations" }
+    "labels": {
+      "it": "Calcoli delle colonne",
+      "en": "Column calculations"
+    }
   },
   {
     "symbol": "controller.setGroupHeader",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.getHtml",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.getHtml",
     "path": "guides/reading-loading-data",
     "anchor": "reading",
-    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+    "labels": {
+      "it": "Lettura dei dati",
+      "en": "Reading data"
+    }
   },
   {
     "symbol": "controller.getHtml",
     "path": "guides/changes-save-payload",
     "anchor": "payload",
-    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+    "labels": {
+      "it": "Payload di salvataggio",
+      "en": "Save payload"
+    }
   },
   {
     "symbol": "controller.copyToClipboard",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.copyToClipboard",
     "path": "guides/reading-loading-data",
     "anchor": "reading",
-    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+    "labels": {
+      "it": "Lettura dei dati",
+      "en": "Reading data"
+    }
   },
   {
     "symbol": "controller.copyToClipboard",
     "path": "guides/changes-save-payload",
     "anchor": "payload",
-    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+    "labels": {
+      "it": "Payload di salvataggio",
+      "en": "Save payload"
+    }
   },
   {
     "symbol": "controller.download",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.download",
     "path": "guides/reading-loading-data",
     "anchor": "reading",
-    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+    "labels": {
+      "it": "Lettura dei dati",
+      "en": "Reading data"
+    }
   },
   {
     "symbol": "controller.download",
     "path": "guides/changes-save-payload",
     "anchor": "payload",
-    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+    "labels": {
+      "it": "Payload di salvataggio",
+      "en": "Save payload"
+    }
   },
   {
     "symbol": "controller.downloadToTab",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.downloadToTab",
     "path": "guides/reading-loading-data",
     "anchor": "reading",
-    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+    "labels": {
+      "it": "Lettura dei dati",
+      "en": "Reading data"
+    }
   },
   {
     "symbol": "controller.downloadToTab",
     "path": "guides/changes-save-payload",
     "anchor": "payload",
-    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+    "labels": {
+      "it": "Payload di salvataggio",
+      "en": "Save payload"
+    }
   },
   {
     "symbol": "controller.print",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.print",
     "path": "guides/reading-loading-data",
     "anchor": "reading",
-    "labels": { "it": "Lettura dei dati", "en": "Reading data" }
+    "labels": {
+      "it": "Lettura dei dati",
+      "en": "Reading data"
+    }
   },
   {
     "symbol": "controller.print",
     "path": "guides/changes-save-payload",
     "anchor": "payload",
-    "labels": { "it": "Payload di salvataggio", "en": "Save payload" }
+    "labels": {
+      "it": "Payload di salvataggio",
+      "en": "Save payload"
+    }
   },
   {
     "symbol": "controller.openImageViewer",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.closeImageViewer",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.isImageViewerOpen",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.getImageViewerState",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerNext",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerPrevious",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerGoTo",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerZoomIn",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerZoomOut",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerZoomTo",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerActualSize",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerReset",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.imageViewerPan",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.onImageViewer",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.offImageViewer",
     "path": "guides/image-large-text-preview",
     "anchor": "viewer",
-    "labels": { "it": "Visualizzatore immagini", "en": "Image viewer" }
+    "labels": {
+      "it": "Visualizzatore immagini",
+      "en": "Image viewer"
+    }
   },
   {
     "symbol": "controller.openImageViewer",
     "path": "guides/image-large-text-preview",
     "anchor": "images",
-    "labels": { "it": "Formatter immagini", "en": "Image formatter" }
+    "labels": {
+      "it": "Formatter immagini",
+      "en": "Image formatter"
+    }
   },
   {
     "symbol": "controller.showRowPopup",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.showColumnPopup",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.showCellPopup",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.alert",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.showGroupPopup",
     "path": "guides/security",
-    "labels": { "it": "Sicurezza", "en": "Security" }
+    "labels": {
+      "it": "Sicurezza",
+      "en": "Security"
+    }
   },
   {
     "symbol": "controller.addRange",
     "path": "guides/selection-ranges",
     "anchor": "ranges",
-    "labels": { "it": "Intervalli di celle", "en": "Cell ranges" }
+    "labels": {
+      "it": "Intervalli di celle",
+      "en": "Cell ranges"
+    }
   },
   {
     "symbol": "controller.clearRangeValues",
     "path": "guides/selection-ranges",
     "anchor": "ranges",
-    "labels": { "it": "Intervalli di celle", "en": "Cell ranges" }
+    "labels": {
+      "it": "Intervalli di celle",
+      "en": "Cell ranges"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.decimal",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.integer",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.currency",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.date",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.percent",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.percentFromRatio",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.image",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.calculation",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.emptyPlaceholder",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.checkbox",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.formatters.largeTextPreview",
+    "path": "guides/formatters-custom",
+    "labels": {
+      "it": "Formatter e formattazione personalizzata",
+      "en": "Formatters and custom formatting"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.date",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.custom",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.decimalToPayload",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.integerToPayload",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.dateToPayload",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.dateTimeToPayload",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.timeToPayload",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
+  },
+  {
+    "symbol": "namespace.parsers.booleanToPayload",
+    "path": "guides/parsers-value-conversion",
+    "labels": {
+      "it": "Parser e conversione dei valori",
+      "en": "Parsers and value conversion"
+    }
   }
 ]

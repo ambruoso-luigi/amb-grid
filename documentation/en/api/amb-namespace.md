@@ -303,6 +303,12 @@ Detailed API: [<code>AMB.editors.largeText</code>](editors-large-text.md#editor-
 
 Image thumbnail formatter.
 
+Detailed API: [<code>AMB.formatters.image</code>](formatters-display.md#formatter-image)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L142)
@@ -343,6 +349,12 @@ Lowercase text formatter.
 
 Decimal number formatter.
 
+Detailed API: [<code>AMB.formatters.decimal</code>](formatters-numeric-date.md#formatter-decimal)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L190)
@@ -352,6 +364,12 @@ Decimal number formatter.
 ### AMB.formatters.integer {#formatters-integer}
 
 Integer number formatter.
+
+Detailed API: [<code>AMB.formatters.integer</code>](formatters-numeric-date.md#formatter-integer)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
 
 <div class="amb-api-sources">
 
@@ -363,6 +381,12 @@ Integer number formatter.
 
 Currency formatter.
 
+Detailed API: [<code>AMB.formatters.currency</code>](formatters-numeric-date.md#formatter-currency)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L238)
@@ -372,6 +396,12 @@ Currency formatter.
 ### AMB.formatters.date {#formatters-date}
 
 Date formatter.
+
+Detailed API: [<code>AMB.formatters.date</code>](formatters-numeric-date.md#formatter-date)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
 
 <div class="amb-api-sources">
 
@@ -383,6 +413,12 @@ Date formatter.
 
 Percentage formatter.
 
+Detailed API: [<code>AMB.formatters.percent</code>](formatters-numeric-date.md#formatter-percent)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L308)
@@ -392,6 +428,12 @@ Percentage formatter.
 ### AMB.formatters.percentFromRatio {#formatters-percentfromratio}
 
 Percentage formatter for ratio values.
+
+Detailed API: [<code>AMB.formatters.percentFromRatio</code>](formatters-numeric-date.md#formatter-percentfromratio)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
 
 <div class="amb-api-sources">
 
@@ -403,6 +445,12 @@ Percentage formatter for ratio values.
 
 Formatter for calculation cells.
 
+Detailed API: [<code>AMB.formatters.calculation</code>](formatters-display.md#formatter-calculation)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L380)
@@ -412,6 +460,12 @@ Formatter for calculation cells.
 ### AMB.formatters.emptyPlaceholder {#formatters-emptyplaceholder}
 
 Placeholder formatter for empty values.
+
+Detailed API: [<code>AMB.formatters.emptyPlaceholder</code>](formatters-display.md#formatter-emptyplaceholder)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
 
 <div class="amb-api-sources">
 
@@ -423,6 +477,12 @@ Placeholder formatter for empty values.
 
 Checkbox-style formatter.
 
+Detailed API: [<code>AMB.formatters.checkbox</code>](formatters-display.md#formatter-checkbox)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L441)
@@ -432,6 +492,12 @@ Checkbox-style formatter.
 ### AMB.formatters.largeTextPreview {#formatters-largetextpreview}
 
 Preview formatter for long text.
+
+Detailed API: [<code>AMB.formatters.largeTextPreview</code>](formatters-display.md#formatter-largetextpreview)
+
+#### Further reading
+
+- [Formatters and custom formatting](../guides/formatters-custom.md)
 
 <div class="amb-api-sources">
 
@@ -647,6 +713,12 @@ Accepts a value when all child validators accept it.
 
 Creates a strict date parser.
 
+Detailed API: [<code>AMB.parsers.date</code>](parsers.md#parser-date)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/parsers.js#L269)
@@ -656,6 +728,12 @@ Creates a strict date parser.
 ### AMB.parsers.decimalToPayload {#parsers-decimaltopayload}
 
 Converts a decimal value for a payload.
+
+Detailed API: [<code>AMB.parsers.decimalToPayload</code>](parsers-payload.md#parser-decimaltopayload)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
 
 <div class="amb-api-sources">
 
@@ -667,6 +745,12 @@ Converts a decimal value for a payload.
 
 Converts an integer value for a payload.
 
+Detailed API: [<code>AMB.parsers.integerToPayload</code>](parsers-payload.md#parser-integertopayload)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/parsers.js#L378)
@@ -676,6 +760,12 @@ Converts an integer value for a payload.
 ### AMB.parsers.dateToPayload {#parsers-datetopayload}
 
 Converts a date value for a payload.
+
+Detailed API: [<code>AMB.parsers.dateToPayload</code>](parsers-payload.md#parser-datetopayload)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
 
 <div class="amb-api-sources">
 
@@ -687,6 +777,12 @@ Converts a date value for a payload.
 
 Converts a date and time for a payload.
 
+Detailed API: [<code>AMB.parsers.dateTimeToPayload</code>](parsers-payload.md#parser-datetimetopayload)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/parsers.js#L451)
@@ -696,6 +792,12 @@ Converts a date and time for a payload.
 ### AMB.parsers.timeToPayload {#parsers-timetopayload}
 
 Converts a time value for a payload.
+
+Detailed API: [<code>AMB.parsers.timeToPayload</code>](parsers-payload.md#parser-timetopayload)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
 
 <div class="amb-api-sources">
 
@@ -707,6 +809,12 @@ Converts a time value for a payload.
 
 Converts a boolean value for a payload.
 
+Detailed API: [<code>AMB.parsers.booleanToPayload</code>](parsers-payload.md#parser-booleantopayload)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/parsers.js#L528)
@@ -716,6 +824,12 @@ Converts a boolean value for a payload.
 ### AMB.parsers.custom {#parsers-custom}
 
 Creates a custom parser.
+
+Detailed API: [<code>AMB.parsers.custom</code>](parsers.md#parser-custom)
+
+#### Further reading
+
+- [Parsers and value conversion](../guides/parsers-value-conversion.md)
 
 <div class="amb-api-sources">
 

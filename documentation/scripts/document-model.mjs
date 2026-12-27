@@ -28,9 +28,9 @@ export function controllerDocumentInputs(model, index) {
     if (!entry || !['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) || entry.kind !== 'option' || entry.name !== record.contract.name) throw new Error(`Incompatible configuration option: ${record.id}`);
     contracts.push(record);
   }
-  for (const record of model.editors?.records || []) {
+  for (const record of ['editors', 'formatters', 'parsers'].flatMap(family => model[family]?.records || [])) {
     const entry = index.get(record.id);
-    if (!entry || entry.family !== 'editors' || !['option', 'parameter'].includes(entry.kind) || entry.name !== record.contract.name) throw new Error(`Incompatible editor option: ${record.id}`);
+    if (!entry || !['editors', 'formatters', 'parsers'].includes(entry.family) || !['option', 'parameter'].includes(entry.kind) || entry.name !== record.contract.name) throw new Error(`Incompatible factory option: ${record.id}`);
     contracts.push(record);
   }
   for (const group of model.categories) for (const contract of group.methods) {
@@ -54,8 +54,9 @@ export function controllerDocumentInputs(model, index) {
   }
   const editorial = { 'grid-controller': controllerEditorial(model) };
   for (const page of controllerPages) editorial[page.id] = { title: page.title, titleIt: page.titleIt, signaturePrefix: 'grid', sections: Object.fromEntries(page.sections.map(section => [section.id, { title: section.title, titleIt: section.titleIt }])) };
-  for (const factory of model.editors?.factories || []) {
-    const sectionId = `editor-${factory.name.toLowerCase()}`;
+  for (const factory of ['editors', 'formatters', 'parsers'].flatMap(family => model[family]?.factories || [])) {
+    const group = factory.id.split('.')[1];
+    const sectionId = `${group.slice(0, -1)}-${factory.name.toLowerCase()}`;
     for (const page of controllerPages) if (editorial[page.id].sections[sectionId]) editorial[page.id].sections[sectionId].factory = factory;
   }
   return { contracts, editorial };
