@@ -1,5 +1,30 @@
 [
   {
+    "symbol": "namespace.editors",
+    "path": "guides/built-in-editors",
+    "labels": { "it": "Editor integrati", "en": "Built-in editors" }
+  },
+  {
+    "symbol": "namespace.formatters",
+    "path": "guides/formatters-custom",
+    "labels": { "it": "Formatter e formattazione personalizzata", "en": "Formatters and custom formatting" }
+  },
+  {
+    "symbol": "namespace.validators",
+    "path": "guides/validation-rules-custom-validators",
+    "labels": { "it": "Regole di validazione", "en": "Validation rules" }
+  },
+  {
+    "symbol": "namespace.parsers",
+    "path": "guides/parsers-value-conversion",
+    "labels": { "it": "Parser e conversione dei valori", "en": "Parsers and value conversion" }
+  },
+  {
+    "symbol": "namespace.lookup",
+    "path": "guides/lookup-multifield",
+    "labels": { "it": "Lookup e lookup multicampo", "en": "Lookup and multifield lookup" }
+  },
+  {
     "symbol": "controller.editCell",
     "path": "guides/editing-configuration-lifecycle",
     "anchor": "lifecycle",

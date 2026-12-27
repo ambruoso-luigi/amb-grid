@@ -78,7 +78,9 @@ export function checkInventory(inventory, expected, published = new Set()) {
 }
 function run() {
  const expected = candidates();
- const inventory = JSON.parse(readFileSync(inventoryPath,'utf8')); const unresolved = checkInventory(inventory,expected);
+ const manifest = JSON.parse(readFileSync(resolve(root, 'documentation/inventory/publication.json'), 'utf8'));
+ const published = new Set(manifest.pages.flatMap(page => page.sections.flatMap(section => section.symbols.filter(symbol => symbol.published).map(symbol => symbol.id))));
+ const inventory = JSON.parse(readFileSync(inventoryPath,'utf8')); const unresolved = checkInventory(inventory,expected,published);
  const count = key => Object.fromEntries([...new Set(inventory.entries.map(e => e[key]))].sort().map(k => [k,inventory.entries.filter(e => e[key]===k).length]));
  console.log(JSON.stringify({total:inventory.entries.length,families:count('family'),classifications:count('classification'),unresolved},null,2));
 }

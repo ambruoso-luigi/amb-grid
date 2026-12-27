@@ -2795,6 +2795,506 @@
         "controller.validateChanges",
         "controller.getSavePayload"
       ]
+    },
+    {
+      "id": "amb-namespace",
+      "path": "api/amb-namespace",
+      "title": "AMB Namespace",
+      "titleIt": "Namespace AMB",
+      "sections": [
+        {
+          "id": "feature-groups",
+          "title": "Feature groups",
+          "titleIt": "Gruppi di funzionalità",
+          "symbols": [
+            {
+              "id": "namespace.validators",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.date",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "namespace-factories",
+          "title": "Factories",
+          "titleIt": "Factory",
+          "symbols": [
+            {
+              "id": "namespace.table",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.lookup",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.multifieldLookup",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "support-classes",
+          "title": "Support classes",
+          "titleIt": "Classi di supporto",
+          "symbols": [
+            {
+              "id": "namespace.LookupDialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.FeedbackRegion",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.ConfirmDialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.SearchFiltersDialog",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "editor-factories",
+          "title": "Editors",
+          "titleIt": "Editor",
+          "symbols": [
+            {
+              "id": "namespace.editors.text",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.integer",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.decimal",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.date",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.checkbox",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.select",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.autocomplete",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.lookup",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.editors.largeText",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "formatter-factories",
+          "title": "Formatters",
+          "titleIt": "Formatter",
+          "symbols": [
+            {
+              "id": "namespace.formatters.image",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.text",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.uppercase",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.lowercase",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.decimal",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.integer",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.currency",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.date",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.percent",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.percentFromRatio",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.calculation",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.emptyPlaceholder",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.checkbox",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.formatters.largeTextPreview",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "validator-factories",
+          "title": "Validators",
+          "titleIt": "Validatori",
+          "symbols": [
+            {
+              "id": "namespace.validators.required",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.pattern",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.email",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.iban",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.italianIban",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.codiceFiscale",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.number",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.integer",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.decimal",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.date",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.range",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.min",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.max",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.minLength",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.maxLength",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.unique",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.allowedValues",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.custom",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.anyOf",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.validators.allOf",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "parser-factories",
+          "title": "Parsers",
+          "titleIt": "Parser",
+          "symbols": [
+            {
+              "id": "namespace.parsers.date",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.decimalToPayload",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.integerToPayload",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.dateToPayload",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.dateTimeToPayload",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.timeToPayload",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.booleanToPayload",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.custom",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "namespace.parsers.emptyToNull",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "date-configuration",
+          "title": "Date configuration",
+          "titleIt": "Configurazione delle date",
+          "symbols": [
+            {
+              "id": "namespace.date.createConfig",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package-exports",
+      "path": "api/package-exports",
+      "title": "Package Exports",
+      "titleIt": "Esportazioni del pacchetto",
+      "sections": [
+        {
+          "id": "package-namespace",
+          "title": "Namespace and CRUD",
+          "titleIt": "Namespace e CRUD",
+          "symbols": [
+            {
+              "id": "export.AMB",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.ROW_STATE",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.CrudHelper",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "package-groups",
+          "title": "Feature groups",
+          "titleIt": "Gruppi di funzionalità",
+          "symbols": [
+            {
+              "id": "export.validators",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.formatters",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.editors",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.parsers",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.date",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "package-factories",
+          "title": "Factories",
+          "titleIt": "Factory",
+          "symbols": [
+            {
+              "id": "export.createLookup",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.createMultifieldLookup",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.multifieldLookup",
+              "selected": true,
+              "published": true
+            }
+          ]
+        },
+        {
+          "id": "package-classes",
+          "title": "Support classes",
+          "titleIt": "Classi di supporto",
+          "symbols": [
+            {
+              "id": "export.ConfirmDialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.LookupDialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.SearchFiltersDialog",
+              "selected": true,
+              "published": true
+            },
+            {
+              "id": "export.FeedbackRegion",
+              "selected": true,
+              "published": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

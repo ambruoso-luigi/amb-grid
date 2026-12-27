@@ -300,7 +300,7 @@ test('VitePress headings do not collide with explicit API anchors', async () => 
   const pages = [
     'controller-advanced-components', 'controller-advanced-groups',
     'controller-advanced-ranges', 'controller-advanced-spreadsheet',
-    'controller-runtime-references'
+    'controller-runtime-references', 'amb-namespace', 'package-exports'
   ];
   for (const locale of ['it', 'en']) for (const page of pages) {
     const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
@@ -692,6 +692,33 @@ test('validates editorial associations and renders localized notices and seconda
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('namespace entries and package exports retain canonical references', () => {
+  const entries = [
+    { id: 'namespace.validators', name: 'validators', kind: 'member', classification: 'PUBLIC' },
+    { id: 'export.validators', name: 'validators', kind: 'export', classification: 'PUBLIC' }
+  ];
+  const index = new Map(entries.map(entry => [entry.id, entry]));
+  const state = createPublication({ pages: [
+    { id: 'namespace', path: 'api/namespace', sections: [{ id: 'groups', symbols: [{ id: 'namespace.validators', published: true }] }] },
+    { id: 'exports', path: 'api/exports', sections: [{ id: 'items', symbols: [{ id: 'export.validators', published: true }] }] }
+  ] }, index);
+  const records = entries.map(entry => ({ id: entry.id, kind: entry.kind, contract: {
+    name: entry.name, source: 'src/fixture.js', line: 1, description: 'Validators.',
+    ...(entry.kind === 'export' ? { canonicalId: 'namespace.validators' } : {})
+  } }));
+  const editorial = {
+    namespace: { title: 'Namespace', titleIt: 'Namespace', sections: { groups: { title: 'Groups', titleIt: 'Gruppi' } } },
+    exports: { title: 'Exports', titleIt: 'Esportazioni', sections: { items: { title: 'Items', titleIt: 'Elementi' } } }
+  };
+  const model = createDocumentModel(state, index, records, editorial);
+  for (const locale of ['it', 'en']) {
+    const context = createReferenceContext(model, locale);
+    const output = renderPage(model.pages[1], locale, context);
+    assert.ok(output.includes('[<code>namespace.validators</code>](namespace.md#validators)'));
+    assert.deepEqual(context.links.map(link => link.target), ['api/namespace']);
+  }
+});
+
 test('controller publication retains notices for advanced methods and runtime references', async () => {
   const { publication } = await import('./publication.mjs');
   const notice = { en: 'Advanced runtime access.', it: 'Accesso runtime avanzato.' };
@@ -940,6 +967,12 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && section.symbols.length);
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
+        if (['AMB Namespace', 'Package Exports'].includes(index.get(symbol.id)?.family)) {
+          assert.equal(index.get(symbol.id).classification, 'PUBLIC');
+          assert.equal(index.get(symbol.id).kind, index.get(symbol.id).family === 'AMB Namespace' ? 'member' : 'export');
+          assert.equal(symbol.published, true);
+          continue;
+        }
         if (index.get(symbol.id)?.classification !== 'PUBLIC') {
           assert.ok([...expectedAdvancedMethods, ...expectedRuntimeReferences].includes(symbol.id));
           assert.equal(symbol.published, true);
@@ -953,6 +986,11 @@ test('validates all real public inventories using one shared extraction', async 
     }
   }
   assert.deepEqual([...createPublication(manifest, index).assignments], [...system.publication.assignments]);
+  for (const [family, kind, expected] of [['AMB Namespace', 'member', 65], ['Package Exports', 'export', 15]]) {
+    const expectedIds = [...index.values()].filter(entry => entry.family === family && entry.kind === kind && entry.classification === 'PUBLIC').map(entry => entry.id).sort();
+    assert.equal(expectedIds.length, expected);
+    assert.deepEqual([...system.publication.publishedIds].filter(id => index.get(id)?.family === family).sort(), expectedIds);
+  }
   const { contracts, editorial } = controllerDocumentInputs(normalized, index);
   const document = createDocumentModel(system.publication, index, contracts, editorial);
   const translationEntries = descriptions(document), catalogEntries = loadCatalogs(join(root, 'documentation/translations/it'));
@@ -1142,6 +1180,14 @@ test('validates all real public inventories using one shared extraction', async 
     assert.ok(runtimeOutput.content.includes('grid-controller.md#validatechanges'));
     assert.ok(generated.find(item => item.path === `${locale}/api/controller-advanced-ranges.md`).content.includes('../guides/selection-ranges.md#ranges'));
     assert.ok(generated.find(item => item.path === `${locale}/api/controller-advanced-groups.md`).content.includes('../guides/security.md'));
+    for (const id of ['amb-namespace', 'package-exports']) {
+      const page = manifest.pages.find(item => item.id === id);
+      const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
+      assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
+      for (const section of page.sections) for (const symbol of section.symbols) assert.ok(output.content.includes(`{#${system.publication.resolve(symbol.id).anchor}}`), symbol.id);
+    }
+    const exportsOutput = generated.find(item => item.path === `${locale}/api/package-exports.md`).content;
+    for (const target of ['validators', 'formatters', 'editors', 'parsers', 'date', 'lookup', 'multifieldlookup', 'confirmdialog', 'lookupdialog', 'searchfiltersdialog', 'feedbackregion']) assert.ok(exportsOutput.includes(`](amb-namespace.md#${target})`), target);
     const rowOutput = generated.find(item => item.path === `${locale}/api/controller-rows-cells.md`);
     assert.ok(rowOutput);
     assert.equal(rowOutput.content, readFileSync(join(root, `documentation/${locale}/api/controller-rows-cells.md`), 'utf8').replace(/\r\n/g, '\n'));

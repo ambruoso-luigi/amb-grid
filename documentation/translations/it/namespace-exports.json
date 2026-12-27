@@ -1,0 +1,402 @@
+[
+  {
+    "id": "namespace.validators.description",
+    "hash": "ab5a580b7e59c90514d5d2ce94e64207b83bf93a45baec6a7aa94ddf7b877086",
+    "text": "Factory di validatori."
+  },
+  {
+    "id": "namespace.formatters.description",
+    "hash": "b18016c5c911f25a1a2d50a622e2584f57e5f092de6a294bb48984e3de09bb81",
+    "text": "Factory di formatter."
+  },
+  {
+    "id": "namespace.editors.description",
+    "hash": "17fec846262d03a1fc4937668fd694005ba0559726aabe8d54da5b73d4e8fd58",
+    "text": "Factory di editor."
+  },
+  {
+    "id": "namespace.parsers.description",
+    "hash": "fa4e6196183ebbb2068c19b0642e6533ad630f7c02c5fdb83383a9a8121341dd",
+    "text": "Factory di parser."
+  },
+  {
+    "id": "namespace.date.description",
+    "hash": "90cffad68ec65ac7401bfeeaa600768fa428e13aea4733c40563bf591b237ebd",
+    "text": "Strumenti per la configurazione condivisa delle date."
+  },
+  {
+    "id": "namespace.lookup.description",
+    "hash": "8e4aa5b0e929693e92b77e2eed34e85a483ef85bc3964de9f7029a529ed4c853",
+    "text": "Factory per sorgenti dati lookup."
+  },
+  {
+    "id": "namespace.multifieldLookup.description",
+    "hash": "7c45235c31535f387404132c4e1a0a59524ce2071c286e3d71b4f822b905cb2c",
+    "text": "Factory per lookup multicampo."
+  },
+  {
+    "id": "namespace.LookupDialog.description",
+    "hash": "353bad4d8f4be62d4b05f09c76e31419084a85bdc069321bdc7d29ecc421194e",
+    "text": "Classe della finestra di selezione lookup."
+  },
+  {
+    "id": "namespace.FeedbackRegion.description",
+    "hash": "cf0a823cd8fbe92642c8a6b32c0779e47e5c4a6b81f71aa0a9ed050d06280f36",
+    "text": "Classe della regione accessibile per i messaggi."
+  },
+  {
+    "id": "namespace.ConfirmDialog.description",
+    "hash": "64b40178e14c491db75f53c6fe272ef9b0df0906983a288461e469f069b05b46",
+    "text": "Classe della finestra di conferma."
+  },
+  {
+    "id": "namespace.SearchFiltersDialog.description",
+    "hash": "506a75c2fff4093ec9d62b77284e8cdf27c459bf7de715f1f49e5ebbce240a2f",
+    "text": "Classe della finestra dei filtri di ricerca."
+  },
+  {
+    "id": "namespace.table.description",
+    "hash": "e02f92b57ee4a617ab69520f36c38b3a1c8cd429503153b33fbe50a2b9b2402e",
+    "text": "Factory principale della griglia."
+  },
+  {
+    "id": "namespace.editors.text.description",
+    "hash": "82f961e069fe3bd6ea2fb58f6fd3e290f982871dbdb15ad727716adb9b155a3c",
+    "text": "Editor di testo su una riga."
+  },
+  {
+    "id": "namespace.editors.integer.description",
+    "hash": "6469bcfb227525b38acf9a6faf76b5ee8b4962f1ab4a174993cf94edb2ad5fc5",
+    "text": "Editor per numeri interi."
+  },
+  {
+    "id": "namespace.editors.decimal.description",
+    "hash": "701a9d29b146402830921e51dc5914d503cbcbce20c8cb02c5be330baae43dd0",
+    "text": "Editor per numeri decimali."
+  },
+  {
+    "id": "namespace.editors.date.description",
+    "hash": "6f2dfa28124c461d78153946b839aa4cc287acf1865a6334099df5f7be987eba",
+    "text": "Editor per date."
+  },
+  {
+    "id": "namespace.editors.checkbox.description",
+    "hash": "360f68862292fbf3b473c0b41b92bc533d3a0db9565f72b150ff53ace2b57480",
+    "text": "Editor con casella di selezione."
+  },
+  {
+    "id": "namespace.editors.select.description",
+    "hash": "076b644ea6ef5d45d9c1619fa0f905e1fdaef270a36588a1198cfc6e0bb7613b",
+    "text": "Editor di selezione."
+  },
+  {
+    "id": "namespace.editors.autocomplete.description",
+    "hash": "d6244e10760d2e85d8fd77572ef4bb16145bc1dfa2b37688b2cd59a0d5c6365c",
+    "text": "Editor di testo con suggerimenti."
+  },
+  {
+    "id": "namespace.editors.lookup.description",
+    "hash": "81364c590396fad92aee9c6185e17aa9acda0ffa1f38de6ca4d7b466303bf252",
+    "text": "Editor lookup con finestra di ricerca."
+  },
+  {
+    "id": "namespace.editors.largeText.description",
+    "hash": "555fa5b4b9a9f891e6eefc074e05dd403b66c612e0832cf33592803b1247c3a6",
+    "text": "Editor di testo multilinea."
+  },
+  {
+    "id": "namespace.formatters.image.description",
+    "hash": "608306e459037728684647e1d19dbf13f749e4aae02c46c3f317ce6e154e10f0",
+    "text": "Formatter per miniature di immagini."
+  },
+  {
+    "id": "namespace.formatters.text.description",
+    "hash": "cb4b3a92b39ac57e4ba3a57f597e235df3ded0f1d2a0808355040ca548e80bd9",
+    "text": "Formatter per testo semplice."
+  },
+  {
+    "id": "namespace.formatters.uppercase.description",
+    "hash": "1d6488690a9ff84d4c512cbcfd935c724ec6e9b3dc0c2f6d21377726ee4449f1",
+    "text": "Formatter per testo maiuscolo."
+  },
+  {
+    "id": "namespace.formatters.lowercase.description",
+    "hash": "7fa4af0e3d16eea14560dc2afa593c95b9d40be9c149b69ec84dfdfe1b97c585",
+    "text": "Formatter per testo minuscolo."
+  },
+  {
+    "id": "namespace.formatters.decimal.description",
+    "hash": "37a99c4d268a5bf6a728c74563daff249ef120a79dd364e519c0da4a1966c592",
+    "text": "Formatter per numeri decimali."
+  },
+  {
+    "id": "namespace.formatters.integer.description",
+    "hash": "f405458e102999940d8922158437f69725899c96124c34b2d5d83bf424fb356a",
+    "text": "Formatter per numeri interi."
+  },
+  {
+    "id": "namespace.formatters.currency.description",
+    "hash": "5d35e88dd21c30ef5e71c1644e031dc260a55580d4044def627e6e7d43671cf5",
+    "text": "Formatter per valute."
+  },
+  {
+    "id": "namespace.formatters.date.description",
+    "hash": "ff9e6f2bd73bfa5efbea8cd90b8a8c0b1e42703ca8268fa785bcdd6d98ab0035",
+    "text": "Formatter per date."
+  },
+  {
+    "id": "namespace.formatters.percent.description",
+    "hash": "d35272199d5bbf9e42504b970af0ec828a433d29aa715b39bd6945a3a006c864",
+    "text": "Formatter per percentuali."
+  },
+  {
+    "id": "namespace.formatters.percentFromRatio.description",
+    "hash": "48dde872af734b962994a343d3a8093dbfac0d8ff235e48bbea8713dc3c1c39e",
+    "text": "Formatter percentuale per valori espressi come rapporti."
+  },
+  {
+    "id": "namespace.formatters.calculation.description",
+    "hash": "2231b78804216be90409a803716bef120910c68c32812c8658e7d04b6edfe838",
+    "text": "Formatter per celle di calcolo."
+  },
+  {
+    "id": "namespace.formatters.emptyPlaceholder.description",
+    "hash": "13fe82b69aeb51a7b5af97a366c3fa0ac6f09cc831341c35211a08f9848ea5a9",
+    "text": "Formatter segnaposto per valori vuoti."
+  },
+  {
+    "id": "namespace.formatters.checkbox.description",
+    "hash": "555799a63cd9781b170d5c20022a2f8ed34a971f581a18e62c2af35f0d768d5a",
+    "text": "Formatter in stile casella di selezione."
+  },
+  {
+    "id": "namespace.formatters.largeTextPreview.description",
+    "hash": "ebc493695eb07780dd5483595a454a8313803b6c1cc3073cd9b267d08f7faaba",
+    "text": "Formatter di anteprima per testi lunghi."
+  },
+  {
+    "id": "namespace.validators.required.description",
+    "hash": "631f730154bd5942a49e5e65afa43de59358e11253321a969986cce156ea1032",
+    "text": "Richiede un valore non vuoto."
+  },
+  {
+    "id": "namespace.validators.pattern.description",
+    "hash": "a25a36241f8dcdfd3102fa0e301cbcce5fa3c23d7d521b4370ffe1b5616acfa7",
+    "text": "Valida i valori mediante un'espressione regolare."
+  },
+  {
+    "id": "namespace.validators.email.description",
+    "hash": "13b4d10b7924b568f69147c0dea5ba56f936d106be8a57f0d3d0aea236f6cb20",
+    "text": "Valida gli indirizzi email."
+  },
+  {
+    "id": "namespace.validators.iban.description",
+    "hash": "a9b178776755d76d9d9936d0706b3323b4fe703d8247d0322857706ae0690b3a",
+    "text": "Valida la sintassi IBAN."
+  },
+  {
+    "id": "namespace.validators.italianIban.description",
+    "hash": "5461df52fd57152e9a4222ccc30bc5a092707c6e3255ca85a738e49da8d7f6da",
+    "text": "Valida la sintassi degli IBAN italiani."
+  },
+  {
+    "id": "namespace.validators.codiceFiscale.description",
+    "hash": "d8bb3d4677571dcada56ce34237a82248d2d800417b54ae8a82a3eb232008850",
+    "text": "Valida la sintassi del codice fiscale italiano."
+  },
+  {
+    "id": "namespace.validators.number.description",
+    "hash": "6fec1e19160867e43455daef931a551a5d2e3794c966ccc2eda02f6c40eac8f3",
+    "text": "Valida i numeri finiti."
+  },
+  {
+    "id": "namespace.validators.integer.description",
+    "hash": "9ceec1a3e25cf2332ff297521f2a5cbc8f58e392808b0dd7bb602aaed0dffefe",
+    "text": "Valida i valori interi."
+  },
+  {
+    "id": "namespace.validators.decimal.description",
+    "hash": "d15b76f40bd14c85df30c31d9563cd037f12c82ebb945e8d20818c8847eb301c",
+    "text": "Valida i valori decimali."
+  },
+  {
+    "id": "namespace.validators.date.description",
+    "hash": "b9129b562cd7caa341b458199ecd12d8938b938ec62154f1a0febb890f9386ea",
+    "text": "Valida i valori di data."
+  },
+  {
+    "id": "namespace.validators.range.description",
+    "hash": "1acf6269290be44605de10ab4d95d7fc90c54048dc0b6c4e9e2fb7b3b3fdf3a5",
+    "text": "Valida i limiti numerici."
+  },
+  {
+    "id": "namespace.validators.min.description",
+    "hash": "abfff912f5924c00205346855f8c56ba8e707971804756b3b820cedd6ba00813",
+    "text": "Valida un valore numerico minimo."
+  },
+  {
+    "id": "namespace.validators.max.description",
+    "hash": "f9f3078619aabb566b7441180bbec73399d29993d33e6d93654b791f17381c76",
+    "text": "Valida un valore numerico massimo."
+  },
+  {
+    "id": "namespace.validators.minLength.description",
+    "hash": "3d692e192e2e205b600d08a29a2884d13ab74af5d99e3283ea7350dd74c17f8a",
+    "text": "Valida la lunghezza minima di una stringa."
+  },
+  {
+    "id": "namespace.validators.maxLength.description",
+    "hash": "1f3e84dbe09fb1ab412c314f8e8b9491d530feddb60be98058ea76240974f529",
+    "text": "Valida la lunghezza massima di una stringa."
+  },
+  {
+    "id": "namespace.validators.unique.description",
+    "hash": "0631828a744ead8374677a707d494ec019aa8a96428edd364a915fbc605c15b8",
+    "text": "Valida l'unicità tra le righe gestite."
+  },
+  {
+    "id": "namespace.validators.allowedValues.description",
+    "hash": "a34b87e201ff6b71bc736da61f5555937c17499a1652ec34bc75e6be4249be34",
+    "text": "Valida l'appartenenza a un elenco di valori ammessi."
+  },
+  {
+    "id": "namespace.validators.custom.description",
+    "hash": "0a271dae4226830a8212255ceb3c1c510318d8a09b4dd5a110a69e13373c5ca1",
+    "text": "Crea un validatore personalizzato."
+  },
+  {
+    "id": "namespace.validators.anyOf.description",
+    "hash": "dee6698079ddb2dde7e3fa82ae780053f74ff0e59bcc0f18498e4df94b09a5b8",
+    "text": "Accetta un valore quando almeno un validatore associato lo accetta."
+  },
+  {
+    "id": "namespace.validators.allOf.description",
+    "hash": "783a83e139cf9da2edf97edcfc6a7d336d70786c79329090c7d73c19e751a8a8",
+    "text": "Accetta un valore quando tutti i validatori associati lo accettano."
+  },
+  {
+    "id": "namespace.parsers.date.description",
+    "hash": "1ac9b36b1c8ec4a4f746f2a24378d007bc648ea581ddad20dbdf47964f6cfc77",
+    "text": "Crea un parser rigoroso per le date."
+  },
+  {
+    "id": "namespace.parsers.decimalToPayload.description",
+    "hash": "cb99850cb5119e48a3c4caebf18c9ea43cdf3e67a2b132b21e9203f2b7a5a46f",
+    "text": "Converte un valore decimale per un payload."
+  },
+  {
+    "id": "namespace.parsers.integerToPayload.description",
+    "hash": "711ccd55cc69f94495e7f7c811b5a5c4fb2e2d67b15e6cc75ff3fa8b9bb9148c",
+    "text": "Converte un valore intero per un payload."
+  },
+  {
+    "id": "namespace.parsers.dateToPayload.description",
+    "hash": "073d3871680a8361571a695efaed94353394c0abeb0b596a953d0928a9e8bb06",
+    "text": "Converte una data per un payload."
+  },
+  {
+    "id": "namespace.parsers.dateTimeToPayload.description",
+    "hash": "02e94272570f0071a693eb99a0d78223332c01c169d595db9c113b59580abe1c",
+    "text": "Converte una data con ora per un payload."
+  },
+  {
+    "id": "namespace.parsers.timeToPayload.description",
+    "hash": "ffcb56dcf061499fe65933777e42cd89b6f20d06e64cd65d119a315e189658c2",
+    "text": "Converte un'ora per un payload."
+  },
+  {
+    "id": "namespace.parsers.booleanToPayload.description",
+    "hash": "a758944247f4299f21f6e78d5d8a37b6198ba3df4de5ee7ca4b8ea221968e0c6",
+    "text": "Converte un valore booleano per un payload."
+  },
+  {
+    "id": "namespace.parsers.custom.description",
+    "hash": "c8489cc346809e741aa947edd4449986d1b78f693bcdb2ca5a718b64c8d3f1d8",
+    "text": "Crea un parser personalizzato."
+  },
+  {
+    "id": "namespace.parsers.emptyToNull.description",
+    "hash": "3c29cfcc90f1f92efde37136812212944e487f723dba5e3370dd898a338c1d83",
+    "text": "Converte i valori vuoti in null."
+  },
+  {
+    "id": "namespace.date.createConfig.description",
+    "hash": "2e44ecce79dd6f26b013c3ddc1f13d8e28d78d3f7cd828f8115f9e72e2d6ee17",
+    "text": "Crea una configurazione condivisa per le date."
+  },
+  {
+    "id": "export.AMB.description",
+    "hash": "87a5b310f83f70752568d71d0f3248a71e90469e0736c27112d710448b2473af",
+    "text": "Namespace pubblico di AMB Grid."
+  },
+  {
+    "id": "export.ROW_STATE.description",
+    "hash": "f0eda32418081235b79660ccac810e4fd648fedff97086cae14456affe46ca5f",
+    "text": "Costanti degli stati delle righe."
+  },
+  {
+    "id": "export.CrudHelper.description",
+    "hash": "e6c87e639367dd5e7b66b659b67f6b92d4563874b4a27d15425199df6d882621",
+    "text": "Classe di supporto per le operazioni CRUD."
+  },
+  {
+    "id": "export.validators.description",
+    "hash": "c25f75ee8c9c74b6ac42fca491f7d5de9706a1f96c6a35f40b94248bb044a84e",
+    "text": "Esportazione diretta del pacchetto di `AMB.validators`."
+  },
+  {
+    "id": "export.formatters.description",
+    "hash": "38f134ea4a2f369cf602dbcf2cab35ddd832a29d3d77f9a32fc31b8742add628",
+    "text": "Esportazione diretta del pacchetto di `AMB.formatters`."
+  },
+  {
+    "id": "export.editors.description",
+    "hash": "0a8b839dd5e1cbacb358d334765ac488460d9c1f2b4eac1363dd3144cca938e2",
+    "text": "Esportazione diretta del pacchetto di `AMB.editors`."
+  },
+  {
+    "id": "export.parsers.description",
+    "hash": "15915031e43a8ce7e3b11ed22b4171ba8d068762f13dcec127084db2ec2551a6",
+    "text": "Esportazione diretta del pacchetto di `AMB.parsers`."
+  },
+  {
+    "id": "export.date.description",
+    "hash": "44adef95dc267f53d4f04116c74500987fcd9667bcc0fff966d96f958691c3b4",
+    "text": "Esportazione diretta del pacchetto di `AMB.date`."
+  },
+  {
+    "id": "export.createLookup.description",
+    "hash": "0eb6c731223cd4d350cc65bd1771b1479028a92e329ea3d97fc48f89445c0ee9",
+    "text": "Esportazione diretta del pacchetto di `AMB.lookup`."
+  },
+  {
+    "id": "export.createMultifieldLookup.description",
+    "hash": "e58bcaf84dbc3c7038c27052b28e3d8a782a512b73748ae1a4e94a345b4830c0",
+    "text": "Esportazione diretta del pacchetto di `AMB.multifieldLookup`."
+  },
+  {
+    "id": "export.multifieldLookup.description",
+    "hash": "e58bcaf84dbc3c7038c27052b28e3d8a782a512b73748ae1a4e94a345b4830c0",
+    "text": "Esportazione diretta del pacchetto di `AMB.multifieldLookup`."
+  },
+  {
+    "id": "export.ConfirmDialog.description",
+    "hash": "d1263f4cf22789aba9c0648b4466d06e5ab8b2279d97cce29c033aea5c67e4ea",
+    "text": "Esportazione diretta del pacchetto di `AMB.ConfirmDialog`."
+  },
+  {
+    "id": "export.LookupDialog.description",
+    "hash": "98ee17f873767066108a5ad21b0d343bb25bd4fc043424a0dbd871bca49483cd",
+    "text": "Esportazione diretta del pacchetto di `AMB.LookupDialog`."
+  },
+  {
+    "id": "export.SearchFiltersDialog.description",
+    "hash": "407b3e998b641ddd5b34198de86a505b390b547edda0dae1670b2fb10b673cf2",
+    "text": "Esportazione diretta del pacchetto di `AMB.SearchFiltersDialog`."
+  },
+  {
+    "id": "export.FeedbackRegion.description",
+    "hash": "570b36b3ef594076614f821de96408724175d9e96f83a6ec94491a38c807044d",
+    "text": "Esportazione diretta del pacchetto di `AMB.FeedbackRegion`."
+  }
+]

@@ -175,6 +175,16 @@ export function renderPage(page, locale, context = createReferenceContext({ page
         if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.properties) || ((item.params.length || ['named-callback', 'callback'].includes(symbol.kind)) && !item.returns[0]?.originalType) || (!item.type && !item.properties.length && !item.returns.length)) throw new Error(`Incomplete type: ${symbol.id}`);
         out.push(renderType(item, locale, types, symbol.anchor, notice, symbol.warnings, editorial.typeExamples !== false, links));
       } else if (['property', 'option'].includes(symbol.kind)) out.push(renderProperty(item, locale, types, symbol.anchor, notice, symbol.warnings, links));
+      else if (['member', 'export'].includes(symbol.kind)) {
+        const summary = [`### ${item.displayName || item.name} {#${symbol.anchor}}`, ''];
+        if (item.description) summary.push(description(item.description), '');
+        if (item.canonicalId) {
+          const target = context.resolveSymbol(page, item.canonicalId);
+          summary.push(`${locale === 'it' ? 'Riferimento canonico' : 'Canonical reference'}: [${code(item.canonicalLabel || item.canonicalId)}](${target.href})`, '');
+        }
+        summary.push(...furtherReading(links, locale), ...sourceLinks(item, locale));
+        out.push(summary.join('\n'));
+      }
       else throw new Error(`Unsupported contract: ${symbol.id}`);
     }
   }

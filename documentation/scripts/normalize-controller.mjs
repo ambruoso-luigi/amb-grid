@@ -1,6 +1,7 @@
 import { controllerProperties, groups, relatedTypes } from './catalog.mjs';
 import { sourceComment, readTags, matchTags } from './source.mjs';
 import { annotate, mergeParameterLists, resolveContract, unique } from './normalize-contract.mjs';
+import { namespaceContracts } from './namespace-contracts.mjs';
 
 export function normalize(root, docs) {
   const contractFile = 'src/lib/table/table-factory.js';
@@ -71,5 +72,5 @@ export function normalize(root, docs) {
       }
     }
   }
-  return { categories, types, properties, warnings, deferredCount: [...publicProperties.keys()].filter(name => !ids.has(name)).length };
+  return { categories, types, properties, warnings, namespaceContracts: namespaceContracts(root, docs), deferredCount: [...publicProperties.keys()].filter(name => !ids.has(name)).length };
 }

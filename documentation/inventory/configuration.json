@@ -9,7 +9,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters",
@@ -19,7 +19,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors",
@@ -29,7 +29,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers",
@@ -39,7 +39,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.date",
@@ -49,7 +49,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.lookup",
@@ -59,7 +59,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.multifieldLookup",
@@ -69,7 +69,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.LookupDialog",
@@ -79,7 +79,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.FeedbackRegion",
@@ -89,7 +89,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.ConfirmDialog",
@@ -99,7 +99,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.SearchFiltersDialog",
@@ -109,7 +109,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.table",
@@ -119,7 +119,7 @@
       "kind": "member",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.text",
@@ -129,7 +129,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.integer",
@@ -139,7 +139,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.decimal",
@@ -149,7 +149,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.date",
@@ -159,7 +159,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.checkbox",
@@ -169,7 +169,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.select",
@@ -179,7 +179,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.autocomplete",
@@ -189,7 +189,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.lookup",
@@ -199,7 +199,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.editors.largeText",
@@ -209,7 +209,7 @@
       "kind": "member",
       "source": "src/lib/editors/index.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.image",
@@ -219,7 +219,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.text",
@@ -229,7 +229,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.uppercase",
@@ -239,7 +239,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.lowercase",
@@ -249,7 +249,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.decimal",
@@ -259,7 +259,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.integer",
@@ -269,7 +269,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.currency",
@@ -279,7 +279,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.date",
@@ -289,7 +289,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.percent",
@@ -299,7 +299,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.percentFromRatio",
@@ -309,7 +309,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.calculation",
@@ -319,7 +319,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.emptyPlaceholder",
@@ -329,7 +329,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.checkbox",
@@ -339,7 +339,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.formatters.largeTextPreview",
@@ -349,7 +349,7 @@
       "kind": "member",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.required",
@@ -359,7 +359,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.pattern",
@@ -369,7 +369,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.email",
@@ -379,7 +379,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.iban",
@@ -389,7 +389,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.italianIban",
@@ -399,7 +399,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.codiceFiscale",
@@ -409,7 +409,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.number",
@@ -419,7 +419,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.integer",
@@ -429,7 +429,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.decimal",
@@ -439,7 +439,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.date",
@@ -449,7 +449,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.range",
@@ -459,7 +459,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.min",
@@ -469,7 +469,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.max",
@@ -479,7 +479,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.minLength",
@@ -489,7 +489,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.maxLength",
@@ -499,7 +499,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.unique",
@@ -509,7 +509,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.allowedValues",
@@ -519,7 +519,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.custom",
@@ -529,7 +529,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.anyOf",
@@ -539,7 +539,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.validators.allOf",
@@ -549,7 +549,7 @@
       "kind": "member",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.date",
@@ -559,7 +559,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.decimalToPayload",
@@ -569,7 +569,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.integerToPayload",
@@ -579,7 +579,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.dateToPayload",
@@ -589,7 +589,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.dateTimeToPayload",
@@ -599,7 +599,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.timeToPayload",
@@ -609,7 +609,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.booleanToPayload",
@@ -619,7 +619,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.custom",
@@ -629,7 +629,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.parsers.emptyToNull",
@@ -639,7 +639,7 @@
       "kind": "member",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "namespace.date.createConfig",
@@ -649,7 +649,7 @@
       "kind": "member",
       "source": "src/lib/date.js#date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.AMB",
@@ -659,7 +659,7 @@
       "kind": "export",
       "source": "src/lib/amb.js#AMB",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.ROW_STATE",
@@ -669,7 +669,7 @@
       "kind": "export",
       "source": "src/lib/crud-helper.js#ROW_STATE",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.CrudHelper",
@@ -679,7 +679,7 @@
       "kind": "export",
       "source": "src/lib/crud-helper.js#CrudHelper",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.validators",
@@ -689,7 +689,7 @@
       "kind": "export",
       "source": "src/lib/validators.js#validators",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.formatters",
@@ -699,7 +699,7 @@
       "kind": "export",
       "source": "src/lib/formatters.js#formatters",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.editors",
@@ -709,7 +709,7 @@
       "kind": "export",
       "source": "src/lib/editors.js#editors",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.parsers",
@@ -719,7 +719,7 @@
       "kind": "export",
       "source": "src/lib/parsers.js#parsers",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.date",
@@ -729,7 +729,7 @@
       "kind": "export",
       "source": "src/lib/date.js#date",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.createLookup",
@@ -739,7 +739,7 @@
       "kind": "export",
       "source": "src/lib/lookup.js#createLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.createMultifieldLookup",
@@ -749,7 +749,7 @@
       "kind": "export",
       "source": "src/lib/multifield-lookup.js#createMultifieldLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.multifieldLookup",
@@ -759,7 +759,7 @@
       "kind": "export",
       "source": "src/lib/multifield-lookup.js#multifieldLookup",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.ConfirmDialog",
@@ -769,7 +769,7 @@
       "kind": "export",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.LookupDialog",
@@ -779,7 +779,7 @@
       "kind": "export",
       "source": "src/ui/lookup-dialog.js#LookupDialog",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.SearchFiltersDialog",
@@ -789,7 +789,7 @@
       "kind": "export",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "export.FeedbackRegion",
@@ -799,7 +799,7 @@
       "kind": "export",
       "source": "src/ui/feedback-region.js#FeedbackRegion",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "table.selector",
