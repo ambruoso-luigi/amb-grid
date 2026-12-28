@@ -3427,7 +3427,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.parameter.open.options",
@@ -3438,7 +3438,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.title",
@@ -3449,7 +3449,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.columns",
@@ -3460,7 +3460,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.columns[].field",
@@ -3471,7 +3471,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.columns[].title",
@@ -3482,7 +3482,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.columns[].width",
@@ -3493,7 +3493,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.data",
@@ -3504,7 +3504,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.valueField",
@@ -3515,7 +3515,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.searchPlaceholder",
@@ -3526,7 +3526,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.searchFields",
@@ -3537,7 +3537,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.width",
@@ -3548,7 +3548,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.closeOnBackdropClick",
@@ -3559,7 +3559,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.pagination",
@@ -3570,7 +3570,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.pagination.enabled",
@@ -3581,7 +3581,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.pagination.pageSize",
@@ -3592,7 +3592,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.pagination.controls",
@@ -3603,7 +3603,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.pagination.alwaysVisible",
@@ -3614,7 +3614,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.pagination.hideWhenSinglePage",
@@ -3625,7 +3625,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.pageSize",
@@ -3636,7 +3636,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.destroyOnClose",
@@ -3647,7 +3647,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.initialRenderLimit",
@@ -3658,7 +3658,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "LEGACY",
-      "documentation": "not-published",
+      "documentation": "published",
       "reason": "The canonical JSDoc calls this a legacy non-paginated limit and recommends pagination."
     },
     {
@@ -3670,7 +3670,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.selectText",
@@ -3681,7 +3681,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.cancelText",
@@ -3692,7 +3692,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.method.close",
@@ -3703,7 +3703,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.parameter.close.value",
@@ -3714,7 +3714,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.method.destroy",
@@ -3725,7 +3725,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#destroy",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.parameter.options",
@@ -3736,7 +3736,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.option.options.title",
@@ -3747,7 +3747,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.option.options.confirmText",
@@ -3758,7 +3758,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.option.options.cancelText",
@@ -3769,7 +3769,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.method.confirm",
@@ -3780,7 +3780,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog#confirm",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.parameter.confirm.options",
@@ -3791,7 +3791,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog#confirm",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.option.confirm.options.title",
@@ -3802,7 +3802,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog#confirm",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.option.confirm.options.message",
@@ -3813,7 +3813,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog#confirm",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.option.confirm.options.confirmText",
@@ -3824,7 +3824,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog#confirm",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.option.confirm.options.cancelText",
@@ -3835,7 +3835,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog#confirm",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.ConfirmDialog.method.destroy",
@@ -3846,7 +3846,7 @@
       "parent": "namespace.ConfirmDialog",
       "source": "src/ui/confirm-dialog.js#ConfirmDialog#destroy",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.parameter.options",
@@ -3857,7 +3857,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.option.options.className",
@@ -3868,7 +3868,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.method.show",
@@ -3879,7 +3879,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion#show",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.parameter.show.options",
@@ -3890,7 +3890,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion#show",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.option.show.options.type",
@@ -3901,7 +3901,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion#show",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.option.show.options.title",
@@ -3912,7 +3912,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion#show",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.option.show.options.message",
@@ -3923,7 +3923,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion#show",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.method.clear",
@@ -3934,7 +3934,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion#clear",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.FeedbackRegion.method.destroy",
@@ -3945,7 +3945,7 @@
       "parent": "namespace.FeedbackRegion",
       "source": "src/ui/feedback-region.js#FeedbackRegion#destroy",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.method.open",
@@ -3956,7 +3956,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.parameter.open.options",
@@ -3967,7 +3967,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.title",
@@ -3978,7 +3978,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.columns",
@@ -3989,7 +3989,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.columns[].field",
@@ -4000,7 +4000,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.columns[].title",
@@ -4011,7 +4011,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.columns[].selected",
@@ -4022,7 +4022,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.selectAllText",
@@ -4033,7 +4033,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.applyText",
@@ -4044,7 +4044,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.cancelText",
@@ -4055,7 +4055,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.searchInText",
@@ -4066,7 +4066,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.caseSensitive",
@@ -4077,7 +4077,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.caseSensitiveText",
@@ -4088,7 +4088,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.wholeWord",
@@ -4099,7 +4099,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.open.options.wholeWordText",
@@ -4110,7 +4110,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.method.close",
@@ -4121,7 +4121,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.parameter.close.value",
@@ -4132,7 +4132,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.close.value.applied",
@@ -4143,7 +4143,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.close.value.selectedFields",
@@ -4154,7 +4154,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.close.value.caseSensitive",
@@ -4165,7 +4165,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.option.close.value.wholeWord",
@@ -4176,7 +4176,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#close",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.SearchFiltersDialog.method.destroy",
@@ -4187,7 +4187,7 @@
       "parent": "namespace.SearchFiltersDialog",
       "source": "src/ui/search-filters-dialog.js#SearchFiltersDialog#destroy",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.lookup.method.load",
@@ -4737,7 +4737,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.LookupDialog.option.open.options.columns[].formatter",
@@ -4748,7 +4748,7 @@
       "parent": "namespace.LookupDialog",
       "source": "src/ui/lookup-dialog.js#LookupDialog#open",
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "detail.multifieldLookup.option.options.masterField.autoCompleteMinChars",

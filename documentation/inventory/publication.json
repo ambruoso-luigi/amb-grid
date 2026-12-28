@@ -6562,6 +6562,464 @@
         "detail.lookup.method.load",
         "namespace.editors.lookup"
       ]
+    },
+    {
+      "id": "lookup-dialog",
+      "path": "api/lookup-dialog",
+      "title": "Lookup Dialog",
+      "titleIt": "Finestra di lookup",
+      "intro": "The application owns the instance and should destroy it when it is no longer needed.",
+      "introIt": "L'applicazione gestisce l'istanza e deve distruggerla quando non è più necessaria.",
+      "sections": [
+        {
+          "id": "ui-lookupdialog-constructor",
+          "title": "Constructor",
+          "titleIt": "Costruttore",
+          "symbols": []
+        },
+        {
+          "id": "ui-lookupdialog-methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "detail.LookupDialog.method.open",
+              "published": true,
+              "anchor": "ui-lookupdialog-open"
+            },
+            {
+              "id": "detail.LookupDialog.parameter.open.options",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.title",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-title"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.columns",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-columns"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.columns[].field",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-columns-field"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.columns[].title",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-columns-title"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.columns[].width",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-columns-width"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.data",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-data"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.valueField",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-valuefield"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.searchPlaceholder",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-searchplaceholder"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.searchFields",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-searchfields"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.width",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-width"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.closeOnBackdropClick",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-closeonbackdropclick"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.pagination",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-pagination"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.pagination.enabled",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-pagination-enabled"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.pagination.pageSize",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-pagination-pagesize"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.pagination.controls",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-pagination-controls"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.pagination.alwaysVisible",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-pagination-alwaysvisible"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.pagination.hideWhenSinglePage",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-pagination-hidewhensinglepage"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.pageSize",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-pagesize"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.destroyOnClose",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-destroyonclose"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.initialRenderLimit",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-initialrenderlimit",
+              "notice": {
+                "en": "Legacy option: this limits non-paginated rendering. Prefer pagination.",
+                "it": "Opzione legacy: limita la visualizzazione senza paginazione. Preferire la paginazione."
+              }
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.noResultsText",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-noresultstext"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.selectText",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-selecttext"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.cancelText",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-canceltext"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.columns[].visible",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-columns-visible"
+            },
+            {
+              "id": "detail.LookupDialog.option.open.options.columns[].formatter",
+              "published": true,
+              "anchor": "ui-lookupdialog-open-options-columns-formatter"
+            },
+            {
+              "id": "detail.LookupDialog.method.close",
+              "published": true,
+              "anchor": "ui-lookupdialog-close"
+            },
+            {
+              "id": "detail.LookupDialog.parameter.close.value",
+              "published": true,
+              "anchor": "ui-lookupdialog-close-value"
+            },
+            {
+              "id": "detail.LookupDialog.method.destroy",
+              "published": true,
+              "anchor": "ui-lookupdialog-destroy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-dialog",
+      "path": "api/confirm-dialog",
+      "title": "Confirm Dialog",
+      "titleIt": "Finestra di conferma",
+      "intro": "The application owns the instance and should destroy it when it is no longer needed.",
+      "introIt": "L'applicazione gestisce l'istanza e deve distruggerla quando non è più necessaria.",
+      "sections": [
+        {
+          "id": "ui-confirmdialog-constructor",
+          "title": "Constructor",
+          "titleIt": "Costruttore",
+          "symbols": [
+            {
+              "id": "detail.ConfirmDialog.parameter.options",
+              "published": true,
+              "anchor": "ui-confirmdialog-options"
+            },
+            {
+              "id": "detail.ConfirmDialog.option.options.title",
+              "published": true,
+              "anchor": "ui-confirmdialog-options-title"
+            },
+            {
+              "id": "detail.ConfirmDialog.option.options.confirmText",
+              "published": true,
+              "anchor": "ui-confirmdialog-options-confirmtext"
+            },
+            {
+              "id": "detail.ConfirmDialog.option.options.cancelText",
+              "published": true,
+              "anchor": "ui-confirmdialog-options-canceltext"
+            }
+          ]
+        },
+        {
+          "id": "ui-confirmdialog-methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "detail.ConfirmDialog.method.confirm",
+              "published": true,
+              "anchor": "ui-confirmdialog-confirm"
+            },
+            {
+              "id": "detail.ConfirmDialog.parameter.confirm.options",
+              "published": true,
+              "anchor": "ui-confirmdialog-confirm-options"
+            },
+            {
+              "id": "detail.ConfirmDialog.option.confirm.options.title",
+              "published": true,
+              "anchor": "ui-confirmdialog-confirm-options-title"
+            },
+            {
+              "id": "detail.ConfirmDialog.option.confirm.options.message",
+              "published": true,
+              "anchor": "ui-confirmdialog-confirm-options-message"
+            },
+            {
+              "id": "detail.ConfirmDialog.option.confirm.options.confirmText",
+              "published": true,
+              "anchor": "ui-confirmdialog-confirm-options-confirmtext"
+            },
+            {
+              "id": "detail.ConfirmDialog.option.confirm.options.cancelText",
+              "published": true,
+              "anchor": "ui-confirmdialog-confirm-options-canceltext"
+            },
+            {
+              "id": "detail.ConfirmDialog.method.destroy",
+              "published": true,
+              "anchor": "ui-confirmdialog-destroy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-region",
+      "path": "api/feedback-region",
+      "title": "Feedback Region",
+      "titleIt": "Area di feedback",
+      "intro": "The application owns the instance and should destroy it when it is no longer needed.",
+      "introIt": "L'applicazione gestisce l'istanza e deve distruggerla quando non è più necessaria.",
+      "sections": [
+        {
+          "id": "ui-feedbackregion-constructor",
+          "title": "Constructor",
+          "titleIt": "Costruttore",
+          "symbols": [
+            {
+              "id": "detail.FeedbackRegion.parameter.options",
+              "published": true,
+              "anchor": "ui-feedbackregion-options"
+            },
+            {
+              "id": "detail.FeedbackRegion.option.options.className",
+              "published": true,
+              "anchor": "ui-feedbackregion-options-classname"
+            }
+          ]
+        },
+        {
+          "id": "ui-feedbackregion-methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "detail.FeedbackRegion.method.show",
+              "published": true,
+              "anchor": "ui-feedbackregion-show"
+            },
+            {
+              "id": "detail.FeedbackRegion.parameter.show.options",
+              "published": true,
+              "anchor": "ui-feedbackregion-show-options"
+            },
+            {
+              "id": "detail.FeedbackRegion.option.show.options.type",
+              "published": true,
+              "anchor": "ui-feedbackregion-show-options-type"
+            },
+            {
+              "id": "detail.FeedbackRegion.option.show.options.title",
+              "published": true,
+              "anchor": "ui-feedbackregion-show-options-title"
+            },
+            {
+              "id": "detail.FeedbackRegion.option.show.options.message",
+              "published": true,
+              "anchor": "ui-feedbackregion-show-options-message"
+            },
+            {
+              "id": "detail.FeedbackRegion.method.clear",
+              "published": true,
+              "anchor": "ui-feedbackregion-clear"
+            },
+            {
+              "id": "detail.FeedbackRegion.method.destroy",
+              "published": true,
+              "anchor": "ui-feedbackregion-destroy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search-filters-dialog",
+      "path": "api/search-filters-dialog",
+      "title": "Search Filters Dialog",
+      "titleIt": "Finestra filtri di ricerca",
+      "intro": "The application owns the instance and should destroy it when it is no longer needed.",
+      "introIt": "L'applicazione gestisce l'istanza e deve distruggerla quando non è più necessaria.",
+      "sections": [
+        {
+          "id": "ui-searchfiltersdialog-constructor",
+          "title": "Constructor",
+          "titleIt": "Costruttore",
+          "symbols": []
+        },
+        {
+          "id": "ui-searchfiltersdialog-methods",
+          "title": "Methods",
+          "titleIt": "Metodi",
+          "symbols": [
+            {
+              "id": "detail.SearchFiltersDialog.method.open",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.parameter.open.options",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.title",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-title"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.columns",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-columns"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.columns[].field",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-columns-field"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.columns[].title",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-columns-title"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.columns[].selected",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-columns-selected"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.selectAllText",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-selectalltext"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.applyText",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-applytext"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.cancelText",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-canceltext"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.searchInText",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-searchintext"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.caseSensitive",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-casesensitive"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.caseSensitiveText",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-casesensitivetext"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.wholeWord",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-wholeword"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.open.options.wholeWordText",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-open-options-wholewordtext"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.method.close",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-close"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.parameter.close.value",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-close-value"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.close.value.applied",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-close-value-applied"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.close.value.selectedFields",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-close-value-selectedfields"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.close.value.caseSensitive",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-close-value-casesensitive"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.option.close.value.wholeWord",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-close-value-wholeword"
+            },
+            {
+              "id": "detail.SearchFiltersDialog.method.destroy",
+              "published": true,
+              "anchor": "ui-searchfiltersdialog-destroy"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

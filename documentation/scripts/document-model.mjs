@@ -28,9 +28,9 @@ export function controllerDocumentInputs(model, index) {
     if (!entry || !['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) || entry.kind !== 'option' || entry.name !== record.contract.name) throw new Error(`Incompatible configuration option: ${record.id}`);
     contracts.push(record);
   }
-  for (const record of [...['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].flatMap(family => model[family]?.records || []), ...(model.lookupMethods || []), ...(model.multifieldMethods || [])]) {
+  for (const record of [...['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].flatMap(family => model[family]?.records || []), ...(model.lookupMethods || []), ...(model.multifieldMethods || []), ...(model.ui?.records || [])]) {
     const entry = index.get(record.id);
-    if (!entry || !['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].includes(entry.family) || !['option', 'parameter', 'method'].includes(entry.kind) || entry.name !== record.contract.name) throw new Error(`Incompatible factory option: ${record.id}`);
+    if (!entry || !['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup', 'UI'].includes(entry.family) || !['option', 'parameter', 'method'].includes(entry.kind) || entry.name !== record.contract.name) throw new Error(`Incompatible factory option: ${record.id}`);
     contracts.push(record);
   }
   for (const group of model.categories) for (const contract of group.methods) {
@@ -58,6 +58,10 @@ export function controllerDocumentInputs(model, index) {
     const group = factory.id.split('.')[1];
     const sectionId = group === 'lookup' ? 'lookup-configuration' : group === 'multifieldLookup' ? 'multifield-configuration' : `${group === 'date' ? 'date' : group.slice(0, -1)}-${factory.name.toLowerCase()}`;
     for (const page of controllerPages) if (editorial[page.id].sections[sectionId]) editorial[page.id].sections[sectionId].factory = factory;
+  }
+  for (const constructor of model.ui?.constructors || []) {
+    const sectionId = `ui-${constructor.name.toLowerCase()}-constructor`;
+    for (const page of controllerPages) if (editorial[page.id].sections[sectionId]) editorial[page.id].sections[sectionId].factory = { ...constructor, uiConstructor: true };
   }
   return { contracts, editorial };
 }
@@ -89,7 +93,7 @@ export function createDocumentModel(publication, index, records, editorial = {},
         if (!destination || destination.pageId !== page.id || destination.path !== page.path || destination.anchor !== symbol.anchor || !destination.anchor) throw new Error(`Missing or inconsistent canonical destination: ${symbol.id}`);
         return { id: symbol.id, name: entry.name, kind: entry.kind, classification: entry.classification, anchor: destination.anchor, contract: record.contract, warnings: record.warnings || [], ...(destination.notice ? { notice: destination.notice } : {}), ...(editorialLinks.has(symbol.id) ? { editorialLinks: editorialLinks.get(symbol.id) } : {}) };
       })
-    })).filter(section => section.symbols.length)
+    })).filter(section => section.symbols.length || section.editorial.factory?.uiConstructor)
   }));
   return { pages };
 }

@@ -24,7 +24,7 @@ export function descriptions(model) {
   const seen = new Set();
   for (const page of model.pages) for (const section of page.sections) {
     const factory = section.editorial?.factory;
-    if (factory && section.symbols.length) {
+    if (factory && (section.symbols.length || factory.uiConstructor)) {
       add(`${factory.id}.factory.description`, factory, page.id);
       (factory.returns || []).forEach((value, i) => add(`${factory.id}.factory.returns${factory.returns.length > 1 ? `.${i + 1}` : ''}`, value, page.id));
     }

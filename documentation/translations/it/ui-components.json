@@ -1,0 +1,392 @@
+[
+  {
+    "id": "detail.ConfirmDialog.method.confirm.description",
+    "hash": "9eae2632e3c6ed1244a8171506af70449ba9cab6ac27f5a365856ecf9319f35a",
+    "text": "Mostra una finestra di conferma."
+  },
+  {
+    "id": "detail.ConfirmDialog.method.confirm.returns",
+    "hash": "9268a8addac28c15cc85a09089dd87c2e6ed86e6f23bff409ea2a446278a0f50",
+    "text": "True se confermato, false se annullato."
+  },
+  {
+    "id": "detail.ConfirmDialog.method.destroy.description",
+    "hash": "1ff684836f8facde85b5a790852f0d07666ec538c0cfc0f09547d2ddd3710990",
+    "text": "Rimuove la finestra e annulla eventuali conferme in attesa."
+  },
+  {
+    "id": "detail.ConfirmDialog.option.confirm.options.cancelText.description",
+    "hash": "0aa247e55a0571250115fc74e68a8a2f189dc2e988f670f70980a885ec6a1a80",
+    "text": "Testo alternativo del pulsante di annullamento."
+  },
+  {
+    "id": "detail.ConfirmDialog.option.confirm.options.confirmText.description",
+    "hash": "23b738462758be01d753511ba4d99dd0b4e339bb4cc7ed8c38a298246759b70e",
+    "text": "Testo alternativo del pulsante di conferma."
+  },
+  {
+    "id": "detail.ConfirmDialog.option.confirm.options.message.description",
+    "hash": "1a05b979222b70f99ee024bd1f1a58a79a221dd7a1de6e678995b827f25f0a74",
+    "text": "Messaggio della finestra."
+  },
+  {
+    "id": "detail.ConfirmDialog.option.confirm.options.title.description",
+    "hash": "edd6e94b6ef765b2772287a0f9d48b4fbf16a67cb8139302df1790daafd0ac09",
+    "text": "Titolo alternativo della finestra."
+  },
+  {
+    "id": "detail.ConfirmDialog.option.options.cancelText.description",
+    "hash": "25c877d23c668b70bcd4524a5079e65dbe27972eb3b44a45e4c59153a45d7b55",
+    "text": "Testo del pulsante di annullamento."
+  },
+  {
+    "id": "detail.ConfirmDialog.option.options.confirmText.description",
+    "hash": "e00aec2fab0c3f98cf8e7a34cdf0e4b337a5fbf495d3efc70f5ce6f5ff68da45",
+    "text": "Testo del pulsante di conferma."
+  },
+  {
+    "id": "detail.ConfirmDialog.option.options.title.description",
+    "hash": "554e444db74baf6a6bca2c38ee8e4a252dc8e00c8c01ba85a31bac390b619bd1",
+    "text": "Titolo della finestra."
+  },
+  {
+    "id": "detail.ConfirmDialog.parameter.confirm.options.description",
+    "hash": "08162eb8d8b19fb40496662e08c021813627468ed4590378b5c3b912db714d12",
+    "text": "Contenuto della finestra."
+  },
+  {
+    "id": "detail.ConfirmDialog.parameter.options.description",
+    "hash": "67aeaca02ce07a52cc5fff4758e41de35b22d31c9d41bdfcfdd1cf2b52c0a3b3",
+    "text": "Opzioni predefinite della finestra."
+  },
+  {
+    "id": "detail.FeedbackRegion.method.clear.description",
+    "hash": "b9fed9a762bae3b1431db9462b3d3c33f1450d4cf0dce5f7c7751a2e37abe53b",
+    "text": "Nasconde e svuota l'area di feedback."
+  },
+  {
+    "id": "detail.FeedbackRegion.method.destroy.description",
+    "hash": "b9f383933180bbf77c2f4ea8a12e9b99208c2ee8ca35ce216c910e56115892de",
+    "text": "Rimuove l'area di feedback dal DOM."
+  },
+  {
+    "id": "detail.FeedbackRegion.method.show.description",
+    "hash": "0ee5d6aa5b164c4ee7a901a152d74ff8bc02bc39ddb6cacb520e60ea88b01aaa",
+    "text": "Mostra un messaggio di feedback."
+  },
+  {
+    "id": "detail.FeedbackRegion.option.options.className.description",
+    "hash": "65085560c2fd06b361c0b88725156e13e97b040f2e826c8451d3da598f6fe582",
+    "text": "Classe aggiuntiva del componente."
+  },
+  {
+    "id": "detail.FeedbackRegion.option.show.options.message.description",
+    "hash": "f6660fc88662eb40f406e6b43ccf8585f16823cc29e4f99a957b31ad1297f085",
+    "text": "Messaggio leggibile dalla persona."
+  },
+  {
+    "id": "detail.FeedbackRegion.option.show.options.title.description",
+    "hash": "3f7d7ca555826fa1ed90100e77926c36dd2b886feca98390272cf5309ee6b464",
+    "text": "Titolo facoltativo del messaggio."
+  },
+  {
+    "id": "detail.FeedbackRegion.option.show.options.type.description",
+    "hash": "b4232b3234221508d4b1b7ae8c14b9c7c2e9047ccee1ea925affdc8e32aaf0a2",
+    "text": "Tipo di messaggio."
+  },
+  {
+    "id": "detail.FeedbackRegion.parameter.options.description",
+    "hash": "2b5827e1fdd40df8ab8140c687c065b7e29b414f04945cf2a8fbd1abac7c8b79",
+    "text": "Opzioni dell'area di feedback."
+  },
+  {
+    "id": "detail.FeedbackRegion.parameter.show.options.description",
+    "hash": "05d3faf8aa758f85f5568bcedec91a849060d8e6048f929904ee2d964ca4f9fc",
+    "text": "Opzioni del messaggio."
+  },
+  {
+    "id": "detail.LookupDialog.method.close.description",
+    "hash": "34daa9e8882f90e937743b15bb7853cbfb248e45bb7a79d002774000f151c6cc",
+    "text": "Chiude la finestra e risolve la promessa in attesa."
+  },
+  {
+    "id": "detail.LookupDialog.method.destroy.description",
+    "hash": "75c40b6ed48015eea3ce9a869d4a5bb3097bebaa196e2f03486c26e7d43ff6fc",
+    "text": "Rimuove la finestra e i gestori degli eventi."
+  },
+  {
+    "id": "detail.LookupDialog.method.open.description",
+    "hash": "34bdd870f2062b7518a0921aa1d3a83f1f400aa5694707d4f3cf2bb83c45c1e5",
+    "text": "Apre la finestra."
+  },
+  {
+    "id": "detail.LookupDialog.method.open.returns",
+    "hash": "f0d1bbedcdca19b818fd62312db8d61ef7a2a1627e030f78b6cc80488d93af7a",
+    "text": "Elemento selezionato, oppure null in caso di annullamento."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.cancelText.description",
+    "hash": "25c877d23c668b70bcd4524a5079e65dbe27972eb3b44a45e4c59153a45d7b55",
+    "text": "Testo del pulsante di annullamento."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.closeOnBackdropClick.description",
+    "hash": "c055bd5a9b955d56ff437ffedff3052b3e57885ffed2aaec0743a2cb74b2b9fd",
+    "text": "Chiude la finestra quando si preme lo sfondo. La paginazione usa 50 righe per pagina e viene mostrata quando il risultato filtrato supera tale dimensione. La ricerca filtra tutti i dati, torna alla prima pagina e ricalcola la visibilità della paginazione. Impostare `pagination: false`, `pagination.enabled: false` oppure `pagination.alwaysVisible: true` per cambiare il comportamento automatico."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.columns.description",
+    "hash": "32d8d8d7a6b323371f8e5797113563628e42c4473b013535cf7041a55225a38a",
+    "text": "Colonne usate per la visualizzazione e il filtro locale."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.columns[].field.description",
+    "hash": "2439b1c36ae85cb52b831b9cceb3aaa7b5fa8d7bcb135bf9e91635ce716d4346",
+    "text": "Campo dell'elemento da visualizzare."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.columns[].formatter.description",
+    "hash": "8fd53231f2e9de39852b2732074798be4ac137e96ed05c3c5dfe5b4b0e136de9",
+    "text": "Formatta il valore visualizzato come testo; null o undefined produce una cella vuota. È chiamato come metodo della colonna con il valore originale, il record lookup e la configurazione della colonna; `this` è la colonna. Se omesso, visualizza il valore originale come testo. La ricerca locale usa i valori non formattati. TypeScript: <code>(value: unknown, item: Record&lt;string, unknown&gt;, column: {field: string, title?: string, width?: number, visible?: boolean}) =&gt; unknown</code>."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.columns[].title.description",
+    "hash": "c4e95f37cec4818023148bc99be835f80fc10c7848d8a32d689c227de589b9b1",
+    "text": "Intestazione della colonna."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.columns[].visible.description",
+    "hash": "9ee955b695dd402cef07718788213aa57b3d11edb11b86df8bb4d20e7acf141a",
+    "text": "Impostare false per escludere la colonna dalla visualizzazione e dai campi di ricerca predefiniti."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.columns[].width.description",
+    "hash": "9e779e0dff4c77c89d93bef1e40e27199f8e59f8b32dc4f02b9f0e5f8a9bc09b",
+    "text": "Larghezza della colonna in pixel."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.data.description",
+    "hash": "45513ae8e76a3d84837b6bd43cb067173ca909e88c205fa3016adfc357aa436b",
+    "text": "Righe lookup da visualizzare."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.destroyOnClose.description",
+    "hash": "a9a5914ceb5c89410e2b74890c08e4709bfb147eea03b6d25d6ec19201718d63",
+    "text": "Elimina il markup alla chiusura. Impostare false per riutilizzare la struttura; chiamare `destroy()` al termine per liberare i dati conservati."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.initialRenderLimit.description",
+    "hash": "e534e09b46afff840d8a11453762da9244bc2a1b051d3d69bc2958a6c65c61cf",
+    "text": "Limite legacy di visualizzazione senza paginazione. Preferire `pagination`."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.noResultsText.description",
+    "hash": "45d593ef826ba0fff54312ad21bfb9d58307e10be99565f492ccdddcde88281c",
+    "text": "Testo mostrato quando il filtro non restituisce righe."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.pageSize.description",
+    "hash": "371bf51178c48e77cd225210c75f91c479d83ba0b92f03f5ecb192f1c569ffb8",
+    "text": "Righe per pagina con `pagination: true`."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.pagination.alwaysVisible.description",
+    "hash": "aa77dbd48010c13d2bdba497709f93567d5f153fe689ebf54db156841f68d543",
+    "text": "Mantiene visibile la paginazione anche quando il risultato filtrato entra in una pagina."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.pagination.controls.description",
+    "hash": "d1bc9e31c6776bc3b3743133b5b001166b55302c3cf760bf8ab17606cdee0d78",
+    "text": "Mostra i controlli precedente/successivo oppure primo/precedente/successivo/ultimo."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.pagination.description",
+    "hash": "e758e01d68f3adfafcc05107b2f1ea0109c14200e2ec48b3ebf92a052985b03a",
+    "text": "Abilita la paginazione sul client. La ricerca filtra sempre tutti i dati."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.pagination.enabled.description",
+    "hash": "514be62152f10c4742c8da425b122662961d8f947d2e0ed5331a845f3a93310e",
+    "text": "Abilita la paginazione quando si usa una configurazione oggetto."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.pagination.hideWhenSinglePage.description",
+    "hash": "fbb501b175b2c4c6cdd87c6a37df1bc3c5e71f7fd686088281084efd7f1f49b2",
+    "text": "Inverso di `alwaysVisible` per compatibilità con le versioni precedenti."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.pagination.pageSize.description",
+    "hash": "4a84d0acde968aa8ed105e0ee3a93decf6df8c13d4e2695f7155a48974a3eccd",
+    "text": "Righe visualizzate per pagina."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.searchFields.description",
+    "hash": "15de2b73b530379191a1c7c7d9e8c357966df11746433a93b2b608f88d605a08",
+    "text": "Campi usati per il filtro locale. Per impostazione predefinita sono le colonne visualizzate."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.searchPlaceholder.description",
+    "hash": "b222828aef9a2d85bdc6b00fa515ec78c1aac014f5dac489ea67acb21e4242d6",
+    "text": "Testo segnaposto del campo di ricerca."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.selectText.description",
+    "hash": "f03e62214222f5a4ced0ff9a35a1565ba5b7fefbb4448ba9f6ef2c9f8409d2fd",
+    "text": "Testo del pulsante di selezione."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.title.description",
+    "hash": "554e444db74baf6a6bca2c38ee8e4a252dc8e00c8c01ba85a31bac390b619bd1",
+    "text": "Titolo della finestra."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.valueField.description",
+    "hash": "f577ea58b9ab6b35a4f7b57fa60803a28efde81136c0be2ebaa74fa12caa65f6",
+    "text": "Campo contenente il valore memorizzato."
+  },
+  {
+    "id": "detail.LookupDialog.option.open.options.width.description",
+    "hash": "6665986a2e7bd3041430e00cf7eb9522b939783ad6eb1393ac5e03ef2be8d61e",
+    "text": "Larghezza della finestra in pixel."
+  },
+  {
+    "id": "detail.LookupDialog.parameter.close.value.description",
+    "hash": "dee4e4edc5ff8c77c3f30e7d1a590170da19e1ef937e6c0162fee71182e6d1c7",
+    "text": "Valore usato per risolvere `open`."
+  },
+  {
+    "id": "detail.LookupDialog.parameter.open.options.description",
+    "hash": "d7b165aa8d6da320a323ba09281e34a5a415a0f341c3f8038aacd70da0abd258",
+    "text": "Opzioni della finestra."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.method.close.description",
+    "hash": "34daa9e8882f90e937743b15bb7853cbfb248e45bb7a79d002774000f151c6cc",
+    "text": "Chiude la finestra e risolve la promessa in attesa."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.method.destroy.description",
+    "hash": "75c40b6ed48015eea3ce9a869d4a5bb3097bebaa196e2f03486c26e7d43ff6fc",
+    "text": "Rimuove la finestra e i gestori degli eventi."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.method.open.description",
+    "hash": "34bdd870f2062b7518a0921aa1d3a83f1f400aa5694707d4f3cf2bb83c45c1e5",
+    "text": "Apre la finestra."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.method.open.returns",
+    "hash": "10ab59d65b081f65483aea8d59d9653abd0a5b0c57083d2217548a4a6d2d05d2",
+    "text": "Risultato della finestra con campi selezionati e opzioni di ricerca."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.close.value.applied.description",
+    "hash": "09664afe5d73995b1fb77da490a341188a9fb64f5a4475d02544f81a87804467",
+    "text": "Indica se i filtri sono stati applicati."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.close.value.caseSensitive.description",
+    "hash": "65b260c3363a08b464608053958be5a930da2e9e7a5cb838823be640c56aca6c",
+    "text": "Stato applicato della distinzione tra maiuscole e minuscole."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.close.value.selectedFields.description",
+    "hash": "cd1c6c3679f768972128481dcaa8e04ffdeaac043ab81423bf0ed35f05a6ec2a",
+    "text": "Nomi dei campi selezionati quando applicati."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.close.value.wholeWord.description",
+    "hash": "d25a8b83c66983327e60b27bbfca3031d7db47620efc60c3ad63831521966aa2",
+    "text": "Stato applicato della ricerca per parola intera."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.applyText.description",
+    "hash": "d72fa846793d3a405f24a22f932e2feceb163532bf2404794e825dddab12af1c",
+    "text": "Testo del pulsante di applicazione."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.cancelText.description",
+    "hash": "25c877d23c668b70bcd4524a5079e65dbe27972eb3b44a45e4c59153a45d7b55",
+    "text": "Testo del pulsante di annullamento."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.caseSensitive.description",
+    "hash": "e13635b4f8bd84cd44ea3c0e036a27986aa827331f5a80ff3edb64f5a3b88297",
+    "text": "Stato iniziale della distinzione tra maiuscole e minuscole."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.caseSensitiveText.description",
+    "hash": "30461a46163f9f94090931d1b64c8bdf20d8620fd8d240d3d30d9242650b7d67",
+    "text": "Etichetta dell'opzione di distinzione tra maiuscole e minuscole."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.columns.description",
+    "hash": "2307c9252ae0ed83a4846c4ae445d0a34926ee641d6b1a5eca7d2b87ac9c13c0",
+    "text": "Colonne ricercabili."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.columns[].field.description",
+    "hash": "84aebf69631cc38c03f5000163e0bd58add279f21796798abdc1fb602bd87fac",
+    "text": "Nome del campo restituito quando selezionato."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.columns[].selected.description",
+    "hash": "9ec34a32dab328f30a13bfdd3c9144ff8740a137e04f50ea38b7d258a506b6a6",
+    "text": "Stato iniziale della selezione."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.columns[].title.description",
+    "hash": "c247077d5c9f7991558844dc2a97dc259289b2ea5a5d25b90702bead57a2895f",
+    "text": "Etichetta mostrata all'utente."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.searchInText.description",
+    "hash": "3da7e04467ee9cc0a71acb5547703791e05c407bf208bcf6f99e19293fb1f9c5",
+    "text": "Etichetta della sezione delle colonne di ricerca."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.selectAllText.description",
+    "hash": "e9aafdf674be44fe275cd3aac7760de7acc10df8474b02ba2775eb930fd84425",
+    "text": "Testo del pulsante per selezionare tutto."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.title.description",
+    "hash": "554e444db74baf6a6bca2c38ee8e4a252dc8e00c8c01ba85a31bac390b619bd1",
+    "text": "Titolo della finestra."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.wholeWord.description",
+    "hash": "565dc26447869729a02525674688e78d8a00a3e010276798b89848359fbf1243",
+    "text": "Stato iniziale della ricerca per parola intera."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.option.open.options.wholeWordText.description",
+    "hash": "dc9c7380df1de594bd757ecc757852471ec05be6d445479896d14a827b411aaa",
+    "text": "Etichetta dell'opzione per parola intera."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.parameter.close.value.description",
+    "hash": "be8cf0d3076a036d1e4c6a6331f48e6b4ba606b3c58aa3f19210852b0e80d464",
+    "text": "Oggetto risultato."
+  },
+  {
+    "id": "detail.SearchFiltersDialog.parameter.open.options.description",
+    "hash": "d7b165aa8d6da320a323ba09281e34a5a415a0f341c3f8038aacd70da0abd258",
+    "text": "Opzioni della finestra."
+  },
+  {
+    "id": "namespace.ConfirmDialog.factory.description",
+    "hash": "706ca6a3b7088b7eddec1fc77a473cecf362b5c467078afe4b6b3b5c67191946",
+    "text": "Crea una finestra di conferma."
+  },
+  {
+    "id": "namespace.LookupDialog.factory.description",
+    "hash": "092ba6d7d49d706ab68365cd2572e20d92f4f8d6affb6d2488b9154d250f581b",
+    "text": "Crea un'istanza della finestra lookup."
+  },
+  {
+    "id": "namespace.SearchFiltersDialog.factory.description",
+    "hash": "e5a1403aacbd9272802582603077935ee1f7c22bc9cfcb2f5fe3b1b285dc99f2",
+    "text": "Crea un'istanza della finestra dei filtri di ricerca."
+  }
+]

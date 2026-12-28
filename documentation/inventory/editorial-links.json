@@ -1970,5 +1970,13 @@
       "it": "Lookup e lookup multicampo",
       "en": "Lookup and multifield lookup"
     }
+  },
+  {
+    "symbol": "namespace.LookupDialog",
+    "path": "guides/lookup-dialog-mapping",
+    "labels": {
+      "it": "Finestra di lookup e mappatura dei dati",
+      "en": "Lookup dialog and data mapping"
+    }
   }
 ]

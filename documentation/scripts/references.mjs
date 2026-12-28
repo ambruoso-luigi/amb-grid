@@ -12,7 +12,7 @@ export function createReferenceContext(model, locale, { standalone = false } = {
   for (const page of model.pages) {
     if (pages.has(page.id)) throw new Error(`Duplicate reference page: ${page.id}`);
     pages.set(page.id, page);
-    for (const section of page.sections) if (section.editorial?.factory && section.symbols.length) {
+    for (const section of page.sections) if (section.editorial?.factory && (section.symbols.length || section.editorial.factory.uiConstructor)) {
       const id = section.editorial.factory.id;
       if (factories.has(id)) throw new Error(`Duplicate factory section: ${id}`);
       factories.set(id, { pageId: page.id, path: page.path, anchor: section.id });

@@ -123,6 +123,12 @@ API dettagliata: [<code>AMB.multifieldLookup</code>](multifield-lookup.md#multif
 
 Classe della finestra di selezione lookup.
 
+API dettagliata: [<code>AMB.LookupDialog</code>](lookup-dialog.md#ui-lookupdialog-constructor)
+
+#### Approfondimenti
+
+- [Finestra di lookup e mappatura dei dati](../guides/lookup-dialog-mapping.md)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/amb.js#L1)
@@ -132,6 +138,8 @@ Classe della finestra di selezione lookup.
 ### AMB.FeedbackRegion {#feedbackregion}
 
 Classe della regione accessibile per i messaggi.
+
+API dettagliata: [<code>AMB.FeedbackRegion</code>](feedback-region.md#ui-feedbackregion-constructor)
 
 <div class="amb-api-sources">
 
@@ -143,6 +151,8 @@ Classe della regione accessibile per i messaggi.
 
 Classe della finestra di conferma.
 
+API dettagliata: [<code>AMB.ConfirmDialog</code>](confirm-dialog.md#ui-confirmdialog-constructor)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/amb.js#L1)
@@ -152,6 +162,8 @@ Classe della finestra di conferma.
 ### AMB.SearchFiltersDialog {#searchfiltersdialog}
 
 Classe della finestra dei filtri di ricerca.
+
+API dettagliata: [<code>AMB.SearchFiltersDialog</code>](search-filters-dialog.md#ui-searchfiltersdialog-constructor)
 
 <div class="amb-api-sources">
 

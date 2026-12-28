@@ -88,7 +88,7 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
     const namespaceEntry = entry.family === 'AMB Namespace' && entry.kind === 'member';
     const packageExport = entry.family === 'Package Exports' && entry.kind === 'export';
     const tableOption = ['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) && entry.kind === 'option';
-    const factoryDetail = ['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup'].includes(entry.family) && ['parameter', 'option', 'method'].includes(entry.kind);
+    const factoryDetail = ['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup', 'UI'].includes(entry.family) && ['parameter', 'option', 'method'].includes(entry.kind);
     if (!method && !type && !property) { if (symbol.published && !namespaceEntry && !packageExport && !tableOption && !factoryDetail) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
     if (symbol.published && symbol.anchor !== `${type ? 'type-' : ''}${entry.name.toLowerCase()}`) throw new Error(`Controller renderer anchor differs from manifest: ${symbol.id}`);
     if (symbol.selected) (method ? selectedMethods : type ? selectedTypes : selectedProperties).add(entry.name);

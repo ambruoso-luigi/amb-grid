@@ -123,6 +123,12 @@ Detailed API: [<code>AMB.multifieldLookup</code>](multifield-lookup.md#multifiel
 
 Lookup selection dialog class.
 
+Detailed API: [<code>AMB.LookupDialog</code>](lookup-dialog.md#ui-lookupdialog-constructor)
+
+#### Further reading
+
+- [Lookup dialog and data mapping](../guides/lookup-dialog-mapping.md)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/amb.js#L1)
@@ -132,6 +138,8 @@ Lookup selection dialog class.
 ### AMB.FeedbackRegion {#feedbackregion}
 
 Accessible feedback region class.
+
+Detailed API: [<code>AMB.FeedbackRegion</code>](feedback-region.md#ui-feedbackregion-constructor)
 
 <div class="amb-api-sources">
 
@@ -143,6 +151,8 @@ Accessible feedback region class.
 
 Confirmation dialog class.
 
+Detailed API: [<code>AMB.ConfirmDialog</code>](confirm-dialog.md#ui-confirmdialog-constructor)
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/amb.js#L1)
@@ -152,6 +162,8 @@ Confirmation dialog class.
 ### AMB.SearchFiltersDialog {#searchfiltersdialog}
 
 Search filter dialog class.
+
+Detailed API: [<code>AMB.SearchFiltersDialog</code>](search-filters-dialog.md#ui-searchfiltersdialog-constructor)
 
 <div class="amb-api-sources">
 
