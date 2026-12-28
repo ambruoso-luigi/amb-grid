@@ -14,7 +14,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.required(message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -28,7 +28,7 @@ Richiede un valore non vuoto.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -47,7 +47,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.pattern(regex: RegExp, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -62,7 +62,7 @@ Valida i valori non vuoti rispetto a una espressione regolare. Le espressioni gl
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -81,7 +81,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.email(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -95,7 +95,7 @@ Valida i valori non vuoti come indirizzi email.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -114,7 +114,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.iban(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -128,7 +128,7 @@ Valida la sintassi dei valori non vuoti come IBAN. Gli spazi vengono ignorati e 
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -147,7 +147,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.italianIban(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -161,7 +161,7 @@ Valida la sintassi dei valori non vuoti come IBAN italiani. Gli spazi vengono ig
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -180,7 +180,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.codiceFiscale(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -194,7 +194,7 @@ Valida la sintassi dei valori non vuoti come codici fiscali italiani. Prima dell
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -213,7 +213,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.minLength(length: number, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -228,7 +228,7 @@ Valida la lunghezza minima delle stringhe non vuote.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -247,7 +247,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.maxLength(length: number, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -262,7 +262,7 @@ Valida la lunghezza massima delle stringhe non vuote.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 

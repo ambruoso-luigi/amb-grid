@@ -10,7 +10,7 @@ outline: [2, 3]
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.autocomplete(values: Array<string>, options?: object): Function
+AMB.editors.autocomplete(values: Array<string>, options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Editor di testo AMB Grid con suggerimenti da un elenco di stringhe. AMB Grid gestisce il valore del campo, le regole di corrispondenza e conferma, l'integrazione con la validazione, lo stato CRUD, il posizionamento flottante e la pulizia del ciclo di vita. Il componente interno gestisce la visualizzazione e la selezione da tastiera dei suggerimenti. I suggerimenti non hanno dati associati nascosti e questo editor non esegue lookup remoto o validazione asincrona. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); Tab mantiene il proprio flusso di conferma e navigazione. L'elenco dei suggerimenti è mostrato come sovrapposizione flottante sotto <code>document.body</code>, posizionata rispetto al campo attivo: non viene quindi ritagliato dall'area di scorrimento del motore interno e non modifica il layout della griglia.
@@ -34,7 +34,7 @@ Editor di testo AMB Grid con suggerimenti da un elenco di stringhe. AMB Grid ges
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -51,7 +51,7 @@ Editor di testo AMB Grid con suggerimenti da un elenco di stringhe. AMB Grid ges
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.lookup(lookupInstance: object, options?: object): Function
+AMB.editors.lookup(lookupInstance: object, options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Editor di codici lookup con campo di testo e pulsante per la finestra di ricerca. Tastiera: <code>Tab</code> e <code>Shift+Tab</code> confermano e navigano quando la finestra lookup è chiusa. <code>Enter</code> conferma il valore manuale; <code>F2</code> apre la finestra configurata, se disponibile. Quando la finestra è aperta, il focus rimane al suo interno, le frecce spostano la selezione, <code>Enter</code> seleziona ed <code>Escape</code> annulla. I lookup basati su record possono aggiornare più campi della riga tramite <code>mapToRow</code>. Dopo una selezione confermata, l'opzione <code>afterDialogSelection</code> controlla l'azione successiva: <code>edit</code> torna alla cella e riapre l'editor, mantenendo il comportamento predefinito; <code>focus</code> riporta il focus senza riaprire l'editor o rendere la cella di sola lettura; <code>next</code> usa la navigazione sequenziale a editor chiuso, comprese le celle navigabili di sola lettura, la paginazione e la normale uscita dalla griglia. Se la navigazione da tastiera è disabilitata o il suo contesto non è disponibile, <code>next</code> non forza lo spostamento né riapre l'editor. Se la cella originale non è più disponibile, il focus non viene forzato. I valori non riconosciuti usano <code>edit</code>. L'opzione funziona anche tramite Multifield Lookup <code>masterColumn(&#123; editorOptions: &#123; afterDialogSelection &#125; &#125;)</code>. Un <code>onOpenDialog</code> personalizzato mantiene il proprio contratto e non è automaticamente regolato da questa opzione.
@@ -79,7 +79,7 @@ Editor di codici lookup con campo di testo e pulsante per la finestra di ricerca
 | <span id="lookup-options-columns"></span><code>options.columns</code> | <code>Array&lt;object&gt;</code> | No | — | Colonne della finestra. |
 | <span id="lookup-options-valuefield"></span><code>options.valueField</code> | <code>string</code> | No | — | Campo alternativo per il valore memorizzato. |
 | <span id="lookup-options-labelfield"></span><code>options.labelField</code> | <code>string</code> | No | — | Campo alternativo per l'etichetta visualizzata. |
-| <span id="lookup-options-dialog"></span><code>options.dialog</code> | <code>&#123;open: Function&#125;</code> | No | — | Istanza della finestra lookup o oggetto compatibile usato per selezionare un valore. |
+| <span id="lookup-options-dialog"></span><code>options.dialog</code> | <code>&#123;open: (options: object) =&gt; unknown&#125;</code> | No | — | Istanza della finestra lookup o oggetto compatibile usato per selezionare un valore. |
 | <span id="lookup-options-dialogtitle"></span><code>options.dialogTitle</code> | <code>string</code> | No | <code>'Search value'</code> | Titolo mostrato dalla finestra lookup. |
 | <span id="lookup-options-dialogcolumns"></span><code>options.dialogColumns</code> | <code>object[]</code> | No | — | Colonne alternative della finestra quando il lookup non definisce colonne. |
 | <span id="lookup-options-searchplaceholder"></span><code>options.searchPlaceholder</code> | <code>string</code> | No | <code>'Search...'</code> | Testo segnaposto del campo di ricerca nella finestra lookup. |
@@ -92,7 +92,7 @@ Editor di codici lookup con campo di testo e pulsante per la finestra di ricerca
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor lookup di AMB Grid.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor lookup di AMB Grid.
 
 #### Approfondimenti
 

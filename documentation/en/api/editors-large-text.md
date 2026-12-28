@@ -10,7 +10,7 @@ outline: [2, 3]
 Documentation signature (not executable):
 
 ```text
-AMB.editors.largeText(options?: object): Function
+AMB.editors.largeText(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Modal textarea editor for long text.
@@ -48,7 +48,7 @@ from opening. Readonly consultation does not restrict programmatic updates.
 
 ### Returns
 
-<code>Function</code> — Grid editor function compatible with the internal table engine.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Grid editor function compatible with the internal table engine.
 
 #### Further reading
 

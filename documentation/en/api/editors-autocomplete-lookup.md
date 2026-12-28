@@ -10,7 +10,7 @@ outline: [2, 3]
 Documentation signature (not executable):
 
 ```text
-AMB.editors.autocomplete(values: Array<string>, options?: object): Function
+AMB.editors.autocomplete(values: Array<string>, options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 AMB Grid text editor with suggestions from a string list.
@@ -45,7 +45,7 @@ table engine scroll area and does not change grid layout.
 
 ### Returns
 
-<code>Function</code> — Grid editor function compatible with the internal table engine.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Grid editor function compatible with the internal table engine.
 
 #### Further reading
 
@@ -62,7 +62,7 @@ table engine scroll area and does not change grid layout.
 Documentation signature (not executable):
 
 ```text
-AMB.editors.lookup(lookupInstance: object, options?: object): Function
+AMB.editors.lookup(lookupInstance: object, options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Lookup code editor with a text input and search dialog button.
@@ -115,7 +115,7 @@ governed by this option.
 | <span id="lookup-options-columns"></span><code>options.columns</code> | <code>Array&lt;object&gt;</code> | No | — | Dialog columns. |
 | <span id="lookup-options-valuefield"></span><code>options.valueField</code> | <code>string</code> | No | — | Stored value field override. |
 | <span id="lookup-options-labelfield"></span><code>options.labelField</code> | <code>string</code> | No | — | Display label field override. |
-| <span id="lookup-options-dialog"></span><code>options.dialog</code> | <code>&#123;open: Function&#125;</code> | No | — | Lookup dialog instance or compatible object used to select a value. |
+| <span id="lookup-options-dialog"></span><code>options.dialog</code> | <code>&#123;open: (options: object) =&gt; unknown&#125;</code> | No | — | Lookup dialog instance or compatible object used to select a value. |
 | <span id="lookup-options-dialogtitle"></span><code>options.dialogTitle</code> | <code>string</code> | No | <code>'Search value'</code> | Title shown by the lookup dialog. |
 | <span id="lookup-options-dialogcolumns"></span><code>options.dialogColumns</code> | <code>object[]</code> | No | — | Fallback dialog columns when the lookup does not define columns. |
 | <span id="lookup-options-searchplaceholder"></span><code>options.searchPlaceholder</code> | <code>string</code> | No | <code>'Search...'</code> | Placeholder shown in the lookup dialog search input. |
@@ -128,7 +128,7 @@ governed by this option.
 
 ### Returns
 
-<code>Function</code> — AMB Grid lookup editor function.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — AMB Grid lookup editor function.
 
 #### Further reading
 

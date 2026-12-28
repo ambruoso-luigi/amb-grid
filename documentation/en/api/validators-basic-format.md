@@ -14,7 +14,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.required(message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -28,7 +28,7 @@ Require a non-empty value.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -47,7 +47,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.pattern(regex: RegExp, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -63,7 +63,7 @@ and sticky expressions are evaluated deterministically.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -82,7 +82,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.email(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -96,7 +96,7 @@ Validate non-empty values as email addresses.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -115,7 +115,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.iban(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -132,7 +132,7 @@ not perform checksum, bank, account, official, or existence validation.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -151,7 +151,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.italianIban(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -168,7 +168,7 @@ not perform checksum, bank, account, official, or existence validation.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -187,7 +187,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.codiceFiscale(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -204,7 +204,7 @@ homocodia, check digit, fiscal, official, or existence validation.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -223,7 +223,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.minLength(length: number, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -238,7 +238,7 @@ Validate the minimum string length for non-empty values.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -257,7 +257,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.maxLength(length: number, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -272,7 +272,7 @@ Validate the maximum string length for non-empty values.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 

@@ -10,7 +10,7 @@ outline: [2, 3]
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.decimalToPayload(options?: object): {parse: Function}
+AMB.parsers.decimalToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalize a visual decimal value to a payload-oriented decimal string.
@@ -36,7 +36,7 @@ validation.
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 
@@ -53,7 +53,7 @@ validation.
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.integerToPayload(options?: object): {parse: Function}
+AMB.parsers.integerToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalize a visual integer value to a payload-oriented integer string.
@@ -76,7 +76,7 @@ numeric payload values.
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 
@@ -93,7 +93,7 @@ numeric payload values.
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.dateToPayload(options?: object): {parse: Function}
+AMB.parsers.dateToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalize supported AMB Grid date formats to canonical payload <code>YYYY-MM-DD</code>.
@@ -113,7 +113,7 @@ when a data source can be ambiguous.
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 
@@ -130,7 +130,7 @@ when a data source can be ambiguous.
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.dateTimeToPayload(options?: object): {parse: Function}
+AMB.parsers.dateTimeToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalize supported AMB Grid date formats plus time to canonical payload <code>YYYY-MM-DD HH:MM:SS</code>.
@@ -149,7 +149,7 @@ this parser. Timestamp-oriented parsers may be added later.
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 
@@ -166,7 +166,7 @@ this parser. Timestamp-oriented parsers may be added later.
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.timeToPayload(options?: object): {parse: Function}
+AMB.parsers.timeToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalize a visual time value to canonical payload <code>HH:MM:SS</code>.
@@ -181,7 +181,7 @@ Normalize a visual time value to canonical payload <code>HH:MM:SS</code>.
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 
@@ -198,7 +198,7 @@ Normalize a visual time value to canonical payload <code>HH:MM:SS</code>.
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.booleanToPayload(options?: object): {parse: Function}
+AMB.parsers.booleanToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Convert an application boolean to a configured payload value.
@@ -215,7 +215,7 @@ Convert an application boolean to a configured payload value.
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 

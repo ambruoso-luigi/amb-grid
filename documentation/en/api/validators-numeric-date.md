@@ -14,7 +14,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.number(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -28,7 +28,7 @@ Validate non-empty values as finite JavaScript numbers.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -47,7 +47,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.integer(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -61,7 +61,7 @@ Validate non-empty values as integers.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -80,7 +80,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.decimal(options?: object, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -99,7 +99,7 @@ Validate non-empty decimal values with optional digit limits.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -118,7 +118,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.date(options?: object, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => {isValid: boolean, code?: string, message?: string},
 }
 ```
 
@@ -143,7 +143,7 @@ Validate date values using the AMB date parser.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; &#123;isValid: boolean, code?: string, message?: string&#125;&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -162,7 +162,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.range(min: number|undefined, max: number|undefined, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -178,7 +178,7 @@ Validate non-empty numeric values between optional bounds.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -197,7 +197,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.min(minValue: number, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -212,7 +212,7 @@ Validate non-empty numeric values against an inclusive minimum.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -231,7 +231,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.max(maxValue: number, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -246,7 +246,7 @@ Validate non-empty numeric values against an inclusive maximum.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 

@@ -49,7 +49,7 @@ Visualizza la prima immagine valida della cella come miniatura, con un conteggio
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.calculation(options?: object): Function
+AMB.formatters.calculation(options?: object): (cell: unknown) => string
 ```
 
 Formatter per celle di calcolo AMB Grid con markup testuale sicuro.
@@ -61,11 +61,11 @@ Formatter per celle di calcolo AMB Grid con markup testuale sicuro.
 | <span id="formatter-calculation-options"></span><code>options</code> | <code>object</code> | No | — | Opzioni di presentazione del calcolo. |
 | <span id="formatter-calculation-options-label"></span><code>options.label</code> | <code>*</code> | No | <code>''</code> | Testo opzionale visualizzato prima del valore. |
 | <span id="formatter-calculation-options-classname"></span><code>options.className</code> | <code>*</code> | No | <code>''</code> | Classi CSS applicative opzionali per il contenitore del contenuto. |
-| <span id="formatter-calculation-options-formatvalue"></span><code>options.formatValue</code> | <code>Function</code> | No | — | Funzione opzionale che riceve il valore grezzo del calcolo e restituisce il testo da visualizzare. |
+| <span id="formatter-calculation-options-formatvalue"></span><code>options.formatValue</code> | <code>(value?: unknown) =&gt; unknown</code> | No | — | Funzione opzionale che riceve il valore grezzo del calcolo e restituisce il testo da visualizzare. |
 
 ### Valore restituito
 
-<code>Function</code> — Formatter AMB Grid da usare con <code>topCalcFormatter</code> e <code>bottomCalcFormatter</code>.
+<code>(cell: unknown) =&gt; string</code> — Formatter AMB Grid da usare con <code>topCalcFormatter</code> e <code>bottomCalcFormatter</code>.
 
 #### Approfondimenti
 
@@ -82,7 +82,7 @@ Formatter per celle di calcolo AMB Grid con markup testuale sicuro.
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.emptyPlaceholder(placeholder?: string): Function
+AMB.formatters.emptyPlaceholder(placeholder?: string): (cell: unknown) => string
 ```
 
 Formatter segnaposto per valori vuoti.
@@ -95,7 +95,7 @@ Formatter segnaposto per valori vuoti.
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -112,7 +112,7 @@ Formatter segnaposto per valori vuoti.
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.checkbox(options?: object): Function
+AMB.formatters.checkbox(options?: object): (cell: unknown) => string
 ```
 
 Formatter in stile casella di selezione per valori simili ai booleani. Il formatter integrato contrassegna automaticamente il simbolo con <code>data-amb-checkbox-toggle</code>. I formatter personalizzati richiedono questo marcatore per la modifica con il mouse in modalità <code>checkbox</code>, ma non in modalità <code>cell</code>. Il marcatore non rende modificabile una colonna di sola lettura.
@@ -131,7 +131,7 @@ Formatter in stile casella di selezione per valori simili ai booleani. Il format
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -148,7 +148,7 @@ Formatter in stile casella di selezione per valori simili ai booleani. Il format
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.largeTextPreview(options?: object): Function
+AMB.formatters.largeTextPreview(options?: object): (cell: unknown) => string
 ```
 
 Formatter per anteprime brevi di celle con testo esteso.
@@ -163,7 +163,7 @@ Formatter per anteprime brevi di celle con testo esteso.
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 

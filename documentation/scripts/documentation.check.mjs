@@ -1059,6 +1059,15 @@ test('validates all real public inventories using one shared extraction', async 
   }
   assert.equal(normalized.ui.constructors.length, 4);
   assert.equal(normalized.ui.records.length, 72);
+  for (const family of ['editors', 'formatters', 'parsers', 'validators']) {
+    for (const factory of normalized[family].factories) {
+      assert.ok(!/\bFunction\b/.test(factory.returns[0]?.originalType || ''), `${factory.id}: generic return`);
+    }
+  }
+  assert.equal(normalized.editors.factories.find(factory => factory.name === 'select').returns[0].originalType, '() => never');
+  assert.match(normalized.validators.factories.find(factory => factory.name === 'date').returns[0].originalType, /isValid: boolean/);
+  assert.equal(normalized.parsers.factories.find(factory => factory.name === 'custom').params.find(param => param.name === 'parseFn').originalType, '(value?: unknown) => unknown');
+  assert.equal(normalized.lookup.records.find(record => record.id === 'detail.lookup.option.options.cache.key').contract.originalType, '(params: LookupLoadParams) => unknown');
   const eventEntries = [...index.values()].filter(entry => entry.family === 'Events');
   assert.equal(eventEntries.length, 19);
   assert.equal(eventEntries.filter(entry => entry.classification === 'PUBLIC').length, 18);
@@ -1072,6 +1081,83 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(namedTypes.length, 103);
   assert.equal(namedTypes.filter(entry => system.publication.resolve(entry.id)).length, 103);
   assert.equal(system.publication.publishedIds.size, 1133);
+  const externalTypes = [...index.values()].filter(entry => entry.kind === 'external-type');
+  assert.equal(externalTypes.length, 8);
+  for (const entry of externalTypes) {
+    assert.equal(entry.coverage?.kind, 'external');
+    assert.match(entry.coverage?.url || '', /^https:\/\/developer\.mozilla\.org\//);
+    assert.equal(entry.documentation, 'not-published');
+    assert.equal(system.publication.resolve(entry.id), undefined);
+  }
+  for (const [owner, fields] of [['SavePayload', ['changes', 'summary']], ['StateReport', ['changes', 'errors', 'validChanges']]]) {
+    for (const field of fields) {
+      const entry = index.get(`type.inline.src.lib.crud-helper.js.${owner}.property.${field}`);
+      assert.equal(entry.coverage?.kind, 'indirect');
+      assert.equal(entry.coverage.symbol, `type.${owner}`);
+      assert.equal(entry.coverage.slot, `property.${field}`);
+      const destination = system.publication.resolve(entry.coverage.symbol);
+      assert.equal(destination.path, entry.coverage.path);
+      assert.equal(destination.anchor, entry.coverage.anchor);
+      assert.ok(normalized.types.find(type => type.name === owner)?.properties.some(property => property.name === field && property.originalType));
+    }
+  }
+  const indirectlyCovered = [...index.values()].filter(entry => entry.coverage?.kind === 'indirect');
+  assert.equal(indirectlyCovered.length, 294);
+  const coverageContracts = new Map(controllerDocumentInputs(normalized, index).contracts.map(record => [record.id, record.contract]));
+  const coverageInputs = controllerDocumentInputs(normalized, index);
+  const coverageDocument = createDocumentModel(system.publication, index, coverageInputs.contracts, coverageInputs.editorial);
+  for (const entry of indirectlyCovered) {
+    if (['namespace', 'export'].includes(entry.coverage.container)) {
+      const destination = system.publication.resolve(entry.coverage.symbol);
+      assert.equal(destination?.path, entry.coverage.path, entry.id);
+      assert.equal(destination?.anchor, entry.coverage.anchor, entry.id);
+      assert.ok(coverageContracts.get(entry.coverage.symbol)?.inlineContract?.signature, entry.id);
+      continue;
+    }
+    if (entry.coverage.container === 'factory') {
+      const page = coverageDocument.pages.find(item => item.path === entry.coverage.path);
+      const section = page?.sections.find(item => item.id === entry.coverage.anchor);
+      assert.equal(section?.editorial.factory?.id, entry.coverage.symbol, entry.id);
+      assert.ok(section.editorial.factory.returns?.[0]?.originalType, entry.id);
+      for (const id of entry.coverage.supplementarySymbols || []) assert.ok(system.publication.resolve(id), id);
+      continue;
+    }
+    const destination = system.publication.resolve(entry.coverage.symbol);
+    assert.ok(destination, entry.id);
+    assert.equal(destination.path, entry.coverage.path);
+    assert.equal(destination.anchor, entry.coverage.anchor);
+    const type = coverageContracts.get(entry.coverage.symbol);
+    const [kind, ...path] = entry.coverage.slot.split('.');
+    const field = path.join('.');
+    const contract = kind === 'property' ? type?.properties?.find(item => item.name === field) : kind === 'param' ? (type?.originalType ? type : type?.params?.find(item => item.name === field)) : type?.returns?.[0];
+    assert.ok(contract?.originalType, entry.id);
+  }
+  const partiallyCovered = [...index.values()].filter(entry => entry.coverage?.kind === 'partial');
+  assert.equal(partiallyCovered.length, 0);
+  for (const entry of partiallyCovered) {
+    const page = coverageDocument.pages.find(item => item.path === entry.coverage.path);
+    const section = page?.sections.find(item => item.id === entry.coverage.anchor);
+    if (section?.editorial.factory?.id === entry.coverage.symbol) {
+      assert.match(section.editorial.factory.returns[0]?.originalType || '', /\bFunction\b|\bfunction\b/, entry.id);
+    } else {
+      const destination = system.publication.resolve(entry.coverage.symbol);
+      assert.equal(destination?.path, entry.coverage.path, entry.id);
+      assert.equal(destination?.anchor, entry.coverage.anchor, entry.id);
+      assert.match(coverageContracts.get(entry.coverage.symbol)?.originalType || '', /\bFunction\b|\bfunction\b/, entry.id);
+    }
+    assert.equal(entry.coverage.limitation, 'generic-function');
+  }
+  const uncovered = [...index.values()].filter(entry => entry.coverage?.kind === 'uncovered');
+  assert.equal(uncovered.length, 0);
+  for (const entry of uncovered) {
+    const destination = system.publication.resolve(entry.coverage.relatedSymbol);
+    assert.equal(destination?.path, entry.coverage.path, entry.id);
+    assert.equal(destination?.anchor, entry.coverage.anchor, entry.id);
+    assert.ok(entry.coverage.reason, entry.id);
+  }
+  const remainingContracts = [...index.values()].filter(entry => entry.inventory === 'events-callbacks-types' && entry.documentation === 'not-published');
+  assert.equal(remainingContracts.length, 302);
+  assert.ok(remainingContracts.every(entry => ['indirect', 'partial', 'uncovered', 'external'].includes(entry.coverage?.kind)));
   for (const [type, exported] of [['type.CrudHelper', 'export.CrudHelper'], ['type.ROW_STATE', 'export.ROW_STATE']]) {
     assert.equal(index.get(type).source, index.get(exported).source);
     assert.ok(system.publication.resolve(type));

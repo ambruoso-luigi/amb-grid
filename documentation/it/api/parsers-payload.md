@@ -10,7 +10,7 @@ outline: [2, 3]
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.decimalToPayload(options?: object): {parse: Function}
+AMB.parsers.decimalToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalizza un valore decimale visuale in una stringa decimale per il payload. Il parser restituisce stringhe invece di numeri JavaScript per evitare sorprese di precisione con valori decimali e monetari. Esegue soltanto controlli sintattici e non sostituisce i validatori decimali o la validazione backend.
@@ -31,7 +31,7 @@ Normalizza un valore decimale visuale in una stringa decimale per il payload. Il
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 
@@ -48,7 +48,7 @@ Normalizza un valore decimale visuale in una stringa decimale per il payload. Il
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.integerToPayload(options?: object): {parse: Function}
+AMB.parsers.integerToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalizza un valore intero visuale in una stringa intera per il payload. Non usare questo parser per codici con zeri iniziali. Identificativi e codici devono rimanere stringhe applicative invece di essere normalizzati come valori numerici del payload.
@@ -67,7 +67,7 @@ Normalizza un valore intero visuale in una stringa intera per il payload. Non us
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 
@@ -84,7 +84,7 @@ Normalizza un valore intero visuale in una stringa intera per il payload. Non us
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.dateToPayload(options?: object): {parse: Function}
+AMB.parsers.dateToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalizza i formati di data AMB Grid supportati nel payload canonico <code>YYYY-MM-DD</code>. I valori ambigui vengono interpretati secondo l'ordine <code>inputFormats</code> configurato. I parser non deducono l'intenzione dell'utente; configurare esplicitamente <code>inputFormats</code> quando una sorgente dati può essere ambigua.
@@ -100,7 +100,7 @@ Normalizza i formati di data AMB Grid supportati nel payload canonico <code>YYYY
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 
@@ -117,7 +117,7 @@ Normalizza i formati di data AMB Grid supportati nel payload canonico <code>YYYY
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.dateTimeToPayload(options?: object): {parse: Function}
+AMB.parsers.dateTimeToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalizza i formati di data AMB Grid supportati con ora nel payload canonico <code>YYYY-MM-DD HH:MM:SS</code>. Il parsing dei fusi orari e dei timestamp Unix è intenzionalmente escluso da questo parser. Parser orientati ai timestamp potranno essere aggiunti in futuro.
@@ -133,7 +133,7 @@ Normalizza i formati di data AMB Grid supportati con ora nel payload canonico <c
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 
@@ -150,7 +150,7 @@ Normalizza i formati di data AMB Grid supportati con ora nel payload canonico <c
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.timeToPayload(options?: object): {parse: Function}
+AMB.parsers.timeToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Normalizza un valore orario visuale nel payload canonico <code>HH:MM:SS</code>.
@@ -165,7 +165,7 @@ Normalizza un valore orario visuale nel payload canonico <code>HH:MM:SS</code>.
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 
@@ -182,7 +182,7 @@ Normalizza un valore orario visuale nel payload canonico <code>HH:MM:SS</code>.
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.booleanToPayload(options?: object): {parse: Function}
+AMB.parsers.booleanToPayload(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Converte un booleano applicativo in un valore di payload configurato.
@@ -199,7 +199,7 @@ Converte un booleano applicativo in un valore di payload configurato.
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 

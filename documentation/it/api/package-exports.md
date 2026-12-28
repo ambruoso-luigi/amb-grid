@@ -31,6 +31,16 @@ Costanti degli stati delle righe.
 
 Classe di supporto per le operazioni CRUD.
 
+Firma documentale (non eseguibile):
+
+```text
+helper.addCellValidator(field: string, message: string, validateFn: (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => unknown, options?: { scope?: string, dependsOn?: string[] | "*" }): void
+helper.on(eventName: string, callback: (payload: unknown) => unknown): () => void
+helper.off(eventName: string, callback: (payload: unknown) => unknown): void
+```
+
+Il validatore riceve valore, dati della riga, cella e helper. Un risultato false, o un oggetto la cui proprietà isValid è false, indica un esito negativo. Le callback degli eventi ricevono il payload; on restituisce una funzione che rimuove la stessa sottoscrizione e off rimuove la callback indicata.
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L1)

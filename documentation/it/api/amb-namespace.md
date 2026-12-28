@@ -339,6 +339,14 @@ API dettagliata: [<code>AMB.formatters.image</code>](formatters-display.md#forma
 
 Formatter per testo semplice.
 
+Firma documentale (non eseguibile):
+
+```text
+AMB.formatters.text(): (cell: { getValue(): unknown }) => string
+```
+
+Restituisce un formatter che legge il valore della cella, converte null o undefined in una stringa vuota e applica l’escape HTML al testo risultante.
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L154)
@@ -349,6 +357,14 @@ Formatter per testo semplice.
 
 Formatter per testo maiuscolo.
 
+Firma documentale (non eseguibile):
+
+```text
+AMB.formatters.uppercase(): (cell: { getValue(): unknown }) => string
+```
+
+Restituisce un formatter che legge il valore della cella, lo converte in testo maiuscolo e applica l’escape HTML al risultato. Null e undefined diventano una stringa vuota.
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L165)
@@ -358,6 +374,14 @@ Formatter per testo maiuscolo.
 ### AMB.formatters.lowercase {#formatters-lowercase}
 
 Formatter per testo minuscolo.
+
+Firma documentale (non eseguibile):
+
+```text
+AMB.formatters.lowercase(): (cell: { getValue(): unknown }) => string
+```
+
+Restituisce un formatter che legge il valore della cella, lo converte in testo minuscolo e applica l’escape HTML al risultato. Null e undefined diventano una stringa vuota.
 
 <div class="amb-api-sources">
 
@@ -980,6 +1004,14 @@ API dettagliata: [<code>AMB.parsers.custom</code>](parsers.md#parser-custom)
 ### AMB.parsers.emptyToNull {#parsers-emptytonull}
 
 Converte i valori vuoti in null.
+
+Firma documentale (non eseguibile):
+
+```text
+AMB.parsers.emptyToNull(): { parse(value: unknown): unknown }
+```
+
+Restituisce un parser il cui metodo parse converte in null i valori null, undefined e le stringhe vuote o composte solo da spazi; gli altri valori sono restituiti senza modifiche.
 
 <div class="amb-api-sources">
 

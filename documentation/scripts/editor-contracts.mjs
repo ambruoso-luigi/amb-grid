@@ -43,6 +43,41 @@ export function factoryContracts(root, docs, family, selectedNames) {
     const factory = annotate(root, matches[0]);
     if (rootFactory) factory.name = family;
     for (const result of factory.returns) if (result.description) result.description = result.description.replace(/\s+TypeScript: <code>[\s\S]*?<\/code>\.$/, '');
+    if (family === 'validators' && name !== 'custom' && factory.returns[0]?.originalType.includes('validate: Function')) {
+      const context = ['unique', 'anyOf', 'allOf'].includes(name) ? ', rowData?: unknown, cell?: unknown, helper?: unknown' : '';
+      const result = name === 'date' ? '{isValid: boolean, code?: string, message?: string}' : 'boolean';
+      factory.returns[0].originalType = factory.returns[0].originalType.replace('validate: Function', `validate: (value?: unknown${context}) => ${result}`);
+    }
+    if (family === 'parsers' && factory.returns[0]?.originalType.includes('parse: Function')) {
+      factory.returns[0].originalType = factory.returns[0].originalType.replace('parse: Function', 'parse: (value?: unknown) => unknown');
+      if (name === 'custom') {
+        const parseFn = factory.params.find(param => param.name === 'parseFn');
+        if (parseFn?.originalType === 'Function') parseFn.originalType = '(value?: unknown) => unknown';
+      }
+    }
+    if (family === 'editors' && factory.returns[0]?.originalType === 'Function') {
+      factory.returns[0].originalType = name === 'select' ? '() => never' : '(cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement';
+      if (name === 'lookup') {
+        const dialog = factory.params.find(param => param.name === 'options.dialog');
+        if (dialog?.originalType === '{open: Function}') dialog.originalType = '{open: (options: object) => unknown}';
+      }
+    }
+    if (family === 'formatters' && factory.returns[0]?.originalType === 'Function') {
+      factory.returns[0].originalType = `(cell: unknown) => ${name === 'date' ? 'string|Date' : 'string'}`;
+      if (name === 'calculation') {
+        const formatValue = factory.params.find(param => param.name === 'options.formatValue');
+        if (formatValue?.originalType === 'Function') formatValue.originalType = '(value?: unknown) => unknown';
+      }
+    }
+    if (family === 'lookup') {
+      const cacheKey = factory.params.find(param => param.name === 'options.cache.key');
+      if (cacheKey?.originalType === 'Function') cacheKey.originalType = '(params: LookupLoadParams) => unknown';
+    }
+    if (family === 'validators' && name === 'custom') {
+      const validateFn = factory.params.find(param => param.name === 'validateFn');
+      if (validateFn?.originalType === 'Function') validateFn.originalType = '(...args: unknown[]) => unknown';
+      if (factory.returns[0]?.originalType.includes('validate: Function')) factory.returns[0].originalType = factory.returns[0].originalType.replace('validate: Function', 'validate: (...args: unknown[]) => unknown');
+    }
     const entries = inventory.entries.filter(entry => entry.family === family && entry.parent === parent && (!rootFactory || (['parameter', 'option'].includes(entry.kind) && (entry.name === 'options' || entry.name.startsWith('options.')))));
     const byName = new Map(factory.params.map(param => [param.name, param]));
     if (byName.size !== factory.params.length) throw new Error(`Duplicate factory parameter: ${longname}`);

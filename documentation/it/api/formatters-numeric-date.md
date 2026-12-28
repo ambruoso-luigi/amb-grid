@@ -10,7 +10,7 @@ outline: [2, 3]
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.decimal(decimals?: number, options?: AMBNumberFormatterOptions): Function
+AMB.formatters.decimal(decimals?: number, options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Formatter numerico a decimali fissi. Le opzioni Intl fornite sovrascrivono le cifre decimali predefinite; la lingua predefinita è <code>it-IT</code>.
@@ -25,7 +25,7 @@ Formatter numerico a decimali fissi. Le opzioni Intl fornite sovrascrivono le ci
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -42,7 +42,7 @@ Formatter numerico a decimali fissi. Le opzioni Intl fornite sovrascrivono le ci
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.integer(options?: AMBNumberFormatterOptions): Function
+AMB.formatters.integer(options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Formatter numerico per interi. Usa il formatter decimale con zero cifre decimali predefinite; le opzioni Intl possono modificarle.
@@ -56,7 +56,7 @@ Formatter numerico per interi. Usa il formatter decimale con zero cifre decimali
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -73,7 +73,7 @@ Formatter numerico per interi. Usa il formatter decimale con zero cifre decimali
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.currency(options?: AMBNumberFormatterOptions): Function
+AMB.formatters.currency(options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Formatter per valute. I valori predefiniti sono <code>it-IT</code> e <code>EUR</code>; le opzioni Intl possono sovrascrivere lo stile valuta predefinito.
@@ -88,7 +88,7 @@ Formatter per valute. I valori predefiniti sono <code>it-IT</code> e <code>EUR</
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -108,7 +108,7 @@ Firma documentale (non eseguibile):
 AMB.formatters.date(
   format?: 'dd/mm/yyyy'|'dd-mm-yyyy'|'dd.mm.yyyy'|'mm/dd/yyyy'|'mm-dd-yyyy'|'yyyy-mm-dd'|'yyyy/mm/dd'|'yyyymmdd'|'it'|'iso'|'legacy',
   options?: object
-): Function
+): (cell: unknown) => string|Date
 ```
 
 Formatter per date che usa i parser AMB.
@@ -124,7 +124,7 @@ Formatter per date che usa i parser AMB.
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string&#124;Date</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -141,7 +141,7 @@ Formatter per date che usa i parser AMB.
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.percent(decimals?: number, options?: AMBNumberFormatterOptions): Function
+AMB.formatters.percent(decimals?: number, options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Formatter percentuale che usa la semantica percentuale di Intl.NumberFormat. Le opzioni Intl fornite sovrascrivono lo stile percentuale e le cifre decimali predefiniti.
@@ -156,7 +156,7 @@ Formatter percentuale che usa la semantica percentuale di Intl.NumberFormat. Le 
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -173,7 +173,7 @@ Formatter percentuale che usa la semantica percentuale di Intl.NumberFormat. Le 
 Firma documentale (non eseguibile):
 
 ```text
-AMB.formatters.percentFromRatio(ratioDecimalDigits?: number, options?: AMBNumberFormatterOptions): Function
+AMB.formatters.percentFromRatio(ratioDecimalDigits?: number, options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Formatter percentuale per valori memorizzati come rapporti con precisione decimale fissa. La precisione percentuale massima visualizzata deriva dalla precisione del rapporto memorizzato: <code>max(0, ratioDecimalDigits - 2)</code>. Gli zeri decimali finali sono nascosti per impostazione predefinita. Le opzioni Intl fornite sovrascrivono questi valori predefiniti.
@@ -188,7 +188,7 @@ Formatter percentuale per valori memorizzati come rapporti con precisione decima
 
 ### Valore restituito
 
-<code>Function</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown) =&gt; string</code> — Funzione formatter della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 

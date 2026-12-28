@@ -14,7 +14,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.unique(options?: object|string, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) => boolean,
   scope: 'field',
 }
 ```
@@ -40,7 +40,7 @@ pending results when managed values, lifecycle state, or row membership changes.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function, scope: 'field'&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) =&gt; boolean, scope: 'field'&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -59,7 +59,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.allowedValues(values: Array<*>, options?: object, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -80,7 +80,7 @@ is synchronous and does not call lookup loaders or backend services.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -97,9 +97,9 @@ is synchronous and does not call lookup loaders or backend services.
 Documentation signature (not executable):
 
 ```text
-AMB.validators.custom(message: string, validateFn: Function, options?: object): {
+AMB.validators.custom(message: string, validateFn: (...args: unknown[]) => unknown, options?: object): {
   message: string,
-  validate: Function,
+  validate: (...args: unknown[]) => unknown,
   scope?: 'cell'|'row'|'field'|'grid',
   dependsOn?: string[]|'*',
 }
@@ -112,14 +112,14 @@ Create a custom validator.
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | <span id="validator-custom-message"></span><code>message</code> | <code>string</code> | Yes | — | Validation message. |
-| <span id="validator-custom-validatefn"></span><code>validateFn</code> | <code>Function</code> | Yes | — | Validation function. |
+| <span id="validator-custom-validatefn"></span><code>validateFn</code> | <code>(...args: unknown[]) =&gt; unknown</code> | Yes | — | Validation function. |
 | <span id="validator-custom-options"></span><code>options</code> | <code>object</code> | No | — | Validation dependency metadata. |
 | <span id="validator-custom-options-scope"></span><code>options.scope</code> | <code>'cell'&#124;'row'&#124;'field'&#124;'grid'</code> | No | <code>'cell'</code> | Validation scope. |
 | <span id="validator-custom-options-dependson"></span><code>options.dependsOn</code> | <code>string[]&#124;'*'</code> | No | — | Fields whose changes can invalidate the validator. |
 
 ### Returns
 
-<code>&#123;message: string, validate: Function, scope?: 'cell'&#124;'row'&#124;'field'&#124;'grid', dependsOn?: string[]&#124;'*'&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (...args: unknown[]) =&gt; unknown, scope?: 'cell'&#124;'row'&#124;'field'&#124;'grid', dependsOn?: string[]&#124;'*'&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -138,7 +138,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.anyOf(validatorsList: object[], message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) => boolean,
 }
 ```
 
@@ -154,7 +154,7 @@ validators receive the normal AMB validation context.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 
@@ -173,7 +173,7 @@ Documentation signature (not executable):
 ```text
 AMB.validators.allOf(validatorsList: object[], message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) => boolean,
 }
 ```
 
@@ -189,7 +189,7 @@ validators receive the normal AMB validation context.
 
 ### Returns
 
-<code>&#123;message: string, validate: Function&#125;</code> — Validator object.
+<code>&#123;message: string, validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) =&gt; boolean&#125;</code> — Validator object.
 
 #### Further reading
 

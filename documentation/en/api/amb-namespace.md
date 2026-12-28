@@ -339,6 +339,14 @@ Detailed API: [<code>AMB.formatters.image</code>](formatters-display.md#formatte
 
 Plain text formatter.
 
+Documentation signature (not executable):
+
+```text
+AMB.formatters.text(): (cell: { getValue(): unknown }) => string
+```
+
+Returns a formatter that reads the cell value, converts null or undefined to an empty string, and HTML-escapes the resulting text.
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L154)
@@ -349,6 +357,14 @@ Plain text formatter.
 
 Uppercase text formatter.
 
+Documentation signature (not executable):
+
+```text
+AMB.formatters.uppercase(): (cell: { getValue(): unknown }) => string
+```
+
+Returns a formatter that reads the cell value, converts it to uppercase text and HTML-escapes the result. Null and undefined become an empty string.
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L165)
@@ -358,6 +374,14 @@ Uppercase text formatter.
 ### AMB.formatters.lowercase {#formatters-lowercase}
 
 Lowercase text formatter.
+
+Documentation signature (not executable):
+
+```text
+AMB.formatters.lowercase(): (cell: { getValue(): unknown }) => string
+```
+
+Returns a formatter that reads the cell value, converts it to lowercase text and HTML-escapes the result. Null and undefined become an empty string.
 
 <div class="amb-api-sources">
 
@@ -980,6 +1004,14 @@ Detailed API: [<code>AMB.parsers.custom</code>](parsers.md#parser-custom)
 ### AMB.parsers.emptyToNull {#parsers-emptytonull}
 
 Converts empty values to null.
+
+Documentation signature (not executable):
+
+```text
+AMB.parsers.emptyToNull(): { parse(value: unknown): unknown }
+```
+
+Returns a parser whose parse method maps null, undefined and empty or whitespace-only strings to null; other values are returned unchanged.
 
 <div class="amb-api-sources">
 

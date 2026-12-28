@@ -10,7 +10,7 @@ outline: [2, 3]
 Documentation signature (not executable):
 
 ```text
-AMB.editors.text(options?: object): Function
+AMB.editors.text(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Single-line text editor. While keyboard navigation is enabled, commit/cancel
@@ -29,7 +29,7 @@ use the table bindings (Enter/Escape by default); otherwise legacy behavior appl
 
 ### Returns
 
-<code>Function</code> — Grid editor function compatible with the internal table engine.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Grid editor function compatible with the internal table engine.
 
 #### Further reading
 
@@ -46,7 +46,7 @@ use the table bindings (Enter/Escape by default); otherwise legacy behavior appl
 Documentation signature (not executable):
 
 ```text
-AMB.editors.integer(options?: object): Function
+AMB.editors.integer(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Integer editor. Saves a number, or an empty string when allowed. While
@@ -67,7 +67,7 @@ keyboard navigation is enabled, commit/cancel use table bindings.
 
 ### Returns
 
-<code>Function</code> — Grid editor function compatible with the internal table engine.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Grid editor function compatible with the internal table engine.
 
 #### Further reading
 
@@ -84,7 +84,7 @@ keyboard navigation is enabled, commit/cancel use table bindings.
 Documentation signature (not executable):
 
 ```text
-AMB.editors.decimal(options?: object): Function
+AMB.editors.decimal(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Decimal editor. Saves a number, or an empty string when allowed. While
@@ -108,7 +108,7 @@ keyboard navigation is enabled, commit/cancel use table bindings.
 
 ### Returns
 
-<code>Function</code> — Grid editor function compatible with the internal table engine.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Grid editor function compatible with the internal table engine.
 
 #### Further reading
 
@@ -125,7 +125,7 @@ keyboard navigation is enabled, commit/cancel use table bindings.
 Documentation signature (not executable):
 
 ```text
-AMB.editors.date(options?: object): Function
+AMB.editors.date(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Date editor. Saves a date string in the configured format.
@@ -166,7 +166,7 @@ Keyboard behavior:
 
 ### Returns
 
-<code>Function</code> — Grid editor function compatible with the internal table engine.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Grid editor function compatible with the internal table engine.
 
 #### Further reading
 
@@ -183,7 +183,7 @@ Keyboard behavior:
 Documentation signature (not executable):
 
 ```text
-AMB.editors.checkbox(options?: object): Function
+AMB.editors.checkbox(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Create a checkbox editor that saves <code>checkedValue</code> or <code>uncheckedValue</code>.
@@ -224,7 +224,7 @@ unchanged; unrecognized values fall back to <code>checkbox</code>.
 
 ### Returns
 
-<code>Function</code> — Grid editor function compatible with the internal table engine.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Grid editor function compatible with the internal table engine.
 
 #### Further reading
 
@@ -241,7 +241,7 @@ unchanged; unrecognized values fall back to <code>checkbox</code>.
 Documentation signature (not executable):
 
 ```text
-AMB.editors.select(options?: object): Function
+AMB.editors.select(options?: object): () => never
 ```
 
 Creates an AMB Select editor declaration.
@@ -267,7 +267,7 @@ sequential grid flow.
 
 ### Returns
 
-<code>Function</code> — AMB editor declaration resolved internally by the table pipeline.
+<code>() =&gt; never</code> — AMB editor declaration resolved internally by the table pipeline.
 
 #### Further reading
 

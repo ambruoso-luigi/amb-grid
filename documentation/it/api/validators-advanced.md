@@ -14,7 +14,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.unique(options?: object|string, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) => boolean,
   scope: 'field',
 }
 ```
@@ -34,7 +34,7 @@ Valida che un valore non vuoto sia unico per lo stesso campo tra le righe gestit
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function, scope: 'field'&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) =&gt; boolean, scope: 'field'&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -53,7 +53,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.allowedValues(values: Array<*>, options?: object, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -71,7 +71,7 @@ Valida che un valore non vuoto appartenga a un elenco statico di valori ammessi.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -88,9 +88,9 @@ Valida che un valore non vuoto appartenga a un elenco statico di valori ammessi.
 Firma documentale (non eseguibile):
 
 ```text
-AMB.validators.custom(message: string, validateFn: Function, options?: object): {
+AMB.validators.custom(message: string, validateFn: (...args: unknown[]) => unknown, options?: object): {
   message: string,
-  validate: Function,
+  validate: (...args: unknown[]) => unknown,
   scope?: 'cell'|'row'|'field'|'grid',
   dependsOn?: string[]|'*',
 }
@@ -103,14 +103,14 @@ Crea un validatore personalizzato.
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
 | <span id="validator-custom-message"></span><code>message</code> | <code>string</code> | Sì | — | Messaggio di validazione. |
-| <span id="validator-custom-validatefn"></span><code>validateFn</code> | <code>Function</code> | Sì | — | Funzione di validazione. |
+| <span id="validator-custom-validatefn"></span><code>validateFn</code> | <code>(...args: unknown[]) =&gt; unknown</code> | Sì | — | Funzione di validazione. |
 | <span id="validator-custom-options"></span><code>options</code> | <code>object</code> | No | — | Metadati delle dipendenze di validazione. |
 | <span id="validator-custom-options-scope"></span><code>options.scope</code> | <code>'cell'&#124;'row'&#124;'field'&#124;'grid'</code> | No | <code>'cell'</code> | Ambito di validazione. |
 | <span id="validator-custom-options-dependson"></span><code>options.dependsOn</code> | <code>string[]&#124;'*'</code> | No | — | Campi le cui modifiche possono invalidare il validatore. |
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function, scope?: 'cell'&#124;'row'&#124;'field'&#124;'grid', dependsOn?: string[]&#124;'*'&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (...args: unknown[]) =&gt; unknown, scope?: 'cell'&#124;'row'&#124;'field'&#124;'grid', dependsOn?: string[]&#124;'*'&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -129,7 +129,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.anyOf(validatorsList: object[], message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) => boolean,
 }
 ```
 
@@ -144,7 +144,7 @@ Ha esito positivo quando almeno un validatore associato accetta il valore. I val
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -163,7 +163,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.allOf(validatorsList: object[], message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) => boolean,
 }
 ```
 
@@ -178,7 +178,7 @@ Ha esito positivo solo quando ogni validatore associato accetta il valore. I val
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown, rowData?: unknown, cell?: unknown, helper?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 

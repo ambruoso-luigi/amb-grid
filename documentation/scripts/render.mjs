@@ -215,6 +215,7 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       else if (['member', 'export', 'class-type', 'enum-type'].includes(symbol.kind)) {
         const summary = [`### ${item.displayName || item.name} {#${symbol.anchor}}`, ''];
         if (item.description) summary.push(description(item.description), '');
+        if (item.inlineContract) summary.push(locale === 'it' ? 'Firma documentale (non eseguibile):' : 'Documentation signature (not executable):', '', fence(item.inlineContract.signature), '', description(item.inlineContract[locale]), '');
         if (item.canonicalId) {
           const target = context.resolveSymbol(page, item.canonicalId);
           summary.push(`${locale === 'it' ? 'Riferimento canonico' : 'Canonical reference'}: [${code(item.canonicalLabel || item.canonicalId)}](${target.href})`, '');

@@ -56,7 +56,7 @@ the context dimensions can restore the image to its fitted size.
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.calculation(options?: object): Function
+AMB.formatters.calculation(options?: object): (cell: unknown) => string
 ```
 
 Formatter for AMB Grid calculation cells with safe textual markup.
@@ -68,11 +68,11 @@ Formatter for AMB Grid calculation cells with safe textual markup.
 | <span id="formatter-calculation-options"></span><code>options</code> | <code>object</code> | No | — | Calculation presentation options. |
 | <span id="formatter-calculation-options-label"></span><code>options.label</code> | <code>*</code> | No | <code>''</code> | Optional text displayed before the value. |
 | <span id="formatter-calculation-options-classname"></span><code>options.className</code> | <code>*</code> | No | <code>''</code> | Optional application CSS classes for the content wrapper. |
-| <span id="formatter-calculation-options-formatvalue"></span><code>options.formatValue</code> | <code>Function</code> | No | — | Optional function receiving the raw calculation value and returning display text. |
+| <span id="formatter-calculation-options-formatvalue"></span><code>options.formatValue</code> | <code>(value?: unknown) =&gt; unknown</code> | No | — | Optional function receiving the raw calculation value and returning display text. |
 
 ### Returns
 
-<code>Function</code> — AMB Grid formatter for use with <code>topCalcFormatter</code> and <code>bottomCalcFormatter</code>.
+<code>(cell: unknown) =&gt; string</code> — AMB Grid formatter for use with <code>topCalcFormatter</code> and <code>bottomCalcFormatter</code>.
 
 #### Further reading
 
@@ -89,7 +89,7 @@ Formatter for AMB Grid calculation cells with safe textual markup.
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.emptyPlaceholder(placeholder?: string): Function
+AMB.formatters.emptyPlaceholder(placeholder?: string): (cell: unknown) => string
 ```
 
 Placeholder formatter for empty values.
@@ -102,7 +102,7 @@ Placeholder formatter for empty values.
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 
@@ -119,7 +119,7 @@ Placeholder formatter for empty values.
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.checkbox(options?: object): Function
+AMB.formatters.checkbox(options?: object): (cell: unknown) => string
 ```
 
 Checkbox-style formatter for boolean-like values.
@@ -142,7 +142,7 @@ make a readonly column editable.
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 
@@ -159,7 +159,7 @@ make a readonly column editable.
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.largeTextPreview(options?: object): Function
+AMB.formatters.largeTextPreview(options?: object): (cell: unknown) => string
 ```
 
 Short preview formatter for long text cells.
@@ -174,7 +174,7 @@ Short preview formatter for long text cells.
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 

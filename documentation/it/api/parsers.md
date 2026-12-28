@@ -10,7 +10,7 @@ outline: [2, 3]
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.date(options?: object): {parse: Function}
+AMB.parsers.date(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Crea un parser rigoroso per le date. Supporta <code>dd/mm/yyyy</code>, <code>dd-mm-yyyy</code>, <code>dd.mm.yyyy</code>, <code>mm/dd/yyyy</code>, <code>mm-dd-yyyy</code>, <code>yyyy-mm-dd</code>, <code>yyyy/mm/dd</code>, <code>yyyymmdd</code>, <code>Date</code> e gli alias <code>it</code>, <code>iso</code> e <code>legacy</code>. I formati con separatori accettano una o due cifre per giorno e mese; il formato compatto <code>yyyymmdd</code> richiede esattamente otto cifre. Le date non valide restituiscono <code>null</code>; i valori vuoti seguono <code>allowEmpty</code>.
@@ -26,7 +26,7 @@ Crea un parser rigoroso per le date. Supporta <code>dd/mm/yyyy</code>, <code>dd-
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 
@@ -43,7 +43,7 @@ Crea un parser rigoroso per le date. Supporta <code>dd/mm/yyyy</code>, <code>dd-
 Firma documentale (non eseguibile):
 
 ```text
-AMB.parsers.custom(parseFn: Function): {parse: Function}
+AMB.parsers.custom(parseFn: (value?: unknown) => unknown): {parse: (value?: unknown) => unknown}
 ```
 
 Crea un parser definito dalla applicazione per una regola di payload specifica del dominio. Il risultato della callback viene restituito invariato e gli errori della callback si propagano al chiamante.
@@ -52,11 +52,11 @@ Crea un parser definito dalla applicazione per una regola di payload specifica d
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <span id="parser-custom-parsefn"></span><code>parseFn</code> | <code>Function</code> | Sì | Callback applicativa che riceve il valore in ingresso. |
+| <span id="parser-custom-parsefn"></span><code>parseFn</code> | <code>(value?: unknown) =&gt; unknown</code> | Sì | Callback applicativa che riceve il valore in ingresso. |
 
 ### Valore restituito
 
-<code>&#123;parse: Function&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Oggetto parser con metodo <code>parse(value)</code>.
 
 #### Approfondimenti
 

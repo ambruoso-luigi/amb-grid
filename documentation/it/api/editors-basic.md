@@ -10,7 +10,7 @@ outline: [2, 3]
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.text(options?: object): Function
+AMB.editors.text(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); altrimenti si applica il comportamento precedente.
@@ -28,7 +28,7 @@ Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, con
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -45,7 +45,7 @@ Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, con
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.integer(options?: object): Function
+AMB.editors.integer(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Editor per numeri interi. Salva un numero o, se consentito, una stringa vuota. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella.
@@ -65,7 +65,7 @@ Editor per numeri interi. Salva un numero o, se consentito, una stringa vuota. Q
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -82,7 +82,7 @@ Editor per numeri interi. Salva un numero o, se consentito, una stringa vuota. Q
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.decimal(options?: object): Function
+AMB.editors.decimal(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Editor decimale. Salva un numero o, se consentito, una stringa vuota. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella.
@@ -105,7 +105,7 @@ Editor decimale. Salva un numero o, se consentito, una stringa vuota. Quando la 
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -122,7 +122,7 @@ Editor decimale. Salva un numero o, se consentito, una stringa vuota. Quando la 
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.date(options?: object): Function
+AMB.editors.date(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Editor per date. Salva una stringa nel formato configurato. Comportamento da tastiera: <code>Tab</code> e <code>Shift+Tab</code> confermano e navigano con il selettore aperto o chiuso. I campi manuali usano i tasti configurati di conferma e annullamento (<code>Enter</code> ed <code>Escape</code> per impostazione predefinita) e, alla chiusura, riportano il focus sulla cella originale. In <code>manualWithPickerButton</code>, <code>F2</code> apre il selettore; <code>pickerOnly</code> lo apre con <code>Enter</code> o <code>F2</code>. In <code>pickerOnly</code>, <code>Escape</code> chiude il selettore e riporta il focus sulla cella originale in navigazione senza riaprire la modifica; una chiusura con il puntatore conserva invece la destinazione scelta. La configurazione con solo selettore disabilita la gestione Escape propria del calendario, così la griglia gestisce la chiusura in modo coerente. Quando il selettore è aperto, le frecce non si propagano alla griglia, <code>Enter</code> è lasciato al selettore quando appropriato ed <code>Escape</code> mantiene il comportamento di chiusura configurato. La selezione aggiorna il valore dell'editor manuale; uscire dall'editor lo conferma, mentre <code>Tab</code> e <code>Shift+Tab</code> confermano e navigano. Gli editor manuali mantengono il pulsante del calendario dopo la chiusura per consentirne la riapertura.
@@ -143,7 +143,7 @@ Editor per date. Salva una stringa nel formato configurato. Comportamento da tas
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -160,7 +160,7 @@ Editor per date. Salva una stringa nel formato configurato. Comportamento da tas
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.checkbox(options?: object): Function
+AMB.editors.checkbox(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Crea un editor con casella di selezione che salva <code>checkedValue</code> o <code>uncheckedValue</code>. Tastiera: Enter inverte sempre lo stato e mantiene attiva la casella; Space lo inverte per impostazione predefinita tramite <code>toggleKeys</code>; 1, Y, y, S, s impostano lo stato selezionato tramite <code>checkedKeys</code>; 0, N, n impostano lo stato non selezionato tramite <code>uncheckedKeys</code>. Tab conferma e passa alla cella modificabile successiva; Shift+Tab conferma e passa alla precedente; Escape annulla la modifica. Una normale perdita del focus conferma il valore senza imporre la navigazione. Le opzioni <code>toggleKeys</code>, <code>checkedKeys</code> e <code>uncheckedKeys</code>, se fornite, sostituiscono i rispettivi elenchi predefiniti. L'opzione <code>mouseToggleTarget</code> vale <code>checkbox</code> per impostazione predefinita: un clic sul marcatore <code>[data-amb-checkbox-toggle]</code> del formatter cambia il valore; un clic altrove porta il focus sulla cella senza cambiarlo o aprire automaticamente l'editor. In questa modalità un formatter personalizzato privo del marcatore non può cambiare il valore con il mouse. Usare <code>cell</code> per abilitare l'intera cella senza marcatore. I tasti e le restrizioni di modifica rimangono invariati; valori non riconosciuti usano <code>checkbox</code>.
@@ -181,7 +181,7 @@ Crea un editor con casella di selezione che salva <code>checkedValue</code> o <c
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 
@@ -198,7 +198,7 @@ Crea un editor con casella di selezione che salva <code>checkedValue</code> o <c
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.select(options?: object): Function
+AMB.editors.select(options?: object): () => never
 ```
 
 Crea una dichiarazione editor AMB Select. Valori ed etichette vengono normalizzati prima della creazione della tabella; la factory pubblica continua ad accettare le stesse opzioni Select. Tastiera: ArrowUp e ArrowDown scorrono le opzioni, Enter conferma quella evidenziata ed Escape annulla una selezione in sospeso mantenendo l'ultimo valore confermato. Dopo la chiusura, la cella torna alla normale navigazione AMB Grid; Tab e Shift+Tab continuano il normale flusso sequenziale della griglia.
@@ -216,7 +216,7 @@ Crea una dichiarazione editor AMB Select. Valori ed etichette vengono normalizza
 
 ### Valore restituito
 
-<code>Function</code> — Dichiarazione editor AMB risolta internamente dalla pipeline della tabella.
+<code>() =&gt; never</code> — Dichiarazione editor AMB risolta internamente dalla pipeline della tabella.
 
 #### Approfondimenti
 

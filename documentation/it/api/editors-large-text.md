@@ -10,7 +10,7 @@ outline: [2, 3]
 Firma documentale (non eseguibile):
 
 ```text
-AMB.editors.largeText(options?: object): Function
+AMB.editors.largeText(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
 Editor modale con area di testo per contenuti estesi. In modalità normale <code>Escape</code> annulla, <code>Ctrl+Enter</code> salva e la finestra mantiene <code>Tab</code>/<code>Shift+Tab</code> tra area di testo e azioni. Alla chiusura il focus torna alla cella di origine senza riaprire l'editor. Con <code>readOnly: true</code> la finestra resta apribile e l'area di testo è in sola lettura, non disabilitata: il testo può essere selezionato e copiato. È mostrata solo l'azione Chiudi; <code>Escape</code> e Chiudi terminano la sessione senza conferma e <code>Ctrl+Enter</code> non salva. Il focus torna alla cella originale. Diversamente da questa modalità della finestra, <code>editable: false</code> sulla colonna impedisce l'apertura dell'editor. La consultazione in sola lettura non limita gli aggiornamenti programmatici.
@@ -37,7 +37,7 @@ Editor modale con area di testo per contenuti estesi. In modalità normale <code
 
 ### Valore restituito
 
-<code>Function</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
+<code>(cell: unknown, onRendered: (callback: () =&gt; void) =&gt; void, success: (value: unknown) =&gt; void, cancel: () =&gt; void) =&gt; HTMLElement</code> — Funzione editor della griglia compatibile con il motore interno della tabella.
 
 #### Approfondimenti
 

@@ -2074,7 +2074,15 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "export.CrudHelper",
+        "path": "api/package-exports",
+        "anchor": "crudhelper",
+        "slot": "param.validateFn",
+        "container": "export"
+      }
     },
     {
       "id": "callback.inline.src.lib.crud-helper.js.CrudHelper#off.param.callback",
@@ -2087,7 +2095,15 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "export.CrudHelper",
+        "path": "api/package-exports",
+        "anchor": "crudhelper",
+        "slot": "param.callback",
+        "container": "export"
+      }
     },
     {
       "id": "callback.inline.src.lib.crud-helper.js.CrudHelper#on.param.callback",
@@ -2100,7 +2116,15 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "export.CrudHelper",
+        "path": "api/package-exports",
+        "anchor": "crudhelper",
+        "slot": "param.callback",
+        "container": "export"
+      }
     },
     {
       "id": "callback.inline.src.lib.crud-helper.js.CrudHelper#on.returns.return",
@@ -2113,7 +2137,15 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "export.CrudHelper",
+        "path": "api/package-exports",
+        "anchor": "crudhelper",
+        "slot": "returns.return",
+        "container": "export"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.autocomplete-editor.js.editors.autocomplete.returns.return",
@@ -2138,7 +2170,15 @@
         "namespace.editors.autocomplete"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.autocomplete",
+        "path": "api/editors-autocomplete-lookup",
+        "anchor": "editor-autocomplete",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.checkbox-editor.js.editors.checkbox.returns.return",
@@ -2160,7 +2200,15 @@
         "namespace.editors.checkbox"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.checkbox",
+        "path": "api/editors-basic",
+        "anchor": "editor-checkbox",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.date-editor.js.editors.date.returns.return",
@@ -2182,7 +2230,15 @@
         "namespace.editors.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.date",
+        "path": "api/editors-basic",
+        "anchor": "editor-date",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.large-text-editor.js.editors.largeText.returns.return",
@@ -2210,7 +2266,15 @@
         "namespace.editors.largeText"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.largeText",
+        "path": "api/editors-large-text",
+        "anchor": "editor-largetext",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.lookup-editor.js.editors.lookup.param.options.dialog",
@@ -2252,7 +2316,14 @@
         "namespace.editors.lookup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.editors.lookup.option.options.dialog",
+        "path": "api/editors-autocomplete-lookup",
+        "anchor": "lookup-options-dialog",
+        "slot": "param.options.dialog"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.lookup-editor.js.editors.lookup.returns.return",
@@ -2294,7 +2365,15 @@
         "namespace.editors.lookup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.lookup",
+        "path": "api/editors-autocomplete-lookup",
+        "anchor": "editor-lookup",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.lookup-editor.js.LookupApplyRecordHandler.param.cell",
@@ -2307,7 +2386,14 @@
         "type.LookupApplyRecordHandler"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.LookupApplyRecordHandler",
+        "path": "api/callables-lookup",
+        "anchor": "type-lookupapplyrecordhandler",
+        "slot": "param.cell"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.number-editors.js.editors.decimal.returns.return",
@@ -2331,7 +2417,15 @@
         "namespace.editors.decimal"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.decimal",
+        "path": "api/editors-basic",
+        "anchor": "editor-decimal",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.number-editors.js.editors.integer.returns.return",
@@ -2352,7 +2446,15 @@
         "namespace.editors.integer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.integer",
+        "path": "api/editors-basic",
+        "anchor": "editor-integer",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.select-editor.js.editors.select.returns.return",
@@ -2371,7 +2473,15 @@
         "namespace.editors.select"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.select",
+        "path": "api/editors-basic",
+        "anchor": "editor-select",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.editors.text-editor.js.editors.text.returns.return",
@@ -2390,7 +2500,15 @@
         "namespace.editors.text"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.editors.text",
+        "path": "api/editors-basic",
+        "anchor": "editor-text",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.calculation.param.options.formatValue",
@@ -2407,7 +2525,14 @@
         "namespace.formatters.calculation"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.formatters.calculation.option.options.formatValue",
+        "path": "api/formatters-display",
+        "anchor": "formatter-calculation-options-formatvalue",
+        "slot": "param.options.formatValue"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.calculation.returns.return",
@@ -2424,7 +2549,15 @@
         "namespace.formatters.calculation"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.calculation",
+        "path": "api/formatters-display",
+        "anchor": "formatter-calculation",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.checkbox.returns.return",
@@ -2444,7 +2577,15 @@
         "namespace.formatters.checkbox"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.checkbox",
+        "path": "api/formatters-display",
+        "anchor": "formatter-checkbox",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.currency.returns.return",
@@ -2458,7 +2599,15 @@
         "namespace.formatters.currency"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.currency",
+        "path": "api/formatters-numeric-date",
+        "anchor": "formatter-currency",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.date.returns.return",
@@ -2475,7 +2624,15 @@
         "namespace.formatters.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.date",
+        "path": "api/formatters-numeric-date",
+        "anchor": "formatter-date",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.decimal.returns.return",
@@ -2490,7 +2647,15 @@
         "namespace.formatters.decimal"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.decimal",
+        "path": "api/formatters-numeric-date",
+        "anchor": "formatter-decimal",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.emptyPlaceholder.returns.return",
@@ -2504,7 +2669,15 @@
         "namespace.formatters.emptyPlaceholder"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.emptyPlaceholder",
+        "path": "api/formatters-display",
+        "anchor": "formatter-emptyplaceholder",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.image.returns.return",
@@ -2518,7 +2691,15 @@
         "namespace.formatters.image"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.image",
+        "path": "api/formatters-display",
+        "anchor": "formatter-image",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.integer.returns.return",
@@ -2532,7 +2713,15 @@
         "namespace.formatters.integer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.integer",
+        "path": "api/formatters-numeric-date",
+        "anchor": "formatter-integer",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.largeTextPreview.returns.return",
@@ -2548,7 +2737,15 @@
         "namespace.formatters.largeTextPreview"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.largeTextPreview",
+        "path": "api/formatters-display",
+        "anchor": "formatter-largetextpreview",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.lowercase.returns.return",
@@ -2561,7 +2758,15 @@
         "namespace.formatters.lowercase"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.lowercase",
+        "path": "api/amb-namespace",
+        "anchor": "formatters-lowercase",
+        "slot": "returns.return",
+        "container": "namespace"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.percent.returns.return",
@@ -2576,7 +2781,15 @@
         "namespace.formatters.percent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.percent",
+        "path": "api/formatters-numeric-date",
+        "anchor": "formatter-percent",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.percentFromRatio.returns.return",
@@ -2591,7 +2804,15 @@
         "namespace.formatters.percentFromRatio"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.percentFromRatio",
+        "path": "api/formatters-numeric-date",
+        "anchor": "formatter-percentfromratio",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.text.returns.return",
@@ -2604,7 +2825,15 @@
         "namespace.formatters.text"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.text",
+        "path": "api/amb-namespace",
+        "anchor": "formatters-text",
+        "slot": "returns.return",
+        "container": "namespace"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.formatters.uppercase.returns.return",
@@ -2617,7 +2846,15 @@
         "namespace.formatters.uppercase"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.formatters.uppercase",
+        "path": "api/amb-namespace",
+        "anchor": "formatters-uppercase",
+        "slot": "returns.return",
+        "container": "namespace"
+      }
     },
     {
       "id": "callback.inline.src.lib.formatters.js.ImageViewerContextResult.property.cleanup",
@@ -2630,7 +2867,14 @@
         "type.ImageViewerContextResult"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.ImageViewerContextResult",
+        "path": "api/types-formatters-image",
+        "anchor": "type-imageviewercontextresult",
+        "slot": "property.cleanup"
+      }
     },
     {
       "id": "callback.inline.src.lib.lookup.js.createLookup.param.options.cache.key",
@@ -2658,7 +2902,14 @@
         "namespace.lookup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.lookup.option.options.cache.key",
+        "path": "api/lookup",
+        "anchor": "lookup-options-cache-key",
+        "slot": "param.options.cache.key"
+      }
     },
     {
       "id": "callback.inline.src.lib.lookup.js.createLookup.returns.return",
@@ -2686,7 +2937,21 @@
         "namespace.lookup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.lookup",
+        "path": "api/lookup",
+        "anchor": "lookup-configuration",
+        "slot": "returns.return",
+        "container": "factory",
+        "supplementarySymbols": [
+          "detail.lookup.method.load",
+          "detail.lookup.method.refresh",
+          "detail.lookup.method.clearCache",
+          "detail.lookup.method.getByKey"
+        ]
+      }
     },
     {
       "id": "callback.inline.src.lib.multifield-lookup.js.AMBMultifieldApplyRecord.param.cell",
@@ -2699,7 +2964,14 @@
         "type.AMBMultifieldApplyRecord"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBMultifieldApplyRecord",
+        "path": "api/callables-lookup",
+        "anchor": "type-ambmultifieldapplyrecord",
+        "slot": "param.cell"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.booleanToPayload.returns.return",
@@ -2717,7 +2989,15 @@
         "namespace.parsers.booleanToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.booleanToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-booleantopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.custom.param.parseFn",
@@ -2731,7 +3011,14 @@
         "namespace.parsers.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.custom.parameter.parseFn",
+        "path": "api/parsers",
+        "anchor": "parser-custom-parsefn",
+        "slot": "param.parseFn"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.custom.returns.return",
@@ -2745,7 +3032,15 @@
         "namespace.parsers.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.custom",
+        "path": "api/parsers",
+        "anchor": "parser-custom",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.date.returns.return",
@@ -2762,7 +3057,15 @@
         "namespace.parsers.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.date",
+        "path": "api/parsers",
+        "anchor": "parser-date",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.dateTimeToPayload.returns.return",
@@ -2779,7 +3082,15 @@
         "namespace.parsers.dateTimeToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.dateTimeToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-datetimetopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.dateToPayload.returns.return",
@@ -2796,7 +3107,15 @@
         "namespace.parsers.dateToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.dateToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-datetopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.decimalToPayload.returns.return",
@@ -2818,7 +3137,15 @@
         "namespace.parsers.decimalToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.decimalToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-decimaltopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.emptyToNull.returns.return",
@@ -2831,7 +3158,15 @@
         "namespace.parsers.emptyToNull"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.emptyToNull",
+        "path": "api/amb-namespace",
+        "anchor": "parsers-emptytonull",
+        "slot": "returns.return",
+        "container": "namespace"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.integerToPayload.returns.return",
@@ -2851,7 +3186,15 @@
         "namespace.parsers.integerToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.integerToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-integertopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.parsers.js.parsers.timeToPayload.returns.return",
@@ -2867,7 +3210,15 @@
         "namespace.parsers.timeToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.timeToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-timetopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.controller.image-viewer-methods.js.createImageViewerMethods~methods.onImageViewer.returns.return",
@@ -2880,7 +3231,14 @@
         "controller.onImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.onImageViewer",
+        "path": "api/controller-image-viewer",
+        "anchor": "onimageviewer",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBExportDownloader.param.setFileContents",
@@ -2893,7 +3251,14 @@
         "type.AMBExportDownloader"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBExportDownloader",
+        "path": "api/controller-export",
+        "anchor": "type-ambexportdownloader",
+        "slot": "param.setFileContents"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBKeyboardNavigationOptions.property.resolveNavigation",
@@ -2910,7 +3275,14 @@
         "type.AMBKeyboardNavigationOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBKeyboardNavigationOptions",
+        "path": "api/types-table-navigation",
+        "anchor": "type-ambkeyboardnavigationoptions",
+        "slot": "property.resolveNavigation"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBKeyboardNavigationOptions.property.shouldHandle",
@@ -2927,7 +3299,14 @@
         "type.AMBKeyboardNavigationOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBKeyboardNavigationOptions",
+        "path": "api/types-table-navigation",
+        "anchor": "type-ambkeyboardnavigationoptions",
+        "slot": "property.shouldHandle"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBPopupContentFactory.param.onRendered",
@@ -2940,7 +3319,14 @@
         "type.AMBPopupContentFactory"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBPopupContentFactory",
+        "path": "api/controller-interface",
+        "anchor": "type-ambpopupcontentfactory",
+        "slot": "param.onRendered"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBRowActionColumnOptions.property.confirmProvider",
@@ -2962,7 +3348,14 @@
         "type.AMBRowActionColumnOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBRowActionColumnOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambrowactioncolumnoptions",
+        "slot": "property.confirmProvider"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBToolbarOptions.property.onAdd",
@@ -2982,7 +3375,14 @@
         "type.AMBToolbarOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBToolbarOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambtoolbaroptions",
+        "slot": "property.onAdd"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBToolbarOptions.property.onPayload",
@@ -3002,7 +3402,14 @@
         "type.AMBToolbarOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBToolbarOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambtoolbaroptions",
+        "slot": "property.onPayload"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBToolbarOptions.property.onReload",
@@ -3022,7 +3429,14 @@
         "type.AMBToolbarOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBToolbarOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambtoolbaroptions",
+        "slot": "property.onReload"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBToolbarOptions.property.onSave",
@@ -3042,7 +3456,14 @@
         "type.AMBToolbarOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBToolbarOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambtoolbaroptions",
+        "slot": "property.onSave"
+      }
     },
     {
       "id": "callback.inline.src.lib.table.table-factory.js.AMBToolbarOptions.property.onValidate",
@@ -3062,7 +3483,14 @@
         "type.AMBToolbarOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBToolbarOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambtoolbaroptions",
+        "slot": "property.onValidate"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.allOf.returns.return",
@@ -3077,7 +3505,15 @@
         "namespace.validators.allOf"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.allOf",
+        "path": "api/validators-advanced",
+        "anchor": "validator-allof",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.allowedValues.returns.return",
@@ -3095,7 +3531,15 @@
         "namespace.validators.allowedValues"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.allowedValues",
+        "path": "api/validators-advanced",
+        "anchor": "validator-allowedvalues",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.anyOf.returns.return",
@@ -3110,7 +3554,15 @@
         "namespace.validators.anyOf"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.anyOf",
+        "path": "api/validators-advanced",
+        "anchor": "validator-anyof",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.codiceFiscale.returns.return",
@@ -3124,7 +3576,15 @@
         "namespace.validators.codiceFiscale"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.codiceFiscale",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-codicefiscale",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.custom.param.validateFn",
@@ -3142,7 +3602,14 @@
         "namespace.validators.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.validators.custom.parameter.validateFn",
+        "path": "api/validators-advanced",
+        "anchor": "validator-custom-validatefn",
+        "slot": "param.validateFn"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.custom.returns.return",
@@ -3160,7 +3627,15 @@
         "namespace.validators.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.custom",
+        "path": "api/validators-advanced",
+        "anchor": "validator-custom",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.date.returns.return",
@@ -3185,7 +3660,15 @@
         "namespace.validators.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.date",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-date",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.decimal.returns.return",
@@ -3204,7 +3687,15 @@
         "namespace.validators.decimal"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.decimal",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-decimal",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.email.returns.return",
@@ -3218,7 +3709,15 @@
         "namespace.validators.email"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.email",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-email",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.iban.returns.return",
@@ -3232,7 +3731,15 @@
         "namespace.validators.iban"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.iban",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-iban",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.integer.returns.return",
@@ -3246,7 +3753,15 @@
         "namespace.validators.integer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.integer",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-integer",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.italianIban.returns.return",
@@ -3260,7 +3775,15 @@
         "namespace.validators.italianIban"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.italianIban",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-italianiban",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.max.returns.return",
@@ -3275,7 +3798,15 @@
         "namespace.validators.max"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.max",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-max",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.maxLength.returns.return",
@@ -3290,7 +3821,15 @@
         "namespace.validators.maxLength"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.maxLength",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-maxlength",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.min.returns.return",
@@ -3305,7 +3844,15 @@
         "namespace.validators.min"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.min",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-min",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.minLength.returns.return",
@@ -3320,7 +3867,15 @@
         "namespace.validators.minLength"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.minLength",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-minlength",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.number.returns.return",
@@ -3334,7 +3889,15 @@
         "namespace.validators.number"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.number",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-number",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.pattern.returns.return",
@@ -3349,7 +3912,15 @@
         "namespace.validators.pattern"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.pattern",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-pattern",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.range.returns.return",
@@ -3365,7 +3936,15 @@
         "namespace.validators.range"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.range",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-range",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.required.returns.return",
@@ -3379,7 +3958,15 @@
         "namespace.validators.required"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.required",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-required",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.lib.validators.js.validators.unique.returns.return",
@@ -3398,7 +3985,15 @@
         "namespace.validators.unique"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.unique",
+        "path": "api/validators-advanced",
+        "anchor": "validator-unique",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "callback.inline.src.ui.lookup-dialog.js.LookupDialog#open.param.options.columns[].formatter",
@@ -3437,7 +4032,14 @@
         "detail.LookupDialog.parameter.open.options"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.LookupDialog.option.open.options.columns[].formatter",
+        "path": "api/lookup-dialog",
+        "anchor": "ui-lookupdialog-open-options-columns-formatter",
+        "slot": "param.options.columns[].formatter"
+      }
     },
     {
       "id": "callback.LookupApplyRecordHandler",
@@ -6303,7 +6905,11 @@
         "namespace.validators.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date"
+      }
     },
     {
       "id": "type.external.Element",
@@ -6322,7 +6928,11 @@
         "type.AMBTableController"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element"
+      }
     },
     {
       "id": "type.external.HTMLElement",
@@ -6364,7 +6974,11 @@
         "type.ImageViewerContextResult"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement"
+      }
     },
     {
       "id": "type.external.Intl.LocalesArgument",
@@ -6383,7 +6997,11 @@
         "type.AMBNumberFormatterOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument"
+      }
     },
     {
       "id": "type.external.Intl.NumberFormatOptions",
@@ -6402,7 +7020,11 @@
         "type.AMBNumberFormatterOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options"
+      }
     },
     {
       "id": "type.external.KeyboardEvent",
@@ -6415,7 +7037,11 @@
         "type.AMBKeyboardNavigationContext"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent"
+      }
     },
     {
       "id": "type.external.Promise",
@@ -6527,7 +7153,11 @@
         "type.LookupLoader"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+      }
     },
     {
       "id": "type.external.RegExp",
@@ -6542,7 +7172,11 @@
         "namespace.validators.pattern"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "external",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp"
+      }
     },
     {
       "id": "type.ImageFormatterOptions",
@@ -6876,7 +7510,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.addCellValidator",
+        "path": "api/grid-controller",
+        "anchor": "addcellvalidator",
+        "slot": "param.options.dependsOn"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#addCellValidator.param.options.scope",
@@ -6889,7 +7530,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.addCellValidator",
+        "path": "api/grid-controller",
+        "anchor": "addcellvalidator",
+        "slot": "param.options.scope"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#addData.returns.return",
@@ -6902,7 +7550,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.addData",
+        "path": "api/controller-data",
+        "anchor": "adddata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#applyBackendIds.returns.return",
@@ -6915,7 +7570,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.applyBackendIds",
+        "path": "api/grid-controller",
+        "anchor": "applybackendids",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#getChanges.returns.return",
@@ -6928,7 +7590,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getChanges",
+        "path": "api/grid-controller",
+        "anchor": "getchanges",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#markValidChangesSaved.returns.return",
@@ -6941,7 +7610,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.markValidChangesSaved",
+        "path": "api/controller-crud-save",
+        "anchor": "markvalidchangessaved",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#updateData.returns.return",
@@ -6954,7 +7630,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.updateData",
+        "path": "api/controller-data",
+        "anchor": "updatedata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#updateOrAddData.returns.return",
@@ -6967,7 +7650,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.updateOrAddData",
+        "path": "api/controller-data",
+        "anchor": "updateoradddata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.CrudHelper#updateOrAddRow.returns.return",
@@ -6980,7 +7670,14 @@
         "export.CrudHelper"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.updateOrAddRow",
+        "path": "api/controller-crud-save",
+        "anchor": "updateoraddrow",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.SavePayload.property.changes",
@@ -6993,7 +7690,14 @@
         "type.SavePayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.SavePayload",
+        "path": "api/grid-controller",
+        "anchor": "type-savepayload",
+        "slot": "property.changes"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.SavePayload.property.summary",
@@ -7006,7 +7710,14 @@
         "type.SavePayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.SavePayload",
+        "path": "api/grid-controller",
+        "anchor": "type-savepayload",
+        "slot": "property.summary"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.StateReport.property.changes",
@@ -7019,7 +7730,14 @@
         "type.StateReport"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.StateReport",
+        "path": "api/grid-controller",
+        "anchor": "type-statereport",
+        "slot": "property.changes"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.StateReport.property.errors",
@@ -7032,7 +7750,14 @@
         "type.StateReport"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.StateReport",
+        "path": "api/grid-controller",
+        "anchor": "type-statereport",
+        "slot": "property.errors"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.StateReport.property.validChanges",
@@ -7045,7 +7770,14 @@
         "type.StateReport"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.StateReport",
+        "path": "api/grid-controller",
+        "anchor": "type-statereport",
+        "slot": "property.validChanges"
+      }
     },
     {
       "id": "type.inline.src.lib.crud-helper.js.StateReportRow.property.state",
@@ -7058,7 +7790,14 @@
         "type.StateReportRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.StateReportRow",
+        "path": "api/grid-controller",
+        "anchor": "type-statereportrow",
+        "slot": "property.state"
+      }
     },
     {
       "id": "type.inline.src.lib.date.js.date.createConfig.param.options.emptyAs",
@@ -7085,7 +7824,14 @@
         "namespace.date.createConfig"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.date.createConfig.option.options.emptyAs",
+        "path": "api/date-configuration",
+        "anchor": "date-createconfig-options-emptyas",
+        "slot": "param.options.emptyAs"
+      }
     },
     {
       "id": "type.inline.src.lib.date.js.date.createConfig.param.options.invalidBehavior",
@@ -7112,7 +7858,14 @@
         "namespace.date.createConfig"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.date.createConfig.option.options.invalidBehavior",
+        "path": "api/date-configuration",
+        "anchor": "date-createconfig-options-invalidbehavior",
+        "slot": "param.options.invalidBehavior"
+      }
     },
     {
       "id": "type.inline.src.lib.date.js.date.createConfig.param.options.mode",
@@ -7139,7 +7892,14 @@
         "namespace.date.createConfig"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.date.createConfig.option.options.mode",
+        "path": "api/date-configuration",
+        "anchor": "date-createconfig-options-mode",
+        "slot": "param.options.mode"
+      }
     },
     {
       "id": "type.inline.src.lib.date.js.date.createConfig.returns.return",
@@ -7166,7 +7926,15 @@
         "namespace.date.createConfig"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.date.createConfig",
+        "path": "api/date-configuration",
+        "anchor": "date-createconfig",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.autocomplete-editor.js.editors.autocomplete.param.options.invalidBehavior",
@@ -7191,7 +7959,14 @@
         "namespace.editors.autocomplete"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.editors.autocomplete.option.options.invalidBehavior",
+        "path": "api/editors-autocomplete-lookup",
+        "anchor": "autocomplete-options-invalidbehavior",
+        "slot": "param.options.invalidBehavior"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.checkbox-editor.js.editors.checkbox.param.options.mouseToggleTarget",
@@ -7213,7 +7988,14 @@
         "namespace.editors.checkbox"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.editors.checkbox.option.options.mouseToggleTarget",
+        "path": "api/editors-basic",
+        "anchor": "checkbox-options-mousetoggletarget",
+        "slot": "param.options.mouseToggleTarget"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.date-editor.js.editors.date.param.options.format",
@@ -7235,7 +8017,14 @@
         "namespace.editors.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.editors.date.option.options.format",
+        "path": "api/editors-basic",
+        "anchor": "date-options-format",
+        "slot": "param.options.format"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.date-editor.js.editors.date.param.options.invalidBehavior",
@@ -7257,7 +8046,14 @@
         "namespace.editors.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.editors.date.option.options.invalidBehavior",
+        "path": "api/editors-basic",
+        "anchor": "date-options-invalidbehavior",
+        "slot": "param.options.invalidBehavior"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.date-editor.js.editors.date.param.options.mode",
@@ -7279,7 +8075,14 @@
         "namespace.editors.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.editors.date.option.options.mode",
+        "path": "api/editors-basic",
+        "anchor": "date-options-mode",
+        "slot": "param.options.mode"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.lookup-editor.js.editors.lookup.param.options.dialog",
@@ -7321,7 +8124,14 @@
         "namespace.editors.lookup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.editors.lookup.option.options.dialog",
+        "path": "api/editors-autocomplete-lookup",
+        "anchor": "lookup-options-dialog",
+        "slot": "param.options.dialog"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.lookup-editor.js.LookupApplyRecordHandler.param.cell",
@@ -7334,7 +8144,14 @@
         "type.LookupApplyRecordHandler"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.LookupApplyRecordHandler",
+        "path": "api/callables-lookup",
+        "anchor": "type-lookupapplyrecordhandler",
+        "slot": "param.cell"
+      }
     },
     {
       "id": "type.inline.src.lib.editors.lookup-editor.js.LookupApplyRecordHandler.returns.return",
@@ -7347,7 +8164,14 @@
         "type.LookupApplyRecordHandler"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.LookupApplyRecordHandler",
+        "path": "api/callables-lookup",
+        "anchor": "type-lookupapplyrecordhandler",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.formatters.js.formatters.date.param.format",
@@ -7364,7 +8188,14 @@
         "namespace.formatters.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.formatters.date.parameter.format",
+        "path": "api/formatters-numeric-date",
+        "anchor": "formatter-date-format",
+        "slot": "param.format"
+      }
     },
     {
       "id": "type.inline.src.lib.formatters.js.ImageFormatterOptions.property.fit",
@@ -7386,7 +8217,14 @@
         "type.ImageFormatterOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.ImageFormatterOptions",
+        "path": "api/types-formatters-image",
+        "anchor": "type-imageformatteroptions",
+        "slot": "property.fit"
+      }
     },
     {
       "id": "type.inline.src.lib.formatters.js.ImageFormatterOptions.property.locale",
@@ -7408,7 +8246,14 @@
         "type.ImageFormatterOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.ImageFormatterOptions",
+        "path": "api/types-formatters-image",
+        "anchor": "type-imageformatteroptions",
+        "slot": "property.locale"
+      }
     },
     {
       "id": "type.inline.src.lib.formatters.js.ImageFormatterOptions.property.openOn",
@@ -7430,7 +8275,14 @@
         "type.ImageFormatterOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.ImageFormatterOptions",
+        "path": "api/types-formatters-image",
+        "anchor": "type-imageformatteroptions",
+        "slot": "property.openOn"
+      }
     },
     {
       "id": "type.inline.src.lib.formatters.js.ImageViewerContext.param.context",
@@ -7443,7 +8295,14 @@
         "type.ImageViewerContext"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.ImageViewerContext",
+        "path": "api/callables-application",
+        "anchor": "type-imageviewercontext",
+        "slot": "param.context"
+      }
     },
     {
       "id": "type.inline.src.lib.lookup.js.createLookup.returns.return",
@@ -7471,7 +8330,21 @@
         "namespace.lookup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.lookup",
+        "path": "api/lookup",
+        "anchor": "lookup-configuration",
+        "slot": "returns.return",
+        "container": "factory",
+        "supplementarySymbols": [
+          "detail.lookup.method.load",
+          "detail.lookup.method.refresh",
+          "detail.lookup.method.clearCache",
+          "detail.lookup.method.getByKey"
+        ]
+      }
     },
     {
       "id": "type.inline.src.lib.multifield-lookup.js.AMBMultifieldApplyRecord.param.cell",
@@ -7484,7 +8357,14 @@
         "type.AMBMultifieldApplyRecord"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBMultifieldApplyRecord",
+        "path": "api/callables-lookup",
+        "anchor": "type-ambmultifieldapplyrecord",
+        "slot": "param.cell"
+      }
     },
     {
       "id": "type.inline.src.lib.multifield-lookup.js.AMBMultifieldApplyRecord.returns.return",
@@ -7497,7 +8377,14 @@
         "type.AMBMultifieldApplyRecord"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBMultifieldApplyRecord",
+        "path": "api/callables-lookup",
+        "anchor": "type-ambmultifieldapplyrecord",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.multifield-lookup.js.AMBMultifieldCreateClearPatch.param.options",
@@ -7513,7 +8400,14 @@
         "type.AMBMultifieldCreateClearPatch"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBMultifieldCreateClearPatch",
+        "path": "api/callables-lookup",
+        "anchor": "type-ambmultifieldcreateclearpatch",
+        "slot": "param.options"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.booleanToPayload.returns.return",
@@ -7531,7 +8425,15 @@
         "namespace.parsers.booleanToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.booleanToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-booleantopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.custom.returns.return",
@@ -7545,7 +8447,15 @@
         "namespace.parsers.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.custom",
+        "path": "api/parsers",
+        "anchor": "parser-custom",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.date.param.options.inputFormat",
@@ -7562,7 +8472,14 @@
         "namespace.parsers.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.date.option.options.inputFormat",
+        "path": "api/parsers",
+        "anchor": "parser-date-options-inputformat",
+        "slot": "param.options.inputFormat"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.date.param.options.outputFormat",
@@ -7579,7 +8496,14 @@
         "namespace.parsers.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.date.option.options.outputFormat",
+        "path": "api/parsers",
+        "anchor": "parser-date-options-outputformat",
+        "slot": "param.options.outputFormat"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.date.returns.return",
@@ -7596,7 +8520,15 @@
         "namespace.parsers.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.date",
+        "path": "api/parsers",
+        "anchor": "parser-date",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.dateTimeToPayload.param.options.emptyAs",
@@ -7613,7 +8545,14 @@
         "namespace.parsers.dateTimeToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.dateTimeToPayload.option.options.emptyAs",
+        "path": "api/parsers-payload",
+        "anchor": "parser-datetimetopayload-options-emptyas",
+        "slot": "param.options.emptyAs"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.dateTimeToPayload.returns.return",
@@ -7630,7 +8569,15 @@
         "namespace.parsers.dateTimeToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.dateTimeToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-datetimetopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.dateToPayload.param.options.emptyAs",
@@ -7647,7 +8594,14 @@
         "namespace.parsers.dateToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.dateToPayload.option.options.emptyAs",
+        "path": "api/parsers-payload",
+        "anchor": "parser-datetopayload-options-emptyas",
+        "slot": "param.options.emptyAs"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.dateToPayload.returns.return",
@@ -7664,7 +8618,15 @@
         "namespace.parsers.dateToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.dateToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-datetopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.decimalToPayload.param.options.emptyAs",
@@ -7686,7 +8648,14 @@
         "namespace.parsers.decimalToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.decimalToPayload.option.options.emptyAs",
+        "path": "api/parsers-payload",
+        "anchor": "parser-decimaltopayload-options-emptyas",
+        "slot": "param.options.emptyAs"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.decimalToPayload.returns.return",
@@ -7708,7 +8677,15 @@
         "namespace.parsers.decimalToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.decimalToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-decimaltopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.emptyToNull.returns.return",
@@ -7721,7 +8698,15 @@
         "namespace.parsers.emptyToNull"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.emptyToNull",
+        "path": "api/amb-namespace",
+        "anchor": "parsers-emptytonull",
+        "slot": "returns.return",
+        "container": "namespace"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.integerToPayload.param.options.emptyAs",
@@ -7741,7 +8726,14 @@
         "namespace.parsers.integerToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.integerToPayload.option.options.emptyAs",
+        "path": "api/parsers-payload",
+        "anchor": "parser-integertopayload-options-emptyas",
+        "slot": "param.options.emptyAs"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.integerToPayload.returns.return",
@@ -7761,7 +8753,15 @@
         "namespace.parsers.integerToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.integerToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-integertopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.timeToPayload.param.options.emptyAs",
@@ -7777,7 +8777,14 @@
         "namespace.parsers.timeToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.parsers.timeToPayload.option.options.emptyAs",
+        "path": "api/parsers-payload",
+        "anchor": "parser-timetopayload-options-emptyas",
+        "slot": "param.options.emptyAs"
+      }
     },
     {
       "id": "type.inline.src.lib.parsers.js.parsers.timeToPayload.returns.return",
@@ -7793,7 +8800,15 @@
         "namespace.parsers.timeToPayload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.parsers.timeToPayload",
+        "path": "api/parsers-payload",
+        "anchor": "parser-timetopayload",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.calculation-methods.js.getCalcCell.returns.return",
@@ -7806,7 +8821,14 @@
         "controller.getCalcCell"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getCalcCell",
+        "path": "api/controller-advanced-groups",
+        "anchor": "getcalccell",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.calculation-methods.js.getCalcCells.returns.return",
@@ -7819,7 +8841,14 @@
         "controller.getCalcCells"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getCalcCells",
+        "path": "api/controller-advanced-groups",
+        "anchor": "getcalccells",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.calculation-methods.js.getCalcElement.returns.return",
@@ -7832,7 +8861,14 @@
         "controller.getCalcElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getCalcElement",
+        "path": "api/controller-advanced-groups",
+        "anchor": "getcalcelement",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.cell-methods.js.getCellColumn.returns.return",
@@ -7845,7 +8881,14 @@
         "controller.getCellColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getCellColumn",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcellcolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.cell-methods.js.getCellElement.returns.return",
@@ -7858,7 +8901,14 @@
         "controller.getCellElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getCellElement",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcellelement",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.cell-methods.js.getCellRanges.returns.return",
@@ -7871,7 +8921,14 @@
         "controller.getCellRanges"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getCellRanges",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcellranges",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.cell-methods.js.getCellRow.returns.return",
@@ -7884,7 +8941,14 @@
         "controller.getCellRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getCellRow",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcellrow",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.cell-methods.js.validateCell.returns.return",
@@ -7897,7 +8961,14 @@
         "controller.validateCell"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.validateCell",
+        "path": "api/controller-advanced-components",
+        "anchor": "validatecell",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.cell-state-methods.js.clearCellEdited.param.cells",
@@ -7910,7 +8981,14 @@
         "controller.clearCellEdited"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.clearCellEdited",
+        "path": "api/controller-advanced-components",
+        "anchor": "clearcelledited",
+        "slot": "param.cells"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.cell-state-methods.js.clearCellValidation.param.cells",
@@ -7923,7 +9001,14 @@
         "controller.clearCellValidation"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.clearCellValidation",
+        "path": "api/controller-advanced-components",
+        "anchor": "clearcellvalidation",
+        "slot": "param.cells"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.addColumn.returns.return",
@@ -7936,7 +9021,14 @@
         "controller.addColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.addColumn",
+        "path": "api/controller-columns-layout",
+        "anchor": "addcolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.deleteColumn.returns.return",
@@ -7949,7 +9041,14 @@
         "controller.deleteColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.deleteColumn",
+        "path": "api/controller-columns-layout",
+        "anchor": "deletecolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumn.returns.return",
@@ -7962,7 +9061,14 @@
         "controller.getColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumn",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumnCells.returns.return",
@@ -7975,7 +9081,14 @@
         "controller.getColumnCells"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumnCells",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcolumncells",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumnDefinition.returns.return",
@@ -7988,7 +9101,14 @@
         "controller.getColumnDefinition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumnDefinition",
+        "path": "api/controller-columns-layout",
+        "anchor": "getcolumndefinition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumnElement.returns.return",
@@ -8001,7 +9121,14 @@
         "controller.getColumnElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumnElement",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcolumnelement",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumnParent.returns.return",
@@ -8014,7 +9141,14 @@
         "controller.getColumnParent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumnParent",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcolumnparent",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumnRanges.returns.return",
@@ -8027,7 +9161,14 @@
         "controller.getColumnRanges"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumnRanges",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcolumnranges",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumnSubColumns.returns.return",
@@ -8040,7 +9181,14 @@
         "controller.getColumnSubColumns"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumnSubColumns",
+        "path": "api/controller-advanced-components",
+        "anchor": "getcolumnsubcolumns",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getColumnWidth.returns.return",
@@ -8053,7 +9201,14 @@
         "controller.getColumnWidth"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getColumnWidth",
+        "path": "api/controller-columns-layout",
+        "anchor": "getcolumnwidth",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getNextColumn.returns.return",
@@ -8066,7 +9221,14 @@
         "controller.getNextColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getNextColumn",
+        "path": "api/controller-advanced-components",
+        "anchor": "getnextcolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.getPrevColumn.returns.return",
@@ -8079,7 +9241,14 @@
         "controller.getPrevColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getPrevColumn",
+        "path": "api/controller-advanced-components",
+        "anchor": "getprevcolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.hideColumn.returns.return",
@@ -8092,7 +9261,14 @@
         "controller.hideColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.hideColumn",
+        "path": "api/controller-columns-layout",
+        "anchor": "hidecolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.scrollToColumn.param.position",
@@ -8105,7 +9281,14 @@
         "controller.scrollToColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.scrollToColumn",
+        "path": "api/controller-columns-layout",
+        "anchor": "scrolltocolumn",
+        "slot": "param.position"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.setColumnTitle.returns.return",
@@ -8118,7 +9301,14 @@
         "controller.setColumnTitle"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setColumnTitle",
+        "path": "api/controller-columns-layout",
+        "anchor": "setcolumntitle",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.showColumn.returns.return",
@@ -8131,7 +9321,14 @@
         "controller.showColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.showColumn",
+        "path": "api/controller-columns-layout",
+        "anchor": "showcolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.toggleColumn.returns.return",
@@ -8144,7 +9341,14 @@
         "controller.toggleColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.toggleColumn",
+        "path": "api/controller-columns-layout",
+        "anchor": "togglecolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.updateColumnDefinition.returns.return",
@@ -8157,7 +9361,14 @@
         "controller.updateColumnDefinition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.updateColumnDefinition",
+        "path": "api/controller-columns-layout",
+        "anchor": "updatecolumndefinition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.column-methods.js.validateColumnCells.returns.return",
@@ -8170,7 +9381,14 @@
         "controller.validateColumnCells"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.validateColumnCells",
+        "path": "api/controller-advanced-components",
+        "anchor": "validatecolumncells",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.crud-methods.js.applyBackendIds.returns.return",
@@ -8183,7 +9401,14 @@
         "controller.applyBackendIds"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.applyBackendIds",
+        "path": "api/grid-controller",
+        "anchor": "applybackendids",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.crud-methods.js.getChanges.returns.return",
@@ -8196,7 +9421,14 @@
         "controller.getChanges"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getChanges",
+        "path": "api/grid-controller",
+        "anchor": "getchanges",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.crud-methods.js.markValidChangesSaved.returns.return",
@@ -8209,7 +9441,14 @@
         "controller.markValidChangesSaved"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.markValidChangesSaved",
+        "path": "api/controller-crud-save",
+        "anchor": "markvalidchangessaved",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.crud-methods.js.updateOrAddRow.returns.return",
@@ -8222,7 +9461,14 @@
         "controller.updateOrAddRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.updateOrAddRow",
+        "path": "api/controller-crud-save",
+        "anchor": "updateoraddrow",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.data-methods.js.addData.returns.return",
@@ -8235,7 +9481,14 @@
         "controller.addData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.addData",
+        "path": "api/controller-data",
+        "anchor": "adddata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.data-methods.js.clearData.returns.return",
@@ -8248,7 +9501,14 @@
         "controller.clearData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.clearData",
+        "path": "api/controller-data",
+        "anchor": "cleardata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.data-methods.js.import.returns.return",
@@ -8261,7 +9521,14 @@
         "controller.import"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.import",
+        "path": "api/controller-data",
+        "anchor": "import",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.data-methods.js.replaceData.returns.return",
@@ -8274,7 +9541,14 @@
         "controller.replaceData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.replaceData",
+        "path": "api/controller-data",
+        "anchor": "replacedata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.data-methods.js.setData.returns.return",
@@ -8287,7 +9561,14 @@
         "controller.setData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setData",
+        "path": "api/controller-data",
+        "anchor": "setdata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.data-methods.js.updateData.returns.return",
@@ -8300,7 +9581,14 @@
         "controller.updateData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.updateData",
+        "path": "api/controller-data",
+        "anchor": "updatedata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.data-methods.js.updateOrAddData.returns.return",
@@ -8313,7 +9601,14 @@
         "controller.updateOrAddData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.updateOrAddData",
+        "path": "api/controller-data",
+        "anchor": "updateoradddata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.export-methods.js.download.param.intercept",
@@ -8326,7 +9621,14 @@
         "controller.download"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.download",
+        "path": "api/controller-export",
+        "anchor": "download",
+        "slot": "param.intercept"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.export-methods.js.download.param.options",
@@ -8339,7 +9641,14 @@
         "controller.download"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.download",
+        "path": "api/controller-export",
+        "anchor": "download",
+        "slot": "param.options"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.export-methods.js.downloadToTab.param.options",
@@ -8352,7 +9661,14 @@
         "controller.downloadToTab"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.downloadToTab",
+        "path": "api/controller-export",
+        "anchor": "downloadtotab",
+        "slot": "param.options"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.export-methods.js.getHtml.param.config",
@@ -8365,7 +9681,14 @@
         "controller.getHtml"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getHtml",
+        "path": "api/controller-export",
+        "anchor": "gethtml",
+        "slot": "param.config"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.export-methods.js.print.param.config",
@@ -8378,7 +9701,14 @@
         "controller.print"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.print",
+        "path": "api/controller-export",
+        "anchor": "print",
+        "slot": "param.config"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.filter-methods.js.reloadHeaderFilter.returns.return",
@@ -8391,7 +9721,14 @@
         "controller.reloadHeaderFilter"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.reloadHeaderFilter",
+        "path": "api/controller-search-sort",
+        "anchor": "reloadheaderfilter",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.filter-methods.js.setHeaderFilterFocus.returns.return",
@@ -8404,7 +9741,14 @@
         "controller.setHeaderFilterFocus"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setHeaderFilterFocus",
+        "path": "api/controller-search-sort",
+        "anchor": "setheaderfilterfocus",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.filter-methods.js.setHeaderFilterValue.returns.return",
@@ -8417,7 +9761,14 @@
         "controller.setHeaderFilterValue"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setHeaderFilterValue",
+        "path": "api/controller-search-sort",
+        "anchor": "setheaderfiltervalue",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.getGroupElement.returns.return",
@@ -8430,7 +9781,14 @@
         "controller.getGroupElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getGroupElement",
+        "path": "api/controller-advanced-groups",
+        "anchor": "getgroupelement",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.getGroupParent.returns.return",
@@ -8443,7 +9801,14 @@
         "controller.getGroupParent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getGroupParent",
+        "path": "api/controller-advanced-groups",
+        "anchor": "getgroupparent",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.getGroupRows.returns.return",
@@ -8456,7 +9821,14 @@
         "controller.getGroupRows"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getGroupRows",
+        "path": "api/controller-advanced-groups",
+        "anchor": "getgrouprows",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.getGroupSubGroups.returns.return",
@@ -8469,7 +9841,14 @@
         "controller.getGroupSubGroups"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getGroupSubGroups",
+        "path": "api/controller-advanced-groups",
+        "anchor": "getgroupsubgroups",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.scrollToGroup.returns.return",
@@ -8482,7 +9861,14 @@
         "controller.scrollToGroup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.scrollToGroup",
+        "path": "api/controller-advanced-groups",
+        "anchor": "scrolltogroup",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.setGroupBy.param.groupBy",
@@ -8495,7 +9881,14 @@
         "controller.setGroupBy"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setGroupBy",
+        "path": "api/controller-grouping-calculations",
+        "anchor": "setgroupby",
+        "slot": "param.groupBy"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.setGroupHeader.param.groupHeader",
@@ -8508,7 +9901,14 @@
         "controller.setGroupHeader"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setGroupHeader",
+        "path": "api/controller-grouping-calculations",
+        "anchor": "setgroupheader",
+        "slot": "param.groupHeader"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.grouping-methods.js.setGroupValues.param.groupValues",
@@ -8521,7 +9921,14 @@
         "controller.setGroupValues"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setGroupValues",
+        "path": "api/controller-grouping-calculations",
+        "anchor": "setgroupvalues",
+        "slot": "param.groupValues"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.history-methods.js.redo.returns.return",
@@ -8534,7 +9941,14 @@
         "controller.redo"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.redo",
+        "path": "api/controller-history",
+        "anchor": "redo",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.history-methods.js.undo.returns.return",
@@ -8547,7 +9961,14 @@
         "controller.undo"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.undo",
+        "path": "api/controller-history",
+        "anchor": "undo",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.image-viewer-methods.js.ImageViewerState.property.loadState",
@@ -8560,7 +9981,14 @@
         "type.ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.ImageViewerState",
+        "path": "api/controller-image-viewer",
+        "anchor": "type-imageviewerstate",
+        "slot": "property.loadState"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.image-viewer-methods.js.ImageViewerState.property.locale",
@@ -8573,7 +10001,14 @@
         "type.ImageViewerState"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.ImageViewerState",
+        "path": "api/controller-image-viewer",
+        "anchor": "type-imageviewerstate",
+        "slot": "property.locale"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.pagination-methods.js.getPage.returns.return",
@@ -8586,7 +10021,14 @@
         "controller.getPage"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getPage",
+        "path": "api/controller-pagination",
+        "anchor": "getpage",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.pagination-methods.js.getPageMax.returns.return",
@@ -8599,7 +10041,14 @@
         "controller.getPageMax"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getPageMax",
+        "path": "api/controller-pagination",
+        "anchor": "getpagemax",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.pagination-methods.js.getPageSize.returns.return",
@@ -8612,7 +10061,14 @@
         "controller.getPageSize"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getPageSize",
+        "path": "api/controller-pagination",
+        "anchor": "getpagesize",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.pagination-methods.js.setPageSize.param.size",
@@ -8625,7 +10081,14 @@
         "controller.setPageSize"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setPageSize",
+        "path": "api/controller-pagination",
+        "anchor": "setpagesize",
+        "slot": "param.size"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.pagination-methods.js.setPageSize.returns.return",
@@ -8638,7 +10101,14 @@
         "controller.setPageSize"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setPageSize",
+        "path": "api/controller-pagination",
+        "anchor": "setpagesize",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.clearRangeValues.returns.return",
@@ -8651,7 +10121,14 @@
         "controller.clearRangeValues"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.clearRangeValues",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "clearrangevalues",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeBottomEdge.returns.return",
@@ -8664,7 +10141,14 @@
         "controller.getRangeBottomEdge"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeBottomEdge",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangebottomedge",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeCells.returns.return",
@@ -8677,7 +10161,14 @@
         "controller.getRangeCells"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeCells",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangecells",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeColumns.returns.return",
@@ -8690,7 +10181,14 @@
         "controller.getRangeColumns"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeColumns",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangecolumns",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeElement.returns.return",
@@ -8703,7 +10201,14 @@
         "controller.getRangeElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeElement",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangeelement",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeLeftEdge.returns.return",
@@ -8716,7 +10221,14 @@
         "controller.getRangeLeftEdge"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeLeftEdge",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangeleftedge",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeRightEdge.returns.return",
@@ -8729,7 +10241,14 @@
         "controller.getRangeRightEdge"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeRightEdge",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangerightedge",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeRows.returns.return",
@@ -8742,7 +10261,14 @@
         "controller.getRangeRows"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeRows",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangerows",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeStructuredCells.returns.return",
@@ -8755,7 +10281,14 @@
         "controller.getRangeStructuredCells"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeStructuredCells",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangestructuredcells",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.range-methods.js.getRangeTopEdge.returns.return",
@@ -8768,7 +10301,14 @@
         "controller.getRangeTopEdge"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRangeTopEdge",
+        "path": "api/controller-advanced-ranges",
+        "anchor": "getrangetopedge",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getNextRow.returns.return",
@@ -8781,7 +10321,14 @@
         "controller.getNextRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getNextRow",
+        "path": "api/controller-advanced-components",
+        "anchor": "getnextrow",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getPrevRow.returns.return",
@@ -8794,7 +10341,14 @@
         "controller.getPrevRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getPrevRow",
+        "path": "api/controller-advanced-components",
+        "anchor": "getprevrow",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRow.returns.return",
@@ -8807,7 +10361,14 @@
         "controller.getRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRow",
+        "path": "api/controller-advanced-components",
+        "anchor": "getrow",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRowCell.returns.return",
@@ -8820,7 +10381,14 @@
         "controller.getRowCell"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRowCell",
+        "path": "api/controller-advanced-components",
+        "anchor": "getrowcell",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRowCells.returns.return",
@@ -8833,7 +10401,14 @@
         "controller.getRowCells"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRowCells",
+        "path": "api/controller-advanced-components",
+        "anchor": "getrowcells",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRowElement.returns.return",
@@ -8846,7 +10421,14 @@
         "controller.getRowElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRowElement",
+        "path": "api/controller-advanced-components",
+        "anchor": "getrowelement",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRowFromPosition.returns.return",
@@ -8859,7 +10441,14 @@
         "controller.getRowFromPosition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRowFromPosition",
+        "path": "api/controller-advanced-components",
+        "anchor": "getrowfromposition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRowGroup.returns.return",
@@ -8872,7 +10461,14 @@
         "controller.getRowGroup"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRowGroup",
+        "path": "api/controller-advanced-components",
+        "anchor": "getrowgroup",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRowPosition.returns.return",
@@ -8885,7 +10481,14 @@
         "controller.getRowPosition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRowPosition",
+        "path": "api/controller-rows-cells",
+        "anchor": "getrowposition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getRowRanges.returns.return",
@@ -8898,7 +10501,14 @@
         "controller.getRowRanges"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getRowRanges",
+        "path": "api/controller-advanced-components",
+        "anchor": "getrowranges",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getTreeChildren.returns.return",
@@ -8911,7 +10521,14 @@
         "controller.getTreeChildren"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getTreeChildren",
+        "path": "api/controller-advanced-components",
+        "anchor": "gettreechildren",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.getTreeParent.returns.return",
@@ -8924,7 +10541,14 @@
         "controller.getTreeParent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getTreeParent",
+        "path": "api/controller-advanced-components",
+        "anchor": "gettreeparent",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.scrollToRow.param.position",
@@ -8937,7 +10561,14 @@
         "controller.scrollToRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.scrollToRow",
+        "path": "api/controller-rows-cells",
+        "anchor": "scrolltorow",
+        "slot": "param.position"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.row-methods.js.validateRowCells.returns.return",
@@ -8950,7 +10581,14 @@
         "controller.validateRowCells"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.validateRowCells",
+        "path": "api/controller-advanced-components",
+        "anchor": "validaterowcells",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.search-methods.js.setSearchFields.param.fields",
@@ -8963,7 +10601,14 @@
         "controller.setSearchFields"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setSearchFields",
+        "path": "api/controller-search-sort",
+        "anchor": "setsearchfields",
+        "slot": "param.fields"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.search-methods.js.setSearchOptions.param.options",
@@ -8976,7 +10621,14 @@
         "controller.setSearchOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setSearchOptions",
+        "path": "api/controller-search-sort",
+        "anchor": "setsearchoptions",
+        "slot": "param.options"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.activeSheet.returns.return",
@@ -8989,7 +10641,14 @@
         "controller.activeSheet"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.activeSheet",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "activesheet",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.clearSheet.returns.return",
@@ -9002,7 +10661,14 @@
         "controller.clearSheet"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.clearSheet",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "clearsheet",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.getSheet.returns.return",
@@ -9015,7 +10681,14 @@
         "controller.getSheet"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getSheet",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "getsheet",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.getSheetData.returns.return",
@@ -9028,7 +10701,14 @@
         "controller.getSheetData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getSheetData",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "getsheetdata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.getSheetDefinition.returns.return",
@@ -9041,7 +10721,14 @@
         "controller.getSheetDefinition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.getSheetDefinition",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "getsheetdefinition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetColumns.returns.return",
@@ -9054,7 +10741,14 @@
         "controller.setSheetColumns"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setSheetColumns",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "setsheetcolumns",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetData.returns.return",
@@ -9067,7 +10761,14 @@
         "controller.setSheetData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setSheetData",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "setsheetdata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetRows.returns.return",
@@ -9080,7 +10781,14 @@
         "controller.setSheetRows"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setSheetRows",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "setsheetrows",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.spreadsheet-methods.js.setSheetTitle.returns.return",
@@ -9093,7 +10801,14 @@
         "controller.setSheetTitle"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.setSheetTitle",
+        "path": "api/controller-advanced-spreadsheet",
+        "anchor": "setsheettitle",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.validation-methods.js.addCellValidator.param.options.dependsOn",
@@ -9106,7 +10821,14 @@
         "controller.addCellValidator"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.addCellValidator",
+        "path": "api/grid-controller",
+        "anchor": "addcellvalidator",
+        "slot": "param.options.dependsOn"
+      }
     },
     {
       "id": "type.inline.src.lib.table.controller.validation-methods.js.addCellValidator.param.options.scope",
@@ -9119,7 +10841,14 @@
         "controller.addCellValidator"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "controller.addCellValidator",
+        "path": "api/grid-controller",
+        "anchor": "addcellvalidator",
+        "slot": "param.options.scope"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBDeclarativeCustomValidatorOptions.property.dependsOn",
@@ -9136,7 +10865,14 @@
         "type.AMBDeclarativeCustomValidatorOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBDeclarativeCustomValidatorOptions",
+        "path": "api/types-column-options",
+        "anchor": "type-ambdeclarativecustomvalidatoroptions",
+        "slot": "property.dependsOn"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridAddColumn.returns.return",
@@ -9149,7 +10885,14 @@
         "type.AMBGridAddColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridAddColumn",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgridaddcolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridAddData.returns.return",
@@ -9162,7 +10905,14 @@
         "type.AMBGridAddData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridAddData",
+        "path": "api/callables-data",
+        "anchor": "type-ambgridadddata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridClearData.returns.return",
@@ -9175,7 +10925,14 @@
         "type.AMBGridClearData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridClearData",
+        "path": "api/callables-data",
+        "anchor": "type-ambgridcleardata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridColumnVisibilityOperation.returns.return",
@@ -9188,7 +10945,14 @@
         "type.AMBGridColumnVisibilityOperation"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridColumnVisibilityOperation",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgridcolumnvisibilityoperation",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridDataRebase.returns.return",
@@ -9201,7 +10965,14 @@
         "type.AMBGridDataRebase"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridDataRebase",
+        "path": "api/callables-data",
+        "anchor": "type-ambgriddatarebase",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridDeleteColumn.returns.return",
@@ -9214,7 +10985,14 @@
         "type.AMBGridDeleteColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridDeleteColumn",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgriddeletecolumn",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridDownload.param.intercept",
@@ -9227,7 +11005,14 @@
         "type.AMBGridDownload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridDownload",
+        "path": "api/callables-services",
+        "anchor": "type-ambgriddownload",
+        "slot": "param.intercept"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridDownload.param.options",
@@ -9240,7 +11025,14 @@
         "type.AMBGridDownload"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridDownload",
+        "path": "api/callables-services",
+        "anchor": "type-ambgriddownload",
+        "slot": "param.options"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridDownloadToTab.param.options",
@@ -9253,7 +11045,14 @@
         "type.AMBGridDownloadToTab"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridDownloadToTab",
+        "path": "api/callables-services",
+        "anchor": "type-ambgriddownloadtotab",
+        "slot": "param.options"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetColumnDefinition.returns.return",
@@ -9266,7 +11065,14 @@
         "type.AMBGridGetColumnDefinition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridGetColumnDefinition",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgridgetcolumndefinition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetColumnWidth.returns.return",
@@ -9279,7 +11085,14 @@
         "type.AMBGridGetColumnWidth"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridGetColumnWidth",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgridgetcolumnwidth",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetHtml.param.config",
@@ -9292,7 +11105,14 @@
         "type.AMBGridGetHtml"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridGetHtml",
+        "path": "api/callables-services",
+        "anchor": "type-ambgridgethtml",
+        "slot": "param.config"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetPage.returns.return",
@@ -9305,7 +11125,14 @@
         "type.AMBGridGetPage"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridGetPage",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridgetpage",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetPageSize.returns.return",
@@ -9318,7 +11145,14 @@
         "type.AMBGridGetPageSize"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridGetPageSize",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridgetpagesize",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridGetRowPosition.returns.return",
@@ -9331,7 +11165,14 @@
         "type.AMBGridGetRowPosition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridGetRowPosition",
+        "path": "api/callables-data",
+        "anchor": "type-ambgridgetrowposition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridHeaderFilterAction.returns.return",
@@ -9344,7 +11185,14 @@
         "type.AMBGridHeaderFilterAction"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridHeaderFilterAction",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridheaderfilteraction",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridHistoryAction.returns.return",
@@ -9357,7 +11205,14 @@
         "type.AMBGridHistoryAction"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridHistoryAction",
+        "path": "api/callables-services",
+        "anchor": "type-ambgridhistoryaction",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridImport.returns.return",
@@ -9370,7 +11225,14 @@
         "type.AMBGridImport"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridImport",
+        "path": "api/callables-data",
+        "anchor": "type-ambgridimport",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridPrint.param.config",
@@ -9383,7 +11245,14 @@
         "type.AMBGridPrint"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridPrint",
+        "path": "api/callables-services",
+        "anchor": "type-ambgridprint",
+        "slot": "param.config"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridScrollToColumn.param.position",
@@ -9396,7 +11265,14 @@
         "type.AMBGridScrollToColumn"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridScrollToColumn",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgridscrolltocolumn",
+        "slot": "param.position"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridScrollToRow.param.position",
@@ -9409,7 +11285,14 @@
         "type.AMBGridScrollToRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridScrollToRow",
+        "path": "api/callables-data",
+        "anchor": "type-ambgridscrolltorow",
+        "slot": "param.position"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetColumnTitle.returns.return",
@@ -9422,7 +11305,14 @@
         "type.AMBGridSetColumnTitle"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetColumnTitle",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgridsetcolumntitle",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetGroupBy.param.groupBy",
@@ -9435,7 +11325,14 @@
         "type.AMBGridSetGroupBy"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetGroupBy",
+        "path": "api/callables-services",
+        "anchor": "type-ambgridsetgroupby",
+        "slot": "param.groupBy"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetGroupHeader.param.groupHeader",
@@ -9448,7 +11345,14 @@
         "type.AMBGridSetGroupHeader"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetGroupHeader",
+        "path": "api/callables-services",
+        "anchor": "type-ambgridsetgroupheader",
+        "slot": "param.groupHeader"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetGroupValues.param.groupValues",
@@ -9461,7 +11365,14 @@
         "type.AMBGridSetGroupValues"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetGroupValues",
+        "path": "api/callables-services",
+        "anchor": "type-ambgridsetgroupvalues",
+        "slot": "param.groupValues"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetHeaderFilterValue.returns.return",
@@ -9474,7 +11385,14 @@
         "type.AMBGridSetHeaderFilterValue"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetHeaderFilterValue",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridsetheaderfiltervalue",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetPageSize.param.size",
@@ -9487,7 +11405,14 @@
         "type.AMBGridSetPageSize"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetPageSize",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridsetpagesize",
+        "slot": "param.size"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetPageSize.returns.return",
@@ -9500,7 +11425,14 @@
         "type.AMBGridSetPageSize"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetPageSize",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridsetpagesize",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetSearchFields.param.fields",
@@ -9513,7 +11445,14 @@
         "type.AMBGridSetSearchFields"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetSearchFields",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridsetsearchfields",
+        "slot": "param.fields"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridSetSearchOptions.param.options",
@@ -9526,7 +11465,14 @@
         "type.AMBGridSetSearchOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridSetSearchOptions",
+        "path": "api/callables-interaction",
+        "anchor": "type-ambgridsetsearchoptions",
+        "slot": "param.options"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridUpdateColumnDefinition.returns.return",
@@ -9539,7 +11485,14 @@
         "type.AMBGridUpdateColumnDefinition"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridUpdateColumnDefinition",
+        "path": "api/callables-columns",
+        "anchor": "type-ambgridupdatecolumndefinition",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridUpdateData.returns.return",
@@ -9552,7 +11505,14 @@
         "type.AMBGridUpdateData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridUpdateData",
+        "path": "api/callables-data",
+        "anchor": "type-ambgridupdatedata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridUpdateOrAddData.returns.return",
@@ -9565,7 +11525,14 @@
         "type.AMBGridUpdateOrAddData"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridUpdateOrAddData",
+        "path": "api/callables-data",
+        "anchor": "type-ambgridupdateoradddata",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBGridUpdateOrAddRow.returns.return",
@@ -9578,7 +11545,14 @@
         "type.AMBGridUpdateOrAddRow"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "callback.AMBGridUpdateOrAddRow",
+        "path": "api/callables-services",
+        "anchor": "type-ambgridupdateoraddrow",
+        "slot": "returns.return"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBPaginationOptions.property.mode",
@@ -9595,7 +11569,14 @@
         "type.AMBPaginationOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBPaginationOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambpaginationoptions",
+        "slot": "property.mode"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBSelectionColumnOptions.property.mode",
@@ -9611,7 +11592,14 @@
         "type.AMBSelectionColumnOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBSelectionColumnOptions",
+        "path": "api/types-table-behavior",
+        "anchor": "type-ambselectioncolumnoptions",
+        "slot": "property.mode"
+      }
     },
     {
       "id": "type.inline.src.lib.table.table-factory.js.AMBValidatorRegistrationOptions.property.dependsOn",
@@ -9624,7 +11612,14 @@
         "type.AMBValidatorRegistrationOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "type.AMBValidatorRegistrationOptions",
+        "path": "api/grid-controller",
+        "anchor": "type-ambvalidatorregistrationoptions",
+        "slot": "property.dependsOn"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.allOf.returns.return",
@@ -9639,7 +11634,15 @@
         "namespace.validators.allOf"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.allOf",
+        "path": "api/validators-advanced",
+        "anchor": "validator-allof",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.allowedValues.returns.return",
@@ -9657,7 +11660,15 @@
         "namespace.validators.allowedValues"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.allowedValues",
+        "path": "api/validators-advanced",
+        "anchor": "validator-allowedvalues",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.anyOf.returns.return",
@@ -9672,7 +11683,15 @@
         "namespace.validators.anyOf"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.anyOf",
+        "path": "api/validators-advanced",
+        "anchor": "validator-anyof",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.codiceFiscale.returns.return",
@@ -9686,7 +11705,15 @@
         "namespace.validators.codiceFiscale"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.codiceFiscale",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-codicefiscale",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.custom.param.options.dependsOn",
@@ -9704,7 +11731,14 @@
         "namespace.validators.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.validators.custom.option.options.dependsOn",
+        "path": "api/validators-advanced",
+        "anchor": "validator-custom-options-dependson",
+        "slot": "param.options.dependsOn"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.custom.param.options.scope",
@@ -9722,7 +11756,14 @@
         "namespace.validators.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.validators.custom.option.options.scope",
+        "path": "api/validators-advanced",
+        "anchor": "validator-custom-options-scope",
+        "slot": "param.options.scope"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.custom.returns.return",
@@ -9740,7 +11781,15 @@
         "namespace.validators.custom"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.custom",
+        "path": "api/validators-advanced",
+        "anchor": "validator-custom",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.date.param.options.format",
@@ -9765,7 +11814,14 @@
         "namespace.validators.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.validators.date.option.options.format",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-date-options-format",
+        "slot": "param.options.format"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.date.returns.return",
@@ -9790,7 +11846,15 @@
         "namespace.validators.date"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.date",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-date",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.decimal.returns.return",
@@ -9809,7 +11873,15 @@
         "namespace.validators.decimal"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.decimal",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-decimal",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.email.returns.return",
@@ -9823,7 +11895,15 @@
         "namespace.validators.email"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.email",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-email",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.iban.returns.return",
@@ -9837,7 +11917,15 @@
         "namespace.validators.iban"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.iban",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-iban",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.integer.returns.return",
@@ -9851,7 +11939,15 @@
         "namespace.validators.integer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.integer",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-integer",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.italianIban.returns.return",
@@ -9865,7 +11961,15 @@
         "namespace.validators.italianIban"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.italianIban",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-italianiban",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.max.returns.return",
@@ -9880,7 +11984,15 @@
         "namespace.validators.max"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.max",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-max",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.maxLength.returns.return",
@@ -9895,7 +12007,15 @@
         "namespace.validators.maxLength"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.maxLength",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-maxlength",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.min.returns.return",
@@ -9910,7 +12030,15 @@
         "namespace.validators.min"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.min",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-min",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.minLength.returns.return",
@@ -9925,7 +12053,15 @@
         "namespace.validators.minLength"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.minLength",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-minlength",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.number.returns.return",
@@ -9939,7 +12075,15 @@
         "namespace.validators.number"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.number",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-number",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.pattern.returns.return",
@@ -9954,7 +12098,15 @@
         "namespace.validators.pattern"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.pattern",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-pattern",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.range.returns.return",
@@ -9970,7 +12122,15 @@
         "namespace.validators.range"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.range",
+        "path": "api/validators-numeric-date",
+        "anchor": "validator-range",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.required.returns.return",
@@ -9984,7 +12144,15 @@
         "namespace.validators.required"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.required",
+        "path": "api/validators-basic-format",
+        "anchor": "validator-required",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.lib.validators.js.validators.unique.returns.return",
@@ -10003,7 +12171,15 @@
         "namespace.validators.unique"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "namespace.validators.unique",
+        "path": "api/validators-advanced",
+        "anchor": "validator-unique",
+        "slot": "returns.return",
+        "container": "factory"
+      }
     },
     {
       "id": "type.inline.src.ui.feedback-region.js.FeedbackRegion#show.param.options.type",
@@ -10020,7 +12196,14 @@
         "detail.FeedbackRegion.parameter.show.options"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.FeedbackRegion.option.show.options.type",
+        "path": "api/feedback-region",
+        "anchor": "ui-feedbackregion-show-options-type",
+        "slot": "param.options.type"
+      }
     },
     {
       "id": "type.inline.src.ui.lookup-dialog.js.LookupDialog#open.param.options.pagination.controls",
@@ -10059,7 +12242,14 @@
         "detail.LookupDialog.parameter.open.options"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "not-published",
+      "coverage": {
+        "kind": "indirect",
+        "symbol": "detail.LookupDialog.option.open.options.pagination.controls",
+        "path": "api/lookup-dialog",
+        "anchor": "ui-lookupdialog-open-options-pagination-controls",
+        "slot": "param.options.pagination.controls"
+      }
     },
     {
       "id": "type.LookupAfterDialogSelection",

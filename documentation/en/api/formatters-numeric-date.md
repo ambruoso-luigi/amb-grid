@@ -10,7 +10,7 @@ outline: [2, 3]
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.decimal(decimals?: number, options?: AMBNumberFormatterOptions): Function
+AMB.formatters.decimal(decimals?: number, options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Fixed-decimal numeric formatter.
@@ -26,7 +26,7 @@ The supplied Intl options override the default fraction digits; locale defaults 
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 
@@ -43,7 +43,7 @@ The supplied Intl options override the default fraction digits; locale defaults 
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.integer(options?: AMBNumberFormatterOptions): Function
+AMB.formatters.integer(options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Integer numeric formatter.
@@ -58,7 +58,7 @@ Uses the decimal formatter with zero default fraction digits; Intl options can o
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 
@@ -75,7 +75,7 @@ Uses the decimal formatter with zero default fraction digits; Intl options can o
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.currency(options?: AMBNumberFormatterOptions): Function
+AMB.formatters.currency(options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Currency formatter.
@@ -91,7 +91,7 @@ Defaults to <code>it-IT</code> and <code>EUR</code>; Intl options can override t
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 
@@ -111,7 +111,7 @@ Documentation signature (not executable):
 AMB.formatters.date(
   format?: 'dd/mm/yyyy'|'dd-mm-yyyy'|'dd.mm.yyyy'|'mm/dd/yyyy'|'mm-dd-yyyy'|'yyyy-mm-dd'|'yyyy/mm/dd'|'yyyymmdd'|'it'|'iso'|'legacy',
   options?: object
-): Function
+): (cell: unknown) => string|Date
 ```
 
 Date formatter using AMB date parsers.
@@ -127,7 +127,7 @@ Date formatter using AMB date parsers.
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string&#124;Date</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 
@@ -144,7 +144,7 @@ Date formatter using AMB date parsers.
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.percent(decimals?: number, options?: AMBNumberFormatterOptions): Function
+AMB.formatters.percent(decimals?: number, options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Percentage formatter using Intl.NumberFormat percent semantics.
@@ -160,7 +160,7 @@ The supplied Intl options override the default percent style and fraction digits
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 
@@ -177,7 +177,7 @@ The supplied Intl options override the default percent style and fraction digits
 Documentation signature (not executable):
 
 ```text
-AMB.formatters.percentFromRatio(ratioDecimalDigits?: number, options?: AMBNumberFormatterOptions): Function
+AMB.formatters.percentFromRatio(ratioDecimalDigits?: number, options?: AMBNumberFormatterOptions): (cell: unknown) => string
 ```
 
 Percentage formatter for values stored as ratios with fixed decimal precision.
@@ -196,7 +196,7 @@ zeros are hidden by default. Supplied Intl options override these defaults.
 
 ### Returns
 
-<code>Function</code> — Grid formatter function compatible with the internal table engine.
+<code>(cell: unknown) =&gt; string</code> — Grid formatter function compatible with the internal table engine.
 
 #### Further reading
 

@@ -14,7 +14,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.number(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -28,7 +28,7 @@ Valida i valori non vuoti come numeri JavaScript finiti.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -47,7 +47,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.integer(message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -61,7 +61,7 @@ Valida i valori non vuoti come numeri interi.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -80,7 +80,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.decimal(options?: object, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -99,7 +99,7 @@ Valida valori decimali non vuoti con limiti opzionali sul numero di cifre.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -118,7 +118,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.date(options?: object, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => {isValid: boolean, code?: string, message?: string},
 }
 ```
 
@@ -143,7 +143,7 @@ Valida le date usando il parser AMB delle date.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; &#123;isValid: boolean, code?: string, message?: string&#125;&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -162,7 +162,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.range(min: number|undefined, max: number|undefined, message: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -178,7 +178,7 @@ Valida valori numerici non vuoti entro limiti opzionali.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -197,7 +197,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.min(minValue: number, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -212,7 +212,7 @@ Valida valori numerici non vuoti rispetto a un minimo incluso.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 
@@ -231,7 +231,7 @@ Firma documentale (non eseguibile):
 ```text
 AMB.validators.max(maxValue: number, message?: string): {
   message: string,
-  validate: Function,
+  validate: (value?: unknown) => boolean,
 }
 ```
 
@@ -246,7 +246,7 @@ Valida valori numerici non vuoti rispetto a un massimo incluso.
 
 ### Valore restituito
 
-<code>&#123;message: string, validate: Function&#125;</code> — Oggetto validatore.
+<code>&#123;message: string, validate: (value?: unknown) =&gt; boolean&#125;</code> — Oggetto validatore.
 
 #### Approfondimenti
 

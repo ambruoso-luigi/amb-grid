@@ -70,7 +70,7 @@ Crea una sorgente dati per l'editor lookup specializzato. I risultati vengono co
 | <span id="lookup-options-cache"></span><code>options.cache</code> | <code>object</code> | No | — | Opzioni della cache. |
 | <span id="lookup-options-cache-enabled"></span><code>options.cache.enabled</code> | <code>boolean</code> | No | <code>true</code> | Abilita la cache in memoria. |
 | <span id="lookup-options-cache-ttl"></span><code>options.cache.ttl</code> | <code>number</code> | No | — | Durata della cache in millisecondi. |
-| <span id="lookup-options-cache-key"></span><code>options.cache.key</code> | <code>Function</code> | No | — | Funzione personalizzata per la chiave della cache che riceve i parametri normalizzati. |
+| <span id="lookup-options-cache-key"></span><code>options.cache.key</code> | <code>(params: LookupLoadParams) =&gt; unknown</code> | No | — | Funzione personalizzata per la chiave della cache che riceve i parametri normalizzati. |
 
 ## Metodi dell’oggetto restituito {#lookup-methods}
 

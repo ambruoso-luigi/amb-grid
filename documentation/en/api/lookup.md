@@ -73,7 +73,7 @@ Results are cached by query unless disabled. Editor calls pass <code>query</code
 | <span id="lookup-options-cache"></span><code>options.cache</code> | <code>object</code> | No | — | Cache options. |
 | <span id="lookup-options-cache-enabled"></span><code>options.cache.enabled</code> | <code>boolean</code> | No | <code>true</code> | Enable in-memory caching. |
 | <span id="lookup-options-cache-ttl"></span><code>options.cache.ttl</code> | <code>number</code> | No | — | Cache time to live in milliseconds. |
-| <span id="lookup-options-cache-key"></span><code>options.cache.key</code> | <code>Function</code> | No | — | Custom cache key function receiving normalized params. |
+| <span id="lookup-options-cache-key"></span><code>options.cache.key</code> | <code>(params: LookupLoadParams) =&gt; unknown</code> | No | — | Custom cache key function receiving normalized params. |
 
 ## Returned object methods {#lookup-methods}
 

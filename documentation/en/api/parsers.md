@@ -10,7 +10,7 @@ outline: [2, 3]
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.date(options?: object): {parse: Function}
+AMB.parsers.date(options?: object): {parse: (value?: unknown) => unknown}
 ```
 
 Create a strict date parser.
@@ -32,7 +32,7 @@ Invalid dates return <code>null</code>; empty values follow <code>allowEmpty</co
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 
@@ -49,7 +49,7 @@ Invalid dates return <code>null</code>; empty values follow <code>allowEmpty</co
 Documentation signature (not executable):
 
 ```text
-AMB.parsers.custom(parseFn: Function): {parse: Function}
+AMB.parsers.custom(parseFn: (value?: unknown) => unknown): {parse: (value?: unknown) => unknown}
 ```
 
 Create an application-defined parser for a domain-specific payload rule.
@@ -61,11 +61,11 @@ to the caller.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <span id="parser-custom-parsefn"></span><code>parseFn</code> | <code>Function</code> | Yes | Application callback receiving the input value. |
+| <span id="parser-custom-parsefn"></span><code>parseFn</code> | <code>(value?: unknown) =&gt; unknown</code> | Yes | Application callback receiving the input value. |
 
 ### Returns
 
-<code>&#123;parse: Function&#125;</code> — Parser object with a <code>parse(value)</code> method.
+<code>&#123;parse: (value?: unknown) =&gt; unknown&#125;</code> — Parser object with a <code>parse(value)</code> method.
 
 #### Further reading
 

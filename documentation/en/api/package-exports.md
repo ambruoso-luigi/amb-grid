@@ -31,6 +31,16 @@ Row state constants.
 
 Helper class for CRUD operations.
 
+Documentation signature (not executable):
+
+```text
+helper.addCellValidator(field: string, message: string, validateFn: (value: unknown, rowData: object, cell: unknown, helper: CrudHelper) => unknown, options?: { scope?: string, dependsOn?: string[] | "*" }): void
+helper.on(eventName: string, callback: (payload: unknown) => unknown): () => void
+helper.off(eventName: string, callback: (payload: unknown) => unknown): void
+```
+
+The validator receives the value, row data, cell and helper. A false result, or an object whose isValid property is false, indicates failure. Event callbacks receive the event payload; on returns a function that removes the same subscription, and off removes the supplied callback.
+
 <div class="amb-api-sources">
 
 [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/crud-helper.js#L1)
