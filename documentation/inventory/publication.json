@@ -7092,6 +7092,175 @@
           ]
         }
       ]
+    },
+    {
+      "id": "events-crud",
+      "path": "api/events-crud",
+      "title": "CRUD Events",
+      "titleIt": "Eventi CRUD",
+      "intro": "The CRUD channel uses `grid.onCrud` to subscribe. Remove a listener with `grid.offCrud` or the unsubscribe function returned by `grid.onCrud`.",
+      "introIt": "Il canale CRUD usa `grid.onCrud` per la sottoscrizione. Rimuovere il listener con `grid.offCrud` o con la funzione restituita da `grid.onCrud`.",
+      "sections": [
+        {
+          "id": "events-crud-contracts",
+          "title": "Event contracts",
+          "titleIt": "Contratti degli eventi",
+          "symbols": [
+            {
+              "id": "event.crud.cell-error",
+              "selected": true,
+              "published": true,
+              "anchor": "event-crud-cell-error"
+            },
+            {
+              "id": "event.crud.cell-error-cleared",
+              "selected": true,
+              "published": true,
+              "anchor": "event-crud-cell-error-cleared"
+            },
+            {
+              "id": "event.crud.dynamic",
+              "selected": true,
+              "published": true,
+              "anchor": "event-crud-dynamic"
+            },
+            {
+              "id": "event.crud.row-error",
+              "selected": true,
+              "published": true,
+              "anchor": "event-crud-row-error"
+            },
+            {
+              "id": "event.crud.row-error-cleared",
+              "selected": true,
+              "published": true,
+              "anchor": "event-crud-row-error-cleared"
+            },
+            {
+              "id": "event.crud.row-saved",
+              "selected": true,
+              "published": true,
+              "anchor": "event-crud-row-saved"
+            },
+            {
+              "id": "event.crud.row-state-changed",
+              "selected": true,
+              "published": true,
+              "anchor": "event-crud-row-state-changed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events-grid",
+      "path": "api/events-grid",
+      "title": "Grid Events",
+      "titleIt": "Eventi della griglia",
+      "intro": "Use `grid.on` and `grid.off` for controller-managed grid listeners. Event arguments depend on the underlying runtime.",
+      "introIt": "Usare `grid.on` e `grid.off` per i listener della griglia gestiti dal controller. Gli argomenti dipendono dal runtime sottostante.",
+      "sections": [
+        {
+          "id": "events-grid-contracts",
+          "title": "Event contracts",
+          "titleIt": "Contratti degli eventi",
+          "symbols": [
+            {
+              "id": "event.engine.cellEdited",
+              "selected": true,
+              "published": true,
+              "anchor": "event-engine-celledited"
+            },
+            {
+              "id": "event.engine.direct",
+              "selected": true,
+              "published": true,
+              "anchor": "event-engine-direct",
+              "notice": {
+                "en": "Advanced runtime access: direct listeners are outside controller-managed listener tracking; the application is responsible for their lifecycle.",
+                "it": "Accesso avanzato al runtime: i listener diretti non sono tracciati dal controller; la gestione del loro ciclo di vita spetta all’applicazione."
+              }
+            },
+            {
+              "id": "event.engine.dynamic",
+              "selected": true,
+              "published": true,
+              "anchor": "event-engine-dynamic"
+            },
+            {
+              "id": "event.engine.tableDestroyed",
+              "selected": true,
+              "published": true,
+              "anchor": "event-engine-tabledestroyed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events-image-viewer",
+      "path": "api/events-image-viewer",
+      "title": "Image Viewer Events",
+      "titleIt": "Eventi del visualizzatore immagini",
+      "intro": "Use `grid.onImageViewer` to subscribe and its returned function or `grid.offImageViewer` to unsubscribe. Each callback receives an independent snapshot.",
+      "introIt": "Usare `grid.onImageViewer` per iscriversi e la funzione restituita o `grid.offImageViewer` per annullare la sottoscrizione. Ogni callback riceve uno snapshot indipendente.",
+      "sections": [
+        {
+          "id": "events-image-viewer-contracts",
+          "title": "Event contracts",
+          "titleIt": "Contratti degli eventi",
+          "symbols": [
+            {
+              "id": "event.imageViewer.action",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-action"
+            },
+            {
+              "id": "event.imageViewer.closed",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-closed"
+            },
+            {
+              "id": "event.imageViewer.error",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-error"
+            },
+            {
+              "id": "event.imageViewer.imageChanged",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-imagechanged"
+            },
+            {
+              "id": "event.imageViewer.imageLoaded",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-imageloaded"
+            },
+            {
+              "id": "event.imageViewer.opened",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-opened"
+            },
+            {
+              "id": "event.imageViewer.panned",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-panned"
+            },
+            {
+              "id": "event.imageViewer.zoomed",
+              "selected": true,
+              "published": true,
+              "anchor": "event-imageviewer-zoomed"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

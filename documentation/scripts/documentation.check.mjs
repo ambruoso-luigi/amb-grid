@@ -305,7 +305,7 @@ test('VitePress headings do not collide with explicit API anchors', async () => 
     'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback', 'column-configuration',
     'editors-basic', 'editors-autocomplete-lookup', 'editors-large-text',
     'formatters-numeric-date', 'formatters-display', 'parsers', 'parsers-payload',
-    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup', 'multifield-lookup', 'lookup-dialog', 'confirm-dialog', 'feedback-region', 'search-filters-dialog'
+    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup', 'multifield-lookup', 'lookup-dialog', 'confirm-dialog', 'feedback-region', 'search-filters-dialog', 'events-crud', 'events-grid', 'events-image-viewer'
   ];
   for (const locale of ['it', 'en']) for (const page of pages) {
     const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
@@ -980,6 +980,13 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && (section.symbols.length || /^ui-.*-constructor$/.test(section.id)));
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
+        if (index.get(symbol.id)?.family === 'Events') {
+          assert.equal(index.get(symbol.id).classification, symbol.id === 'event.engine.direct' ? 'ADVANCED' : 'PUBLIC');
+          assert.ok(['event', 'event-channel', 'event-example'].includes(index.get(symbol.id).kind));
+          assert.equal(symbol.published, true);
+          if (index.get(symbol.id).classification === 'ADVANCED') assert.ok(symbol.notice?.en && symbol.notice.it);
+          continue;
+        }
         if (['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup', 'UI'].includes(index.get(symbol.id)?.family)) {
           assert.equal(index.get(symbol.id).classification, symbol.id === 'detail.LookupDialog.option.open.options.initialRenderLimit' ? 'LEGACY' : 'PUBLIC');
           if (index.get(symbol.id).classification === 'LEGACY') assert.ok(symbol.notice?.en && symbol.notice.it);
@@ -1038,6 +1045,12 @@ test('validates all real public inventories using one shared extraction', async 
   }
   assert.equal(normalized.ui.constructors.length, 4);
   assert.equal(normalized.ui.records.length, 72);
+  const eventEntries = [...index.values()].filter(entry => entry.family === 'Events');
+  assert.equal(eventEntries.length, 19);
+  assert.equal(eventEntries.filter(entry => entry.classification === 'PUBLIC').length, 18);
+  assert.equal(eventEntries.filter(entry => entry.classification === 'ADVANCED').length, 1);
+  assert.ok(eventEntries.every(entry => entry.documentation === 'published' && system.publication.resolve(entry.id)));
+  assert.equal(normalized.events.length, 19);
   const lookupMethods = new Map(normalized.lookupMethods.filter(record => record.kind === 'method').map(record => [record.contract.name, record.contract]));
   assert.equal(lookupMethods.get('getByKey').returns[0].originalType, 'object|null');
   assert.equal(normalized.lookupMethods.find(record => record.id === 'detail.lookup.parameter.getByKey.key').contract.originalType, 'unknown');
@@ -1275,6 +1288,12 @@ test('validates all real public inventories using one shared extraction', async 
         assert.ok(output.content.includes(index.get(symbol.id).kind === 'method' ? `{#${anchor}}` : `<span id="${anchor}"></span>`), symbol.id);
       }
       if (id === 'lookup-dialog') assert.ok(output.content.includes(locale === 'it' ? 'Opzione legacy: limita la visualizzazione senza paginazione.' : 'Legacy option: this limits non-paginated rendering.'));
+    }
+    for (const id of ['events-crud', 'events-grid', 'events-image-viewer']) {
+      const page = manifest.pages.find(item => item.id === id);
+      const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
+      assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
+      for (const section of page.sections) for (const symbol of section.symbols) assert.ok(output.content.includes(`{#${system.publication.resolve(symbol.id).anchor}}`), symbol.id);
     }
     const namespaceOutput = generated.find(item => item.path === `${locale}/api/amb-namespace.md`).content;
     for (const [page, names] of [['editors-basic', ['text', 'integer', 'decimal', 'date', 'checkbox', 'select']], ['editors-autocomplete-lookup', ['autocomplete', 'lookup']], ['editors-large-text', ['largetext']]]) for (const name of names) assert.ok(namespaceOutput.includes(`](${page}.md#editor-${name})`));

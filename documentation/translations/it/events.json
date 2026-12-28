@@ -1,0 +1,97 @@
+[
+  {
+    "id": "event.crud.cell-error-cleared.description",
+    "hash": "9a1361ae7584171547176c7486790844aadb3422f1c22e84bec7cecad1bce459",
+    "text": "Emesso quando viene rimosso un errore di cella. La callback riceve `row`, `cell`, `id`, `tempId`, `key` e `field`; la rimozione degli errori della riga può includere anche `message`."
+  },
+  {
+    "id": "event.crud.cell-error.description",
+    "hash": "94c2fa09696d40574713574ac3d352228e03d4fb7229da2a8a88dd4c52a18670",
+    "text": "Emesso quando viene registrato un errore di cella. La callback riceve un oggetto contenente `row`, `cell`, `id`, `tempId`, `key`, `field` e `message`."
+  },
+  {
+    "id": "event.crud.dynamic.description",
+    "hash": "13865e56a3a63d730eb31cbbd1cf8edf6ed90683b9a48be9f063affab3648d02",
+    "text": "Il canale CRUD accetta dinamicamente i nomi degli eventi; quelli elencati non costituiscono una lista chiusa. Gli argomenti dipendono dall’evento. Iscriversi con `onCrud` e rimuovere la callback con `offCrud` o la funzione restituita per annullare la sottoscrizione."
+  },
+  {
+    "id": "event.crud.row-error-cleared.description",
+    "hash": "b289782963652735c33465fd985fb45c788dd67c976d29c15212e11849bff382",
+    "text": "Emesso quando viene rimosso un errore di riga esistente. La callback riceve un oggetto contenente `row`, `id`, `tempId` e `key`."
+  },
+  {
+    "id": "event.crud.row-error.description",
+    "hash": "c2bdccb4151f251ba2ed0288b1575718a1f73dda7d73dd43f6c852fbf68f55b5",
+    "text": "Emesso quando viene registrato un errore di riga. La callback riceve un oggetto contenente `row`, `id`, `tempId`, `key` e `message`."
+  },
+  {
+    "id": "event.crud.row-saved.description",
+    "hash": "e6cbcf2e746040f80dacc831c595d7e6f98cf116f23e25eab443881e464fea46",
+    "text": "Emesso quando una riga salvata viene riconciliata, anche in caso di eliminazione fisica. La callback riceve un oggetto contenente `row`, `id`, `tempId`, `key` e `state`."
+  },
+  {
+    "id": "event.crud.row-state-changed.description",
+    "hash": "7f143d1033967153d5083751052be01547097d01c06fa2ace3b1e2df0a812263",
+    "text": "Emesso quando cambia lo stato di una riga. La callback riceve un oggetto contenente `row`, `id`, `tempId`, `key`, `previousState` e `nextState`."
+  },
+  {
+    "id": "event.engine.cellEdited.description",
+    "hash": "7eb028d81db86c29ca8541d2f7edec7f299276fa47ea42b08fff46eadb135b68",
+    "text": "Evento della griglia inoltrato dal motore sottostante dopo la modifica di una cella. La callback riceve il componente di cella del runtime. Iscriversi con `on` e rimuovere il listener con `off`."
+  },
+  {
+    "id": "event.engine.direct.description",
+    "hash": "eeccd6469f4438a4754f17be3388fd245ac861672dc8870a0388c756a8779645",
+    "text": "Le sottoscrizioni dirette al runtime usano `grid.table` e la relativa API degli eventi. Nomi e argomenti seguono il contratto runtime; l’applicazione ne gestisce la rimozione."
+  },
+  {
+    "id": "event.engine.dynamic.description",
+    "hash": "364886da714fec73be924fd6932f90d1453831128c9ca4954cea4672cd30d87f",
+    "text": "Il canale della griglia inoltra nomi di eventi runtime dinamici e relativi argomenti. Iscriversi con `on` e rimuovere i listener applicativi tracciati con `off`; il canale è distinto dagli eventi CRUD."
+  },
+  {
+    "id": "event.engine.tableDestroyed.description",
+    "hash": "526302abd524187a7da33cd47336cf14c2ffe2849d0a5076432570d10a017c50",
+    "text": "Evento della griglia inoltrato durante la distruzione della tabella. Il runtime lo emette senza argomenti. Iscriversi con `on` e rimuovere il listener con `off`."
+  },
+  {
+    "id": "event.imageViewer.action.description",
+    "hash": "7e9c480ee17cf969d72fdea938e986d314af320812a00d3d048b396bc58e4a6e",
+    "text": "Emesso per un’azione di dimensione effettiva; la callback riceve lo snapshot dell’azione descritto dal tipo di payload collegato."
+  },
+  {
+    "id": "event.imageViewer.closed.description",
+    "hash": "eb97bcb8e9972ad350deffbc0417f09650aed8ce2ebd410c393d3c739c5feb80",
+    "text": "Emesso alla chiusura della sessione del visualizzatore dopo la pulizia del contesto; la callback riceve uno snapshot della sessione."
+  },
+  {
+    "id": "event.imageViewer.error.description",
+    "hash": "d47f25892aaab20e41f67e6c54586abf8f4cbe4284600f37ee91b4ae0e7947a1",
+    "text": "Emesso quando l’immagine originale non è disponibile; la callback riceve uno snapshot dell’errore."
+  },
+  {
+    "id": "event.imageViewer.imageChanged.description",
+    "hash": "8dd38137b108cfb4dab10be2bce5578341c9733de641f9f2c5435af347151bff",
+    "text": "Emesso quando cambia l’immagine selezionata; la callback riceve uno snapshot della modifica."
+  },
+  {
+    "id": "event.imageViewer.imageLoaded.description",
+    "hash": "172c6e5f53f6f9332959e15fa229a1d2d98a4de7cc974f4df496042462ba4c69",
+    "text": "Emesso quando viene caricata l’immagine originale; la callback riceve uno snapshot del caricamento."
+  },
+  {
+    "id": "event.imageViewer.opened.description",
+    "hash": "85557abe4fbe73f851bb532d8cf0d0a572c45f35aa572e7740c4588b97b7c722",
+    "text": "Emesso quando si apre una sessione del visualizzatore; la callback riceve uno snapshot della sessione."
+  },
+  {
+    "id": "event.imageViewer.panned.description",
+    "hash": "4c76e7fc577432b78876f733a711bdbff01294d00f2c38da2ff3470acbf3f719",
+    "text": "Emesso quando cambia la posizione dell’immagine; la callback riceve uno snapshot dello spostamento."
+  },
+  {
+    "id": "event.imageViewer.zoomed.description",
+    "hash": "b4dc2ebca69fc4b6109956a7c5526e706990b54f63ce1b6be2cef014efa041bd",
+    "text": "Emesso quando cambia il rapporto di ingrandimento; la callback riceve uno snapshot dello zoom."
+  }
+]

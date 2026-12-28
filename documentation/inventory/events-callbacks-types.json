@@ -3678,7 +3678,7 @@
         "controller.offCrud"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.crud.cell-error-cleared",
@@ -3697,7 +3697,7 @@
         "controller.offCrud"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.crud.dynamic",
@@ -3712,7 +3712,7 @@
         "controller.offCrud"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.crud.row-error",
@@ -3730,7 +3730,7 @@
         "controller.offCrud"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.crud.row-error-cleared",
@@ -3748,7 +3748,7 @@
         "controller.offCrud"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.crud.row-saved",
@@ -3766,7 +3766,7 @@
         "controller.offCrud"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.crud.row-state-changed",
@@ -3784,7 +3784,7 @@
         "controller.offCrud"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.engine.cellEdited",
@@ -3799,7 +3799,7 @@
         "controller.off"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.engine.direct",
@@ -3813,7 +3813,7 @@
       ],
       "classification": "ADVANCED",
       "reason": "Direct subscriptions use the underlying runtime reference and are outside controller-managed listener tracking.",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.engine.dynamic",
@@ -3828,7 +3828,7 @@
         "controller.off"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.engine.tableDestroyed",
@@ -3843,7 +3843,7 @@
         "controller.off"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.action",
@@ -3860,7 +3860,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.closed",
@@ -3877,7 +3877,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.error",
@@ -3894,7 +3894,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.imageChanged",
@@ -3911,7 +3911,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.imageLoaded",
@@ -3928,7 +3928,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.opened",
@@ -3945,7 +3945,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.panned",
@@ -3962,7 +3962,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "event.imageViewer.zoomed",
@@ -3979,7 +3979,7 @@
         "controller.offImageViewer"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBAlertContent",

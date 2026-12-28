@@ -216,7 +216,12 @@ export function renderPage(page, locale, context = createReferenceContext({ page
         summary.push(...furtherReading(links, locale), ...sourceLinks(item, locale));
         out.push(summary.join('\n'));
       }
-      else throw new Error(`Unsupported contract: ${symbol.id}`);
+      else if (['event', 'event-channel', 'event-example'].includes(symbol.kind)) {
+        const outEvent = [`### ${code(item.name)} {#${symbol.anchor}}`, '', description(item.description), ''];
+        if (notice) outEvent.push(`> ${description(notice)}`, '');
+        outEvent.push(`${locale === 'it' ? 'Contratti correlati' : 'Related contracts'}: ${item.references.map(id => { const ref = context.resolveSymbol(page, id); return `[${code(id)}](${ref.href})`; }).join(', ')}`, '', ...sourceLinks(item, locale));
+        out.push(outEvent.join('\n'));
+      } else throw new Error(`Unsupported contract: ${symbol.id}`);
     }
   }
   if (page.references?.length) out.push(`## ${locale === 'it' ? 'Riferimenti correlati' : 'Related references'} {#related-references}`, '', ...page.references.map(id => { const reference = context.resolveSymbol(page, id); return `- [${code(reference.id)}](${reference.href})`; }), '');

@@ -1,7 +1,7 @@
 import { controllerPages } from './catalog.mjs';
 
 // Contract records are keyed by inventory IDs, never by a globally ambiguous name.
-const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'parameter', 'typedef', 'named-callback', 'callback', 'member', 'export']);
+const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'parameter', 'typedef', 'named-callback', 'callback', 'member', 'export', 'event', 'event-channel', 'event-example']);
 
 export function controllerEditorial(model) {
   const sections = Object.fromEntries(model.categories.filter(group => !group.pageId).map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
@@ -18,6 +18,11 @@ export function controllerEditorial(model) {
 
 export function controllerDocumentInputs(model, index) {
   const contracts = [];
+  for (const record of model.events || []) {
+    const entry = index.get(record.id);
+    if (!entry || entry.family !== 'Events' || entry.kind !== record.kind || entry.name !== record.contract.name) throw new Error(`Incompatible event contract: ${record.id}`);
+    contracts.push(record);
+  }
   for (const record of model.namespaceContracts || []) {
     const entry = index.get(record.id);
     if (!entry || ![['AMB Namespace', 'member'], ['Package Exports', 'export']].some(([family, kind]) => entry.family === family && entry.kind === kind) || entry.name !== record.contract.name) throw new Error(`Incompatible namespace contract: ${record.id}`);
