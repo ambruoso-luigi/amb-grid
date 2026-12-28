@@ -1,7 +1,7 @@
 import { posix } from 'node:path';
 import { explicitAnchors } from './check.mjs';
 
-const typeKinds = new Set(['typedef', 'named-callback', 'callback']);
+const typeKinds = new Set(['typedef', 'named-callback', 'callback', 'class-type', 'enum-type']);
 const visible = new Set(['PUBLIC', 'ADVANCED', 'RUNTIME_REFERENCE', 'LEGACY']);
 
 // Build from publication-derived document pages, never from a second catalog.

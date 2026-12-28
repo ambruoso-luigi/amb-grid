@@ -305,7 +305,7 @@ test('VitePress headings do not collide with explicit API anchors', async () => 
     'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback', 'column-configuration',
     'editors-basic', 'editors-autocomplete-lookup', 'editors-large-text',
     'formatters-numeric-date', 'formatters-display', 'parsers', 'parsers-payload',
-    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup', 'multifield-lookup', 'lookup-dialog', 'confirm-dialog', 'feedback-region', 'search-filters-dialog', 'events-crud', 'events-grid', 'events-image-viewer', 'callables-data', 'callables-columns', 'callables-interaction', 'callables-services', 'callables-lookup', 'callables-application', 'types-table-navigation', 'types-table-behavior', 'types-column-options', 'types-multifield-lookup', 'types-lookup', 'types-formatters-image'
+    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup', 'multifield-lookup', 'lookup-dialog', 'confirm-dialog', 'feedback-region', 'search-filters-dialog', 'events-crud', 'events-grid', 'events-image-viewer', 'callables-data', 'callables-columns', 'callables-interaction', 'callables-services', 'callables-lookup', 'callables-application', 'types-table-navigation', 'types-table-behavior', 'types-column-options', 'types-multifield-lookup', 'types-lookup', 'types-formatters-image', 'types-aggregates'
   ];
   for (const locale of ['it', 'en']) for (const page of pages) {
     const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
@@ -982,7 +982,7 @@ test('validates all real public inventories using one shared extraction', async 
         assert.equal(symbol.selected, true);
         if (page.id.startsWith('types-')) {
           assert.equal(index.get(symbol.id)?.family, 'Public Types');
-          assert.equal(index.get(symbol.id)?.kind, 'typedef');
+          assert.equal(index.get(symbol.id)?.kind, symbol.id === 'type.CrudHelper' ? 'class-type' : symbol.id === 'type.ROW_STATE' ? 'enum-type' : 'typedef');
           assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
           assert.equal(symbol.published, true);
           continue;
@@ -1070,9 +1070,13 @@ test('validates all real public inventories using one shared extraction', async 
   assert.ok(namedCallables.every(entry => entry.documentation === 'published' && system.publication.resolve(entry.id)));
   const namedTypes = [...index.values()].filter(entry => entry.family === 'Public Types' && entry.kind === 'typedef' && entry.classification === 'PUBLIC');
   assert.equal(namedTypes.length, 103);
-  assert.equal(namedTypes.filter(entry => system.publication.resolve(entry.id)).length, 101);
-  assert.deepEqual(namedTypes.filter(entry => !system.publication.resolve(entry.id)).map(entry => entry.id).sort(), ['type.AMBTableController', 'type.AMBTableOptions']);
-  assert.equal(system.publication.publishedIds.size, 1129);
+  assert.equal(namedTypes.filter(entry => system.publication.resolve(entry.id)).length, 103);
+  assert.equal(system.publication.publishedIds.size, 1133);
+  for (const [type, exported] of [['type.CrudHelper', 'export.CrudHelper'], ['type.ROW_STATE', 'export.ROW_STATE']]) {
+    assert.equal(index.get(type).source, index.get(exported).source);
+    assert.ok(system.publication.resolve(type));
+    assert.ok(system.publication.resolve(exported));
+  }
   const lookupMethods = new Map(normalized.lookupMethods.filter(record => record.kind === 'method').map(record => [record.contract.name, record.contract]));
   assert.equal(lookupMethods.get('getByKey').returns[0].originalType, 'object|null');
   assert.equal(normalized.lookupMethods.find(record => record.id === 'detail.lookup.parameter.getByKey.key').contract.originalType, 'unknown');
@@ -1328,6 +1332,16 @@ test('validates all real public inventories using one shared extraction', async 
       const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
       assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
       for (const section of page.sections) for (const symbol of section.symbols) assert.ok(output.content.includes(`{#${system.publication.resolve(symbol.id).anchor}}`), symbol.id);
+    }
+    {
+      const output = generated.find(item => item.path === `${locale}/api/types-aggregates.md`);
+      assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/api/types-aggregates.md`), 'utf8').replace(/\r\n/g, '\n'));
+      for (const id of ['type.AMBTableController', 'type.AMBTableOptions', 'type.CrudHelper', 'type.ROW_STATE']) assert.ok(output.content.includes(`{#${system.publication.resolve(id).anchor}}`));
+      for (const id of ['export.CrudHelper', 'export.ROW_STATE']) assert.ok(output.content.includes(`package-exports.md#${system.publication.resolve(id).anchor}`));
+      assert.ok(output.content.includes('controller-runtime-references.md#table'));
+      assert.ok(output.content.includes('table-general.md#selector'));
+      assert.ok(!output.content.includes('| Parameter | Type |'));
+      assert.ok(!output.content.includes('| Parametro | Tipo |'));
     }
     const namespaceOutput = generated.find(item => item.path === `${locale}/api/amb-namespace.md`).content;
     for (const [page, names] of [['editors-basic', ['text', 'integer', 'decimal', 'date', 'checkbox', 'select']], ['editors-autocomplete-lookup', ['autocomplete', 'lookup']], ['editors-large-text', ['largetext']]]) for (const name of names) assert.ok(namespaceOutput.includes(`](${page}.md#editor-${name})`));

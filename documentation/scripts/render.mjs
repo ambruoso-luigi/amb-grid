@@ -205,11 +205,14 @@ export function renderPage(page, locale, context = createReferenceContext({ page
       if (['method', 'function', 'factory'].includes(symbol.kind)) {
         if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.examples)) throw new Error(`Incomplete callable: ${symbol.id}`);
         out.push(block(item, locale, types, symbol.warnings || [], symbol.anchor, editorial.signaturePrefix || '', notice, links));
+      } else if (symbol.kind === 'typedef' && item.compactReferences) {
+        const refs = item.compactReferences.map(id => { const ref = context.resolveSymbol(page, id); return `- [${code(id)}](${ref.href})`; });
+        out.push([`### ${item.name} {#${symbol.anchor}}`, '', locale === 'it' ? 'Contratto aggregato: consultare le pagine API seguenti per proprietà, classificazioni e avvertenze.' : 'Aggregate contract: see the following API pages for properties, classifications and notices.', '', ...refs, '', ...sourceLinks(item, locale)].join('\n'));
       } else if (['typedef', 'named-callback', 'callback'].includes(symbol.kind)) {
         if (!Array.isArray(item.params) || !Array.isArray(item.returns) || !Array.isArray(item.properties) || ((item.params.length || ['named-callback', 'callback'].includes(symbol.kind)) && !item.returns[0]?.originalType) || (!item.type && !item.properties.length && !item.returns.length)) throw new Error(`Incomplete type: ${symbol.id}`);
         out.push(renderType(item, locale, types, symbol.anchor, notice, symbol.warnings, editorial.typeExamples !== false, links));
       } else if (['property', 'option'].includes(symbol.kind)) out.push(renderProperty(item, locale, types, symbol.anchor, notice, symbol.warnings, links, symbol.kind !== 'option'));
-      else if (['member', 'export'].includes(symbol.kind)) {
+      else if (['member', 'export', 'class-type', 'enum-type'].includes(symbol.kind)) {
         const summary = [`### ${item.displayName || item.name} {#${symbol.anchor}}`, ''];
         if (item.description) summary.push(description(item.description), '');
         if (item.canonicalId) {

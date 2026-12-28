@@ -84,7 +84,7 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 | <code>cell</code> | <code>object</code> | Yes |  |
 | <code>row</code> | <code>object</code> | Yes |  |
 | <code>column</code> | <code>object</code> | Yes |  |
-| <code>grid</code> | <code>AMBTableController</code> | Yes |  |
+| <code>grid</code> | [<code>AMBTableController</code>](types-aggregates.md#type-ambtablecontroller) | Yes |  |
 
 <div class="amb-api-sources">
 

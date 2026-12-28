@@ -91,6 +91,7 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Tipi Multifield Lookup' : 'Multifield Lookup Types', link: `/${lang}/api/types-multifield-lookup` },
     { text: lang === 'it' ? 'Tipi Lookup' : 'Lookup Types', link: `/${lang}/api/types-lookup` },
     { text: lang === 'it' ? 'Tipi dei formatter e delle immagini' : 'Formatter and Image Types', link: `/${lang}/api/types-formatters-image` },
+    { text: lang === 'it' ? 'Riferimenti ai tipi aggregatori' : 'Aggregate Type References', link: `/${lang}/api/types-aggregates` },
     { text: 'Multifield Lookup', link: `/${lang}/api/multifield-lookup` },
     { text: lang === 'it' ? 'Navigazione e modifica' : 'Navigation and Editing', link: `/${lang}/api/table-navigation-editing` },
     { text: lang === 'it' ? 'Paginazione, ricerca e selezione' : 'Pagination, Search and Selection', link: `/${lang}/api/table-pagination-search-selection` },

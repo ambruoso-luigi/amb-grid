@@ -31,7 +31,7 @@ Accesso avanzato compatibile al livello CRUD. Per i normali report e payload di 
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>crud</code> | <code>CrudHelper</code> | Sì | Accesso avanzato compatibile al livello CRUD. Per i normali report e payload di salvataggio preferire i metodi diretti del controller. |
+| <code>crud</code> | [<code>CrudHelper</code>](types-aggregates.md#type-crudhelper) | Sì | Accesso avanzato compatibile al livello CRUD. Per i normali report e payload di salvataggio preferire i metodi diretti del controller. |
 
 <div class="amb-api-sources">
 

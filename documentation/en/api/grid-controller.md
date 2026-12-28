@@ -807,7 +807,7 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 | <code>value</code> | <code>unknown</code> | Yes | Cell value to validate. |
 | <code>rowData</code> | <code>object</code> | Yes | Current row data. |
 | <code>cell</code> | <code>unknown</code> | Yes | Runtime cell component. |
-| <code>helper</code> | <code>CrudHelper</code> | Yes | AMB CRUD helper instance. |
+| <code>helper</code> | [<code>CrudHelper</code>](types-aggregates.md#type-crudhelper) | Yes | AMB CRUD helper instance. |
 
 <code>boolean&#124;AMBGridValidationResult</code> — Whether the value is valid.
 

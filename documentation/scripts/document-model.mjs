@@ -1,7 +1,11 @@
 import { controllerPages } from './catalog.mjs';
 
 // Contract records are keyed by inventory IDs, never by a globally ambiguous name.
-const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'parameter', 'typedef', 'named-callback', 'callback', 'member', 'export', 'event', 'event-channel', 'event-example']);
+const supportedKinds = new Set(['method', 'function', 'factory', 'property', 'option', 'parameter', 'typedef', 'named-callback', 'callback', 'member', 'export', 'event', 'event-channel', 'event-example', 'class-type', 'enum-type']);
+const aggregateReferences = {
+  AMBTableController: ['controller.destroy', 'controller.updateOrAddRow', 'controller.getAjaxUrl', 'controller.getRowData', 'controller.getColumnDefinitions', 'controller.editCell', 'controller.hasErrors', 'controller.setSearchQuery', 'controller.getPage', 'controller.getSelectedRows', 'controller.navigatePrev', 'controller.offCrud', 'controller.getHistoryUndoSize', 'controller.getGroupedData', 'controller.getHtml', 'controller.openImageViewer', 'controller.showRowPopup', 'controller.getColumns', 'controller.addRange', 'controller.getSheetDefinitions', 'controller.getGroups', 'controller.table'],
+  AMBTableOptions: ['table.selector', 'table.keyboardNavigation', 'table.pagination', 'table.rowActionColumn']
+};
 
 export function controllerEditorial(model) {
   const sections = Object.fromEntries(model.categories.filter(group => !group.pageId).map(group => [group.id, { title: group.title, titleIt: group.titleIt }]));
@@ -27,6 +31,12 @@ export function controllerDocumentInputs(model, index) {
     const entry = index.get(record.id);
     if (!entry || ![['AMB Namespace', 'member'], ['Package Exports', 'export']].some(([family, kind]) => entry.family === family && entry.kind === kind) || entry.name !== record.contract.name) throw new Error(`Incompatible namespace contract: ${record.id}`);
     contracts.push(record);
+  }
+  for (const [name, kind] of [['CrudHelper', 'class-type'], ['ROW_STATE', 'enum-type']]) {
+    const entry = index.get(`type.${name}`), target = index.get(`export.${name}`);
+    const exported = model.namespaceContracts.find(record => record.id === `export.${name}`);
+    if (!entry || !target || entry.kind !== kind || entry.source !== target.source || !exported) throw new Error(`Incompatible exported type alias: ${name}`);
+    contracts.push({ id: entry.id, kind, contract: { name, source: exported.contract.source, line: exported.contract.line, canonicalId: target.id, canonicalLabel: name } });
   }
   for (const record of model.tableOptions || []) {
     const entry = index.get(record.id);
@@ -55,7 +65,10 @@ export function controllerDocumentInputs(model, index) {
     if (candidates.length > 1) throw new Error(`Ambiguous controller type contract: ${contract.name}`);
     // The existing normalizer can collect additional referenced types; only
     // inventoried contracts are candidates and the manifest decides publication.
-    if (candidates.length === 1) contracts.push({ id: candidates[0].id, kind: candidates[0].kind, contract, warnings: model.warnings.filter(warning => warning.method === contract.name) });
+    if (candidates.length === 1) {
+      const compact = aggregateReferences[contract.name];
+      contracts.push({ id: candidates[0].id, kind: candidates[0].kind, contract: compact ? { name: contract.name, source: contract.source, line: contract.line, compactReferences: compact } : contract, warnings: model.warnings.filter(warning => warning.method === contract.name) });
+    }
   }
   const editorial = { 'grid-controller': controllerEditorial(model) };
   for (const page of controllerPages) editorial[page.id] = { title: page.title, titleIt: page.titleIt, ...(page.intro ? { intro: page.intro, introIt: page.introIt } : {}), signaturePrefix: 'grid', sections: Object.fromEntries(page.sections.map(section => [section.id, { title: section.title, titleIt: section.titleIt, ...(section.grouped ? { grouped: true } : {}) }])) };

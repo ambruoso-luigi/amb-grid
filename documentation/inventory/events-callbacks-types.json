@@ -5944,7 +5944,7 @@
         "Promise"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBTableMessages",
@@ -6031,7 +6031,7 @@
         "HTMLElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBTablePassthroughOptions",
@@ -6233,7 +6233,7 @@
         "type.AMBTableController"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.external.Date",
@@ -10160,7 +10160,7 @@
         "export.ROW_STATE"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.SavePayload",

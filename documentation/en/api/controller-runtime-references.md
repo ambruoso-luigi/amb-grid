@@ -31,7 +31,7 @@ Advanced, compatible access to the CRUD layer. Prefer direct controller methods 
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>crud</code> | <code>CrudHelper</code> | Yes | Advanced, compatible access to the CRUD layer. Prefer direct controller methods for normal reports and save payloads. |
+| <code>crud</code> | [<code>CrudHelper</code>](types-aggregates.md#type-crudhelper) | Yes | Advanced, compatible access to the CRUD layer. Prefer direct controller methods for normal reports and save payloads. |
 
 <div class="amb-api-sources">
 

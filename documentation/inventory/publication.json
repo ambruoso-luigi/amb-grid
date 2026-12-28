@@ -8530,6 +8530,52 @@
           ]
         }
       ]
+    },
+    {
+      "id": "types-aggregates",
+      "path": "api/types-aggregates",
+      "title": "Aggregate Type References",
+      "titleIt": "Riferimenti ai tipi aggregatori",
+      "sections": [
+        {
+          "id": "aggregate-types",
+          "title": "Grid contracts",
+          "titleIt": "Contratti della griglia",
+          "symbols": [
+            {
+              "id": "type.AMBTableController",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambtablecontroller"
+            },
+            {
+              "id": "type.AMBTableOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambtableoptions"
+            }
+          ]
+        },
+        {
+          "id": "aggregate-export-aliases",
+          "title": "Exported runtime contracts",
+          "titleIt": "Contratti runtime esportati",
+          "symbols": [
+            {
+              "id": "type.CrudHelper",
+              "selected": true,
+              "published": true,
+              "anchor": "type-crudhelper"
+            },
+            {
+              "id": "type.ROW_STATE",
+              "selected": true,
+              "published": true,
+              "anchor": "type-row_state"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

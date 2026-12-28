@@ -90,7 +90,8 @@ export function publication(model, index = loadIndex(), manifest = loadPublicati
     const tableOption = ['Table Options', 'Column Options', 'Editing Options'].includes(entry.family) && entry.kind === 'option';
     const factoryDetail = ['editors', 'formatters', 'parsers', 'validators', 'date', 'lookup', 'multifieldLookup', 'UI'].includes(entry.family) && ['parameter', 'option', 'method'].includes(entry.kind);
     const event = entry.family === 'Events' && ['event', 'event-channel', 'event-example'].includes(entry.kind);
-    if (!method && !type && !property) { if (symbol.published && !namespaceEntry && !packageExport && !tableOption && !factoryDetail && !event) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
+    const exportAlias = ['type.CrudHelper', 'type.ROW_STATE'].includes(entry.id) && ['class-type', 'enum-type'].includes(entry.kind);
+    if (!method && !type && !property) { if (symbol.published && !namespaceEntry && !packageExport && !tableOption && !factoryDetail && !event && !exportAlias) throw new Error(`Unsupported controller renderer symbol: ${symbol.id}`); continue; }
     if (symbol.published && symbol.anchor !== `${type ? 'type-' : ''}${entry.name.toLowerCase()}`) throw new Error(`Controller renderer anchor differs from manifest: ${symbol.id}`);
     if (symbol.selected) (method ? selectedMethods : type ? selectedTypes : selectedProperties).add(entry.name);
     if (symbol.published) (method ? publishedMethods : type ? publishedTypes : publishedProperties).add(entry.name);

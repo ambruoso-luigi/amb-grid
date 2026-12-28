@@ -44,7 +44,7 @@ const typeSection = page.sections.find(section => section.id === 'related-types'
 if (!typeSection) throw new Error('Missing related types section');
 export const relatedTypes = {};
 const publishedTypes = pages.flatMap(item => item.sections.flatMap(section => section.symbols))
-  .filter(symbol => symbol.published && /^(type|callback)\./.test(symbol.id));
+  .filter(symbol => symbol.published && /^(type|callback)\./.test(symbol.id) && !['type.CrudHelper', 'type.ROW_STATE'].includes(symbol.id));
 for (const symbol of publishedTypes) {
   const entry = entries.find(item => item.id === symbol.id);
   if (!entry || !['typedef', 'named-callback'].includes(entry.kind)) throw new Error(`Invalid related type ${symbol.id}`);
