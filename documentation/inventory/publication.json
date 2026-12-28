@@ -6585,107 +6585,128 @@
             {
               "id": "detail.LookupDialog.method.open",
               "published": true,
-              "anchor": "ui-lookupdialog-open"
+              "anchor": "ui-lookupdialog-open",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.parameter.open.options",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options"
+              "anchor": "ui-lookupdialog-open-options",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.title",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-title"
+              "anchor": "ui-lookupdialog-open-options-title",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.columns",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-columns"
+              "anchor": "ui-lookupdialog-open-options-columns",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.columns[].field",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-columns-field"
+              "anchor": "ui-lookupdialog-open-options-columns-field",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.columns[].title",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-columns-title"
+              "anchor": "ui-lookupdialog-open-options-columns-title",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.columns[].width",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-columns-width"
+              "anchor": "ui-lookupdialog-open-options-columns-width",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.data",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-data"
+              "anchor": "ui-lookupdialog-open-options-data",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.valueField",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-valuefield"
+              "anchor": "ui-lookupdialog-open-options-valuefield",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.searchPlaceholder",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-searchplaceholder"
+              "anchor": "ui-lookupdialog-open-options-searchplaceholder",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.searchFields",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-searchfields"
+              "anchor": "ui-lookupdialog-open-options-searchfields",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.width",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-width"
+              "anchor": "ui-lookupdialog-open-options-width",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.closeOnBackdropClick",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-closeonbackdropclick"
+              "anchor": "ui-lookupdialog-open-options-closeonbackdropclick",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.pagination",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-pagination"
+              "anchor": "ui-lookupdialog-open-options-pagination",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.pagination.enabled",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-pagination-enabled"
+              "anchor": "ui-lookupdialog-open-options-pagination-enabled",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.pagination.pageSize",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-pagination-pagesize"
+              "anchor": "ui-lookupdialog-open-options-pagination-pagesize",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.pagination.controls",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-pagination-controls"
+              "anchor": "ui-lookupdialog-open-options-pagination-controls",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.pagination.alwaysVisible",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-pagination-alwaysvisible"
+              "anchor": "ui-lookupdialog-open-options-pagination-alwaysvisible",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.pagination.hideWhenSinglePage",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-pagination-hidewhensinglepage"
+              "anchor": "ui-lookupdialog-open-options-pagination-hidewhensinglepage",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.pageSize",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-pagesize"
+              "anchor": "ui-lookupdialog-open-options-pagesize",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.destroyOnClose",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-destroyonclose"
+              "anchor": "ui-lookupdialog-open-options-destroyonclose",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.initialRenderLimit",
@@ -6694,47 +6715,56 @@
               "notice": {
                 "en": "Legacy option: this limits non-paginated rendering. Prefer pagination.",
                 "it": "Opzione legacy: limita la visualizzazione senza paginazione. Preferire la paginazione."
-              }
+              },
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.noResultsText",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-noresultstext"
+              "anchor": "ui-lookupdialog-open-options-noresultstext",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.selectText",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-selecttext"
+              "anchor": "ui-lookupdialog-open-options-selecttext",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.cancelText",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-canceltext"
+              "anchor": "ui-lookupdialog-open-options-canceltext",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.columns[].visible",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-columns-visible"
+              "anchor": "ui-lookupdialog-open-options-columns-visible",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.option.open.options.columns[].formatter",
               "published": true,
-              "anchor": "ui-lookupdialog-open-options-columns-formatter"
+              "anchor": "ui-lookupdialog-open-options-columns-formatter",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.method.close",
               "published": true,
-              "anchor": "ui-lookupdialog-close"
+              "anchor": "ui-lookupdialog-close",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.parameter.close.value",
               "published": true,
-              "anchor": "ui-lookupdialog-close-value"
+              "anchor": "ui-lookupdialog-close-value",
+              "selected": true
             },
             {
               "id": "detail.LookupDialog.method.destroy",
               "published": true,
-              "anchor": "ui-lookupdialog-destroy"
+              "anchor": "ui-lookupdialog-destroy",
+              "selected": true
             }
           ]
         }
@@ -6756,22 +6786,26 @@
             {
               "id": "detail.ConfirmDialog.parameter.options",
               "published": true,
-              "anchor": "ui-confirmdialog-options"
+              "anchor": "ui-confirmdialog-options",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.option.options.title",
               "published": true,
-              "anchor": "ui-confirmdialog-options-title"
+              "anchor": "ui-confirmdialog-options-title",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.option.options.confirmText",
               "published": true,
-              "anchor": "ui-confirmdialog-options-confirmtext"
+              "anchor": "ui-confirmdialog-options-confirmtext",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.option.options.cancelText",
               "published": true,
-              "anchor": "ui-confirmdialog-options-canceltext"
+              "anchor": "ui-confirmdialog-options-canceltext",
+              "selected": true
             }
           ]
         },
@@ -6783,37 +6817,44 @@
             {
               "id": "detail.ConfirmDialog.method.confirm",
               "published": true,
-              "anchor": "ui-confirmdialog-confirm"
+              "anchor": "ui-confirmdialog-confirm",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.parameter.confirm.options",
               "published": true,
-              "anchor": "ui-confirmdialog-confirm-options"
+              "anchor": "ui-confirmdialog-confirm-options",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.option.confirm.options.title",
               "published": true,
-              "anchor": "ui-confirmdialog-confirm-options-title"
+              "anchor": "ui-confirmdialog-confirm-options-title",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.option.confirm.options.message",
               "published": true,
-              "anchor": "ui-confirmdialog-confirm-options-message"
+              "anchor": "ui-confirmdialog-confirm-options-message",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.option.confirm.options.confirmText",
               "published": true,
-              "anchor": "ui-confirmdialog-confirm-options-confirmtext"
+              "anchor": "ui-confirmdialog-confirm-options-confirmtext",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.option.confirm.options.cancelText",
               "published": true,
-              "anchor": "ui-confirmdialog-confirm-options-canceltext"
+              "anchor": "ui-confirmdialog-confirm-options-canceltext",
+              "selected": true
             },
             {
               "id": "detail.ConfirmDialog.method.destroy",
               "published": true,
-              "anchor": "ui-confirmdialog-destroy"
+              "anchor": "ui-confirmdialog-destroy",
+              "selected": true
             }
           ]
         }
@@ -6835,12 +6876,14 @@
             {
               "id": "detail.FeedbackRegion.parameter.options",
               "published": true,
-              "anchor": "ui-feedbackregion-options"
+              "anchor": "ui-feedbackregion-options",
+              "selected": true
             },
             {
               "id": "detail.FeedbackRegion.option.options.className",
               "published": true,
-              "anchor": "ui-feedbackregion-options-classname"
+              "anchor": "ui-feedbackregion-options-classname",
+              "selected": true
             }
           ]
         },
@@ -6852,37 +6895,44 @@
             {
               "id": "detail.FeedbackRegion.method.show",
               "published": true,
-              "anchor": "ui-feedbackregion-show"
+              "anchor": "ui-feedbackregion-show",
+              "selected": true
             },
             {
               "id": "detail.FeedbackRegion.parameter.show.options",
               "published": true,
-              "anchor": "ui-feedbackregion-show-options"
+              "anchor": "ui-feedbackregion-show-options",
+              "selected": true
             },
             {
               "id": "detail.FeedbackRegion.option.show.options.type",
               "published": true,
-              "anchor": "ui-feedbackregion-show-options-type"
+              "anchor": "ui-feedbackregion-show-options-type",
+              "selected": true
             },
             {
               "id": "detail.FeedbackRegion.option.show.options.title",
               "published": true,
-              "anchor": "ui-feedbackregion-show-options-title"
+              "anchor": "ui-feedbackregion-show-options-title",
+              "selected": true
             },
             {
               "id": "detail.FeedbackRegion.option.show.options.message",
               "published": true,
-              "anchor": "ui-feedbackregion-show-options-message"
+              "anchor": "ui-feedbackregion-show-options-message",
+              "selected": true
             },
             {
               "id": "detail.FeedbackRegion.method.clear",
               "published": true,
-              "anchor": "ui-feedbackregion-clear"
+              "anchor": "ui-feedbackregion-clear",
+              "selected": true
             },
             {
               "id": "detail.FeedbackRegion.method.destroy",
               "published": true,
-              "anchor": "ui-feedbackregion-destroy"
+              "anchor": "ui-feedbackregion-destroy",
+              "selected": true
             }
           ]
         }
@@ -6910,112 +6960,134 @@
             {
               "id": "detail.SearchFiltersDialog.method.open",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open"
+              "anchor": "ui-searchfiltersdialog-open",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.parameter.open.options",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options"
+              "anchor": "ui-searchfiltersdialog-open-options",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.title",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-title"
+              "anchor": "ui-searchfiltersdialog-open-options-title",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.columns",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-columns"
+              "anchor": "ui-searchfiltersdialog-open-options-columns",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.columns[].field",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-columns-field"
+              "anchor": "ui-searchfiltersdialog-open-options-columns-field",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.columns[].title",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-columns-title"
+              "anchor": "ui-searchfiltersdialog-open-options-columns-title",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.columns[].selected",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-columns-selected"
+              "anchor": "ui-searchfiltersdialog-open-options-columns-selected",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.selectAllText",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-selectalltext"
+              "anchor": "ui-searchfiltersdialog-open-options-selectalltext",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.applyText",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-applytext"
+              "anchor": "ui-searchfiltersdialog-open-options-applytext",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.cancelText",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-canceltext"
+              "anchor": "ui-searchfiltersdialog-open-options-canceltext",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.searchInText",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-searchintext"
+              "anchor": "ui-searchfiltersdialog-open-options-searchintext",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.caseSensitive",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-casesensitive"
+              "anchor": "ui-searchfiltersdialog-open-options-casesensitive",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.caseSensitiveText",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-casesensitivetext"
+              "anchor": "ui-searchfiltersdialog-open-options-casesensitivetext",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.wholeWord",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-wholeword"
+              "anchor": "ui-searchfiltersdialog-open-options-wholeword",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.open.options.wholeWordText",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-open-options-wholewordtext"
+              "anchor": "ui-searchfiltersdialog-open-options-wholewordtext",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.method.close",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-close"
+              "anchor": "ui-searchfiltersdialog-close",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.parameter.close.value",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-close-value"
+              "anchor": "ui-searchfiltersdialog-close-value",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.close.value.applied",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-close-value-applied"
+              "anchor": "ui-searchfiltersdialog-close-value-applied",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.close.value.selectedFields",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-close-value-selectedfields"
+              "anchor": "ui-searchfiltersdialog-close-value-selectedfields",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.close.value.caseSensitive",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-close-value-casesensitive"
+              "anchor": "ui-searchfiltersdialog-close-value-casesensitive",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.option.close.value.wholeWord",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-close-value-wholeword"
+              "anchor": "ui-searchfiltersdialog-close-value-wholeword",
+              "selected": true
             },
             {
               "id": "detail.SearchFiltersDialog.method.destroy",
               "published": true,
-              "anchor": "ui-searchfiltersdialog-destroy"
+              "anchor": "ui-searchfiltersdialog-destroy",
+              "selected": true
             }
           ]
         }
