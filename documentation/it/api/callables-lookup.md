@@ -79,7 +79,7 @@ type AMBMultifieldDependentColumn = (field: string, columnOptions?: AMBMultifiel
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
 | <code>field</code> | <code>string</code> | Sì | Nome del campo dipendente configurato. |
-| <code>columnOptions</code> | <code>AMBMultifieldDependentColumnOptions</code> | No | Opzioni alternative per la colonna dipendente. |
+| <code>columnOptions</code> | [<code>AMBMultifieldDependentColumnOptions</code>](types-multifield-lookup.md#type-ambmultifielddependentcolumnoptions) | No | Opzioni alternative per la colonna dipendente. |
 
 <div class="amb-api-sources">
 
@@ -115,7 +115,7 @@ type AMBMultifieldMasterColumn = (columnOptions?: AMBMultifieldMasterColumnOptio
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>columnOptions</code> | <code>AMBMultifieldMasterColumnOptions</code> | No | Opzioni alternative per la colonna master. |
+| <code>columnOptions</code> | [<code>AMBMultifieldMasterColumnOptions</code>](types-multifield-lookup.md#type-ambmultifieldmastercolumnoptions) | No | Opzioni alternative per la colonna master. |
 
 <div class="amb-api-sources">
 
@@ -209,7 +209,7 @@ type LookupInvalidCodeHandler = (options: LookupInvalidCodeContext) => void;
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>options</code> | <code>LookupInvalidCodeContext</code> | Sì | Contesto del codice lookup non valido. |
+| <code>options</code> | [<code>LookupInvalidCodeContext</code>](types-lookup.md#type-lookupinvalidcodecontext) | Sì | Contesto del codice lookup non valido. |
 
 <div class="amb-api-sources">
 
@@ -227,7 +227,7 @@ type LookupLoader = (params: LookupLoadParams) => Array.<object|string>|Promise<
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>params</code> | <code>LookupLoadParams</code> | Sì | Parametri normalizzati di caricamento lookup. |
+| <code>params</code> | [<code>LookupLoadParams</code>](types-lookup.md#type-lookuploadparams) | Sì | Parametri normalizzati di caricamento lookup. |
 
 <code>Array.&lt;object&#124;string&gt;&#124;Promise&lt;Array.&lt;object&#124;string&gt;&gt;</code> — Suggerimenti lookup.
 
@@ -247,7 +247,7 @@ type LookupOpenDialogHandler = (options: LookupOpenDialogContext) => void;
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>options</code> | <code>LookupOpenDialogContext</code> | Sì | Contesto di apertura della finestra lookup. |
+| <code>options</code> | [<code>LookupOpenDialogContext</code>](types-lookup.md#type-lookupopendialogcontext) | Sì | Contesto di apertura della finestra lookup. |
 
 <div class="amb-api-sources">
 

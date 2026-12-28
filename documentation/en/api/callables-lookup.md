@@ -79,7 +79,7 @@ type AMBMultifieldDependentColumn = (field: string, columnOptions?: AMBMultifiel
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | <code>field</code> | <code>string</code> | Yes | Configured dependent field name. |
-| <code>columnOptions</code> | <code>AMBMultifieldDependentColumnOptions</code> | No | Dependent column overrides. |
+| <code>columnOptions</code> | [<code>AMBMultifieldDependentColumnOptions</code>](types-multifield-lookup.md#type-ambmultifielddependentcolumnoptions) | No | Dependent column overrides. |
 
 <div class="amb-api-sources">
 
@@ -115,7 +115,7 @@ type AMBMultifieldMasterColumn = (columnOptions?: AMBMultifieldMasterColumnOptio
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>columnOptions</code> | <code>AMBMultifieldMasterColumnOptions</code> | No | Master column overrides. |
+| <code>columnOptions</code> | [<code>AMBMultifieldMasterColumnOptions</code>](types-multifield-lookup.md#type-ambmultifieldmastercolumnoptions) | No | Master column overrides. |
 
 <div class="amb-api-sources">
 
@@ -211,7 +211,7 @@ type LookupInvalidCodeHandler = (options: LookupInvalidCodeContext) => void;
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>options</code> | <code>LookupInvalidCodeContext</code> | Yes | Invalid lookup code context. |
+| <code>options</code> | [<code>LookupInvalidCodeContext</code>](types-lookup.md#type-lookupinvalidcodecontext) | Yes | Invalid lookup code context. |
 
 <div class="amb-api-sources">
 
@@ -229,7 +229,7 @@ type LookupLoader = (params: LookupLoadParams) => Array.<object|string>|Promise<
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>params</code> | <code>LookupLoadParams</code> | Yes | Normalized lookup load parameters. |
+| <code>params</code> | [<code>LookupLoadParams</code>](types-lookup.md#type-lookuploadparams) | Yes | Normalized lookup load parameters. |
 
 <code>Array.&lt;object&#124;string&gt;&#124;Promise&lt;Array.&lt;object&#124;string&gt;&gt;</code> — Lookup suggestions.
 
@@ -249,7 +249,7 @@ type LookupOpenDialogHandler = (options: LookupOpenDialogContext) => void;
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>options</code> | <code>LookupOpenDialogContext</code> | Yes | Lookup dialog opening context. |
+| <code>options</code> | [<code>LookupOpenDialogContext</code>](types-lookup.md#type-lookupopendialogcontext) | Yes | Lookup dialog opening context. |
 
 <div class="amb-api-sources">
 

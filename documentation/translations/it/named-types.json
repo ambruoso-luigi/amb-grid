@@ -1,0 +1,512 @@
+[
+  {
+    "id": "type.AMBCellEditingOptions.properties.mouseTrigger",
+    "hash": "3cc4ff3a99ae00c0d86fa688ed17adcc772658d72d1309de7b9c32334f02db56",
+    "text": "Controlla come l’interazione con il puntatore avvia la modifica della cella. Per impostazione predefinita un clic porta il focus sulla cella per la navigazione e un doppio clic avvia la modifica."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessageOptions.properties.className",
+    "hash": "04ca823ff8447522095f1b7e35b48c489d92b180211a264199cbf38ae2d52f4a",
+    "text": "Classi CSS separate da spazi per questo messaggio; se omesse, rimane la presentazione standard."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessageOptions.properties.enabled",
+    "hash": "f77d1c2a7658f96625251134d2d534036caf548e06398dfad0634eb8950ce8f4",
+    "text": "Sovrascrive il valore globale di questo canale; non può sovrascrivere la disattivazione generale della tabella."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessageOptions.properties.title",
+    "hash": "30aa1ce06743f29bebd022b594b2d2d43724a601e5e12b1a06b75a8c12f53aae",
+    "text": "Titolo in testo semplice; se omesso, rimane il titolo standard del canale."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessagesOptions.properties.largeTextPreviews",
+    "hash": "1acc37c825266bb6fdaebe0ad674127061de745a3b86f653aa91743b515d7368",
+    "text": "Presentazione delle anteprime dei testi lunghi e limite opzionale della lunghezza del messaggio."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessagesOptions.properties.lookupDescriptions",
+    "hash": "25e0e80230fa8f9f76e7ab0b54cf94b88f9cfc825bb90da2cdbfd533572eb7e8",
+    "text": "Presentazione della descrizione lookup; rispetta showDescription:false dell'editor."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessagesOptions.properties.validationErrors",
+    "hash": "3228262f71590095e0779d3c4c1dbf827d8c8232503e9f75dd13f1ddd4931169",
+    "text": "Presentazione degli errori di validazione."
+  },
+  {
+    "id": "type.AMBColumnLargeTextPreviewOptions.properties.className",
+    "hash": "9183698e1e10b3880f7262ea393392968c248aac341862a322c7a31183745b95",
+    "text": "Classi CSS separate da spazi per questo messaggio."
+  },
+  {
+    "id": "type.AMBColumnLargeTextPreviewOptions.properties.enabled",
+    "hash": "8e07d38a5095a58f73a27752a1697602e932756b6374b82a38be7cdbc2fcf053",
+    "text": "Sovrascrive il valore globale per i testi lunghi; non può sovrascrivere la disattivazione generale della tabella."
+  },
+  {
+    "id": "type.AMBColumnLargeTextPreviewOptions.properties.maxLength",
+    "hash": "75d03bc000d4fe44f1425d2622db97f73a9389f33b3df43ad12a4f99935c5e5a",
+    "text": "Intero positivo che limita la lunghezza del messaggio flottante, inclusi i puntini di sospensione finali quando viene troncato. Se omesso o non valido, viene mantenuto il testo completo; le anteprime delle celle e il contenuto degli editor restano invariati."
+  },
+  {
+    "id": "type.AMBColumnLargeTextPreviewOptions.properties.title",
+    "hash": "51fa69403dca47bd7dd809c9648fceac8059498015fc67501a3ca4b5b7557b6e",
+    "text": "Titolo in testo semplice; il valore predefinito è il titolo standard per i testi lunghi."
+  },
+  {
+    "id": "type.AMBColumnValidationOptions.description",
+    "hash": "c11fdca993b606f4b912edffb23bb4d3269ba5b2a8252ebd2ef09192db664ef3",
+    "text": "Le chiavi stringa aggiuntive accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBErrorStyleOptions.properties.highlightRowOnCellError",
+    "hash": "5a285e3b488019f40b8324ee8bbffc4d6532410eda302aea03cf815a8c67851b",
+    "text": "Evidenzia una riga quando una sua cella presenta un errore."
+  },
+  {
+    "id": "type.AMBFloatingMessagesOptions.properties.enabled",
+    "hash": "8051734cb799fbbf523f04b546b2d9ec031e2d5555d9feb8aa89eb0c87d4ef91",
+    "text": "Abilita tutti i canali dei messaggi flottanti."
+  },
+  {
+    "id": "type.AMBFloatingMessagesOptions.properties.largeTextPreviews",
+    "hash": "e4d9906198e3e78d49f8d314a9c396ccf323f2204beb6078a21f3085c7af52bb",
+    "text": "Mostra le anteprime dei testi lunghi al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "type.AMBFloatingMessagesOptions.properties.lookupDescriptions",
+    "hash": "04c94e93495022273c671b032017945e322e32b6505f89502ca95442ef979ef5",
+    "text": "Mostra le descrizioni lookup al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "type.AMBFloatingMessagesOptions.properties.searchFilterStatus",
+    "hash": "3f09ee6c10e9444ab5a0e2d192f9b1300855c25f040f1259b16ff2e71d728862",
+    "text": "Mostra i messaggi di stato dei filtri di ricerca al passaggio del puntatore."
+  },
+  {
+    "id": "type.AMBFloatingMessagesOptions.properties.validationErrors",
+    "hash": "6f604a834a66d0e29961ba0e1e240cc8c24736c2b14202565960ade35957530e",
+    "text": "Mostra gli errori di validazione al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationBindings.properties.auxiliary",
+    "hash": "dc89248f58a2e80691b7bb1ceabe960370ff5715162c94c23fdb34ed8b207287",
+    "text": "Attiva un controllo ausiliario della cella, come una finestra Lookup."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationBindings.properties.next",
+    "hash": "902ad7dc4af77ba5d7906248e9d40afbba363d99cf2e892a4b44d1e74d122384",
+    "text": "Cella dati successiva in Navigation; conferma la modifica e apre il successivo editor disponibile in Editing."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationBindings.properties.previous",
+    "hash": "b581af064994333d1d14e2951fd214ef77c5f02cbe492d6ff8ad22b38b2a500d",
+    "text": "Cella dati precedente in Navigation; conferma la modifica e apre il precedente editor disponibile in Editing."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationContext.properties.state",
+    "hash": "2feb409dfbf1dd7d6357bbae417b8503431e00ffee9cef157e45f912c3eb3158",
+    "text": "Stato di interazione iniziale, acquisito prima della gestione del tasto o della chiusura di un editor."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationOptions.properties.bindings",
+    "hash": "f9cbe2f082cff117ae128357c33ed792409ad87d3af19ec217076a5b23c3670b",
+    "text": "Associazioni esatte dei tasti. Quando abilitate, next/previous spostano il focus tra i dati navigabili in Navigation e confermano la modifica aprendo il successivo editor disponibile in Editing, anche tra righe e pagine locali. I dati di sola lettura restano navigabili; i controlli gestiti e gli editor ausiliari mantengono il comportamento dedicato."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationOptions.properties.enabled",
+    "hash": "a2ac1c9432977d7f6ff72b4f41ce3be753379137dce082f78c5db1759396cded",
+    "text": "Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano le scorciatoie storiche Tab/Shift+Tab e Alt+Page, mentre associazioni e hook personalizzati sono disabilitati."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationOptions.properties.resolveNavigation",
+    "hash": "63ac2771d475e2e5163d4504dc81b02f318722ad1a1082023b8d522cf172d602",
+    "text": "Fornisce una destinazione direzionale nella stessa griglia. Celle nulle o non valide usano la geometria; gli errori lanciati vengono propagati. TypeScript: <code>(context: AMBKeyboardNavigationContext &amp; {direction: 'up'|'down'|'left'|'right'}) =&gt; object|undefined|null</code>."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationOptions.properties.shouldHandle",
+    "hash": "f21ad7bb314feff83c66e89d369957afd2166ac8637909b083714ab5afb105d9",
+    "text": "Chiamata solo quando è abilitata per le azioni configurabili, comprese conferma e annullamento standard dell’editor inline durante la modifica; false lascia invariato l’evento. Non viene chiamata per le scorciatoie di pagina o il flusso Tab legacy. TypeScript: <code>(context: AMBKeyboardNavigationContext) =&gt; boolean</code>."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationState.description",
+    "hash": "86ab41a1a617e884253bdf2b7a35c5f909aa6dccf9720bb0f577232fbfbbb9b9",
+    "text": "La navigazione porta il focus sulle celle dati visibili, comprese quelle in sola lettura, senza modificarle. La modalità di modifica possiede un editor attivo; le azioni sequenziali mantengono tale modalità dopo la conferma. La modalità ausiliaria descrive l’interazione con un popup, una finestra o un controllo di cella supportato."
+  },
+  {
+    "id": "type.AMBMultifieldDependentColumnOptions.description",
+    "hash": "c11fdca993b606f4b912edffb23bb4d3269ba5b2a8252ebd2ef09192db664ef3",
+    "text": "Le chiavi stringa aggiuntive accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBMultifieldDependentField.description",
+    "hash": "072ffb2c4fddecf32214f499770e9ea688e960ca171b76e931dd7c214ad936d0",
+    "text": "Configurazione del campo dipendente. Per la colonna nella finestra lookup, lookupWidth prevale quando è truthy; altrimenti viene usato width. Entrambi sono valori in pixel senza un valore predefinito esplicito. Un lookupWidth pari a zero usa width. Questi campi non impostano la larghezza della colonna nella griglia. Le chiavi stringa aggiuntive accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBMultifieldEditorOptions.description",
+    "hash": "c11fdca993b606f4b912edffb23bb4d3269ba5b2a8252ebd2ef09192db664ef3",
+    "text": "Le chiavi stringa aggiuntive accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBMultifieldMasterColumnOptions.description",
+    "hash": "c11fdca993b606f4b912edffb23bb4d3269ba5b2a8252ebd2ef09192db664ef3",
+    "text": "Le chiavi stringa aggiuntive accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBMultifieldMasterField.description",
+    "hash": "b6427bb90298e8406a684724950c29ec6801bb490a745bd47d9435c713efafa9",
+    "text": "Configurazione del campo master. Quando autocomplete è abilitato, autoCompleteMinChars imposta la lunghezza minima della query (predefinita 1; anche 0 usa 1), mentre autoCompleteOnTab controlla l’accettazione del miglior suggerimento con Tab, anche con una richiesta in attesa (predefinito true). Se false, Tab mantiene il prefisso digitato. Impostare autocomplete a false omette questi valori predefiniti; editorOptions di masterColumn può sovrascriverli o abilitarli. Per la colonna nella finestra lookup, lookupWidth prevale quando è truthy; altrimenti si usa width. Entrambi sono valori in pixel senza un valore predefinito esplicito. Un lookupWidth pari a zero usa width. Questi campi non impostano la larghezza della colonna nella griglia. Le chiavi stringa aggiuntive accettano valori sconosciuti."
+  },
+  {
+    "id": "type.AMBNumberFormatterOptions.description",
+    "hash": "c18d8570bae58b7153af0b4747ed4ff24a39a7a6b254be4a7c36b66f34b0328e",
+    "text": "Opzioni Intl per la formattazione numerica, con impostazione locale o elenco di preferenze facoltativo. La locale predefinita è `it-IT`; nel formatter di valuta la valuta predefinita è `EUR`. Le opzioni Intl possono sovrascrivere stile e cifre frazionarie predefiniti del formatter."
+  },
+  {
+    "id": "type.AMBPaginationOptions.properties.enabled",
+    "hash": "228bd06cae1fbc1830e6a843cc81820d62ffc5609c8c7f8900ba4ba96ec7a92a",
+    "text": "Abilita la paginazione AMB configurata come oggetto."
+  },
+  {
+    "id": "type.AMBPaginationOptions.properties.mode",
+    "hash": "eedc147296671df0b3bd5c4d1323832bbb78c8c7309b52e7a434021736db2166",
+    "text": "Modalità di paginazione del motore."
+  },
+  {
+    "id": "type.AMBPaginationOptions.properties.pageSize",
+    "hash": "84e8285cb902fc0e385da0be688f2d8e663367a4b6030ecae27d8cc924d5cc55",
+    "text": "Dimensione della pagina nel motore."
+  },
+  {
+    "id": "type.AMBPaginationOptions.properties.pageSizeSelector",
+    "hash": "867f4d7fe5c4bf89a9bd7de84aba35d707d40545a247b169adf7cfeaa7d95431",
+    "text": "Scelte della dimensione della pagina nel motore."
+  },
+  {
+    "id": "type.AMBRowActionColumnActions.properties.delete",
+    "hash": "f8ca2252a3ab869170ac1044f4765e0dbc725f9fa4be5965400dfc45e6938802",
+    "text": "Mostra l'eliminazione per le righe non modificate e salvate."
+  },
+  {
+    "id": "type.AMBRowActionColumnActions.properties.removeNew",
+    "hash": "17987c3d5699595f9e229f36f0511127d7cf86b45058aa7f36f39bb9ca6b4407",
+    "text": "Mostra la rimozione per le nuove righe."
+  },
+  {
+    "id": "type.AMBRowActionColumnActions.properties.rollback",
+    "hash": "7e44f7555aca9084bea85ab350afd3c5d420f16a049f7b238c00b1d0c93a2fb8",
+    "text": "Mostra il ripristino per le righe modificate ed eliminate."
+  },
+  {
+    "id": "type.AMBRowActionColumnIcons.properties.delete",
+    "hash": "244c0de7cef0d124eaae0a4549fea2217b76b38df2addf57abc75c2417572907",
+    "text": "Testo o icona personalizzati per il pulsante di eliminazione."
+  },
+  {
+    "id": "type.AMBRowActionColumnIcons.properties.removeNew",
+    "hash": "7fed034047da3e3c0c38f3fc6fa4032bbc0dcc890484caf9ad1db32b052b3c6d",
+    "text": "Testo o icona personalizzati per il pulsante di rimozione delle nuove righe."
+  },
+  {
+    "id": "type.AMBRowActionColumnIcons.properties.rollback",
+    "hash": "68ed8f5a7b48e4972d441f517923e7f835d728f731aec04388292d5f09955ce7",
+    "text": "Testo o icona personalizzati per il pulsante di ripristino."
+  },
+  {
+    "id": "type.AMBRowActionColumnLabels.properties.delete",
+    "hash": "bff636fc926af9c7599762e6f68df6549e8480e16c00602a9e8cca8c1935c329",
+    "text": "Etichetta del pulsante di eliminazione."
+  },
+  {
+    "id": "type.AMBRowActionColumnLabels.properties.removeNew",
+    "hash": "fb8a31b729e0d94724604815f6b45989c40eb4ee3776863b2916aa4b3d6f641e",
+    "text": "Etichetta del pulsante di rimozione delle nuove righe."
+  },
+  {
+    "id": "type.AMBRowActionColumnLabels.properties.rollback",
+    "hash": "bed1e95e49f37191ac7c6b1f9f0a0e1660253b2ee36d19b9e8fc188468040f5a",
+    "text": "Etichetta del pulsante di ripristino."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.actions",
+    "hash": "d54c823e492441fe77d467bfebb2e85700e08c69b065dd3146d017ceab4b5ab3",
+    "text": "Indicatori di visibilità delle azioni."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.confirmDeleteMessage",
+    "hash": "99f08b537a64ffa473e4f7188d19e70a9543ffaad387b58f11ea412ae86e5c24",
+    "text": "Testo di conferma prima di eliminare una riga non modificata."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.confirmProvider",
+    "hash": "e2c25442641c38a1924da6e72fa81010889cea7da84f310d44f9bb8058e87e32",
+    "text": "Funzione asincrona personalizzata per la conferma."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.confirmRemoveNewMessage",
+    "hash": "0bd3d2efae58fadaffeb2d16ff73f443a83677de9ba937e214d7ab79b23e3060",
+    "text": "Testo di conferma prima di rimuovere una riga non salvata."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.confirmRollbackMessage",
+    "hash": "d6564a3df79518fed18e7a3a9507ea8bb7456162ec3880be5b16a24c89dd2bb6",
+    "text": "Testo di conferma prima di ripristinare una riga modificata."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.enabled",
+    "hash": "b209275694ffbca16b3443cd1f3898b65573740d440134f69f17c856b008d7e1",
+    "text": "Aggiunge la colonna gestita per le azioni sulle righe."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.icons",
+    "hash": "403726063aad89c14d0b1b7aec5159c1c5cd4df5020045ae446167ecaf3dde25",
+    "text": "Testi o icone personalizzati per i pulsanti delle azioni."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.labels",
+    "hash": "cb7229c81a6c21fb6d19a6a079a8b7f85560916c15148bd5b37f1ecb3c90706e",
+    "text": "Etichette aria-label personalizzate per i pulsanti delle azioni."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.properties.width",
+    "hash": "28f4135a61e7211f7d90bc2c59da85e3969c1606f2e0bacb9ab268dfbd820b72",
+    "text": "Larghezza della colonna delle azioni sulle righe."
+  },
+  {
+    "id": "type.AMBSearchFilterOptions.properties.enabled",
+    "hash": "c73b0b1b1482f65a8c7b9f08616463c3c27934e627f04c05e47680bd6cc87499",
+    "text": "Mostra il pulsante dei filtri."
+  },
+  {
+    "id": "type.AMBSearchOptions.properties.caseSensitive",
+    "hash": "7705559e63e8d131c4c4ff96a6f81ef4ac608e824638a8e5f3c66fb3d4381ec6",
+    "text": "Distingue maiuscole e minuscole nella ricerca."
+  },
+  {
+    "id": "type.AMBSearchOptions.properties.enabled",
+    "hash": "ce9ee83c51bba03aeec9060e0fdcf48d420801c28a49761ac722e5e527960aca",
+    "text": "Mostra la barra di ricerca."
+  },
+  {
+    "id": "type.AMBSearchOptions.properties.filters",
+    "hash": "59ea71439076fb44e89ffccc52dc7a79ba76172c85c345adcb0aca6809030267",
+    "text": "Opzioni dei filtri per i campi di ricerca."
+  },
+  {
+    "id": "type.AMBSearchOptions.properties.placeholder",
+    "hash": "b222828aef9a2d85bdc6b00fa515ec78c1aac014f5dac489ea67acb21e4242d6",
+    "text": "Testo segnaposto del campo di ricerca."
+  },
+  {
+    "id": "type.AMBSearchOptions.properties.wholeWord",
+    "hash": "1d7be8ef0ffe11bb85bdd8e1b5ba2d0597c6a8c345912eb6345cc0bf4fff58ad",
+    "text": "Cerca la query come parola o frase completa."
+  },
+  {
+    "id": "type.AMBSelectionColumnOptions.properties.enabled",
+    "hash": "b8ba415b22c8f0df229c72e3103c13ccd6c8b00c49158070750da350ef64366b",
+    "text": "Aggiunge una colonna di selezione delle righe."
+  },
+  {
+    "id": "type.AMBSelectionColumnOptions.properties.mode",
+    "hash": "28e096c74cb93d095f394234f096e97c5c83653e3dcfa775e09171a51dfd40ac",
+    "text": "Modalità di selezione."
+  },
+  {
+    "id": "type.AMBSelectionColumnOptions.properties.width",
+    "hash": "b889d281191687650d2f22e1d68d26f06faf83c9dd7cd1751f1b7cb572e3f1a8",
+    "text": "Larghezza della colonna di selezione."
+  },
+  {
+    "id": "type.AMBTableMessages.properties.required",
+    "hash": "8a1640b84ab762b73f2446156ec39b7f38695a4451bfcbd8a28e602e9b50ce31",
+    "text": "Messaggio predefinito per i campi obbligatori."
+  },
+  {
+    "id": "type.AMBToolbarOptions.properties.buttons",
+    "hash": "83ea8d0ada8a7da565a8e70f40752888d5e11bc1e168911e8c051a6129717ece",
+    "text": "Identificativi integrati o definizioni semplici di pulsanti personalizzati."
+  },
+  {
+    "id": "type.AMBToolbarOptions.properties.enabled",
+    "hash": "75c3c70ab7a0e58323b7296f30c9920e862f8f5a0dd33cd09e2127aebdc3ebd5",
+    "text": "Mostra la barra degli strumenti."
+  },
+  {
+    "id": "type.AMBToolbarOptions.properties.onAdd",
+    "hash": "bf767ec08c18da8bd9c886bcfd99ff00e5f0058560b6ae7cdbf1c9c508c0c08f",
+    "text": "Callback applicativa che riceve `{ grid, event }`."
+  },
+  {
+    "id": "type.AMBToolbarOptions.properties.onPayload",
+    "hash": "5dc43ec2ebcee8bddc098b0c53820c5d360c0dc3ce48b4dbf573a7a7e40a724f",
+    "text": "Callback applicativa che riceve `{ grid, payload, event }`."
+  },
+  {
+    "id": "type.AMBToolbarOptions.properties.onReload",
+    "hash": "bf767ec08c18da8bd9c886bcfd99ff00e5f0058560b6ae7cdbf1c9c508c0c08f",
+    "text": "Callback applicativa che riceve `{ grid, event }`."
+  },
+  {
+    "id": "type.AMBToolbarOptions.properties.onSave",
+    "hash": "5dc43ec2ebcee8bddc098b0c53820c5d360c0dc3ce48b4dbf573a7a7e40a724f",
+    "text": "Callback applicativa che riceve `{ grid, payload, event }`."
+  },
+  {
+    "id": "type.AMBToolbarOptions.properties.onValidate",
+    "hash": "bf767ec08c18da8bd9c886bcfd99ff00e5f0058560b6ae7cdbf1c9c508c0c08f",
+    "text": "Callback applicativa che riceve `{ grid, event }`."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.fit",
+    "hash": "72a5e93aad29e7bef6930602889bba7139bebb96eba4f21df9dee6250322b812",
+    "text": "Modalità di dimensionamento della miniatura."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.height",
+    "hash": "b63cba51aa009d81736981ce3aa92acd46fa29ad42cd8ec84c4e95e2012a7f22",
+    "text": "Altezza della miniatura in pixel."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.locale",
+    "hash": "9b8dce079c185319a22b0408e00943f489ce7d9400ed9bd72c8743fed83f198a",
+    "text": "Lingua dei messaggi della libreria per le immagini; i valori non supportati generano TypeError. Testo alternativo e didascalie applicative restano invariati. Per cambiarla, creare un nuovo formatter e aggiornare la colonna."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.openOn",
+    "hash": "6941080f502a6ceeeffd380b88be4dab180cc1692663b3f80ae9fedae78e10cb",
+    "text": "Apre il visualizzatore con un doppio clic o tocco sulla cella, oppure immediatamente con un singolo clic o tocco. Enter e Space funzionano in entrambe le modalità."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.preview",
+    "hash": "f3f54226f66bf5fbae14cec3b3941352c0924f2bd500ecfd7c6acbef2df7378d",
+    "text": "Mostra la prima immagine al passaggio del puntatore o al focus da tastiera."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.viewer",
+    "hash": "935913e77d90bca8ed0d944d6a21116524d6af152f64357d9f85bb2bbfb1b54f",
+    "text": "Abilita dalla cella la visualizzazione di una singola immagine o di una galleria."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.viewerClass",
+    "hash": "7d259e20ceca20a670430425b72a6c741976f6cb1c691e92b42a90f539d71ce0",
+    "text": "Nomi di classi CSS ASCII separati da spazi, ciascuno iniziante con una lettera, un trattino basso oppure un trattino seguito da uno di questi; i caratteri successivi possono essere lettere, cifre, trattini bassi o trattini. Applicati al contenitore del visualizzatore della sessione; abilitano la variabile CSS --amb-image-viewer-controls-height. Le classi AMB documentate sono punti di personalizzazione pubblici."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.viewerContext",
+    "hash": "b91b596dd9c25a1e10d1f8cfc13da4a632f7b04124deaf39f6ab40d5bf6a1339",
+    "text": "Contenuto applicativo opzionale inserito nel pannello contestuale una volta per apertura del visualizzatore; contenuto e pulizia sono gestiti dall'applicazione. Ignorato quando viewer è false. Restituire null per il visualizzatore ordinario; gli errori di inizializzazione vengono registrati e viene usato il visualizzatore ordinario."
+  },
+  {
+    "id": "type.ImageFormatterOptions.properties.width",
+    "hash": "93c88eaa93e7726488f6f442ed7c3d853c16c06e7522938ec6e435b70761be23",
+    "text": "Larghezza della miniatura in pixel."
+  },
+  {
+    "id": "type.ImageViewerContextResult.properties.cleanup",
+    "hash": "541edb8fbbe04056683f29946a9c4eea4fa919bf0ae11fa4ae710e74c94ef143",
+    "text": "Chiamata una volta al termine della sessione del visualizzatore. TypeScript: <code>() =&gt; void</code>."
+  },
+  {
+    "id": "type.ImageViewerContextResult.properties.element",
+    "hash": "0cc6e2f595cdfea9e1d7b701e6f5f15f14ab98bbd6cec599570b0f8742e6c957",
+    "text": "Contenuto gestito dall’applicazione e mostrato nella finestra del visualizzatore."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.properties.cell",
+    "hash": "c540d90162db8c589c127d6ff5f7344986ac67c43e7520fd060011dec1bd7fb9",
+    "text": "Componente della cella della griglia."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.properties.context",
+    "hash": "b03ca8a6b2032ece82f793568b48937735bd5d44344bd2ddcfac4997e1e203b3",
+    "text": "Contesto di caricamento lookup."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.properties.field",
+    "hash": "53d18ec6f4304a767f25ccb2029e8443f3ce615020ab058768b3797e8292dbbb",
+    "text": "Campo corrente della griglia, quando disponibile."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.properties.lookupInstance",
+    "hash": "59d6f551e99e8bf05edd0294a7060f1b8f27db5b4d657c6abf6a41a47bf4ee9e",
+    "text": "Istanza lookup creata con `AMB.lookup`."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.properties.message",
+    "hash": "45bf2ad2002994f4a331e27daae8c4b060f60dd992329719ad78c11b2ab2c0d8",
+    "text": "Messaggio di validazione per il valore non valido."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.properties.rowData",
+    "hash": "9414c7eb834b5e846b1ad21ad4529caaca4c9872bdf1a1d47f22e90f498cd7b4",
+    "text": "Dati della riga corrente, quando disponibili."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.properties.value",
+    "hash": "221419af2727d12bc37040ec28ed8300a82c20e843bdc63366a6b1f8ade7a208",
+    "text": "Valore lookup non valido."
+  },
+  {
+    "id": "type.LookupLoadParams.description",
+    "hash": "141352e469a866bff160f10d3db9729b22bf0c4337ebb883e16b0ce1811ddd6d",
+    "text": "Parametri normalizzati passati a un caricatore lookup."
+  },
+  {
+    "id": "type.LookupLoadParams.properties.context",
+    "hash": "b7f98ee62b4df1474e8be765753543ef68a108d424a8eff80240b438a35a5d51",
+    "text": "Contesto della chiamata o contesto predefinito configurato."
+  },
+  {
+    "id": "type.LookupLoadParams.properties.field",
+    "hash": "688364e7614e4734c1b3918a16f76d2651ab9f977b789066f4bed96a4ed7aff4",
+    "text": "Campo corrente della griglia quando chiamato da un editor."
+  },
+  {
+    "id": "type.LookupLoadParams.properties.query",
+    "hash": "444d9902d73bc4daac282e642b5addd6fa0525c1a7ae38adf87ca486202bafa0",
+    "text": "Query lookup normalizzata. Le query assenti, null e undefined diventano una stringa vuota."
+  },
+  {
+    "id": "type.LookupLoadParams.properties.rowData",
+    "hash": "831a89d6e1e3706f7f96f1c61e28c2d950e40ad6496d2b7241b50d6956bb985c",
+    "text": "Dati correnti della riga della griglia quando chiamato da un editor."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.properties.cancel",
+    "hash": "c7612be1fc6b90df55905b503d5f2a584968acdd181604d89e082e2cad635fe0",
+    "text": "Annulla e chiude l’editor."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.properties.context",
+    "hash": "b03ca8a6b2032ece82f793568b48937735bd5d44344bd2ddcfac4997e1e203b3",
+    "text": "Contesto di caricamento lookup."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.properties.field",
+    "hash": "53d18ec6f4304a767f25ccb2029e8443f3ce615020ab058768b3797e8292dbbb",
+    "text": "Campo corrente della griglia, quando disponibile."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.properties.lookupInstance",
+    "hash": "59d6f551e99e8bf05edd0294a7060f1b8f27db5b4d657c6abf6a41a47bf4ee9e",
+    "text": "Istanza lookup creata con `AMB.lookup`."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.properties.rowData",
+    "hash": "9414c7eb834b5e846b1ad21ad4529caaca4c9872bdf1a1d47f22e90f498cd7b4",
+    "text": "Dati della riga corrente, quando disponibili."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.properties.success",
+    "hash": "e5e334c5e9c1024d8d0dcc4fa8e407eb132318bc40bdd65d5be80e227b4164dd",
+    "text": "Conferma il valore selezionato e chiude l’editor."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.properties.value",
+    "hash": "e100dba2c6135ad755d4d1f84929dba71eec5a099b952f8737dfd5312ee79651",
+    "text": "Valore lookup corrente."
+  }
+]

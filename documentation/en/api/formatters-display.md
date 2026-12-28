@@ -26,7 +26,7 @@ the context dimensions can restore the image to its fitted size.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| <span id="formatter-image-options"></span><code>options</code> | <code>ImageFormatterOptions</code> | No | <code>&#123;&#125;</code> | Image presentation options. |
+| <span id="formatter-image-options"></span><code>options</code> | [<code>ImageFormatterOptions</code>](types-formatters-image.md#type-imageformatteroptions) | No | <code>&#123;&#125;</code> | Image presentation options. |
 | <span id="formatter-image-options-width"></span><code>options.width</code> | <code>number</code> | No | <code>48</code> | Thumbnail width in pixels. |
 | <span id="formatter-image-options-height"></span><code>options.height</code> | <code>number</code> | No | <code>68</code> | Thumbnail height in pixels. |
 | <span id="formatter-image-options-fit"></span><code>options.fit</code> | <code>'contain'&#124;'cover'</code> | No | <code>'contain'</code> | Thumbnail sizing mode. |

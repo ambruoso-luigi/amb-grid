@@ -21,7 +21,7 @@ The supplied Intl options override the default fraction digits; locale defaults 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | <span id="formatter-decimal-decimals"></span><code>decimals</code> | <code>number</code> | No | <code>2</code> | Minimum and maximum fraction digits. |
-| <span id="formatter-decimal-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Locale and Intl number format options. |
+| <span id="formatter-decimal-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Locale and Intl number format options. |
 | <span id="formatter-decimal-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Locale or locale preference list. |
 
 ### Returns
@@ -53,7 +53,7 @@ Uses the decimal formatter with zero default fraction digits; Intl options can o
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| <span id="formatter-integer-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Locale and Intl number format options. |
+| <span id="formatter-integer-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Locale and Intl number format options. |
 | <span id="formatter-integer-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Locale or locale preference list. |
 
 ### Returns
@@ -85,7 +85,7 @@ Defaults to <code>it-IT</code> and <code>EUR</code>; Intl options can override t
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| <span id="formatter-currency-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Locale, currency code, and Intl options. |
+| <span id="formatter-currency-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Locale, currency code, and Intl options. |
 | <span id="formatter-currency-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Locale or locale preference list. |
 | <span id="formatter-currency-options-currency"></span><code>options.currency</code> | <code>string</code> | No | <code>'EUR'</code> | Currency code. |
 
@@ -155,7 +155,7 @@ The supplied Intl options override the default percent style and fraction digits
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | <span id="formatter-percent-decimals"></span><code>decimals</code> | <code>number</code> | No | <code>2</code> | Minimum and maximum fraction digits. |
-| <span id="formatter-percent-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Locale and Intl options. |
+| <span id="formatter-percent-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Locale and Intl options. |
 | <span id="formatter-percent-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Locale or locale preference list. |
 
 ### Returns
@@ -191,7 +191,7 @@ zeros are hidden by default. Supplied Intl options override these defaults.
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | <span id="formatter-percentfromratio-ratiodecimaldigits"></span><code>ratioDecimalDigits</code> | <code>number</code> | No | <code>2</code> | Maximum decimal digits stored in the ratio. |
-| <span id="formatter-percentfromratio-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Locale and Intl options. |
+| <span id="formatter-percentfromratio-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Locale and Intl options. |
 | <span id="formatter-percentfromratio-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Locale or locale preference list. |
 
 ### Returns

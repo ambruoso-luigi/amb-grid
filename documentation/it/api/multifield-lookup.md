@@ -19,17 +19,17 @@ Crea una definizione Multifield Lookup. <code>AMB.multifieldLookup(...)</code> c
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
-| <span id="multifield-options"></span><code>options</code> | <code>AMBMultifieldLookupOptions</code> | Sì | — | Opzioni Multifield Lookup. |
+| <span id="multifield-options"></span><code>options</code> | [<code>AMBMultifieldLookupOptions</code>](types-multifield-lookup.md#type-ambmultifieldlookupoptions) | Sì | — | Opzioni Multifield Lookup. |
 | <span id="multifield-options-id"></span><code>options.id</code> | <code>string</code> | Sì | — | Identificativo di questa definizione. |
 | <span id="multifield-options-lookup"></span><code>options.lookup</code> | <code>object</code> | Sì | — | Sorgente dati lookup basata su record. |
-| <span id="multifield-options-dialog"></span><code>options.dialog</code> | <code>AMBMultifieldDialog</code> | No | — | Finestra lookup alternativa. |
+| <span id="multifield-options-dialog"></span><code>options.dialog</code> | [<code>AMBMultifieldDialog</code>](types-multifield-lookup.md#type-ambmultifielddialog) | No | — | Finestra lookup alternativa. |
 | <span id="multifield-options-cleardependentsoninvalidmaster"></span><code>options.clearDependentsOnInvalidMaster</code> | <code>boolean</code> | No | <code>true</code> | Svuota i valori dipendenti quando il valore master non è valido. |
 | <span id="multifield-options-cleardependentsonemptymaster"></span><code>options.clearDependentsOnEmptyMaster</code> | <code>boolean</code> | No | <code>true</code> | Svuota i valori dipendenti quando il valore master è vuoto. |
 | <span id="multifield-options-readonlydependents"></span><code>options.readonlyDependents</code> | <code>boolean</code> | No | <code>true</code> | Applica il comportamento di sola lettura ai campi dipendenti contrassegnati come tali. |
 
 ### Valore restituito
 
-<code>AMBMultifieldLookupDefinition</code> — Definizione Multifield Lookup e funzioni di supporto per le colonne.
+[<code>AMBMultifieldLookupDefinition</code>](types-multifield-lookup.md#type-ambmultifieldlookupdefinition) — Definizione Multifield Lookup e funzioni di supporto per le colonne.
 
 #### Approfondimenti
 
@@ -45,14 +45,14 @@ Crea una definizione Multifield Lookup. <code>AMB.multifieldLookup(...)</code> c
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
-| <span id="multifield-options-masterfield"></span><code>options.masterField</code> | <code>AMBMultifieldMasterField</code> | Sì | — | Mappatura del campo master. |
+| <span id="multifield-options-masterfield"></span><code>options.masterField</code> | [<code>AMBMultifieldMasterField</code>](types-multifield-lookup.md#type-ambmultifieldmasterfield) | Sì | — | Mappatura del campo master. |
 | <span id="multifield-options-masterfield-field"></span><code>options.masterField.field</code> | <code>string</code> | Sì | — | Campo della griglia che riceve il valore master. |
 | <span id="multifield-options-masterfield-from"></span><code>options.masterField.from</code> | <code>string</code> | Sì | — | Campo del record lookup che fornisce il valore master. |
 | <span id="multifield-options-masterfield-title"></span><code>options.masterField.title</code> | <code>string</code> | No | — | Titolo visualizzato per il campo master. |
 | <span id="multifield-options-masterfield-required"></span><code>options.masterField.required</code> | <code>boolean</code> | No | <code>false</code> | Richiede un valore master non vuoto. |
 | <span id="multifield-options-masterfield-autocomplete"></span><code>options.masterField.autocomplete</code> | <code>boolean</code> | No | <code>true</code> | Abilita il completamento automatico lookup. |
 | <span id="multifield-options-masterfield-dialog"></span><code>options.masterField.dialog</code> | <code>boolean</code> | No | <code>true</code> | Abilita la finestra lookup predefinita. |
-| <span id="multifield-options-dependentfields"></span><code>options.dependentFields</code> | <code>AMBMultifieldDependentField[]</code> | No | — | Mappature dei campi dipendenti. |
+| <span id="multifield-options-dependentfields"></span><code>options.dependentFields</code> | [<code>AMBMultifieldDependentField</code>](types-multifield-lookup.md#type-ambmultifielddependentfield)[] | No | — | Mappature dei campi dipendenti. |
 | <span id="multifield-options-dependentfields-field"></span><code>options.dependentFields[].field</code> | <code>string</code> | Sì | — | Campo della griglia che riceve il valore dipendente. |
 | <span id="multifield-options-dependentfields-from"></span><code>options.dependentFields[].from</code> | <code>string</code> | Sì | — | Campo del record lookup che fornisce il valore dipendente. |
 | <span id="multifield-options-dependentfields-title"></span><code>options.dependentFields[].title</code> | <code>string</code> | No | — | Titolo visualizzato per il campo dipendente. |
@@ -193,11 +193,11 @@ Crea la configurazione della colonna master della griglia, inclusi l'editor look
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <span id="multifield-mastercolumn-columnoptions"></span><code>columnOptions</code> | <code>AMBMultifieldMasterColumnOptions</code> | No | Opzioni alternative per la colonna master. |
+| <span id="multifield-mastercolumn-columnoptions"></span><code>columnOptions</code> | [<code>AMBMultifieldMasterColumnOptions</code>](types-multifield-lookup.md#type-ambmultifieldmastercolumnoptions) | No | Opzioni alternative per la colonna master. |
 | <span id="multifield-mastercolumn-columnoptions-width"></span><code>columnOptions.width</code> | <code>number&#124;string</code> | No | Larghezza alternativa per la colonna master della griglia. |
 | <span id="multifield-mastercolumn-columnoptions-title"></span><code>columnOptions.title</code> | <code>string</code> | No | Titolo alternativo per la colonna master della griglia. |
 | <span id="multifield-mastercolumn-columnoptions-dialog"></span><code>columnOptions.dialog</code> | <code>AMBMultifieldDialog&#124;null</code> | No | Finestra lookup alternativa. |
-| <span id="multifield-mastercolumn-columnoptions-editoroptions"></span><code>columnOptions.editorOptions</code> | <code>AMBMultifieldEditorOptions</code> | No | Opzioni alternative dell'editor lookup. |
+| <span id="multifield-mastercolumn-columnoptions-editoroptions"></span><code>columnOptions.editorOptions</code> | [<code>AMBMultifieldEditorOptions</code>](types-multifield-lookup.md#type-ambmultifieldeditoroptions) | No | Opzioni alternative dell'editor lookup. |
 | <span id="multifield-mastercolumn-columnoptions-editoroptions-casesensitive"></span><code>columnOptions.editorOptions.caseSensitive</code> | <code>boolean</code> | No | Sovrascrive la distinzione tra maiuscole e minuscole nel confronto lookup. |
 | <span id="multifield-mastercolumn-columnoptions-editoroptions-showdescription"></span><code>columnOptions.editorOptions.showDescription</code> | <code>boolean</code> | No | Controlla la visualizzazione della descrizione lookup. |
 | <span id="multifield-mastercolumn-columnoptions-editoroptions-afterdialogselection"></span><code>columnOptions.editorOptions.afterDialogSelection</code> | <code>'edit'&#124;'focus'&#124;'next'</code> | No | Azione dopo una selezione confermata nella finestra. |
@@ -231,7 +231,7 @@ Crea la configurazione di una colonna dipendente della griglia. Un campo dipende
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
 | <span id="multifield-dependentcolumn-field"></span><code>field</code> | <code>string</code> | Sì | Nome del campo dipendente configurato. |
-| <span id="multifield-dependentcolumn-columnoptions"></span><code>columnOptions</code> | <code>AMBMultifieldDependentColumnOptions</code> | No | Opzioni alternative per la colonna dipendente. |
+| <span id="multifield-dependentcolumn-columnoptions"></span><code>columnOptions</code> | [<code>AMBMultifieldDependentColumnOptions</code>](types-multifield-lookup.md#type-ambmultifielddependentcolumnoptions) | No | Opzioni alternative per la colonna dipendente. |
 | <span id="multifield-dependentcolumn-columnoptions-width"></span><code>columnOptions.width</code> | <code>number&#124;string</code> | No | Larghezza alternativa per la colonna dipendente della griglia. |
 | <span id="multifield-dependentcolumn-columnoptions-title"></span><code>columnOptions.title</code> | <code>string</code> | No | Titolo alternativo per la colonna dipendente della griglia. |
 | <span id="multifield-dependentcolumn-columnoptions-editable"></span><code>columnOptions.editable</code> | <code>boolean</code> | No | Impostazione alternativa della modificabilità della colonna dipendente della griglia. |

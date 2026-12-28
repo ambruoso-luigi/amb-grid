@@ -4069,7 +4069,7 @@
         "AMBMouseEditTrigger"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBCellError",
@@ -4108,7 +4108,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBColumnFloatingMessagesOptions",
@@ -4136,7 +4136,7 @@
         "AMBColumnLargeTextPreviewOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBColumnLargeTextPreviewOptions",
@@ -4157,7 +4157,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBColumnLayoutItem",
@@ -4274,7 +4274,7 @@
         "AMBDeclarativeCustomValidatorOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBDeclarativeCustomValidatorOptions",
@@ -4296,7 +4296,7 @@
         "AMBValidationScope"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBErrorStyleOptions",
@@ -4333,7 +4333,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBErrorSummary",
@@ -4510,7 +4510,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBGridValidationResult",
@@ -4605,7 +4605,7 @@
         "ImageViewerEvent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBImageViewerEventName",
@@ -4639,7 +4639,7 @@
         "ImageViewerOrigin"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBImageViewerState",
@@ -4671,7 +4671,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBKeyboardNavigationBindings",
@@ -4699,7 +4699,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBKeyboardNavigationContext",
@@ -4722,7 +4722,7 @@
         "KeyboardEvent"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBKeyboardNavigationOptions",
@@ -4765,7 +4765,7 @@
         "AMBKeyboardNavigationContext"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBKeyboardNavigationState",
@@ -4779,7 +4779,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMouseEditTrigger",
@@ -4794,7 +4794,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldDependentColumnOptions",
@@ -4816,7 +4816,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldDependentField",
@@ -4855,7 +4855,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldDialog",
@@ -4885,7 +4885,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldEditorOptions",
@@ -4912,7 +4912,7 @@
         "AMBMultifieldApplyRecord"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldLookupDefinition",
@@ -4944,7 +4944,7 @@
         "AMBMultifieldValidateMasterValue"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldLookupOptions",
@@ -4971,7 +4971,7 @@
         "AMBMultifieldMasterField"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldMappingEntry",
@@ -4991,7 +4991,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldMapToRow",
@@ -5011,7 +5011,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldMasterColumnOptions",
@@ -5036,7 +5036,7 @@
         "AMBMultifieldEditorOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBMultifieldMasterField",
@@ -5075,7 +5075,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBNumberFormatterOptions",
@@ -5110,7 +5110,7 @@
         "Intl.NumberFormatOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBPageSelector",
@@ -5165,7 +5165,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBPopupContent",
@@ -5230,7 +5230,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBRowActionColumnIcons",
@@ -5256,7 +5256,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBRowActionColumnLabels",
@@ -5282,7 +5282,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBRowActionColumnOptions",
@@ -5331,7 +5331,7 @@
         "AMBRowActionColumnLabels"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBRowError",
@@ -5385,7 +5385,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBSearchMatchOptions",
@@ -5443,7 +5443,7 @@
         "AMBSearchFilterOptions"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBSearchState",
@@ -5497,7 +5497,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBSortDefinition",
@@ -5981,7 +5981,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBTableOptions",
@@ -6067,7 +6067,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBToolbarOptions",
@@ -6110,7 +6110,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.AMBValidationError",
@@ -6568,7 +6568,7 @@
         "ImageViewerContext"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageItem",
@@ -6609,7 +6609,7 @@
         "ImageItem"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerActionEvent",
@@ -6678,7 +6678,7 @@
         "HTMLElement"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ImageViewerErrorEvent",
@@ -10102,7 +10102,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.LookupInvalidCodeContext",
@@ -10116,7 +10116,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.LookupLoadParams",
@@ -10130,7 +10130,7 @@
       ],
       "references": [],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.LookupOpenDialogContext",
@@ -10147,7 +10147,7 @@
         "LookupSuccessHandler"
       ],
       "classification": "PUBLIC",
-      "documentation": "not-published"
+      "documentation": "published"
     },
     {
       "id": "type.ROW_STATE",

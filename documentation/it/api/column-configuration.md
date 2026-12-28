@@ -41,7 +41,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>validation</code> | <code>AMBColumnValidationOptions</code> | No | Configurazione della validazione della colonna. |
+| <code>validation</code> | [<code>AMBColumnValidationOptions</code>](types-column-options.md#type-ambcolumnvalidationoptions) | No | Configurazione della validazione della colonna. |
 
 #### Approfondimenti
 
@@ -57,7 +57,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>validation.custom</code> | <code>AMBDeclarativeCustomValidatorOptions</code> | No | Configurazione della validazione personalizzata. |
+| <code>validation.custom</code> | [<code>AMBDeclarativeCustomValidatorOptions</code>](types-column-options.md#type-ambdeclarativecustomvalidatoroptions) | No | Configurazione della validazione personalizzata. |
 
 <div class="amb-api-sources">
 
@@ -119,7 +119,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>floatingMessages</code> | <code>AMBColumnFloatingMessagesOptions</code> | No | Configurazione dei messaggi flottanti della colonna. |
+| <code>floatingMessages</code> | [<code>AMBColumnFloatingMessagesOptions</code>](types-column-options.md#type-ambcolumnfloatingmessagesoptions) | No | Configurazione dei messaggi flottanti della colonna. |
 
 #### Approfondimenti
 
@@ -135,7 +135,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>floatingMessages.validationErrors</code> | <code>AMBColumnFloatingMessageOptions</code> | No | Presentazione degli errori di validazione. |
+| <code>floatingMessages.validationErrors</code> | [<code>AMBColumnFloatingMessageOptions</code>](types-column-options.md#type-ambcolumnfloatingmessageoptions) | No | Presentazione degli errori di validazione. |
 
 <div class="amb-api-sources">
 
@@ -183,7 +183,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>floatingMessages.lookupDescriptions</code> | <code>AMBColumnFloatingMessageOptions</code> | No | Presentazione della descrizione lookup; rispetta showDescription:false dell'editor. |
+| <code>floatingMessages.lookupDescriptions</code> | [<code>AMBColumnFloatingMessageOptions</code>](types-column-options.md#type-ambcolumnfloatingmessageoptions) | No | Presentazione della descrizione lookup; rispetta showDescription:false dell'editor. |
 
 <div class="amb-api-sources">
 
@@ -231,7 +231,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>floatingMessages.largeTextPreviews</code> | <code>AMBColumnLargeTextPreviewOptions</code> | No | Presentazione delle anteprime dei testi lunghi e limite opzionale della lunghezza del messaggio. |
+| <code>floatingMessages.largeTextPreviews</code> | [<code>AMBColumnLargeTextPreviewOptions</code>](types-column-options.md#type-ambcolumnlargetextpreviewoptions) | No | Presentazione delle anteprime dei testi lunghi e limite opzionale della lunghezza del messaggio. |
 
 <div class="amb-api-sources">
 

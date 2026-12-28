@@ -11,7 +11,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>rowActionColumn</code> | <code>AMBRowActionColumnOptions</code> | No | Configurazione della colonna gestita per le azioni sulle righe. |
+| <code>rowActionColumn</code> | [<code>AMBRowActionColumnOptions</code>](types-table-behavior.md#type-ambrowactioncolumnoptions) | No | Configurazione della colonna gestita per le azioni sulle righe. |
 
 #### Approfondimenti
 
@@ -51,7 +51,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>rowActionColumn.actions</code> | <code>AMBRowActionColumnActions</code> | No | Indicatori di visibilità delle azioni. |
+| <code>rowActionColumn.actions</code> | [<code>AMBRowActionColumnActions</code>](types-table-behavior.md#type-ambrowactioncolumnactions) | No | Indicatori di visibilità delle azioni. |
 
 <div class="amb-api-sources">
 
@@ -99,7 +99,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>rowActionColumn.icons</code> | <code>AMBRowActionColumnIcons</code> | No | Testi o icone personalizzati per i pulsanti delle azioni. |
+| <code>rowActionColumn.icons</code> | [<code>AMBRowActionColumnIcons</code>](types-table-behavior.md#type-ambrowactioncolumnicons) | No | Testi o icone personalizzati per i pulsanti delle azioni. |
 
 <div class="amb-api-sources">
 
@@ -147,7 +147,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>rowActionColumn.labels</code> | <code>AMBRowActionColumnLabels</code> | No | Etichette aria-label personalizzate per i pulsanti delle azioni. |
+| <code>rowActionColumn.labels</code> | [<code>AMBRowActionColumnLabels</code>](types-table-behavior.md#type-ambrowactioncolumnlabels) | No | Etichette aria-label personalizzate per i pulsanti delle azioni. |
 
 <div class="amb-api-sources">
 
@@ -417,7 +417,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>messages</code> | <code>AMBTableMessages</code> | No | Messaggi predefiniti di validazione. |
+| <code>messages</code> | [<code>AMBTableMessages</code>](types-table-behavior.md#type-ambtablemessages) | No | Messaggi predefiniti di validazione. |
 
 <div class="amb-api-sources">
 
@@ -441,7 +441,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>errorStyle</code> | <code>AMBErrorStyleOptions</code> | No | Configurazione dello stile degli errori di validazione. |
+| <code>errorStyle</code> | [<code>AMBErrorStyleOptions</code>](types-table-behavior.md#type-amberrorstyleoptions) | No | Configurazione dello stile degli errori di validazione. |
 
 <div class="amb-api-sources">
 

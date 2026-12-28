@@ -20,7 +20,7 @@ Formatter numerico a decimali fissi. Le opzioni Intl fornite sovrascrivono le ci
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
 | <span id="formatter-decimal-decimals"></span><code>decimals</code> | <code>number</code> | No | <code>2</code> | Numero minimo e massimo di cifre decimali. |
-| <span id="formatter-decimal-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Lingua e opzioni Intl per la formattazione numerica. |
+| <span id="formatter-decimal-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Lingua e opzioni Intl per la formattazione numerica. |
 | <span id="formatter-decimal-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Lingua o elenco di lingue preferite. |
 
 ### Valore restituito
@@ -51,7 +51,7 @@ Formatter numerico per interi. Usa il formatter decimale con zero cifre decimali
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
-| <span id="formatter-integer-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Lingua e opzioni Intl per la formattazione numerica. |
+| <span id="formatter-integer-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Lingua e opzioni Intl per la formattazione numerica. |
 | <span id="formatter-integer-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Lingua o elenco di lingue preferite. |
 
 ### Valore restituito
@@ -82,7 +82,7 @@ Formatter per valute. I valori predefiniti sono <code>it-IT</code> e <code>EUR</
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
-| <span id="formatter-currency-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Lingua, codice valuta e opzioni Intl. |
+| <span id="formatter-currency-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Lingua, codice valuta e opzioni Intl. |
 | <span id="formatter-currency-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Lingua o elenco di lingue preferite. |
 | <span id="formatter-currency-options-currency"></span><code>options.currency</code> | <code>string</code> | No | <code>'EUR'</code> | Codice valuta. |
 
@@ -151,7 +151,7 @@ Formatter percentuale che usa la semantica percentuale di Intl.NumberFormat. Le 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
 | <span id="formatter-percent-decimals"></span><code>decimals</code> | <code>number</code> | No | <code>2</code> | Numero minimo e massimo di cifre decimali. |
-| <span id="formatter-percent-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Lingua e opzioni Intl. |
+| <span id="formatter-percent-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Lingua e opzioni Intl. |
 | <span id="formatter-percent-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Lingua o elenco di lingue preferite. |
 
 ### Valore restituito
@@ -183,7 +183,7 @@ Formatter percentuale per valori memorizzati come rapporti con precisione decima
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
 | <span id="formatter-percentfromratio-ratiodecimaldigits"></span><code>ratioDecimalDigits</code> | <code>number</code> | No | <code>2</code> | Numero massimo di cifre decimali memorizzate nel rapporto. |
-| <span id="formatter-percentfromratio-options"></span><code>options</code> | <code>AMBNumberFormatterOptions</code> | No | — | Lingua e opzioni Intl. |
+| <span id="formatter-percentfromratio-options"></span><code>options</code> | [<code>AMBNumberFormatterOptions</code>](types-formatters-image.md#type-ambnumberformatteroptions) | No | — | Lingua e opzioni Intl. |
 | <span id="formatter-percentfromratio-options-locale"></span><code>options.locale</code> | <code>Intl.LocalesArgument</code> | No | <code>'it-IT'</code> | Lingua o elenco di lingue preferite. |
 
 ### Valore restituito

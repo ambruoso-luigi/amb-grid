@@ -19,7 +19,7 @@ Visualizza la prima immagine valida della cella come miniatura, con un conteggio
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
-| <span id="formatter-image-options"></span><code>options</code> | <code>ImageFormatterOptions</code> | No | <code>&#123;&#125;</code> | Opzioni di presentazione dell'immagine. |
+| <span id="formatter-image-options"></span><code>options</code> | [<code>ImageFormatterOptions</code>](types-formatters-image.md#type-imageformatteroptions) | No | <code>&#123;&#125;</code> | Opzioni di presentazione dell'immagine. |
 | <span id="formatter-image-options-width"></span><code>options.width</code> | <code>number</code> | No | <code>48</code> | Larghezza della miniatura in pixel. |
 | <span id="formatter-image-options-height"></span><code>options.height</code> | <code>number</code> | No | <code>68</code> | Altezza della miniatura in pixel. |
 | <span id="formatter-image-options-fit"></span><code>options.fit</code> | <code>'contain'&#124;'cover'</code> | No | <code>'contain'</code> | Modalità di dimensionamento della miniatura. |

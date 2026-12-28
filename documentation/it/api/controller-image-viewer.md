@@ -165,6 +165,8 @@ Alias pubblico dello snapshot della sessione del visualizzatore immagini.
 type AMBImageViewerState = ImageViewerState;
 ```
 
+Tipo correlato: [<code>ImageViewerState</code>](#type-imageviewerstate)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L263)
@@ -661,6 +663,8 @@ Alias pubblico dei nomi degli eventi supportati dal visualizzatore.
 type AMBImageViewerEventName = ImageViewerEventName;
 ```
 
+Tipo correlato: [<code>ImageViewerEventName</code>](#type-imageviewereventname)
+
 <div class="amb-api-sources">
 
 [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L267)
@@ -674,6 +678,8 @@ Alias pubblico del listener degli eventi del visualizzatore.
 ```text
 type AMBImageViewerCallback = ImageViewerCallback;
 ```
+
+Tipo correlato: [<code>ImageViewerCallback</code>](#type-imageviewercallback)
 
 <div class="amb-api-sources">
 

@@ -119,6 +119,10 @@ function renderType(item, locale, types, anchor, notice, warnings = [], includeE
     if (item.params.length) out.push(table(item.params, locale, types), '');
     if (item.returns[0]?.description) out.push(`${typeReference(item.returns[0].originalType, types, item.returns[0].referenceId)} — ${description(item.returns[0].description)}`, '');
   } else if (item.type && item.type !== 'object') out.push(fence(`type ${item.name} = ${item.type};`), '');
+  if (item.type && item.type !== item.name && /^[A-Z][A-Za-z0-9_]*$/.test(item.type)) {
+    const target = types.resolve(item.type);
+    if (target) out.push(`${locale === 'it' ? 'Tipo correlato' : 'Related type'}: [${code(item.type)}](${target})`, '');
+  }
   if (item.properties.length) out.push(table(item.properties, locale, types), '');
   if (includeExamples && item.examples?.length) out.push(`#### ${locale === 'it' ? 'Esempio' : 'Example'}`, '', ...item.examples.flatMap(example => [fence(example, 'js'), '']));
   out.push(...furtherReading(links, locale), ...sourceLinks(item, locale));

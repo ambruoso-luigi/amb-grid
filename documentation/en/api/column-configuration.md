@@ -41,7 +41,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>validation</code> | <code>AMBColumnValidationOptions</code> | No | Column validation configuration. |
+| <code>validation</code> | [<code>AMBColumnValidationOptions</code>](types-column-options.md#type-ambcolumnvalidationoptions) | No | Column validation configuration. |
 
 #### Further reading
 
@@ -57,7 +57,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>validation.custom</code> | <code>AMBDeclarativeCustomValidatorOptions</code> | No | Custom validation configuration. |
+| <code>validation.custom</code> | [<code>AMBDeclarativeCustomValidatorOptions</code>](types-column-options.md#type-ambdeclarativecustomvalidatoroptions) | No | Custom validation configuration. |
 
 <div class="amb-api-sources">
 
@@ -119,7 +119,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>floatingMessages</code> | <code>AMBColumnFloatingMessagesOptions</code> | No | Column floating message configuration. |
+| <code>floatingMessages</code> | [<code>AMBColumnFloatingMessagesOptions</code>](types-column-options.md#type-ambcolumnfloatingmessagesoptions) | No | Column floating message configuration. |
 
 #### Further reading
 
@@ -135,7 +135,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>floatingMessages.validationErrors</code> | <code>AMBColumnFloatingMessageOptions</code> | No | Validation error presentation. |
+| <code>floatingMessages.validationErrors</code> | [<code>AMBColumnFloatingMessageOptions</code>](types-column-options.md#type-ambcolumnfloatingmessageoptions) | No | Validation error presentation. |
 
 <div class="amb-api-sources">
 
@@ -183,7 +183,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>floatingMessages.lookupDescriptions</code> | <code>AMBColumnFloatingMessageOptions</code> | No | Lookup description presentation; preserves the editor's showDescription:false. |
+| <code>floatingMessages.lookupDescriptions</code> | [<code>AMBColumnFloatingMessageOptions</code>](types-column-options.md#type-ambcolumnfloatingmessageoptions) | No | Lookup description presentation; preserves the editor's showDescription:false. |
 
 <div class="amb-api-sources">
 
@@ -231,7 +231,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>floatingMessages.largeTextPreviews</code> | <code>AMBColumnLargeTextPreviewOptions</code> | No | Large-text preview presentation and optional message length limit. |
+| <code>floatingMessages.largeTextPreviews</code> | [<code>AMBColumnLargeTextPreviewOptions</code>](types-column-options.md#type-ambcolumnlargetextpreviewoptions) | No | Large-text preview presentation and optional message length limit. |
 
 <div class="amb-api-sources">
 

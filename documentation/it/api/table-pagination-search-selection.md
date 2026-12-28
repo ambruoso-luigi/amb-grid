@@ -113,7 +113,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>search</code> | <code>AMBSearchOptions</code> | No | Configurazione della barra di ricerca. |
+| <code>search</code> | [<code>AMBSearchOptions</code>](types-table-behavior.md#type-ambsearchoptions) | No | Configurazione della barra di ricerca. |
 
 <div class="amb-api-sources">
 
@@ -173,7 +173,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>search.filters</code> | <code>AMBSearchFilterOptions</code> | No | Opzioni dei filtri per i campi di ricerca. |
+| <code>search.filters</code> | [<code>AMBSearchFilterOptions</code>](types-table-behavior.md#type-ambsearchfilteroptions) | No | Opzioni dei filtri per i campi di ricerca. |
 
 <div class="amb-api-sources">
 
@@ -199,7 +199,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>selectionColumn</code> | <code>AMBSelectionColumnOptions</code> | No | Configurazione della colonna di selezione delle righe. |
+| <code>selectionColumn</code> | [<code>AMBSelectionColumnOptions</code>](types-table-behavior.md#type-ambselectioncolumnoptions) | No | Configurazione della colonna di selezione delle righe. |
 
 <div class="amb-api-sources">
 

@@ -11,7 +11,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>keyboardNavigation</code> | <code>AMBKeyboardNavigationOptions</code> | No | Keyboard navigation configuration. |
+| <code>keyboardNavigation</code> | [<code>AMBKeyboardNavigationOptions</code>](types-table-navigation.md#type-ambkeyboardnavigationoptions) | No | Keyboard navigation configuration. |
 
 #### Further reading
 
@@ -39,7 +39,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>keyboardNavigation.bindings</code> | <code>AMBKeyboardNavigationBindings</code> | No | Exact key bindings. While enabled, next/previous focus navigable data in Navigation and commit then open an eligible editor in Editing, across rows and local pages. Readonly data remains navigable; managed controls and auxiliary editors retain their dedicated behavior. |
+| <code>keyboardNavigation.bindings</code> | [<code>AMBKeyboardNavigationBindings</code>](types-table-navigation.md#type-ambkeyboardnavigationbindings) | No | Exact key bindings. While enabled, next/previous focus navigable data in Navigation and commit then open an eligible editor in Editing, across rows and local pages. Readonly data remains navigable; managed controls and auxiliary editors retain their dedicated behavior. |
 
 <div class="amb-api-sources">
 
@@ -197,7 +197,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>cellEditing</code> | <code>AMBCellEditingOptions</code> | No | Cell editing configuration. |
+| <code>cellEditing</code> | [<code>AMBCellEditingOptions</code>](types-table-navigation.md#type-ambcelleditingoptions) | No | Cell editing configuration. |
 
 #### Further reading
 
@@ -213,7 +213,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| <code>mouseTrigger</code> | <code>AMBMouseEditTrigger</code> | No | <code>'double-click'</code> | Controls how pointer interaction starts cell editing. By default, a single click focuses a cell for navigation and a double click starts editing. Supported values: <code>single-click</code> and <code>double-click</code>. |
+| <code>mouseTrigger</code> | [<code>AMBMouseEditTrigger</code>](types-table-navigation.md#type-ambmouseedittrigger) | No | <code>'double-click'</code> | Controls how pointer interaction starts cell editing. By default, a single click focuses a cell for navigation and a double click starts editing. Supported values: <code>single-click</code> and <code>double-click</code>. |
 
 <div class="amb-api-sources">
 

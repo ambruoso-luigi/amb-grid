@@ -113,7 +113,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>search</code> | <code>AMBSearchOptions</code> | No | Search toolbar configuration. |
+| <code>search</code> | [<code>AMBSearchOptions</code>](types-table-behavior.md#type-ambsearchoptions) | No | Search toolbar configuration. |
 
 <div class="amb-api-sources">
 
@@ -173,7 +173,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>search.filters</code> | <code>AMBSearchFilterOptions</code> | No | Search field filter options. |
+| <code>search.filters</code> | [<code>AMBSearchFilterOptions</code>](types-table-behavior.md#type-ambsearchfilteroptions) | No | Search field filter options. |
 
 <div class="amb-api-sources">
 
@@ -199,7 +199,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>selectionColumn</code> | <code>AMBSelectionColumnOptions</code> | No | Row selection column configuration. |
+| <code>selectionColumn</code> | [<code>AMBSelectionColumnOptions</code>](types-table-behavior.md#type-ambselectioncolumnoptions) | No | Row selection column configuration. |
 
 <div class="amb-api-sources">
 

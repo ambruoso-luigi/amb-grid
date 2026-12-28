@@ -39,17 +39,17 @@ configure the lookup editor's action after a confirmed dialog selection.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| <span id="multifield-options"></span><code>options</code> | <code>AMBMultifieldLookupOptions</code> | Yes | — | Multifield Lookup options. |
+| <span id="multifield-options"></span><code>options</code> | [<code>AMBMultifieldLookupOptions</code>](types-multifield-lookup.md#type-ambmultifieldlookupoptions) | Yes | — | Multifield Lookup options. |
 | <span id="multifield-options-id"></span><code>options.id</code> | <code>string</code> | Yes | — | Identifier for this definition. |
 | <span id="multifield-options-lookup"></span><code>options.lookup</code> | <code>object</code> | Yes | — | Record-based lookup data source. |
-| <span id="multifield-options-dialog"></span><code>options.dialog</code> | <code>AMBMultifieldDialog</code> | No | — | Lookup dialog override. |
+| <span id="multifield-options-dialog"></span><code>options.dialog</code> | [<code>AMBMultifieldDialog</code>](types-multifield-lookup.md#type-ambmultifielddialog) | No | — | Lookup dialog override. |
 | <span id="multifield-options-cleardependentsoninvalidmaster"></span><code>options.clearDependentsOnInvalidMaster</code> | <code>boolean</code> | No | <code>true</code> | Clear dependent values when the master value is invalid. |
 | <span id="multifield-options-cleardependentsonemptymaster"></span><code>options.clearDependentsOnEmptyMaster</code> | <code>boolean</code> | No | <code>true</code> | Clear dependent values when the master value is empty. |
 | <span id="multifield-options-readonlydependents"></span><code>options.readonlyDependents</code> | <code>boolean</code> | No | <code>true</code> | Apply readonly behavior to dependent fields marked readonly. |
 
 ### Returns
 
-<code>AMBMultifieldLookupDefinition</code> — Multifield Lookup definition and column helpers.
+[<code>AMBMultifieldLookupDefinition</code>](types-multifield-lookup.md#type-ambmultifieldlookupdefinition) — Multifield Lookup definition and column helpers.
 
 #### Further reading
 
@@ -65,14 +65,14 @@ configure the lookup editor's action after a confirmed dialog selection.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| <span id="multifield-options-masterfield"></span><code>options.masterField</code> | <code>AMBMultifieldMasterField</code> | Yes | — | Master field mapping. |
+| <span id="multifield-options-masterfield"></span><code>options.masterField</code> | [<code>AMBMultifieldMasterField</code>](types-multifield-lookup.md#type-ambmultifieldmasterfield) | Yes | — | Master field mapping. |
 | <span id="multifield-options-masterfield-field"></span><code>options.masterField.field</code> | <code>string</code> | Yes | — | Grid field receiving the master value. |
 | <span id="multifield-options-masterfield-from"></span><code>options.masterField.from</code> | <code>string</code> | Yes | — | Lookup record field supplying the master value. |
 | <span id="multifield-options-masterfield-title"></span><code>options.masterField.title</code> | <code>string</code> | No | — | Display title for the master field. |
 | <span id="multifield-options-masterfield-required"></span><code>options.masterField.required</code> | <code>boolean</code> | No | <code>false</code> | Require a non-empty master value. |
 | <span id="multifield-options-masterfield-autocomplete"></span><code>options.masterField.autocomplete</code> | <code>boolean</code> | No | <code>true</code> | Enable lookup autocomplete. |
 | <span id="multifield-options-masterfield-dialog"></span><code>options.masterField.dialog</code> | <code>boolean</code> | No | <code>true</code> | Enable the default lookup dialog. |
-| <span id="multifield-options-dependentfields"></span><code>options.dependentFields</code> | <code>AMBMultifieldDependentField[]</code> | No | — | Dependent field mappings. |
+| <span id="multifield-options-dependentfields"></span><code>options.dependentFields</code> | [<code>AMBMultifieldDependentField</code>](types-multifield-lookup.md#type-ambmultifielddependentfield)[] | No | — | Dependent field mappings. |
 | <span id="multifield-options-dependentfields-field"></span><code>options.dependentFields[].field</code> | <code>string</code> | Yes | — | Grid field receiving the dependent value. |
 | <span id="multifield-options-dependentfields-from"></span><code>options.dependentFields[].from</code> | <code>string</code> | Yes | — | Lookup record field supplying the dependent value. |
 | <span id="multifield-options-dependentfields-title"></span><code>options.dependentFields[].title</code> | <code>string</code> | No | — | Display title for the dependent field. |
@@ -213,11 +213,11 @@ Create the master grid column configuration, including lookup editor and validat
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <span id="multifield-mastercolumn-columnoptions"></span><code>columnOptions</code> | <code>AMBMultifieldMasterColumnOptions</code> | No | Master column overrides. |
+| <span id="multifield-mastercolumn-columnoptions"></span><code>columnOptions</code> | [<code>AMBMultifieldMasterColumnOptions</code>](types-multifield-lookup.md#type-ambmultifieldmastercolumnoptions) | No | Master column overrides. |
 | <span id="multifield-mastercolumn-columnoptions-width"></span><code>columnOptions.width</code> | <code>number&#124;string</code> | No | Master grid column width override. |
 | <span id="multifield-mastercolumn-columnoptions-title"></span><code>columnOptions.title</code> | <code>string</code> | No | Master grid column title override. |
 | <span id="multifield-mastercolumn-columnoptions-dialog"></span><code>columnOptions.dialog</code> | <code>AMBMultifieldDialog&#124;null</code> | No | Lookup dialog override. |
-| <span id="multifield-mastercolumn-columnoptions-editoroptions"></span><code>columnOptions.editorOptions</code> | <code>AMBMultifieldEditorOptions</code> | No | Lookup editor option overrides. |
+| <span id="multifield-mastercolumn-columnoptions-editoroptions"></span><code>columnOptions.editorOptions</code> | [<code>AMBMultifieldEditorOptions</code>](types-multifield-lookup.md#type-ambmultifieldeditoroptions) | No | Lookup editor option overrides. |
 | <span id="multifield-mastercolumn-columnoptions-editoroptions-casesensitive"></span><code>columnOptions.editorOptions.caseSensitive</code> | <code>boolean</code> | No | Override lookup matching case sensitivity. |
 | <span id="multifield-mastercolumn-columnoptions-editoroptions-showdescription"></span><code>columnOptions.editorOptions.showDescription</code> | <code>boolean</code> | No | Control lookup description display. |
 | <span id="multifield-mastercolumn-columnoptions-editoroptions-afterdialogselection"></span><code>columnOptions.editorOptions.afterDialogSelection</code> | <code>'edit'&#124;'focus'&#124;'next'</code> | No | Action after a confirmed dialog selection. |
@@ -251,7 +251,7 @@ Create a dependent grid column configuration. An unknown dependent field throws 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | <span id="multifield-dependentcolumn-field"></span><code>field</code> | <code>string</code> | Yes | Configured dependent field name. |
-| <span id="multifield-dependentcolumn-columnoptions"></span><code>columnOptions</code> | <code>AMBMultifieldDependentColumnOptions</code> | No | Dependent column overrides. |
+| <span id="multifield-dependentcolumn-columnoptions"></span><code>columnOptions</code> | [<code>AMBMultifieldDependentColumnOptions</code>](types-multifield-lookup.md#type-ambmultifielddependentcolumnoptions) | No | Dependent column overrides. |
 | <span id="multifield-dependentcolumn-columnoptions-width"></span><code>columnOptions.width</code> | <code>number&#124;string</code> | No | Dependent grid column width override. |
 | <span id="multifield-dependentcolumn-columnoptions-title"></span><code>columnOptions.title</code> | <code>string</code> | No | Dependent grid column title override. |
 | <span id="multifield-dependentcolumn-columnoptions-editable"></span><code>columnOptions.editable</code> | <code>boolean</code> | No | Dependent grid column editability override. |

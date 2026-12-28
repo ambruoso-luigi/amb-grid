@@ -11,7 +11,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>rowActionColumn</code> | <code>AMBRowActionColumnOptions</code> | No | Managed row action column configuration. |
+| <code>rowActionColumn</code> | [<code>AMBRowActionColumnOptions</code>](types-table-behavior.md#type-ambrowactioncolumnoptions) | No | Managed row action column configuration. |
 
 #### Further reading
 
@@ -51,7 +51,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>rowActionColumn.actions</code> | <code>AMBRowActionColumnActions</code> | No | Action visibility flags. |
+| <code>rowActionColumn.actions</code> | [<code>AMBRowActionColumnActions</code>](types-table-behavior.md#type-ambrowactioncolumnactions) | No | Action visibility flags. |
 
 <div class="amb-api-sources">
 
@@ -99,7 +99,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>rowActionColumn.icons</code> | <code>AMBRowActionColumnIcons</code> | No | Custom action button text or icon overrides. |
+| <code>rowActionColumn.icons</code> | [<code>AMBRowActionColumnIcons</code>](types-table-behavior.md#type-ambrowactioncolumnicons) | No | Custom action button text or icon overrides. |
 
 <div class="amb-api-sources">
 
@@ -147,7 +147,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>rowActionColumn.labels</code> | <code>AMBRowActionColumnLabels</code> | No | Action button aria-label overrides. |
+| <code>rowActionColumn.labels</code> | [<code>AMBRowActionColumnLabels</code>](types-table-behavior.md#type-ambrowactioncolumnlabels) | No | Action button aria-label overrides. |
 
 <div class="amb-api-sources">
 
@@ -417,7 +417,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>messages</code> | <code>AMBTableMessages</code> | No | Default validation messages. |
+| <code>messages</code> | [<code>AMBTableMessages</code>](types-table-behavior.md#type-ambtablemessages) | No | Default validation messages. |
 
 <div class="amb-api-sources">
 
@@ -441,7 +441,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>errorStyle</code> | <code>AMBErrorStyleOptions</code> | No | Validation error styling configuration. |
+| <code>errorStyle</code> | [<code>AMBErrorStyleOptions</code>](types-table-behavior.md#type-amberrorstyleoptions) | No | Validation error styling configuration. |
 
 <div class="amb-api-sources">
 

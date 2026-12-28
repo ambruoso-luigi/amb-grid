@@ -8170,6 +8170,366 @@
           ]
         }
       ]
+    },
+    {
+      "id": "types-table-navigation",
+      "path": "api/types-table-navigation",
+      "title": "Table Navigation Types",
+      "titleIt": "Tipi di navigazione della griglia",
+      "sections": [
+        {
+          "id": "types-table-navigation-contracts",
+          "title": "Type contracts",
+          "titleIt": "Contratti dei tipi",
+          "symbols": [
+            {
+              "id": "type.AMBCellEditingOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambcelleditingoptions"
+            },
+            {
+              "id": "type.AMBMouseEditTrigger",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmouseedittrigger"
+            },
+            {
+              "id": "type.AMBKeyboardNavigationAction",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambkeyboardnavigationaction"
+            },
+            {
+              "id": "type.AMBKeyboardNavigationBindings",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambkeyboardnavigationbindings"
+            },
+            {
+              "id": "type.AMBKeyboardNavigationContext",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambkeyboardnavigationcontext"
+            },
+            {
+              "id": "type.AMBKeyboardNavigationOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambkeyboardnavigationoptions"
+            },
+            {
+              "id": "type.AMBKeyboardNavigationState",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambkeyboardnavigationstate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types-table-behavior",
+      "path": "api/types-table-behavior",
+      "title": "Table Behavior Types",
+      "titleIt": "Tipi di comportamento della griglia",
+      "sections": [
+        {
+          "id": "types-table-behavior-contracts",
+          "title": "Type contracts",
+          "titleIt": "Contratti dei tipi",
+          "symbols": [
+            {
+              "id": "type.AMBErrorStyleOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-amberrorstyleoptions"
+            },
+            {
+              "id": "type.AMBFloatingMessagesOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambfloatingmessagesoptions"
+            },
+            {
+              "id": "type.AMBPaginationOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambpaginationoptions"
+            },
+            {
+              "id": "type.AMBRowActionColumnActions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambrowactioncolumnactions"
+            },
+            {
+              "id": "type.AMBRowActionColumnIcons",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambrowactioncolumnicons"
+            },
+            {
+              "id": "type.AMBRowActionColumnLabels",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambrowactioncolumnlabels"
+            },
+            {
+              "id": "type.AMBRowActionColumnOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambrowactioncolumnoptions"
+            },
+            {
+              "id": "type.AMBSearchFilterOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambsearchfilteroptions"
+            },
+            {
+              "id": "type.AMBSearchOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambsearchoptions"
+            },
+            {
+              "id": "type.AMBSelectionColumnOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambselectioncolumnoptions"
+            },
+            {
+              "id": "type.AMBTableMessages",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambtablemessages"
+            },
+            {
+              "id": "type.AMBTablePassthroughOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambtablepassthroughoptions"
+            },
+            {
+              "id": "type.AMBToolbarOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambtoolbaroptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types-column-options",
+      "path": "api/types-column-options",
+      "title": "Column Option Types",
+      "titleIt": "Tipi delle opzioni di colonna",
+      "sections": [
+        {
+          "id": "types-column-options-contracts",
+          "title": "Type contracts",
+          "titleIt": "Contratti dei tipi",
+          "symbols": [
+            {
+              "id": "type.AMBColumnFloatingMessageOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambcolumnfloatingmessageoptions"
+            },
+            {
+              "id": "type.AMBColumnFloatingMessagesOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambcolumnfloatingmessagesoptions"
+            },
+            {
+              "id": "type.AMBColumnLargeTextPreviewOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambcolumnlargetextpreviewoptions"
+            },
+            {
+              "id": "type.AMBColumnValidationOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambcolumnvalidationoptions"
+            },
+            {
+              "id": "type.AMBDeclarativeCustomValidatorOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambdeclarativecustomvalidatoroptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types-multifield-lookup",
+      "path": "api/types-multifield-lookup",
+      "title": "Multifield Lookup Types",
+      "titleIt": "Tipi Multifield Lookup",
+      "sections": [
+        {
+          "id": "types-multifield-lookup-contracts",
+          "title": "Type contracts",
+          "titleIt": "Contratti dei tipi",
+          "symbols": [
+            {
+              "id": "type.AMBMultifieldDependentColumnOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifielddependentcolumnoptions"
+            },
+            {
+              "id": "type.AMBMultifieldDependentField",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifielddependentfield"
+            },
+            {
+              "id": "type.AMBMultifieldDialog",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifielddialog"
+            },
+            {
+              "id": "type.AMBMultifieldEditorOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldeditoroptions"
+            },
+            {
+              "id": "type.AMBMultifieldLookupDefinition",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldlookupdefinition"
+            },
+            {
+              "id": "type.AMBMultifieldLookupOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldlookupoptions"
+            },
+            {
+              "id": "type.AMBMultifieldMappingEntry",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldmappingentry"
+            },
+            {
+              "id": "type.AMBMultifieldMapToRow",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldmaptorow"
+            },
+            {
+              "id": "type.AMBMultifieldMasterColumnOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldmastercolumnoptions"
+            },
+            {
+              "id": "type.AMBMultifieldMasterField",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldmasterfield"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types-lookup",
+      "path": "api/types-lookup",
+      "title": "Lookup Types",
+      "titleIt": "Tipi Lookup",
+      "sections": [
+        {
+          "id": "types-lookup-contracts",
+          "title": "Type contracts",
+          "titleIt": "Contratti dei tipi",
+          "symbols": [
+            {
+              "id": "type.LookupAfterDialogSelection",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupafterdialogselection"
+            },
+            {
+              "id": "type.LookupInvalidCodeContext",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupinvalidcodecontext"
+            },
+            {
+              "id": "type.LookupLoadParams",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookuploadparams"
+            },
+            {
+              "id": "type.LookupOpenDialogContext",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupopendialogcontext"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types-formatters-image",
+      "path": "api/types-formatters-image",
+      "title": "Formatter and Image Types",
+      "titleIt": "Tipi dei formatter e delle immagini",
+      "sections": [
+        {
+          "id": "types-formatters-image-contracts",
+          "title": "Type contracts",
+          "titleIt": "Contratti dei tipi",
+          "symbols": [
+            {
+              "id": "type.AMBNumberFormatterOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambnumberformatteroptions"
+            },
+            {
+              "id": "type.ImageFormatterOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-imageformatteroptions"
+            },
+            {
+              "id": "type.ImageValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-imagevalue"
+            },
+            {
+              "id": "type.ImageViewerContextResult",
+              "selected": true,
+              "published": true,
+              "anchor": "type-imageviewercontextresult"
+            },
+            {
+              "id": "type.AMBImageViewerEvent",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambimageviewerevent"
+            },
+            {
+              "id": "type.AMBImageViewerOrigin",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambimageviewerorigin"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

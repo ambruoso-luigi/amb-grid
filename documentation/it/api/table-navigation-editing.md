@@ -11,7 +11,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>keyboardNavigation</code> | <code>AMBKeyboardNavigationOptions</code> | No | Configurazione della navigazione da tastiera. |
+| <code>keyboardNavigation</code> | [<code>AMBKeyboardNavigationOptions</code>](types-table-navigation.md#type-ambkeyboardnavigationoptions) | No | Configurazione della navigazione da tastiera. |
 
 #### Approfondimenti
 
@@ -39,7 +39,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>keyboardNavigation.bindings</code> | <code>AMBKeyboardNavigationBindings</code> | No | Associazioni esatte dei tasti. Quando abilitate, next/previous spostano il focus tra i dati navigabili in Navigation e confermano la modifica aprendo il successivo editor disponibile in Editing, anche tra righe e pagine locali. I dati di sola lettura restano navigabili; i controlli gestiti e gli editor ausiliari mantengono il comportamento dedicato. |
+| <code>keyboardNavigation.bindings</code> | [<code>AMBKeyboardNavigationBindings</code>](types-table-navigation.md#type-ambkeyboardnavigationbindings) | No | Associazioni esatte dei tasti. Quando abilitate, next/previous spostano il focus tra i dati navigabili in Navigation e confermano la modifica aprendo il successivo editor disponibile in Editing, anche tra righe e pagine locali. I dati di sola lettura restano navigabili; i controlli gestiti e gli editor ausiliari mantengono il comportamento dedicato. |
 
 <div class="amb-api-sources">
 
@@ -197,7 +197,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>cellEditing</code> | <code>AMBCellEditingOptions</code> | No | Configurazione della modifica delle celle. |
+| <code>cellEditing</code> | [<code>AMBCellEditingOptions</code>](types-table-navigation.md#type-ambcelleditingoptions) | No | Configurazione della modifica delle celle. |
 
 #### Approfondimenti
 
@@ -213,7 +213,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
-| <code>mouseTrigger</code> | <code>AMBMouseEditTrigger</code> | No | <code>'double-click'</code> | Controlla come il puntatore avvia la modifica della cella. Per impostazione predefinita, un clic porta il focus sulla cella per la navigazione e un doppio clic avvia la modifica. Valori supportati: <code>single-click</code> e <code>double-click</code>. |
+| <code>mouseTrigger</code> | [<code>AMBMouseEditTrigger</code>](types-table-navigation.md#type-ambmouseedittrigger) | No | <code>'double-click'</code> | Controlla come il puntatore avvia la modifica della cella. Per impostazione predefinita, un clic porta il focus sulla cella per la navigazione e un doppio clic avvia la modifica. Valori supportati: <code>single-click</code> e <code>double-click</code>. |
 
 <div class="amb-api-sources">
 
