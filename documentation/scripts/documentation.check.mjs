@@ -305,7 +305,7 @@ test('VitePress headings do not collide with explicit API anchors', async () => 
     'table-general', 'table-navigation-editing', 'table-pagination-search-selection', 'table-actions-feedback', 'column-configuration',
     'editors-basic', 'editors-autocomplete-lookup', 'editors-large-text',
     'formatters-numeric-date', 'formatters-display', 'parsers', 'parsers-payload',
-    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup', 'multifield-lookup', 'lookup-dialog', 'confirm-dialog', 'feedback-region', 'search-filters-dialog', 'events-crud', 'events-grid', 'events-image-viewer'
+    'validators-basic-format', 'validators-numeric-date', 'validators-advanced', 'date-configuration', 'lookup', 'multifield-lookup', 'lookup-dialog', 'confirm-dialog', 'feedback-region', 'search-filters-dialog', 'events-crud', 'events-grid', 'events-image-viewer', 'callables-data', 'callables-columns', 'callables-interaction', 'callables-services', 'callables-lookup', 'callables-application'
   ];
   for (const locale of ['it', 'en']) for (const page of pages) {
     const source = readFileSync(join(repositoryRoot, `documentation/${locale}/api/${page}.md`), 'utf8');
@@ -980,6 +980,13 @@ test('validates all real public inventories using one shared extraction', async 
       assert.ok(section.title?.trim() && section.titleIt?.trim() && (section.symbols.length || /^ui-.*-constructor$/.test(section.id)));
       for (const symbol of section.symbols) {
         assert.equal(symbol.selected, true);
+        if (page.id.startsWith('callables-')) {
+          assert.equal(index.get(symbol.id)?.category, 'Named callable');
+          assert.equal(index.get(symbol.id)?.kind, 'named-callback');
+          assert.equal(index.get(symbol.id)?.classification, 'PUBLIC');
+          assert.equal(symbol.published, true);
+          continue;
+        }
         if (index.get(symbol.id)?.family === 'Events') {
           assert.equal(index.get(symbol.id).classification, symbol.id === 'event.engine.direct' ? 'ADVANCED' : 'PUBLIC');
           assert.ok(['event', 'event-channel', 'event-example'].includes(index.get(symbol.id).kind));
@@ -1051,6 +1058,9 @@ test('validates all real public inventories using one shared extraction', async 
   assert.equal(eventEntries.filter(entry => entry.classification === 'ADVANCED').length, 1);
   assert.ok(eventEntries.every(entry => entry.documentation === 'published' && system.publication.resolve(entry.id)));
   assert.equal(normalized.events.length, 19);
+  const namedCallables = [...index.values()].filter(entry => entry.category === 'Named callable');
+  assert.equal(namedCallables.length, 127);
+  assert.ok(namedCallables.every(entry => entry.documentation === 'published' && system.publication.resolve(entry.id)));
   const lookupMethods = new Map(normalized.lookupMethods.filter(record => record.kind === 'method').map(record => [record.contract.name, record.contract]));
   assert.equal(lookupMethods.get('getByKey').returns[0].originalType, 'object|null');
   assert.equal(normalized.lookupMethods.find(record => record.id === 'detail.lookup.parameter.getByKey.key').contract.originalType, 'unknown');
@@ -1295,6 +1305,12 @@ test('validates all real public inventories using one shared extraction', async 
       assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
       for (const section of page.sections) for (const symbol of section.symbols) assert.ok(output.content.includes(`{#${system.publication.resolve(symbol.id).anchor}}`), symbol.id);
     }
+    for (const id of ['callables-data', 'callables-columns', 'callables-interaction', 'callables-services', 'callables-lookup', 'callables-application']) {
+      const page = manifest.pages.find(item => item.id === id);
+      const output = generated.find(item => item.path === `${locale}/${page.path}.md`);
+      assert.equal(output.content, readFileSync(join(root, `documentation/${locale}/${page.path}.md`), 'utf8').replace(/\r\n/g, '\n'));
+      for (const section of page.sections) for (const symbol of section.symbols) assert.ok(output.content.includes(`{#${system.publication.resolve(symbol.id).anchor}}`), symbol.id);
+    }
     const namespaceOutput = generated.find(item => item.path === `${locale}/api/amb-namespace.md`).content;
     for (const [page, names] of [['editors-basic', ['text', 'integer', 'decimal', 'date', 'checkbox', 'select']], ['editors-autocomplete-lookup', ['autocomplete', 'lookup']], ['editors-large-text', ['largetext']]]) for (const name of names) assert.ok(namespaceOutput.includes(`](${page}.md#editor-${name})`));
     for (const [page, prefix, names] of [['formatters-numeric-date', 'formatter', ['decimal','integer','currency','date','percent','percentfromratio']], ['formatters-display', 'formatter', ['image','calculation','emptyplaceholder','checkbox','largetextpreview']], ['parsers', 'parser', ['date','custom']], ['parsers-payload', 'parser', ['decimaltopayload','integertopayload','datetopayload','datetimetopayload','timetopayload','booleantopayload']]]) for (const name of names) assert.ok(namespaceOutput.includes(`](${page}.md#${prefix}-${name})`));
@@ -1402,7 +1418,7 @@ test('validates all real public inventories using one shared extraction', async 
   for (const [name, options] of [['AMBColumnCalculation', ['column.topCalc', 'column.bottomCalc']], ['AMBColumnCalculationParams', ['column.topCalcParams', 'column.bottomCalcParams']]]) {
     const callback = system.get(`callback.${name}`);
     assert.equal(callback.classification, 'PUBLIC');
-    assert.equal(callback.publication.published, false);
+    assert.equal(callback.publication.published, true);
     for (const option of options) assert.ok(callback.uses.includes(option));
   }
   assert.ok(!system.issues.some(issue => issue.id.startsWith('unformalized:callback.calculation.')));

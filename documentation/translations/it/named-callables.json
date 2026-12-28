@@ -1,0 +1,1312 @@
+[
+  {
+    "id": "callback.AMBColumnCalculation.description",
+    "hash": "6b1f2fd346ff8db0e0912a75dfe18be7925a286c409c76171fd9f7ddb1175d23",
+    "text": "Calcola in modo sincrono un risultato dai valori della colonna e dai dati delle righe associati. Le righe eliminate sono escluse; i calcoli personalizzati mantengono i valori vuoti. Il risultato viene inoltrato senza attendere eventuali promesse. I parametri provengono dalla corrispondente configurazione statica o dinamica."
+  },
+  {
+    "id": "callback.AMBColumnCalculation.params.data",
+    "hash": "e6ec28cc473fc320bb60d5c5622fc4290496c92b76c9151db8defa3253e7a982",
+    "text": "Dati delle righe attive corrispondenti."
+  },
+  {
+    "id": "callback.AMBColumnCalculation.params.params",
+    "hash": "7759906b744f1bfc40a3e343ee8d62e01c421add3addd5d7fc81dce72ff714f0",
+    "text": "Parametri di calcolo risolti; se omessi, il valore predefinito è un oggetto vuoto."
+  },
+  {
+    "id": "callback.AMBColumnCalculation.params.values",
+    "hash": "5f7d071d7ef735c07f7543b8e442ba627e545c1278cf88f37915ec8f75bebb0c",
+    "text": "Valori della colonna, allineati per indice ai dati."
+  },
+  {
+    "id": "callback.AMBColumnCalculation.returns",
+    "hash": "b257e4d36b9567e8e6e1dbf720ba134cc8b1dce93d407763dc04cce02b2645eb",
+    "text": "Risultato sincrono del calcolo definito dall’applicazione."
+  },
+  {
+    "id": "callback.AMBColumnCalculationParams.description",
+    "hash": "d820f9708ff3ab59c49d33d99beaf3ffb44b339bfe573dcb341d750952d86088",
+    "text": "Produce in modo sincrono i parametri del calcolo di colonna corrispondente. Le righe eliminate sono escluse. Le sette funzioni integrate omettono anche null, undefined e stringhe vuote; i calcoli personalizzati li mantengono. Valori e dati delle righe rimangono allineati per indice e il risultato viene inoltrato."
+  },
+  {
+    "id": "callback.AMBColumnCalculationParams.params.data",
+    "hash": "e6ec28cc473fc320bb60d5c5622fc4290496c92b76c9151db8defa3253e7a982",
+    "text": "Dati delle righe attive corrispondenti."
+  },
+  {
+    "id": "callback.AMBColumnCalculationParams.params.values",
+    "hash": "5f7d071d7ef735c07f7543b8e442ba627e545c1278cf88f37915ec8f75bebb0c",
+    "text": "Valori della colonna, allineati per indice ai dati."
+  },
+  {
+    "id": "callback.AMBColumnCalculationParams.returns",
+    "hash": "bd42657e672dc398e9ed3e8f1e52f89cd84a6dc283870aa051cc05e07debfd24",
+    "text": "Parametri passati al calcolo corrispondente."
+  },
+  {
+    "id": "callback.AMBGridAddColumn.description",
+    "hash": "82093e71b5ea00cb3af31e7e5c736d4e828f73fe5a8f5d76ca96e881c9da0c41",
+    "text": "Aggiunge una colonna applicativa tramite la pipeline AMB."
+  },
+  {
+    "id": "callback.AMBGridAddColumn.params.before",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridAddColumn.params.columnDefinition",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridAddColumn.params.position",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridAddColumn.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridAddData.params.addToTop",
+    "hash": "a1ea5d3953282a3921e659fe49b418c150ddf6fc896b0eb0a5f5c21a08b891e6",
+    "text": "Indicatore di posizione inoltrato al motore."
+  },
+  {
+    "id": "callback.AMBGridAddData.params.positionIdentifier",
+    "hash": "42f5e8589937c0245e0cbe773a07f2343269f5a0f00cc43d1541ac7118a7a613",
+    "text": "Identificativo di posizione facoltativo."
+  },
+  {
+    "id": "callback.AMBGridAddData.params.rowsData",
+    "hash": "8553960b3a80b97123a03f9151346ad791700b65daa491a2f35692ad827d8b13",
+    "text": "Righe da aggiungere."
+  },
+  {
+    "id": "callback.AMBGridAddTreeChild.description",
+    "hash": "999977814c1eba239883167709b20120bde134ea6a04c1cb4db9b71e366ea5db",
+    "text": "Aggiunge un elemento figlio Data Tree gestito attraverso il ciclo CRUD."
+  },
+  {
+    "id": "callback.AMBGridAddTreeChild.params.addToTop",
+    "hash": "5e834656341be47c22658a186f42553a3ecc292bd5b8b47b0c6f12020ecb1d96",
+    "text": "Indicatore di posizione inoltrato al runtime."
+  },
+  {
+    "id": "callback.AMBGridAddTreeChild.params.data",
+    "hash": "be1ef5433dc4a7b48f299b09315421c00271ac2d6dc27ee51e2b316ef10a5822",
+    "text": "Dati applicativi del figlio."
+  },
+  {
+    "id": "callback.AMBGridAddTreeChild.params.parentIdentifier",
+    "hash": "356fc35cfca09f48b85d62935ebf0c1e16ecbed05ce307beb2218c343d0fa528",
+    "text": "Identificativo del genitore o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridAddTreeChild.params.relativeToIdentifier",
+    "hash": "19ec6bcc4d8a7151e57cd01fc3505e3e8f46add0c018c182877b75a658852311",
+    "text": "Identificativo o lookup della riga relativa."
+  },
+  {
+    "id": "callback.AMBGridAddTreeChild.returns",
+    "hash": "18536ba4d451749e1a0806797186835fda9e0d8fb601e6233316139ab8059050",
+    "text": "Risultato del runtime oppure false."
+  },
+  {
+    "id": "callback.AMBGridCellEditOperation.description",
+    "hash": "bdc002926aa09999064cdb7fbb813443ab4e88639c7bd88327c56d36c053485e",
+    "text": "Delega un’operazione di editing per una cella gestita."
+  },
+  {
+    "id": "callback.AMBGridCellEditOperation.params.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "callback.AMBGridCellEditOperation.params.rowIdentifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridCellEditOperation.returns",
+    "hash": "cdcf0ba90f5f35ae8e49780e648289f9793975e4dc01fbc8a521737e36aee5e3",
+    "text": "Indica se l’operazione è stata delegata."
+  },
+  {
+    "id": "callback.AMBGridCheckCellHeight.description",
+    "hash": "27ec2632eae5a427963fff08b1fb5db63843cb644874f21bfca60664f64f4f27",
+    "text": "Delega al runtime il controllo dell’altezza della cella."
+  },
+  {
+    "id": "callback.AMBGridCheckCellHeight.params.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "callback.AMBGridCheckCellHeight.params.rowIdentifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridCheckCellHeight.returns",
+    "hash": "cdcf0ba90f5f35ae8e49780e648289f9793975e4dc01fbc8a521737e36aee5e3",
+    "text": "Indica se l’operazione è stata delegata."
+  },
+  {
+    "id": "callback.AMBGridClearFilter.params.includeHeaderFilters",
+    "hash": "659e381bfe160db6fe93f29fd97280bf961194facaffa46e053385e445d88cb4",
+    "text": "Cancella anche i filtri di intestazione."
+  },
+  {
+    "id": "callback.AMBGridClearHeaderFilter.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "callback.AMBGridClearHistory.description",
+    "hash": "ac62702dc4966128b91dd5ab1bd6f7fb1f7b6b824f6d79a784e1726238202e37",
+    "text": "Cancella la cronologia delle interazioni."
+  },
+  {
+    "id": "callback.AMBGridClearSelection.description",
+    "hash": "c993f77e0416aed1fe870bcb180eafd38834c585e6fa2f90c4531444aa8fa741",
+    "text": "Cancella la selezione delle righe."
+  },
+  {
+    "id": "callback.AMBGridClearSort.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "callback.AMBGridColumnVisibilityOperation.description",
+    "hash": "01848096a4f0b7e5b813721d562fbc9cad8d987dc4085cf60d7c5e43582e85c1",
+    "text": "Modifica la visibilità della colonna nel runtime."
+  },
+  {
+    "id": "callback.AMBGridColumnVisibilityOperation.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridColumnVisibilityOperation.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridColumnVisible.description",
+    "hash": "249ed1d0fb14a85768f6b604c536f11137478f4c69712e19b4b9d2df586e2f99",
+    "text": "Legge la visibilità della colonna nel runtime."
+  },
+  {
+    "id": "callback.AMBGridColumnVisible.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridColumnVisible.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridCopyToClipboard.params.internal",
+    "hash": "0be74a05937dd8cad2ca4a25d73b44092fa198adfc14a7996cd127a2f193ea88",
+    "text": "Mantiene una selezione esistente per la copia interna."
+  },
+  {
+    "id": "callback.AMBGridCopyToClipboard.params.rowRange",
+    "hash": "2cf8f1b1cb1e2e2e060117f8aa6b420169e484c726c4dac4653cf813f76e7da4",
+    "text": "Intervallo di righe."
+  },
+  {
+    "id": "callback.AMBGridDataCountGetter.params.args",
+    "hash": "aa910f0278bf11bd42c0c0d6b3b68555ddb55723bf1c46f77685be0f79340ec0",
+    "text": "Argomenti dell’intervallo compatibili con il motore."
+  },
+  {
+    "id": "callback.AMBGridDataCountGetter.returns",
+    "hash": "5b832f93d7655db38c681b03cc6931840cb8026ba23d88960cb7bc631099e19d",
+    "text": "Numero di righe nell’intervallo richiesto."
+  },
+  {
+    "id": "callback.AMBGridDataGetter.description",
+    "hash": "a5bba7a4b2a9b77186b90f12c21b75090e24f3e840cd9d5eac211b7940d0185c",
+    "text": "Restituisce i dati correnti delle righe per un intervallo runtime facoltativo."
+  },
+  {
+    "id": "callback.AMBGridDataGetter.params.args",
+    "hash": "aa910f0278bf11bd42c0c0d6b3b68555ddb55723bf1c46f77685be0f79340ec0",
+    "text": "Argomenti dell’intervallo compatibili con il motore."
+  },
+  {
+    "id": "callback.AMBGridDataGetter.returns",
+    "hash": "062ed665d67768034a6166fce2a9f2471cd80644a08ce0a77ccc3266639ed0e9",
+    "text": "Dati correnti delle righe."
+  },
+  {
+    "id": "callback.AMBGridDataRebase.params.args",
+    "hash": "e7b16ae7920d8a5816ee218a8268b0449c3baa58c7644cef09ee722a6209b674",
+    "text": "Argomenti di caricamento dati inoltrati al motore."
+  },
+  {
+    "id": "callback.AMBGridDeleteColumn.description",
+    "hash": "f85df57c7f58561539dd75bad7cdfcaef96dbb1a276833f96be665ed3b851c63",
+    "text": "Rimuove una colonna applicativa tramite la pipeline AMB."
+  },
+  {
+    "id": "callback.AMBGridDeleteColumn.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridDeleteColumn.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridDownload.params.filename",
+    "hash": "7934ee853f2991a1cb85fd6ef83519d3578bc55776259fc96eaf39f86c951df1",
+    "text": "Nome del file di download."
+  },
+  {
+    "id": "callback.AMBGridDownload.params.intercept",
+    "hash": "684bc6519ebe48850f1b0407ae94a73562f18e0bacfda9d514aa6426a01d6ea7",
+    "text": "Intercetta i dati o apre una scheda."
+  },
+  {
+    "id": "callback.AMBGridDownload.params.options",
+    "hash": "85d20aaf88961f7a04590853d8ce5e7e53fe4fb2f95efc7e5b650a460216e435",
+    "text": "Opzioni del downloader."
+  },
+  {
+    "id": "callback.AMBGridDownload.params.rowRange",
+    "hash": "2cf8f1b1cb1e2e2e060117f8aa6b420169e484c726c4dac4653cf813f76e7da4",
+    "text": "Intervallo di righe."
+  },
+  {
+    "id": "callback.AMBGridDownload.params.type",
+    "hash": "f7f072f576f448fa7fadf170f18f606d2036acdacd095fa6a5a09c6bf6c69326",
+    "text": "Nome o callback del downloader."
+  },
+  {
+    "id": "callback.AMBGridDownloadToTab.params.filename",
+    "hash": "9798e27905b2404fda1bfdeb0d82a065480b301bd103a29b5b5b4845ad0975d3",
+    "text": "Nome del file inoltrato alla procedura di download."
+  },
+  {
+    "id": "callback.AMBGridDownloadToTab.params.options",
+    "hash": "85d20aaf88961f7a04590853d8ce5e7e53fe4fb2f95efc7e5b650a460216e435",
+    "text": "Opzioni del downloader."
+  },
+  {
+    "id": "callback.AMBGridDownloadToTab.params.rowRange",
+    "hash": "2cf8f1b1cb1e2e2e060117f8aa6b420169e484c726c4dac4653cf813f76e7da4",
+    "text": "Intervallo di righe."
+  },
+  {
+    "id": "callback.AMBGridDownloadToTab.params.type",
+    "hash": "f7f072f576f448fa7fadf170f18f606d2036acdacd095fa6a5a09c6bf6c69326",
+    "text": "Nome o callback del downloader."
+  },
+  {
+    "id": "callback.AMBGridFilterMutator.params.filter",
+    "hash": "831ca19883d6be9881f1584a21523f6cf0c443e2458621aef44579c3f2585526",
+    "text": "Campo, predicato o definizioni di filtri."
+  },
+  {
+    "id": "callback.AMBGridFilterMutator.params.params",
+    "hash": "0eac9da5aae0c9ecb871d3dcbac37557422a9c4727315bd3100fad938b326534",
+    "text": "Parametri aggiuntivi per l’aggiunta; ignorati durante la rimozione."
+  },
+  {
+    "id": "callback.AMBGridFilterMutator.params.typeOrParams",
+    "hash": "4bbd15d2c462fd1aa2fe8440b81196244c90ea8b3ba862d8192696243ae448fe",
+    "text": "Tipo di confronto o parametri del predicato."
+  },
+  {
+    "id": "callback.AMBGridFilterMutator.params.value",
+    "hash": "3c8ed162dea44d8d36e2d805422245b9cf0870b7aef57172e918f776a8ba6a6c",
+    "text": "Valore del filtro."
+  },
+  {
+    "id": "callback.AMBGridGetCalcResults.returns",
+    "hash": "7241ae5fe79887220a95ec3420a87f6215d9d8d47ac40aee056811de5fc5e01a",
+    "text": "Risultati correnti dei calcoli."
+  },
+  {
+    "id": "callback.AMBGridGetColumnDefinition.description",
+    "hash": "3d09e063c0caa33e05cca857b4ef1b4ee64ec34ffd96ccb90cccde63e9bfd24e",
+    "text": "Legge una definizione di colonna del runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnDefinition.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnDefinition.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnDefinitions.description",
+    "hash": "8b0c2506f5dcd6426756e5040ceb4feca139cdf24377f963dab0915c47f78ad1",
+    "text": "Legge le definizioni correnti delle colonne nel runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnDefinitions.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnLayout.description",
+    "hash": "ec47d1f4a1e2d8a10f3f48c84a06e984d1307a653410e1e81983ba5dfd69e824",
+    "text": "Legge la disposizione delle colonne del runtime che può essere salvata."
+  },
+  {
+    "id": "callback.AMBGridGetColumnLayout.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnWidth.description",
+    "hash": "0e1ec7f4641f3e0c5651a46cc3600379d4cb318994e8e47c0806dbfb925653c6",
+    "text": "Legge la larghezza della colonna nel runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnWidth.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridGetColumnWidth.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridGetFilters.params.forRemote",
+    "hash": "476d8dbf53ea9e67be26a9c043ca6486dace1a0ef2fb356dd0725a2c1bf33c30",
+    "text": "Serializza i tipi funzione per l’uso remoto."
+  },
+  {
+    "id": "callback.AMBGridGetFilters.params.includeHeaderFilters",
+    "hash": "829b578e5015a3711eacd3cb38f312930a76b4fd4b56e5c1621d69270d79ea53",
+    "text": "Include i filtri di intestazione."
+  },
+  {
+    "id": "callback.AMBGridGetGroupedData.returns",
+    "hash": "13aa8b79859e7040a92ef64b5a670f1385c99fd12d72c915eece262aa4811523",
+    "text": "Risultato raggruppato o dati delle righe."
+  },
+  {
+    "id": "callback.AMBGridGetHeaderFilterValue.params.columnLookup",
+    "hash": "6fe008581599c588e5f1172aaca13656ca2f8a4b40a01542e1c2a53be05a0f97",
+    "text": "Lookup della colonna."
+  },
+  {
+    "id": "callback.AMBGridGetHeaderFilterValue.returns",
+    "hash": "a27c62a491bb88d12b2730f941022406d8c7f71266f55a7d2b60fa2e7629d93e",
+    "text": "Valore del filtro di intestazione, oppure undefined se non disponibile."
+  },
+  {
+    "id": "callback.AMBGridGetHeaderFilters.returns",
+    "hash": "43364908d888307bde787c980a5e97e4b36af0facc3cd9e7a0f41e2a7764148a",
+    "text": "Filtri di intestazione attivi."
+  },
+  {
+    "id": "callback.AMBGridGetHtml.params.columnVisibilityProperty",
+    "hash": "d89e7373f9c8980dbc86fc23f4224c358acb2b1abce7c1948559d6e4b88066f3",
+    "text": "Proprietà di visibilità delle colonne per l’esportazione."
+  },
+  {
+    "id": "callback.AMBGridGetHtml.params.config",
+    "hash": "804e8bb2d08b1184087c97d2b02a528c9894f4a13e4eb8a105416f3ecb43dbc7",
+    "text": "Configurazione dell’output HTML."
+  },
+  {
+    "id": "callback.AMBGridGetHtml.params.rowRange",
+    "hash": "2cf8f1b1cb1e2e2e060117f8aa6b420169e484c726c4dac4653cf813f76e7da4",
+    "text": "Intervallo di righe."
+  },
+  {
+    "id": "callback.AMBGridGetHtml.params.style",
+    "hash": "9f0003f56d064887e7e107779fe61871a127fc749e4099bece14bfff1a11674e",
+    "text": "Include gli stili."
+  },
+  {
+    "id": "callback.AMBGridGetRowPosition.description",
+    "hash": "36a32956820d7306a47920086d77fff2b2348971e0b719c3e3908c9f622a435f",
+    "text": "Legge la posizione runtime di una riga."
+  },
+  {
+    "id": "callback.AMBGridGetRowPosition.params.args",
+    "hash": "b3000fe7a972951206bdad2170a07c02f2d49606e51a455986e58a3c9648194b",
+    "text": "Argomenti aggiuntivi di lookup del runtime."
+  },
+  {
+    "id": "callback.AMBGridGetRowPosition.params.identifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridGetRowPosition.returns",
+    "hash": "64eb18c61f03422e73b84fdf4bbcca172a9ff40d23551859dcbd50d3e73801bb",
+    "text": "Posizione con indice iniziale uno oppure false."
+  },
+  {
+    "id": "callback.AMBGridGetSearchState.returns",
+    "hash": "d43132ab0d8ba2cfebc82b9c74078b08cd59639d8aaecdd108e1a2658989d9f7",
+    "text": "Stato corrente della ricerca."
+  },
+  {
+    "id": "callback.AMBGridGetSelectedData.description",
+    "hash": "ba5284a664489f369e41a2a517d67654aaa2ba2e4d28c790df5d9c9b9cbfef94",
+    "text": "Legge gli oggetti dati delle righe selezionate."
+  },
+  {
+    "id": "callback.AMBGridGetSelectedData.returns",
+    "hash": "d6df7c27956d6908075775e96273bcd4d90edcae61504c7862febdfa681279f6",
+    "text": "Dati delle righe selezionate."
+  },
+  {
+    "id": "callback.AMBGridGetSorters.returns",
+    "hash": "47d10c00cb27f7e13716dae0b8a7cc8539ff0616f566542af9bb39c3ba5f3852",
+    "text": "Criteri di ordinamento correnti."
+  },
+  {
+    "id": "callback.AMBGridHeaderFilterAction.params.columnLookup",
+    "hash": "6fe008581599c588e5f1172aaca13656ca2f8a4b40a01542e1c2a53be05a0f97",
+    "text": "Lookup della colonna."
+  },
+  {
+    "id": "callback.AMBGridHeaderFilterAction.returns",
+    "hash": "66ea28712d2e015472375a934e44a5cdbff8f6236f8a8b593197525ea4607e32",
+    "text": "False se la colonna o l’operazione non è disponibile."
+  },
+  {
+    "id": "callback.AMBGridHistoryAction.description",
+    "hash": "ee7e1a226dfbed3e25adeb38710b8d9ed0ee07183f00223f177e7bbe9e74ce26",
+    "text": "Coordina un’azione della cronologia delle interazioni con lo stato CRUD."
+  },
+  {
+    "id": "callback.AMBGridHistoryAction.returns",
+    "hash": "bf650f91de18e3c8f2e2ddd13658fdad426894f84e88dd02acf5965b5861d1f8",
+    "text": "Risultato coordinato oppure false se non disponibile."
+  },
+  {
+    "id": "callback.AMBGridHistoryCount.description",
+    "hash": "c3ded9e173effd454d9820583657c2474ed54ce6a07475a14b5626a668ee55fa",
+    "text": "Legge il numero di azioni disponibili nella cronologia delle interazioni."
+  },
+  {
+    "id": "callback.AMBGridHistoryCount.returns",
+    "hash": "f709ec78a83509e7887ea9d83818cbd3d920a40189f7a4041897978a2dc5544d",
+    "text": "Azioni disponibili."
+  },
+  {
+    "id": "callback.AMBGridImport.params.accept",
+    "hash": "d171d4d0e29b0e6742b53bbf3aa161ebcee4c4b798e741cdbb81fa27b8979cd4",
+    "text": "Tipi di file accettati."
+  },
+  {
+    "id": "callback.AMBGridImport.params.format",
+    "hash": "7e97b1ef4030dfc16059f074abc6e539858e0243c90fedb8efd11642b53c728d",
+    "text": "Formato di importazione."
+  },
+  {
+    "id": "callback.AMBGridImport.params.reader",
+    "hash": "ba2dd531039ff3d79110b249ad3fc3b29b219e212203a6f0d5d54960c9971442",
+    "text": "Modalità di lettura del file."
+  },
+  {
+    "id": "callback.AMBGridMoveColumn.description",
+    "hash": "bb0759592eac1438fb69559becb34118e4b598a999bbc92b91822e69a521ccc7",
+    "text": "Sposta una colonna runtime rispetto a un’altra."
+  },
+  {
+    "id": "callback.AMBGridMoveColumn.params.after",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridMoveColumn.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridMoveColumn.params.targetLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridMoveColumn.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridMoveRow.description",
+    "hash": "b6e755bd5c1f717979cca6a78e04d7c9c6a7205289c584ac0ac0b01b8ce16e77",
+    "text": "Sposta una riga rispetto a un’altra riga gestita."
+  },
+  {
+    "id": "callback.AMBGridMoveRow.params.aboveTarget",
+    "hash": "5e834656341be47c22658a186f42553a3ecc292bd5b8b47b0c6f12020ecb1d96",
+    "text": "Indicatore di posizione inoltrato al runtime."
+  },
+  {
+    "id": "callback.AMBGridMoveRow.params.rowIdentifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridMoveRow.params.targetIdentifier",
+    "hash": "16e0e21ba9e50355b2be22c127d30e2835eac9f79a61d41122efa3425d2e9642",
+    "text": "Identificativo della destinazione o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridMoveRow.returns",
+    "hash": "18536ba4d451749e1a0806797186835fda9e0d8fb601e6233316139ab8059050",
+    "text": "Risultato del runtime oppure false."
+  },
+  {
+    "id": "callback.AMBGridNavigate.description",
+    "hash": "e76963c68d1831560b3653e6df48e8a934b62e1511d1c8ae4b0f83eed000572f",
+    "text": "Naviga dal contesto di modifica corrente."
+  },
+  {
+    "id": "callback.AMBGridNavigate.returns",
+    "hash": "bf741034424a6a8fe1d3b86c153379fe84a406f894796f6fa31e1245f8b25944",
+    "text": "Risultato della navigazione runtime."
+  },
+  {
+    "id": "callback.AMBGridNavigateCell.description",
+    "hash": "bfc78847bb87fb92f24906f381ebf0d895d3584ff2996de50c3cd34c6b0f666a",
+    "text": "Naviga a partire da una cella risolta."
+  },
+  {
+    "id": "callback.AMBGridNavigateCell.params.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "callback.AMBGridNavigateCell.params.rowIdentifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridNavigateCell.returns",
+    "hash": "7e0842f64c3c9a87d7bdadac9d1fa637147f72ff9bcf6253f7408ba44eda8ed2",
+    "text": "Risultato della navigazione runtime oppure false se non disponibile."
+  },
+  {
+    "id": "callback.AMBGridOff.params.callback",
+    "hash": "e2afa7eed18c332e761eccda3655d48a92852c99bf820485bd66df842d649b9d",
+    "text": "Callback specifica da rimuovere."
+  },
+  {
+    "id": "callback.AMBGridOff.params.eventName",
+    "hash": "3ec8ef82fe445b8c1ad00ab05c3ee7327afd1cd202933d5168b8e5ad23596b29",
+    "text": "Nome dell’evento pubblico della griglia."
+  },
+  {
+    "id": "callback.AMBGridOn.params.callback",
+    "hash": "e2548488ce8b3a078e5532f53ab60f9014aba9d91a04ba005c449dce5bfcbc2f",
+    "text": "Callback dell’evento."
+  },
+  {
+    "id": "callback.AMBGridOn.params.eventName",
+    "hash": "3ec8ef82fe445b8c1ad00ab05c3ee7327afd1cd202933d5168b8e5ad23596b29",
+    "text": "Nome dell’evento pubblico della griglia."
+  },
+  {
+    "id": "callback.AMBGridPrint.params.config",
+    "hash": "e9d503cfb4a7d161cf9a624b1469b988141105d7749bfbd8e7b33790a4ea17b7",
+    "text": "Configurazione di stampa."
+  },
+  {
+    "id": "callback.AMBGridPrint.params.rowRange",
+    "hash": "2cf8f1b1cb1e2e2e060117f8aa6b420169e484c726c4dac4653cf813f76e7da4",
+    "text": "Intervallo di righe."
+  },
+  {
+    "id": "callback.AMBGridPrint.params.style",
+    "hash": "9f0003f56d064887e7e107779fe61871a127fc749e4099bece14bfff1a11674e",
+    "text": "Include gli stili."
+  },
+  {
+    "id": "callback.AMBGridReadCellData.description",
+    "hash": "990453af59a8b4f070c73910c19982a984767e9263b718d4b30eaeb49ff52f67",
+    "text": "Legge i dati della riga runtime nel contesto di una cella."
+  },
+  {
+    "id": "callback.AMBGridReadCellData.params.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "callback.AMBGridReadCellData.params.rowIdentifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridReadCellData.params.transform",
+    "hash": "da79566f5bc075795e03683c8388400e297f65e899ab18de7423bab89c3bc35a",
+    "text": "Selettore di trasformazione facoltativo."
+  },
+  {
+    "id": "callback.AMBGridReadCellData.returns",
+    "hash": "6f79a3b92ee632b4ed260fa23f8f503f491e3d84cfcca314cfd406077611270c",
+    "text": "Dati runtime oppure un risultato di indisponibilità."
+  },
+  {
+    "id": "callback.AMBGridReadCellValue.description",
+    "hash": "b5904433f5ad3bd0ace195692d4855c3e4cf7235a695c341e81904d3037efd4c",
+    "text": "Legge un valore runtime associato a una cella."
+  },
+  {
+    "id": "callback.AMBGridReadCellValue.params.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "callback.AMBGridReadCellValue.params.rowIdentifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridReadCellValue.returns",
+    "hash": "0a15d854e7c2fda1db24f296d473d36bc3276111bc4d9f5157587ab8d83317f0",
+    "text": "Valore runtime oppure un risultato di indisponibilità."
+  },
+  {
+    "id": "callback.AMBGridReadColumnValue.description",
+    "hash": "58efe6c8ac65052904c5195554a729000acc590a12d26422570e5798e721ff60",
+    "text": "Legge un valore dinamico di colonna del runtime."
+  },
+  {
+    "id": "callback.AMBGridReadColumnValue.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridReadColumnValue.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridReadRowData.description",
+    "hash": "6e1c9f1b46842905b0813621b5e77d40cff1ddca38954b5a657491db0bd31534",
+    "text": "Legge i dati di una riga gestita, applicando facoltativamente una trasformazione runtime."
+  },
+  {
+    "id": "callback.AMBGridReadRowData.params.identifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridReadRowData.params.transform",
+    "hash": "da79566f5bc075795e03683c8388400e297f65e899ab18de7423bab89c3bc35a",
+    "text": "Selettore di trasformazione facoltativo."
+  },
+  {
+    "id": "callback.AMBGridReadRowData.returns",
+    "hash": "f9a40dec4f149f826bc874e0a801f0d19c0bc57dc587a34459e366fa2fa6ceaf",
+    "text": "Dati di riga runtime oppure un risultato di indisponibilità."
+  },
+  {
+    "id": "callback.AMBGridReadRowIndex.description",
+    "hash": "2629dd6ca33a0aa47101222343fa791a39b50521c6f9f77bf2209b9bbf803619",
+    "text": "Legge l’indice identificativo runtime di una riga."
+  },
+  {
+    "id": "callback.AMBGridReadRowIndex.params.identifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridReadRowIndex.returns",
+    "hash": "7e3ac35f21e5603819334b2de51534f1231d01f2d9bd475140cce4678649e826",
+    "text": "Indice runtime oppure un risultato di indisponibilità."
+  },
+  {
+    "id": "callback.AMBGridRedraw.description",
+    "hash": "a68098d3fcec3888ad7d98f0a78d7b1c269d47042f7580d5c7878e284e930149",
+    "text": "Richiede al runtime di ridisegnare la griglia."
+  },
+  {
+    "id": "callback.AMBGridRedraw.params.args",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridRedraw.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridRedrawControl.description",
+    "hash": "9cb39806a99addb42c9eb4fa9e42d9fb522652ceb426ff4d1424db953b71bb2d",
+    "text": "Controlla il ridisegno automatico del runtime."
+  },
+  {
+    "id": "callback.AMBGridRedrawControl.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridRestoreCellValue.description",
+    "hash": "b37af139f57437fe276d3a15a42d6fa7de8f01d05277df0d12264e8d1d93071d",
+    "text": "Ripristina un valore di cella runtime tramite il ciclo CRUD AMB."
+  },
+  {
+    "id": "callback.AMBGridRestoreCellValue.params.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "callback.AMBGridRestoreCellValue.params.rowIdentifier",
+    "hash": "abc725f7a0b1d5e3876a128a4811267f056536bbefaa02def8c4f400edb8a98e",
+    "text": "Identificativo di riga del backend o temporaneo AMB."
+  },
+  {
+    "id": "callback.AMBGridRestoreCellValue.returns",
+    "hash": "ee11a751118365d16f203fda73e7502d3d064f6625bd17e6ca61f3e4878f2985",
+    "text": "Componente di riga gestita oppure null."
+  },
+  {
+    "id": "callback.AMBGridRowBooleanOperation.description",
+    "hash": "876bf5a84ac8d779245b4caff1ca127371da209132b5f8ab2f648ec03a54c0e2",
+    "text": "Legge o modifica lo stato runtime di una riga."
+  },
+  {
+    "id": "callback.AMBGridRowBooleanOperation.params.identifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridRowBooleanOperation.returns",
+    "hash": "04dfbdf3736ac95fa9bee095a70f2e64b1396aaadbdd24608645a089b5029c51",
+    "text": "Stato runtime o risultato della delega."
+  },
+  {
+    "id": "callback.AMBGridRowHeightOperation.params.identifier",
+    "hash": "27bcf3a14c80a5a9acee2d19e0b1a814d1c4a4de2709978cbcbc085644e3c23d",
+    "text": "Identificativo di riga o valore di lookup."
+  },
+  {
+    "id": "callback.AMBGridScrollToColumn.description",
+    "hash": "33f0a7fff70f5539d64e65419b0e15577689acc7032beed29462fd31f13568cb",
+    "text": "Scorre orizzontalmente fino a una colonna."
+  },
+  {
+    "id": "callback.AMBGridScrollToColumn.params.columnLookup",
+    "hash": "217993d4d5254b2e9214fb722b751fcc56a747f646f0714eecd04f277eb0c24b",
+    "text": "Campo della colonna, elemento di intestazione o componente colonna."
+  },
+  {
+    "id": "callback.AMBGridScrollToColumn.params.position",
+    "hash": "6c958f01804c7bdbdc6f84613a08e46f96bc456225cade5f3de7c2345f009af3",
+    "text": "Posizione richiesta; il valore predefinito è quello configurato (normalmente `left`)."
+  },
+  {
+    "id": "callback.AMBGridScrollToColumn.params.scrollIfVisible",
+    "hash": "62dc7716b5e06d8bd2c83581db1eb1041de45a0b17471b6a7af62673f5ee7eb8",
+    "text": "Scorre anche se già visibile; il valore predefinito è quello configurato (normalmente `true`)."
+  },
+  {
+    "id": "callback.AMBGridScrollToColumn.returns",
+    "hash": "01471db227c0be4348033421719a95aa781f50186b9c24a32b090761da790353",
+    "text": "Si risolve con `undefined` oppure viene rifiutata se la colonna non esiste o è nascosta."
+  },
+  {
+    "id": "callback.AMBGridScrollToRow.params.identifier",
+    "hash": "27bcf3a14c80a5a9acee2d19e0b1a814d1c4a4de2709978cbcbc085644e3c23d",
+    "text": "Identificativo di riga o valore di lookup."
+  },
+  {
+    "id": "callback.AMBGridScrollToRow.params.position",
+    "hash": "343057d0b95d6f32d4d34731581e3037274419ba1fd34e21d2a3afbb887102ee",
+    "text": "Posizione di scorrimento."
+  },
+  {
+    "id": "callback.AMBGridScrollToRow.params.scrollIfVisible",
+    "hash": "94c9d518b1c4e541ef76c69ccc3203550498617e316988b4a89e1f6d7dee1a07",
+    "text": "Scorre anche se già visibile."
+  },
+  {
+    "id": "callback.AMBGridSearchAction.returns",
+    "hash": "ad5f947cf9cf46cc24527034fea65872ea9317bd642b2ab812ed66d6252f8845",
+    "text": "Indica se la ricerca è disponibile."
+  },
+  {
+    "id": "callback.AMBGridSearchData.params.args",
+    "hash": "ebd214a8a16dd111f06ef5a7f4b8822b612b26c30629456ba956799aeba89426",
+    "text": "Argomenti di filtro compatibili con il motore."
+  },
+  {
+    "id": "callback.AMBGridSetCellValue.description",
+    "hash": "0d14c10cf2c16a96050b1f23772558fe1cf22b67ec0a2130d552c34fc005a264",
+    "text": "Aggiorna il valore di una cella tramite il ciclo CRUD AMB."
+  },
+  {
+    "id": "callback.AMBGridSetCellValue.params.column",
+    "hash": "696b263390aa655eec51f706fb4551ae79625d6303e23b8a1c441345b9adadc9",
+    "text": "Identificativo di colonna supportato."
+  },
+  {
+    "id": "callback.AMBGridSetCellValue.params.rowIdentifier",
+    "hash": "abc725f7a0b1d5e3876a128a4811267f056536bbefaa02def8c4f400edb8a98e",
+    "text": "Identificativo di riga del backend o temporaneo AMB."
+  },
+  {
+    "id": "callback.AMBGridSetCellValue.params.value",
+    "hash": "1d4f503e102044d10b258d4923b3fbb800a4f37deef9aa244b97c4ff6ac6fa3a",
+    "text": "Valore da applicare."
+  },
+  {
+    "id": "callback.AMBGridSetCellValue.returns",
+    "hash": "ee11a751118365d16f203fda73e7502d3d064f6625bd17e6ca61f3e4878f2985",
+    "text": "Componente di riga gestita oppure null."
+  },
+  {
+    "id": "callback.AMBGridSetColumnLayout.description",
+    "hash": "3ece457bf2b69edd290d308a6833a007c8e27cb01a847df6651604479e74e732",
+    "text": "Applica una disposizione delle colonne che può essere salvata."
+  },
+  {
+    "id": "callback.AMBGridSetColumnLayout.params.layout",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnLayout.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnTitle.description",
+    "hash": "b6ce82a1daa417f6c56f90dc315aaf105816ac01d73ca32ad3c97a9ebe930666",
+    "text": "Aggiorna il titolo di una colonna runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnTitle.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnTitle.params.title",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnTitle.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnWidth.description",
+    "hash": "0d4db023e27f372da00cde61e0b7f9390c7d505534dfc1937709510da75232e0",
+    "text": "Imposta la larghezza di una colonna runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnWidth.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnWidth.params.width",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumnWidth.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumns.description",
+    "hash": "aee35f775326f8f848421fa642b503427441a1cce73c509a2a582908ceba70d1",
+    "text": "Sostituisce l’albero delle colonne applicative."
+  },
+  {
+    "id": "callback.AMBGridSetColumns.params.columnDefinitions",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetColumns.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridSetFilter.params.filter",
+    "hash": "3131895ff2413e8b23511b9f73e3230ce45f5c583267a2a910d429fa46dc504c",
+    "text": "Campo, callback personalizzata o definizioni di filtri annidate."
+  },
+  {
+    "id": "callback.AMBGridSetFilter.params.params",
+    "hash": "def4c32c7e620ffa58ccb3006d92532ab2d8a922fd077a3051749b82e375bc4a",
+    "text": "Parametri aggiuntivi del filtro."
+  },
+  {
+    "id": "callback.AMBGridSetFilter.params.typeOrParams",
+    "hash": "127b11ecc9da4a1b6d74c4acb5b6d543ca2b920a0ceda66e97d3de006f54bd99",
+    "text": "Tipo di filtro per un campo oppure parametri della callback."
+  },
+  {
+    "id": "callback.AMBGridSetFilter.params.value",
+    "hash": "bfde18da7749c9ffefc98640f5bfa52586e6e9c20fd2fc2a923e91cdad374bf0",
+    "text": "Valore del filtro per un filtro di campo."
+  },
+  {
+    "id": "callback.AMBGridSetGroupBy.params.groupBy",
+    "hash": "a05ecd71e9c7d6c0739bd781c6149ffba200028c7c1c821ab28d5bb28834ae0f",
+    "text": "Definizione del raggruppamento."
+  },
+  {
+    "id": "callback.AMBGridSetGroupHeader.params.groupHeader",
+    "hash": "4c820ef35d512fc7ffcad12a4629b56648e0b5159afbddb2546d7507fb92adbb",
+    "text": "Definizione per generare le intestazioni."
+  },
+  {
+    "id": "callback.AMBGridSetGroupStartOpen.params.groupStartOpen",
+    "hash": "40065a2c94ed11e28bc1c40311840a8237f4af47ebbc8a48458c008176afc4f8",
+    "text": "Definizione di apertura iniziale."
+  },
+  {
+    "id": "callback.AMBGridSetGroupValues.params.groupValues",
+    "hash": "be354c5ae36a3db75a08c31ab402a6a390f4be4f89c38cdc874013b13a8e9bf2",
+    "text": "Valori ammessi per livello."
+  },
+  {
+    "id": "callback.AMBGridSetHeaderFilterValue.params.columnLookup",
+    "hash": "6fe008581599c588e5f1172aaca13656ca2f8a4b40a01542e1c2a53be05a0f97",
+    "text": "Lookup della colonna."
+  },
+  {
+    "id": "callback.AMBGridSetHeaderFilterValue.params.value",
+    "hash": "4879494e51f2776223ba02a1548ab019a339c3359a3227649c812b9bc10af2ba",
+    "text": "Valore del filtro di intestazione."
+  },
+  {
+    "id": "callback.AMBGridSetHeaderFilterValue.returns",
+    "hash": "dcafc10ba1f6d766b09505cea92a2de3c5984bbfe603edd5cf467123164d2e7d",
+    "text": "False se la colonna non è disponibile."
+  },
+  {
+    "id": "callback.AMBGridSetHeight.description",
+    "hash": "af113b9bb1b6757b6145e7a038100d4d281a5082dc91ba3e7d51e2a086b6d8e6",
+    "text": "Imposta l’altezza runtime della griglia."
+  },
+  {
+    "id": "callback.AMBGridSetHeight.params.height",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetHeight.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridSetMaxHeight.description",
+    "hash": "4461bd90148a614a313e269c9cb5dd95724579ae13bdae5a149b974cd8b48bea",
+    "text": "Imposta l’altezza massima runtime della griglia."
+  },
+  {
+    "id": "callback.AMBGridSetMaxHeight.params.maxHeight",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetMaxHeight.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridSetMaxPage.params.max",
+    "hash": "03fe9fd6a54ea6e79070b4a3fc3457b195a1299d19cd5bf478fe540223f2a6a3",
+    "text": "Valore massimo di pagina accettato dal motore runtime."
+  },
+  {
+    "id": "callback.AMBGridSetMinHeight.description",
+    "hash": "1534319bc4d1dbfd0f2b15126c8ae07ab57367fbb58357509783a954d3c378bc",
+    "text": "Imposta l’altezza minima runtime della griglia."
+  },
+  {
+    "id": "callback.AMBGridSetMinHeight.params.minHeight",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridSetMinHeight.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridSetPage.params.page",
+    "hash": "374be1e2026ff01544ca9e8c0d7997b0cad3e64bde81e01cfa27edc95961b812",
+    "text": "Pagina da visualizzare."
+  },
+  {
+    "id": "callback.AMBGridSetPageSize.params.size",
+    "hash": "770a624227d17469ccaf07e67ee52fb9a1e633ff091966e5a37218d5fb8242a4",
+    "text": "Numero di righe, stringa numerica oppure true per tutte le righe."
+  },
+  {
+    "id": "callback.AMBGridSetPageToRow.params.identifier",
+    "hash": "27bcf3a14c80a5a9acee2d19e0b1a814d1c4a4de2709978cbcbc085644e3c23d",
+    "text": "Identificativo di riga o valore di lookup."
+  },
+  {
+    "id": "callback.AMBGridSetSearchFields.params.fields",
+    "hash": "c02fa65c46751514ac6b3a2b6600d0da85d8ae376a59c60e9e1794b13b2f6bb7",
+    "text": "Campi applicativi in cui cercare."
+  },
+  {
+    "id": "callback.AMBGridSetSearchFields.returns",
+    "hash": "ad5f947cf9cf46cc24527034fea65872ea9317bd642b2ab812ed66d6252f8845",
+    "text": "Indica se la ricerca è disponibile."
+  },
+  {
+    "id": "callback.AMBGridSetSearchOptions.params.options",
+    "hash": "67e6260a3aa3a456cfe8f6a43c4d28ef42fb6ebda08cad33c0088d153f4613a7",
+    "text": "Opzioni di corrispondenza."
+  },
+  {
+    "id": "callback.AMBGridSetSearchOptions.returns",
+    "hash": "ad5f947cf9cf46cc24527034fea65872ea9317bd642b2ab812ed66d6252f8845",
+    "text": "Indica se la ricerca è disponibile."
+  },
+  {
+    "id": "callback.AMBGridSetSearchQuery.params.query",
+    "hash": "e390d59c72130bb491ac923710726d352f9792b48e678f4991a516b74a697271",
+    "text": "Valore convertito in stringa di ricerca."
+  },
+  {
+    "id": "callback.AMBGridSetSearchQuery.returns",
+    "hash": "ad5f947cf9cf46cc24527034fea65872ea9317bd642b2ab812ed66d6252f8845",
+    "text": "Indica se la ricerca è disponibile."
+  },
+  {
+    "id": "callback.AMBGridSetSort.params.dir",
+    "hash": "9a9a5f6d133ff1439f1eecdeed1654621100afa5d2a31d4b8c5cef4badbb37db",
+    "text": "Direzione per una singola colonna."
+  },
+  {
+    "id": "callback.AMBGridSetSort.params.sort",
+    "hash": "8c9c7337b2ea063b843f96c8e60066248ab3f2c2a2168d4a7656b82acaab95b5",
+    "text": "Identificativo di colonna oppure array di criteri di ordinamento."
+  },
+  {
+    "id": "callback.AMBGridSetSort.returns",
+    "hash": "b3eddf30e62aa850eb14ec86da2e36ecd5f38bcfc313e83df41cd5df2b7d2820",
+    "text": "Nessun valore restituito."
+  },
+  {
+    "id": "callback.AMBGridUpdateColumnDefinition.description",
+    "hash": "9d4832bea2a688bdf10e6c735c833d8e460c9aac30042cec034101effb6bcc8d",
+    "text": "Aggiorna una colonna applicativa tramite la pipeline AMB."
+  },
+  {
+    "id": "callback.AMBGridUpdateColumnDefinition.params.columnLookup",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridUpdateColumnDefinition.params.definitionPatch",
+    "hash": "07848a51db71127f6c1699dc1d8e417c740f1f9e4d628b9e7ed01caf085b7d5f",
+    "text": "Argomento del runtime."
+  },
+  {
+    "id": "callback.AMBGridUpdateColumnDefinition.returns",
+    "hash": "23f63aeca9cf9c527b5d6114427b3cec012758db1995fb7535ccb3e9fe5af83d",
+    "text": "Risultato runtime."
+  },
+  {
+    "id": "callback.AMBGridUpdateData.params.rowsData",
+    "hash": "e1f0323ec12481b8fae4b6528a57c6507fe156f4a468564937a6708007e5f9bf",
+    "text": "Patch delle righe da aggiornare."
+  },
+  {
+    "id": "callback.AMBGridUpdateOrAddData.params.rowsData",
+    "hash": "c6ecb725c233648f74fb1c75a9107d1f961912299599a4ab8426a041cb6eb214",
+    "text": "Righe da aggiornare o aggiungere."
+  },
+  {
+    "id": "callback.AMBGridUpdateOrAddRow.params.identifier",
+    "hash": "b32f5022dce63edd0708d1d6b088e791c1639389099b0a773c351214f050887e",
+    "text": "Identificativo della riga."
+  },
+  {
+    "id": "callback.AMBGridUpdateOrAddRow.params.rowData",
+    "hash": "4bf7e3e0880564d414d776a74507f54196e416d363fbca5ea94039b98b845d2a",
+    "text": "Dati della riga da aggiornare o aggiungere."
+  },
+  {
+    "id": "callback.AMBGridWatchRowPosition.description",
+    "hash": "a738c6a60bc576ab474ca7de1106dde4c1acc41e4987b1f7ab88c28b0e72f6ad",
+    "text": "Si iscrive alle modifiche della posizione runtime di una riga."
+  },
+  {
+    "id": "callback.AMBGridWatchRowPosition.params.callback",
+    "hash": "befdce4f66e9dadd348a98147f337f76f2dbd179fb77f94dff046da98e1a9c1e",
+    "text": "Callback della posizione."
+  },
+  {
+    "id": "callback.AMBGridWatchRowPosition.params.identifier",
+    "hash": "104e8ebabfa0270d40b0d298aabf372725aca86f9bf4cd3791b528654d0e00a2",
+    "text": "Identificativo di riga o lookup supportato."
+  },
+  {
+    "id": "callback.AMBGridWatchRowPosition.returns",
+    "hash": "8921626806279ce04b486424528eda07fbb44aebfc1b6508008cf6cf6c817c35",
+    "text": "Indica se la registrazione è stata delegata."
+  },
+  {
+    "id": "callback.AMBMultifieldApplyRecord.params.cell",
+    "hash": "74720514e025dd047c2914634cdc5a3cc534e61d8f82c044c6e8d94854b82a0f",
+    "text": "Cella master modificata. TypeScript: <code>{getRow: () =&gt; {getData: () =&gt; object}, getField: () =&gt; string}</code>."
+  },
+  {
+    "id": "callback.AMBMultifieldApplyRecord.params.patch",
+    "hash": "53c858ba58c2b0c2a598889b0a08d673e2db22b09a04ce1f3047ed49b0df23aa",
+    "text": "Campi mappati dal record selezionato."
+  },
+  {
+    "id": "callback.AMBMultifieldApplyRecord.params.record",
+    "hash": "a3e5483fb3cfc0cd403bffa7a076ed571aabc9b103d519c5dd81fbbd489a898c",
+    "text": "Record lookup selezionato completo."
+  },
+  {
+    "id": "callback.AMBMultifieldApplyRecord.params.rowData",
+    "hash": "3d0a54f59cdc6751ff0007ae7d1fb17726b235c677d538c3559046b9fd337e9b",
+    "text": "Copia dei dati della riga corrente, se disponibili."
+  },
+  {
+    "id": "callback.AMBMultifieldApplyRecord.returns",
+    "hash": "87064726a94c8f7cb745fd4129dc0f6ada879c7738e71efbf178b7891c90ff56",
+    "text": "Campi della patch da unire, `undefined` per accettare i campi mappati oppure `null`/`false` per rifiutare senza modificare la riga."
+  },
+  {
+    "id": "callback.AMBMultifieldCreateClearPatch.params.options",
+    "hash": "f3984917e49cd3029c5e202aadf75e237789fb93659d12c0e1a2124a5e5ff4f7",
+    "text": "Opzioni della patch di cancellazione. TypeScript: <code>{includeMaster?: boolean, masterValue?: unknown}</code>."
+  },
+  {
+    "id": "callback.AMBMultifieldCreatePatch.params.record",
+    "hash": "483bb068dfa3da9acb850b306d0442da946273acaab5171a12f7366d233b397e",
+    "text": "Record lookup da mappare a una patch di riga."
+  },
+  {
+    "id": "callback.AMBMultifieldDependentColumn.params.columnOptions",
+    "hash": "200b1638eafdd65f93da63f1f06b07113cc83b4baacaee420039587afe1ba4cf",
+    "text": "Opzioni alternative per la colonna dipendente."
+  },
+  {
+    "id": "callback.AMBMultifieldDependentColumn.params.field",
+    "hash": "44f2c836213c97dad32ebaad1221a7b25561109c68ea27f11db2e086d5f75156",
+    "text": "Nome del campo dipendente configurato."
+  },
+  {
+    "id": "callback.AMBMultifieldIsRecordValid.params.record",
+    "hash": "d083a66e747e43fe878dcf970df587b2449068f0d661fe1170a4ffcdc70e2906",
+    "text": "Record lookup da validare."
+  },
+  {
+    "id": "callback.AMBMultifieldMasterColumn.params.columnOptions",
+    "hash": "659431dacf60d8ad45fe881ec5f41f0deed4ee7197b4bdbe1dc425b9ef0726dc",
+    "text": "Opzioni alternative per la colonna master."
+  },
+  {
+    "id": "callback.AMBMultifieldValidateMasterValue.params.rowData",
+    "hash": "062ed665d67768034a6166fce2a9f2471cd80644a08ce0a77ccc3266639ed0e9",
+    "text": "Dati correnti delle righe."
+  },
+  {
+    "id": "callback.AMBMultifieldValidateMasterValue.params.value",
+    "hash": "e3381403a8e489e39d54f1cd62a3e1af94c611c6fde3eff4b14e6fcee97c8e96",
+    "text": "Valore del campo master."
+  },
+  {
+    "id": "callback.ImageViewerContext.params.context",
+    "hash": "e6a6f3aaaa1c09809e2bb73ed22516d9e65f0ed01fba1d2a3518fcaf8958162c",
+    "text": "Immagini normalizzate, dati di riga che l’applicazione deve trattare in sola lettura (non congelati nel runtime) e identificativi della sessione e della cella."
+  },
+  {
+    "id": "callback.ImageViewerContext.returns",
+    "hash": "c9eead10dbd01cee9d2c77aa695639fd86f697368a4decda15992a3f17c9c8c3",
+    "text": "Contenuto per questa apertura oppure null per il visualizzatore ordinario."
+  },
+  {
+    "id": "callback.LookupApplyRecordHandler.params.cell",
+    "hash": "2e412818fca4d346295be4d03e64010ca6320ebfcfa7a7ac637572f49be3004b",
+    "text": "Cella della griglia modificata. TypeScript: <code>{getRow: () =&gt; {getData: () =&gt; object}, getField: () =&gt; string}</code>."
+  },
+  {
+    "id": "callback.LookupApplyRecordHandler.params.patch",
+    "hash": "55a54f7f19f03c762cfbe20e3a12ef02641d94e8dd1bc7c83c9db3bcb8d185d2",
+    "text": "Campi mappati dal record lookup selezionato."
+  },
+  {
+    "id": "callback.LookupApplyRecordHandler.params.record",
+    "hash": "a3e5483fb3cfc0cd403bffa7a076ed571aabc9b103d519c5dd81fbbd489a898c",
+    "text": "Record lookup selezionato completo."
+  },
+  {
+    "id": "callback.LookupApplyRecordHandler.params.rowData",
+    "hash": "ab94c92dac87a5b99bac96875b634f00ee6ee77f35add8b0bbb2dd2897de41f4",
+    "text": "Copia dei dati della riga corrente, se disponibili."
+  },
+  {
+    "id": "callback.LookupApplyRecordHandler.returns",
+    "hash": "7984f4129c04b0f46dde15ad7d496826c6f4d7bcc0e3b4d7650b6cfb1a1eb311",
+    "text": "Campi aggiuntivi o sostitutivi da unire alla patch mappata; `undefined` la accetta senza modifiche, mentre `null` o `false` rifiuta la selezione."
+  },
+  {
+    "id": "callback.LookupGetByKey.description",
+    "hash": "25ce285700f14a458f94d16a20255024326170a9a731bbb3fcd33c724c7e1298",
+    "text": "Legge un record lookup precedentemente indicizzato tramite la chiave senza convertirla. I caricamenti basati su record indicizzano i record tramite keyField; la corrispondenza usa l'uguaglianza delle chiavi Map. Caricamenti successivi possono sostituire un record indicizzato con la stessa chiave; clearCache cancella l'indice."
+  },
+  {
+    "id": "callback.LookupGetByKey.params.key",
+    "hash": "8ffccf42fa71980418313783a07f4d1cc9f31890bd1bdabe88443177215bb7b9",
+    "text": "Valore della chiave da cercare nell'indice dei record."
+  },
+  {
+    "id": "callback.LookupGetByKey.returns",
+    "hash": "bd2ca4b12cda8470ced8fc89a7eeb409ead459f8ffbffc675d1b98ecc63095c3",
+    "text": "Record indicizzato, oppure null quando la chiave non è indicizzata."
+  },
+  {
+    "id": "callback.LookupInvalidCodeHandler.params.options",
+    "hash": "47a79935ad2cc719068508af28dc6873b40258f10680828ae153078b19e35761",
+    "text": "Contesto del codice lookup non valido."
+  },
+  {
+    "id": "callback.LookupLoader.description",
+    "hash": "e825dfbdec7bf73e207dbf1a7b47a7dc97301c5448bcc0fa60e6a465f97b2b44",
+    "text": "Carica i suggerimenti lookup in modo sincrono o asincrono."
+  },
+  {
+    "id": "callback.LookupLoader.params.params",
+    "hash": "908833fed7ab16bc8c7960099aff778f4918e1b822d6af43124cddfffab22e3c",
+    "text": "Parametri normalizzati di caricamento lookup."
+  },
+  {
+    "id": "callback.LookupLoader.returns",
+    "hash": "646439c840d8e0c99dc0c47e6eda597d816f13e7f7bd7aca9d317940ab6ee2fb",
+    "text": "Suggerimenti lookup."
+  },
+  {
+    "id": "callback.LookupOpenDialogHandler.params.options",
+    "hash": "d856819e184171529790cc05ca6e8997c36c2a78d56eacc58a100912054c082a",
+    "text": "Contesto di apertura della finestra lookup."
+  },
+  {
+    "id": "callback.LookupSuccessHandler.params.value",
+    "hash": "ebb0edc51d3339eb9dbac014105c38e9628a5c14b70e667a3e36e4cd30371c15",
+    "text": "Valore da confermare."
+  }
+]

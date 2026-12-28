@@ -34,7 +34,7 @@ Crea una sorgente dati per l'editor lookup specializzato. I risultati vengono co
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
 | <span id="lookup-options"></span><code>options</code> | <code>object</code> | No | Opzioni lookup. |
-| <span id="lookup-options-load"></span><code>options.load</code> | <code>LookupLoader</code> | No | Loader asincrono o sincrono che riceve parametri normalizzati. |
+| <span id="lookup-options-load"></span><code>options.load</code> | [<code>LookupLoader</code>](callables-lookup.md#type-lookuploader) | No | Loader asincrono o sincrono che riceve parametri normalizzati. |
 | <span id="lookup-options-context"></span><code>options.context</code> | <code>object</code> | No | Contesto predefinito unito ai parametri di caricamento. |
 
 ### Valore restituito

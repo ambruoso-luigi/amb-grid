@@ -37,7 +37,7 @@ Results are cached by query unless disabled. Editor calls pass <code>query</code
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | <span id="lookup-options"></span><code>options</code> | <code>object</code> | No | Lookup options. |
-| <span id="lookup-options-load"></span><code>options.load</code> | <code>LookupLoader</code> | No | Async or sync loader receiving normalized parameters. |
+| <span id="lookup-options-load"></span><code>options.load</code> | [<code>LookupLoader</code>](callables-lookup.md#type-lookuploader) | No | Async or sync loader receiving normalized parameters. |
 | <span id="lookup-options-context"></span><code>options.context</code> | <code>object</code> | No | Default context merged into load params. |
 
 ### Returns

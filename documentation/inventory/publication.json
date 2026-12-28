@@ -7261,6 +7261,915 @@
           ]
         }
       ]
+    },
+    {
+      "id": "callables-data",
+      "path": "api/callables-data",
+      "title": "Grid Controller Callables: Data, Rows and Cells",
+      "titleIt": "Callable del Grid Controller: dati, righe e celle",
+      "intro": "These callable contracts describe signatures used by Grid Controller methods; consult the linked methods for their behavior.",
+      "introIt": "Questi contratti callable descrivono le firme utilizzate dai metodi del Grid Controller; consultare i metodi collegati per il comportamento.",
+      "sections": [
+        {
+          "id": "callables-data-contracts",
+          "title": "Callable contracts",
+          "titleIt": "Contratti callable",
+          "symbols": [
+            {
+              "id": "callback.AMBGridAddData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridadddata"
+            },
+            {
+              "id": "callback.AMBGridAddTreeChild",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridaddtreechild"
+            },
+            {
+              "id": "callback.AMBGridCheckCellHeight",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridcheckcellheight"
+            },
+            {
+              "id": "callback.AMBGridClearData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridcleardata"
+            },
+            {
+              "id": "callback.AMBGridDataCountGetter",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgriddatacountgetter"
+            },
+            {
+              "id": "callback.AMBGridDataGetter",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgriddatagetter"
+            },
+            {
+              "id": "callback.AMBGridDataRebase",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgriddatarebase"
+            },
+            {
+              "id": "callback.AMBGridGetAjaxUrl",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetajaxurl"
+            },
+            {
+              "id": "callback.AMBGridGetRowPosition",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetrowposition"
+            },
+            {
+              "id": "callback.AMBGridImport",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridimport"
+            },
+            {
+              "id": "callback.AMBGridMoveRow",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridmoverow"
+            },
+            {
+              "id": "callback.AMBGridReadCellData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridreadcelldata"
+            },
+            {
+              "id": "callback.AMBGridReadCellValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridreadcellvalue"
+            },
+            {
+              "id": "callback.AMBGridReadRowData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridreadrowdata"
+            },
+            {
+              "id": "callback.AMBGridReadRowIndex",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridreadrowindex"
+            },
+            {
+              "id": "callback.AMBGridRestoreCellValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridrestorecellvalue"
+            },
+            {
+              "id": "callback.AMBGridRowHeightOperation",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridrowheightoperation"
+            },
+            {
+              "id": "callback.AMBGridScrollToRow",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridscrolltorow"
+            },
+            {
+              "id": "callback.AMBGridSearchData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsearchdata"
+            },
+            {
+              "id": "callback.AMBGridSetCellValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetcellvalue"
+            },
+            {
+              "id": "callback.AMBGridUpdateData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridupdatedata"
+            },
+            {
+              "id": "callback.AMBGridUpdateOrAddData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridupdateoradddata"
+            },
+            {
+              "id": "callback.AMBGridWatchRowPosition",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridwatchrowposition"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.addData",
+        "controller.addTreeChild",
+        "controller.checkCellHeight",
+        "controller.clearData",
+        "controller.getDataCount",
+        "controller.getData",
+        "controller.replaceData",
+        "controller.setData",
+        "controller.getAjaxUrl",
+        "controller.getRowPosition",
+        "controller.import",
+        "controller.moveRow",
+        "controller.getCellData",
+        "controller.getCellField",
+        "controller.getCellInitialValue",
+        "controller.getCellOldValue",
+        "controller.getCellType",
+        "controller.getCellValue",
+        "controller.getRowData",
+        "controller.getRowIndex",
+        "controller.restoreCellInitialValue",
+        "controller.restoreCellOldValue",
+        "controller.normalizeRowHeight",
+        "controller.reformatRow",
+        "controller.scrollToRow",
+        "controller.searchData",
+        "controller.setCellValue",
+        "controller.updateData",
+        "controller.updateOrAddData",
+        "controller.watchRowPosition"
+      ]
+    },
+    {
+      "id": "callables-columns",
+      "path": "api/callables-columns",
+      "title": "Grid Controller Callables: Columns and Layout",
+      "titleIt": "Callable del Grid Controller: colonne e layout",
+      "intro": "These callable contracts describe signatures used by Grid Controller methods; consult the linked methods for their behavior.",
+      "introIt": "Questi contratti callable descrivono le firme utilizzate dai metodi del Grid Controller; consultare i metodi collegati per il comportamento.",
+      "sections": [
+        {
+          "id": "callables-columns-contracts",
+          "title": "Callable contracts",
+          "titleIt": "Contratti callable",
+          "symbols": [
+            {
+              "id": "callback.AMBGridAddColumn",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridaddcolumn"
+            },
+            {
+              "id": "callback.AMBGridColumnVisibilityOperation",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridcolumnvisibilityoperation"
+            },
+            {
+              "id": "callback.AMBGridColumnVisible",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridcolumnvisible"
+            },
+            {
+              "id": "callback.AMBGridDeleteColumn",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgriddeletecolumn"
+            },
+            {
+              "id": "callback.AMBGridGetColumnDefinition",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetcolumndefinition"
+            },
+            {
+              "id": "callback.AMBGridGetColumnDefinitions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetcolumndefinitions"
+            },
+            {
+              "id": "callback.AMBGridGetColumnLayout",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetcolumnlayout"
+            },
+            {
+              "id": "callback.AMBGridGetColumnWidth",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetcolumnwidth"
+            },
+            {
+              "id": "callback.AMBGridMoveColumn",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridmovecolumn"
+            },
+            {
+              "id": "callback.AMBGridReadColumnValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridreadcolumnvalue"
+            },
+            {
+              "id": "callback.AMBGridRedraw",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridredraw"
+            },
+            {
+              "id": "callback.AMBGridRedrawControl",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridredrawcontrol"
+            },
+            {
+              "id": "callback.AMBGridScrollToColumn",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridscrolltocolumn"
+            },
+            {
+              "id": "callback.AMBGridSetColumnLayout",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetcolumnlayout"
+            },
+            {
+              "id": "callback.AMBGridSetColumns",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetcolumns"
+            },
+            {
+              "id": "callback.AMBGridSetColumnTitle",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetcolumntitle"
+            },
+            {
+              "id": "callback.AMBGridSetColumnWidth",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetcolumnwidth"
+            },
+            {
+              "id": "callback.AMBGridSetHeight",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetheight"
+            },
+            {
+              "id": "callback.AMBGridSetMaxHeight",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetmaxheight"
+            },
+            {
+              "id": "callback.AMBGridSetMinHeight",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetminheight"
+            },
+            {
+              "id": "callback.AMBGridUpdateColumnDefinition",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridupdatecolumndefinition"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.addColumn",
+        "controller.hideColumn",
+        "controller.showColumn",
+        "controller.toggleColumn",
+        "controller.isColumnVisible",
+        "controller.deleteColumn",
+        "controller.getColumnDefinition",
+        "controller.getColumnDefinitions",
+        "controller.getColumnLayout",
+        "controller.getColumnWidth",
+        "controller.moveColumn",
+        "controller.getColumnDownloadTitle",
+        "controller.getColumnField",
+        "controller.redraw",
+        "controller.blockRedraw",
+        "controller.restoreRedraw",
+        "controller.scrollToColumn",
+        "controller.setColumnLayout",
+        "controller.setColumns",
+        "controller.setColumnTitle",
+        "controller.setColumnWidth",
+        "controller.setHeight",
+        "controller.setMaxHeight",
+        "controller.setMinHeight",
+        "controller.updateColumnDefinition"
+      ]
+    },
+    {
+      "id": "callables-interaction",
+      "path": "api/callables-interaction",
+      "title": "Grid Controller Callables: Interaction, Search and Navigation",
+      "titleIt": "Callable del Grid Controller: interazione, ricerca e navigazione",
+      "intro": "These callable contracts describe signatures used by Grid Controller methods; consult the linked methods for their behavior.",
+      "introIt": "Questi contratti callable descrivono le firme utilizzate dai metodi del Grid Controller; consultare i metodi collegati per il comportamento.",
+      "sections": [
+        {
+          "id": "callables-interaction-contracts",
+          "title": "Callable contracts",
+          "titleIt": "Contratti callable",
+          "symbols": [
+            {
+              "id": "callback.AMBGridCellEditOperation",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridcelleditoperation"
+            },
+            {
+              "id": "callback.AMBGridChangePage",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridchangepage"
+            },
+            {
+              "id": "callback.AMBGridClearFilter",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridclearfilter"
+            },
+            {
+              "id": "callback.AMBGridClearHeaderFilter",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridclearheaderfilter"
+            },
+            {
+              "id": "callback.AMBGridClearSelection",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridclearselection"
+            },
+            {
+              "id": "callback.AMBGridClearSort",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridclearsort"
+            },
+            {
+              "id": "callback.AMBGridFilterMutator",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridfiltermutator"
+            },
+            {
+              "id": "callback.AMBGridGetFilters",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetfilters"
+            },
+            {
+              "id": "callback.AMBGridGetHeaderFilters",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetheaderfilters"
+            },
+            {
+              "id": "callback.AMBGridGetHeaderFilterValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetheaderfiltervalue"
+            },
+            {
+              "id": "callback.AMBGridGetPage",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetpage"
+            },
+            {
+              "id": "callback.AMBGridGetPageSize",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetpagesize"
+            },
+            {
+              "id": "callback.AMBGridGetSearchState",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetsearchstate"
+            },
+            {
+              "id": "callback.AMBGridGetSelectedData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetselecteddata"
+            },
+            {
+              "id": "callback.AMBGridGetSorters",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetsorters"
+            },
+            {
+              "id": "callback.AMBGridHeaderFilterAction",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridheaderfilteraction"
+            },
+            {
+              "id": "callback.AMBGridNavigate",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridnavigate"
+            },
+            {
+              "id": "callback.AMBGridNavigateCell",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridnavigatecell"
+            },
+            {
+              "id": "callback.AMBGridRefreshFilter",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridrefreshfilter"
+            },
+            {
+              "id": "callback.AMBGridRowBooleanOperation",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridrowbooleanoperation"
+            },
+            {
+              "id": "callback.AMBGridSearchAction",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsearchaction"
+            },
+            {
+              "id": "callback.AMBGridSetFilter",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetfilter"
+            },
+            {
+              "id": "callback.AMBGridSetHeaderFilterValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetheaderfiltervalue"
+            },
+            {
+              "id": "callback.AMBGridSetMaxPage",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetmaxpage"
+            },
+            {
+              "id": "callback.AMBGridSetPage",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetpage"
+            },
+            {
+              "id": "callback.AMBGridSetPageSize",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetpagesize"
+            },
+            {
+              "id": "callback.AMBGridSetPageToRow",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetpagetorow"
+            },
+            {
+              "id": "callback.AMBGridSetSearchFields",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetsearchfields"
+            },
+            {
+              "id": "callback.AMBGridSetSearchOptions",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetsearchoptions"
+            },
+            {
+              "id": "callback.AMBGridSetSearchQuery",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetsearchquery"
+            },
+            {
+              "id": "callback.AMBGridSetSort",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetsort"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.cancelCellEdit",
+        "controller.editCell",
+        "controller.nextPage",
+        "controller.previousPage",
+        "controller.clearFilter",
+        "controller.clearHeaderFilter",
+        "controller.clearSelection",
+        "controller.clearSort",
+        "controller.addFilter",
+        "controller.removeFilter",
+        "controller.getFilters",
+        "controller.getHeaderFilters",
+        "controller.getHeaderFilterValue",
+        "controller.getPage",
+        "controller.getPageMax",
+        "controller.getPageSize",
+        "controller.getSearchState",
+        "controller.getSelectedData",
+        "controller.getSelectedRows",
+        "controller.getSorters",
+        "controller.reloadHeaderFilter",
+        "controller.setHeaderFilterFocus",
+        "controller.navigateDown",
+        "controller.navigateLeft",
+        "controller.navigateNext",
+        "controller.navigatePrev",
+        "controller.navigateRight",
+        "controller.navigateUp",
+        "controller.navigateCellDown",
+        "controller.navigateCellLeft",
+        "controller.navigateCellNext",
+        "controller.navigateCellPrev",
+        "controller.navigateCellRight",
+        "controller.navigateCellUp",
+        "controller.refreshFilter",
+        "controller.collapseTreeRow",
+        "controller.deselectRow",
+        "controller.expandTreeRow",
+        "controller.freezeRow",
+        "controller.isRowFrozen",
+        "controller.isRowSelected",
+        "controller.isTreeExpanded",
+        "controller.selectRow",
+        "controller.toggleSelectRow",
+        "controller.toggleTreeRow",
+        "controller.unfreezeRow",
+        "controller.clearSearch",
+        "controller.setFilter",
+        "controller.setHeaderFilterValue",
+        "controller.setMaxPage",
+        "controller.setPage",
+        "controller.setPageSize",
+        "controller.setPageToRow",
+        "controller.setSearchFields",
+        "controller.setSearchOptions",
+        "controller.setSearchQuery",
+        "controller.setSort"
+      ]
+    },
+    {
+      "id": "callables-services",
+      "path": "api/callables-services",
+      "title": "Grid Controller Callables: Services and Other Operations",
+      "titleIt": "Callable del Grid Controller: servizi e operazioni accessorie",
+      "intro": "These callable contracts describe signatures used by Grid Controller methods; consult the linked methods for their behavior.",
+      "introIt": "Questi contratti callable descrivono le firme utilizzate dai metodi del Grid Controller; consultare i metodi collegati per il comportamento.",
+      "sections": [
+        {
+          "id": "callables-services-contracts",
+          "title": "Callable contracts",
+          "titleIt": "Contratti callable",
+          "symbols": [
+            {
+              "id": "callback.AMBGridClearHistory",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridclearhistory"
+            },
+            {
+              "id": "callback.AMBGridCopyToClipboard",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridcopytoclipboard"
+            },
+            {
+              "id": "callback.AMBGridDestroy",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgriddestroy"
+            },
+            {
+              "id": "callback.AMBGridDownload",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgriddownload"
+            },
+            {
+              "id": "callback.AMBGridDownloadToTab",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgriddownloadtotab"
+            },
+            {
+              "id": "callback.AMBGridGetCalcResults",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetcalcresults"
+            },
+            {
+              "id": "callback.AMBGridGetGroupedData",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgetgroupeddata"
+            },
+            {
+              "id": "callback.AMBGridGetHtml",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridgethtml"
+            },
+            {
+              "id": "callback.AMBGridHistoryAction",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridhistoryaction"
+            },
+            {
+              "id": "callback.AMBGridHistoryCount",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridhistorycount"
+            },
+            {
+              "id": "callback.AMBGridOff",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridoff"
+            },
+            {
+              "id": "callback.AMBGridOn",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridon"
+            },
+            {
+              "id": "callback.AMBGridPrint",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridprint"
+            },
+            {
+              "id": "callback.AMBGridRecalc",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridrecalc"
+            },
+            {
+              "id": "callback.AMBGridSetGroupBy",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetgroupby"
+            },
+            {
+              "id": "callback.AMBGridSetGroupHeader",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetgroupheader"
+            },
+            {
+              "id": "callback.AMBGridSetGroupStartOpen",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetgroupstartopen"
+            },
+            {
+              "id": "callback.AMBGridSetGroupValues",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridsetgroupvalues"
+            },
+            {
+              "id": "callback.AMBGridUpdateOrAddRow",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambgridupdateoraddrow"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "controller.clearHistory",
+        "controller.copyToClipboard",
+        "controller.destroy",
+        "controller.download",
+        "controller.downloadToTab",
+        "controller.getCalcResults",
+        "controller.getGroupedData",
+        "controller.getHtml",
+        "controller.redo",
+        "controller.undo",
+        "controller.getHistoryRedoSize",
+        "controller.getHistoryUndoSize",
+        "controller.off",
+        "controller.on",
+        "controller.print",
+        "controller.recalc",
+        "controller.setGroupBy",
+        "controller.setGroupHeader",
+        "controller.setGroupStartOpen",
+        "controller.setGroupValues",
+        "controller.updateOrAddRow"
+      ]
+    },
+    {
+      "id": "callables-lookup",
+      "path": "api/callables-lookup",
+      "title": "Lookup and Multifield Lookup Callbacks",
+      "titleIt": "Callback Lookup e Multifield Lookup",
+      "intro": "These callable contracts describe application callbacks and related lookup operations.",
+      "introIt": "Questi contratti callable descrivono callback applicative e operazioni lookup correlate.",
+      "sections": [
+        {
+          "id": "callables-lookup-contracts",
+          "title": "Callable contracts",
+          "titleIt": "Contratti callable",
+          "symbols": [
+            {
+              "id": "callback.AMBMultifieldApplyRecord",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldapplyrecord"
+            },
+            {
+              "id": "callback.AMBMultifieldCreateClearPatch",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldcreateclearpatch"
+            },
+            {
+              "id": "callback.AMBMultifieldCreatePatch",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldcreatepatch"
+            },
+            {
+              "id": "callback.AMBMultifieldDependentColumn",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifielddependentcolumn"
+            },
+            {
+              "id": "callback.AMBMultifieldIsRecordValid",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldisrecordvalid"
+            },
+            {
+              "id": "callback.AMBMultifieldMasterColumn",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldmastercolumn"
+            },
+            {
+              "id": "callback.AMBMultifieldValidateMasterValue",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambmultifieldvalidatemastervalue"
+            },
+            {
+              "id": "callback.LookupApplyRecordHandler",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupapplyrecordhandler"
+            },
+            {
+              "id": "callback.LookupCancelHandler",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupcancelhandler"
+            },
+            {
+              "id": "callback.LookupGetByKey",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupgetbykey"
+            },
+            {
+              "id": "callback.LookupInvalidCodeHandler",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupinvalidcodehandler"
+            },
+            {
+              "id": "callback.LookupLoader",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookuploader"
+            },
+            {
+              "id": "callback.LookupOpenDialogHandler",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupopendialoghandler"
+            },
+            {
+              "id": "callback.LookupSuccessHandler",
+              "selected": true,
+              "published": true,
+              "anchor": "type-lookupsuccesshandler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "callables-application",
+      "path": "api/callables-application",
+      "title": "Calculation and Application Callbacks",
+      "titleIt": "Callback di calcolo e altri contratti applicativi",
+      "intro": "These callable contracts describe application callbacks and related lookup operations.",
+      "introIt": "Questi contratti callable descrivono callback applicative e operazioni lookup correlate.",
+      "sections": [
+        {
+          "id": "callables-application-contracts",
+          "title": "Callable contracts",
+          "titleIt": "Contratti callable",
+          "symbols": [
+            {
+              "id": "callback.AMBColumnCalculation",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambcolumncalculation"
+            },
+            {
+              "id": "callback.AMBColumnCalculationParams",
+              "selected": true,
+              "published": true,
+              "anchor": "type-ambcolumncalculationparams"
+            },
+            {
+              "id": "callback.ImageViewerContext",
+              "selected": true,
+              "published": true,
+              "anchor": "type-imageviewercontext"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
