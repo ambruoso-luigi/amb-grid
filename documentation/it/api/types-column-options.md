@@ -9,7 +9,7 @@ outline: [2, 3]
 
 ### AMBColumnFloatingMessageOptions {#type-ambcolumnfloatingmessageoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni di presentazione di un canale di messaggi a comparsa della colonna.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -19,13 +19,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1604)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1628)
 
 </div>
 
 ### AMBColumnFloatingMessagesOptions {#type-ambcolumnfloatingmessagesoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni dei canali dei messaggi a comparsa per una colonna.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -35,13 +35,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1619)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1647)
 
 </div>
 
 ### AMBColumnLargeTextPreviewOptions {#type-ambcolumnlargetextpreviewoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per l'anteprima a comparsa dei testi estesi di una colonna.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1611)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1637)
 
 </div>
 
@@ -66,13 +66,13 @@ type AMBColumnValidationOptions = {[key: string]: unknown, custom?: AMBDeclarati
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1715)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1771)
 
 </div>
 
 ### AMBDeclarativeCustomValidatorOptions {#type-ambdeclarativecustomvalidatoroptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni dichiarative per un validatore personalizzato di colonna.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -83,6 +83,6 @@ type AMBColumnValidationOptions = {[key: string]: unknown, custom?: AMBDeclarati
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1708)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1762)
 
 </div>

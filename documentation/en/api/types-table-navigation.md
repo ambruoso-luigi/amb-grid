@@ -9,7 +9,7 @@ outline: [2, 3]
 
 ### AMBCellEditingOptions {#type-ambcelleditingoptions}
 
-> Contract note: Missing JSDoc description.
+Options controlling how cell editing starts.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -17,13 +17,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1745)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1801)
 
 </div>
 
 ### AMBMouseEditTrigger {#type-ambmouseedittrigger}
 
-> Contract note: Missing JSDoc description.
+Pointer interaction used to start cell editing.
 
 ```text
 type AMBMouseEditTrigger = 'double-click'|'single-click';
@@ -31,13 +31,13 @@ type AMBMouseEditTrigger = 'double-click'|'single-click';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1707)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1757)
 
 </div>
 
 ### AMBKeyboardNavigationAction {#type-ambkeyboardnavigationaction}
 
-> Contract note: Missing JSDoc description.
+Action handled by keyboard navigation.
 
 ```text
 type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'cancel'|'auxiliary'|'next'|'previous';
@@ -45,13 +45,13 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1681)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1723)
 
 </div>
 
 ### AMBKeyboardNavigationBindings {#type-ambkeyboardnavigationbindings}
 
-> Contract note: Missing JSDoc description.
+Key bindings for navigation and editing actions.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -68,13 +68,13 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1667)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1707)
 
 </div>
 
 ### AMBKeyboardNavigationContext {#type-ambkeyboardnavigationcontext}
 
-> Contract note: Missing JSDoc description.
+Context supplied when handling a keyboard navigation action.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -88,13 +88,13 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1688)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1734)
 
 </div>
 
 ### AMBKeyboardNavigationOptions {#type-ambkeyboardnavigationoptions}
 
-> Contract note: Missing JSDoc description.
+Options for keyboard navigation and its application hooks.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1699)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1747)
 
 </div>
 
@@ -121,6 +121,6 @@ type AMBKeyboardNavigationState = 'navigation'|'editing'|'auxiliary';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1682)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1728)
 
 </div>

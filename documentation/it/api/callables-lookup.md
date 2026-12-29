@@ -28,7 +28,7 @@ type AMBMultifieldApplyRecord = (cell: {getRow: () => {getData: () => object}, g
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L124)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L126)
 
 </div>
 
@@ -46,7 +46,7 @@ type AMBMultifieldCreateClearPatch = (options?: {includeMaster?: boolean, master
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L186)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L192)
 
 </div>
 
@@ -64,7 +64,7 @@ type AMBMultifieldCreatePatch = (record: object) => object|null;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L178)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L184)
 
 </div>
 
@@ -83,7 +83,7 @@ type AMBMultifieldDependentColumn = (field: string, columnOptions?: AMBMultifiel
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L219)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L225)
 
 </div>
 
@@ -101,7 +101,7 @@ type AMBMultifieldIsRecordValid = (record: object) => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L194)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L200)
 
 </div>
 
@@ -119,7 +119,7 @@ type AMBMultifieldMasterColumn = (columnOptions?: AMBMultifieldMasterColumnOptio
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L211)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L217)
 
 </div>
 
@@ -138,7 +138,7 @@ type AMBMultifieldValidateMasterValue = (value: unknown, rowData: object) => boo
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L202)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L208)
 
 </div>
 
@@ -161,7 +161,7 @@ type LookupApplyRecordHandler = (cell: {getRow: () => {getData: () => object}, g
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L62)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L70)
 
 </div>
 
@@ -175,7 +175,7 @@ type LookupCancelHandler = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L17)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L21)
 
 </div>
 
@@ -213,7 +213,7 @@ type LookupInvalidCodeHandler = (options: LookupInvalidCodeContext) => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L54)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L62)
 
 </div>
 
@@ -251,7 +251,7 @@ type LookupOpenDialogHandler = (options: LookupOpenDialogContext) => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L35)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L41)
 
 </div>
 
@@ -269,6 +269,6 @@ type LookupSuccessHandler = (value: string) => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L9)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L13)
 
 </div>

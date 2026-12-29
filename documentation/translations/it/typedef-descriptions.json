@@ -1,0 +1,182 @@
+[
+  {
+    "id": "type.AMBCellEditingOptions.description",
+    "hash": "2a334a2140876add1386a7b7df63827ef361904e64fa6d4140e7b41f4dbbaf57",
+    "text": "Opzioni che regolano l'avvio della modifica delle celle."
+  },
+  {
+    "id": "type.AMBMouseEditTrigger.description",
+    "hash": "e1b6c48fecb2a96e8209a001e5ca11cabc05e219448aca127c9744255b27de97",
+    "text": "Interazione con il puntatore utilizzata per avviare la modifica della cella."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationAction.description",
+    "hash": "09ad09b0ffb00778a84290dbe63acb68c024cabeccbe8a52aca7ad1ed0918808",
+    "text": "Azione gestita dalla navigazione tramite tastiera."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationBindings.description",
+    "hash": "b61416baa552d68934b1bb67c22e4058c12e5ffed8eb1c0781f2d8a39d1a54da",
+    "text": "Associazioni dei tasti alle azioni di navigazione e modifica."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationContext.description",
+    "hash": "4773af8a0184518a2be6959a28714bd842d528ca8d86793a61b3e82edc923baf",
+    "text": "Contesto fornito durante la gestione di un'azione di navigazione tramite tastiera."
+  },
+  {
+    "id": "type.AMBKeyboardNavigationOptions.description",
+    "hash": "ab4934efcf53d8d4083e6b0c4addfe8d914de16bba762bc347e4e28c82fa5935",
+    "text": "Opzioni per la navigazione tramite tastiera e i relativi hook applicativi."
+  },
+  {
+    "id": "type.AMBErrorStyleOptions.description",
+    "hash": "2eb786926eef8ee0940bcb32ed141d6ca22f95fefb1a92ff874314af73d0a826",
+    "text": "Opzioni per evidenziare gli errori."
+  },
+  {
+    "id": "type.AMBFloatingMessagesOptions.description",
+    "hash": "224106efd88acd7d4b59085ee1d9659a724a1ab19a5eecb4b3cda1ee5f7bab10",
+    "text": "Opzioni della tabella per i canali dei messaggi a comparsa."
+  },
+  {
+    "id": "type.AMBPaginationOptions.description",
+    "hash": "3585e8f975ee8ecc805f8b3981bf5e5cb684c7411a0df0ac40fd5041e7766152",
+    "text": "Opzioni per la paginazione della griglia."
+  },
+  {
+    "id": "type.AMBRowActionColumnActions.description",
+    "hash": "96a323d47a5d36391d81743e36a527b99753023de0ac89f68430411d6d2b07cb",
+    "text": "Opzioni di visibilità dei pulsanti per le azioni sulle righe."
+  },
+  {
+    "id": "type.AMBRowActionColumnIcons.description",
+    "hash": "c5fd871b7a94649c460ab8b49f2199ec5df59ee018bdc15a643014da60a90c91",
+    "text": "Testi o icone dei pulsanti per le azioni sulle righe."
+  },
+  {
+    "id": "type.AMBRowActionColumnLabels.description",
+    "hash": "ec1b4ace15be0ac4f492fad4bbaacedae8b77dc609f1a0b4b6c1a16391118077",
+    "text": "Etichette accessibili dei pulsanti per le azioni sulle righe."
+  },
+  {
+    "id": "type.AMBRowActionColumnOptions.description",
+    "hash": "20f86a5db738f15e26fc7d97ae91e05d8500e75151a23286773c66015687d215",
+    "text": "Opzioni per la colonna gestita delle azioni sulle righe."
+  },
+  {
+    "id": "type.AMBSearchFilterOptions.description",
+    "hash": "775d42af74ac7dd8911c453400a9d5055bea4150211dba04349ea9ec6ebccf5b",
+    "text": "Opzioni per il controllo dei filtri di ricerca."
+  },
+  {
+    "id": "type.AMBSearchOptions.description",
+    "hash": "ef1afc84d17bd89f75cff04bc6e581dcf36911ed52a070e8285e999202de90e5",
+    "text": "Opzioni per la barra di ricerca della griglia."
+  },
+  {
+    "id": "type.AMBSelectionColumnOptions.description",
+    "hash": "8b3763a1dfd33b8d356039616a190aed3c7623bdc189b74e34085bc8e96eeab8",
+    "text": "Opzioni per la colonna di selezione delle righe."
+  },
+  {
+    "id": "type.AMBTableMessages.description",
+    "hash": "3d009eee79f431c55d485004b72e0b4687752a895f640334e3bb39eb06c3486f",
+    "text": "Messaggi personalizzabili della tabella."
+  },
+  {
+    "id": "type.AMBTablePassthroughOptions.description",
+    "hash": "d99f01ae5935b8d35e27dec0eba989b2bf837bee9099747c8da1073a8ebf0461",
+    "text": "Opzioni aggiuntive della tabella inoltrate al motore sottostante."
+  },
+  {
+    "id": "type.AMBToolbarOptions.description",
+    "hash": "7624f053a71e52babc9ebab838d62cf5d9ff3500bdafb8b1a5010f64ffaa4b9c",
+    "text": "Opzioni e callback per la barra degli strumenti della griglia."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessageOptions.description",
+    "hash": "5fa619fa0f39b69b61739a05f0b9e986193add42104a5e04381ba4d08b21a5e6",
+    "text": "Opzioni di presentazione di un canale di messaggi a comparsa della colonna."
+  },
+  {
+    "id": "type.AMBColumnFloatingMessagesOptions.description",
+    "hash": "a53d56b135f83a2bd2a337016cad5dda8eb676308b7f169821b62706480087f2",
+    "text": "Opzioni dei canali dei messaggi a comparsa per una colonna."
+  },
+  {
+    "id": "type.AMBColumnLargeTextPreviewOptions.description",
+    "hash": "99b6448c2cac6705cbe0a3f3a7174a21dd297bf4952fabbba3608b18e9c9cc35",
+    "text": "Opzioni per l'anteprima a comparsa dei testi estesi di una colonna."
+  },
+  {
+    "id": "type.AMBDeclarativeCustomValidatorOptions.description",
+    "hash": "9a86fb2f10eb1da0f0e35ac6d031283725122c37b2650bc6d32bf5c76632f7b3",
+    "text": "Opzioni dichiarative per un validatore personalizzato di colonna."
+  },
+  {
+    "id": "type.AMBImageViewerEvent.description",
+    "hash": "4007a148394cb94d107144f6ffa68ed19603ca70f9e638c97b765f90f68b449b",
+    "text": "Alias pubblico per un evento del visualizzatore immagini."
+  },
+  {
+    "id": "type.AMBImageViewerOrigin.description",
+    "hash": "a1c593d9b5b799fa77413c2602255250e80e366ce3dfe7655a9113a97c115ac6",
+    "text": "Alias pubblico per l'origine del visualizzatore immagini."
+  },
+  {
+    "id": "type.ImageFormatterOptions.description",
+    "hash": "ccc89016c6df31e02041b1391796210b12eeef79e5405301dc841c730503c579",
+    "text": "Opzioni per le miniature e il visualizzatore delle immagini."
+  },
+  {
+    "id": "type.ImageValue.description",
+    "hash": "0dd82918b15fa5881fb1c8d25a300bcbda51229c0917e817031e4676b9d13149",
+    "text": "Valore accettato dal formatter delle immagini."
+  },
+  {
+    "id": "type.ImageViewerContextResult.description",
+    "hash": "96a3928e69a5c8c351b97f9edee47f60639e01478bd38e095843986f95883dcd",
+    "text": "Contenuto applicativo e pulizia facoltativa per una sessione del visualizzatore."
+  },
+  {
+    "id": "type.AMBMultifieldDialog.description",
+    "hash": "ae3e036d8058334c86d95fc01279becddbae06d88b9f30efd2476250dad43392",
+    "text": "Interfaccia della finestra utilizzata da un lookup multicampo."
+  },
+  {
+    "id": "type.AMBMultifieldLookupDefinition.description",
+    "hash": "e3b8b386e46b14700a89c75e12b61dc0064c2fcc861124532a83c05bcb5e4f4e",
+    "text": "Definizione configurata di un lookup multicampo e relative operazioni."
+  },
+  {
+    "id": "type.AMBMultifieldLookupOptions.description",
+    "hash": "b853f5d9015b50f1f8f1d8d116dcee0cd16c302293534b168c646dc987b12b2d",
+    "text": "Opzioni di configurazione di un lookup multicampo."
+  },
+  {
+    "id": "type.AMBMultifieldMappingEntry.description",
+    "hash": "cd2e3133107545886316dd3343638f30b6fec362ee3fc816578ddc5205bc1415",
+    "text": "Associazione da un campo del record lookup a un campo master o dipendente."
+  },
+  {
+    "id": "type.AMBMultifieldMapToRow.description",
+    "hash": "5c6376a1acb40041162767c0e978c18a60033b47d5b5b2eebec893898e64dea7",
+    "text": "Associazione dei campi della riga ai campi del record lookup."
+  },
+  {
+    "id": "type.LookupAfterDialogSelection.description",
+    "hash": "567c812efb6a988003c5dcd63dba665e1026d317b8a37902809f80e86c08a18f",
+    "text": "Azione eseguita dopo una selezione confermata nella finestra lookup."
+  },
+  {
+    "id": "type.LookupInvalidCodeContext.description",
+    "hash": "3a11be40c0c50c287111b82768c76fa96523c5b7e73c76048cf9e9ca5e36071c",
+    "text": "Contesto fornito quando un codice lookup non è valido."
+  },
+  {
+    "id": "type.LookupOpenDialogContext.description",
+    "hash": "8faf9f222145fb094d4231ea2dbffcf1c4ae07527061655c8c57faed3b241306",
+    "text": "Contesto fornito all'apertura della finestra lookup."
+  }
+]

@@ -27,7 +27,7 @@ type AMBGridAddColumn = (columnDefinition: AMBColumnOptions, before?: unknown, p
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1011)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1019)
 
 </div>
 
@@ -47,7 +47,7 @@ type AMBGridColumnVisibilityOperation = (columnLookup: unknown) => void|false;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1091)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1099)
 
 </div>
 
@@ -67,7 +67,7 @@ type AMBGridColumnVisible = (columnLookup: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1048)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1056)
 
 </div>
 
@@ -87,7 +87,7 @@ type AMBGridDeleteColumn = (columnLookup: unknown) => Promise<unknown>|false;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1020)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1028)
 
 </div>
 
@@ -107,7 +107,7 @@ type AMBGridGetColumnDefinition = (columnLookup: unknown) => AMBColumnRuntimeDef
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1034)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1042)
 
 </div>
 
@@ -123,7 +123,7 @@ type AMBGridGetColumnDefinitions = () => AMBColumnRuntimeDefinition[];
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L997)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1005)
 
 </div>
 
@@ -139,7 +139,7 @@ type AMBGridGetColumnLayout = () => AMBColumnLayoutItem[];
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1078)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1086)
 
 </div>
 
@@ -159,7 +159,7 @@ type AMBGridGetColumnWidth = (columnLookup: unknown) => number|false;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1055)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1063)
 
 </div>
 
@@ -181,7 +181,7 @@ type AMBGridMoveColumn = (columnLookup: unknown, targetLookup: unknown, after?: 
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1107)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1115)
 
 </div>
 
@@ -201,7 +201,7 @@ type AMBGridReadColumnValue = (columnLookup: unknown) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1041)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1049)
 
 </div>
 
@@ -221,7 +221,7 @@ type AMBGridRedraw = (...args: unknown[]) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1137)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1145)
 
 </div>
 
@@ -237,7 +237,7 @@ type AMBGridRedrawControl = () => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1144)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1152)
 
 </div>
 
@@ -259,7 +259,7 @@ type AMBGridScrollToColumn = (columnLookup: unknown, position?: 'left'|'center'|
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1098)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1106)
 
 </div>
 
@@ -279,7 +279,7 @@ type AMBGridSetColumnLayout = (layout: AMBColumnLayoutItem[]) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1084)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1092)
 
 </div>
 
@@ -299,7 +299,7 @@ type AMBGridSetColumns = (columnDefinitions: AMBColumnOptions[]) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1027)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1035)
 
 </div>
 
@@ -320,7 +320,7 @@ type AMBGridSetColumnTitle = (columnLookup: unknown, title: unknown) => Promise<
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1070)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1078)
 
 </div>
 
@@ -341,7 +341,7 @@ type AMBGridSetColumnWidth = (columnLookup: unknown, width: unknown) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1062)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1070)
 
 </div>
 
@@ -361,7 +361,7 @@ type AMBGridSetHeight = (height: number|string) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1116)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1124)
 
 </div>
 
@@ -381,7 +381,7 @@ type AMBGridSetMaxHeight = (maxHeight: number|string) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1130)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1138)
 
 </div>
 
@@ -401,7 +401,7 @@ type AMBGridSetMinHeight = (minHeight: number|string) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1123)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1131)
 
 </div>
 
@@ -422,7 +422,7 @@ type AMBGridUpdateColumnDefinition = (columnLookup: unknown, definitionPatch: AM
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1003)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1011)
 
 </div>
 

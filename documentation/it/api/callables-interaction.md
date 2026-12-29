@@ -26,7 +26,7 @@ type AMBGridCellEditOperation = (rowIdentifier: unknown, column: unknown) => boo
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L910)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L918)
 
 </div>
 
@@ -40,7 +40,7 @@ type AMBGridChangePage = () => Promise<void>;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L331)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L339)
 
 </div>
 
@@ -58,7 +58,7 @@ type AMBGridClearFilter = (includeHeaderFilters?: boolean) => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L572)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L580)
 
 </div>
 
@@ -74,7 +74,7 @@ type AMBGridClearHeaderFilter = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L476)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L484)
 
 </div>
 
@@ -88,7 +88,7 @@ type AMBGridClearSelection = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L974)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L982)
 
 </div>
 
@@ -104,7 +104,7 @@ type AMBGridClearSort = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L499)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L507)
 
 </div>
 
@@ -125,7 +125,7 @@ type AMBGridFilterMutator = (filter: unknown|AMBFilterCallback|AMBFilterDefiniti
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L561)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L569)
 
 </div>
 
@@ -144,7 +144,7 @@ type AMBGridGetFilters = (includeHeaderFilters?: boolean, forRemote?: boolean) =
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L541)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L549)
 
 </div>
 
@@ -160,7 +160,7 @@ type AMBGridGetHeaderFilters = () => AMBHeaderFilter[];
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L444)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L452)
 
 </div>
 
@@ -180,7 +180,7 @@ type AMBGridGetHeaderFilterValue = (columnLookup: unknown) => unknown;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L451)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L459)
 
 </div>
 
@@ -194,7 +194,7 @@ type AMBGridGetPage = () => number|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L309)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L317)
 
 </div>
 
@@ -208,7 +208,7 @@ type AMBGridGetPageSize = () => number|true;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L316)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L324)
 
 </div>
 
@@ -224,7 +224,7 @@ type AMBGridGetSearchState = () => AMBSearchState;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L421)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L429)
 
 </div>
 
@@ -240,7 +240,7 @@ type AMBGridGetSelectedData = () => object[];
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L968)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L976)
 
 </div>
 
@@ -256,7 +256,7 @@ type AMBGridGetSorters = () => AMBSorter[];
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L483)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L491)
 
 </div>
 
@@ -276,7 +276,7 @@ type AMBGridHeaderFilterAction = (columnLookup: unknown) => void|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L476)
 
 </div>
 
@@ -292,7 +292,7 @@ type AMBGridNavigate = () => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L896)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L904)
 
 </div>
 
@@ -313,7 +313,7 @@ type AMBGridNavigateCell = (rowIdentifier: unknown, column: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L902)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L910)
 
 </div>
 
@@ -327,7 +327,7 @@ type AMBGridRefreshFilter = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L580)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L588)
 
 </div>
 
@@ -347,7 +347,7 @@ type AMBGridRowBooleanOperation = (identifier: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L980)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L988)
 
 </div>
 
@@ -363,7 +363,7 @@ type AMBGridSearchAction = () => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L414)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L422)
 
 </div>
 
@@ -384,7 +384,7 @@ type AMBGridSetFilter = (filter: string|AMBFilterCallback|AMBFilterDefinition[]|
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L550)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L558)
 
 </div>
 
@@ -405,7 +405,7 @@ type AMBGridSetHeaderFilterValue = (columnLookup: unknown, value: unknown) => vo
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L459)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L467)
 
 </div>
 
@@ -423,7 +423,7 @@ type AMBGridSetMaxPage = (max: unknown) => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L346)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L354)
 
 </div>
 
@@ -441,7 +441,7 @@ type AMBGridSetPage = (page: AMBPageSelector) => Promise<void>;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L323)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L331)
 
 </div>
 
@@ -459,7 +459,7 @@ type AMBGridSetPageSize = (size: number|string|true) => Promise<void>|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L338)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L346)
 
 </div>
 
@@ -477,7 +477,7 @@ type AMBGridSetPageToRow = (identifier: unknown) => Promise<void>;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L354)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L362)
 
 </div>
 
@@ -497,7 +497,7 @@ type AMBGridSetSearchFields = (fields?: string[]|null|false|0|'') => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L428)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L436)
 
 </div>
 
@@ -517,7 +517,7 @@ type AMBGridSetSearchOptions = (options?: AMBSearchMatchOptions|null|false|0|'')
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L436)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L444)
 
 </div>
 
@@ -537,7 +537,7 @@ type AMBGridSetSearchQuery = (query?: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L406)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L414)
 
 </div>
 
@@ -558,7 +558,7 @@ type AMBGridSetSort = (sort: unknown|AMBSortDefinition[], dir?: AMBSortDirection
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L490)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L498)
 
 </div>
 

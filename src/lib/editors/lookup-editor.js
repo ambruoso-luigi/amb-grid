@@ -4,7 +4,11 @@ import { ensureLookupMetadata, setLookupMetadata } from '../lookup-metadata.js';
 import { getKeyboardNavigationContext } from '../table/keyboard-bindings.js';
 import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValue, getLookupOptionValue, handleEditorCommitCancelKeydown, navigateEditableCellAfterClose, navigateToCandidate } from './shared.js';
 
-/** @typedef {'edit'|'focus'|'next'} LookupAfterDialogSelection */
+/**
+ * Action taken after a confirmed lookup dialog selection.
+ *
+ * @typedef {'edit'|'focus'|'next'} LookupAfterDialogSelection
+ */
 
 /**
  * Handles the value to commit from the lookup editor.
@@ -22,6 +26,8 @@ import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValu
  */
 
 /**
+ * Context supplied when opening the lookup dialog.
+ *
  * @typedef {object} LookupOpenDialogContext
  * @property {string} value - Current lookup value.
  * @property {object|undefined} rowData - Current row data when available.
@@ -41,6 +47,8 @@ import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValu
  */
 
 /**
+ * Context supplied when a lookup code is invalid.
+ *
  * @typedef {object} LookupInvalidCodeContext
  * @property {string} value - Invalid lookup value.
  * @property {object|undefined} rowData - Current row data when available.

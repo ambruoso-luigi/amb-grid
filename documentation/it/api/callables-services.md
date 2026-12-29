@@ -19,7 +19,7 @@ type AMBGridClearHistory = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L292)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L300)
 
 </div>
 
@@ -38,7 +38,7 @@ type AMBGridCopyToClipboard = (rowRange?: AMBExportRowRange, internal?: boolean)
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L706)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L714)
 
 </div>
 
@@ -74,7 +74,7 @@ type AMBGridDownload = (type: string|AMBExportDownloader, filename?: string, opt
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L715)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L723)
 
 </div>
 
@@ -95,7 +95,7 @@ type AMBGridDownloadToTab = (type: string|AMBExportDownloader, filename?: string
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L727)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L735)
 
 </div>
 
@@ -111,7 +111,7 @@ type AMBGridGetCalcResults = () => AMBCalcResults;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L833)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L841)
 
 </div>
 
@@ -127,7 +127,7 @@ type AMBGridGetGroupedData = () => Array<object|AMBGroupHeaderDescriptor>;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L794)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L802)
 
 </div>
 
@@ -148,7 +148,7 @@ type AMBGridGetHtml = (rowRange?: AMBExportRowRange, style?: boolean, config?: A
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L695)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L703)
 
 </div>
 
@@ -164,7 +164,7 @@ type AMBGridHistoryAction = () => Promise<boolean>|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L298)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L306)
 
 </div>
 
@@ -180,7 +180,7 @@ type AMBGridHistoryCount = () => number;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L286)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L294)
 
 </div>
 
@@ -238,7 +238,7 @@ type AMBGridPrint = (rowRange?: AMBExportRowRange, style?: boolean, config?: AMB
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L738)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L746)
 
 </div>
 
@@ -252,7 +252,7 @@ type AMBGridRecalc = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L840)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L848)
 
 </div>
 
@@ -270,7 +270,7 @@ type AMBGridSetGroupBy = (groupBy: string|AMBGroupByFunction|Array<string|AMBGro
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L801)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L809)
 
 </div>
 
@@ -288,7 +288,7 @@ type AMBGridSetGroupHeader = (groupHeader: AMBGroupHeaderCallback|AMBGroupHeader
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L825)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L833)
 
 </div>
 
@@ -306,7 +306,7 @@ type AMBGridSetGroupStartOpen = (groupStartOpen: boolean|AMBGroupOpenCallback|Ar
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L817)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L825)
 
 </div>
 
@@ -324,7 +324,7 @@ type AMBGridSetGroupValues = (groupValues: Array<unknown[]|false|null>|false|nul
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L809)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L817)
 
 </div>
 
@@ -343,7 +343,7 @@ type AMBGridUpdateOrAddRow = (identifier: unknown, rowData: object) => Promise<o
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L653)
 
 </div>
 

@@ -297,7 +297,7 @@ API dettagliata: [<code>AMB.editors.lookup</code>](editors-autocomplete-lookup.m
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L146)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L154)
 
 </div>
 
@@ -331,7 +331,7 @@ API dettagliata: [<code>AMB.formatters.image</code>](formatters-display.md#forma
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L144)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L152)
 
 </div>
 
@@ -349,7 +349,7 @@ Restituisce un formatter che legge il valore della cella, converte null o undefi
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L156)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L164)
 
 </div>
 
@@ -367,7 +367,7 @@ Restituisce un formatter che legge il valore della cella, lo converte in testo m
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L167)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L175)
 
 </div>
 
@@ -385,7 +385,7 @@ Restituisce un formatter che legge il valore della cella, lo converte in testo m
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L178)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L186)
 
 </div>
 
@@ -401,7 +401,7 @@ API dettagliata: [<code>AMB.formatters.decimal</code>](formatters-numeric-date.m
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L192)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L200)
 
 </div>
 
@@ -417,7 +417,7 @@ API dettagliata: [<code>AMB.formatters.integer</code>](formatters-numeric-date.m
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L225)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L233)
 
 </div>
 
@@ -433,7 +433,7 @@ API dettagliata: [<code>AMB.formatters.currency</code>](formatters-numeric-date.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L240)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L248)
 
 </div>
 
@@ -449,7 +449,7 @@ API dettagliata: [<code>AMB.formatters.date</code>](formatters-numeric-date.md#f
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L279)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L287)
 
 </div>
 
@@ -465,7 +465,7 @@ API dettagliata: [<code>AMB.formatters.percent</code>](formatters-numeric-date.m
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L310)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L318)
 
 </div>
 
@@ -481,7 +481,7 @@ API dettagliata: [<code>AMB.formatters.percentFromRatio</code>](formatters-numer
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L350)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L358)
 
 </div>
 
@@ -497,7 +497,7 @@ API dettagliata: [<code>AMB.formatters.calculation</code>](formatters-display.md
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L382)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L390)
 
 </div>
 
@@ -513,7 +513,7 @@ API dettagliata: [<code>AMB.formatters.emptyPlaceholder</code>](formatters-displ
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L417)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L425)
 
 </div>
 
@@ -529,7 +529,7 @@ API dettagliata: [<code>AMB.formatters.checkbox</code>](formatters-display.md#fo
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L443)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L451)
 
 </div>
 
@@ -545,7 +545,7 @@ API dettagliata: [<code>AMB.formatters.largeTextPreview</code>](formatters-displ
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L482)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L490)
 
 </div>
 

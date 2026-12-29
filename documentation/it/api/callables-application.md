@@ -27,7 +27,7 @@ type AMBColumnCalculation = (values: unknown[], data: Record<string, unknown>[],
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1716)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1772)
 
 </div>
 
@@ -48,7 +48,7 @@ type AMBColumnCalculationParams = (values: unknown[], data: Record<string, unkno
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1728)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1784)
 
 </div>
 
@@ -68,6 +68,6 @@ type ImageViewerContext = (context: {images: ReadonlyArray<ImageItem>, rowData: 
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L29)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L35)
 
 </div>

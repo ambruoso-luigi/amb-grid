@@ -25,7 +25,7 @@ type AMBGridAddData = (rowsData: object[], addToTop: unknown, positionIdentifier
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L619)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L627)
 
 </div>
 
@@ -48,7 +48,7 @@ type AMBGridAddTreeChild = (parentIdentifier: unknown, data?: object, addToTop?:
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L958)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L966)
 
 </div>
 
@@ -69,7 +69,7 @@ type AMBGridCheckCellHeight = (rowIdentifier: unknown, column: unknown) => boole
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L918)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L926)
 
 </div>
 
@@ -83,7 +83,7 @@ type AMBGridClearData = () => unknown|Promise<unknown>|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L612)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L620)
 
 </div>
 
@@ -141,7 +141,7 @@ type AMBGridDataRebase = (...args: unknown[]) => unknown|Promise<unknown>|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L594)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L602)
 
 </div>
 
@@ -155,7 +155,7 @@ type AMBGridGetAjaxUrl = () => string;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L587)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L595)
 
 </div>
 
@@ -176,7 +176,7 @@ type AMBGridGetRowPosition = (identifier: unknown, ...args: unknown[]) => number
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L941)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L949)
 
 </div>
 
@@ -196,7 +196,7 @@ type AMBGridImport = (format: unknown, accept: unknown, reader: unknown) => Prom
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L602)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L610)
 
 </div>
 
@@ -218,7 +218,7 @@ type AMBGridMoveRow = (rowIdentifier: unknown, targetIdentifier: unknown, aboveT
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L949)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L957)
 
 </div>
 
@@ -240,7 +240,7 @@ type AMBGridReadCellData = (rowIdentifier: unknown, column: unknown, transform?:
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L870)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L878)
 
 </div>
 
@@ -261,7 +261,7 @@ type AMBGridReadCellValue = (rowIdentifier: unknown, column: unknown) => unknown
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L862)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L870)
 
 </div>
 
@@ -282,7 +282,7 @@ type AMBGridReadRowData = (identifier: unknown, transform?: unknown) => unknown;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L847)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L855)
 
 </div>
 
@@ -302,7 +302,7 @@ type AMBGridReadRowIndex = (identifier: unknown) => unknown;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L855)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L863)
 
 </div>
 
@@ -323,7 +323,7 @@ type AMBGridRestoreCellValue = (rowIdentifier: unknown, column: unknown) => obje
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L888)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L896)
 
 </div>
 
@@ -341,7 +341,7 @@ type AMBGridRowHeightOperation = (identifier: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1150)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1158)
 
 </div>
 
@@ -361,7 +361,7 @@ type AMBGridScrollToRow = (identifier: unknown, position?: 'top'|'center'|'botto
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1158)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1166)
 
 </div>
 
@@ -379,7 +379,7 @@ type AMBGridSearchData = (...args: unknown[]) => object[];
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L654)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L662)
 
 </div>
 
@@ -401,7 +401,7 @@ type AMBGridSetCellValue = (rowIdentifier: unknown, column: unknown, value?: unk
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L879)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L887)
 
 </div>
 
@@ -419,7 +419,7 @@ type AMBGridUpdateData = (rowsData: object[]) => Promise<void>|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L629)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L637)
 
 </div>
 
@@ -437,7 +437,7 @@ type AMBGridUpdateOrAddData = (rowsData: object[]) => Promise<object[]>|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L637)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645)
 
 </div>
 
@@ -458,7 +458,7 @@ type AMBGridWatchRowPosition = (identifier: unknown, callback: AMBGridRowPositio
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L933)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L941)
 
 </div>
 

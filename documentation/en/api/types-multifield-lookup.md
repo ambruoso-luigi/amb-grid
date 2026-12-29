@@ -17,7 +17,7 @@ type AMBMultifieldDependentColumnOptions = {   width?: number|string,   title?: 
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L158)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L160)
 
 </div>
 
@@ -36,13 +36,13 @@ type AMBMultifieldDependentField = {   field: string,   from: string,   title?: 
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L103)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L105)
 
 </div>
 
 ### AMBMultifieldDialog {#type-ambmultifielddialog}
 
-> Contract note: Missing JSDoc description.
+Dialog interface used by a multifield lookup.
 
 ```text
 type AMBMultifieldDialog = {open: Function};
@@ -64,13 +64,13 @@ type AMBMultifieldEditorOptions = {   caseSensitive?: boolean,   showDescription
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L135)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L137)
 
 </div>
 
 ### AMBMultifieldLookupDefinition {#type-ambmultifieldlookupdefinition}
 
-> Contract note: Missing JSDoc description.
+Configured multifield lookup definition and its operations.
 
 ```text
 type AMBMultifieldLookupDefinition = {   id: string,   lookup: object,   masterField: AMBMultifieldMasterField,   dependentFields: AMBMultifieldDependentField[],   clearDependentsOnInvalidMaster: boolean,   clearDependentsOnEmptyMaster: boolean,   readonlyDependents: boolean,   mapping: AMBMultifieldMappingEntry[],   mapToRow: AMBMultifieldMapToRow,   lookupColumns: object[],   searchFields: string[],   createPatch: AMBMultifieldCreatePatch,   createClearPatch: AMBMultifieldCreateClearPatch,   isRecordValid: AMBMultifieldIsRecordValid,   validateMasterValue: AMBMultifieldValidateMasterValue,   masterColumn: AMBMultifieldMasterColumn,   dependentColumn: AMBMultifieldDependentColumn };
@@ -78,13 +78,13 @@ type AMBMultifieldLookupDefinition = {   id: string,   lookup: object,   masterF
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L241)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L249)
 
 </div>
 
 ### AMBMultifieldLookupOptions {#type-ambmultifieldlookupoptions}
 
-> Contract note: Missing JSDoc description.
+Configuration options for a multifield lookup.
 
 ```text
 type AMBMultifieldLookupOptions = {   id: string,   lookup: object,   dialog?: AMBMultifieldDialog,   masterField: AMBMultifieldMasterField,   dependentFields?: AMBMultifieldDependentField[],   clearDependentsOnInvalidMaster?: boolean,   clearDependentsOnEmptyMaster?: boolean,   readonlyDependents?: boolean };
@@ -92,13 +92,13 @@ type AMBMultifieldLookupOptions = {   id: string,   lookup: object,   dialog?: A
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L228)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L234)
 
 </div>
 
 ### AMBMultifieldMappingEntry {#type-ambmultifieldmappingentry}
 
-> Contract note: Missing JSDoc description.
+Mapping from a lookup record field to a master or dependent field.
 
 ```text
 type AMBMultifieldMappingEntry = {role: 'master'|'dependent', field: string, from: string};
@@ -106,13 +106,13 @@ type AMBMultifieldMappingEntry = {role: 'master'|'dependent', field: string, fro
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L170)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L172)
 
 </div>
 
 ### AMBMultifieldMapToRow {#type-ambmultifieldmaptorow}
 
-> Contract note: Missing JSDoc description.
+Mapping of row fields to lookup record fields.
 
 ```text
 type AMBMultifieldMapToRow = {[key: string]: string};
@@ -120,7 +120,7 @@ type AMBMultifieldMapToRow = {[key: string]: string};
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L174)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L178)
 
 </div>
 
@@ -134,7 +134,7 @@ type AMBMultifieldMasterColumnOptions = {   width?: number|string,   title?: str
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L145)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L147)
 
 </div>
 
@@ -158,6 +158,6 @@ type AMBMultifieldMasterField = {   field: string,   from: string,   title?: str
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L77)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L79)
 
 </div>

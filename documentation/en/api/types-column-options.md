@@ -9,7 +9,7 @@ outline: [2, 3]
 
 ### AMBColumnFloatingMessageOptions {#type-ambcolumnfloatingmessageoptions}
 
-> Contract note: Missing JSDoc description.
+Presentation options for a column floating message channel.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -19,13 +19,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1604)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1628)
 
 </div>
 
 ### AMBColumnFloatingMessagesOptions {#type-ambcolumnfloatingmessagesoptions}
 
-> Contract note: Missing JSDoc description.
+Floating message channel options for a column.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -35,13 +35,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1619)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1647)
 
 </div>
 
 ### AMBColumnLargeTextPreviewOptions {#type-ambcolumnlargetextpreviewoptions}
 
-> Contract note: Missing JSDoc description.
+Options for a column's floating large-text preview.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1611)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1637)
 
 </div>
 
@@ -66,13 +66,13 @@ type AMBColumnValidationOptions = {[key: string]: unknown, custom?: AMBDeclarati
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1715)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1771)
 
 </div>
 
 ### AMBDeclarativeCustomValidatorOptions {#type-ambdeclarativecustomvalidatoroptions}
 
-> Contract note: Missing JSDoc description.
+Declarative options for a custom column validator.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -83,6 +83,6 @@ type AMBColumnValidationOptions = {[key: string]: unknown, custom?: AMBDeclarati
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1708)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1762)
 
 </div>

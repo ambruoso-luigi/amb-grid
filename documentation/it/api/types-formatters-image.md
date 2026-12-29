@@ -23,7 +23,7 @@ type AMBNumberFormatterOptions = Intl.NumberFormatOptions & {locale?: Intl.Local
 
 ### ImageFormatterOptions {#type-imageformatteroptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per le miniature e il visualizzatore delle immagini.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -39,13 +39,13 @@ type AMBNumberFormatterOptions = Intl.NumberFormatOptions & {locale?: Intl.Local
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L37)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L43)
 
 </div>
 
 ### ImageValue {#type-imagevalue}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Valore accettato dal formatter delle immagini.
 
 ```text
 type ImageValue = string|ImageItem|ImageItem[]|null|undefined;
@@ -59,7 +59,7 @@ type ImageValue = string|ImageItem|ImageItem[]|null|undefined;
 
 ### ImageViewerContextResult {#type-imageviewercontextresult}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Contenuto applicativo e pulizia facoltativa per una sessione del visualizzatore.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -68,13 +68,13 @@ type ImageValue = string|ImageItem|ImageItem[]|null|undefined;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L23)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L27)
 
 </div>
 
 ### AMBImageViewerEvent {#type-ambimageviewerevent}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Alias pubblico per un evento del visualizzatore immagini.
 
 ```text
 type AMBImageViewerEvent = ImageViewerEvent;
@@ -90,7 +90,7 @@ Tipo correlato: [<code>ImageViewerEvent</code>](controller-image-viewer.md#type-
 
 ### AMBImageViewerOrigin {#type-ambimageviewerorigin}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Alias pubblico per l'origine del visualizzatore immagini.
 
 ```text
 type AMBImageViewerOrigin = ImageViewerOrigin;
@@ -100,6 +100,6 @@ Tipo correlato: [<code>ImageViewerOrigin</code>](controller-image-viewer.md#type
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L284)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L288)
 
 </div>

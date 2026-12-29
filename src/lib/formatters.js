@@ -18,9 +18,15 @@ import { renderImage } from './image-renderer.js';
  * @property {string} [caption] - Text caption shown with the image count in the viewer.
  */
 
-/** @typedef {string|ImageItem|ImageItem[]|null|undefined} ImageValue */
+/**
+ * Value accepted by the image formatter.
+ *
+ * @typedef {string|ImageItem|ImageItem[]|null|undefined} ImageValue
+ */
 
 /**
+ * Application content and optional cleanup for a viewer session.
+ *
  * @typedef {object} ImageViewerContextResult
  * @property {HTMLElement} element - Application-owned content shown inside the viewer dialog.
  * @property {() => void} [cleanup] - Called once when the viewer session ends.
@@ -35,6 +41,8 @@ import { renderImage } from './image-renderer.js';
  */
 
 /**
+ * Options for image thumbnails and the image viewer.
+ *
  * @typedef {object} ImageFormatterOptions
  * @property {number} [width=48] - Thumbnail width in pixels.
  * @property {number} [height=68] - Thumbnail height in pixels.

@@ -693,7 +693,7 @@ Related type: [<code>ImageViewerCallback</code>](#type-imageviewercallback)
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L280)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L284)
 
 </div>
 

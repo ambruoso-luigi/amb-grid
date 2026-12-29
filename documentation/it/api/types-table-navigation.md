@@ -9,7 +9,7 @@ outline: [2, 3]
 
 ### AMBCellEditingOptions {#type-ambcelleditingoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni che regolano l'avvio della modifica delle celle.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -17,13 +17,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1745)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1801)
 
 </div>
 
 ### AMBMouseEditTrigger {#type-ambmouseedittrigger}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Interazione con il puntatore utilizzata per avviare la modifica della cella.
 
 ```text
 type AMBMouseEditTrigger = 'double-click'|'single-click';
@@ -31,13 +31,13 @@ type AMBMouseEditTrigger = 'double-click'|'single-click';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1707)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1757)
 
 </div>
 
 ### AMBKeyboardNavigationAction {#type-ambkeyboardnavigationaction}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Azione gestita dalla navigazione tramite tastiera.
 
 ```text
 type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'cancel'|'auxiliary'|'next'|'previous';
@@ -45,13 +45,13 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1681)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1723)
 
 </div>
 
 ### AMBKeyboardNavigationBindings {#type-ambkeyboardnavigationbindings}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Associazioni dei tasti alle azioni di navigazione e modifica.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -68,13 +68,13 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1667)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1707)
 
 </div>
 
 ### AMBKeyboardNavigationContext {#type-ambkeyboardnavigationcontext}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Contesto fornito durante la gestione di un'azione di navigazione tramite tastiera.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -88,13 +88,13 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1688)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1734)
 
 </div>
 
 ### AMBKeyboardNavigationOptions {#type-ambkeyboardnavigationoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per la navigazione tramite tastiera e i relativi hook applicativi.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1699)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1747)
 
 </div>
 
@@ -119,6 +119,6 @@ type AMBKeyboardNavigationState = 'navigation'|'editing'|'auxiliary';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1682)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1728)
 
 </div>

@@ -9,7 +9,7 @@ outline: [2, 3]
 
 ### LookupAfterDialogSelection {#type-lookupafterdialogselection}
 
-> Contract note: Missing JSDoc description.
+Action taken after a confirmed lookup dialog selection.
 
 ```text
 type LookupAfterDialogSelection = 'edit'|'focus'|'next';
@@ -23,7 +23,7 @@ type LookupAfterDialogSelection = 'edit'|'focus'|'next';
 
 ### LookupInvalidCodeContext {#type-lookupinvalidcodecontext}
 
-> Contract note: Missing JSDoc description.
+Context supplied when a lookup code is invalid.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ type LookupAfterDialogSelection = 'edit'|'focus'|'next';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L43)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L49)
 
 </div>
 
@@ -60,7 +60,7 @@ Normalized parameters passed to a lookup loader.
 
 ### LookupOpenDialogContext {#type-lookupopendialogcontext}
 
-> Contract note: Missing JSDoc description.
+Context supplied when opening the lookup dialog.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -74,6 +74,6 @@ Normalized parameters passed to a lookup loader.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L24)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L28)
 
 </div>

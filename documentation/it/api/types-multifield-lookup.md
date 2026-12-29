@@ -17,7 +17,7 @@ type AMBMultifieldDependentColumnOptions = {   width?: number|string,   title?: 
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L158)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L160)
 
 </div>
 
@@ -31,13 +31,13 @@ type AMBMultifieldDependentField = {   field: string,   from: string,   title?: 
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L103)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L105)
 
 </div>
 
 ### AMBMultifieldDialog {#type-ambmultifielddialog}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Interfaccia della finestra utilizzata da un lookup multicampo.
 
 ```text
 type AMBMultifieldDialog = {open: Function};
@@ -59,13 +59,13 @@ type AMBMultifieldEditorOptions = {   caseSensitive?: boolean,   showDescription
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L135)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L137)
 
 </div>
 
 ### AMBMultifieldLookupDefinition {#type-ambmultifieldlookupdefinition}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Definizione configurata di un lookup multicampo e relative operazioni.
 
 ```text
 type AMBMultifieldLookupDefinition = {   id: string,   lookup: object,   masterField: AMBMultifieldMasterField,   dependentFields: AMBMultifieldDependentField[],   clearDependentsOnInvalidMaster: boolean,   clearDependentsOnEmptyMaster: boolean,   readonlyDependents: boolean,   mapping: AMBMultifieldMappingEntry[],   mapToRow: AMBMultifieldMapToRow,   lookupColumns: object[],   searchFields: string[],   createPatch: AMBMultifieldCreatePatch,   createClearPatch: AMBMultifieldCreateClearPatch,   isRecordValid: AMBMultifieldIsRecordValid,   validateMasterValue: AMBMultifieldValidateMasterValue,   masterColumn: AMBMultifieldMasterColumn,   dependentColumn: AMBMultifieldDependentColumn };
@@ -73,13 +73,13 @@ type AMBMultifieldLookupDefinition = {   id: string,   lookup: object,   masterF
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L241)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L249)
 
 </div>
 
 ### AMBMultifieldLookupOptions {#type-ambmultifieldlookupoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni di configurazione di un lookup multicampo.
 
 ```text
 type AMBMultifieldLookupOptions = {   id: string,   lookup: object,   dialog?: AMBMultifieldDialog,   masterField: AMBMultifieldMasterField,   dependentFields?: AMBMultifieldDependentField[],   clearDependentsOnInvalidMaster?: boolean,   clearDependentsOnEmptyMaster?: boolean,   readonlyDependents?: boolean };
@@ -87,13 +87,13 @@ type AMBMultifieldLookupOptions = {   id: string,   lookup: object,   dialog?: A
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L228)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L234)
 
 </div>
 
 ### AMBMultifieldMappingEntry {#type-ambmultifieldmappingentry}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Associazione da un campo del record lookup a un campo master o dipendente.
 
 ```text
 type AMBMultifieldMappingEntry = {role: 'master'|'dependent', field: string, from: string};
@@ -101,13 +101,13 @@ type AMBMultifieldMappingEntry = {role: 'master'|'dependent', field: string, fro
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L170)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L172)
 
 </div>
 
 ### AMBMultifieldMapToRow {#type-ambmultifieldmaptorow}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Associazione dei campi della riga ai campi del record lookup.
 
 ```text
 type AMBMultifieldMapToRow = {[key: string]: string};
@@ -115,7 +115,7 @@ type AMBMultifieldMapToRow = {[key: string]: string};
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L174)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L178)
 
 </div>
 
@@ -129,7 +129,7 @@ type AMBMultifieldMasterColumnOptions = {   width?: number|string,   title?: str
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L145)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L147)
 
 </div>
 
@@ -143,6 +143,6 @@ type AMBMultifieldMasterField = {   field: string,   from: string,   title?: str
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L77)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L79)
 
 </div>

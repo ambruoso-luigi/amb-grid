@@ -276,12 +276,20 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * Public alias of supported viewer event names.
  * @typedef {ImageViewerEventName} AMBImageViewerEventName
  */
-/** @typedef {ImageViewerEvent} AMBImageViewerEvent */
+/**
+ * Public alias for an image viewer event.
+ *
+ * @typedef {ImageViewerEvent} AMBImageViewerEvent
+ */
 /**
  * Public alias of the viewer event listener.
  * @typedef {ImageViewerCallback} AMBImageViewerCallback
  */
-/** @typedef {ImageViewerOrigin} AMBImageViewerOrigin */
+/**
+ * Public alias for an image viewer origin.
+ *
+ * @typedef {ImageViewerOrigin} AMBImageViewerOrigin
+ */
 
 /**
  * Read the number of available interaction-history actions.
@@ -1539,6 +1547,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Options for grid pagination.
+ *
  * @typedef {object} AMBPaginationOptions
  * @property {boolean} [enabled=true] - Enable AMB object-style pagination.
  * @property {'local'|'remote'} [mode='local'] - Engine pagination mode.
@@ -1547,6 +1557,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Visibility options for row action buttons.
+ *
  * @typedef {object} AMBRowActionColumnActions
  * @property {boolean} [delete=true] - Show delete for clean and saved rows.
  * @property {boolean} [rollback=true] - Show rollback for modified and deleted rows.
@@ -1554,6 +1566,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Text or icons for row action buttons.
+ *
  * @typedef {object} AMBRowActionColumnIcons
  * @property {string} [delete] - Custom delete button text or icon.
  * @property {string} [rollback] - Custom rollback button text or icon.
@@ -1561,6 +1575,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Accessible labels for row action buttons.
+ *
  * @typedef {object} AMBRowActionColumnLabels
  * @property {string} [delete='Delete row'] - Delete button label.
  * @property {string} [rollback='Rollback row'] - Rollback button label.
@@ -1568,6 +1584,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Options for the managed row action column.
+ *
  * @typedef {object} AMBRowActionColumnOptions
  * @property {boolean} [enabled=false] - Add the managed row action column.
  * @property {number} [width=55] - Row action column width.
@@ -1581,6 +1599,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Options for the row selection column.
+ *
  * @typedef {object} AMBSelectionColumnOptions
  * @property {boolean} [enabled=false] - Add a row selection column.
  * @property {'single'|'multiple'} [mode='multiple'] - Selection mode.
@@ -1588,11 +1608,15 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Options for the search filters control.
+ *
  * @typedef {object} AMBSearchFilterOptions
  * @property {boolean} [enabled=false] - Show the filters button.
  */
 
 /**
+ * Options for the grid search toolbar.
+ *
  * @typedef {object} AMBSearchOptions
  * @property {boolean} [enabled=false] - Show the search toolbar.
  * @property {string} [placeholder='Search...'] - Search input placeholder.
@@ -1602,6 +1626,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Presentation options for a column floating message channel.
+ *
  * @typedef {object} AMBColumnFloatingMessageOptions
  * @property {boolean} [enabled] - Override this channel's global default; cannot override a disabled table master.
  * @property {string} [title] - Plain-text title; omitted values keep the standard channel title.
@@ -1609,6 +1635,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Options for a column's floating large-text preview.
+ *
  * @typedef {object} AMBColumnLargeTextPreviewOptions
  * @property {boolean} [enabled] - Override the global large-text default; cannot override a disabled table master.
  * @property {string} [title] - Plain-text title; defaults to the standard large-text title.
@@ -1617,6 +1645,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Floating message channel options for a column.
+ *
  * @typedef {object} AMBColumnFloatingMessagesOptions
  * @property {AMBColumnFloatingMessageOptions} [validationErrors] - Validation error presentation.
  * @property {AMBColumnFloatingMessageOptions} [lookupDescriptions] - Lookup description presentation; preserves the editor's showDescription:false.
@@ -1624,6 +1654,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Table-wide options for floating message channels.
+ *
  * @typedef {object} AMBFloatingMessagesOptions
  * @property {boolean} [enabled=true] - Enable all floating message channels.
  * @property {boolean} [lookupDescriptions=true] - Show lookup descriptions for pointer or keyboard focus.
@@ -1633,6 +1665,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Options and callbacks for the grid toolbar.
+ *
  * @typedef {object} AMBToolbarOptions
  * @property {boolean} [enabled=true] - Render the toolbar.
  * @property {Array.<string|object>} [buttons=['add','reload','save']] - Built-in ids or simple custom button definitions.
@@ -1644,11 +1678,15 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Customizable table messages.
+ *
  * @typedef {object} AMBTableMessages
  * @property {string} [required='This field is required'] - Default required message.
  */
 
 /**
+ * Options for displaying error highlights.
+ *
  * @typedef {object} AMBErrorStyleOptions
  * @property {boolean} [highlightRowOnCellError=false] - Mark a row when one of its cells has an error.
  */
@@ -1661,10 +1699,14 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Additional table options passed through to the underlying engine.
+ *
  * @typedef {{[key: string]: unknown}} AMBTablePassthroughOptions
  */
 
 /**
+ * Key bindings for navigation and editing actions.
+ *
  * @typedef {object} AMBKeyboardNavigationBindings
  * @property {string} [up='ArrowUp']
  * @property {string} [down='ArrowDown']
@@ -1678,7 +1720,11 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {string} [previous='Shift+Tab'] Previous data cell in Navigation; commit and open the previous eligible editor in Editing.
  */
 
-/** @typedef {'up'|'down'|'left'|'right'|'edit'|'commit'|'cancel'|'auxiliary'|'next'|'previous'} AMBKeyboardNavigationAction */
+/**
+ * Action handled by keyboard navigation.
+ *
+ * @typedef {'up'|'down'|'left'|'right'|'edit'|'commit'|'cancel'|'auxiliary'|'next'|'previous'} AMBKeyboardNavigationAction
+ */
 /**
  * Navigation focuses visible data cells, including readonly cells, without editing.
  * Editing owns an active editor; sequential actions retain that source mode after commit.
@@ -1686,6 +1732,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @typedef {'navigation'|'editing'|'auxiliary'} AMBKeyboardNavigationState
  */
 /**
+ * Context supplied when handling a keyboard navigation action.
+ *
  * @typedef {object} AMBKeyboardNavigationContext
  * @property {AMBKeyboardNavigationAction} action
  * @property {KeyboardEvent} event
@@ -1697,6 +1745,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Options for keyboard navigation and its application hooks.
+ *
  * @typedef {object} AMBKeyboardNavigationOptions
  * @property {boolean} [enabled=true] Enables configurable spatial navigation and edit bindings. When false, historical Tab/Shift+Tab and Alt+Page shortcuts remain, while custom bindings and hooks are disabled.
  * @property {AMBKeyboardNavigationBindings} [bindings] Exact key bindings. While enabled, next/previous focus navigable data in Navigation and commit then open an eligible editor in Editing, across rows and local pages. Readonly data remains navigable; managed controls and auxiliary editors retain their dedicated behavior.
@@ -1704,8 +1754,14 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @property {(context: AMBKeyboardNavigationContext & {direction: 'up'|'down'|'left'|'right'}) => object|undefined|null} [resolveNavigation] Supplies a same-grid directional destination. Null or invalid cells use geometry; thrown errors propagate.
  */
 
-/** @typedef {'double-click'|'single-click'} AMBMouseEditTrigger */
 /**
+ * Pointer interaction used to start cell editing.
+ *
+ * @typedef {'double-click'|'single-click'} AMBMouseEditTrigger
+ */
+/**
+ * Declarative options for a custom column validator.
+ *
  * @typedef {object} AMBDeclarativeCustomValidatorOptions
  * @property {string} [message]
  * @property {AMBGridCellValidator} validate
@@ -1743,6 +1799,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * @typedef {{[key: string]: unknown, field?: string, validation?: AMBColumnValidationOptions, floatingMessages?: AMBColumnFloatingMessagesOptions, columns?: AMBColumnOptions[], topCalc?: string|AMBColumnCalculation, bottomCalc?: string|AMBColumnCalculation, topCalcParams?: object|AMBColumnCalculationParams, bottomCalcParams?: object|AMBColumnCalculationParams}} AMBColumnOptions
  */
 /**
+ * Options controlling how cell editing starts.
+ *
  * @typedef {object} AMBCellEditingOptions
  * @property {AMBMouseEditTrigger} [mouseTrigger='double-click'] Controls how pointer interaction starts cell editing. By default, a single click focuses a cell for navigation and a double click starts editing.
  */

@@ -30,7 +30,7 @@ current state, initially 1; the type retains <code>false</code> for compatibilit
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L309) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L22)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L317) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L22)
 
 </div>
 
@@ -57,7 +57,7 @@ the type retains <code>false</code> for compatibility.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L309) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L34)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L317) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L34)
 
 </div>
 
@@ -81,7 +81,7 @@ Returns the number of rows allowed on each page.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L316) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L43)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L324) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L43)
 
 </div>
 
@@ -123,7 +123,7 @@ replace local data.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L323) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L61)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L331) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L61)
 
 </div>
 
@@ -152,7 +152,7 @@ changes and remote loading can replace local data.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L331) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L75)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L339) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L75)
 
 </div>
 
@@ -181,7 +181,7 @@ changes and remote loading can replace local data.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L331) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L89)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L339) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L89)
 
 </div>
 
@@ -223,7 +223,7 @@ or confirm pending CRUD changes; remote loading can replace local data.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L354) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L145)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L362) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L145)
 
 </div>
 
@@ -237,7 +237,7 @@ type AMBPageSelector = number|string;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L304)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L312)
 
 </div>
 
@@ -276,7 +276,7 @@ without rejecting the Promise.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L338) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L106)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L346) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L106)
 
 </div>
 
@@ -313,7 +313,7 @@ Grid changes.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L346) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L123)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L354) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/pagination-methods.js#L123)
 
 </div>
 

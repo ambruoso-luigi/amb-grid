@@ -71,6 +71,8 @@ const mergeCssClass = (...classes) => {
 };
 
 /**
+ * Dialog interface used by a multifield lookup.
+ *
  * @typedef {{open: Function}} AMBMultifieldDialog
  */
 
@@ -168,10 +170,14 @@ const mergeCssClass = (...classes) => {
  */
 
 /**
+ * Mapping from a lookup record field to a master or dependent field.
+ *
  * @typedef {{role: 'master'|'dependent', field: string, from: string}} AMBMultifieldMappingEntry
  */
 
 /**
+ * Mapping of row fields to lookup record fields.
+ *
  * @typedef {{[key: string]: string}} AMBMultifieldMapToRow
  */
 
@@ -226,6 +232,8 @@ const mergeCssClass = (...classes) => {
  */
 
 /**
+ * Configuration options for a multifield lookup.
+ *
  * @typedef {{
  *   id: string,
  *   lookup: object,
@@ -239,6 +247,8 @@ const mergeCssClass = (...classes) => {
  */
 
 /**
+ * Configured multifield lookup definition and its operations.
+ *
  * @typedef {{
  *   id: string,
  *   lookup: object,

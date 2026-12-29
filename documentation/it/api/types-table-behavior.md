@@ -9,7 +9,7 @@ outline: [2, 3]
 
 ### AMBErrorStyleOptions {#type-amberrorstyleoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per evidenziare gli errori.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -17,13 +17,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1651)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1687)
 
 </div>
 
 ### AMBFloatingMessagesOptions {#type-ambfloatingmessagesoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni della tabella per i canali dei messaggi a comparsa.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -35,13 +35,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1626)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1656)
 
 </div>
 
 ### AMBPaginationOptions {#type-ambpaginationoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per la paginazione della griglia.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -52,13 +52,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1541)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1549)
 
 </div>
 
 ### AMBRowActionColumnActions {#type-ambrowactioncolumnactions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni di visibilità dei pulsanti per le azioni sulle righe.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -68,13 +68,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1549)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1559)
 
 </div>
 
 ### AMBRowActionColumnIcons {#type-ambrowactioncolumnicons}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Testi o icone dei pulsanti per le azioni sulle righe.
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
@@ -84,13 +84,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1556)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1568)
 
 </div>
 
 ### AMBRowActionColumnLabels {#type-ambrowactioncolumnlabels}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Etichette accessibili dei pulsanti per le azioni sulle righe.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -100,13 +100,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1563)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1577)
 
 </div>
 
 ### AMBRowActionColumnOptions {#type-ambrowactioncolumnoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per la colonna gestita delle azioni sulle righe.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -122,13 +122,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1570)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1586)
 
 </div>
 
 ### AMBSearchFilterOptions {#type-ambsearchfilteroptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per il controllo dei filtri di ricerca.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -136,13 +136,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1590)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1610)
 
 </div>
 
 ### AMBSearchOptions {#type-ambsearchoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per la barra di ricerca della griglia.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -154,13 +154,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1595)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1617)
 
 </div>
 
 ### AMBSelectionColumnOptions {#type-ambselectioncolumnoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni per la colonna di selezione delle righe.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -170,13 +170,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1583)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1601)
 
 </div>
 
 ### AMBTableMessages {#type-ambtablemessages}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Messaggi personalizzabili della tabella.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -184,13 +184,13 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1680)
 
 </div>
 
 ### AMBTablePassthroughOptions {#type-ambtablepassthroughoptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni aggiuntive della tabella inoltrate al motore sottostante.
 
 ```text
 type AMBTablePassthroughOptions = {[key: string]: unknown};
@@ -198,13 +198,13 @@ type AMBTablePassthroughOptions = {[key: string]: unknown};
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1663)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1701)
 
 </div>
 
 ### AMBToolbarOptions {#type-ambtoolbaroptions}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Opzioni e callback per la barra degli strumenti della griglia.
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
@@ -218,6 +218,6 @@ type AMBTablePassthroughOptions = {[key: string]: unknown};
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1635)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1667)
 
 </div>

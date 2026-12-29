@@ -25,7 +25,7 @@ type AMBNumberFormatterOptions = Intl.NumberFormatOptions & {locale?: Intl.Local
 
 ### ImageFormatterOptions {#type-imageformatteroptions}
 
-> Contract note: Missing JSDoc description.
+Options for image thumbnails and the image viewer.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -41,13 +41,13 @@ type AMBNumberFormatterOptions = Intl.NumberFormatOptions & {locale?: Intl.Local
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L37)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L43)
 
 </div>
 
 ### ImageValue {#type-imagevalue}
 
-> Contract note: Missing JSDoc description.
+Value accepted by the image formatter.
 
 ```text
 type ImageValue = string|ImageItem|ImageItem[]|null|undefined;
@@ -61,7 +61,7 @@ type ImageValue = string|ImageItem|ImageItem[]|null|undefined;
 
 ### ImageViewerContextResult {#type-imageviewercontextresult}
 
-> Contract note: Missing JSDoc description.
+Application content and optional cleanup for a viewer session.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -70,13 +70,13 @@ type ImageValue = string|ImageItem|ImageItem[]|null|undefined;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L23)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L27)
 
 </div>
 
 ### AMBImageViewerEvent {#type-ambimageviewerevent}
 
-> Contract note: Missing JSDoc description.
+Public alias for an image viewer event.
 
 ```text
 type AMBImageViewerEvent = ImageViewerEvent;
@@ -92,7 +92,7 @@ Related type: [<code>ImageViewerEvent</code>](controller-image-viewer.md#type-im
 
 ### AMBImageViewerOrigin {#type-ambimageviewerorigin}
 
-> Contract note: Missing JSDoc description.
+Public alias for an image viewer origin.
 
 ```text
 type AMBImageViewerOrigin = ImageViewerOrigin;
@@ -102,6 +102,6 @@ Related type: [<code>ImageViewerOrigin</code>](controller-image-viewer.md#type-i
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L284)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L288)
 
 </div>

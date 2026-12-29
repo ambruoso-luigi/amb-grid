@@ -31,7 +31,7 @@ Contratti correlati: [<code>controller.table</code>](controller-runtime-referenc
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1244)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1252)
 
 </div>
 

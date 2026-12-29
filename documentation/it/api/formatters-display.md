@@ -40,7 +40,7 @@ Visualizza la prima immagine valida della cella come miniatura, con un conteggio
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L144)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L152)
 
 </div>
 
@@ -73,7 +73,7 @@ Formatter per celle di calcolo AMB Grid con markup testuale sicuro.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L382)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L390)
 
 </div>
 
@@ -103,7 +103,7 @@ Formatter segnaposto per valori vuoti.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L417)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L425)
 
 </div>
 
@@ -139,7 +139,7 @@ Formatter in stile casella di selezione per valori simili ai booleani. Il format
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L443)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L451)
 
 </div>
 
@@ -171,6 +171,6 @@ Formatter per anteprime brevi di celle con testo esteso.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L482)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L490)
 
 </div>
