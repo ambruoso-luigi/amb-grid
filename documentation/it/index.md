@@ -1,6 +1,6 @@
 # Introduzione
 
-AMB Grid è una libreria di griglie CRUD indipendente dal framework per applicazioni business. Coordina editing, validazione, stati delle righe, rollback e preparazione delle modifiche per il salvataggio.
+AMB Grid ? una libreria di griglie CRUD indipendente dal framework per applicazioni business. Offre editor e validazione delle celle, gestione degli stati delle righe, rollback e preparazione delle modifiche per il salvataggio. Include inoltre ricerca, filtri, ordinamento, paginazione, selezione, lookup ed esportazione.
 
 ## Applicazione, contenitore e griglia
 
@@ -29,6 +29,30 @@ Quando la vista che ospita la griglia viene rimossa, libera il controller:
 grid.destroy();
 ```
 
-## Prossimi passi
+## Accessi rapidi
 
-Consulta la [guida CRUD e stati delle righe](./guides/crud-row-states), la guida all'[installazione](./getting-started/installation) e gli <a href="/#feature-examples" target="_self">esempi funzionali</a>. Sono disponibili demo <a href="/#getting-started-javascript" target="_self">JavaScript</a>, <a href="/#getting-started-react" target="_self">React</a>, <a href="/vue/" target="_self">Vue</a> e <a href="/angular/" target="_self">Angular</a>.
+### Installazione e avvio rapido
+
+- [Installazione](./getting-started/installation): requisiti, pacchetto e foglio di stile.
+- [Avvio rapido](./getting-started/quick-start): crea e usa la tua prima griglia.
+
+### Concetti fondamentali e configurazione
+
+- [Concetti fondamentali](./getting-started/core-concepts): controller, dati e ciclo di vita.
+- [Configurazione della griglia](./getting-started/grid-configuration) e [definizione delle colonne](./guides/column-definitions).
+
+### Guide pratiche
+
+- [CRUD e stati delle righe](./guides/crud-row-states) e [preparazione delle modifiche](./guides/changes-save-payload).
+- [Modifica delle celle](./guides/editing-configuration-lifecycle) e [validazione](./guides/validation-lifecycle-errors).
+- [Ricerca, filtri, ordinamento e paginazione](./guides/sorting-pagination-filtering) e [lookup multicampo](./guides/lookup-multifield).
+- <a href="/#feature-examples" target="_self">Esempi funzionali</a>.
+
+### Riferimento API
+
+- [Namespace AMB](./api/amb-namespace) e [Grid Controller](./api/grid-controller).
+- [Configurazione generale](./api/table-general) e [configurazione delle colonne](./api/column-configuration).
+
+### Integrazioni
+
+Esplora le demo per <a href="/#getting-started-javascript" target="_self">JavaScript</a>, <a href="/#getting-started-react" target="_self">React</a>, <a href="/vue/" target="_self">Vue</a> e <a href="/angular/" target="_self">Angular</a>.

@@ -1,6 +1,6 @@
 # Introduction
 
-AMB Grid is a framework-agnostic CRUD grid library for business applications. It coordinates editing, validation, row states, rollback and preparation of changes for saving.
+AMB Grid is a framework-agnostic CRUD grid library for business applications. It provides cell editors and validation, row state management, rollback and preparation of changes for saving. It also includes search, filtering, sorting, pagination, selection, lookup and export.
 
 ## Application, container and grid
 
@@ -29,6 +29,30 @@ When the view that owns the grid is disposed, release the controller:
 grid.destroy();
 ```
 
-## Next steps
+## Quick links
 
-Read the [CRUD & Row States guide](./guides/crud-row-states), the [installation guide](./getting-started/installation) and the <a href="/#feature-examples" target="_self">feature examples</a>. Explore the <a href="/#getting-started-javascript" target="_self">JavaScript</a>, <a href="/#getting-started-react" target="_self">React</a>, <a href="/vue/" target="_self">Vue</a> and <a href="/angular/" target="_self">Angular</a> demos.
+### Installation and quick start
+
+- [Installation](./getting-started/installation): requirements, package and stylesheet.
+- [Quick start](./getting-started/quick-start): create and use your first grid.
+
+### Core concepts and configuration
+
+- [Core concepts](./getting-started/core-concepts): controller, data and lifecycle.
+- [Grid configuration](./getting-started/grid-configuration) and [column definitions](./guides/column-definitions).
+
+### Practical guides
+
+- [CRUD and row states](./guides/crud-row-states) and [preparing changes](./guides/changes-save-payload).
+- [Cell editing](./guides/editing-configuration-lifecycle) and [validation](./guides/validation-lifecycle-errors).
+- [Search, filtering, sorting and pagination](./guides/sorting-pagination-filtering) and [multifield lookup](./guides/lookup-multifield).
+- <a href="/#feature-examples" target="_self">Feature examples</a>.
+
+### API reference
+
+- [AMB namespace](./api/amb-namespace) and [Grid Controller](./api/grid-controller).
+- [General configuration](./api/table-general) and [column configuration](./api/column-configuration).
+
+### Integrations
+
+Explore the <a href="/#getting-started-javascript" target="_self">JavaScript</a>, <a href="/#getting-started-react" target="_self">React</a>, <a href="/vue/" target="_self">Vue</a> and <a href="/angular/" target="_self">Angular</a> demos.
