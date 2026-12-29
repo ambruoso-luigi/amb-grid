@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitepress';
+
+const documentedVersion: string = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;
 
 const sidebar = (lang: 'it' | 'en') => [
   { text: lang === 'it' ? 'Per iniziare' : 'Getting Started', items: [
@@ -60,6 +63,9 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: 'Vue', link: `/${lang}/integrations/vue` },
     { text: 'Angular', link: `/${lang}/integrations/angular` },
     { text: lang === 'it' ? 'Applicazioni legacy (UMD)' : 'Legacy Applications (UMD)', link: `/${lang}/integrations/legacy` }
+  ] },
+  { text: lang === 'it' ? 'Risorse e release' : 'Resources and Releases', items: [
+    { text: lang === 'it' ? 'Risorse e versione' : 'Resources and Version', link: `/${lang}/resources` }
   ] },
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [
     { text: lang === 'it' ? 'Namespace AMB' : 'AMB Namespace', link: `/${lang}/api/amb-namespace` },
@@ -127,10 +133,14 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Riferimenti runtime' : 'Runtime References', link: `/${lang}/api/controller-runtime-references` },
   ] },
 ];
-// Future areas: Resources & Releases.
 export default defineConfig({
   title: 'AMB Grid', description: 'AMB Grid documentation', base: '/docs/', cleanUrls: true, appearance: false,
   srcExclude: ['README.md'],
+  transformPageData(pageData) {
+    if (pageData.relativePath === 'it/resources.md' || pageData.relativePath === 'en/resources.md') {
+      pageData.frontmatter.documentedVersion = documentedVersion;
+    }
+  },
   markdown: {
     theme: 'github-dark',
     config(md) {

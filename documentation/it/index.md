@@ -59,3 +59,7 @@ grid.destroy();
 Guide di integrazione: [JavaScript (ES Modules)](./integrations/javascript), [React](./integrations/react), [Vue](./integrations/vue), [Angular](./integrations/angular) e [applicazioni legacy (UMD)](./integrations/legacy).
 
 Esplora le demo per <a href="/#getting-started-javascript" target="_self">JavaScript</a>, <a href="/#getting-started-react" target="_self">React</a>, <a href="/vue/" target="_self">Vue</a> e <a href="/angular/" target="_self">Angular</a>.
+
+### Risorse e release
+
+[Risorse ufficiali e versione documentata](./resources).
