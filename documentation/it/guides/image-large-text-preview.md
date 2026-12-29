@@ -41,3 +41,5 @@ const notes = { title: 'Notes', field: 'notes',
 ```
 
 Il formatter accorcia la presentazione della cella senza modificare il testo. I messaggi flottanti `largeTextPreviews`, quando abilitati, mostrano il contenuto al passaggio del puntatore o al focus; il loro eventuale `maxLength` di colonna è indipendente da quello del formatter. `floatingMessages: false` disabilita i messaggi, non modifica i dati. Per consultare o modificare il testo completo in dialogo vedi [Editor integrati](./built-in-editors#large-text): anteprima e modifica sono operazioni distinte.
+
+Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Image Preview & Viewer**.

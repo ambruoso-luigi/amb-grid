@@ -27,3 +27,5 @@ const backendPriority = priority.parse('High'); // 'H'
 ## When conversion happens {#lifecycle}
 
 Editors and formatters may use their own rules or internal parsers, but an application-created factory is not automatically applied to every edit, load, import or `getSavePayload()`. The application must call `parse()` at its chosen point, for example after reading the CRUD candidate and before sending a transformed copy to the backend. Do not mutate snapshots returned by the grid directly. A parser alone does not change the stored value or CRUD state; to update a row use [managed operations](./batch-data-operations). See [Changes & Save Payload](./changes-save-payload) for saving.
+
+Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Parsers**.

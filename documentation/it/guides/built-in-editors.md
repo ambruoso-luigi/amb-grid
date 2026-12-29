@@ -63,3 +63,5 @@ Con attivazione predefinita il doppio click o `Enter` apre il dialogo; `Ctrl+Ent
 ## Lookup e autocomplete {#lookup-autocomplete}
 
 `AMB.editors.lookup(...)` integra la selezione di un valore assistita da lookup; `AMB.editors.autocomplete(...)` propone suggerimenti durante la digitazione. Sono editor specializzati con proprie opzioni e interazioni, distinti da `select`.
+
+Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Dates**.

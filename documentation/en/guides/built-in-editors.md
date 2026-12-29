@@ -63,3 +63,5 @@ With default activation, double-click or `Enter` opens the dialog; `Ctrl+Enter` 
 ## Lookup and autocomplete {#lookup-autocomplete}
 
 `AMB.editors.lookup(...)` integrates lookup-assisted value selection; `AMB.editors.autocomplete(...)` suggests values while typing. These specialized editors have their own options and interactions, distinct from `select`.
+
+Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Dates**.

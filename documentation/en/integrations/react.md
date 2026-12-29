@@ -53,3 +53,5 @@ Each `useEffect` setup retains its own controller, and its cleanup destroys that
 React owns the container; AMB Grid manages its table DOM. The application owns requests and must cancel them or ignore stale results when the component unmounts.
 
 See [installation](../getting-started/installation), [grid configuration](../getting-started/grid-configuration), [Grid Controller](../api/grid-controller) and [grid events](../api/events-grid).
+
+Explore the <a href="/#getting-started-react" target="_self">React demo</a>.

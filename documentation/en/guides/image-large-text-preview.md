@@ -41,3 +41,5 @@ const notes = { title: 'Notes', field: 'notes',
 ```
 
 The formatter shortens cell presentation without changing the text. When enabled, `largeTextPreviews` floating messages show content on pointer hover or focus; their optional column `maxLength` is independent of the formatter's. `floatingMessages: false` disables messages without modifying data. To view or edit the full text in a dialog see [Built-in Editors](./built-in-editors#large-text): preview and editing are separate operations.
+
+Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Image Preview & Viewer**.

@@ -23,3 +23,5 @@ Default matching ignores case and can complete a prefix with the canonical list 
 The mouse can select a suggestion; arrows navigate the list, `Enter` commits, `Escape` cancels and `Tab` commits and continues navigation. Configured grid bindings may change commit and cancel keys. `dropdownWidth` and `dropdownZIndex` control menu presentation and stacking.
 
 The factory does not load asynchronous data, provide caching or remote validation, or map additional fields. The application must obtain the list before creating the configuration; for asynchronous queries and related data use a [lookup](./lookup-dialog-mapping) provider. Validation and saving remain separate from the editor.
+
+Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Autocomplete**.

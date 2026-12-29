@@ -54,3 +54,5 @@ onBeforeUnmount(() => {
 Vue owns the container; AMB Grid manages its table DOM. The application owns its requests and must cancel them or ignore results after unmount.
 
 See [installation](../getting-started/installation), [grid configuration](../getting-started/grid-configuration), [Grid Controller](../api/grid-controller) and [grid events](../api/events-grid).
+
+Explore the <a href="/vue/" target="_self">Vue demo</a>.

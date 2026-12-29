@@ -23,3 +23,5 @@ Il matching predefinito ignora maiuscole e può completare un prefisso con il va
 Il mouse può selezionare un suggerimento; le frecce navigano la lista, `Enter` conferma, `Escape` annulla e `Tab` conferma e prosegue la navigazione. Le associazioni configurate della griglia possono modificare i tasti di conferma e annullamento. `dropdownWidth` e `dropdownZIndex` regolano presentazione e sovrapposizione del menu.
 
 La factory non carica dati asincroni, non offre cache o validazione remota e non mappa campi aggiuntivi. L'applicazione deve procurare la lista prima di creare la configurazione; per query asincrone e dati correlati usa un provider [lookup](./lookup-dialog-mapping). Validazione e salvataggio rimangono separati dall'editor.
+
+Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Autocomplete**.

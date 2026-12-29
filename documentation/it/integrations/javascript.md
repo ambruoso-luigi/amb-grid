@@ -33,3 +33,5 @@ const grid = AMB.table({
 L’applicazione gestisce contenitore, dati, richieste e ciclo di vita della vista. AMB Grid gestisce la tabella al suo interno. Chiama `grid.destroy()` prima di rimuovere la vista e annulla le richieste applicative o ignora i risultati non più validi.
 
 Consulta [installazione](../getting-started/installation), [configurazione della griglia](../getting-started/grid-configuration), [Grid Controller](../api/grid-controller) ed [eventi della griglia](../api/events-grid).
+
+Esplora la <a href="/#getting-started-javascript" target="_self">demo JavaScript</a>.

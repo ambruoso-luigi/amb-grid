@@ -66,3 +66,5 @@ export class PeopleGridComponent implements AfterViewInit, OnDestroy {
 Angular owns the component and container; AMB Grid manages the table DOM inside it. The application is responsible for subscriptions, timers and requests, including ignoring stale results.
 
 See [installation](../getting-started/installation), [grid configuration](../getting-started/grid-configuration), [Grid Controller](../api/grid-controller) and [grid events](../api/events-grid).
+
+Explore the <a href="/angular/" target="_self">Angular demo</a>.

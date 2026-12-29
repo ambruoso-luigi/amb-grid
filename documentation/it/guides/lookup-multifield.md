@@ -41,3 +41,5 @@ const columns = [customer.masterColumn(), customer.dependentColumn('customerId')
 Ogni coppia `{ from, field }` mappa un campo del record su un campo della riga. La selezione accettata produce una patch con master e dipendenti, applicata tramite il ciclo AMB di tracking e validazione; i dipendenti sono readonly per impostazione predefinita e rimangono nel payload e nel rollback. Il precedente stato viene conservato secondo le normali regole CRUD. Un master vuoto o non valido pulisce normalmente i dipendenti; `clearDependentsOnEmptyMaster` e `clearDependentsOnInvalidMaster` configurano tale comportamento.
 
 `applyRecord`, configurabile in `masterColumn({ editorOptions: ... })`, può accettare, integrare o rifiutare la patch prima dell'aggiornamento. Una singola patch non garantisce una transazione backend o rollback automatico in caso di errore. Per conferme e salvataggio consulta [Integrazione backend](./backend-partial-save).
+
+Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Multifield lookup**.

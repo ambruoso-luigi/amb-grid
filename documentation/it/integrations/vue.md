@@ -54,3 +54,5 @@ onBeforeUnmount(() => {
 Vue gestisce il contenitore; AMB Grid gestisce il DOM della tabella al suo interno. L’applicazione gestisce le richieste e deve annullarle o ignorare i risultati dopo lo smontaggio.
 
 Consulta [installazione](../getting-started/installation), [configurazione della griglia](../getting-started/grid-configuration), [Grid Controller](../api/grid-controller) ed [eventi della griglia](../api/events-grid).
+
+Esplora la <a href="/vue/" target="_self">demo Vue</a>.

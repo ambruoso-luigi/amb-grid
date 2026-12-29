@@ -66,3 +66,5 @@ export class PeopleGridComponent implements AfterViewInit, OnDestroy {
 Angular gestisce componente e contenitore; AMB Grid gestisce il DOM della tabella al suo interno. L’applicazione è responsabile di sottoscrizioni, timer e richieste, inclusa la gestione dei risultati non più validi.
 
 Consulta [installazione](../getting-started/installation), [configurazione della griglia](../getting-started/grid-configuration), [Grid Controller](../api/grid-controller) ed [eventi della griglia](../api/events-grid).
+
+Esplora la <a href="/angular/" target="_self">demo Angular</a>.
