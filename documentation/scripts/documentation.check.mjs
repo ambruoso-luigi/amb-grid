@@ -1688,3 +1688,43 @@ test('interactive example reports load errors and supports retry', async () => {
   assert.deepEqual(states, ['loading', 'error', 'loading', 'ready']);
   example.dispose();
 });
+
+test('interactive example actions wait for tableBuilt and release the readiness listener', async () => {
+  const { createInteractiveLifecycle } = await import('../.vitepress/theme/interactive-lifecycle.mjs');
+  const states = [], calls = [];
+  let notifyReady;
+  const lifecycle = createInteractiveLifecycle({
+    load: async () => ({}),
+    mount: () => ({ destroy: () => calls.push('destroy') }),
+    subscribeReady: (grid, notify) => { notifyReady = notify; return () => calls.push('unsubscribe'); },
+    update: state => states.push(state)
+  });
+  await lifecycle.start();
+  lifecycle.run(() => calls.push('premature'));
+  assert.deepEqual(states, ['loading']);
+  assert.deepEqual(calls, []);
+  notifyReady();
+  lifecycle.run(() => calls.push('action'));
+  assert.deepEqual(states, ['loading', 'ready']);
+  lifecycle.dispose();
+  notifyReady();
+  lifecycle.run(() => calls.push('late'));
+  assert.deepEqual(calls, ['action', 'unsubscribe', 'destroy']);
+  assert.deepEqual(states, ['loading', 'ready']);
+});
+
+test('interactive example configurations provide independent localized scenarios', async () => {
+  const { createExampleOptions } = await import('../.vitepress/theme/interactive-examples.mjs');
+  const factory = (...args) => ({ args });
+  const AMB = { editors: { text: factory, checkbox: factory, integer: factory }, formatters: { checkbox: factory, calculation: factory }, validators: { email: factory } };
+  for (const name of ['quick-start', 'crud', 'validation', 'calculations']) {
+    const first = createExampleOptions(name, AMB, 'it');
+    const second = createExampleOptions(name, AMB, 'en');
+    assert.notEqual(first.data, second.data);
+    assert.notEqual(first.columns, second.columns);
+    assert.ok(first.data.length > 0);
+  }
+  assert.equal(createExampleOptions('calculations', AMB, 'en').columns[1].topCalc, 'sum');
+  assert.ok(createExampleOptions('validation', AMB, 'it').columns[1].validator);
+  assert.throws(() => createExampleOptions('unknown', AMB, 'en'), /unavailable/);
+});

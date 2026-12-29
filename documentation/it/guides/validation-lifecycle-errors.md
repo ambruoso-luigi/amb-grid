@@ -41,3 +41,9 @@ Validazione e stato CRUD sono indipendenti. `getSavePayload()` prepara un candid
 Per la distinzione tra validazione client e controlli obbligatori sul server, consulta [sicurezza](./security#validazione-lato-server) e il [riferimento dei validator](../api/validators-basic-format).
 
 Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Validation**.
+
+## Esempio interattivo {#interactive-example}
+
+Modifica un indirizzo email, conferma la modifica e usa Mostra errori per vedere gli errori di validazione locali.
+
+<InteractiveExample example="validation" locale="it" />

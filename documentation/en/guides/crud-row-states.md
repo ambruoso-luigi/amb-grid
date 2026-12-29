@@ -43,3 +43,9 @@ AMB Grid prepares local changes; the application sends them and interprets the b
 Rollback restores the baseline of a modified or deleted row, or removes a new row. It is local and is distinct from undoing individual editing actions. See [CRUD operations](./crud-operations#rollback).
 
 Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **CRUD & Row States**.
+
+## Interactive example {#interactive-example}
+
+Edit the name in row 1, add a row, or delete and restore row 1 using the buttons. Changes are local and are not saved.
+
+<InteractiveExample example="crud" locale="en" />

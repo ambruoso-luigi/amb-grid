@@ -1,8 +1,10 @@
 /** Coordinates one lazily loaded example without accessing browser globals. */
-export function createInteractiveLifecycle({ load, mount, update }) {
+export function createInteractiveLifecycle({ load, mount, update, subscribeReady }) {
   let disposed = false;
   let pending = false;
+  let ready = false;
   let controller = null;
+  let unsubscribe = () => {};
 
   async function start() {
     if (disposed || pending || controller) return;
@@ -17,21 +19,35 @@ export function createInteractiveLifecycle({ load, mount, update }) {
         controller = null;
         return;
       }
-      update('ready');
+      const markReady = () => {
+        if (disposed || ready) return;
+        ready = true;
+        update('ready');
+      };
+      if (subscribeReady) unsubscribe = subscribeReady(controller, markReady);
+      else markReady();
     } catch (error) {
+      const current = controller;
+      controller = null;
+      try { current?.destroy(); } catch { /* Preserve the initialization error. */ }
       if (!disposed) update('error', error);
     } finally {
       pending = false;
     }
   }
 
+  function run(action) {
+    if (!disposed && ready && controller) return action(controller);
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
+    ready = false;
     const current = controller;
     controller = null;
-    current?.destroy();
+    try { unsubscribe(); } finally { current?.destroy(); }
   }
 
-  return { start, dispose };
+  return { start, run, dispose };
 }

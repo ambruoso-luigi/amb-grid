@@ -43,3 +43,9 @@ AMB Grid prepara le modifiche locali; l'applicazione le invia e interpreta la ri
 Il rollback ripristina la baseline di una riga modificata o eliminata, oppure rimuove una riga nuova. È locale e distinto dall'annullamento delle singole azioni di editing. Consulta le [operazioni CRUD](./crud-operations#rollback).
 
 Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **CRUD & Row States**.
+
+## Esempio interattivo {#interactive-example}
+
+Modifica il nome della riga 1, aggiungi una riga oppure elimina e ripristina la riga 1 con i pulsanti. Le modifiche sono locali e non vengono salvate.
+
+<InteractiveExample example="crud" locale="it" />

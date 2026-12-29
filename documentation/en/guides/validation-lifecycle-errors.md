@@ -41,3 +41,9 @@ Validation and CRUD state are independent. `getSavePayload()` prepares a candida
 For the distinction between client validation and required server checks, see [security](./security#server-side-validation) and the [validator reference](../api/validators-basic-format).
 
 Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Validation**.
+
+## Interactive example {#interactive-example}
+
+Edit an email address, commit the edit and use Show errors to inspect local validation errors.
+
+<InteractiveExample example="validation" locale="en" />

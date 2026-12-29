@@ -186,3 +186,6 @@
 }
 .amb-interactive-example__button:disabled { opacity: .6; cursor: wait; }
 .amb-interactive-example__grid { min-width: 0; overflow-x: auto; }
+.amb-interactive-example__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.amb-interactive-example__actions button { padding: 6px 10px; border: 1px solid var(--vp-c-divider); border-radius: 6px; }
+.amb-interactive-example__actions button:disabled { opacity: .5; }

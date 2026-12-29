@@ -46,3 +46,9 @@ Calculations operate on active runtime rows after filters, not on the CRUD paylo
 `clean`, `saved`, `new` and `modified` rows participate with current data. A `deleted` row does not participate even while visible and present in reports or payloads; after rollback it participates again. Loading, committed edits, insertion, deletion, rollback and filters update calculations through the runtime lifecycle; for external programmatic changes or an application-requested refresh use `grid.recalc()`, then read `grid.getCalcResults()` as a read-only result. Frontend calculations do not replace backend accounting or financial checks. See [Changes & Save Payload](./changes-save-payload).
 
 Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Column calculations**.
+
+## Interactive example {#interactive-example}
+
+Edit a quantity and commit the edit: the column total updates automatically.
+
+<InteractiveExample example="calculations" locale="en" />

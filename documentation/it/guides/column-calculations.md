@@ -46,3 +46,9 @@ I calcoli operano sulle righe runtime attive dopo i filtri, non sul payload CRUD
 Righe `clean`, `saved`, `new` e `modified` partecipano con i dati correnti. Una riga `deleted` non partecipa anche se è ancora visibile e presente nel report o nel payload; dopo il rollback torna a partecipare. Caricamenti, modifiche confermate, inserimenti, eliminazioni, rollback e filtri aggiornano i calcoli attraverso il ciclo runtime; per aggiornamenti programmatici esterni o un ricalcolo richiesto dall'applicazione usa `grid.recalc()`, poi leggi `grid.getCalcResults()` come risultato in sola lettura. Il calcolo frontend non sostituisce verifiche contabili o finanziarie del backend. Vedi [Modifiche e payload](./changes-save-payload).
 
 Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Column calculations**.
+
+## Esempio interattivo {#interactive-example}
+
+Modifica una quantità e conferma la modifica: il totale della colonna si aggiorna automaticamente.
+
+<InteractiveExample example="calculations" locale="it" />
