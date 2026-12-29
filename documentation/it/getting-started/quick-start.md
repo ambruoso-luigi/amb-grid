@@ -89,3 +89,9 @@ export const disposePeopleGrid = () => grid.destroy();
 ```
 
 Chiama `readPeopleChanges()` quando necessario e `disposePeopleGrid()` quando rimuovi la vista. Continua con i [Concetti fondamentali](./core-concepts).
+
+## Esempio interattivo {#interactive-example}
+
+Carica la griglia e prova a modificare i valori. Le modifiche rimangono nella pagina.
+
+<InteractiveExample example="quick-start" locale="it" />

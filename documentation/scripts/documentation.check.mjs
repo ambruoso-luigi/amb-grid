@@ -1613,3 +1613,78 @@ test('global relation validation detects dangling parents and callbacks', async 
   entry.parent = undefined; entry.callback = 'callback.missing';
   assert.throws(() => validateRelations(indexInventories(fixture), fixture), /Missing global reference/);
 });
+
+// The example lifecycle is deliberately independent of the browser and can be
+// created during server rendering without importing the grid or its styles.
+test('interactive example stays idle during SSR', async () => {
+  const { createInteractiveLifecycle } = await import('../.vitepress/theme/interactive-lifecycle.mjs');
+  const { createRequire } = await import('node:module');
+  const requireDocs = createRequire(join(repositoryRoot, 'documentation/package.json'));
+  const { createSSRApp, defineComponent, h } = requireDocs('vue');
+  const { renderToString } = requireDocs('@vue/server-renderer');
+  const { parse, compileTemplate } = requireDocs('@vue/compiler-sfc');
+  const source = readFileSync(join(repositoryRoot, 'documentation/.vitepress/theme/InteractiveExample.vue'), 'utf8');
+  const parsed = parse(source);
+  assert.deepEqual(parsed.errors, []);
+  const compiled = compileTemplate({ source: parsed.descriptor.template.content, filename: 'InteractiveExample.vue', id: 'interactive-example', ssr: true });
+  assert.deepEqual(compiled.errors, []);
+  let loads = 0;
+  const app = createSSRApp(defineComponent({
+    setup() {
+      createInteractiveLifecycle({ load: () => { loads++; }, mount: () => {}, update: () => {} });
+      return () => h('button', 'Load interactive example');
+    }
+  }));
+  assert.match(await renderToString(app), /Load interactive example/);
+  assert.equal(loads, 0);
+});
+
+test('interactive examples cancel pending loads and destroy independent controllers', async () => {
+  const { createInteractiveLifecycle } = await import('../.vitepress/theme/interactive-lifecycle.mjs');
+  let resolveLoad;
+  let mounts = 0;
+  const states = [];
+  const cancelled = createInteractiveLifecycle({
+    load: () => new Promise(resolve => { resolveLoad = resolve; }),
+    mount: () => { mounts++; return { destroy() {} }; },
+    update: state => states.push(state)
+  });
+  const pending = cancelled.start();
+  await cancelled.start();
+  cancelled.dispose();
+  resolveLoad({});
+  await pending;
+  assert.equal(mounts, 0);
+  assert.deepEqual(states, ['loading']);
+
+  const destroyed = [];
+  const makeExample = id => createInteractiveLifecycle({
+    load: async () => ({}),
+    mount: () => ({ destroy: () => destroyed.push(id) }),
+    update: () => {}
+  });
+  const first = makeExample('first');
+  const second = makeExample('second');
+  await first.start();
+  await second.start();
+  first.dispose();
+  first.dispose();
+  assert.deepEqual(destroyed, ['first']);
+  second.dispose();
+  assert.deepEqual(destroyed, ['first', 'second']);
+});
+
+test('interactive example reports load errors and supports retry', async () => {
+  const { createInteractiveLifecycle } = await import('../.vitepress/theme/interactive-lifecycle.mjs');
+  let attempts = 0;
+  const states = [];
+  const example = createInteractiveLifecycle({
+    load: async () => { if (++attempts === 1) throw new Error('failed'); return {}; },
+    mount: () => ({ destroy() {} }),
+    update: state => states.push(state)
+  });
+  await example.start();
+  await example.start();
+  assert.deepEqual(states, ['loading', 'error', 'loading', 'ready']);
+  example.dispose();
+});

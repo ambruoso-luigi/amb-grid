@@ -89,3 +89,9 @@ export const disposePeopleGrid = () => grid.destroy();
 ```
 
 Call `readPeopleChanges()` when needed and `disposePeopleGrid()` when removing the view. Continue with [Core Concepts](./core-concepts).
+
+## Interactive example {#interactive-example}
+
+Load the grid and try editing its values. Changes remain on this page.
+
+<InteractiveExample example="quick-start" locale="en" />

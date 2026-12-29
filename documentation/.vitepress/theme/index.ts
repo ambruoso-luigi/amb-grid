@@ -8,6 +8,7 @@ import { data as pages } from './pages.data';
 import { languageDestination } from './language-navigation.mjs';
 import { enhanceMobileOutline } from './mobile-outline';
 import { coordinateMobilePanels } from './mobile-panels';
+import InteractiveExample from './InteractiveExample.vue';
 import './style.css';
 
 const Layout = defineComponent({
@@ -138,4 +139,8 @@ const Layout = defineComponent({
     });
   }
 });
-export default { extends: DefaultTheme, Layout };
+export default {
+  extends: DefaultTheme,
+  Layout,
+  enhanceApp({ app }) { app.component('InteractiveExample', InteractiveExample); }
+};

@@ -169,3 +169,20 @@
   .VPSidebar, .VPSidebar .caret-icon, .VPSidebar .text { transition: none; }
   .VPLocalNavOutlineDropdown .items { transition: none; }
 }
+.amb-interactive-example {
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+}
+.amb-interactive-example__button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: var(--vp-c-brand-1);
+  border: 1px solid currentColor;
+  font-weight: 600;
+}
+.amb-interactive-example__button:disabled { opacity: .6; cursor: wait; }
+.amb-interactive-example__grid { min-width: 0; overflow-x: auto; }
