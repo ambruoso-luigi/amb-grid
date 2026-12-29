@@ -54,6 +54,13 @@ const sidebar = (lang: 'it' | 'en') => [
       { text: lang === 'it' ? 'Eventi e interazione applicativa' : 'Events & Application Interaction', link: `/${lang}/guides/events-application-interaction` }
     ] }
   ] },
+  { text: lang === 'it' ? 'Integrazioni' : 'Integrations', items: [
+    { text: 'JavaScript (ES Modules)', link: `/${lang}/integrations/javascript` },
+    { text: 'React', link: `/${lang}/integrations/react` },
+    { text: 'Vue', link: `/${lang}/integrations/vue` },
+    { text: 'Angular', link: `/${lang}/integrations/angular` },
+    { text: lang === 'it' ? 'Applicazioni legacy (UMD)' : 'Legacy Applications (UMD)', link: `/${lang}/integrations/legacy` }
+  ] },
   { text: lang === 'it' ? 'Riferimento API' : 'API Reference', items: [
     { text: lang === 'it' ? 'Namespace AMB' : 'AMB Namespace', link: `/${lang}/api/amb-namespace` },
     { text: lang === 'it' ? 'Esportazioni del pacchetto' : 'Package Exports', link: `/${lang}/api/package-exports` },
@@ -120,7 +127,7 @@ const sidebar = (lang: 'it' | 'en') => [
     { text: lang === 'it' ? 'Riferimenti runtime' : 'Runtime References', link: `/${lang}/api/controller-runtime-references` },
   ] },
 ];
-// Future areas: Integrations, Resources & Releases.
+// Future areas: Resources & Releases.
 export default defineConfig({
   title: 'AMB Grid', description: 'AMB Grid documentation', base: '/docs/', cleanUrls: true, appearance: false,
   srcExclude: ['README.md'],
