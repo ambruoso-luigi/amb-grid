@@ -46,6 +46,7 @@ grid.destroy();
 - [CRUD and row states](./guides/crud-row-states) and [preparing changes](./guides/changes-save-payload).
 - [Cell editing](./guides/editing-configuration-lifecycle) and [validation](./guides/validation-lifecycle-errors).
 - [Search, filtering, sorting and pagination](./guides/sorting-pagination-filtering) and [multifield lookup](./guides/lookup-multifield).
+- [Security](./guides/security): application and backend responsibilities.
 - <a href="/#feature-examples" target="_self">Feature examples</a>.
 
 ### API reference

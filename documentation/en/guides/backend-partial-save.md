@@ -71,3 +71,5 @@ async function savePeople(grid) {
 For example, the application might receive `{ insertedIds: [{ tempId: 'amb-temp-1', id: 42 }], acceptedExistingIds: [] }`: only Katherine is confirmed; Ada remains pending if the backend did not accept her update, and Grace remains pending because validation excluded her. The user can correct errors and retry. A failed or missing mapping must be resolved before confirming that new row. The application must also handle network failures, server errors and any rejected operations.
 
 Blocking mutations is an application responsibility and does not provide a library transaction or concurrency guarantee. If changes cannot be locked, the application needs its own versioning and conflict strategy before confirmation. Server-side authorization, validation and safe persistence remain mandatory.
+
+For authorization and safe payload handling, see [security](./security#authorization-and-crud-payloads).

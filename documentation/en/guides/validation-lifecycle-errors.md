@@ -37,3 +37,5 @@ The application interprets the backend response and associates errors with rows 
 ## State and saving {#saving}
 
 Validation and CRUD state are independent. `getSavePayload()` prepares a candidate under the requested policy; it does not run validation or save. With `valid-only`, a mixed candidate can be partial; persistence is confirmed only after the backend response and the appropriate application operations. For details and reconciliation see [Changes & Save Payload](./changes-save-payload) and [Backend Integration & Partial Save](./backend-partial-save).
+
+For the distinction between client validation and required server checks, see [security](./security#server-side-validation) and the [validator reference](../api/validators-basic-format).

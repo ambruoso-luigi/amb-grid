@@ -1,6 +1,6 @@
 # Introduzione
 
-AMB Grid ? una libreria di griglie CRUD indipendente dal framework per applicazioni business. Offre editor e validazione delle celle, gestione degli stati delle righe, rollback e preparazione delle modifiche per il salvataggio. Include inoltre ricerca, filtri, ordinamento, paginazione, selezione, lookup ed esportazione.
+AMB Grid è una libreria di griglie CRUD indipendente dal framework per applicazioni business. Offre editor e validazione delle celle, gestione degli stati delle righe, rollback e preparazione delle modifiche per il salvataggio. Include inoltre ricerca, filtri, ordinamento, paginazione, selezione, lookup ed esportazione.
 
 ## Applicazione, contenitore e griglia
 
@@ -46,6 +46,7 @@ grid.destroy();
 - [CRUD e stati delle righe](./guides/crud-row-states) e [preparazione delle modifiche](./guides/changes-save-payload).
 - [Modifica delle celle](./guides/editing-configuration-lifecycle) e [validazione](./guides/validation-lifecycle-errors).
 - [Ricerca, filtri, ordinamento e paginazione](./guides/sorting-pagination-filtering) e [lookup multicampo](./guides/lookup-multifield).
+- [Sicurezza](./guides/security): responsabilità di applicazione e backend.
 - <a href="/#feature-examples" target="_self">Esempi funzionali</a>.
 
 ### Riferimento API

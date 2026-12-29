@@ -6,9 +6,11 @@ AMB Grid does not generate SQL queries, does not replace backend validation, and
 
 ## Frontend output safety
 
-Textual formatters escape HTML by default. Values such as `<b>test</b>` or `<img src=x onerror=alert(1)>` are displayed as text, not interpreted as HTML.
+The built-in `text`, `uppercase` and `lowercase` formatters escape HTML. Values such as `<b>test</b>` or `<img src=x onerror=alert(1)>` are displayed as text, not interpreted as HTML.
 
 This guarantee applies to AMB Grid's textual formatters. A custom application formatter that intentionally returns HTML remains the application's responsibility: never insert untrusted data as raw HTML without suitable sanitization.
+
+The application is also responsible for custom DOM elements and other content it inserts into the page, including attributes and URLs. Use `textContent` for untrusted text; when generating HTML is necessary, apply sanitization appropriate to the context. See [custom formatters](./formatters-custom#custom).
 
 ## SQL injection
 
@@ -17,6 +19,14 @@ AMB Grid does not build SQL queries. CRUD payloads produced by AMB Grid must be 
 ## Server-side validation
 
 All data must be validated again on the server. Required fields, maximum lengths, numeric ranges, date formats, and permissions must be enforced by the backend. Client-side validators are not a trust boundary.
+
+## Authorization and CRUD payloads
+
+Hiding controls, preventing editing in the interface or excluding a row locally does not authorize an operation on the server. The backend must authenticate the request and check authorization for each operation, record and field, including deletions, before applying business rules and saving.
+
+A payload is a candidate prepared in the browser: it can be altered and is not proof of validation, authorization or persistence. The application decides what to send and handles responses and errors; it confirms locally only operations actually accepted by the backend. See [payload preparation](./changes-save-payload), [backend integration](./backend-partial-save) and the [getSavePayload reference](../api/grid-controller#getsavepayload).
+
+[Client validation](./validation-lifecycle-errors) provides feedback to users; the server must check data and integrity again according to its own rules. [Built-in validators](../api/validators-basic-format) do not replace those checks.
 
 ## Recommended responsibility split
 

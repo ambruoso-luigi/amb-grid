@@ -30,3 +30,5 @@ const column = { title: 'Customer', field: 'name', formatter: customerFormatter 
 ```
 
 Il formatter riceve un componente cella runtime e può restituire un elemento DOM. `textContent` tratta il dato come testo, senza interpretarlo come HTML. Se l'applicazione restituisce markup come stringa è responsabile di gestire in sicurezza i dati non attendibili: non interpolarli in HTML senza adeguata sanitizzazione. Le anteprime di [immagini e testi estesi](./image-large-text-preview) hanno configurazioni proprie.
+
+Per i limiti della codifica e le responsabilità sui contenuti personalizzati, consulta la guida alla [sicurezza](./security#sicurezza-delloutput-nel-frontend).

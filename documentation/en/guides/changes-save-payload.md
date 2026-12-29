@@ -54,3 +54,5 @@ console.log(payload.canSave, payload.changes, payload.invalidChangedRows);
 The returned `changes.inserted`, `changes.updated` and `changes.deleted` contain the composed changes. `hasChanges` reports any pending changes; `hasValidChanges` and `hasInvalidChanges` distinguish their validity. `hasErrors` covers errors across the full report. `canSave` describes eligibility under the policy, not whether the entire grid is error-free. `isPartialSave` indicates a mixed valid/invalid candidate under `'valid-only'`; it does not mean a save occurred. `summary` contains row and change counts, and `invalidChangedRows` contains diagnostics only when requested, otherwise an empty array.
 
 Payload generation does not automatically validate, send HTTP requests or confirm changes. The [getSavePayload reference](../api/grid-controller#getsavepayload) documents the types; [Backend Integration & Partial Save](./backend-partial-save) explains policies and confirmation.
+
+For handling payloads as untrusted input, see [security](./security#authorization-and-crud-payloads).

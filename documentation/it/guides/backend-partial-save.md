@@ -71,3 +71,5 @@ async function savePeople(grid) {
 Ad esempio, l'applicazione potrebbe ricevere `{ insertedIds: [{ tempId: 'amb-temp-1', id: 42 }], acceptedExistingIds: [] }`: viene confermata soltanto Katherine; Ada resta pendente se il backend non ha accettato il suo aggiornamento e Grace resta pendente perché esclusa dalla validazione. L'utente può correggere gli errori e riprovare. Un mapping fallito o mancante va risolto prima di confermare la nuova riga. L'applicazione deve gestire anche errori di rete, errori server e operazioni rifiutate.
 
 Bloccare le mutazioni è responsabilità dell'applicazione e non fornisce transazioni o garanzie di concorrenza della libreria. Se non è possibile bloccare le modifiche, l'applicazione deve prevedere una propria strategia di versionamento e gestione dei conflitti prima della conferma. Autorizzazione, validazione server-side e persistenza sicura rimangono responsabilità del backend.
+
+Per autorizzazione e gestione sicura dei payload, consulta [sicurezza](./security#autorizzazione-e-payload-crud).
