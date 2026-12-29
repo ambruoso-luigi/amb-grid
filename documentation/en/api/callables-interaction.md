@@ -26,13 +26,13 @@ type AMBGridCellEditOperation = (rowIdentifier: unknown, column: unknown) => boo
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L810)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L910)
 
 </div>
 
 ### AMBGridChangePage {#type-ambgridchangepage}
 
-> Contract note: Missing JSDoc description.
+Changes the current page.
 
 ```text
 type AMBGridChangePage = () => Promise<void>;
@@ -40,13 +40,13 @@ type AMBGridChangePage = () => Promise<void>;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L317)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L331)
 
 </div>
 
 ### AMBGridClearFilter {#type-ambgridclearfilter}
 
-> Contract note: Missing JSDoc description.
+Clears filters, optionally including header filters.
 
 ```text
 type AMBGridClearFilter = (includeHeaderFilters?: boolean) => void;
@@ -58,13 +58,13 @@ type AMBGridClearFilter = (includeHeaderFilters?: boolean) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L518)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L572)
 
 </div>
 
 ### AMBGridClearHeaderFilter {#type-ambgridclearheaderfilter}
 
-> Contract note: Missing JSDoc description.
+Clears header filters.
 
 ```text
 type AMBGridClearHeaderFilter = () => void;
@@ -74,7 +74,7 @@ type AMBGridClearHeaderFilter = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L436)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L476)
 
 </div>
 
@@ -88,13 +88,13 @@ type AMBGridClearSelection = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L874)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L974)
 
 </div>
 
 ### AMBGridClearSort {#type-ambgridclearsort}
 
-> Contract note: Missing JSDoc description.
+Clears the current sorting criteria.
 
 ```text
 type AMBGridClearSort = () => void;
@@ -104,13 +104,13 @@ type AMBGridClearSort = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L453)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L499)
 
 </div>
 
 ### AMBGridFilterMutator {#type-ambgridfiltermutator}
 
-> Contract note: Missing JSDoc description.
+Adds or removes a filter using the supplied definition.
 
 ```text
 type AMBGridFilterMutator = (filter: unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup, typeOrParams?: unknown, value?: unknown, params?: unknown) => void;
@@ -125,13 +125,13 @@ type AMBGridFilterMutator = (filter: unknown|AMBFilterCallback|AMBFilterDefiniti
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L509)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L561)
 
 </div>
 
 ### AMBGridGetFilters {#type-ambgridgetfilters}
 
-> Contract note: Missing JSDoc description.
+Returns the current filters.
 
 ```text
 type AMBGridGetFilters = (includeHeaderFilters?: boolean, forRemote?: boolean) => AMBFilterSnapshotGroup|AMBFilterSnapshot[];
@@ -144,13 +144,13 @@ type AMBGridGetFilters = (includeHeaderFilters?: boolean, forRemote?: boolean) =
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L493)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L541)
 
 </div>
 
 ### AMBGridGetHeaderFilters {#type-ambgridgetheaderfilters}
 
-> Contract note: Missing JSDoc description.
+Returns the active header filters.
 
 ```text
 type AMBGridGetHeaderFilters = () => AMBHeaderFilter[];
@@ -160,13 +160,13 @@ type AMBGridGetHeaderFilters = () => AMBHeaderFilter[];
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L412)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L444)
 
 </div>
 
 ### AMBGridGetHeaderFilterValue {#type-ambgridgetheaderfiltervalue}
 
-> Contract note: Missing JSDoc description.
+Returns the header filter value for a column.
 
 ```text
 type AMBGridGetHeaderFilterValue = (columnLookup: unknown) => unknown;
@@ -180,13 +180,13 @@ type AMBGridGetHeaderFilterValue = (columnLookup: unknown) => unknown;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L417)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L451)
 
 </div>
 
 ### AMBGridGetPage {#type-ambgridgetpage}
 
-> Contract note: Missing JSDoc description.
+Returns the current page.
 
 ```text
 type AMBGridGetPage = () => number|false;
@@ -194,13 +194,13 @@ type AMBGridGetPage = () => number|false;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L301)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L309)
 
 </div>
 
 ### AMBGridGetPageSize {#type-ambgridgetpagesize}
 
-> Contract note: Missing JSDoc description.
+Returns the current page size.
 
 ```text
 type AMBGridGetPageSize = () => number|true;
@@ -208,13 +208,13 @@ type AMBGridGetPageSize = () => number|true;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L306)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L316)
 
 </div>
 
 ### AMBGridGetSearchState {#type-ambgridgetsearchstate}
 
-> Contract note: Missing JSDoc description.
+Returns the current search state.
 
 ```text
 type AMBGridGetSearchState = () => AMBSearchState;
@@ -224,7 +224,7 @@ type AMBGridGetSearchState = () => AMBSearchState;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L395)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L421)
 
 </div>
 
@@ -240,13 +240,13 @@ type AMBGridGetSelectedData = () => object[];
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L868)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L968)
 
 </div>
 
 ### AMBGridGetSorters {#type-ambgridgetsorters}
 
-> Contract note: Missing JSDoc description.
+Returns the current sorting criteria.
 
 ```text
 type AMBGridGetSorters = () => AMBSorter[];
@@ -256,13 +256,13 @@ type AMBGridGetSorters = () => AMBSorter[];
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L441)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L483)
 
 </div>
 
 ### AMBGridHeaderFilterAction {#type-ambgridheaderfilteraction}
 
-> Contract note: Missing JSDoc description.
+Performs a header filter action on a column.
 
 ```text
 type AMBGridHeaderFilterAction = (columnLookup: unknown) => void|false;
@@ -276,7 +276,7 @@ type AMBGridHeaderFilterAction = (columnLookup: unknown) => void|false;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L430)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L468)
 
 </div>
 
@@ -292,7 +292,7 @@ type AMBGridNavigate = () => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L796)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L896)
 
 </div>
 
@@ -313,13 +313,13 @@ type AMBGridNavigateCell = (rowIdentifier: unknown, column: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L802)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L902)
 
 </div>
 
 ### AMBGridRefreshFilter {#type-ambgridrefreshfilter}
 
-> Contract note: Missing JSDoc description.
+Refreshes the current filters.
 
 ```text
 type AMBGridRefreshFilter = () => void;
@@ -327,7 +327,7 @@ type AMBGridRefreshFilter = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L524)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L580)
 
 </div>
 
@@ -347,13 +347,13 @@ type AMBGridRowBooleanOperation = (identifier: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L880)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L980)
 
 </div>
 
 ### AMBGridSearchAction {#type-ambgridsearchaction}
 
-> Contract note: Missing JSDoc description.
+Performs a search operation.
 
 ```text
 type AMBGridSearchAction = () => boolean;
@@ -363,13 +363,13 @@ type AMBGridSearchAction = () => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L390)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L414)
 
 </div>
 
 ### AMBGridSetFilter {#type-ambgridsetfilter}
 
-> Contract note: Missing JSDoc description.
+Sets filters from the supplied definition.
 
 ```text
 type AMBGridSetFilter = (filter: string|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup, typeOrParams?: string|object, value?: unknown, params?: object) => void;
@@ -384,13 +384,13 @@ type AMBGridSetFilter = (filter: string|AMBFilterCallback|AMBFilterDefinition[]|
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L500)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L550)
 
 </div>
 
 ### AMBGridSetHeaderFilterValue {#type-ambgridsetheaderfiltervalue}
 
-> Contract note: Missing JSDoc description.
+Sets the header filter value for a column.
 
 ```text
 type AMBGridSetHeaderFilterValue = (columnLookup: unknown, value: unknown) => void|false;
@@ -405,13 +405,13 @@ type AMBGridSetHeaderFilterValue = (columnLookup: unknown, value: unknown) => vo
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L423)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L459)
 
 </div>
 
 ### AMBGridSetMaxPage {#type-ambgridsetmaxpage}
 
-> Contract note: Missing JSDoc description.
+Sets the maximum page value.
 
 ```text
 type AMBGridSetMaxPage = (max: unknown) => void;
@@ -423,13 +423,13 @@ type AMBGridSetMaxPage = (max: unknown) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L328)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L346)
 
 </div>
 
 ### AMBGridSetPage {#type-ambgridsetpage}
 
-> Contract note: Missing JSDoc description.
+Selects the page to display.
 
 ```text
 type AMBGridSetPage = (page: AMBPageSelector) => Promise<void>;
@@ -441,13 +441,13 @@ type AMBGridSetPage = (page: AMBPageSelector) => Promise<void>;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L311)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L323)
 
 </div>
 
 ### AMBGridSetPageSize {#type-ambgridsetpagesize}
 
-> Contract note: Missing JSDoc description.
+Sets the number of rows per page.
 
 ```text
 type AMBGridSetPageSize = (size: number|string|true) => Promise<void>|false;
@@ -459,13 +459,13 @@ type AMBGridSetPageSize = (size: number|string|true) => Promise<void>|false;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L322)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L338)
 
 </div>
 
 ### AMBGridSetPageToRow {#type-ambgridsetpagetorow}
 
-> Contract note: Missing JSDoc description.
+Selects the page containing the identified row.
 
 ```text
 type AMBGridSetPageToRow = (identifier: unknown) => Promise<void>;
@@ -477,13 +477,13 @@ type AMBGridSetPageToRow = (identifier: unknown) => Promise<void>;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L334)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L354)
 
 </div>
 
 ### AMBGridSetSearchFields {#type-ambgridsetsearchfields}
 
-> Contract note: Missing JSDoc description.
+Sets the fields used for search.
 
 ```text
 type AMBGridSetSearchFields = (fields?: string[]|null|false|0|'') => boolean;
@@ -497,13 +497,13 @@ type AMBGridSetSearchFields = (fields?: string[]|null|false|0|'') => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L400)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L428)
 
 </div>
 
 ### AMBGridSetSearchOptions {#type-ambgridsetsearchoptions}
 
-> Contract note: Missing JSDoc description.
+Sets the options used for search matching.
 
 ```text
 type AMBGridSetSearchOptions = (options?: AMBSearchMatchOptions|null|false|0|'') => boolean;
@@ -517,13 +517,13 @@ type AMBGridSetSearchOptions = (options?: AMBSearchMatchOptions|null|false|0|'')
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L406)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L436)
 
 </div>
 
 ### AMBGridSetSearchQuery {#type-ambgridsetsearchquery}
 
-> Contract note: Missing JSDoc description.
+Sets the search query.
 
 ```text
 type AMBGridSetSearchQuery = (query?: unknown) => boolean;
@@ -537,13 +537,13 @@ type AMBGridSetSearchQuery = (query?: unknown) => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L384)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L406)
 
 </div>
 
 ### AMBGridSetSort {#type-ambgridsetsort}
 
-> Contract note: Missing JSDoc description.
+Sets the sorting criteria.
 
 ```text
 type AMBGridSetSort = (sort: unknown|AMBSortDefinition[], dir?: AMBSortDirection|unknown) => void;
@@ -558,7 +558,7 @@ type AMBGridSetSort = (sort: unknown|AMBSortDefinition[], dir?: AMBSortDirection
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L446)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L490)
 
 </div>
 

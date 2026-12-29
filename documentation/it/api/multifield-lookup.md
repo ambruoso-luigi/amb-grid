@@ -37,7 +37,7 @@ Crea una definizione Multifield Lookup. <code>AMB.multifieldLookup(...)</code> c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L275)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L289)
 
 </div>
 
@@ -92,7 +92,7 @@ Prepara una patch di riga dai campi mappati del record; i valori mancanti divent
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L176)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L178)
 
 </div>
 
@@ -120,7 +120,7 @@ Prepara una patch che svuota i campi dipendenti e, facoltativamente, il campo ma
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L182)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L186)
 
 </div>
 
@@ -146,7 +146,7 @@ Verifica che il record contenga un valore master non vuoto e tutti i valori dipe
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L188)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L194)
 
 </div>
 
@@ -173,7 +173,7 @@ Valida il valore master e i valori dipendenti obbligatori della riga; un master 
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L194)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L202)
 
 </div>
 
@@ -212,7 +212,7 @@ Crea la configurazione della colonna master della griglia, inclusi l'editor look
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L201)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L211)
 
 </div>
 
@@ -245,7 +245,7 @@ Crea la configurazione di una colonna dipendente della griglia. Un campo dipende
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L207)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L219)
 
 </div>
 

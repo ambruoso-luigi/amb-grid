@@ -19,7 +19,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1750)
 
 </div>
 
@@ -31,7 +31,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1437)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1541)
 
 </div>
 
@@ -43,7 +43,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1437)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1541)
 
 </div>
 
@@ -55,7 +55,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1437)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1541)
 
 </div>
 
@@ -67,7 +67,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1437)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1541)
 
 </div>
 
@@ -79,7 +79,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1750)
 
 </div>
 
@@ -91,7 +91,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1750)
 
 </div>
 
@@ -103,7 +103,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1750)
 
 </div>
 
@@ -117,7 +117,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1750)
 
 </div>
 
@@ -129,7 +129,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1491)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1595)
 
 </div>
 
@@ -141,7 +141,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1491)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1595)
 
 </div>
 
@@ -153,7 +153,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1491)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1595)
 
 </div>
 
@@ -165,7 +165,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1491)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1595)
 
 </div>
 
@@ -177,7 +177,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1491)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1595)
 
 </div>
 
@@ -189,7 +189,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1486)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1590)
 
 </div>
 
@@ -203,7 +203,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1750)
 
 </div>
 
@@ -215,7 +215,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1479)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1583)
 
 </div>
 
@@ -227,7 +227,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1479)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1583)
 
 </div>
 
@@ -239,6 +239,6 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1479)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1583)
 
 </div>

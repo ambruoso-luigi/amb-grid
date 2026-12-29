@@ -19,7 +19,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1500)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1604)
 
 </div>
 
@@ -35,7 +35,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1515)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1619)
 
 </div>
 
@@ -52,7 +52,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1507)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1611)
 
 </div>
 
@@ -66,7 +66,7 @@ type AMBColumnValidationOptions = {[key: string]: unknown, custom?: AMBDeclarati
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1611)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1715)
 
 </div>
 
@@ -83,6 +83,6 @@ type AMBColumnValidationOptions = {[key: string]: unknown, custom?: AMBDeclarati
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1604)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1708)
 
 </div>

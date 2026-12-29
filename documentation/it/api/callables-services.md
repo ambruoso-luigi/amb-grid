@@ -19,13 +19,13 @@ type AMBGridClearHistory = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L284)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L292)
 
 </div>
 
 ### AMBGridCopyToClipboard {#type-ambgridcopytoclipboard}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Copia negli appunti i dati richiesti della griglia.
 
 ```text
 type AMBGridCopyToClipboard = (rowRange?: AMBExportRowRange, internal?: boolean) => void;
@@ -38,13 +38,13 @@ type AMBGridCopyToClipboard = (rowRange?: AMBExportRowRange, internal?: boolean)
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L628)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L706)
 
 </div>
 
 ### AMBGridDestroy {#type-ambgriddestroy}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Distrugge l'istanza della griglia.
 
 ```text
 type AMBGridDestroy = () => void;
@@ -52,13 +52,13 @@ type AMBGridDestroy = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L263)
 
 </div>
 
 ### AMBGridDownload {#type-ambgriddownload}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Scarica i dati della griglia con il downloader selezionato.
 
 ```text
 type AMBGridDownload = (type: string|AMBExportDownloader, filename?: string, options?: object|null|false, rowRange?: AMBExportRowRange, intercept?: AMBExportIntercept|true) => void;
@@ -74,13 +74,13 @@ type AMBGridDownload = (type: string|AMBExportDownloader, filename?: string, opt
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L635)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L715)
 
 </div>
 
 ### AMBGridDownloadToTab {#type-ambgriddownloadtotab}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Apre in una nuova scheda un download dei dati della griglia.
 
 ```text
 type AMBGridDownloadToTab = (type: string|AMBExportDownloader, filename?: string, options?: object|null|false, rowRange?: AMBExportRowRange) => void;
@@ -95,13 +95,13 @@ type AMBGridDownloadToTab = (type: string|AMBExportDownloader, filename?: string
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L727)
 
 </div>
 
 ### AMBGridGetCalcResults {#type-ambgridgetcalcresults}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Restituisce i risultati correnti dei calcoli.
 
 ```text
 type AMBGridGetCalcResults = () => AMBCalcResults;
@@ -111,13 +111,13 @@ type AMBGridGetCalcResults = () => AMBCalcResults;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L737)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L833)
 
 </div>
 
 ### AMBGridGetGroupedData {#type-ambgridgetgroupeddata}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Restituisce i dati raggruppati o i dati delle righe.
 
 ```text
 type AMBGridGetGroupedData = () => Array<object|AMBGroupHeaderDescriptor>;
@@ -127,13 +127,13 @@ type AMBGridGetGroupedData = () => Array<object|AMBGroupHeaderDescriptor>;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L708)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L794)
 
 </div>
 
 ### AMBGridGetHtml {#type-ambgridgethtml}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Restituisce una rappresentazione HTML dei dati della griglia.
 
 ```text
 type AMBGridGetHtml = (rowRange?: AMBExportRowRange, style?: boolean, config?: AMBExportConfig|false|null, columnVisibilityProperty?: string) => string;
@@ -148,7 +148,7 @@ type AMBGridGetHtml = (rowRange?: AMBExportRowRange, style?: boolean, config?: A
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L619)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L695)
 
 </div>
 
@@ -164,7 +164,7 @@ type AMBGridHistoryAction = () => Promise<boolean>|false;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L290)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L298)
 
 </div>
 
@@ -180,13 +180,13 @@ type AMBGridHistoryCount = () => number;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L278)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L286)
 
 </div>
 
 ### AMBGridOff {#type-ambgridoff}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Rimuove una sottoscrizione a un evento della griglia.
 
 ```text
 type AMBGridOff = (eventName: string, callback?: AMBGridEventCallback) => void;
@@ -199,13 +199,13 @@ type AMBGridOff = (eventName: string, callback?: AMBGridEventCallback) => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L234)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L238)
 
 </div>
 
 ### AMBGridOn {#type-ambgridon}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Registra una callback per un evento della griglia.
 
 ```text
 type AMBGridOn = (eventName: string, callback: AMBGridEventCallback) => void;
@@ -218,13 +218,13 @@ type AMBGridOn = (eventName: string, callback: AMBGridEventCallback) => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L227)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L229)
 
 </div>
 
 ### AMBGridPrint {#type-ambgridprint}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Stampa i dati richiesti della griglia.
 
 ```text
 type AMBGridPrint = (rowRange?: AMBExportRowRange, style?: boolean, config?: AMBExportConfig|false|null) => void;
@@ -238,13 +238,13 @@ type AMBGridPrint = (rowRange?: AMBExportRowRange, style?: boolean, config?: AMB
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L654)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L738)
 
 </div>
 
 ### AMBGridRecalc {#type-ambgridrecalc}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Ricalcola i valori della griglia.
 
 ```text
 type AMBGridRecalc = () => void;
@@ -252,13 +252,13 @@ type AMBGridRecalc = () => void;
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L742)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L840)
 
 </div>
 
 ### AMBGridSetGroupBy {#type-ambgridsetgroupby}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Imposta la definizione del raggruppamento.
 
 ```text
 type AMBGridSetGroupBy = (groupBy: string|AMBGroupByFunction|Array<string|AMBGroupByFunction>|false|null) => void;
@@ -270,13 +270,13 @@ type AMBGridSetGroupBy = (groupBy: string|AMBGroupByFunction|Array<string|AMBGro
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L713)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L801)
 
 </div>
 
 ### AMBGridSetGroupHeader {#type-ambgridsetgroupheader}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Imposta la definizione per generare le intestazioni dei gruppi.
 
 ```text
 type AMBGridSetGroupHeader = (groupHeader: AMBGroupHeaderCallback|AMBGroupHeaderCallback[]|false|null) => void;
@@ -288,13 +288,13 @@ type AMBGridSetGroupHeader = (groupHeader: AMBGroupHeaderCallback|AMBGroupHeader
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L825)
 
 </div>
 
 ### AMBGridSetGroupStartOpen {#type-ambgridsetgroupstartopen}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Imposta lo stato iniziale di apertura dei gruppi.
 
 ```text
 type AMBGridSetGroupStartOpen = (groupStartOpen: boolean|AMBGroupOpenCallback|Array<boolean|AMBGroupOpenCallback>|null) => void;
@@ -306,13 +306,13 @@ type AMBGridSetGroupStartOpen = (groupStartOpen: boolean|AMBGroupOpenCallback|Ar
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L725)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L817)
 
 </div>
 
 ### AMBGridSetGroupValues {#type-ambgridsetgroupvalues}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Imposta i valori di raggruppamento consentiti per livello.
 
 ```text
 type AMBGridSetGroupValues = (groupValues: Array<unknown[]|false|null>|false|null) => void;
@@ -324,13 +324,13 @@ type AMBGridSetGroupValues = (groupValues: Array<unknown[]|false|null>|false|nul
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L719)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L809)
 
 </div>
 
 ### AMBGridUpdateOrAddRow {#type-ambgridupdateoraddrow}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Aggiorna o aggiunge la riga individuata.
 
 ```text
 type AMBGridUpdateOrAddRow = (identifier: unknown, rowData: object) => Promise<object|null>|false;
@@ -343,7 +343,7 @@ type AMBGridUpdateOrAddRow = (identifier: unknown, rowData: object) => Promise<o
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L573)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645)
 
 </div>
 

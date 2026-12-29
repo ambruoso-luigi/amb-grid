@@ -47,7 +47,7 @@ the context dimensions can restore the image to its fitted size.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L142)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L144)
 
 </div>
 
@@ -80,7 +80,7 @@ Formatter for AMB Grid calculation cells with safe textual markup.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L380)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L382)
 
 </div>
 
@@ -110,7 +110,7 @@ Placeholder formatter for empty values.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L415)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L417)
 
 </div>
 
@@ -150,7 +150,7 @@ make a readonly column editable.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L441)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L443)
 
 </div>
 
@@ -182,6 +182,6 @@ Short preview formatter for long text cells.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L480)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L482)
 
 </div>

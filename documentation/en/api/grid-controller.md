@@ -53,7 +53,7 @@ This does not cancel HTTP requests or all internal engine work.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/lifecycle-methods.js#L52)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L263) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/lifecycle-methods.js#L52)
 
 </div>
 
@@ -498,7 +498,7 @@ Implementation JSDoc return type: <code>undefined</code>
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1099) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L47)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1203) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/validation-methods.js#L47)
 
 </div>
 
@@ -557,7 +557,7 @@ unsubscribe();
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L248) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L515)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L254) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/crud-methods.js#L515)
 
 </div>
 
@@ -708,7 +708,7 @@ type AMBGridEventCallback = (...args: unknown[]) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L219)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L221)
 
 </div>
 
@@ -722,7 +722,7 @@ type AMBGridCrudUnsubscribe = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L241)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L247)
 
 </div>
 
@@ -743,7 +743,7 @@ type AMBGridOnCrud = (eventName: string, callback: AMBGridEventCallback) => AMBG
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L248)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L254)
 
 </div>
 
@@ -759,7 +759,7 @@ type AMBValidationScope = 'cell'|'row'|'field'|'grid';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1083)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1187)
 
 </div>
 
@@ -774,7 +774,7 @@ Defines the scope and field dependencies used for automatic validation reconcili
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1091)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1195)
 
 </div>
 
@@ -790,7 +790,7 @@ Structured cell validation outcome.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1064)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1168)
 
 </div>
 
@@ -813,7 +813,7 @@ type AMBGridCellValidator = (value: unknown, rowData: object, cell: unknown, hel
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1072)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1176)
 
 </div>
 
@@ -834,6 +834,6 @@ type AMBGridAddCellValidator = (field: string, message: string, validateFn: AMBG
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1099)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1203)
 
 </div>

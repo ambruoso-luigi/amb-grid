@@ -11,7 +11,7 @@ These callable contracts describe application callbacks and related lookup opera
 
 ### AMBMultifieldApplyRecord {#type-ambmultifieldapplyrecord}
 
-> Contract note: Missing JSDoc description.
+Handles the mapped patch for a selected lookup record.
 
 ```text
 type AMBMultifieldApplyRecord = (cell: {getRow: () => {getData: () => object}, getField: () => string}, patch: object, record: object, rowData: object|undefined) => object|undefined|null|false;
@@ -34,7 +34,7 @@ type AMBMultifieldApplyRecord = (cell: {getRow: () => {getData: () => object}, g
 
 ### AMBMultifieldCreateClearPatch {#type-ambmultifieldcreateclearpatch}
 
-> Contract note: Missing JSDoc description.
+Creates a patch for clearing configured fields.
 
 ```text
 type AMBMultifieldCreateClearPatch = (options?: {includeMaster?: boolean, masterValue?: unknown}) => object;
@@ -46,13 +46,13 @@ type AMBMultifieldCreateClearPatch = (options?: {includeMaster?: boolean, master
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L182)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L186)
 
 </div>
 
 ### AMBMultifieldCreatePatch {#type-ambmultifieldcreatepatch}
 
-> Contract note: Missing JSDoc description.
+Creates a row patch from a lookup record.
 
 ```text
 type AMBMultifieldCreatePatch = (record: object) => object|null;
@@ -64,13 +64,13 @@ type AMBMultifieldCreatePatch = (record: object) => object|null;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L176)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L178)
 
 </div>
 
 ### AMBMultifieldDependentColumn {#type-ambmultifielddependentcolumn}
 
-> Contract note: Missing JSDoc description.
+Creates a configuration for a dependent column.
 
 ```text
 type AMBMultifieldDependentColumn = (field: string, columnOptions?: AMBMultifieldDependentColumnOptions) => object;
@@ -83,13 +83,13 @@ type AMBMultifieldDependentColumn = (field: string, columnOptions?: AMBMultifiel
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L207)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L219)
 
 </div>
 
 ### AMBMultifieldIsRecordValid {#type-ambmultifieldisrecordvalid}
 
-> Contract note: Missing JSDoc description.
+Checks whether a lookup record is valid.
 
 ```text
 type AMBMultifieldIsRecordValid = (record: object) => boolean;
@@ -101,13 +101,13 @@ type AMBMultifieldIsRecordValid = (record: object) => boolean;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L188)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L194)
 
 </div>
 
 ### AMBMultifieldMasterColumn {#type-ambmultifieldmastercolumn}
 
-> Contract note: Missing JSDoc description.
+Creates a configuration for the master column.
 
 ```text
 type AMBMultifieldMasterColumn = (columnOptions?: AMBMultifieldMasterColumnOptions) => object;
@@ -119,13 +119,13 @@ type AMBMultifieldMasterColumn = (columnOptions?: AMBMultifieldMasterColumnOptio
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L201)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L211)
 
 </div>
 
 ### AMBMultifieldValidateMasterValue {#type-ambmultifieldvalidatemastervalue}
 
-> Contract note: Missing JSDoc description.
+Validates a master field value against the row data.
 
 ```text
 type AMBMultifieldValidateMasterValue = (value: unknown, rowData: object) => boolean;
@@ -138,13 +138,13 @@ type AMBMultifieldValidateMasterValue = (value: unknown, rowData: object) => boo
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L194)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L202)
 
 </div>
 
 ### LookupApplyRecordHandler {#type-lookupapplyrecordhandler}
 
-> Contract note: Missing JSDoc description.
+Handles the mapped patch for a selected lookup record.
 
 ```text
 type LookupApplyRecordHandler = (cell: {getRow: () => {getData: () => object}, getField: () => string}, patch: object, record: object, rowData: object|undefined) => object|undefined|null|false;
@@ -161,13 +161,13 @@ type LookupApplyRecordHandler = (cell: {getRow: () => {getData: () => object}, g
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L54)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L62)
 
 </div>
 
 ### LookupCancelHandler {#type-lookupcancelhandler}
 
-> Contract note: Missing JSDoc description.
+Handles cancellation of the lookup editor.
 
 ```text
 type LookupCancelHandler = () => void;
@@ -175,7 +175,7 @@ type LookupCancelHandler = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L15)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L17)
 
 </div>
 
@@ -203,7 +203,7 @@ type LookupGetByKey = (key: unknown) => object|null;
 
 ### LookupInvalidCodeHandler {#type-lookupinvalidcodehandler}
 
-> Contract note: Missing JSDoc description.
+Handles an invalid lookup code.
 
 ```text
 type LookupInvalidCodeHandler = (options: LookupInvalidCodeContext) => void;
@@ -215,7 +215,7 @@ type LookupInvalidCodeHandler = (options: LookupInvalidCodeContext) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L48)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L54)
 
 </div>
 
@@ -241,7 +241,7 @@ type LookupLoader = (params: LookupLoadParams) => Array.<object|string>|Promise<
 
 ### LookupOpenDialogHandler {#type-lookupopendialoghandler}
 
-> Contract note: Missing JSDoc description.
+Handles opening the lookup dialog.
 
 ```text
 type LookupOpenDialogHandler = (options: LookupOpenDialogContext) => void;
@@ -253,13 +253,13 @@ type LookupOpenDialogHandler = (options: LookupOpenDialogContext) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L31)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L35)
 
 </div>
 
 ### LookupSuccessHandler {#type-lookupsuccesshandler}
 
-> Contract note: Missing JSDoc description.
+Handles the value to commit from the lookup editor.
 
 ```text
 type LookupSuccessHandler = (value: string) => void;

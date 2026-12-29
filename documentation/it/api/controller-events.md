@@ -75,7 +75,7 @@ Il codice applicativo dovrebbe usare un riferimento <code>grid</code> acquisito 
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L227) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L57)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L229) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L57)
 
 </div>
 
@@ -110,7 +110,7 @@ I collegamenti interni di AMB Grid e i listener registrati tramite accesso diret
 
 <div class="amb-api-sources">
 
-[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L234) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L87)
+[Sorgente del contratto](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L238) [Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L87)
 
 </div>
 

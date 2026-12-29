@@ -90,7 +90,7 @@ on the callback <code>this</code> value.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L227) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L57)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L229) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L57)
 
 </div>
 
@@ -130,7 +130,7 @@ Destruction also releases registrations tracked by this public API.
 
 <div class="amb-api-sources">
 
-[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L234) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L87)
+[Contract source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L238) [Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/controller/event-methods.js#L87)
 
 </div>
 

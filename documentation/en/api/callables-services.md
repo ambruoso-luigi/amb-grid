@@ -19,13 +19,13 @@ type AMBGridClearHistory = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L284)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L292)
 
 </div>
 
 ### AMBGridCopyToClipboard {#type-ambgridcopytoclipboard}
 
-> Contract note: Missing JSDoc description.
+Copies the requested grid data to the clipboard.
 
 ```text
 type AMBGridCopyToClipboard = (rowRange?: AMBExportRowRange, internal?: boolean) => void;
@@ -38,13 +38,13 @@ type AMBGridCopyToClipboard = (rowRange?: AMBExportRowRange, internal?: boolean)
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L628)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L706)
 
 </div>
 
 ### AMBGridDestroy {#type-ambgriddestroy}
 
-> Contract note: Missing JSDoc description.
+Destroys the grid instance.
 
 ```text
 type AMBGridDestroy = () => void;
@@ -52,13 +52,13 @@ type AMBGridDestroy = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L257)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L263)
 
 </div>
 
 ### AMBGridDownload {#type-ambgriddownload}
 
-> Contract note: Missing JSDoc description.
+Downloads grid data with the selected downloader.
 
 ```text
 type AMBGridDownload = (type: string|AMBExportDownloader, filename?: string, options?: object|null|false, rowRange?: AMBExportRowRange, intercept?: AMBExportIntercept|true) => void;
@@ -74,13 +74,13 @@ type AMBGridDownload = (type: string|AMBExportDownloader, filename?: string, opt
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L635)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L715)
 
 </div>
 
 ### AMBGridDownloadToTab {#type-ambgriddownloadtotab}
 
-> Contract note: Missing JSDoc description.
+Opens a grid data download in a new tab.
 
 ```text
 type AMBGridDownloadToTab = (type: string|AMBExportDownloader, filename?: string, options?: object|null|false, rowRange?: AMBExportRowRange) => void;
@@ -95,13 +95,13 @@ type AMBGridDownloadToTab = (type: string|AMBExportDownloader, filename?: string
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L727)
 
 </div>
 
 ### AMBGridGetCalcResults {#type-ambgridgetcalcresults}
 
-> Contract note: Missing JSDoc description.
+Returns the current calculation results.
 
 ```text
 type AMBGridGetCalcResults = () => AMBCalcResults;
@@ -111,13 +111,13 @@ type AMBGridGetCalcResults = () => AMBCalcResults;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L737)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L833)
 
 </div>
 
 ### AMBGridGetGroupedData {#type-ambgridgetgroupeddata}
 
-> Contract note: Missing JSDoc description.
+Returns grouped output or row data.
 
 ```text
 type AMBGridGetGroupedData = () => Array<object|AMBGroupHeaderDescriptor>;
@@ -127,13 +127,13 @@ type AMBGridGetGroupedData = () => Array<object|AMBGroupHeaderDescriptor>;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L708)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L794)
 
 </div>
 
 ### AMBGridGetHtml {#type-ambgridgethtml}
 
-> Contract note: Missing JSDoc description.
+Returns an HTML representation of grid data.
 
 ```text
 type AMBGridGetHtml = (rowRange?: AMBExportRowRange, style?: boolean, config?: AMBExportConfig|false|null, columnVisibilityProperty?: string) => string;
@@ -148,7 +148,7 @@ type AMBGridGetHtml = (rowRange?: AMBExportRowRange, style?: boolean, config?: A
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L619)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L695)
 
 </div>
 
@@ -164,7 +164,7 @@ type AMBGridHistoryAction = () => Promise<boolean>|false;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L290)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L298)
 
 </div>
 
@@ -180,13 +180,13 @@ type AMBGridHistoryCount = () => number;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L278)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L286)
 
 </div>
 
 ### AMBGridOff {#type-ambgridoff}
 
-> Contract note: Missing JSDoc description.
+Removes a grid event subscription.
 
 ```text
 type AMBGridOff = (eventName: string, callback?: AMBGridEventCallback) => void;
@@ -199,13 +199,13 @@ type AMBGridOff = (eventName: string, callback?: AMBGridEventCallback) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L234)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L238)
 
 </div>
 
 ### AMBGridOn {#type-ambgridon}
 
-> Contract note: Missing JSDoc description.
+Registers a grid event callback.
 
 ```text
 type AMBGridOn = (eventName: string, callback: AMBGridEventCallback) => void;
@@ -218,13 +218,13 @@ type AMBGridOn = (eventName: string, callback: AMBGridEventCallback) => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L227)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L229)
 
 </div>
 
 ### AMBGridPrint {#type-ambgridprint}
 
-> Contract note: Missing JSDoc description.
+Prints the requested grid data.
 
 ```text
 type AMBGridPrint = (rowRange?: AMBExportRowRange, style?: boolean, config?: AMBExportConfig|false|null) => void;
@@ -238,13 +238,13 @@ type AMBGridPrint = (rowRange?: AMBExportRowRange, style?: boolean, config?: AMB
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L654)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L738)
 
 </div>
 
 ### AMBGridRecalc {#type-ambgridrecalc}
 
-> Contract note: Missing JSDoc description.
+Recalculates the grid calculations.
 
 ```text
 type AMBGridRecalc = () => void;
@@ -252,13 +252,13 @@ type AMBGridRecalc = () => void;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L742)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L840)
 
 </div>
 
 ### AMBGridSetGroupBy {#type-ambgridsetgroupby}
 
-> Contract note: Missing JSDoc description.
+Sets the grouping definition.
 
 ```text
 type AMBGridSetGroupBy = (groupBy: string|AMBGroupByFunction|Array<string|AMBGroupByFunction>|false|null) => void;
@@ -270,13 +270,13 @@ type AMBGridSetGroupBy = (groupBy: string|AMBGroupByFunction|Array<string|AMBGro
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L713)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L801)
 
 </div>
 
 ### AMBGridSetGroupHeader {#type-ambgridsetgroupheader}
 
-> Contract note: Missing JSDoc description.
+Sets the group header generation definition.
 
 ```text
 type AMBGridSetGroupHeader = (groupHeader: AMBGroupHeaderCallback|AMBGroupHeaderCallback[]|false|null) => void;
@@ -288,13 +288,13 @@ type AMBGridSetGroupHeader = (groupHeader: AMBGroupHeaderCallback|AMBGroupHeader
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L731)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L825)
 
 </div>
 
 ### AMBGridSetGroupStartOpen {#type-ambgridsetgroupstartopen}
 
-> Contract note: Missing JSDoc description.
+Sets the initial open state of groups.
 
 ```text
 type AMBGridSetGroupStartOpen = (groupStartOpen: boolean|AMBGroupOpenCallback|Array<boolean|AMBGroupOpenCallback>|null) => void;
@@ -306,13 +306,13 @@ type AMBGridSetGroupStartOpen = (groupStartOpen: boolean|AMBGroupOpenCallback|Ar
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L725)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L817)
 
 </div>
 
 ### AMBGridSetGroupValues {#type-ambgridsetgroupvalues}
 
-> Contract note: Missing JSDoc description.
+Sets the allowed grouping values by level.
 
 ```text
 type AMBGridSetGroupValues = (groupValues: Array<unknown[]|false|null>|false|null) => void;
@@ -324,13 +324,13 @@ type AMBGridSetGroupValues = (groupValues: Array<unknown[]|false|null>|false|nul
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L719)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L809)
 
 </div>
 
 ### AMBGridUpdateOrAddRow {#type-ambgridupdateoraddrow}
 
-> Contract note: Missing JSDoc description.
+Updates or adds the identified row.
 
 ```text
 type AMBGridUpdateOrAddRow = (identifier: unknown, rowData: object) => Promise<object|null>|false;
@@ -343,7 +343,7 @@ type AMBGridUpdateOrAddRow = (identifier: unknown, rowData: object) => Promise<o
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L573)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L645)
 
 </div>
 

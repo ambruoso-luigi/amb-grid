@@ -7,12 +7,16 @@ import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValu
 /** @typedef {'edit'|'focus'|'next'} LookupAfterDialogSelection */
 
 /**
+ * Handles the value to commit from the lookup editor.
+ *
  * @callback LookupSuccessHandler
  * @param {string} value - Value to commit.
  * @returns {void}
  */
 
 /**
+ * Handles cancellation of the lookup editor.
+ *
  * @callback LookupCancelHandler
  * @returns {void}
  */
@@ -29,6 +33,8 @@ import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValu
  */
 
 /**
+ * Handles opening the lookup dialog.
+ *
  * @callback LookupOpenDialogHandler
  * @param {LookupOpenDialogContext} options - Lookup dialog opening context.
  * @returns {void}
@@ -46,12 +52,16 @@ import { containEditorSpatialNavigation, focusCellWithoutEditing, getInitialValu
  */
 
 /**
+ * Handles an invalid lookup code.
+ *
  * @callback LookupInvalidCodeHandler
  * @param {LookupInvalidCodeContext} options - Invalid lookup code context.
  * @returns {void}
  */
 
 /**
+ * Handles the mapped patch for a selected lookup record.
+ *
  * @callback LookupApplyRecordHandler
  * @param {{getRow: () => {getData: () => object}, getField: () => string}} cell - Edited grid cell.
  * @param {object} patch - Fields mapped from the selected lookup record.

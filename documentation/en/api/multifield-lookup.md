@@ -57,7 +57,7 @@ configure the lookup editor's action after a confirmed dialog selection.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L275)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L289)
 
 </div>
 
@@ -112,7 +112,7 @@ Prepare a row patch from the mapped record fields; missing values become empty s
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L176)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L178)
 
 </div>
 
@@ -140,7 +140,7 @@ Prepare a patch clearing dependent fields, optionally including the master field
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L182)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L186)
 
 </div>
 
@@ -166,7 +166,7 @@ Check that the record has a non-empty master value and all required dependent va
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L188)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L194)
 
 </div>
 
@@ -193,7 +193,7 @@ Validate the master value and required dependent row values; an empty master is 
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L194)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L202)
 
 </div>
 
@@ -232,7 +232,7 @@ Create the master grid column configuration, including lookup editor and validat
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L201)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L211)
 
 </div>
 
@@ -265,7 +265,7 @@ Create a dependent grid column configuration. An unknown dependent field throws 
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L207)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L219)
 
 </div>
 

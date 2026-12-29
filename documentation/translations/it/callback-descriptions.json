@@ -1,0 +1,327 @@
+[
+  {
+    "id": "callback.AMBGridAddData.description",
+    "hash": "220ea1e32cd9f612af6a022ea0be5b9648361084f56d79ca98adc08b062c8781",
+    "text": "Aggiunge righe ai dati della griglia."
+  },
+  {
+    "id": "callback.AMBGridClearData.description",
+    "hash": "67658d4c4efd27dbfbee676335b8a21bba62aceffc6eb4b41549334ebcb93fcc",
+    "text": "Svuota i dati della griglia."
+  },
+  {
+    "id": "callback.AMBGridDataCountGetter.description",
+    "hash": "2de5a40fac5570ed177071f5187ec7288ca136fc49784fe62b76a4e6896a5c73",
+    "text": "Restituisce il numero di righe nell'intervallo richiesto."
+  },
+  {
+    "id": "callback.AMBGridDataRebase.description",
+    "hash": "448fba6d82508215bf45dbad335ec1549a52f7c6d4450955993f45b51c062e6c",
+    "text": "Carica i dati della griglia con gli argomenti forniti."
+  },
+  {
+    "id": "callback.AMBGridGetAjaxUrl.description",
+    "hash": "9393d8572ed659fcf6648a3f63f1454ff5cd5e2527cb6fd871548d309ca4465a",
+    "text": "Restituisce l'URL Ajax configurato."
+  },
+  {
+    "id": "callback.AMBGridImport.description",
+    "hash": "d9e8d958a274eb92c972f37a7fb4c7ef1475b228212cd025d138540fe671e9de",
+    "text": "Importa i dati usando il formato e le impostazioni del file forniti."
+  },
+  {
+    "id": "callback.AMBGridRowHeightOperation.description",
+    "hash": "2f049ddfe48f6163f291e2069df87d307a2f1e6f334e8c303851813c7223df61",
+    "text": "Esegue un'operazione sull'altezza della riga individuata."
+  },
+  {
+    "id": "callback.AMBGridScrollToRow.description",
+    "hash": "bb63e3f67e15f78db5c2de584b7a2ae2e1abda3ead901c66777d42b1b4884f20",
+    "text": "Scorre fino alla riga individuata."
+  },
+  {
+    "id": "callback.AMBGridSearchData.description",
+    "hash": "96e7fd148267cd1c73bda6e578ce6937c5ab4c2c3de5994f5bbe1bd7b57f8c74",
+    "text": "Trova i dati delle righe corrispondenti ai filtri forniti."
+  },
+  {
+    "id": "callback.AMBGridUpdateData.description",
+    "hash": "e17f98148ae2b82964fdb8d5df8e9870ad31be27a711c755cdc455436e7294cf",
+    "text": "Aggiorna le righe della griglia con le modifiche fornite."
+  },
+  {
+    "id": "callback.AMBGridUpdateOrAddData.description",
+    "hash": "33246fc2427dd1df40f09772456bef252848a95471418fdd31d5f4c079e8217d",
+    "text": "Aggiorna le righe esistenti o aggiunge righe dai dati forniti."
+  },
+  {
+    "id": "callback.AMBGridChangePage.description",
+    "hash": "b2b18b8b5f8f735241210b767f4c0c8347e07fa639d73477cf85c09709432549",
+    "text": "Cambia la pagina corrente."
+  },
+  {
+    "id": "callback.AMBGridClearFilter.description",
+    "hash": "b0aeda5a8b8283765a60046869281cb83aea4aec3419fd7172b6904dbdb880ee",
+    "text": "Cancella i filtri, includendo facoltativamente quelli delle intestazioni."
+  },
+  {
+    "id": "callback.AMBGridClearHeaderFilter.description",
+    "hash": "5118008d6c1e114d565660dc21f98fe3519c60e89c72801c58ad17c90e4002c4",
+    "text": "Cancella i filtri delle intestazioni."
+  },
+  {
+    "id": "callback.AMBGridClearSort.description",
+    "hash": "ae08d22fac41837f240388b44927720c26bf1f91b4696990c5faed15e1f74f04",
+    "text": "Cancella i criteri di ordinamento correnti."
+  },
+  {
+    "id": "callback.AMBGridFilterMutator.description",
+    "hash": "41ec83b312332c446078fd29994a80805211e8c3d5f55f7e69a116ff2c50cd30",
+    "text": "Aggiunge o rimuove un filtro usando la definizione fornita."
+  },
+  {
+    "id": "callback.AMBGridGetFilters.description",
+    "hash": "1f4cbcc60e4a2f0c4718edf6f3cf89fe7c8d4f1b9fd0bfbd2ba3c21633b283aa",
+    "text": "Restituisce i filtri correnti."
+  },
+  {
+    "id": "callback.AMBGridGetHeaderFilters.description",
+    "hash": "1a0dc5deff0a23f95cb62857ef0858ae516c05a4de36c47ec84c16b7b28deec6",
+    "text": "Restituisce i filtri attivi delle intestazioni."
+  },
+  {
+    "id": "callback.AMBGridGetHeaderFilterValue.description",
+    "hash": "9d8d295d20e7cff07657c17b5bd7dd42f8cde723d1397e34c2df76568fa20cb3",
+    "text": "Restituisce il valore del filtro di intestazione di una colonna."
+  },
+  {
+    "id": "callback.AMBGridGetPage.description",
+    "hash": "44730d1f079bbe64562714c61550f8eff55458e9889ac97f1056fc00914a7eb4",
+    "text": "Restituisce la pagina corrente."
+  },
+  {
+    "id": "callback.AMBGridGetPageSize.description",
+    "hash": "9cb7ab0d20423375ffc251d46e3576ac24d494bcd651d841025d31babe9da4f1",
+    "text": "Restituisce la dimensione della pagina corrente."
+  },
+  {
+    "id": "callback.AMBGridGetSearchState.description",
+    "hash": "7097bb888027d8fccff9b52b9d9c2d31578c39831d8ecffc5a3aa27dea97bd5f",
+    "text": "Restituisce lo stato corrente della ricerca."
+  },
+  {
+    "id": "callback.AMBGridGetSorters.description",
+    "hash": "86de9e72827afeb73636c93a46b8810c8d39ddc071232cc225e3ee9c37661b8b",
+    "text": "Restituisce i criteri di ordinamento correnti."
+  },
+  {
+    "id": "callback.AMBGridHeaderFilterAction.description",
+    "hash": "8f80dea8e72a8d72b4e86cd46f974b4d47e1b2e689eb164a58f988e4899f8d49",
+    "text": "Esegue un'operazione sul filtro di intestazione di una colonna."
+  },
+  {
+    "id": "callback.AMBGridRefreshFilter.description",
+    "hash": "4ed3bf69efa6d2345ef5a09dd790c13f691b39b80ec56ea108c0537dcc8d6bef",
+    "text": "Aggiorna i filtri correnti."
+  },
+  {
+    "id": "callback.AMBGridSearchAction.description",
+    "hash": "bdf910da8d79c6efd6642b927e820705594c96de9222e60d7db9c2250e70bd24",
+    "text": "Esegue un'operazione di ricerca."
+  },
+  {
+    "id": "callback.AMBGridSetFilter.description",
+    "hash": "fe59c3348c095b9ca015e57aa465ff9cb5e1a593d1c77318841bd124c6f089e2",
+    "text": "Imposta i filtri dalla definizione fornita."
+  },
+  {
+    "id": "callback.AMBGridSetHeaderFilterValue.description",
+    "hash": "db34e0809a3982800b3c8c3775688f3ca24a3bffec1e5f302d2032c986f05831",
+    "text": "Imposta il valore del filtro di intestazione di una colonna."
+  },
+  {
+    "id": "callback.AMBGridSetMaxPage.description",
+    "hash": "d68c6bdea283bc7a9eafb2c14aead0f80e115cae7099bef3157d30c777ca758b",
+    "text": "Imposta il valore massimo della pagina."
+  },
+  {
+    "id": "callback.AMBGridSetPage.description",
+    "hash": "434a1caa33a727189446052c46881d67c35f027d66a62e35f09a5a346d6bee05",
+    "text": "Seleziona la pagina da visualizzare."
+  },
+  {
+    "id": "callback.AMBGridSetPageSize.description",
+    "hash": "ed8ecacde56779b81637f61bdf4d5cecee186e76259b210295828bc4d35495ce",
+    "text": "Imposta il numero di righe per pagina."
+  },
+  {
+    "id": "callback.AMBGridSetPageToRow.description",
+    "hash": "f593a8a38868588f218c501eaed10d52da359a01e0ed87185ff7fdbf01b0eebb",
+    "text": "Seleziona la pagina contenente la riga individuata."
+  },
+  {
+    "id": "callback.AMBGridSetSearchFields.description",
+    "hash": "3b001a9bdeed3dfc7159dfbf9dd32ddd8f364e4cc92c8d7f356800ae527f757d",
+    "text": "Imposta i campi utilizzati per la ricerca."
+  },
+  {
+    "id": "callback.AMBGridSetSearchOptions.description",
+    "hash": "2229d06153a1c25c0d23b010f0ffe9d5d20d07c12dc0cb0631d41ea687c5fdde",
+    "text": "Imposta le opzioni utilizzate per la corrispondenza nella ricerca."
+  },
+  {
+    "id": "callback.AMBGridSetSearchQuery.description",
+    "hash": "04a4f190e9d5ec036fed2a66f26f50bac9f48087e81da1f21d48964beda4ceaa",
+    "text": "Imposta la stringa di ricerca."
+  },
+  {
+    "id": "callback.AMBGridSetSort.description",
+    "hash": "24c1f54ec7370b551948ffd56fe9a04edc7b340c2c347bd1252899e0f2d695e9",
+    "text": "Imposta i criteri di ordinamento."
+  },
+  {
+    "id": "callback.AMBGridCopyToClipboard.description",
+    "hash": "7f63e9942e962c4b8f2a082c20c5b4bfb63ab6f69f945623f03edeb96c890a86",
+    "text": "Copia negli appunti i dati richiesti della griglia."
+  },
+  {
+    "id": "callback.AMBGridDestroy.description",
+    "hash": "729808c4b1183c57c63d7d24c5fe0c2a25471e48e69ff30a4a503df9370fa4bc",
+    "text": "Distrugge l'istanza della griglia."
+  },
+  {
+    "id": "callback.AMBGridDownload.description",
+    "hash": "b6471a202b003e9cc947116fb049bd9b2a6134f8487a4b7405154228cddb2b89",
+    "text": "Scarica i dati della griglia con il downloader selezionato."
+  },
+  {
+    "id": "callback.AMBGridDownloadToTab.description",
+    "hash": "66cab55b1b84cdf675707ea23d951f8fe7ebe68b214cbfe8aeddf31ae831509a",
+    "text": "Apre in una nuova scheda un download dei dati della griglia."
+  },
+  {
+    "id": "callback.AMBGridGetCalcResults.description",
+    "hash": "d936cf3e74bd5df7599062003f2606498b1d3fc4edb8a334161f08d8e82f0db5",
+    "text": "Restituisce i risultati correnti dei calcoli."
+  },
+  {
+    "id": "callback.AMBGridGetGroupedData.description",
+    "hash": "edce9fd08941ece35002992c03387f8b16abf9dd40a24c153e812565fbd4f466",
+    "text": "Restituisce i dati raggruppati o i dati delle righe."
+  },
+  {
+    "id": "callback.AMBGridGetHtml.description",
+    "hash": "109cf021f02d160ca876a1555261f959dfaa47db12ff2ed480fad141a5caa37f",
+    "text": "Restituisce una rappresentazione HTML dei dati della griglia."
+  },
+  {
+    "id": "callback.AMBGridOff.description",
+    "hash": "354d8f25adeac852b0df60c16582fbef16b54a4203a04e57cc991e9dd579116d",
+    "text": "Rimuove una sottoscrizione a un evento della griglia."
+  },
+  {
+    "id": "callback.AMBGridOn.description",
+    "hash": "36a5b69c975e50a1de6860e25ab3f18822223614ea0cef64c8c8d1f291e8e592",
+    "text": "Registra una callback per un evento della griglia."
+  },
+  {
+    "id": "callback.AMBGridPrint.description",
+    "hash": "60a6746c9fa6f60a042e0847f32807a8e7755e9e1445ec1648807663d2d18984",
+    "text": "Stampa i dati richiesti della griglia."
+  },
+  {
+    "id": "callback.AMBGridRecalc.description",
+    "hash": "78b8cbe73a41d51b57052419710a58e66d5ac4c61078aa9d0e18c407ac05bfe5",
+    "text": "Ricalcola i valori della griglia."
+  },
+  {
+    "id": "callback.AMBGridSetGroupBy.description",
+    "hash": "cc6605f965ed83857ff345ff5b8766766c4f5106404df00f0199431925b8edf1",
+    "text": "Imposta la definizione del raggruppamento."
+  },
+  {
+    "id": "callback.AMBGridSetGroupHeader.description",
+    "hash": "753030f5cd04feb169f3ff8363499b04bf92290fad4822305820d3e947ce543f",
+    "text": "Imposta la definizione per generare le intestazioni dei gruppi."
+  },
+  {
+    "id": "callback.AMBGridSetGroupStartOpen.description",
+    "hash": "cb006dd2530f78e333c003aa32db1927f91f3fda76000cbcc79bd123fa32e55d",
+    "text": "Imposta lo stato iniziale di apertura dei gruppi."
+  },
+  {
+    "id": "callback.AMBGridSetGroupValues.description",
+    "hash": "9b2096f1429b5b9c519fdd35aee8eb7b3bb1277dbaa19b16ac7a18824651bae9",
+    "text": "Imposta i valori di raggruppamento consentiti per livello."
+  },
+  {
+    "id": "callback.AMBGridUpdateOrAddRow.description",
+    "hash": "be8db6ddf41a7c7b2f8952c2d761eafa5a9324c7057d4add9804e14b1208ec36",
+    "text": "Aggiorna o aggiunge la riga individuata."
+  },
+  {
+    "id": "callback.ImageViewerContext.description",
+    "hash": "6ff1e1b365a57c13149ea5aef76465bd772de697ec08010c5bf2fe7680ce8a0a",
+    "text": "Fornisce il contenuto per l'apertura del visualizzatore immagini."
+  },
+  {
+    "id": "callback.AMBMultifieldApplyRecord.description",
+    "hash": "983c28f83061cd17b6e234a6c9623afece5b50b13ea178a6ce6fefb6c3230221",
+    "text": "Gestisce la patch associata a un record lookup selezionato."
+  },
+  {
+    "id": "callback.AMBMultifieldCreateClearPatch.description",
+    "hash": "abe70a562a1561b2a2693ff94c2c7c417ddedb63c00d37eb1c961f139414aa4c",
+    "text": "Crea una patch per cancellare i campi configurati."
+  },
+  {
+    "id": "callback.AMBMultifieldCreatePatch.description",
+    "hash": "de6d58e727c4a668d121c07ec6ae5d87321db73de98d70174a63685dec43275c",
+    "text": "Crea una patch di riga da un record lookup."
+  },
+  {
+    "id": "callback.AMBMultifieldDependentColumn.description",
+    "hash": "985e232e8d1da3dd4c6612e822a445a2f2c543b3aaf9df84e9add399d9a29325",
+    "text": "Crea una configurazione per una colonna dipendente."
+  },
+  {
+    "id": "callback.AMBMultifieldIsRecordValid.description",
+    "hash": "d432f4f97ea180690e15d6976427fc5e99e9c57c5d442aec6ec33956f8ba81dc",
+    "text": "Verifica se un record lookup è valido."
+  },
+  {
+    "id": "callback.AMBMultifieldMasterColumn.description",
+    "hash": "50feaa1e8a824b7de8035402eaff71475cc684a7cbc7478626fab5b8bf1e1013",
+    "text": "Crea una configurazione per la colonna master."
+  },
+  {
+    "id": "callback.AMBMultifieldValidateMasterValue.description",
+    "hash": "d79889edb5cd1bf0ce2fa4bd0fbbe05f15cd5d55802502f7c211d6d6b9bc5b1b",
+    "text": "Valida un valore del campo master rispetto ai dati della riga."
+  },
+  {
+    "id": "callback.LookupApplyRecordHandler.description",
+    "hash": "983c28f83061cd17b6e234a6c9623afece5b50b13ea178a6ce6fefb6c3230221",
+    "text": "Gestisce la patch associata a un record lookup selezionato."
+  },
+  {
+    "id": "callback.LookupCancelHandler.description",
+    "hash": "0c105ad32e927227ac12853044bbf1de94dcdf4b8081939cffeb3466fd2bbb9d",
+    "text": "Gestisce l'annullamento dell'editor lookup."
+  },
+  {
+    "id": "callback.LookupInvalidCodeHandler.description",
+    "hash": "e6c19c080111fd18f0da4e4602bd6a20462c00e3ccf3d0c98515bfd656e16fbf",
+    "text": "Gestisce un codice lookup non valido."
+  },
+  {
+    "id": "callback.LookupOpenDialogHandler.description",
+    "hash": "b8bbfa338a5895f06eed2b931b63c90fcf9c72cca48dc8f3ed3ad1e1be16d785",
+    "text": "Gestisce l'apertura della finestra lookup."
+  },
+  {
+    "id": "callback.LookupSuccessHandler.description",
+    "hash": "a628f664d13e629bfa01620a4620c08bf83e99b6c3186e5382342cc46dd29c2a",
+    "text": "Gestisce il valore da confermare dall'editor lookup."
+  }
+]

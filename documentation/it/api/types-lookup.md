@@ -37,7 +37,7 @@ type LookupAfterDialogSelection = 'edit'|'focus'|'next';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L37)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L43)
 
 </div>
 
@@ -74,6 +74,6 @@ Parametri normalizzati passati a un caricatore lookup.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L20)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L24)
 
 </div>

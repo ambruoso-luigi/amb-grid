@@ -17,7 +17,7 @@ outline: [2, 3]
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1641)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1745)
 
 </div>
 
@@ -31,7 +31,7 @@ type AMBMouseEditTrigger = 'double-click'|'single-click';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1603)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1707)
 
 </div>
 
@@ -45,7 +45,7 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1577)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1681)
 
 </div>
 
@@ -68,7 +68,7 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1563)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1667)
 
 </div>
 
@@ -88,7 +88,7 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1584)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1688)
 
 </div>
 
@@ -105,7 +105,7 @@ type AMBKeyboardNavigationAction = 'up'|'down'|'left'|'right'|'edit'|'commit'|'c
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1595)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1699)
 
 </div>
 
@@ -119,6 +119,6 @@ type AMBKeyboardNavigationState = 'navigation'|'editing'|'auxiliary';
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1578)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1682)
 
 </div>

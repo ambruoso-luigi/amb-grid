@@ -100,6 +100,6 @@ Editor di codici lookup con campo di testo e pulsante per la finestra di ricerca
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L136)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/editors/lookup-editor.js#L146)
 
 </div>

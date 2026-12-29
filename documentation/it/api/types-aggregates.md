@@ -36,7 +36,7 @@ Contratto aggregato: consultare le pagine API seguenti per proprietà, classific
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1140)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1244)
 
 </div>
 
@@ -51,7 +51,7 @@ Contratto aggregato: consultare le pagine API seguenti per proprietà, classific
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1646)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1750)
 
 </div>
 

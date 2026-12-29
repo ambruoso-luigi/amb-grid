@@ -27,6 +27,8 @@ import { renderImage } from './image-renderer.js';
  */
 
 /**
+ * Provides content for an image viewer opening.
+ *
  * @callback ImageViewerContext
  * @param {{images: ReadonlyArray<ImageItem>, rowData: Readonly<Record<string, unknown>>, sessionId: number, rowId: string|number, field: string}} context - Normalized images, row data to be treated as read-only by the application (not frozen at runtime), and session and cell identifiers.
  * @returns {ImageViewerContextResult|null} Content for this opening, or null for the ordinary viewer.

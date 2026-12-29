@@ -34,7 +34,7 @@ The supplied Intl options override the default fraction digits; locale defaults 
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L190)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L192)
 
 </div>
 
@@ -66,7 +66,7 @@ Uses the decimal formatter with zero default fraction digits; Intl options can o
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L223)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L225)
 
 </div>
 
@@ -99,7 +99,7 @@ Defaults to <code>it-IT</code> and <code>EUR</code>; Intl options can override t
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L238)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L240)
 
 </div>
 
@@ -135,7 +135,7 @@ Date formatter using AMB date parsers.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L277)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L279)
 
 </div>
 
@@ -168,7 +168,7 @@ The supplied Intl options override the default percent style and fraction digits
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L308)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L310)
 
 </div>
 
@@ -204,6 +204,6 @@ zeros are hidden by default. Supplied Intl options override these defaults.
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L348)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L350)
 
 </div>

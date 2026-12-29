@@ -172,7 +172,7 @@ Related type: [<code>ImageViewerState</code>](#type-imageviewerstate)
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L263)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L271)
 
 </div>
 
@@ -677,7 +677,7 @@ Related type: [<code>ImageViewerEventName</code>](#type-imageviewereventname)
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L267)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L275)
 
 </div>
 
@@ -693,7 +693,7 @@ Related type: [<code>ImageViewerCallback</code>](#type-imageviewercallback)
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L272)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L280)
 
 </div>
 

@@ -33,7 +33,7 @@ Formatter numerico a decimali fissi. Le opzioni Intl fornite sovrascrivono le ci
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L190)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L192)
 
 </div>
 
@@ -64,7 +64,7 @@ Formatter numerico per interi. Usa il formatter decimale con zero cifre decimali
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L223)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L225)
 
 </div>
 
@@ -96,7 +96,7 @@ Formatter per valute. I valori predefiniti sono <code>it-IT</code> e <code>EUR</
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L238)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L240)
 
 </div>
 
@@ -132,7 +132,7 @@ Formatter per date che usa i parser AMB.
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L277)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L279)
 
 </div>
 
@@ -164,7 +164,7 @@ Formatter percentuale che usa la semantica percentuale di Intl.NumberFormat. Le 
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L308)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L310)
 
 </div>
 
@@ -196,6 +196,6 @@ Formatter percentuale per valori memorizzati come rapporti con precisione decima
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L348)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L350)
 
 </div>

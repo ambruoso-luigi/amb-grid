@@ -27,7 +27,7 @@ type AMBColumnCalculation = (values: unknown[], data: Record<string, unknown>[],
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1612)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1716)
 
 </div>
 
@@ -48,13 +48,13 @@ type AMBColumnCalculationParams = (values: unknown[], data: Record<string, unkno
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1624)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1728)
 
 </div>
 
 ### ImageViewerContext {#type-imageviewercontext}
 
-> Nota sul contratto: Descrizione JSDoc assente.
+Fornisce il contenuto per l'apertura del visualizzatore immagini.
 
 ```text
 type ImageViewerContext = (context: {images: ReadonlyArray<ImageItem>, rowData: Readonly<Record<string, unknown>>, sessionId: number, rowId: string|number, field: string}) => ImageViewerContextResult|null;

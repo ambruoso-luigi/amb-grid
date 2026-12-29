@@ -122,6 +122,8 @@ const mergeCssClass = (...classes) => {
  */
 
 /**
+ * Handles the mapped patch for a selected lookup record.
+ *
  * @callback AMBMultifieldApplyRecord
  * @param {{getRow: () => {getData: () => object}, getField: () => string}} cell - Edited master cell.
  * @param {object} patch - Fields mapped from the selected record.
@@ -174,24 +176,32 @@ const mergeCssClass = (...classes) => {
  */
 
 /**
+ * Creates a row patch from a lookup record.
+ *
  * @callback AMBMultifieldCreatePatch
  * @param {object} record - Lookup record to map to a row patch.
  * @returns {object|null}
  */
 
 /**
+ * Creates a patch for clearing configured fields.
+ *
  * @callback AMBMultifieldCreateClearPatch
  * @param {{includeMaster?: boolean, masterValue?: unknown}} [options] - Clear-patch options.
  * @returns {object}
  */
 
 /**
+ * Checks whether a lookup record is valid.
+ *
  * @callback AMBMultifieldIsRecordValid
  * @param {object} record - Lookup record to validate.
  * @returns {boolean}
  */
 
 /**
+ * Validates a master field value against the row data.
+ *
  * @callback AMBMultifieldValidateMasterValue
  * @param {unknown} value - Master field value.
  * @param {object} rowData - Current row data.
@@ -199,12 +209,16 @@ const mergeCssClass = (...classes) => {
  */
 
 /**
+ * Creates a configuration for the master column.
+ *
  * @callback AMBMultifieldMasterColumn
  * @param {AMBMultifieldMasterColumnOptions} [columnOptions] - Master column overrides.
  * @returns {object}
  */
 
 /**
+ * Creates a configuration for a dependent column.
+ *
  * @callback AMBMultifieldDependentColumn
  * @param {string} field - Configured dependent field name.
  * @param {AMBMultifieldDependentColumnOptions} [columnOptions] - Dependent column overrides.

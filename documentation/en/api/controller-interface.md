@@ -313,7 +313,7 @@ type AMBPopupPosition = 'left'|'right'|'top'|'bottom'|'center';
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1110)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1214)
 
 </div>
 
@@ -327,7 +327,7 @@ type AMBPopupContent = string|HTMLElement|AMBPopupContentFactory;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1124)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1228)
 
 </div>
 
@@ -341,7 +341,7 @@ type AMBAlertContent = string|HTMLElement|AMBAlertContentFactory;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1135)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1239)
 
 </div>
 
@@ -363,7 +363,7 @@ type AMBPopupContentFactory = (event: null, component: unknown, onRendered: (cal
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1115)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1219)
 
 </div>
 
@@ -379,7 +379,7 @@ type AMBAlertContentFactory = () => string|HTMLElement;
 
 <div class="amb-api-sources">
 
-[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1129)
+[Source](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L1233)
 
 </div>
 

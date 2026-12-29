@@ -17,7 +17,7 @@ type AMBMultifieldDependentColumnOptions = {   width?: number|string,   title?: 
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L156)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L158)
 
 </div>
 
@@ -59,7 +59,7 @@ type AMBMultifieldEditorOptions = {   caseSensitive?: boolean,   showDescription
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L133)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L135)
 
 </div>
 
@@ -73,7 +73,7 @@ type AMBMultifieldLookupDefinition = {   id: string,   lookup: object,   masterF
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L227)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L241)
 
 </div>
 
@@ -87,7 +87,7 @@ type AMBMultifieldLookupOptions = {   id: string,   lookup: object,   dialog?: A
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L214)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L228)
 
 </div>
 
@@ -101,7 +101,7 @@ type AMBMultifieldMappingEntry = {role: 'master'|'dependent', field: string, fro
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L168)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L170)
 
 </div>
 
@@ -115,7 +115,7 @@ type AMBMultifieldMapToRow = {[key: string]: string};
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L172)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L174)
 
 </div>
 
@@ -129,7 +129,7 @@ type AMBMultifieldMasterColumnOptions = {   width?: number|string,   title?: str
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L143)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/multifield-lookup.js#L145)
 
 </div>
 

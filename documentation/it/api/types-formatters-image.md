@@ -39,7 +39,7 @@ type AMBNumberFormatterOptions = Intl.NumberFormatOptions & {locale?: Intl.Local
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L35)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/formatters.js#L37)
 
 </div>
 
@@ -84,7 +84,7 @@ Tipo correlato: [<code>ImageViewerEvent</code>](controller-image-viewer.md#type-
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L271)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L279)
 
 </div>
 
@@ -100,6 +100,6 @@ Tipo correlato: [<code>ImageViewerOrigin</code>](controller-image-viewer.md#type
 
 <div class="amb-api-sources">
 
-[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L276)
+[Sorgente](https://github.com/ambruoso-luigi/amb-grid/blob/main/src/lib/table/table-factory.js#L284)
 
 </div>

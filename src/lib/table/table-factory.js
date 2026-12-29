@@ -211,6 +211,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Returns the number of rows in a requested range.
+ *
  * @callback AMBGridDataCountGetter
  * @param {...unknown[]} args - Engine-compatible range arguments.
  * @returns {number} Number of rows in the requested range.
@@ -225,6 +227,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Registers a grid event callback.
+ *
  * @callback AMBGridOn
  * @param {string} eventName - Public grid event name.
  * @param {AMBGridEventCallback} callback - Event callback.
@@ -232,6 +236,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Removes a grid event subscription.
+ *
  * @callback AMBGridOff
  * @param {string} eventName - Public grid event name.
  * @param {AMBGridEventCallback} [callback] - Specific callback to remove.
@@ -255,6 +261,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Destroys the grid instance.
+ *
  * @callback AMBGridDestroy
  * @returns {void}
  */
@@ -299,39 +307,53 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Returns the current page.
+ *
  * @callback AMBGridGetPage
  * @returns {number|false}
  */
 
 /**
+ * Returns the current page size.
+ *
  * @callback AMBGridGetPageSize
  * @returns {number|true}
  */
 
 /**
+ * Selects the page to display.
+ *
  * @callback AMBGridSetPage
  * @param {AMBPageSelector} page - Page to display.
  * @returns {Promise<void>}
  */
 
 /**
+ * Changes the current page.
+ *
  * @callback AMBGridChangePage
  * @returns {Promise<void>}
  */
 
 /**
+ * Sets the number of rows per page.
+ *
  * @callback AMBGridSetPageSize
  * @param {number|string|true} size - Number of rows, a numeric string, or true for all rows.
  * @returns {Promise<void>|false}
  */
 
 /**
+ * Sets the maximum page value.
+ *
  * @callback AMBGridSetMaxPage
  * @param {unknown} max - Maximum page value accepted by the runtime engine.
  * @returns {void}
  */
 
 /**
+ * Selects the page containing the identified row.
+ *
  * @callback AMBGridSetPageToRow
  * @param {unknown} identifier - Row identifier or lookup value.
  * @returns {Promise<void>}
@@ -382,45 +404,61 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Sets the search query.
+ *
  * @callback AMBGridSetSearchQuery
  * @param {unknown} [query] - Value converted to a search string.
  * @returns {boolean} Whether search is available.
  */
 
 /**
+ * Performs a search operation.
+ *
  * @callback AMBGridSearchAction
  * @returns {boolean} Whether search is available.
  */
 
 /**
+ * Returns the current search state.
+ *
  * @callback AMBGridGetSearchState
  * @returns {AMBSearchState} Current search state.
  */
 
 /**
+ * Sets the fields used for search.
+ *
  * @callback AMBGridSetSearchFields
  * @param {string[]|null|false|0|''} [fields] - Application fields to search.
  * @returns {boolean} Whether search is available.
  */
 
 /**
+ * Sets the options used for search matching.
+ *
  * @callback AMBGridSetSearchOptions
  * @param {AMBSearchMatchOptions|null|false|0|''} [options] - Matching options.
  * @returns {boolean} Whether search is available.
  */
 
 /**
+ * Returns the active header filters.
+ *
  * @callback AMBGridGetHeaderFilters
  * @returns {AMBHeaderFilter[]} Active header filters.
  */
 
 /**
+ * Returns the header filter value for a column.
+ *
  * @callback AMBGridGetHeaderFilterValue
  * @param {unknown} columnLookup - Column lookup.
  * @returns {unknown} Header filter value, or undefined when unavailable.
  */
 
 /**
+ * Sets the header filter value for a column.
+ *
  * @callback AMBGridSetHeaderFilterValue
  * @param {unknown} columnLookup - Column lookup.
  * @param {unknown} value - Header filter value.
@@ -428,22 +466,30 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Performs a header filter action on a column.
+ *
  * @callback AMBGridHeaderFilterAction
  * @param {unknown} columnLookup - Column lookup.
  * @returns {void|false} False when the column or operation is unavailable.
  */
 
 /**
+ * Clears header filters.
+ *
  * @callback AMBGridClearHeaderFilter
  * @returns {void} No return value.
  */
 
 /**
+ * Returns the current sorting criteria.
+ *
  * @callback AMBGridGetSorters
  * @returns {AMBSorter[]} Current sorting criteria.
  */
 
 /**
+ * Sets the sorting criteria.
+ *
  * @callback AMBGridSetSort
  * @param {unknown|AMBSortDefinition[]} sort - Column lookup or array of sorter definitions.
  * @param {AMBSortDirection|unknown} [dir] - Direction for a single column.
@@ -451,6 +497,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Clears the current sorting criteria.
+ *
  * @callback AMBGridClearSort
  * @returns {void} No return value.
  */
@@ -491,6 +539,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Returns the current filters.
+ *
  * @callback AMBGridGetFilters
  * @param {boolean} [includeHeaderFilters] - Include header filters.
  * @param {boolean} [forRemote] - Serialize function types for remote use.
@@ -498,6 +548,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Sets filters from the supplied definition.
+ *
  * @callback AMBGridSetFilter
  * @param {string|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup} filter - Field, custom callback, or nested filter definitions.
  * @param {string|object} [typeOrParams] - Filter type for a field, or callback parameters.
@@ -507,6 +559,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Adds or removes a filter using the supplied definition.
+ *
  * @callback AMBGridFilterMutator
  * @param {unknown|AMBFilterCallback|AMBFilterDefinition[]|AMBFilterGroup} filter - Field, predicate, or filter definitions.
  * @param {unknown} [typeOrParams] - Comparison type or predicate parameters.
@@ -516,28 +570,38 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Clears filters, optionally including header filters.
+ *
  * @callback AMBGridClearFilter
  * @param {boolean} [includeHeaderFilters] - Also clear header filters.
  * @returns {void}
  */
 
 /**
+ * Refreshes the current filters.
+ *
  * @callback AMBGridRefreshFilter
  * @returns {void}
  */
 
 /**
+ * Returns the configured Ajax URL.
+ *
  * @callback AMBGridGetAjaxUrl
  * @returns {string}
  */
 
 /**
+ * Loads grid data using the supplied arguments.
+ *
  * @callback AMBGridDataRebase
  * @param {...unknown[]} args - Data-loading arguments forwarded to the engine.
  * @returns {unknown|Promise<unknown>|false}
  */
 
 /**
+ * Imports data using the supplied format and file settings.
+ *
  * @callback AMBGridImport
  * @param {unknown} format - Import format.
  * @param {unknown} accept - Accepted file types.
@@ -546,11 +610,15 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Clears the grid data.
+ *
  * @callback AMBGridClearData
  * @returns {unknown|Promise<unknown>|false}
  */
 
 /**
+ * Adds rows to the grid data.
+ *
  * @callback AMBGridAddData
  * @param {object[]} rowsData - Rows to add.
  * @param {unknown} addToTop - Position flag forwarded to the engine.
@@ -559,18 +627,24 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Updates grid rows using the supplied patches.
+ *
  * @callback AMBGridUpdateData
  * @param {object[]} rowsData - Row patches to update.
  * @returns {Promise<void>|false}
  */
 
 /**
+ * Updates existing rows or adds rows from the supplied data.
+ *
  * @callback AMBGridUpdateOrAddData
  * @param {object[]} rowsData - Rows to update or add.
  * @returns {Promise<object[]>|false}
  */
 
 /**
+ * Updates or adds the identified row.
+ *
  * @callback AMBGridUpdateOrAddRow
  * @param {unknown} identifier - Row identifier.
  * @param {object} rowData - Row data to update or add.
@@ -578,6 +652,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Finds row data matching the supplied filters.
+ *
  * @callback AMBGridSearchData
  * @param {...unknown[]} args - Engine-compatible filter arguments.
  * @returns {object[]}
@@ -617,6 +693,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Returns an HTML representation of grid data.
+ *
  * @callback AMBGridGetHtml
  * @param {AMBExportRowRange} [rowRange] - Row range.
  * @param {boolean} [style] - Include styles.
@@ -626,6 +704,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Copies the requested grid data to the clipboard.
+ *
  * @callback AMBGridCopyToClipboard
  * @param {AMBExportRowRange} [rowRange] - Row range.
  * @param {boolean} [internal] - Preserve an existing selection for internal copy.
@@ -633,6 +713,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Downloads grid data with the selected downloader.
+ *
  * @callback AMBGridDownload
  * @param {string|AMBExportDownloader} type - Downloader name or callback.
  * @param {string} [filename] - Download file name.
@@ -643,6 +725,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Opens a grid data download in a new tab.
+ *
  * @callback AMBGridDownloadToTab
  * @param {string|AMBExportDownloader} type - Downloader name or callback.
  * @param {string} [filename] - File name forwarded to the download routine.
@@ -652,6 +736,8 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Prints the requested grid data.
+ *
  * @callback AMBGridPrint
  * @param {AMBExportRowRange} [rowRange] - Row range.
  * @param {boolean} [style] - Include styles.
@@ -706,40 +792,54 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Returns grouped output or row data.
+ *
  * @callback AMBGridGetGroupedData
  * @returns {Array<object|AMBGroupHeaderDescriptor>} Grouped output or row data.
  */
 
 /**
+ * Sets the grouping definition.
+ *
  * @callback AMBGridSetGroupBy
  * @param {string|AMBGroupByFunction|Array<string|AMBGroupByFunction>|false|null} groupBy - Grouping definition.
  * @returns {void}
  */
 
 /**
+ * Sets the allowed grouping values by level.
+ *
  * @callback AMBGridSetGroupValues
  * @param {Array<unknown[]|false|null>|false|null} groupValues - Allowed values by level.
  * @returns {void}
  */
 
 /**
+ * Sets the initial open state of groups.
+ *
  * @callback AMBGridSetGroupStartOpen
  * @param {boolean|AMBGroupOpenCallback|Array<boolean|AMBGroupOpenCallback>|null} groupStartOpen - Initial opening definition.
  * @returns {void}
  */
 
 /**
+ * Sets the group header generation definition.
+ *
  * @callback AMBGridSetGroupHeader
  * @param {AMBGroupHeaderCallback|AMBGroupHeaderCallback[]|false|null} groupHeader - Header generation definition.
  * @returns {void}
  */
 
 /**
+ * Returns the current calculation results.
+ *
  * @callback AMBGridGetCalcResults
  * @returns {AMBCalcResults} Current calculation results.
  */
 
 /**
+ * Recalculates the grid calculations.
+ *
  * @callback AMBGridRecalc
  * @returns {void}
  */
@@ -1048,12 +1148,16 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  */
 
 /**
+ * Performs a row height operation for the identified row.
+ *
  * @callback AMBGridRowHeightOperation
  * @param {unknown} identifier - Row identifier or lookup value.
  * @returns {boolean}
  */
 
 /**
+ * Scrolls to the identified row.
+ *
  * @callback AMBGridScrollToRow
  * @param {unknown} identifier - Row identifier or lookup value.
  * @param {'top'|'center'|'bottom'|'nearest'} [position] - Scroll position.
