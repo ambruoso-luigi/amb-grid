@@ -46,6 +46,81 @@ const copy = {
 const text = key => copy[language][key];
 const code = value => `<pre class="demo-code-block demo-code-block--compact"><code>${value}</code></pre>`;
 
+Object.assign(copy.it, {
+    description: 'Scopri le modalità npm / ESM e il bundle standalone per installare AMB Grid.',
+    intro: 'Usa npm / ESM quando il pacchetto è disponibile oppure scarica il bundle standalone per applicazioni browser e server-rendered.',
+    videoLabel: 'Scopri AMB Grid', videoLink: 'Scopri AMB Grid su YouTube', standaloneLink: 'Installazione standalone',
+    modesTitle: 'Scegli come installare AMB Grid',
+    modesText: 'AMB Grid è indipendente dal framework. Il pacchetto npm / ESM è destinato alle applicazioni moderne; il bundle standalone UMD è disponibile per quelle tradizionali. L’API pubblica è la stessa; cambiano il caricamento e la gestione del ciclo di vita.',
+    modernTitle: 'JavaScript moderno / npm', modernText: 'Integra AMB Grid con JavaScript o TypeScript e con i bundler delle applicazioni moderne.',
+    modernBenefit1: 'Compatibile con JavaScript, React, Vue e Angular.', modernBenefit2: 'Import ESM per Vite e altri bundler.', modernBenefit3: 'Dichiarazioni TypeScript incluse, senza pacchetti @types separati.',
+    npmLink: 'Disponibilità e dettagli del pacchetto npm', npmNotice: 'Il pacchetto non risulta ancora pubblicato su npm. Verifica la disponibilità sulla pagina indicata.', installLabel: 'Terminale', importLabel: 'JavaScript / TypeScript',
+    legacyTitle: 'Standalone / UMD', browserText: 'Per HTML tradizionale, JavaScript senza bundler, applicazioni esistenti e pagine generate da PHP, Java o ASP.NET. AMB Grid viene eseguita nel browser.',
+    bundleContents: 'Contenuto dell’archivio disponibile', archiveInfo: 'Archivio della release indicata; le source map, se presenti, sono facoltative.',
+    generatedInfo: 'Gli archivi prodotti dal generatore corrente includono anche TABULATOR-LICENSE.txt e VIEWERJS-LICENSE.txt.',
+    step1: 'Estrai lo ZIP in ./vendor/amb-grid/.', step2: 'Carica il CSS e il JavaScript nella pagina.', step3: 'Usa la variabile globale AMB per creare la prima griglia.',
+    firstGrid: 'Vai al primo esempio', copyCode: 'Copia codice', copied: 'Copiato', copyFailed: 'Copia non riuscita'
+});
+Object.assign(copy.en, {
+    description: 'Explore npm / ESM and the standalone bundle for installing AMB Grid.',
+    intro: 'Use npm / ESM when the package is available, or download the standalone bundle for browser and server-rendered applications.',
+    videoLabel: 'Discover AMB Grid', videoLink: 'Discover AMB Grid on YouTube', standaloneLink: 'Standalone installation',
+    modesTitle: 'Choose how to install AMB Grid',
+    modesText: 'AMB Grid is framework-agnostic. The npm / ESM package is intended for modern applications; the standalone UMD bundle is available for traditional applications. The public API is the same; loading and lifecycle management differ.',
+    modernTitle: 'Modern JavaScript / npm', modernText: 'Integrate AMB Grid with JavaScript or TypeScript and modern application bundlers.',
+    modernBenefit1: 'Works with JavaScript, React, Vue and Angular.', modernBenefit2: 'ESM imports for Vite and other bundlers.', modernBenefit3: 'TypeScript declarations included, with no separate @types package.',
+    npmLink: 'Package availability and details on npm', npmNotice: 'The package is not currently listed on npm. Check the linked page for availability.', installLabel: 'Terminal', importLabel: 'JavaScript / TypeScript',
+    legacyTitle: 'Standalone / UMD', browserText: 'For traditional HTML, JavaScript without a bundler, existing applications and server-rendered PHP, Java or ASP.NET pages. AMB Grid runs in the browser.',
+    bundleContents: 'Contents of the available archive', archiveInfo: 'Archive from the indicated release; source maps, if present, are optional.',
+    generatedInfo: 'Archives produced by the current generator also include TABULATOR-LICENSE.txt and VIEWERJS-LICENSE.txt.',
+    step1: 'Extract the ZIP into ./vendor/amb-grid/.', step2: 'Load the CSS and JavaScript in the page.', step3: 'Use the global AMB variable to create your first grid.',
+    firstGrid: 'Go to the first example', copyCode: 'Copy code', copied: 'Copied', copyFailed: 'Copy failed'
+});
+
+const codeGroup = (label, markup) => `<div class="installation-code-group"><div class="installation-code-header"><span class="demo-guide-code-label">${label}</span><div class="installation-copy-controls"><span class="installation-copy-feedback" role="status" aria-live="polite"></span><button class="installation-copy" type="button" data-copy-code aria-label="${text('copyCode')}" title="${text('copyCode')}">${demoIcon('copy', { size: 16 })}</button></div></div>${code(markup)}</div>`;
+const benefit = key => `<li>${demoIcon('check', { size: 16 })}<span>${text(key)}</span></li>`;
+const archiveFile = file => `<li>${demoIcon('json', { size: 16 })}<code>${file}</code></li>`;
+
+// One delegated listener survives language re-renders and is reusable by later sections.
+root.addEventListener('click', async event => {
+    const button = event.target.closest('[data-copy-code]');
+    if (!button || !root.contains(button) || button.disabled) return;
+    const group = button.closest('.installation-code-group');
+    const content = group?.querySelector('pre > code');
+    const feedback = group?.querySelector('.installation-copy-feedback');
+    if (!content || !feedback) return;
+    button.disabled = true;
+    let success = false;
+    try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(content.textContent);
+        success = true;
+    } catch { /* Report clipboard failures to the user. */ }
+    if (!button.isConnected) return;
+    button.disabled = false;
+    const message = text(success ? 'copied' : 'copyFailed');
+    feedback.textContent = message;
+    button.setAttribute('aria-label', message);
+    button.title = message;
+    button.classList.toggle('is-copied', success);
+    button.innerHTML = demoIcon(success ? 'check' : 'copy', { size: 16 });
+    clearTimeout(button.copyFeedbackTimer);
+    button.copyFeedbackTimer = setTimeout(() => {
+        if (!button.isConnected) return;
+        feedback.textContent = '';
+        button.setAttribute('aria-label', text('copyCode'));
+        button.title = text('copyCode');
+        button.classList.remove('is-copied');
+        button.innerHTML = demoIcon('copy', { size: 16 });
+    }, 1800);
+});
+
+const navbar = document.querySelector('#site-navbar .site-navbar');
+const syncNavbarHeight = () => root.style.setProperty('--installation-navbar-height', `${navbar?.getBoundingClientRect().height || 0}px`);
+if (navbar && typeof ResizeObserver !== 'undefined') new ResizeObserver(syncNavbarHeight).observe(navbar);
+window.addEventListener('resize', syncNavbarHeight);
+syncNavbarHeight();
+
 const verificationCode = () => code(`<span class="syntax-keyword">const</span> data = [
   { <span class="syntax-property">id</span>: <span class="syntax-number">1</span>, <span class="syntax-property">name</span>: <span class="syntax-string">'Notebook'</span> },
   { <span class="syntax-property">id</span>: <span class="syntax-number">2</span>, <span class="syntax-property">name</span>: <span class="syntax-string">'Monitor'</span> }
@@ -72,34 +147,35 @@ const renderInstallationVideoPreview = () => `<a class="demo-video-preview demo-
 
 const render = () => {
     root.innerHTML = `<main class="installation-page site-container">
-      <header class="demo-hero installation-hero"><div class="demo-hero__brand">${renderDemoBrand({ href: '/#top' })}</div><div class="demo-hero__body"><div class="demo-hero__content"><h1>${text('hero')}</h1><p class="demo-hero__text">${text('intro')}</p><div class="demo-hero__actions"><a class="demo-button demo-button--secondary" href="#npm">${text('npm')}</a><a class="demo-button demo-button--primary" href="#standalone">${text('download')}</a></div></div></div>${renderInstallationVideoPreview()}</header>
+      <header class="demo-hero installation-hero"><div class="demo-hero__brand">${renderDemoBrand({ href: '/#top' })}</div><div class="demo-hero__body"><div class="demo-hero__content"><h1>${text('hero')}</h1><p class="demo-hero__text">${text('intro')}</p><div class="demo-hero__actions"><a class="demo-button demo-button--secondary" href="#npm">${demoIcon('modern', { size: 18 })}${text('npm')}</a><a class="demo-button demo-button--primary" href="#standalone">${demoIcon('legacy', { size: 18 })}${text('standaloneLink')}</a></div></div></div>${renderInstallationVideoPreview()}</header>
       <section class="demo-guide-section demo-guide-integration installation-modes" aria-labelledby="installation-modes-title">
-        <div class="installation-modes__panel">
           <div class="demo-section-heading installation-modes__intro"><p class="demo-kicker">${text('modesKicker')}</p><h2 id="installation-modes-title">${text('modesTitle')}</h2><p class="demo-note">${text('modesText')}</p></div>
           <article class="installation-mode installation-mode--modern" id="npm" aria-labelledby="installation-modern-title">
-            <div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('modern', { size: 24 })}</span><h3 id="installation-modern-title">Modern JavaScript / npm</h3></div><span class="demo-guide-badge">npm + ESM</span></div>
-            <p class="demo-note installation-section-description">${text('modernText')}</p>
+            <div class="installation-mode__summary"><div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('modern', { size: 24 })}</span><h3 id="installation-modern-title">${text('modernTitle')}</h3></div><span class="demo-guide-badge">npm + ESM</span></div>
+              <p class="demo-note installation-section-description">${text('modernText')}</p>
+              <ul class="installation-benefits">${benefit('modernBenefit1')}${benefit('modernBenefit2')}${benefit('modernBenefit3')}</ul>
+              <p class="installation-archive-note">${text('npmNotice')}</p><a class="installation-all-releases" href="https://www.npmjs.com/package/amb-grid">${text('npmLink')} →</a>
+            </div>
             <div class="installation-mode__content installation-mode__content--modern">
-              <div class="installation-code-group"><span class="demo-guide-code-label">${text('installLabel')}</span>${code(`<span class="syntax-command">npm install</span> <span class="syntax-string">amb-grid</span>`)}</div>
-              <div class="installation-code-group"><span class="demo-guide-code-label">${text('importLabel')}</span>${code(`<span class="syntax-keyword">import</span> { <span class="syntax-api">AMB</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">'amb-grid'</span>;
+              ${codeGroup(text('installLabel'), `<span class="syntax-command">npm install</span> <span class="syntax-string">amb-grid</span>`)}
+              ${codeGroup(text('importLabel'), `<span class="syntax-keyword">import</span> { <span class="syntax-api">AMB</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">'amb-grid'</span>;
 <span class="syntax-keyword">import</span> <span class="syntax-string">'amb-grid/style.css'</span>;`)}
-              </div>
             </div>
           </article>
           <article class="installation-mode installation-mode--legacy" id="standalone" aria-labelledby="installation-standalone-title">
-            <div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('legacy', { size: 24 })}</span><h3 id="installation-standalone-title">Browser / standalone</h3></div><span class="demo-guide-badge demo-guide-badge--legacy">Standalone</span></div>
-            <p class="demo-note installation-section-description">${text('browserText')}</p>
-            <div class="installation-mode__content installation-mode__content--standalone"><div class="installation-bundle"><a class="demo-button demo-button--primary installation-download" href="${zipUrl}">${text('download')} →</a><span>${zipName} · GitHub Release ${releaseTag}</span><a class="installation-all-releases" href="https://github.com/ambruoso-luigi/amb-grid/releases">${text('allReleases')}</a><p class="installation-asset-placement">${text('assetPlacement')}</p><h4>${text('bundleContents')}</h4>${code(`amb-grid/
-├── amb-grid.umd.js
-├── amb-grid.css
-├── README.md
-├── LICENSE
-└── VERSION.txt`)}</div><div class="installation-mode__details">
-              <div class="installation-code-group"><span class="demo-guide-code-label">${text('assetsLabel')}</span>${code(`&lt;<span class="syntax-tag">link</span> <span class="syntax-attr">rel</span>=<span class="syntax-string">"stylesheet"</span> <span class="syntax-attr">href</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.css"</span>&gt;
-&lt;<span class="syntax-tag">script</span> <span class="syntax-attr">src</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.umd.js"</span>&gt;&lt;/<span class="syntax-tag">script</span>&gt;`)}</div>
-              <div class="installation-code-group"><span class="demo-guide-code-label">${text('globalLabel')}</span>${code(`<span class="syntax-keyword">const</span> grid = <span class="syntax-api">AMB</span>.<span class="syntax-function">table</span>({ ... });`)}</div>
-              <p class="demo-guide-mode-note">${text('bundleText')}</p>
-            </div></div>
+            <div class="installation-mode__summary installation-bundle"><div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('legacy', { size: 24 })}</span><h3 id="installation-standalone-title">${text('legacyTitle')}</h3></div><span class="demo-guide-badge demo-guide-badge--legacy">Standalone</span></div>
+              <p class="demo-note installation-section-description">${text('browserText')}</p>
+              <a class="demo-button installation-download" href="${zipUrl}">${demoIcon('package', { size: 20 })}${text('download')}</a>
+              <span>${zipName} · GitHub Release ${releaseTag}</span><a class="installation-all-releases" href="https://github.com/ambruoso-luigi/amb-grid/releases">${text('allReleases')}</a>
+              <h4>${text('bundleContents')}</h4><ul class="installation-archive">${['amb-grid.umd.js', 'amb-grid.css', 'README.md', 'LICENSE', 'VERSION.txt'].map(archiveFile).join('')}</ul>
+              <p class="installation-archive-note">${text('archiveInfo')}</p><p class="installation-archive-note">${text('generatedInfo')}</p>
+            </div>
+            <div class="installation-mode__content installation-mode__details"><ol class="installation-steps">
+              <li><span class="installation-step-number">1</span><div>${text('step1')}</div></li>
+              <li><span class="installation-step-number">2</span><div>${text('step2')}${codeGroup(text('assetsLabel'), `&lt;<span class="syntax-tag">link</span> <span class="syntax-attr">rel</span>=<span class="syntax-string">"stylesheet"</span> <span class="syntax-attr">href</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.css"</span>&gt;
+&lt;<span class="syntax-tag">script</span> <span class="syntax-attr">src</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.umd.js"</span>&gt;&lt;/<span class="syntax-tag">script</span>&gt;`)}</div></li>
+              <li><span class="installation-step-number">3</span><div>${text('step3')} <a href="/#getting-started-javascript">${text('firstGrid')} →</a></div></li>
+            </ol></div>
           </article>
           <section class="installation-verification" aria-labelledby="installation-verification-title">
             <div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('validation', { size: 24 })}</span><h3 id="installation-verification-title">${text('verify')}</h3></div><span class="demo-guide-badge demo-guide-badge--verification">${text('bothModes')}</span></div>
@@ -108,7 +184,6 @@ const render = () => {
             <a class="installation-guide-link" href="/#getting-started-javascript">${text('guide')} →</a>
           </section>
           <section class="installation-next" aria-labelledby="installation-next-title"><h3 id="installation-next-title">${text('next')}</h3><p class="demo-note">${text('nextText')}</p><nav class="installation-frameworks" aria-label="${text('next')}"><a href="/#getting-started-javascript"><span>JavaScript →</span><small>${text('dedicatedGuide')}</small></a><a href="/#getting-started-react"><span>React →</span><small>${text('dedicatedGuide')}</small></a><a href="/vue/"><span>Vue →</span><small>${text('frameworkOverview')}</small></a><a href="/#framework-integrations"><span>Angular →</span><small>${text('frameworkOverview')}</small></a></nav></section>
-        </div>
       </section>
       </main>`;
     document.documentElement.lang = language;
