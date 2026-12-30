@@ -1,3 +1,5 @@
+import 'tabulator-tables/dist/css/tabulator.min.css';
+import '../amb-grid.css';
 import './demo.css';
 import './installation.css';
 import { mountDemoFooter } from './demo-footer.js';
@@ -5,6 +7,7 @@ import { renderDemoBrand } from './demo-brand.js';
 import { readDemoLanguage } from './demo-language-switch.js';
 import { demoIcon, demoYoutubeIcon } from './demo-icons.js';
 import { mountSiteNavbar } from './components/site-navbar.js';
+import { AMB } from '../index.js';
 
 const root = document.querySelector('#app');
 const publishedReleaseVersion = '0.6.0';
@@ -47,6 +50,8 @@ const text = key => copy[language][key];
 const code = value => `<pre class="demo-code-block demo-code-block--compact"><code>${value}</code></pre>`;
 
 Object.assign(copy.it, {
+    verify: 'Crea la tua prima griglia', verifyText: 'Dopo aver caricato AMB Grid, crea il contenitore HTML prima di inizializzare la griglia. Prova questo esempio con due righe e due colonne.',
+    result: 'Risultato', nameColumn: 'Nome', quickStart: 'Continua con la guida Avvio rapido',
     description: 'Scopri le modalità npm / ESM e il bundle standalone per installare AMB Grid.',
     intro: 'Usa npm / ESM quando il pacchetto è disponibile oppure scarica il bundle standalone per applicazioni browser e server-rendered.',
     videoLabel: 'Scopri AMB Grid', videoLink: 'Scopri AMB Grid su YouTube', standaloneLink: 'Installazione standalone',
@@ -62,6 +67,8 @@ Object.assign(copy.it, {
     firstGrid: 'Vai al primo esempio', copyCode: 'Copia codice', copied: 'Copiato', copyFailed: 'Copia non riuscita'
 });
 Object.assign(copy.en, {
+    verify: 'Create your first grid', verifyText: 'After loading AMB Grid, create the HTML container before initializing the grid. Try this example with two rows and two columns.',
+    result: 'Result', nameColumn: 'Name', quickStart: 'Continue to the Quick Start guide',
     description: 'Explore npm / ESM and the standalone bundle for installing AMB Grid.',
     intro: 'Use npm / ESM when the package is available, or download the standalone bundle for browser and server-rendered applications.',
     videoLabel: 'Discover AMB Grid', videoLink: 'Discover AMB Grid on YouTube', standaloneLink: 'Standalone installation',
@@ -121,23 +128,35 @@ if (navbar && typeof ResizeObserver !== 'undefined') new ResizeObserver(syncNavb
 window.addEventListener('resize', syncNavbarHeight);
 syncNavbarHeight();
 
-const verificationCode = () => code(`<span class="syntax-keyword">const</span> data = [
-  { <span class="syntax-property">id</span>: <span class="syntax-number">1</span>, <span class="syntax-property">name</span>: <span class="syntax-string">'Notebook'</span> },
-  { <span class="syntax-property">id</span>: <span class="syntax-number">2</span>, <span class="syntax-property">name</span>: <span class="syntax-string">'Monitor'</span> }
-];
+const verificationCode = () => `<span class="syntax-keyword">const</span> grid = <span class="syntax-api">AMB</span>.<span class="syntax-function">table</span>({
+    <span class="syntax-property">selector</span>: <span class="syntax-string">'#grid'</span>,
+    <span class="syntax-property">data</span>: [
+        { <span class="syntax-property">id</span>: <span class="syntax-number">1</span>, <span class="syntax-property">name</span>: <span class="syntax-string">'Notebook'</span> },
+        { <span class="syntax-property">id</span>: <span class="syntax-number">2</span>, <span class="syntax-property">name</span>: <span class="syntax-string">'Monitor'</span> }
+    ],
+    <span class="syntax-property">columns</span>: [
+        { <span class="syntax-property">title</span>: <span class="syntax-string">'ID'</span>, <span class="syntax-property">field</span>: <span class="syntax-string">'id'</span> },
+        { <span class="syntax-property">title</span>: <span class="syntax-string">'${text('nameColumn')}'</span>, <span class="syntax-property">field</span>: <span class="syntax-string">'name'</span> }
+    ]
+});`;
 
-<span class="syntax-keyword">const</span> columns = [
-  {
-    <span class="syntax-property">title</span>: <span class="syntax-string">'Nome'</span>,
-    <span class="syntax-property">field</span>: <span class="syntax-string">'name'</span>
-  }
-];
-
-<span class="syntax-keyword">const</span> grid = <span class="syntax-api">AMB</span>.<span class="syntax-function">table</span>({
-  <span class="syntax-property">selector</span>: <span class="syntax-string">'#grid'</span>,
-  <span class="syntax-property">data</span>,
-  <span class="syntax-property">columns</span>
-});`);
+let previewGrid = null;
+const destroyPreview = () => {
+    const grid = previewGrid;
+    previewGrid = null;
+    grid?.destroy();
+};
+const mountPreview = () => {
+    const host = root.querySelector('.installation-preview__grid');
+    if (!host || previewGrid) return;
+    previewGrid = AMB.table({
+        selector: host, toolbar: false, layout: 'fitColumns',
+        data: [{ id: 1, name: 'Notebook' }, { id: 2, name: 'Monitor' }],
+        columns: [{ title: 'ID', field: 'id' }, { title: text('nameColumn'), field: 'name' }]
+    });
+};
+window.addEventListener('pagehide', destroyPreview);
+window.addEventListener('pageshow', event => { if (event.persisted) mountPreview(); });
 
 const getYoutubeThumbnail = url => {
     const videoId = new URL(url).searchParams.get('v');
@@ -146,6 +165,7 @@ const getYoutubeThumbnail = url => {
 const renderInstallationVideoPreview = () => `<a class="demo-video-preview demo-guide-video demo-hero__video installation-video-preview" href="${INSTALLATION_VIDEO_URL}" target="_blank" rel="noreferrer" aria-label="${text('videoLink')}"><img class="demo-video-preview__image" src="${getYoutubeThumbnail(INSTALLATION_VIDEO_URL)}" alt=""><span class="demo-video-preview__overlay"></span><span class="demo-video-preview__title">${text('videoLabel')}</span><span class="demo-video-preview__destination"><span class="demo-video-preview__brand">${demoYoutubeIcon({ className: 'demo-video-preview__brand-icon', size: 17 })}</span>YouTube</span></a>`;
 
 const render = () => {
+    destroyPreview();
     root.innerHTML = `<main class="installation-page site-container">
       <header class="demo-hero installation-hero"><div class="demo-hero__brand">${renderDemoBrand({ href: '/#top' })}</div><div class="demo-hero__body"><div class="demo-hero__content"><h1>${text('hero')}</h1><p class="demo-hero__text">${text('intro')}</p><div class="demo-hero__actions"><a class="demo-button demo-button--secondary" href="#npm">${demoIcon('modern', { size: 18 })}${text('npm')}</a><a class="demo-button demo-button--primary" href="#standalone">${demoIcon('legacy', { size: 18 })}${text('standaloneLink')}</a></div></div></div>${renderInstallationVideoPreview()}</header>
       <section class="demo-guide-section demo-guide-integration installation-modes" aria-labelledby="installation-modes-title">
@@ -180,8 +200,8 @@ const render = () => {
           <section class="installation-verification" aria-labelledby="installation-verification-title">
             <div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('validation', { size: 24 })}</span><h3 id="installation-verification-title">${text('verify')}</h3></div><span class="demo-guide-badge demo-guide-badge--verification">${text('bothModes')}</span></div>
             <p class="demo-note installation-section-description">${text('verifyText')}</p>
-            <div class="installation-verification__layout"><div class="installation-code-group installation-verification__copy"><span class="demo-guide-code-label">${text('htmlLabel')}</span>${code(`&lt;<span class="syntax-tag">div</span> <span class="syntax-attr">id</span>=<span class="syntax-string">"grid"</span>&gt;&lt;/<span class="syntax-tag">div</span>&gt;`)}</div><div class="installation-code-group installation-verification__example"><span class="demo-guide-code-label">${text('javascriptLabel')}</span>${verificationCode()}</div></div>
-            <a class="installation-guide-link" href="/#getting-started-javascript">${text('guide')} →</a>
+            <div class="installation-verification__layout"><div class="installation-verification__code">${codeGroup(text('htmlLabel'), `&lt;<span class="syntax-tag">div</span> <span class="syntax-attr">id</span>=<span class="syntax-string">"grid"</span>&gt;&lt;/<span class="syntax-tag">div</span>&gt;`)}${codeGroup(text('javascriptLabel'), verificationCode())}</div><div class="installation-preview"><h4>${text('result')}</h4><div class="installation-preview__grid"></div></div></div>
+            <a class="installation-guide-link" href="/docs/${language}/getting-started/quick-start">${demoIcon('guide', { size: 18 })}${text('quickStart')}${demoIcon('arrowRight', { size: 16 })}</a>
           </section>
           <section class="installation-next" aria-labelledby="installation-next-title"><h3 id="installation-next-title">${text('next')}</h3><p class="demo-note">${text('nextText')}</p><nav class="installation-frameworks" aria-label="${text('next')}"><a href="/#getting-started-javascript"><span>JavaScript →</span><small>${text('dedicatedGuide')}</small></a><a href="/#getting-started-react"><span>React →</span><small>${text('dedicatedGuide')}</small></a><a href="/vue/"><span>Vue →</span><small>${text('frameworkOverview')}</small></a><a href="/#framework-integrations"><span>Angular →</span><small>${text('frameworkOverview')}</small></a></nav></section>
       </section>
@@ -189,6 +209,7 @@ const render = () => {
     document.documentElement.lang = language;
     document.title = text('title');
     document.querySelector('meta[name="description"]')?.setAttribute('content', text('description'));
+    mountPreview();
 };
 render();
 const footerHost = document.createElement('div');

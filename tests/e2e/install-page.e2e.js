@@ -88,21 +88,25 @@ test('shows the English installation flow and its links', async ({ page }) => {
     await expect(page.locator('.installation-page a[href*="amb-grid-legacy-0.7.0.zip"]')).toHaveCount(0);
 
     const verification = page.locator('.installation-verification');
-    await expect(verification.getByRole('heading', { name: 'Verify the installation' })).toBeVisible();
+    await expect(verification.getByRole('heading', { name: 'Create your first grid' })).toBeVisible();
     await expect(verification.locator('.installation-section-header .demo-guide-mode-card__icon svg')).toBeVisible();
     await expect(verification.locator('.installation-section-header .demo-guide-badge')).toHaveText('Both modes');
     await expect(verification).toContainText('After loading AMB Grid');
-    await expect(verification).toContainText('component lifecycle.');
+    await expect(verification).toContainText('create the HTML container before initializing the grid');
     await expect(verification.locator(':scope > .installation-section-description')).toBeVisible();
-    expect(await verification.locator('.installation-verification__layout').evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length)).toBe(1);
-    await expect(verification.locator('.installation-verification__copy .demo-guide-code-label')).toHaveText('HTML');
-    await expect(verification.locator('.installation-verification__example .demo-guide-code-label')).toHaveText('JavaScript');
+    await expect(verification.locator('.installation-verification__code .demo-guide-code-label')).toHaveText(['HTML', 'JavaScript']);
+    await expect(verification.locator('.installation-verification__code [data-copy-code]')).toHaveCount(2);
     await expect(verification.locator('pre').first()).toContainText('<div id="grid"></div>');
     await expect(verification.locator('pre').last()).toContainText('AMB.table');
     await expect(verification.locator('pre .syntax-api').first()).toBeVisible();
     await expect(verification.locator('pre').last()).not.toContainText('AMB.editors');
     await expect(verification.locator('pre').last()).not.toContainText('AMB.formatters');
-    await expect(verification.getByRole('link', { name: 'Continue with the JavaScript guide →' })).toHaveAttribute('href', '/#getting-started-javascript');
+    await expect(verification.getByRole('link', { name: 'Continue to the Quick Start guide' })).toHaveAttribute('href', '/docs/en/getting-started/quick-start');
+    await expect(verification.locator('.installation-preview__grid .tabulator-col-title')).toHaveText(['ID', 'Name']);
+    await expect(verification.locator('.installation-preview__grid .tabulator-row')).toHaveCount(2);
+    await expect(verification.locator('.installation-preview .amb-toolbar')).toHaveCount(0);
+    await expect(verification.locator('.installation-preview__grid')).toContainText('Notebook');
+    await expect(verification.locator('.installation-preview__grid')).toContainText('Monitor');
     expect(await verification.evaluate(element => Array.from(element.children).map(child => child.className))).toEqual(['installation-section-header', 'demo-note installation-section-description', 'installation-verification__layout', 'installation-guide-link']);
     await expect(page.locator('.installation-frameworks a')).toHaveCount(4);
     await expect(page.locator('.installation-frameworks a').nth(0)).toHaveAttribute('href', '/#getting-started-javascript');
@@ -142,10 +146,27 @@ test('shows the Italian ZIP instructions and verification container', async ({ p
     await expect(page.locator('#npm')).toContainText('Il pacchetto non risulta ancora pubblicato su npm.');
     await expect(page.locator('.installation-verification pre').first()).toContainText('<div id="grid"></div>');
     await expect(page.locator('.installation-verification')).toContainText('Dopo aver caricato AMB Grid');
+    await expect(page.locator('.installation-verification').getByRole('heading', { name: 'Crea la tua prima griglia' })).toBeVisible();
+    await expect(page.locator('.installation-preview__grid .tabulator-col-title')).toHaveText(['ID', 'Nome']);
+    await expect(page.locator('.installation-verification').getByRole('link', { name: 'Continua con la guida Avvio rapido' })).toHaveAttribute('href', '/docs/it/getting-started/quick-start');
     await expect(page.locator('.installation-verification .demo-guide-badge')).toHaveText('Entrambe le modalità');
     await expect(page.locator('.installation-next').getByRole('heading', { name: 'AMB Grid è pronta.' })).toBeVisible();
     await expect(page.locator('.installation-frameworks small')).toHaveText(['Guida dedicata', 'Guida dedicata', 'Panoramica framework', 'Panoramica framework']);
     await expect(page.locator('.installation-next .demo-note')).toHaveText('Ora puoi continuare con la guida specifica per il tuo ambiente di sviluppo.');
+});
+
+test('replaces the preview on language changes without duplicate grids', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'en'));
+    await page.goto('/install/');
+    const preview = page.locator('.installation-preview__grid');
+    await expect(preview.locator('.tabulator-row')).toHaveCount(2);
+    for (const language of ['it', 'en', 'it']) {
+        await page.locator(`[data-language-set="${language}"]`).first().click();
+        await expect(preview.locator('.tabulator-col-title')).toHaveText(['ID', language === 'it' ? 'Nome' : 'Name']);
+        await expect(page.locator('.installation-preview .tabulator')).toHaveCount(1);
+        await expect(preview.locator('.tabulator-row')).toHaveCount(2);
+        await expect(page.locator('.installation-verification pre').last()).toContainText(language === 'it' ? "'Nome'" : "'Name'");
+    }
 });
 
 test('copies the exact installation command and reports success', async ({ page }) => {
@@ -168,7 +189,7 @@ test('aligns the sections and adapts their columns from desktop to mobile', asyn
     await expect(panel.locator(':scope > *')).toHaveCount(5);
     for (const width of [1920, 1366, 900, 899, 768, 375]) {
         await page.setViewportSize({ width, height: 812 });
-        for (const selector of ['#npm', '#standalone']) {
+        for (const selector of ['#npm', '#standalone', '.installation-verification__layout']) {
             const columns = await panel.locator(selector).evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).map(Number.parseFloat));
             expect(columns).toHaveLength(width >= 900 ? 2 : 1);
             if (width >= 900) expect(columns[0] / (columns[0] + columns[1])).toBeCloseTo(0.45, 2);

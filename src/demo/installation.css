@@ -27,6 +27,11 @@
 .installation-verification .demo-guide-badge--verification { background: #eef3f8; border-color: #c7d6e6; color: #10233f; }
 .installation-mode__summary, .installation-mode__content, .installation-mode__details, .installation-verification__layout > * { min-width: 0; }
 .installation-mode__content, .installation-verification__layout { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.installation-verification__layout { gap: 32px; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+.installation-verification__code { display: grid; gap: 18px; min-width: 0; align-content: start; }
+.installation-preview { background: #f8fbff; border: 1px solid #c7d6e6; border-radius: 12px; min-width: 0; padding: 20px; }
+.installation-preview h4 { color: #10233f; font-size: 18px; font-weight: 700; margin: 0 0 16px; }
+.installation-preview__grid { min-width: 0; width: 100%; }
 .installation-verification .installation-section-description { margin-bottom: 20px; }
 .installation-benefits, .installation-archive, .installation-steps { list-style: none; margin: 0; padding: 0; }
 .installation-benefits { display: grid; gap: 8px; margin-top: 18px; }
@@ -57,7 +62,8 @@
 .installation-steps > li { align-items: start; color: #40566f; display: grid; font-size: 16px; gap: 12px; grid-template-columns: 28px minmax(0, 1fr); line-height: 1.6; }
 .installation-step-number { align-items: center; background: #e8f7f3; border-radius: 50%; color: #0b6c5c; display: inline-flex; font-weight: 700; height: 28px; justify-content: center; width: 28px; }
 .installation-steps .installation-code-group { margin-top: 12px; }
-.installation-guide-link { display: inline-block; margin-top: 18px; }
+.installation-guide-link { align-items: center; color: #164a78; display: inline-flex; font-size: 15px; font-weight: 700; gap: 8px; margin-top: 20px; }
+.installation-guide-link:hover { color: #1d5f99; text-decoration: underline; }
 .installation-guide-link:focus-visible, .installation-frameworks a:focus-visible, .installation-download:focus-visible { outline: 2px solid #1d5f99; outline-offset: 3px; }
 .installation-next { background: #f8fafc; }
 .installation-next h3 { color: #10233f; font-size: 22px; font-weight: 700; line-height: 1.2; margin: 0 0 8px; }
@@ -66,7 +72,7 @@
 .installation-frameworks a { border: 1px solid #c7d6e6; border-radius: 10px; color: #1d5f99; display: flex; flex: 0 1 190px; flex-direction: column; font-size: 14px; font-weight: 700; justify-content: center; min-height: 58px; padding: 8px 14px; text-decoration: none; }
 .installation-frameworks small { color: #63758a; font-size: 11px; font-weight: 500; margin-top: 3px; }
 .installation-frameworks a:hover { background: #fff; }
-@media (max-width: 1100px) { .installation-page { width: min(calc(100% - 32px), 1680px); } .installation-mode, .installation-verification, .installation-next { padding: 24px; } .installation-mode { gap: 24px; } }
-@media (max-width: 899px) { .installation-mode { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 600px) { .installation-page { padding-bottom: 28px; width: calc(100% - 24px); } .installation-hero { padding: 20px; } .installation-hero h1 { font-size: 32px; } .installation-modes { gap: 16px; margin-top: 16px; } .installation-modes__intro h2 { font-size: 26px; } .installation-mode, .installation-verification, .installation-next { padding: 18px; } .installation-frameworks a { flex: 1 1 160px; } }
+@media (max-width: 1100px) { .installation-page { width: min(calc(100% - 32px), 1680px); } .installation-mode, .installation-verification, .installation-next { padding: 24px; } .installation-mode, .installation-verification__layout { gap: 24px; } }
+@media (max-width: 899px) { .installation-mode, .installation-verification__layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .installation-page { padding-bottom: 28px; width: calc(100% - 24px); } .installation-hero { padding: 20px; } .installation-hero h1 { font-size: 32px; } .installation-modes { gap: 16px; margin-top: 16px; } .installation-modes__intro h2 { font-size: 26px; } .installation-mode, .installation-verification, .installation-next { padding: 18px; } .installation-preview { padding: 14px; } .installation-frameworks a { flex: 1 1 160px; } }
 @media (hover: none), (pointer: coarse) { .installation-copy { height: 44px; width: 44px; } }

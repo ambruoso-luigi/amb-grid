@@ -48,7 +48,7 @@ describe('installation page', () => {
             'Extract the ZIP into ./vendor/amb-grid/',
             'id</span>=<span class="syntax-string">"grid"',
             String.raw`Verifica l\'installazione`, 'Verify the installation',
-            'installation-verification__copy', 'installation-verification__example',
+            'installation-verification__code', 'installation-preview__grid',
             'frameworkOverview', 'Panoramica framework', 'Framework overview',
             'nextText: \'Ora puoi continuare con la guida specifica per il tuo ambiente di sviluppo.\'',
             'nextText: \'You can now continue with the guide for your development environment.\'',
@@ -78,7 +78,7 @@ describe('installation page', () => {
         expect(css).not.toContain('.installation-modes__panel');
         expect(css).toContain('width: min(calc(100% - 48px), 1680px)');
         expect(css).toContain('grid-template-columns: minmax(0, 45fr) minmax(0, 55fr)');
-        expect(css).toContain('@media (max-width: 899px) { .installation-mode { grid-template-columns: minmax(0, 1fr); } }');
+        expect(css).toContain('@media (max-width: 899px) { .installation-mode, .installation-verification__layout { grid-template-columns: minmax(0, 1fr); } }');
         expect(css).toContain('.installation-mode, .installation-verification, .installation-next { background: #fff;');
         expect(css).toContain('scroll-margin-top: calc(var(--installation-navbar-height, 69px) + 16px)');
         expect(css).toContain('.installation-modes__intro .demo-kicker {');
@@ -87,5 +87,16 @@ describe('installation page', () => {
         expect(css).toContain('.installation-page .demo-guide-code-label {');
         expect(css).not.toMatch(/^\.demo-guide-mode-card\s*\{/m);
         expect(css).not.toMatch(/^\.demo-code-block\s*\{/m);
+    });
+
+    test('mounts and disposes the localized preview with the public grid API', () => {
+        const source = read('src/demo/installation.js');
+        expect(source).toContain("import { AMB } from '../index.js'");
+        expect(source).toContain('selector: host, toolbar: false');
+        expect(source).toContain("title: text('nameColumn'), field: 'name'");
+        expect(source).toContain('grid?.destroy()');
+        expect(source.indexOf('    destroyPreview();', source.indexOf('const render ='))).toBeLessThan(source.indexOf('root.innerHTML ='));
+        expect(source).toContain("window.addEventListener('pagehide', destroyPreview)");
+        expect(source).toContain("window.addEventListener('pageshow'");
     });
 });
