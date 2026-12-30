@@ -23,30 +23,29 @@ describe('installation page', () => {
         expect(css).toMatch(/\.installation-page\s*\{[^}]*padding:\s*0 0 48px/);
     });
 
-    test('keeps installation content in one panel with the published release', () => {
+    test('keeps independent installation sections and the published release', () => {
         const source = read('src/demo/installation.js');
         const css = read('src/demo/installation.css');
         const developmentVersion = JSON.parse(read('package.json')).version;
         for (const fragment of [
             'Due modalità, una sola API', 'Two modes, one API',
-            'demo-guide-integration installation-modes', 'installation-modes__panel',
+            'demo-guide-integration installation-modes',
             'installation-mode installation-mode--modern', 'installation-mode installation-mode--legacy',
             "demoIcon('modern'", "demoIcon('legacy'", "demoIcon('validation'",
-            'installation-mode__content--modern', 'installation-mode__content--standalone', 'installation-verification__layout',
+            'installation-mode__content--modern', 'installation-mode__details', 'installation-verification__layout',
             'installation-code-group', 'installation-section-description',
             'installation-section-header', 'installation-section-header__identity',
             'bothModes: \'Entrambe le modalità\'', 'bothModes: \'Both modes\'',
-            'Modern JavaScript / npm', 'Browser / standalone',
+            'Modern JavaScript / npm', 'Standalone / UMD',
             'npm install', "'amb-grid/style.css'", './vendor/amb-grid/amb-grid.css',
-            './vendor/amb-grid/amb-grid.umd.js', 'demo-guide-mode-note',
+            './vendor/amb-grid/amb-grid.umd.js', 'installation-steps',
             "publishedReleaseVersion = '0.6.0'", 'amb-grid-legacy-${publishedReleaseVersion}.zip',
-            'GitHub Release ${releaseTag}', 'Contenuto ZIP', 'ZIP contents',
-            'amb-grid/', '├── amb-grid.umd.js', '├── amb-grid.css',
-            '├── README.md', '├── LICENSE', '└── VERSION.txt',
+            'GitHub Release ${releaseTag}', 'Contenuto dell’archivio disponibile', 'Contents of the available archive',
+            'amb-grid.umd.js', 'amb-grid.css', 'README.md', 'LICENSE', 'VERSION.txt',
             'installation-download', 'installation-all-releases',
             'https://github.com/ambruoso-luigi/amb-grid/releases',
-            'assetPlacement', 'Estrai lo ZIP nella cartella ./vendor/',
-            'Extract the ZIP into ./vendor/',
+            'step1', 'Estrai lo ZIP in ./vendor/amb-grid/',
+            'Extract the ZIP into ./vendor/amb-grid/',
             'id</span>=<span class="syntax-string">"grid"',
             String.raw`Verifica l\'installazione`, 'Verify the installation',
             'installation-verification__copy', 'installation-verification__example',
@@ -66,7 +65,7 @@ describe('installation page', () => {
         expect(source).not.toContain('demo-guide-classic-layout');
         expect(source).not.toContain('demo-guide-mode-card demo-guide-mode-card--');
         expect(source).not.toContain('installation-mode__number');
-        expect(source.indexOf('installation-modes__panel')).toBeLessThan(source.indexOf('installation-modes__intro'));
+        expect(source).not.toContain('installation-modes__panel');
         expect(source.indexOf('installation-modes__intro')).toBeLessThan(source.indexOf('id="npm"'));
         expect(source.indexOf('id="npm"')).toBeLessThan(source.indexOf('id="standalone"'));
         expect(source.indexOf('id="standalone"')).toBeLessThan(source.indexOf('class="installation-verification"'));
@@ -76,24 +75,16 @@ describe('installation page', () => {
         expect(source).toContain('AMB Grid is framework-agnostic.');
         expect(source).toContain('Dopo aver caricato AMB Grid');
         expect(source).toContain('After loading AMB Grid');
-        expect(css).toContain('.installation-modes__panel { background: #fff; border:');
-        expect(css).toContain('.installation-modes { margin-inline: auto; max-width: 1100px;');
-        expect(css).not.toMatch(/\.installation-page\s*\{[^}]*max-width:\s*1100px/);
-        expect(css).not.toMatch(/\.installation-hero\s*\{[^}]*max-width:\s*1100px/);
+        expect(css).not.toContain('.installation-modes__panel');
+        expect(css).toContain('width: min(calc(100% - 48px), 1680px)');
+        expect(css).toContain('grid-template-columns: minmax(0, 45fr) minmax(0, 55fr)');
+        expect(css).toContain('@media (max-width: 899px) { .installation-mode { grid-template-columns: minmax(0, 1fr); } }');
+        expect(css).toContain('.installation-mode, .installation-verification, .installation-next { background: #fff;');
+        expect(css).toContain('scroll-margin-top: calc(var(--installation-navbar-height, 69px) + 16px)');
         expect(css).toContain('.installation-modes__intro .demo-kicker {');
-        expect(css).toContain('.installation-modes__intro .demo-note {');
-        expect(css).toContain('.installation-mode, .installation-verification { border-bottom:');
-        expect(css).toContain('.installation-mode--modern { --mode-accent: var(--amb-site-blue-strong)');
-        expect(css).toContain('.installation-mode--legacy { --mode-accent: #16806f');
-        expect(css).toContain('.installation-verification { --mode-accent: var(--amb-site-navy)');
-        expect(css).toContain('.installation-mode__content, .installation-verification__layout { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }');
-        expect(css).not.toContain('grid-template-columns: minmax(0, 42fr)');
-        expect(css).not.toContain('@media (max-width: 900px)');
-        expect(css).toContain('.installation-mode__details .installation-code-group + .installation-code-group { margin-top: 18px; }');
-        expect(css).not.toContain('.installation-mode__content--modern .installation-code-group + .installation-code-group');
+        expect(css).toContain('.installation-modes__intro .demo-note, .installation-section-description {');
         expect(css).toContain('flex: 0 1 190px');
         expect(css).toContain('.installation-page .demo-guide-code-label {');
-        expect(css).toContain('.installation-bundle .demo-code-block { font-size: 12px;');
         expect(css).not.toMatch(/^\.demo-guide-mode-card\s*\{/m);
         expect(css).not.toMatch(/^\.demo-code-block\s*\{/m);
     });

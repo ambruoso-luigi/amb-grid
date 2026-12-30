@@ -7,22 +7,23 @@ test('shows the English installation flow and its links', async ({ page }) => {
     await expect(page.locator('#site-navbar')).toBeVisible();
     await expect(hero.locator('.demo-brand__logo')).toBeVisible();
     await expect(hero.getByRole('heading', { name: 'Install AMB Grid' })).toBeVisible();
-    await expect(hero.locator('.demo-hero__text')).toContainText('Use npm in modern projects');
+    await expect(hero.locator('.demo-hero__text')).toContainText('Use npm / ESM when the package is available');
     await expect(hero.getByRole('link', { name: 'npm / ESM' })).toHaveAttribute('href', '#npm');
-    await expect(hero.getByRole('link', { name: 'Download standalone bundle' })).toHaveAttribute('href', '#standalone');
+    await expect(hero.getByRole('link', { name: 'Standalone installation' })).toHaveAttribute('href', '#standalone');
     await expect(page.locator('.installation-video-preview')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=2qhXHt0Upps');
     expect(await page.locator('.installation-page').evaluate(element => getComputedStyle(element).paddingLeft)).toBe('0px');
     expect(await page.locator('.installation-page').evaluate(element => getComputedStyle(element).paddingRight)).toBe('0px');
 
     await expect(page.getByText('Two modes, one API')).toBeVisible();
     await expect(page.getByText('AMB Grid is framework-agnostic.', { exact: false })).toBeVisible();
-    const panel = page.locator('.installation-modes__panel');
+    const panel = page.locator('.installation-modes');
+    await expect(page.locator('.installation-modes__panel')).toHaveCount(0);
     await expect(panel).toBeVisible();
     await expect(panel.locator(':scope > *')).toHaveCount(5);
     await expect(panel.locator(':scope > .installation-modes__intro')).toContainText('Two modes, one API');
     const intro = panel.locator('.installation-modes__intro');
-    expect(Number.parseFloat(await intro.locator('.demo-kicker').evaluate(element => getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(14);
-    expect(Number.parseFloat(await intro.locator('.demo-note').evaluate(element => getComputedStyle(element).maxWidth))).toBeGreaterThanOrEqual(950);
+    expect(Number.parseFloat(await intro.locator('.demo-kicker').evaluate(element => getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(13);
+    await expect(intro.getByRole('heading', { name: 'Choose how to install AMB Grid' })).toBeVisible();
     await expect(panel.locator(':scope > .installation-mode')).toHaveCount(2);
     await expect(panel.locator(':scope > .installation-mode').nth(0)).toHaveAttribute('id', 'npm');
     await expect(panel.locator(':scope > .installation-mode').nth(1)).toHaveAttribute('id', 'standalone');
@@ -33,14 +34,11 @@ test('shows the English installation flow and its links', async ({ page }) => {
     const standalone = page.locator('#standalone');
     await expect(page.locator('.installation-mode__number')).toHaveCount(0);
     expect(await modern.evaluate((element, other) => element.compareDocumentPosition(document.querySelector(other)) & Node.DOCUMENT_POSITION_FOLLOWING, '#standalone')).toBeTruthy();
-    expect(await panel.evaluate(element => getComputedStyle(element).boxShadow)).not.toBe('none');
-    expect(await modern.evaluate(element => getComputedStyle(element).boxShadow)).toBe('none');
-    expect(await standalone.evaluate(element => getComputedStyle(element).boxShadow)).toBe('none');
-    for (const section of [panel.locator('.installation-verification'), panel.locator('.installation-next')]) {
-        expect(await section.evaluate(element => getComputedStyle(element).boxShadow)).toBe('none');
+    for (const section of [modern, standalone, panel.locator('.installation-verification'), panel.locator('.installation-next')]) {
+        expect(await section.evaluate(element => getComputedStyle(element).boxShadow)).not.toBe('none');
     }
     await expect(modern.getByRole('heading', { name: 'Modern JavaScript / npm' })).toBeVisible();
-    await expect(standalone.getByRole('heading', { name: 'Browser / standalone' })).toBeVisible();
+    await expect(standalone.getByRole('heading', { name: 'Standalone / UMD' })).toBeVisible();
     await expect(modern.locator('.installation-section-header .demo-guide-mode-card__icon svg')).toBeVisible();
     await expect(standalone.locator('.installation-section-header .demo-guide-mode-card__icon svg')).toBeVisible();
     await expect(modern.locator('.installation-section-header .demo-guide-badge')).toHaveText('npm + ESM');
@@ -48,21 +46,21 @@ test('shows the English installation flow and its links', async ({ page }) => {
     for (const section of [modern, standalone]) {
         expect(await section.locator('.installation-mode__content').evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length)).toBe(1);
     }
-    await expect(modern.locator(':scope > .installation-section-description')).toContainText('The natural choice');
-    await expect(standalone.locator(':scope > .installation-section-description')).toContainText('For browser pages');
+    await expect(modern.locator('.installation-mode__summary .installation-section-description')).toContainText('Integrate AMB Grid');
+    await expect(standalone.locator('.installation-mode__summary .installation-section-description')).toContainText('For traditional HTML');
     await expect(modern.locator('.installation-code-group')).toHaveCount(2);
-    await expect(modern.locator('.installation-code-group').nth(0).locator('.demo-guide-code-label')).toHaveText('Install');
-    await expect(modern.locator('.installation-code-group').nth(1).locator('.demo-guide-code-label')).toHaveText('Import');
-    await expect(standalone.locator('.installation-mode__content--standalone > .installation-bundle')).toHaveCount(1);
-    await expect(standalone.locator('.installation-mode__content--standalone > .installation-mode__details')).toHaveCount(1);
-    expect(await standalone.locator('.installation-mode__content--standalone').evaluate(element => Array.from(element.children).map(child => child.className))).toEqual(['installation-bundle', 'installation-mode__details']);
+    await expect(modern.locator('.installation-code-group').nth(0).locator('.demo-guide-code-label')).toHaveText('Terminal');
+    await expect(modern.locator('.installation-code-group').nth(1).locator('.demo-guide-code-label')).toHaveText('JavaScript / TypeScript');
+    await expect(standalone.locator(':scope > .installation-bundle')).toHaveCount(1);
+    await expect(standalone.locator(':scope > .installation-mode__details')).toHaveCount(1);
+    await expect(standalone.locator('.installation-steps > li')).toHaveCount(3);
     for (const label of await page.locator('.installation-page .demo-guide-code-label').all()) {
         const style = await label.evaluate(element => {
             const computed = getComputedStyle(element);
-            return { background: computed.backgroundColor, radius: computed.borderRadius, fontSize: Number.parseFloat(computed.fontSize) };
+            return { background: computed.backgroundColor, padding: computed.padding, fontSize: Number.parseFloat(computed.fontSize) };
         });
         expect(style.background).toBe('rgba(0, 0, 0, 0)');
-        expect(style.radius).toBe('0px');
+        expect(style.padding).toBe('0px');
         expect(style.fontSize).toBeGreaterThanOrEqual(13);
     }
     await expect(modern.locator('pre').first()).toContainText('npm install amb-grid');
@@ -71,21 +69,22 @@ test('shows the English installation flow and its links', async ({ page }) => {
     await expect(modern.locator('pre .syntax-keyword').first()).toBeVisible();
     await expect(standalone.locator('.installation-mode__details pre').first()).toContainText('amb-grid.css');
     await expect(standalone.locator('.installation-mode__details pre').first()).toContainText('amb-grid.umd.js');
-    await expect(standalone.locator('.installation-mode__details pre').last()).toContainText('AMB.table');
+    await expect(standalone.locator('.installation-steps')).toContainText('Use the global AMB variable');
+    await expect(standalone.getByRole('link', { name: 'Go to the first example →' })).toHaveAttribute('href', '/#getting-started-javascript');
     await expect(standalone.locator('.installation-mode__details pre .syntax-tag').first()).toBeVisible();
-    await expect(standalone.locator('.demo-guide-mode-note')).toBeVisible();
     const bundle = standalone.locator('.installation-bundle');
-    const download = bundle.getByRole('link', { name: 'Download standalone bundle →' });
+    const download = bundle.getByRole('link', { name: 'Download standalone bundle' });
     await expect(download).toBeVisible();
-    await expect(download).toHaveClass(/demo-button--primary/);
+    await expect(download).toHaveClass(/installation-download/);
     await expect(download).toHaveAttribute('href', /releases\/download\/v0\.6\.0\/amb-grid-legacy-0\.6\.0\.zip$/);
     await expect(bundle).toContainText('amb-grid-legacy-0.6.0.zip');
     await expect(bundle).toContainText('GitHub Release v0.6.0');
     await expect(bundle.getByRole('link', { name: 'View all releases on GitHub →' })).toHaveAttribute('href', 'https://github.com/ambruoso-luigi/amb-grid/releases');
-    await expect(bundle).toContainText('Extract the ZIP into ./vendor/');
-    await expect(bundle.getByRole('heading', { name: 'ZIP contents' })).toBeVisible();
-    await expect(bundle.locator('pre')).toHaveText('amb-grid/\n├── amb-grid.umd.js\n├── amb-grid.css\n├── README.md\n├── LICENSE\n└── VERSION.txt');
-    expect(Number.parseFloat(await bundle.locator('pre').evaluate(element => getComputedStyle(element).fontSize))).toBeLessThanOrEqual(13);
+    await expect(standalone.locator('.installation-steps')).toContainText('Extract the ZIP into ./vendor/amb-grid/');
+    await expect(bundle.getByRole('heading', { name: 'Contents of the available archive' })).toBeVisible();
+    await expect(bundle.locator('.installation-archive li code')).toHaveText(['amb-grid.umd.js', 'amb-grid.css', 'README.md', 'LICENSE', 'VERSION.txt']);
+    await expect(bundle).toContainText('TABULATOR-LICENSE.txt');
+    await expect(bundle).toContainText('VIEWERJS-LICENSE.txt');
     await expect(page.locator('.installation-page a[href*="amb-grid-legacy-0.7.0.zip"]')).toHaveCount(0);
 
     const verification = page.locator('.installation-verification');
@@ -119,7 +118,8 @@ test('shows the English installation flow and its links', async ({ page }) => {
         return { minHeight: computed.minHeight, padding: computed.padding, radius: computed.borderRadius, fontSize: computed.fontSize };
     }));
     expect(linkStyles.every(style => JSON.stringify(style) === JSON.stringify(linkStyles[0]))).toBe(true);
-    await expect(page.getByText('Package not yet published on npm.')).toHaveCount(0);
+    await expect(modern).toContainText('The package is not currently listed on npm.');
+    await expect(modern.getByRole('link', { name: 'Package availability and details on npm →' })).toHaveAttribute('href', 'https://www.npmjs.com/package/amb-grid');
     await expect(page.locator('.installation-page').getByText('coming soon')).toHaveCount(0);
 
     await hero.getByRole('link', { name: 'npm / ESM' }).click();
@@ -133,10 +133,13 @@ test('shows the Italian ZIP instructions and verification container', async ({ p
     await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'it'));
     await page.goto('/install/');
     const standalone = page.locator('#standalone');
-    await expect(standalone.getByRole('link', { name: 'Scarica bundle standalone →' })).toBeVisible();
+    await expect(page.locator('.installation-hero .demo-hero__text')).toContainText('Usa npm / ESM quando il pacchetto è disponibile');
+    await expect(page.locator('.installation-hero').getByRole('link', { name: 'Installazione standalone' })).toHaveAttribute('href', '#standalone');
+    await expect(standalone.getByRole('link', { name: 'Scarica bundle standalone' })).toBeVisible();
     await expect(standalone.getByRole('link', { name: 'Vedi tutte le release su GitHub →' })).toBeVisible();
-    await expect(standalone.getByRole('heading', { name: 'Contenuto ZIP' })).toBeVisible();
-    await expect(standalone.locator('.installation-asset-placement')).toContainText('Estrai lo ZIP nella cartella ./vendor/');
+    await expect(standalone.getByRole('heading', { name: 'Contenuto dell’archivio disponibile' })).toBeVisible();
+    await expect(standalone.locator('.installation-steps')).toContainText('Estrai lo ZIP in ./vendor/amb-grid/');
+    await expect(page.locator('#npm')).toContainText('Il pacchetto non risulta ancora pubblicato su npm.');
     await expect(page.locator('.installation-verification pre').first()).toContainText('<div id="grid"></div>');
     await expect(page.locator('.installation-verification')).toContainText('Dopo aver caricato AMB Grid');
     await expect(page.locator('.installation-verification .demo-guide-badge')).toHaveText('Entrambe le modalità');
@@ -145,25 +148,51 @@ test('shows the Italian ZIP instructions and verification container', async ({ p
     await expect(page.locator('.installation-next .demo-note')).toHaveText('Ora puoi continuare con la guida specifica per il tuo ambiente di sviluppo.');
 });
 
-test('keeps the guide centered and every section vertical from desktop to mobile', async ({ page }) => {
+test('copies the exact installation command and reports success', async ({ page }) => {
+    await page.addInitScript(() => {
+        localStorage.setItem('amb-grid-demo-language', 'en');
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+            writeText: async value => { window.__copiedInstallationText = value; }
+        } });
+    });
     await page.goto('/install/');
-    const panel = page.locator('.installation-modes__panel');
+    const group = page.locator('#npm .installation-code-group').first();
+    await group.getByRole('button', { name: 'Copy code' }).click();
+    await expect(group.getByRole('status')).toHaveText('Copied');
+    expect(await page.evaluate(() => window.__copiedInstallationText)).toBe('npm install amb-grid');
+});
+
+test('aligns the sections and adapts their columns from desktop to mobile', async ({ page }) => {
+    await page.goto('/install/');
+    const panel = page.locator('.installation-modes');
     await expect(panel.locator(':scope > *')).toHaveCount(5);
-    for (const width of [1920, 1366, 768, 375]) {
+    for (const width of [1920, 1366, 900, 899, 768, 375]) {
         await page.setViewportSize({ width, height: 812 });
-        for (const selector of ['#npm .installation-mode__content', '#standalone .installation-mode__content', '.installation-verification__layout']) {
-            expect(await panel.locator(selector).evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length)).toBe(1);
+        for (const selector of ['#npm', '#standalone']) {
+            const columns = await panel.locator(selector).evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).map(Number.parseFloat));
+            expect(columns).toHaveLength(width >= 900 ? 2 : 1);
+            if (width >= 900) expect(columns[0] / (columns[0] + columns[1])).toBeCloseTo(0.45, 2);
         }
         const geometry = await page.evaluate(() => {
             const guide = document.querySelector('.installation-modes').getBoundingClientRect();
             const hero = document.querySelector('.installation-hero').getBoundingClientRect();
-            return { guideWidth: guide.width, guideLeft: guide.left, guideRight: guide.right, heroWidth: hero.width, viewportWidth: window.innerWidth };
+            const sections = [...document.querySelectorAll('.installation-mode, .installation-verification, .installation-next')].map(element => {
+                const rect = element.getBoundingClientRect();
+                return { left: rect.left, right: rect.right };
+            });
+            return { guideWidth: guide.width, guideLeft: guide.left, guideRight: guide.right, heroLeft: hero.left, heroRight: hero.right, viewportWidth: window.innerWidth, sections };
         });
-        expect(geometry.guideWidth).toBeLessThanOrEqual(1101);
+        expect(geometry.guideWidth).toBeLessThanOrEqual(1680);
+        if (width === 1920) expect(geometry.guideWidth).toBe(1680);
         expect(Math.abs(geometry.guideLeft - (geometry.viewportWidth - geometry.guideRight))).toBeLessThanOrEqual(1);
-        if (width === 1920) expect(geometry.heroWidth).toBeGreaterThan(geometry.guideWidth);
+        expect(Math.abs(geometry.guideLeft - geometry.heroLeft)).toBeLessThanOrEqual(1);
+        expect(Math.abs(geometry.guideRight - geometry.heroRight)).toBeLessThanOrEqual(1);
+        for (const section of geometry.sections) {
+            expect(Math.abs(section.left - geometry.heroLeft)).toBeLessThanOrEqual(1);
+            expect(Math.abs(section.right - geometry.heroRight)).toBeLessThanOrEqual(1);
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     }
-    await expect(page.locator('#standalone .installation-bundle pre')).toBeVisible();
+    await expect(page.locator('#standalone .installation-archive')).toBeVisible();
     expect(await page.locator('#standalone .installation-mode__details pre').first().evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
 });
