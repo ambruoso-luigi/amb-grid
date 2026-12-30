@@ -36,6 +36,15 @@ jobs:
       - name: Build checked documentation
         run: npm --prefix documentation run build && node scripts/sync-documentation.mjs
 
+      - name: Stage documentation distribution
+        run: node scripts/stage-documentation.mjs
+
+      - name: Install documentation browser
+        run: npx playwright install --with-deps chrome
+
+      - name: Verify compiled documentation in browser
+        run: npx playwright test --config documentation/playwright.config.mjs
+
   test-and-build:
     runs-on: ubuntu-latest
     strategy:
