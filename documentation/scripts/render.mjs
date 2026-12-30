@@ -14,8 +14,8 @@ const decodeCodeEntities = text => text.replace(/&(?:amp|lt|gt|quot|#39|#\d+|#x[
 });
 export const description = text => String(text ?? '').replace(/\r\n?/g, '\n').trim()
   .split(/(<code>[^<]*<\/code>|\x60[^\x60\n]+\x60)/g).map(part => {
-    if (part.startsWith('<code>') && part.endsWith('</code>')) return code(decodeCodeEntities(part.slice(6, -7)));
-    if (part.startsWith('\x60') && part.endsWith('\x60')) return code(part.slice(1, -1));
+    if (/^<code>[^<]*<\/code>$(?![\s\S])/.test(part)) return code(decodeCodeEntities(part.slice(6, -7)));
+    if (/^\x60[^\x60\n]+\x60$(?![\s\S])/.test(part)) return code(part.slice(1, -1));
     return escape(part);
   }).join('');
 const source = item => `https://github.com/ambruoso-luigi/amb-grid/blob/main/${item.source}#L${item.line}`;
