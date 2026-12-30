@@ -442,7 +442,7 @@ closed viene emesso una volta dopo la pulizia del contesto, anche durante la dis
 
 #### Valore restituito
 
-<code>() =&gt; void</code> — Funzione di disiscrizione idempotente. TypeScript: &lt;code&gt;() =&amp;gt; void&lt;/code&gt;.
+<code>() =&gt; void</code> — Funzione di disiscrizione idempotente. TypeScript: <code>() =&gt; void</code>.
 
 #### Approfondimenti
 

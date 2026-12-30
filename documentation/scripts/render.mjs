@@ -3,8 +3,21 @@ import { posix } from 'node:path';
 
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('|', '&#124;');
 const code = text => `<code>${escape(text).replaceAll('`', '&#96;')}</code>`;
+// JSDoc's TypeScript adapter emits encoded text inside plain <code> tags.
+// Decode only that fragment, then escape it again as code; never trust HTML.
+const decodeCodeEntities = text => text.replace(/&(?:amp|lt|gt|quot|#39|#\d+|#x[0-9a-f]+);/gi, entity => {
+  const named = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+  if (Object.hasOwn(named, entity.toLowerCase())) return named[entity.toLowerCase()];
+  const numeric = entity.slice(2, -1);
+  const value = numeric[0].toLowerCase() === 'x' ? Number.parseInt(numeric.slice(1), 16) : Number.parseInt(numeric, 10);
+  return value >= 0 && value <= 0x10ffff && !(value >= 0xd800 && value <= 0xdfff) ? String.fromCodePoint(value) : entity;
+});
 export const description = text => String(text ?? '').replace(/\r\n?/g, '\n').trim()
-  .split(/(`[^`\n]+`)/g).map(part => part.startsWith('`') && part.endsWith('`') ? code(part.slice(1, -1)) : escape(part)).join('');
+  .split(/(<code>[^<]*<\/code>|\x60[^\x60\n]+\x60)/g).map(part => {
+    if (part.startsWith('<code>') && part.endsWith('</code>')) return code(decodeCodeEntities(part.slice(6, -7)));
+    if (part.startsWith('\x60') && part.endsWith('\x60')) return code(part.slice(1, -1));
+    return escape(part);
+  }).join('');
 const source = item => `https://github.com/ambruoso-luigi/amb-grid/blob/main/${item.source}#L${item.line}`;
 const sourceLinks = (item, locale, contract) => {
   const links = [];

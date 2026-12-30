@@ -452,7 +452,7 @@ arguments throw TypeError. These events are separate from grid and CRUD events.
 
 #### Returns
 
-<code>() =&gt; void</code> — Idempotent unsubscribe function. TypeScript: &lt;code&gt;() =&amp;gt; void&lt;/code&gt;.
+<code>() =&gt; void</code> — Idempotent unsubscribe function. TypeScript: <code>() =&gt; void</code>.
 
 #### Further reading
 

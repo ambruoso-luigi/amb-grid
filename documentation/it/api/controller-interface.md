@@ -324,7 +324,7 @@ type AMBPopupContentFactory = (event: null, component: unknown, onRendered: (cal
 | --- | --- | --- | --- |
 | <code>event</code> | <code>null</code> | Sì | Evento del popup programmato. |
 | <code>component</code> | <code>unknown</code> | Sì | Componente risolto. |
-| <code>onRendered</code> | <code>(callback: () =&gt; void) =&gt; void</code> | Sì | Registra una callback di rendering. TypeScript: &lt;code&gt;(callback: () =&amp;gt; void) =&amp;gt; void&lt;/code&gt;. |
+| <code>onRendered</code> | <code>(callback: () =&gt; void) =&gt; void</code> | Sì | Registra una callback di rendering. TypeScript: <code>(callback: () =&gt; void) =&gt; void</code>. |
 
 <code>string&#124;HTMLElement</code> — HTML o elemento.
 

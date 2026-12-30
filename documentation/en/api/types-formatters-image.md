@@ -66,7 +66,7 @@ Application content and optional cleanup for a viewer session.
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | <code>element</code> | <code>HTMLElement</code> | Yes | Application-owned content shown inside the viewer dialog. |
-| <code>cleanup</code> | <code>() =&gt; void</code> | No | Called once when the viewer session ends. TypeScript: &lt;code&gt;() =&amp;gt; void&lt;/code&gt;. |
+| <code>cleanup</code> | <code>() =&gt; void</code> | No | Called once when the viewer session ends. TypeScript: <code>() =&gt; void</code>. |
 
 <div class="amb-api-sources">
 

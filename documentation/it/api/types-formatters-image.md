@@ -64,7 +64,7 @@ Contenuto applicativo e pulizia facoltativa per una sessione del visualizzatore.
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
 | <code>element</code> | <code>HTMLElement</code> | Sì | Contenuto gestito dall’applicazione e mostrato nella finestra del visualizzatore. |
-| <code>cleanup</code> | <code>() =&gt; void</code> | No | Chiamata una volta al termine della sessione del visualizzatore. TypeScript: &lt;code&gt;() =&amp;gt; void&lt;/code&gt;. |
+| <code>cleanup</code> | <code>() =&gt; void</code> | No | Chiamata una volta al termine della sessione del visualizzatore. TypeScript: <code>() =&gt; void</code>. |
 
 <div class="amb-api-sources">
 

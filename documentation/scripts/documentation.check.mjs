@@ -1232,6 +1232,7 @@ test('validates all real public inventories using one shared extraction', async 
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
   const generated = generateOutputs({ en: englishDocument, it: italianDocument }, () => {}, { publication: system.publication });
+  for (const output of generated) assert.doesNotMatch(output.content, /TypeScript: &lt;code&gt;/, output.path);
   assert.deepEqual(generateOutputs({ en: englishDocument, it: italianDocument }, () => {}, { publication: system.publication }), generated);
   for (const output of generated) assert.match(output.content, /[^\n]\n$/);
   for (const locale of ['it', 'en']) {
@@ -1773,4 +1774,16 @@ test('editorial checks reject missing pages, broken anchors and duplicate sideba
   assert.throws(() => checkSidebar('const sidebar = (lang: string) => [{ link: `/${lang}/guide#missing` }]', pages, markdown), /Missing sidebar anchor/);
   assert.throws(() => checkSidebar('const sidebar = (lang: string) => [{ link: `/${lang}/` }, { link: `/${lang}/` }]', pages), /Duplicate sidebar/);
   assert.throws(() => checkSidebar('const sidebar = (lang: string) => [{ link: `/${lang}/absent` }]', pages), /Missing sidebar/);
+});
+
+test('renders encoded JSDoc code fragments once without allowing HTML injection', () => {
+  const input = 'TypeScript: <code>(value: Record&lt;string, X&gt; &amp; Y) =&gt; void</code>. <img src=x onerror=alert(1)> `a < b`';
+  const output = description(input);
+  assert.ok(output.includes('<code>(value: Record&lt;string, X&gt; &amp; Y) =&gt; void</code>'));
+  assert.ok(output.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(output.includes('<code>a &lt; b</code>'));
+  assert.ok(!output.includes('&lt;code&gt;'));
+  assert.ok(!output.includes('<img'));
+  assert.equal(description('<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>'), '<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>');
+  assert.equal(description('<code><script>alert(1)</script></code>'), '&lt;code&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/code&gt;');
 });

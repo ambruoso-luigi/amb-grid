@@ -19,7 +19,7 @@ type AMBMultifieldApplyRecord = (cell: {getRow: () => {getData: () => object}, g
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Yes | Edited master cell. TypeScript: &lt;code&gt;&#123;getRow: () =&amp;gt; &#123;getData: () =&amp;gt; object&#125;, getField: () =&amp;gt; string&#125;&lt;/code&gt;. |
+| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Yes | Edited master cell. TypeScript: <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code>. |
 | <code>patch</code> | <code>object</code> | Yes | Fields mapped from the selected record. |
 | <code>record</code> | <code>object</code> | Yes | Complete selected lookup record. |
 | <code>rowData</code> | <code>object&#124;undefined</code> | Yes | Copy of current row data, when available. |
@@ -42,7 +42,7 @@ type AMBMultifieldCreateClearPatch = (options?: {includeMaster?: boolean, master
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>options</code> | <code>&#123;includeMaster?: boolean, masterValue?: unknown&#125;</code> | No | Clear-patch options. TypeScript: &lt;code&gt;&#123;includeMaster?: boolean, masterValue?: unknown&#125;&lt;/code&gt;. |
+| <code>options</code> | <code>&#123;includeMaster?: boolean, masterValue?: unknown&#125;</code> | No | Clear-patch options. TypeScript: <code>&#123;includeMaster?: boolean, masterValue?: unknown&#125;</code>. |
 
 <div class="amb-api-sources">
 
@@ -152,7 +152,7 @@ type LookupApplyRecordHandler = (cell: {getRow: () => {getData: () => object}, g
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Yes | Edited grid cell. TypeScript: &lt;code&gt;&#123;getRow: () =&amp;gt; &#123;getData: () =&amp;gt; object&#125;, getField: () =&amp;gt; string&#125;&lt;/code&gt;. |
+| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Yes | Edited grid cell. TypeScript: <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code>. |
 | <code>patch</code> | <code>object</code> | Yes | Fields mapped from the selected lookup record. |
 | <code>record</code> | <code>object</code> | Yes | Complete selected lookup record. |
 | <code>rowData</code> | <code>object&#124;undefined</code> | Yes | Copy of the current row data, when available. |

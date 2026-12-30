@@ -229,7 +229,7 @@ type AMBExportDownloader = (list: object[], options: Record<string, unknown>, se
 | --- | --- | --- | --- |
 | <code>list</code> | <code>object[]</code> | Sì | Righe di esportazione runtime opache. |
 | <code>options</code> | <code>Record&lt;string, unknown&gt;</code> | Sì | Opzioni specifiche del downloader. |
-| <code>setFileContents</code> | <code>(data: unknown, mime?: string) =&gt; void</code> | Sì | Fornisce i dati e il tipo MIME opzionale. TypeScript: &lt;code&gt;(data: unknown, mime?: string) =&amp;gt; void&lt;/code&gt;. |
+| <code>setFileContents</code> | <code>(data: unknown, mime?: string) =&gt; void</code> | Sì | Fornisce i dati e il tipo MIME opzionale. TypeScript: <code>(data: unknown, mime?: string) =&gt; void</code>. |
 
 <div class="amb-api-sources">
 

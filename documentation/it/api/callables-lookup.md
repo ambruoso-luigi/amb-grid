@@ -19,7 +19,7 @@ type AMBMultifieldApplyRecord = (cell: {getRow: () => {getData: () => object}, g
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Sì | Cella master modificata. TypeScript: &lt;code&gt;&#123;getRow: () =&amp;gt; &#123;getData: () =&amp;gt; object&#125;, getField: () =&amp;gt; string&#125;&lt;/code&gt;. |
+| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Sì | Cella master modificata. TypeScript: <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code>. |
 | <code>patch</code> | <code>object</code> | Sì | Campi mappati dal record selezionato. |
 | <code>record</code> | <code>object</code> | Sì | Record lookup selezionato completo. |
 | <code>rowData</code> | <code>object&#124;undefined</code> | Sì | Copia dei dati della riga corrente, se disponibili. |
@@ -42,7 +42,7 @@ type AMBMultifieldCreateClearPatch = (options?: {includeMaster?: boolean, master
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>options</code> | <code>&#123;includeMaster?: boolean, masterValue?: unknown&#125;</code> | No | Opzioni della patch di cancellazione. TypeScript: &lt;code&gt;&#123;includeMaster?: boolean, masterValue?: unknown&#125;&lt;/code&gt;. |
+| <code>options</code> | <code>&#123;includeMaster?: boolean, masterValue?: unknown&#125;</code> | No | Opzioni della patch di cancellazione. TypeScript: <code>&#123;includeMaster?: boolean, masterValue?: unknown&#125;</code>. |
 
 <div class="amb-api-sources">
 
@@ -152,7 +152,7 @@ type LookupApplyRecordHandler = (cell: {getRow: () => {getData: () => object}, g
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Sì | Cella della griglia modificata. TypeScript: &lt;code&gt;&#123;getRow: () =&amp;gt; &#123;getData: () =&amp;gt; object&#125;, getField: () =&amp;gt; string&#125;&lt;/code&gt;. |
+| <code>cell</code> | <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code> | Sì | Cella della griglia modificata. TypeScript: <code>&#123;getRow: () =&gt; &#123;getData: () =&gt; object&#125;, getField: () =&gt; string&#125;</code>. |
 | <code>patch</code> | <code>object</code> | Sì | Campi mappati dal record lookup selezionato. |
 | <code>record</code> | <code>object</code> | Sì | Record lookup selezionato completo. |
 | <code>rowData</code> | <code>object&#124;undefined</code> | Sì | Copia dei dati della riga corrente, se disponibili. |
