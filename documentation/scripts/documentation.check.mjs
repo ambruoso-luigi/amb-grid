@@ -1787,3 +1787,46 @@ test('renders encoded JSDoc code fragments once without allowing HTML injection'
   assert.equal(description('<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>'), '<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>');
   assert.equal(description('<code><script>alert(1)</script></code>'), '&lt;code&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/code&gt;');
 });
+
+test('documentation legacy routes point to relevant localized API pages', async () => {
+  const { legacyDocumentationRoutes, documentationRouteForFile, previewRouteForFile, redirectDocument } = await import('../../scripts/documentation-redirects.mjs');
+  const expected = new Map([
+    ['AMB.html', 'amb-namespace'], ['AMB.date.html', 'date-configuration'], ['editors.html', 'editors-basic'],
+    ['formatters.html', 'formatters-numeric-date'], ['parsers.html', 'parsers'], ['validators.html', 'validators-basic-format'],
+    ['LookupDialog.html', 'lookup-dialog'], ['SearchFiltersDialog.html', 'search-filters-dialog'],
+    ['ConfirmDialog.html', 'confirm-dialog'], ['FeedbackRegion.html', 'feedback-region'], ['CrudHelper.html', 'package-exports']
+  ]);
+  for (const [old, target] of expected) {
+    assert.equal(legacyDocumentationRoutes.get(`/docs/${old}`), `/docs/it/api/${target}`);
+    assert.ok(existsSync(join(repositoryRoot, `documentation/it/api/${target}.md`)), target);
+  }
+  assert.equal(legacyDocumentationRoutes.get('/docs/security.md'), '/docs/it/guides/security');
+  assert.equal(documentationRouteForFile('en/api/grid-controller.html'), '/docs/en/api/grid-controller');
+  assert.equal(previewRouteForFile('en/index.html'), '/docs-preview/en/');
+  const fallback = redirectDocument('/docs/en/api/grid-controller');
+  assert.match(fallback, /location\.search\+location\.hash/);
+  assert.match(fallback, /http-equiv="refresh"/);
+  assert.match(readFileSync(join(repositoryRoot, 'vite.config.js'), 'utf8'), /legacyDocumentationRoutes/);
+});
+
+test('documentation staging includes preview assets and query-preserving HTML fallbacks', async () => {
+  const { stageDocumentation } = await import('../../scripts/stage-documentation.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'amb-docs-stage-'));
+  try {
+    const source = join(dir, 'source'), out = join(dir, 'dist');
+    mkdirSync(join(source, 'en', 'api'), { recursive: true });
+    mkdirSync(join(source, 'assets'), { recursive: true });
+    mkdirSync(out, { recursive: true });
+    writeFileSync(join(source, 'index.html'), '<html>root</html>');
+    writeFileSync(join(source, 'en', 'api', 'grid-controller.html'), '<html>controller</html>');
+    writeFileSync(join(source, 'assets', 'site.js'), 'export const value = 1;');
+    const { redirects } = await stageDocumentation({ source, outputRoot: out });
+    assert.equal(readFileSync(join(out, 'docs', 'index.html'), 'utf8'), '<html>root</html>');
+    assert.equal(readFileSync(join(out, 'docs-preview', 'assets', 'site.js'), 'utf8'), 'export const value = 1;');
+    assert.match(readFileSync(join(out, 'docs-preview', 'en', 'api', 'grid-controller.html'), 'utf8'), /location\.search\+location\.hash/);
+    assert.match(readFileSync(join(out, 'docs', 'AMB.html'), 'utf8'), /\/docs\/it\/api\/amb-namespace/);
+    assert.equal(redirects.get('/docs-preview/en/api/grid-controller.html'), '/docs/en/api/grid-controller');
+    assert.equal(redirects.get('/docs-preview/assets/site.js'), '/docs/assets/site.js');
+    assert.match(readFileSync(join(out, '_redirects'), 'utf8'), /\/docs\/CrudHelper\.html \/docs\/it\/api\/package-exports 301/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

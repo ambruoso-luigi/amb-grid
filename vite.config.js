@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { createBuildQueue, createDocumentationClassifier } from './scripts/documentation-watcher.mjs';
 import { generatedArtifactPaths } from './documentation/scripts/artifacts.mjs';
+import { legacyDocumentationRoutes, documentationRouteForFile } from './scripts/documentation-redirects.mjs';
 
 const isIntegratedSiteDev = command => command === 'serve' && process.env.npm_lifecycle_event === 'dev:site';
 
@@ -167,17 +168,19 @@ export default defineConfig(({ command }) => ({
             server.middlewares.use((request, response, next) => {
                 const rawPath = (request.url || '').split('?')[0];
                 const legacyPreview = rawPath === '/docs-preview' || rawPath.startsWith('/docs-preview/');
-                const legacyPages = new Map([
-                    ['/docs/index.html', '/'],
-                    ['/docs/security.md', '/it/guides/security'],
-                    ...['AMB.html', 'AMB.date.html', 'editors.html', 'formatters.html', 'parsers.html', 'validators.html', 'LookupDialog.html', 'SearchFiltersDialog.html', 'ConfirmDialog.html', 'FeedbackRegion.html', 'CrudHelper.html'].map(page => [`/docs/${page}`, '/it/api/grid-controller']),
-                ]);
-                const legacyTarget = legacyPages.get(rawPath);
+                const legacyTarget = legacyDocumentationRoutes.get(rawPath);
                 if (!legacyPreview && !legacyTarget && rawPath !== '/docs' && !rawPath.startsWith('/docs/')) return next();
                 if (legacyPreview || legacyTarget || rawPath === '/docs') {
-                    const oldPath = legacyTarget ?? (legacyPreview ? rawPath.slice('/docs-preview'.length) : rawPath.slice('/docs'.length));
+                    const oldPath = legacyTarget ? legacyTarget.slice('/docs'.length) : rawPath.slice('/docs-preview'.length);
                     const requestPath = oldPath || '/';
-                    const requested = decodeURIComponent(requestPath).replace(/^\/+/, '');
+                    let requested;
+                    try {
+                        requested = decodeURIComponent(requestPath).replace(/^\/+/, '');
+                        if (requested.includes('\\') || requested.split('/').includes('..')) throw new Error('Invalid path');
+                    } catch {
+                        response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+                        return;
+                    }
                     const candidates = requested.endsWith('/')
                         ? [resolve(root, requested, 'index.html')]
                         : [resolve(root, requested), resolve(root, `${requested}.html`), resolve(root, requested, 'index.html')];
@@ -194,7 +197,7 @@ export default defineConfig(({ command }) => ({
                         return;
                     }
                     const relativePath = relative(realRoot, realpathSync(destination)).split(sep).join('/');
-                    const target = `/docs/${relativePath.replace(/index\.html$/, '').replace(/\.html$/, '')}`;
+                    const target = documentationRouteForFile(relativePath);
                     response.writeHead(308, { Location: `${target}${request.url?.includes('?') ? `?${request.url.split('?').slice(1).join('?')}` : ''}` }).end();
                     return;
                 }
