@@ -1748,9 +1748,9 @@ export const normalizeFloatingMessageOptions = (floatingMessages = undefined) =>
  * Options for keyboard navigation and its application hooks.
  *
  * @typedef {object} AMBKeyboardNavigationOptions
- * @property {boolean} [enabled=true] Enables configurable spatial navigation and edit bindings. When false, historical Tab/Shift+Tab and Alt+Page shortcuts remain, while custom bindings and hooks are disabled.
+ * @property {boolean} [enabled=true] Enables configurable spatial navigation and edit bindings. When false, default Tab/Shift+Tab navigation and Alt+Page shortcuts remain, while custom bindings and hooks are disabled.
  * @property {AMBKeyboardNavigationBindings} [bindings] Exact key bindings. While enabled, next/previous focus navigable data in Navigation and commit then open an eligible editor in Editing, across rows and local pages. Readonly data remains navigable; managed controls and auxiliary editors retain their dedicated behavior.
- * @property {(context: AMBKeyboardNavigationContext) => boolean} [shouldHandle] Called only while enabled for configurable actions, including standard inline editor commit/cancel while editing; false leaves the event untouched. It is not called for page shortcuts or legacy Tab flow.
+ * @property {(context: AMBKeyboardNavigationContext) => boolean} [shouldHandle] Called only while enabled for configurable actions, including standard inline editor commit/cancel while editing; false leaves the event untouched. It is not called for page shortcuts or default Tab/Shift+Tab handling when navigation is disabled.
  * @property {(context: AMBKeyboardNavigationContext & {direction: 'up'|'down'|'left'|'right'}) => object|undefined|null} [resolveNavigation] Supplies a same-grid directional destination. Null or invalid cells use geometry; thrown errors propagate.
  */
 

@@ -531,7 +531,7 @@ Candidato al salvataggio in sola lettura generato dallo stato CRUD corrente.
 | <code>isPartialSave</code> | <code>boolean</code> | Sì | Indica se il candidato <code>valid-only</code> al salvataggio parziale contiene modifiche sia valide sia non valide. |
 | <code>hasErrors</code> | <code>boolean</code> | Sì | Indica se esistono errori nel report CRUD completo. |
 | <code>summary</code> | <code>&#123;totalRows: number, changedRowsCount: number, validChangedRowsCount: number, invalidChangedRowsCount: number, errorRowsCount: number&#125;</code> | Sì | Conteggi del report corrente. |
-| <code>changes</code> | <code>&#123;inserted: object[], updated: object[], deleted: object[]&#125;</code> | Sì | Modifiche composte secondo la politica richiesta e le opzioni legacy. |
+| <code>changes</code> | <code>&#123;inserted: object[], updated: object[], deleted: object[]&#125;</code> | Sì | Modifiche composte secondo la politica di salvataggio richiesta e l’opzione onlyValid. |
 | <code>invalidChangedRows</code> | <code>object[]</code> | Sì | Dettagli diagnostici facoltativi sulle modifiche non valide. |
 
 <div class="amb-api-sources">

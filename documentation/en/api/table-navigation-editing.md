@@ -27,7 +27,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| <code>keyboardNavigation.enabled</code> | <code>boolean</code> | No | <code>true</code> | Enables configurable spatial navigation and edit bindings. When false, historical Tab/Shift+Tab and Alt+Page shortcuts remain, while custom bindings and hooks are disabled. |
+| <code>keyboardNavigation.enabled</code> | <code>boolean</code> | No | <code>true</code> | Enables configurable spatial navigation and edit bindings. When false, default Tab/Shift+Tab navigation and Alt+Page shortcuts remain, while custom bindings and hooks are disabled. |
 
 <div class="amb-api-sources">
 
@@ -171,7 +171,7 @@ outline: [2, 3]
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>keyboardNavigation.shouldHandle</code> | <code>(context: AMBKeyboardNavigationContext) =&gt; boolean</code> | No | Called only while enabled for configurable actions, including standard inline editor commit/cancel while editing; false leaves the event untouched. It is not called for page shortcuts or legacy Tab flow. |
+| <code>keyboardNavigation.shouldHandle</code> | <code>(context: AMBKeyboardNavigationContext) =&gt; boolean</code> | No | Called only while enabled for configurable actions, including standard inline editor commit/cancel while editing; false leaves the event untouched. It is not called for page shortcuts or default Tab/Shift+Tab handling when navigation is disabled. |
 
 <div class="amb-api-sources">
 

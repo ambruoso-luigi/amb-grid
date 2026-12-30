@@ -29,7 +29,7 @@ const grid = AMB.table({
 });
 ```
 
-Sono configurabili `up`, `down`, `left`, `right`, `edit`, `commit`, `cancel`, `auxiliary`, `next` e `previous`. `shouldHandle(context)` può lasciare un'azione non gestita; `resolveNavigation(context)` può indicare una destinazione direzionale valida nella stessa griglia. Con `enabled: false` questi binding e hook sono disattivati, mentre restano il flusso storico `Tab`/`Shift+Tab` e le scorciatoie `Alt+PageUp`/`Alt+PageDown`.
+Sono configurabili `up`, `down`, `left`, `right`, `edit`, `commit`, `cancel`, `auxiliary`, `next` e `previous`. `shouldHandle(context)` può lasciare un'azione non gestita; `resolveNavigation(context)` può indicare una destinazione direzionale valida nella stessa griglia. Con `enabled: false` questi binding e hook sono disattivati, mentre restano la navigazione predefinita con `Tab`/`Shift+Tab` e le scorciatoie `Alt+PageUp`/`Alt+PageDown`.
 
 ## Focus e API {#focus}
 

@@ -20,7 +20,7 @@ The default trigger is `'double-click'`: one click focuses and a double click op
 
 ## Opening and closing {#lifecycle}
 
-On an eligible cell, `Enter` opens the editor; in standard inline editors `Enter` commits and `Escape` cancels. In navigation, `Tab` moves focus without opening an editor; while editing, `Tab` or `Shift+Tab` commits and moves to the next eligible editor. Validation that prevents closing keeps the editor active. Specialized editors can have their own controls: see [Built-in Editors](./built-in-editors).
+On an eligible cell, `Enter` opens the editor; in standard inline editors `Enter` commits and `Escape` cancels. In navigation, `Tab` and `Shift+Tab` move focus to the next or previous data cell without opening an editor; while editing, they commit and open the next or previous eligible editor, respectively. Validation that prevents closing keeps the editor active. Specialized editors can have their own controls: see [Built-in Editors](./built-in-editors).
 
 `grid.editCell(id, 'name')` requests opening without forcing editability: `true` means the request was delegated, not that the editor necessarily opened. `grid.cancelCellEdit(id, 'name')` requests cancellation. Runtime components and elements do not replace controller-managed APIs.
 

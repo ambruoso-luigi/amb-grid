@@ -38,7 +38,7 @@ Con un formatter personalizzato in modalità predefinita, marca l'area interatti
   formatter: cell => `<span data-amb-checkbox-toggle>${cell.getValue() ? '☑' : '☐'}</span>` }
 ```
 
-Il marker non rende modificabile una cella readonly. In entrambe le modalità valgono le normali condizioni di editabilità; `Enter`, `Space` e i tasti configurati agiscono da tastiera, mentre `Tab` conferma e naviga senza un'ulteriore inversione. `checkedValue` e `uncheckedValue` permettono valori diversi dai booleani; configura il formatter coerentemente.
+Il marker non rende modificabile una cella readonly. In entrambe le modalità valgono le normali condizioni di editabilità; `Enter`, `Space` e i tasti configurati agiscono da tastiera, mentre `Tab` e `Shift+Tab` confermano e navigano senza un'ulteriore inversione. `checkedValue` e `uncheckedValue` permettono valori diversi dai booleani; configura il formatter coerentemente.
 
 ## Select e date {#select-date}
 
@@ -50,6 +50,8 @@ const columns = [
 ```
 
 `select` presenta le opzioni configurate; supporta anche oggetti tramite `valueField` e `labelField`. L'editor `date` salva una stringa nel formato configurato e supporta `manual`, `manualWithPickerButton` e `pickerOnly`, oltre a `allowEmpty`, `minDate`, `maxDate` e `invalidBehavior`. Nel modo manuale con pulsante, `F2` apre il calendario: la scelta aggiorna l'input e richiede conferma. In `pickerOnly` il calendario si apre subito; `Escape` annulla e restituisce il focus. Usa una regola data quando serve validazione, senza presumere che il picker sostituisca il backend.
+
+Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Dates**.
 
 ## Testo esteso {#large-text}
 
@@ -63,5 +65,3 @@ Con attivazione predefinita il doppio click o `Enter` apre il dialogo; `Ctrl+Ent
 ## Lookup e autocomplete {#lookup-autocomplete}
 
 `AMB.editors.lookup(...)` integra la selezione di un valore assistita da lookup; `AMB.editors.autocomplete(...)` propone suggerimenti durante la digitazione. Sono editor specializzati con proprie opzioni e interazioni, distinti da `select`.
-
-Apri gli <a href="/#feature-examples" target="_self">esempi funzionali</a> e seleziona **Dates**.

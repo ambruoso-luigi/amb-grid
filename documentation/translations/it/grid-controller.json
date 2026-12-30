@@ -476,8 +476,8 @@
     },
     {
         "id":  "type.SavePayload.properties.changes",
-        "hash":  "56a0f9fd72f1f1a7ee6532e14300af359e85bb2b1971ecd82dd13bc047b191c2",
-        "text":  "Modifiche composte secondo la politica richiesta e le opzioni legacy."
+        "hash":  "1c13a4490794a1894a936c0b0eb9ca4565504eeec7071cf16469a8d68eb92f78",
+        "text":  "Modifiche composte secondo la politica di salvataggio richiesta e l’opzione onlyValid."
     },
     {
         "id":  "type.SavePayload.properties.invalidChangedRows",

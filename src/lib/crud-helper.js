@@ -76,7 +76,7 @@ const normalizeCellValidatorDescriptor = validator => {
  * @property {boolean} isPartialSave - Whether this is a mixed `valid-only` partial-save candidate.
  * @property {boolean} hasErrors - Whether any error exists in the complete CRUD report.
  * @property {{totalRows: number, changedRowsCount: number, validChangedRowsCount: number, invalidChangedRowsCount: number, errorRowsCount: number}} summary - Current report counts.
- * @property {{inserted: object[], updated: object[], deleted: object[]}} changes - Changes composed for the requested policy and legacy options.
+ * @property {{inserted: object[], updated: object[], deleted: object[]}} changes - Changes composed according to the requested save policy and onlyValid option.
  * @property {object[]} invalidChangedRows - Optional diagnostic invalid-change details.
  */
 

@@ -13,7 +13,7 @@ Firma documentale (non eseguibile):
 AMB.editors.text(options?: object): (cell: unknown, onRendered: (callback: () => void) => void, success: (value: unknown) => void, cancel: () => void) => HTMLElement
 ```
 
-Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); altrimenti si applica il comportamento precedente.
+Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); quando è disabilitata, Enter conferma ed Escape annulla.
 
 ### Parametri e opzioni
 

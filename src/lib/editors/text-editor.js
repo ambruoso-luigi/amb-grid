@@ -2,7 +2,7 @@ import { containEditorSpatialNavigation, focusInput, getInitialValue, handleEdit
 
     /**
      * Single-line text editor. While keyboard navigation is enabled, commit/cancel
-     * use the table bindings (Enter/Escape by default); otherwise legacy behavior applies.
+     * use the table bindings (Enter/Escape by default); when disabled, Enter commits and Escape cancels.
      *
      * @param {object} [options] - Text editor options.
      * @param {boolean} [options.trim=false] - Trim leading and trailing whitespace before saving.

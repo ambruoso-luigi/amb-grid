@@ -27,7 +27,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Predefinito | Descrizione |
 | --- | --- | --- | --- | --- |
-| <code>keyboardNavigation.enabled</code> | <code>boolean</code> | No | <code>true</code> | Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano le scorciatoie storiche Tab/Shift+Tab e Alt+Page, mentre associazioni e hook personalizzati sono disabilitati. |
+| <code>keyboardNavigation.enabled</code> | <code>boolean</code> | No | <code>true</code> | Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano la navigazione predefinita con Tab/Shift+Tab e le scorciatoie Alt+Page, mentre associazioni e hook personalizzati sono disabilitati. |
 
 <div class="amb-api-sources">
 
@@ -171,7 +171,7 @@ outline: [2, 3]
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>keyboardNavigation.shouldHandle</code> | <code>(context: AMBKeyboardNavigationContext) =&gt; boolean</code> | No | Chiamata solo quando abilitata per le azioni configurabili, comprese conferma e annullamento standard nell'editor attivo; false lascia l'evento invariato. Non viene chiamata per le scorciatoie di pagina o il flusso Tab precedente. |
+| <code>keyboardNavigation.shouldHandle</code> | <code>(context: AMBKeyboardNavigationContext) =&gt; boolean</code> | No | Chiamata solo quando abilitata per le azioni configurabili, comprese conferma e annullamento standard nell’editor attivo; false lascia l’evento invariato. Non viene chiamata per le scorciatoie di pagina o la gestione predefinita di Tab/Shift+Tab quando la navigazione è disabilitata. |
 
 <div class="amb-api-sources">
 

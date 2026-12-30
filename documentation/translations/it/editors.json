@@ -606,8 +606,8 @@
   },
   {
     "id": "namespace.editors.text.factory.description",
-    "hash": "e13ba9d56a1bc81f7eabceade15c9f687b195a4c8f8a6878ebc6e9b4b374996a",
-    "text": "Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); altrimenti si applica il comportamento precedente."
+    "hash": "234a432542501a24a74a50bdf178e1a329f3e69265b01acff6c0b9843b77e085",
+    "text": "Editor di testo su una riga. Quando la navigazione da tastiera è abilitata, conferma e annullamento usano i tasti della tabella (Enter/Escape per impostazione predefinita); quando è disabilitata, Enter conferma ed Escape annulla."
   },
   {
     "id": "namespace.editors.text.factory.returns",

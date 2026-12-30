@@ -20,7 +20,7 @@ Il trigger predefinito è `'double-click'`: un click porta il focus e il doppio 
 
 ## Apertura e chiusura {#lifecycle}
 
-Su una cella idonea, `Enter` apre l'editor; negli editor inline standard `Enter` conferma e `Escape` annulla. Durante la navigazione `Tab` sposta il focus senza aprire un editor; durante l'editing `Tab` o `Shift+Tab` conferma e passa al prossimo editor idoneo. Una validazione che impedisce la chiusura mantiene attivo l'editor. Gli editor specializzati possono avere comandi propri: vedi [Editor integrati](./built-in-editors).
+Su una cella idonea, `Enter` apre l'editor; negli editor inline standard `Enter` conferma e `Escape` annulla. Durante la navigazione `Tab` e `Shift+Tab` spostano il focus sulla cella dati successiva o precedente senza aprire un editor; durante l'editing confermano e aprono rispettivamente l'editor idoneo successivo o precedente. Una validazione che impedisce la chiusura mantiene attivo l'editor. Gli editor specializzati possono avere comandi propri: vedi [Editor integrati](./built-in-editors).
 
 `grid.editCell(id, 'name')` richiede l'apertura senza forzare l'editabilità: `true` indica che la richiesta è stata delegata, non garantisce che l'editor sia aperto. `grid.cancelCellEdit(id, 'name')` richiede l'annullamento. I componenti e gli elementi runtime non sostituiscono le API gestite dal controller.
 

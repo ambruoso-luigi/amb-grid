@@ -616,7 +616,7 @@ invalid pending changes. It does not mean that AMB Grid performed a save.
 | <code>isPartialSave</code> | <code>boolean</code> | Yes | Whether this is a mixed <code>valid-only</code> partial-save candidate. |
 | <code>hasErrors</code> | <code>boolean</code> | Yes | Whether any error exists in the complete CRUD report. |
 | <code>summary</code> | <code>&#123;totalRows: number, changedRowsCount: number, validChangedRowsCount: number, invalidChangedRowsCount: number, errorRowsCount: number&#125;</code> | Yes | Current report counts. |
-| <code>changes</code> | <code>&#123;inserted: object[], updated: object[], deleted: object[]&#125;</code> | Yes | Changes composed for the requested policy and legacy options. |
+| <code>changes</code> | <code>&#123;inserted: object[], updated: object[], deleted: object[]&#125;</code> | Yes | Changes composed according to the requested save policy and onlyValid option. |
 | <code>invalidChangedRows</code> | <code>object[]</code> | Yes | Optional diagnostic invalid-change details. |
 
 <div class="amb-api-sources">

@@ -38,7 +38,7 @@ With a custom formatter in the default mode, mark the interactive area:
   formatter: cell => `<span data-amb-checkbox-toggle>${cell.getValue() ? '☑' : '☐'}</span>` }
 ```
 
-The marker does not make a readonly cell editable. Normal editability conditions apply in both modes; `Enter`, `Space` and configured keys operate from the keyboard, while `Tab` commits and navigates without an extra toggle. `checkedValue` and `uncheckedValue` allow non-boolean values; configure the formatter consistently.
+The marker does not make a readonly cell editable. Normal editability conditions apply in both modes; `Enter`, `Space` and configured keys operate from the keyboard, while `Tab` and `Shift+Tab` commit and navigate without an extra toggle. `checkedValue` and `uncheckedValue` allow non-boolean values; configure the formatter consistently.
 
 ## Select and dates {#select-date}
 
@@ -50,6 +50,8 @@ const columns = [
 ```
 
 `select` presents the configured options; it also supports objects through `valueField` and `labelField`. The `date` editor saves a string in the configured format and supports `manual`, `manualWithPickerButton` and `pickerOnly`, along with `allowEmpty`, `minDate`, `maxDate` and `invalidBehavior`. In manual mode with a button, `F2` opens the calendar: selection updates the input and still requires confirmation. In `pickerOnly`, the calendar opens immediately; `Escape` cancels and restores focus. Use a date rule when validation is needed, without assuming the picker replaces the backend.
+
+Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Dates**.
 
 ## Large text {#large-text}
 
@@ -63,5 +65,3 @@ With default activation, double-click or `Enter` opens the dialog; `Ctrl+Enter` 
 ## Lookup and autocomplete {#lookup-autocomplete}
 
 `AMB.editors.lookup(...)` integrates lookup-assisted value selection; `AMB.editors.autocomplete(...)` suggests values while typing. These specialized editors have their own options and interactions, distinct from `select`.
-
-Open the <a href="/#feature-examples" target="_self">feature examples</a> and select **Dates**.

@@ -131,8 +131,8 @@
   },
   {
     "id": "table.keyboardNavigation.enabled.description",
-    "hash": "a2ac1c9432977d7f6ff72b4f41ce3be753379137dce082f78c5db1759396cded",
-    "text": "Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano le scorciatoie storiche Tab/Shift+Tab e Alt+Page, mentre associazioni e hook personalizzati sono disabilitati."
+    "hash": "764091090645406f33a35ed6dae31323530f1aabafb74a945231aaf457b2ef6d",
+    "text": "Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano la navigazione predefinita con Tab/Shift+Tab e le scorciatoie Alt+Page, mentre associazioni e hook personalizzati sono disabilitati."
   },
   {
     "id": "table.keyboardNavigation.resolveNavigation.description",
@@ -141,8 +141,8 @@
   },
   {
     "id": "table.keyboardNavigation.shouldHandle.description",
-    "hash": "8b59618be543e10cd9ec82483eefee7209ead40ab3b71c22250daa4c73271fe9",
-    "text": "Chiamata solo quando abilitata per le azioni configurabili, comprese conferma e annullamento standard nell'editor attivo; false lascia l'evento invariato. Non viene chiamata per le scorciatoie di pagina o il flusso Tab precedente."
+    "hash": "8c6644e62b233c21878390003e6b716bac688cc4e943bacc9ae1ff73b57b4271",
+    "text": "Chiamata solo quando abilitata per le azioni configurabili, comprese conferma e annullamento standard nell’editor attivo; false lascia l’evento invariato. Non viene chiamata per le scorciatoie di pagina o la gestione predefinita di Tab/Shift+Tab quando la navigazione è disabilitata."
   },
   {
     "id": "table.layout.description",

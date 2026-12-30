@@ -14,7 +14,7 @@ AMB.editors.text(options?: object): (cell: unknown, onRendered: (callback: () =>
 ```
 
 Single-line text editor. While keyboard navigation is enabled, commit/cancel
-use the table bindings (Enter/Escape by default); otherwise legacy behavior applies.
+use the table bindings (Enter/Escape by default); when disabled, Enter commits and Escape cancels.
 
 ### Parameters and options
 

@@ -17,11 +17,11 @@ grid.showRowPopup(identifier: unknown, contents: AMBPopupContent, position?: AMB
 
 Apre un popup ancorato a una riga gestita.
 
-L?identificativo ? risolto tramite l?API delle righe AMB Grid. <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.
+L’identificativo è risolto tramite l’API delle righe AMB Grid. <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.
 
-HTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L?operazione non modifica dati delle righe o stato CRUD AMB Grid. <code>true</code> indica la delega dell?apertura; <code>false</code> indica che la riga o l?operazione non ? disponibile.
+HTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L’operazione non modifica dati delle righe o stato CRUD AMB Grid. <code>true</code> indica la delega dell’apertura; <code>false</code> indica che la riga o l’operazione non è disponibile.
 
-L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
+L’operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 #### Parametri
 
@@ -55,11 +55,11 @@ grid.showColumnPopup(columnLookup: unknown, contents: AMBPopupContent, position?
 
 Apre un popup ancorato a una colonna gestita.
 
-La colonna ? risolta tramite la normale ricerca pubblica. <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.
+La colonna è risolta tramite la normale ricerca pubblica. <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.
 
-HTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L?operazione non modifica dati o stato CRUD AMB Grid. <code>true</code> indica la delega dell?apertura; <code>false</code> indica che la colonna o l?operazione non ? disponibile.
+HTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L’operazione non modifica dati o stato CRUD AMB Grid. <code>true</code> indica la delega dell’apertura; <code>false</code> indica che la colonna o l’operazione non è disponibile.
 
-L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
+L’operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 #### Parametri
 
@@ -98,11 +98,11 @@ grid.showCellPopup(
 
 Apre un popup ancorato a una cella gestita.
 
-La riga e la cella sono risolte tramite l?API delle righe AMB Grid, inoltrando senza modifiche identificativo e ricerca della colonna. Anche <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.
+La riga e la cella sono risolte tramite l’API delle righe AMB Grid, inoltrando senza modifiche identificativo e ricerca della colonna. Anche <code>contents</code> e <code>position</code> sono inoltrati senza trasformazioni. Il motore gestisce rendering, posizione, chiusura ed eventi del popup.
 
-HTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L?operazione non modifica valori delle celle, dati delle righe o stato CRUD AMB Grid. <code>true</code> indica la delega dell?apertura; <code>false</code> indica che la cella o l?operazione non ? disponibile.
+HTML e nodi DOM richiedono contenuti attendibili o opportunamente sanitizzati. L’operazione non modifica valori delle celle, dati delle righe o stato CRUD AMB Grid. <code>true</code> indica la delega dell’apertura; <code>false</code> indica che la cella o l’operazione non è disponibile.
 
-L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
+L’operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 #### Parametri
 
@@ -139,7 +139,7 @@ grid.alert(content: AMBAlertContent, style?: string): void
 
 Mostra un avviso modale sulla griglia.
 
-Il contenuto ? HTML, un elemento o una callback che restituisce uno di questi valori. Chi chiama deve sanitizzare l?HTML non attendibile. Il nome opzionale dello stile ? <code>msg</code> per impostazione predefinita. L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
+Il contenuto è HTML, un elemento o una callback che restituisce uno di questi valori. Chi chiama deve sanitizzare l’HTML non attendibile. Il nome opzionale dello stile è <code>msg</code> per impostazione predefinita. L’operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 Gli avvisi della griglia sono distinti dai messaggi flottanti, dal feedback accessibile, dai dialoghi di conferma e dai messaggi di validazione AMB Grid.
 
@@ -147,8 +147,8 @@ Gli avvisi della griglia sono distinti dai messaggi flottanti, dal feedback acce
 
 | Parametro | Tipo | Obbligatorio | Descrizione |
 | --- | --- | --- | --- |
-| <code>content</code> | [<code>AMBAlertContent</code>](#type-ambalertcontent) | Sì | Testo, contenuto HTML o nodo DOM dell?avviso. |
-| <code>style</code> | <code>string</code> | No | Nome opzionale dello stile dell?avviso. |
+| <code>content</code> | [<code>AMBAlertContent</code>](#type-ambalertcontent) | Sì | Testo, contenuto HTML o nodo DOM dell’avviso. |
+| <code>style</code> | <code>string</code> | No | Nome opzionale dello stile dell’avviso. |
 
 #### Valore restituito
 
@@ -172,11 +172,11 @@ Firma documentale (non eseguibile):
 grid.clearAlert(): void
 ```
 
-Rimuove l?avviso modale corrente della griglia.
+Rimuove l’avviso modale corrente della griglia.
 
-L?operazione agisce solo sull?overlay degli avvisi della griglia. Non cancella i messaggi flottanti, il feedback accessibile, i dialoghi di conferma o gli errori di validazione delle celle AMB Grid.
+L’operazione agisce solo sull’overlay degli avvisi della griglia. Non cancella i messaggi flottanti, il feedback accessibile, i dialoghi di conferma o gli errori di validazione delle celle AMB Grid.
 
-L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
+L’operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 #### Valore restituito
 
@@ -230,9 +230,9 @@ grid.getLocale(): string
 
 Restituisce la lingua attualmente usata dalla griglia.
 
-Il risultato ? il codice risolto e pu? differire dall?opzione originale in caso di fallback o rilevamento automatico.
+Il risultato è il codice risolto e può differire dall’opzione originale in caso di fallback o rilevamento automatico.
 
-L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
+L’operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 #### Valore restituito
 
@@ -254,9 +254,9 @@ grid.getLang(): Record<string, unknown>
 
 Restituisce il dizionario della lingua corrente.
 
-L?oggetto contiene i valori localizzati risolti per la lingua attiva, incluse le propriet? personalizzate della configurazione <code>langs</code>. L?oggetto mantiene la propria identit? e deve essere trattato come di sola lettura.
+L’oggetto contiene i valori localizzati risolti per la lingua attiva, incluse le proprietà personalizzate della configurazione <code>langs</code>. L’oggetto mantiene la propria identità e deve essere trattato come di sola lettura.
 
-L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
+L’operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 #### Valore restituito
 
@@ -272,7 +272,7 @@ L?operazione non modifica direttamente dati delle righe, snapshot o stato CRUD.
 
 ### AMBPopupPosition {#type-ambpopupposition}
 
-Posizione del popup contestuale rispetto al componente. Il valore predefinito ? <code>center</code>.
+Posizione del popup contestuale rispetto al componente. Il valore predefinito è <code>center</code>.
 
 ```text
 type AMBPopupPosition = 'left'|'right'|'top'|'bottom'|'center';
@@ -300,7 +300,7 @@ type AMBPopupContent = string|HTMLElement|AMBPopupContentFactory;
 
 ### AMBAlertContent {#type-ambalertcontent}
 
-HTML, elemento o funzione che produce il contenuto dell?avviso.
+HTML, elemento o funzione che produce il contenuto dell’avviso.
 
 ```text
 type AMBAlertContent = string|HTMLElement|AMBAlertContentFactory;
@@ -336,7 +336,7 @@ type AMBPopupContentFactory = (event: null, component: unknown, onRendered: (cal
 
 ### AMBAlertContentFactory {#type-ambalertcontentfactory}
 
-Produce il contenuto dell?avviso.
+Produce il contenuto dell’avviso.
 
 ```text
 type AMBAlertContentFactory = () => string|HTMLElement;

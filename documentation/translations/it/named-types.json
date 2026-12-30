@@ -116,8 +116,8 @@
   },
   {
     "id": "type.AMBKeyboardNavigationOptions.properties.enabled",
-    "hash": "a2ac1c9432977d7f6ff72b4f41ce3be753379137dce082f78c5db1759396cded",
-    "text": "Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano le scorciatoie storiche Tab/Shift+Tab e Alt+Page, mentre associazioni e hook personalizzati sono disabilitati."
+    "hash": "764091090645406f33a35ed6dae31323530f1aabafb74a945231aaf457b2ef6d",
+    "text": "Abilita la navigazione spaziale configurabile e i tasti di modifica. Se false, restano la navigazione predefinita con Tab/Shift+Tab e le scorciatoie Alt+Page, mentre associazioni e hook personalizzati sono disabilitati."
   },
   {
     "id": "type.AMBKeyboardNavigationOptions.properties.resolveNavigation",
@@ -126,8 +126,8 @@
   },
   {
     "id": "type.AMBKeyboardNavigationOptions.properties.shouldHandle",
-    "hash": "f21ad7bb314feff83c66e89d369957afd2166ac8637909b083714ab5afb105d9",
-    "text": "Chiamata solo quando è abilitata per le azioni configurabili, comprese conferma e annullamento standard dell’editor inline durante la modifica; false lascia invariato l’evento. Non viene chiamata per le scorciatoie di pagina o il flusso Tab legacy. TypeScript: <code>(context: AMBKeyboardNavigationContext) =&gt; boolean</code>."
+    "hash": "a5fb41c1144e21b474f4c65d499f303cee44d4d2d8efa8e1f712fb93f7f9b097",
+    "text": "Chiamata solo quando abilitata per le azioni configurabili, comprese conferma e annullamento standard nell’editor inline attivo; false lascia l’evento invariato. Non viene chiamata per le scorciatoie di pagina o la gestione predefinita di Tab/Shift+Tab quando la navigazione è disabilitata. TypeScript: <code>(context: AMBKeyboardNavigationContext) =&gt; boolean</code>."
   },
   {
     "id": "type.AMBKeyboardNavigationState.description",
