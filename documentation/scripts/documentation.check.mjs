@@ -1111,7 +1111,14 @@ test('validates all real public inventories using one shared extraction', async 
       const destination = system.publication.resolve(entry.coverage.symbol);
       assert.equal(destination?.path, entry.coverage.path, entry.id);
       assert.equal(destination?.anchor, entry.coverage.anchor, entry.id);
-      assert.ok(coverageContracts.get(entry.coverage.symbol)?.inlineContract?.signature, entry.id);
+      const signature = coverageContracts.get(entry.coverage.symbol)?.inlineContract?.signature;
+      assert.ok(signature, entry.id);
+      if (entry.coverage.container === 'export') {
+        const method = entry.source.split('#').at(-1);
+        assert.ok(signature.includes(`helper.${method}(`), entry.id);
+        const [kind, field] = entry.coverage.slot.split('.');
+        if (kind === 'param') assert.ok(signature.includes(`${field}:`), entry.id);
+      }
       continue;
     }
     if (entry.coverage.container === 'factory') {
@@ -1225,6 +1232,7 @@ test('validates all real public inventories using one shared extraction', async 
   const italianDocument = structuredClone(englishDocument);
   assert.equal(translate(italianDocument, catalogEntries).pending, 0);
   const generated = generateOutputs({ en: englishDocument, it: italianDocument }, () => {}, { publication: system.publication });
+  assert.deepEqual(generateOutputs({ en: englishDocument, it: italianDocument }, () => {}, { publication: system.publication }), generated);
   for (const output of generated) assert.match(output.content, /[^\n]\n$/);
   for (const locale of ['it', 'en']) {
     const output = generated.find(item => item.path === `${locale}/api/controller-crud-save.md`);
@@ -1727,4 +1735,42 @@ test('interactive example configurations provide independent localized scenarios
   assert.equal(createExampleOptions('calculations', AMB, 'en').columns[1].topCalc, 'sum');
   assert.ok(createExampleOptions('validation', AMB, 'it').columns[1].validator);
   assert.throws(() => createExampleOptions('unknown', AMB, 'en'), /unavailable/);
+});
+
+test('editorial pages and sidebar retain localized structure and resolve destinations', async () => {
+  const { createMarkdownRenderer } = await import('../node_modules/vitepress/dist/node/index.js');
+  const { readLocalizedPages, checkLocalizedStructure, checkEditorialLinks, checkSidebar } = await import('./editorial-check.mjs');
+  const root = join(repositoryRoot, 'documentation');
+  const pages = readLocalizedPages(root);
+  const markdown = await createMarkdownRenderer(root, { highlight: () => '' });
+  checkLocalizedStructure(pages);
+  checkEditorialLinks(pages, markdown);
+  checkSidebar(readFileSync(join(root, '.vitepress/config.mts'), 'utf8'), pages, markdown);
+});
+
+test('editorial checks reject missing pages, broken anchors and duplicate sidebar links', async () => {
+  const { createMarkdownRenderer } = await import('../node_modules/vitepress/dist/node/index.js');
+  const { checkLocalizedStructure, checkEditorialLinks, checkSidebar } = await import('./editorial-check.mjs');
+  const markdown = await createMarkdownRenderer(join(repositoryRoot, 'documentation'), { highlight: () => '' });
+  const pages = new Map([
+    ['it/index.md', '# Introduzione\n\n[Guida](./guide#topic)'],
+    ['en/index.md', '# Introduction\n\n[Guide](./guide#topic)'],
+    ['it/guide.md', '# Guida\n\n## Argomento {#topic}'],
+    ['en/guide.md', '# Guide\n\n## Topic {#topic}']
+  ]);
+  checkLocalizedStructure(pages);
+  checkEditorialLinks(pages, markdown);
+  assert.throws(() => checkLocalizedStructure(new Map([...pages].filter(([key]) => key !== 'it/guide.md'))), /Missing localized page/);
+  const mismatched = new Map(pages); mismatched.set('it/guide.md', '# Guida');
+  assert.throws(() => checkLocalizedStructure(mismatched), /heading structure/);
+  const broken = new Map(pages); broken.set('it/index.md', '# Introduzione\n\n[Guida](./guide#missing)');
+  assert.throws(() => checkEditorialLinks(broken, markdown), /Missing document link anchor/);
+  broken.set('it/index.md', '# Introduzione\n\n[Guida](./missing)');
+  assert.throws(() => checkEditorialLinks(broken, markdown), /Missing document link target/);
+  const config = 'const sidebar = (lang: string) => [{ link: `/${lang}/` }, { link: `/${lang}/guide` }]';
+  checkSidebar(config, pages, markdown);
+  checkSidebar('const sidebar = (lang: string) => [{ link: `/${lang}/guide#topic` }]', pages, markdown);
+  assert.throws(() => checkSidebar('const sidebar = (lang: string) => [{ link: `/${lang}/guide#missing` }]', pages, markdown), /Missing sidebar anchor/);
+  assert.throws(() => checkSidebar('const sidebar = (lang: string) => [{ link: `/${lang}/` }, { link: `/${lang}/` }]', pages), /Duplicate sidebar/);
+  assert.throws(() => checkSidebar('const sidebar = (lang: string) => [{ link: `/${lang}/absent` }]', pages), /Missing sidebar/);
 });
