@@ -27,6 +27,10 @@ const example = page => page.locator('.amb-interactive-example');
 const grid = page => example(page).locator('.tabulator');
 const row = (page, text) => grid(page).locator('.tabulator-row').filter({ hasText: text });
 const cell = (page, text, field) => row(page, text).locator(`.tabulator-cell[tabulator-field="${field}"]`);
+const dataRow = (page, field, value) => grid(page).locator('.tabulator-tableholder .tabulator-row').filter({
+  has: page.locator(`.tabulator-cell[tabulator-field="${field}"]`, { hasText: new RegExp(`^${value}$`) })
+});
+const libraryChunk = /\/assets\/chunks\/library-entry\.[^/?]+\.js(?:\?|$)/;
 async function loadExample(page) {
   const button = example(page).getByRole('button', { name: /Load interactive example|Carica esempio interattivo/ });
   await button.click(); await expect(grid(page)).toBeVisible(); await expect(button).toHaveCount(0);
@@ -65,16 +69,17 @@ test('redirects and distribution assets preserve queries and anchors', async ({ 
   await page.goto(`${staticOrigin}/docs-preview/en/api/grid-controller.html?source=static#getchanges`);
   await expect(page).toHaveURL(/\/docs\/en\/api\/grid-controller\?source=static#getchanges$/);
   await expect(page.locator('#getchanges')).toBeAttached();
-  const asset = await page.locator('link[rel="stylesheet"][href*="/docs/assets/"]').first().getAttribute('href');
+  const asset = await page.locator('link[rel~="stylesheet"][href*="/docs/assets/"]').first().getAttribute('href');
   expect((await request.get(new URL(asset, staticOrigin).href)).ok()).toBe(true);
 });
 
 test('quick start loads on demand and cleans up on page and language change', async ({ page }) => {
-  const requests = []; page.on('request', request => { if (/library-entry[^/]*\.js/.test(request.url())) requests.push(request.url()); });
+  const requests = []; page.on('request', request => { if (libraryChunk.test(request.url())) requests.push(request.url()); });
   await page.goto('/docs/en/getting-started/quick-start');
   await expect(grid(page)).toHaveCount(0); expect(requests).toHaveLength(0);
   await loadExample(page); expect(requests.length).toBeGreaterThan(0);
-  await editCell(page, cell(page, 'Ada Lovelace', 'name'), 'Ada edited'); await expect(row(page, 'Ada edited')).toBeVisible();
+  const ada = dataRow(page, 'id', '1');
+  await editCell(page, ada.locator('.tabulator-cell[tabulator-field="name"]'), 'Ada edited'); await expect(ada).toContainText('Ada edited');
   await grid(page).evaluate(element => { window.__previousExampleGrid = element; });
   await page.locator('[data-language-set="it"]').first().click();
   await expect(page).toHaveURL(/\/docs\/it\/getting-started\/quick-start/);
@@ -89,14 +94,15 @@ test('quick start loads on demand and cleans up on page and language change', as
 test('CRUD example edits, inserts, deletes and rolls back a row', async ({ page }) => {
   await page.goto('/docs/en/guides/crud-row-states#interactive-example');
   await expect(example(page).getByRole('button', { name: 'Add row' })).toBeDisabled(); await loadExample(page);
-  await editCell(page, cell(page, 'Ada Lovelace', 'name'), 'Ada changed');
-  await expect(row(page, 'Ada changed')).toHaveAttribute('data-state', 'modified');
+  const ada = dataRow(page, 'id', '1');
+  await editCell(page, ada.locator('.tabulator-cell[tabulator-field="name"]'), 'Ada changed');
+  await expect(ada).toHaveAttribute('data-state', 'modified');
   await example(page).getByRole('button', { name: 'Add row' }).click(); await expect(row(page, 'New row')).toBeVisible();
   await expect(row(page, 'New row')).toHaveAttribute('data-state', 'new');
   await example(page).getByRole('button', { name: 'Delete row 1' }).click();
-  await expect(row(page, 'Ada changed')).toHaveAttribute('data-state', 'deleted');
-  await example(page).getByRole('button', { name: 'Restore row 1' }).click(); await expect(row(page, 'Ada Lovelace')).toBeVisible();
-  await expect(row(page, 'Ada Lovelace')).toHaveAttribute('data-state', 'clean');
+  await expect(ada).toHaveAttribute('data-state', 'deleted');
+  await example(page).getByRole('button', { name: 'Restore row 1' }).click(); await expect(ada).toContainText('Ada Lovelace');
+  await expect(ada).toHaveAttribute('data-state', 'clean');
 });
 
 test('validation example displays validator errors after editing', async ({ page }) => {
@@ -109,14 +115,14 @@ test('validation example displays validator errors after editing', async ({ page
 test('column calculations update after a numeric edit on a narrow screen', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 }); await page.goto('/docs/en/guides/column-calculations#interactive-example'); await loadExample(page);
   const total = grid(page).locator('.tabulator-calcs').first(); await expect(total).toContainText('8');
-  await editCell(page, cell(page, 'A', 'quantity'), '7'); await expect(total).toContainText('12');
+  await editCell(page, dataRow(page, 'item', 'A').locator('.tabulator-cell[tabulator-field="quantity"]'), '7'); await expect(total).toContainText('12');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
 test('navigation during lazy loading leaves no grid on the next page', async ({ page }) => {
   let release;
   const blocked = new Promise(done => { release = done; });
-  const chunk = /\/assets\/library-entry[^/]*\.js/;
+  const chunk = libraryChunk;
   await page.route(chunk, async route => {
     await blocked;
     await route.continue().catch(() => {});
