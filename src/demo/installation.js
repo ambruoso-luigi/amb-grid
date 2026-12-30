@@ -5,7 +5,7 @@ import './installation.css';
 import { mountDemoFooter } from './demo-footer.js';
 import { renderDemoBrand } from './demo-brand.js';
 import { readDemoLanguage } from './demo-language-switch.js';
-import { demoIcon, demoYoutubeIcon } from './demo-icons.js';
+import { demoIcon, demoYoutubeIcon, frameworkIcon } from './demo-icons.js';
 import { mountSiteNavbar } from './components/site-navbar.js';
 import { AMB } from '../index.js';
 
@@ -50,6 +50,8 @@ const text = key => copy[language][key];
 const code = value => `<pre class="demo-code-block demo-code-block--compact"><code>${value}</code></pre>`;
 
 Object.assign(copy.it, {
+    next: 'Continua con la tua integrazione', nextText: 'Scegli la guida dedicata al tuo ambiente di sviluppo.', openGuide: 'Apri guida',
+    javascriptDescription: 'Utilizzo tramite ES Modules.', reactDescription: 'Componenti e hook.', vueDescription: 'Composition API e lifecycle.', angularDescription: 'Componenti e ciclo di vita.', legacyDescription: 'Applicazioni tradizionali senza bundler.',
     verify: 'Crea la tua prima griglia', verifyText: 'Dopo aver caricato AMB Grid, crea il contenitore HTML prima di inizializzare la griglia. Prova questo esempio con due righe e due colonne.',
     result: 'Risultato', nameColumn: 'Nome', quickStart: 'Continua con la guida Avvio rapido',
     description: 'Scopri le modalità npm / ESM e il bundle standalone per installare AMB Grid.',
@@ -67,6 +69,8 @@ Object.assign(copy.it, {
     firstGrid: 'Vai al primo esempio', copyCode: 'Copia codice', copied: 'Copiato', copyFailed: 'Copia non riuscita'
 });
 Object.assign(copy.en, {
+    next: 'Continue with your integration', nextText: 'Choose the guide for your development environment.', openGuide: 'Open guide',
+    javascriptDescription: 'Use with ES Modules.', reactDescription: 'Components and hooks.', vueDescription: 'Composition API and lifecycle.', angularDescription: 'Components and lifecycle.', legacyDescription: 'Traditional applications without a bundler.',
     verify: 'Create your first grid', verifyText: 'After loading AMB Grid, create the HTML container before initializing the grid. Try this example with two rows and two columns.',
     result: 'Result', nameColumn: 'Name', quickStart: 'Continue to the Quick Start guide',
     description: 'Explore npm / ESM and the standalone bundle for installing AMB Grid.',
@@ -87,6 +91,7 @@ Object.assign(copy.en, {
 const codeGroup = (label, markup) => `<div class="installation-code-group"><div class="installation-code-header"><span class="demo-guide-code-label">${label}</span><div class="installation-copy-controls"><span class="installation-copy-feedback" role="status" aria-live="polite"></span><button class="installation-copy" type="button" data-copy-code aria-label="${text('copyCode')}" title="${text('copyCode')}">${demoIcon('copy', { size: 16 })}</button></div></div>${code(markup)}</div>`;
 const benefit = key => `<li>${demoIcon('check', { size: 16 })}<span>${text(key)}</span></li>`;
 const archiveFile = file => `<li>${demoIcon('json', { size: 16 })}<code>${file}</code></li>`;
+const integrationCard = (name, label) => `<a class="installation-integration-card installation-integration-card--${name}" href="/docs/${language}/integrations/${name}"><span class="installation-integration-card__icon">${name === 'legacy' ? demoIcon('legacy', { size: 28 }) : frameworkIcon(name)}</span><span class="installation-integration-card__title">${label}</span><span class="installation-integration-card__description">${text(`${name}Description`)}</span><span class="installation-integration-card__link">${text('openGuide')}${demoIcon('arrowRight', { size: 16 })}</span></a>`;
 
 // One delegated listener survives language re-renders and is reusable by later sections.
 root.addEventListener('click', async event => {
@@ -203,7 +208,7 @@ const render = () => {
             <div class="installation-verification__layout"><div class="installation-verification__code">${codeGroup(text('htmlLabel'), `&lt;<span class="syntax-tag">div</span> <span class="syntax-attr">id</span>=<span class="syntax-string">"grid"</span>&gt;&lt;/<span class="syntax-tag">div</span>&gt;`)}${codeGroup(text('javascriptLabel'), verificationCode())}</div><div class="installation-preview"><h4>${text('result')}</h4><div class="installation-preview__grid"></div></div></div>
             <a class="installation-guide-link" href="/docs/${language}/getting-started/quick-start">${demoIcon('guide', { size: 18 })}${text('quickStart')}${demoIcon('arrowRight', { size: 16 })}</a>
           </section>
-          <section class="installation-next" aria-labelledby="installation-next-title"><h3 id="installation-next-title">${text('next')}</h3><p class="demo-note">${text('nextText')}</p><nav class="installation-frameworks" aria-label="${text('next')}"><a href="/#getting-started-javascript"><span>JavaScript →</span><small>${text('dedicatedGuide')}</small></a><a href="/#getting-started-react"><span>React →</span><small>${text('dedicatedGuide')}</small></a><a href="/vue/"><span>Vue →</span><small>${text('frameworkOverview')}</small></a><a href="/#framework-integrations"><span>Angular →</span><small>${text('frameworkOverview')}</small></a></nav></section>
+          <section class="installation-next" aria-labelledby="installation-next-title"><h3 id="installation-next-title">${text('next')}</h3><p class="demo-note">${text('nextText')}</p><nav class="installation-integrations" aria-label="${text('next')}">${integrationCard('javascript', 'JavaScript')}${integrationCard('react', 'React')}${integrationCard('vue', 'Vue')}${integrationCard('angular', 'Angular')}${integrationCard('legacy', 'Standalone / UMD')}</nav></section>
       </section>
       </main>`;
     document.documentElement.lang = language;

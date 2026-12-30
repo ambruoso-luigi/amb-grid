@@ -49,12 +49,9 @@ describe('installation page', () => {
             'id</span>=<span class="syntax-string">"grid"',
             String.raw`Verifica l\'installazione`, 'Verify the installation',
             'installation-verification__code', 'installation-preview__grid',
-            'frameworkOverview', 'Panoramica framework', 'Framework overview',
-            'nextText: \'Ora puoi continuare con la guida specifica per il tuo ambiente di sviluppo.\'',
-            'nextText: \'You can now continue with the guide for your development environment.\'',
-            'dedicatedGuide: \'Guida dedicata\'', 'dedicatedGuide: \'Dedicated guide\'',
-            'href="/#getting-started-javascript"', 'href="/#getting-started-react"',
-            'Vue →', 'Angular →'
+            'Continua con la tua integrazione', 'Continue with your integration',
+            'href="/#getting-started-javascript"', '/docs/${language}/integrations/${name}',
+            "integrationCard('javascript'", "integrationCard('react'", "integrationCard('vue'", "integrationCard('angular'", "integrationCard('legacy'"
         ]) expect(source).toContain(fragment);
         for (const fragment of ['AMB.editors', 'AMB.formatters', 'Package not yet published', 'Package non ancora pubblicato', 'coming soon', 'in arrivo', 'installation-paths']) {
             expect(source).not.toContain(fragment);
@@ -79,11 +76,12 @@ describe('installation page', () => {
         expect(css).toContain('width: min(calc(100% - 48px), 1680px)');
         expect(css).toContain('grid-template-columns: minmax(0, 45fr) minmax(0, 55fr)');
         expect(css).toContain('@media (max-width: 899px) { .installation-mode, .installation-verification__layout { grid-template-columns: minmax(0, 1fr); } }');
-        expect(css).toContain('.installation-mode, .installation-verification, .installation-next { background: #fff;');
+        expect(css).toContain('.installation-mode, .installation-verification { background: #fff;');
         expect(css).toContain('scroll-margin-top: calc(var(--installation-navbar-height, 69px) + 16px)');
         expect(css).toContain('.installation-modes__intro .demo-kicker {');
         expect(css).toContain('.installation-modes__intro .demo-note, .installation-section-description {');
-        expect(css).toContain('flex: 0 1 190px');
+        expect(css).toContain('grid-template-columns: repeat(5, minmax(0, 1fr))');
+        expect(css).toContain('prefers-reduced-motion: reduce');
         expect(css).toContain('.installation-page .demo-guide-code-label {');
         expect(css).not.toMatch(/^\.demo-guide-mode-card\s*\{/m);
         expect(css).not.toMatch(/^\.demo-code-block\s*\{/m);
@@ -98,5 +96,13 @@ describe('installation page', () => {
         expect(source.indexOf('    destroyPreview();', source.indexOf('const render ='))).toBeLessThan(source.indexOf('root.innerHTML ='));
         expect(source).toContain("window.addEventListener('pagehide', destroyPreview)");
         expect(source).toContain("window.addEventListener('pageshow'");
+    });
+
+    test('links each integration to an existing page in both languages', () => {
+        for (const locale of ['it', 'en']) {
+            for (const name of ['javascript', 'react', 'vue', 'angular', 'legacy']) {
+                expect(read(`documentation/${locale}/integrations/${name}.md`).length).toBeGreaterThan(0);
+            }
+        }
     });
 });
