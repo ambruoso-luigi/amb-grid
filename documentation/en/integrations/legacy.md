@@ -18,6 +18,17 @@ Place the standalone distribution in `vendor/amb-grid`, then load its stylesheet
 </script>
 ```
 
+## Loading via CDN {#cdn}
+
+Loading UMD through jsDelivr is planned for the public 1.0.0 release. These preliminary paths will be confirmed during publication:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/amb-grid@1.0.0/dist-lib/amb-grid.css">
+<script src="https://cdn.jsdelivr.net/npm/amb-grid@1.0.0/dist-lib/amb-grid.umd.js"></script>
+```
+
+Use an explicit version. CDN resources depend on the connection and the remote service; local downloads offer more control. Check any application CSP permissions. After loading, the same global `AMB` API initializes the grid as in the example above.
+
 ## Lifecycle and controller
 
 Create the grid after its container exists and retain the controller returned by `AMB.table()`. Its return does not mean engine construction is complete; use `tableBuilt` for readiness-dependent work.

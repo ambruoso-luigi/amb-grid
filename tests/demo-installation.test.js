@@ -32,13 +32,13 @@ describe('installation page', () => {
             'demo-guide-integration installation-modes',
             'installation-mode installation-mode--modern', 'installation-mode installation-mode--legacy',
             "demoIcon('modern'", "demoIcon('legacy'", "demoIcon('validation'",
-            'installation-mode__content--modern', 'installation-mode__details', 'installation-verification__layout',
+            'installation-mode__content--modern', 'installation-standalone-options', 'installation-verification__layout',
             'installation-code-group', 'installation-section-description',
             'installation-section-header', 'installation-section-header__identity',
             'bothModes: \'Entrambe le modalità\'', 'bothModes: \'Both modes\'',
             'Modern JavaScript / npm', 'Standalone / UMD',
             'npm install', "'amb-grid/style.css'", './vendor/amb-grid/amb-grid.css',
-            './vendor/amb-grid/amb-grid.umd.js', 'installation-steps',
+            './vendor/amb-grid/amb-grid.umd.js', 'installation-standalone-option--local', 'installation-standalone-option--cdn',
             "publishedReleaseVersion = '0.6.0'", 'amb-grid-legacy-${publishedReleaseVersion}.zip',
             'GitHub Release ${releaseTag}', 'Contenuto dell’archivio disponibile', 'Contents of the available archive',
             'amb-grid.umd.js', 'amb-grid.css', 'README.md', 'LICENSE', 'VERSION.txt',
@@ -72,6 +72,9 @@ describe('installation page', () => {
         expect(source).toContain('AMB Grid is framework-agnostic.');
         expect(source).toContain('Dopo aver caricato AMB Grid');
         expect(source).toContain('After loading AMB Grid');
+        expect(source).toContain('https://cdn.jsdelivr.net/npm/amb-grid@1.0.0/dist-lib/amb-grid.css');
+        expect(source).toContain('https://cdn.jsdelivr.net/npm/amb-grid@1.0.0/dist-lib/amb-grid.umd.js');
+        expect(source).toContain('CDN paths will be confirmed during publication');
         expect(css).not.toContain('.installation-modes__panel');
         expect(css).toContain('width: min(calc(100% - 48px), 1680px)');
         expect(css).toContain('grid-template-columns: minmax(0, 45fr) minmax(0, 55fr)');

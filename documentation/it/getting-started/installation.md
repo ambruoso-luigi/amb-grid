@@ -28,6 +28,8 @@ Per una pagina senza bundler usa il bundle JavaScript standalone e il foglio di 
 
 Il bundle espone il globale `AMB`. Consulta la <a href="/install/" target="_self">pagina Installazione</a> per distribuzione disponibile, download e collocazione dei file; le release sono elencate anche su [GitHub](https://github.com/ambruoso-luigi/amb-grid/releases).
 
+Il caricamento UMD tramite jsDelivr è previsto per la release pubblica 1.0.0; i percorsi saranno confermati durante la pubblicazione. Usa una versione esplicita: le risorse CDN sono remote e dipendono dalla connessione e dal servizio, mentre il download locale mantiene i file nel progetto. Consulta la [guida alle applicazioni legacy](../integrations/legacy) per l'esempio preliminare.
+
 ## Passo successivo {#next-step}
 
 Crea una prima griglia con l'[Avvio rapido](./quick-start).

@@ -52,17 +52,21 @@ const code = value => `<pre class="demo-code-block demo-code-block--compact"><co
 Object.assign(copy.it, {
     next: 'Continua con la tua integrazione', nextText: 'Scegli la guida dedicata al tuo ambiente di sviluppo.', openGuide: 'Apri guida',
     javascriptDescription: 'Utilizzo tramite ES Modules.', reactDescription: 'Componenti e hook.', vueDescription: 'Composition API e lifecycle.', angularDescription: 'Componenti e ciclo di vita.', legacyDescription: 'Applicazioni tradizionali senza bundler.',
-    verify: 'Crea la tua prima griglia', verifyText: 'Dopo aver caricato AMB Grid, crea il contenitore HTML prima di inizializzare la griglia. Prova questo esempio con due righe e due colonne.',
+    verify: 'Crea la tua prima griglia', verifyText: 'Dopo aver caricato AMB Grid con una delle modalità disponibili, crea il contenitore HTML prima di inizializzare la griglia con la stessa API.',
     result: 'Risultato', nameColumn: 'Nome', quickStart: 'Continua con la guida Avvio rapido',
     description: 'Scopri le modalità npm / ESM e il bundle standalone per installare AMB Grid.',
-    intro: 'Usa npm / ESM quando il pacchetto è disponibile oppure scarica il bundle standalone per applicazioni browser e server-rendered.',
-    videoLabel: 'Scopri AMB Grid', videoLink: 'Scopri AMB Grid su YouTube', standaloneLink: 'Installazione standalone',
+    intro: 'Usa npm / ESM quando disponibile, scarica il bundle standalone oppure caricalo tramite CDN con la futura release 1.0.0.',
+    videoLabel: 'Scopri AMB Grid', videoLink: 'Scopri AMB Grid su YouTube', standaloneLink: 'Standalone / CDN',
     modesTitle: 'Scegli come installare AMB Grid',
-    modesText: 'AMB Grid è indipendente dal framework. Il pacchetto npm / ESM è destinato alle applicazioni moderne; il bundle standalone UMD è disponibile per quelle tradizionali. L’API pubblica è la stessa; cambiano il caricamento e la gestione del ciclo di vita.',
+    modesText: 'AMB Grid offre due distribuzioni: ESM tramite npm e UMD tramite download locale o, dalla futura release 1.0.0, CDN. Le tre modalità condividono la stessa API pubblica.',
     modernTitle: 'JavaScript moderno / npm', modernText: 'Integra AMB Grid con JavaScript o TypeScript e con i bundler delle applicazioni moderne.',
     modernBenefit1: 'Compatibile con JavaScript, React, Vue e Angular.', modernBenefit2: 'Import ESM per Vite e altri bundler.', modernBenefit3: 'Dichiarazioni TypeScript incluse, senza pacchetti @types separati.',
     npmLink: 'Disponibilità e dettagli del pacchetto npm', npmNotice: 'Il pacchetto non risulta ancora pubblicato su npm. Verifica la disponibilità sulla pagina indicata.', installLabel: 'Terminale', importLabel: 'JavaScript / TypeScript',
-    legacyTitle: 'Standalone / UMD', browserText: 'Per HTML tradizionale, JavaScript senza bundler, applicazioni esistenti e pagine generate da PHP, Java o ASP.NET. AMB Grid viene eseguita nel browser.',
+    legacyTitle: 'Browser / Standalone UMD', browserText: 'Carica direttamente nelle pagine HTML i file locali o, con la futura release 1.0.0, tramite CDN. AMB Grid viene eseguita nel browser anche per pagine generate da PHP, Java, ASP.NET o altre tecnologie server-side.',
+    localTitle: 'Download locale', localDescription: 'Scarica la distribuzione e conserva i file nel progetto.', cdnTitle: 'Caricamento tramite CDN',
+    cdnDescription: 'Utilizza AMB Grid direttamente nella tua pagina HTML, senza installare npm o scaricare manualmente la libreria. Carica il foglio di stile e il bundle JavaScript attraverso un CDN pubblico.',
+    cdnBenefit1: 'Nessun download manuale.', cdnBenefit2: 'Nessun bundler necessario.', cdnBenefit3: 'Nessuna installazione npm nel progetto.', cdnBenefit4: 'Caricamento tramite normali tag HTML.', cdnBenefit5: 'Stessa API globale AMB.',
+    cdnNotice: 'Disponibile con il rilascio pubblico 1.0.0. I percorsi CDN saranno confermati durante la pubblicazione.', cdnCode: 'HTML — Esempio preliminare', production: 'Utilizzo in produzione', productionText: 'Usa una versione esplicita. Il caricamento dipende dalla connessione e dal servizio CDN; il download locale offre maggiore controllo. Verifica le eventuali autorizzazioni CSP aziendali.',
     bundleContents: 'Contenuto dell’archivio disponibile', archiveInfo: 'Archivio della release indicata; le source map, se presenti, sono facoltative.',
     generatedInfo: 'Gli archivi prodotti dal generatore corrente includono anche TABULATOR-LICENSE.txt e VIEWERJS-LICENSE.txt.',
     step1: 'Estrai lo ZIP in ./vendor/amb-grid/.', step2: 'Carica il CSS e il JavaScript nella pagina.', step3: 'Usa la variabile globale AMB per creare la prima griglia.',
@@ -71,17 +75,21 @@ Object.assign(copy.it, {
 Object.assign(copy.en, {
     next: 'Continue with your integration', nextText: 'Choose the guide for your development environment.', openGuide: 'Open guide',
     javascriptDescription: 'Use with ES Modules.', reactDescription: 'Components and hooks.', vueDescription: 'Composition API and lifecycle.', angularDescription: 'Components and lifecycle.', legacyDescription: 'Traditional applications without a bundler.',
-    verify: 'Create your first grid', verifyText: 'After loading AMB Grid, create the HTML container before initializing the grid. Try this example with two rows and two columns.',
+    verify: 'Create your first grid', verifyText: 'After loading AMB Grid using any available method, create the HTML container before initializing the grid with the same API.',
     result: 'Result', nameColumn: 'Name', quickStart: 'Continue to the Quick Start guide',
     description: 'Explore npm / ESM and the standalone bundle for installing AMB Grid.',
-    intro: 'Use npm / ESM when the package is available, or download the standalone bundle for browser and server-rendered applications.',
-    videoLabel: 'Discover AMB Grid', videoLink: 'Discover AMB Grid on YouTube', standaloneLink: 'Standalone installation',
+    intro: 'Use npm / ESM when available, download the standalone bundle, or load it via CDN with the future 1.0.0 release.',
+    videoLabel: 'Discover AMB Grid', videoLink: 'Discover AMB Grid on YouTube', standaloneLink: 'Standalone / CDN',
     modesTitle: 'Choose how to install AMB Grid',
-    modesText: 'AMB Grid is framework-agnostic. The npm / ESM package is intended for modern applications; the standalone UMD bundle is available for traditional applications. The public API is the same; loading and lifecycle management differ.',
+    modesText: 'AMB Grid offers two distributions: ESM via npm and UMD via local download or, with the future 1.0.0 release, CDN. All three methods share the same public API.',
     modernTitle: 'Modern JavaScript / npm', modernText: 'Integrate AMB Grid with JavaScript or TypeScript and modern application bundlers.',
     modernBenefit1: 'Works with JavaScript, React, Vue and Angular.', modernBenefit2: 'ESM imports for Vite and other bundlers.', modernBenefit3: 'TypeScript declarations included, with no separate @types package.',
     npmLink: 'Package availability and details on npm', npmNotice: 'The package is not currently listed on npm. Check the linked page for availability.', installLabel: 'Terminal', importLabel: 'JavaScript / TypeScript',
-    legacyTitle: 'Standalone / UMD', browserText: 'For traditional HTML, JavaScript without a bundler, existing applications and server-rendered PHP, Java or ASP.NET pages. AMB Grid runs in the browser.',
+    legacyTitle: 'Browser / Standalone UMD', browserText: 'Load local files directly in HTML pages or, with the future 1.0.0 release, use a CDN. AMB Grid runs in the browser even when pages are generated by PHP, Java, ASP.NET or other server-side technologies.',
+    localTitle: 'Local download', localDescription: 'Download the distribution and keep the files in your project.', cdnTitle: 'Load via CDN',
+    cdnDescription: 'Use AMB Grid directly in your HTML page without installing npm or manually downloading the library. Load the stylesheet and JavaScript bundle through a public CDN.',
+    cdnBenefit1: 'No manual download.', cdnBenefit2: 'No bundler required.', cdnBenefit3: 'No npm installation in the project.', cdnBenefit4: 'Load with standard HTML tags.', cdnBenefit5: 'The same global AMB API.',
+    cdnNotice: 'Available with the public 1.0.0 release. CDN paths will be confirmed during publication.', cdnCode: 'HTML — Preliminary example', production: 'Production usage', productionText: 'Use an explicit version. Loading depends on your connection and the CDN service; local downloads offer more control. Check any corporate CSP permissions.',
     bundleContents: 'Contents of the available archive', archiveInfo: 'Archive from the indicated release; source maps, if present, are optional.',
     generatedInfo: 'Archives produced by the current generator also include TABULATOR-LICENSE.txt and VIEWERJS-LICENSE.txt.',
     step1: 'Extract the ZIP into ./vendor/amb-grid/.', step2: 'Load the CSS and JavaScript in the page.', step3: 'Use the global AMB variable to create your first grid.',
@@ -188,19 +196,31 @@ const render = () => {
             </div>
           </article>
           <article class="installation-mode installation-mode--legacy" id="standalone" aria-labelledby="installation-standalone-title">
-            <div class="installation-mode__summary installation-bundle"><div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('legacy', { size: 24 })}</span><h3 id="installation-standalone-title">${text('legacyTitle')}</h3></div><span class="demo-guide-badge demo-guide-badge--legacy">Standalone</span></div>
+            <div class="installation-standalone-header"><div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('legacy', { size: 24 })}</span><h3 id="installation-standalone-title">${text('legacyTitle')}</h3></div><span class="demo-guide-badge demo-guide-badge--legacy">Standalone</span></div>
               <p class="demo-note installation-section-description">${text('browserText')}</p>
+            </div>
+            <div class="installation-standalone-options">
+            <section class="installation-standalone-option installation-standalone-option--local installation-bundle" aria-labelledby="installation-local-title">
+              <div class="installation-option-heading"><span>${demoIcon('package', { size: 22 })}</span><h4 id="installation-local-title">${text('localTitle')}</h4></div>
+              <p class="installation-option-description">${text('localDescription')}</p>
               <a class="demo-button installation-download" href="${zipUrl}">${demoIcon('package', { size: 20 })}${text('download')}</a>
-              <span>${zipName} · GitHub Release ${releaseTag}</span><a class="installation-all-releases" href="https://github.com/ambruoso-luigi/amb-grid/releases">${text('allReleases')}</a>
+              <span>${zipName} · GitHub Release ${releaseTag}</span><a class="installation-all-releases" href="https://github.com/ambruoso-luigi/amb-grid/releases">${text('allReleases')}${demoIcon('arrowUpRight', { size: 16 })}</a>
+              <p class="installation-archive-note">${text('step1')}</p>
               <h4>${text('bundleContents')}</h4><ul class="installation-archive">${['amb-grid.umd.js', 'amb-grid.css', 'README.md', 'LICENSE', 'VERSION.txt'].map(archiveFile).join('')}</ul>
               <p class="installation-archive-note">${text('archiveInfo')}</p><p class="installation-archive-note">${text('generatedInfo')}</p>
-            </div>
-            <div class="installation-mode__content installation-mode__details"><ol class="installation-steps">
-              <li><span class="installation-step-number">1</span><div>${text('step1')}</div></li>
-              <li><span class="installation-step-number">2</span><div>${text('step2')}${codeGroup(text('assetsLabel'), `&lt;<span class="syntax-tag">link</span> <span class="syntax-attr">rel</span>=<span class="syntax-string">"stylesheet"</span> <span class="syntax-attr">href</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.css"</span>&gt;
-&lt;<span class="syntax-tag">script</span> <span class="syntax-attr">src</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.umd.js"</span>&gt;&lt;/<span class="syntax-tag">script</span>&gt;`)}</div></li>
-              <li><span class="installation-step-number">3</span><div>${text('step3')} <a href="/#getting-started-javascript">${text('firstGrid')} →</a></div></li>
-            </ol></div>
+              <div class="installation-local-code">${codeGroup(text('assetsLabel'), `&lt;<span class="syntax-tag">link</span> <span class="syntax-attr">rel</span>=<span class="syntax-string">"stylesheet"</span> <span class="syntax-attr">href</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.css"</span>&gt;
+&lt;<span class="syntax-tag">script</span> <span class="syntax-attr">src</span>=<span class="syntax-string">"./vendor/amb-grid/amb-grid.umd.js"</span>&gt;&lt;/<span class="syntax-tag">script</span>&gt;`)}</div>
+              <p class="installation-archive-note">${text('step3')} <a href="/#getting-started-javascript">${text('firstGrid')} →</a></p>
+            </section>
+            <section class="installation-standalone-option installation-standalone-option--cdn" aria-labelledby="installation-cdn-title">
+              <div class="installation-option-heading"><span>${demoIcon('globe', { size: 22 })}</span><h4 id="installation-cdn-title">${text('cdnTitle')}</h4></div>
+              <p class="installation-option-description">${text('cdnDescription')}</p>
+              <ul class="installation-cdn-benefits">${['cdnBenefit1', 'cdnBenefit2', 'cdnBenefit3', 'cdnBenefit4', 'cdnBenefit5'].map(benefit).join('')}</ul>
+              <div class="installation-cdn-notice">${demoIcon('info', { size: 18 })}<span>${text('cdnNotice')}</span></div>
+              ${codeGroup(text('cdnCode'), `&lt;<span class="syntax-tag">link</span> <span class="syntax-attr">rel</span>=<span class="syntax-string">"stylesheet"</span> <span class="syntax-attr">href</span>=<span class="syntax-string">"https://cdn.jsdelivr.net/npm/amb-grid@1.0.0/dist-lib/amb-grid.css"</span>&gt;
+&lt;<span class="syntax-tag">script</span> <span class="syntax-attr">src</span>=<span class="syntax-string">"https://cdn.jsdelivr.net/npm/amb-grid@1.0.0/dist-lib/amb-grid.umd.js"</span>&gt;&lt;/<span class="syntax-tag">script</span>&gt;`)}
+              <div class="installation-production">${demoIcon('validation', { size: 18 })}<div><h5>${text('production')}</h5><p>${text('productionText')}</p></div></div>
+            </section></div>
           </article>
           <section class="installation-verification" aria-labelledby="installation-verification-title">
             <div class="installation-section-header"><div class="installation-section-header__identity"><span class="demo-guide-mode-card__icon">${demoIcon('validation', { size: 24 })}</span><h3 id="installation-verification-title">${text('verify')}</h3></div><span class="demo-guide-badge demo-guide-badge--verification">${text('bothModes')}</span></div>
