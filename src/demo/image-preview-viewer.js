@@ -26,7 +26,7 @@ const imageRows = locale => imagePreviewViewerCatalog.collections.map(collection
     images: collection.photoIds.map(id => photo(locale, id))
 }));
 
-const imageFormatter = () => AMB.formatters.image({ width: 152, height: 96, fit: 'contain', preview: true, viewer: true, viewerClass: 'demo-image-example-viewer' });
+const imageFormatter = viewerContext => AMB.formatters.image({ width: 152, height: 96, fit: 'contain', preview: true, viewer: true, viewerClass: 'demo-image-example-viewer', viewerContext });
 const descriptionFormatter = cell => {
     const note = document.createElement('span');
     note.className = 'demo-image-description-note';
@@ -77,18 +77,23 @@ export default function imagePreviewViewer(app) {
     let tutorialStarted = false;
     let highlightedControl = null;
     let scenarioGeneration = 0;
+    let contextSession = null;
+    let pendingLocaleRefresh = false;
+    const panelHome = app.querySelector('.demo-action-tutorial-host');
     const tutorialLaunch = app.querySelector('[data-action="tutorial-launch"]');
     const tutorialLaunchLabel = tutorialLaunch.querySelector('span');
     const technicalGuide = app.querySelector('.demo-crud-heading .demo-disclosure--technical');
     let activeSession = null;
     const tutorial = createDemoActionTutorial({
-        host: app.querySelector('.demo-action-tutorial-host'),
+        host: panelHome,
         variant: 'crud', tutorialCopyPrefix: prefix,
         initiallyHidden: true, externalOpenButton: tutorialLaunch, panelId: 'image-preview-viewer-tutorial',
         locale: currentLocale,
         titleKey: `${prefix}.tutorialTitle`,
         completedKey: `${prefix}.tutorialCompleted`,
         onRestart: resetTutorialScenario,
+        onBeforeSkip: closeTutorialContext,
+        instructionKeyFor: step => contextSession ? `${prefix}.${{ 'navigate-city': 'tutorialGalleryViewer', 'zoom-seaside': 'tutorialZoomViewer', 'natural-size-retro': 'tutorialNaturalSizeViewer' }[step.id]}` : undefined,
         onCompleteAction: () => true,
         onCompleteSuccess: finishTutorial,
         onStateChange: state => {
@@ -113,13 +118,15 @@ export default function imagePreviewViewer(app) {
             }
         ]
     });
+    const tutorialPanel = panelHome.querySelector('.demo-action-tutorial');
+    const panelNextSibling = tutorialPanel.nextSibling;
     const commandGuideToolbar = createDemoCommandGuideToolbar(app, { profile: 'imageReadonly' });
     grid = AMB.table({
         selector: '#image-preview-viewer-table', toolbar: { buttons: [commandGuideToolbar.button] }, layout: 'fitColumns', data: imageRows(currentLocale),
         columns: [
             { title: translate(currentLocale, 'column.id'), field: 'id', minWidth: 78, widthGrow: 0.55, cssClass: 'demo-cell--passive' },
             { title: translate(currentLocale, 'column.subject'), field: 'subject', minWidth: 112, widthGrow: 1.15, cssClass: 'demo-cell--passive' },
-            { title: translate(currentLocale, 'column.images'), field: 'images', minWidth: 180, widthGrow: 1.2, formatter: imageFormatter() },
+            { title: translate(currentLocale, 'column.images'), field: 'images', minWidth: 180, widthGrow: 1.2, formatter: imageFormatter(viewerContext) },
             { title: translate(currentLocale, 'column.description'), field: 'description', minWidth: 175, widthGrow: 1.65, formatter: descriptionFormatter, variableHeight: true, cssClass: 'demo-cell--passive' }
         ]
     });
@@ -138,11 +145,11 @@ export default function imagePreviewViewer(app) {
     };
     const subscriptions = [
         grid.onImageViewer('opened', event => {
-            activeSession = {
-                sessionId: event.sessionId, rowId: event.rowId, field: event.field,
-                context: tutorial.capture(), generation: scenarioGeneration,
-                newYorkViewed: false, tokyoAfterNewYork: false, zoomed: false, naturalSize: false
-            };
+            if (!contextSession || !event.hasContext || event.sessionId !== contextSession.sessionId
+                || event.rowId !== contextSession.rowId || event.field !== contextSession.field
+                || contextSession.generation !== scenarioGeneration) return;
+            activeSession = contextSession;
+            activeSession.opened = true;
             clearTutorialHighlight();
         }),
         grid.onImageViewer('imageLoaded', event => {
@@ -168,11 +175,18 @@ export default function imagePreviewViewer(app) {
         }),
         grid.onImageViewer('closed', event => {
             const session = currentSession(event);
-            if (!session) return;
+            if (!session) {
+                if (!destroyed && pendingLocaleRefresh && !grid.getImageViewerState()) {
+                    pendingLocaleRefresh = false;
+                    void grid.setData(imageRows(currentLocale));
+                }
+                return;
+            }
             activeSession = null;
             tutorial.notify('viewer-closed', { galleryId: session.rowId, tokyoAfterNewYork: session.tokyoAfterNewYork,
                 zoomed: session.zoomed, naturalSize: session.naturalSize }, session.context);
             syncTutorialHighlight();
+            if (pendingLocaleRefresh) { pendingLocaleRefresh = false; void grid.setData(imageRows(currentLocale)); }
         })
     ];
 
@@ -187,7 +201,8 @@ export default function imagePreviewViewer(app) {
         syncTutorialLaunchLabel();
         const headers = [['id', 'column.id'], ['subject', 'column.subject'], ['description', 'column.description'], ['images', 'column.images']];
         headers.forEach(([field, key]) => updateHeader(field, key));
-        void grid.setData(imageRows(currentLocale));
+        if (grid.getImageViewerState()) pendingLocaleRefresh = true;
+        else void grid.setData(imageRows(currentLocale));
     };
     window.addEventListener('amb-demo-language-change', onLanguageChange);
 
@@ -196,6 +211,7 @@ export default function imagePreviewViewer(app) {
             if (destroyed) return;
             destroyed = true;
             scenarioGeneration += 1;
+            grid.closeImageViewer();
             clearTutorialHighlight();
             tutorialLaunch.removeEventListener('click', handleTutorialLaunch);
             grid.table.off('renderComplete', syncTutorialHighlight);
@@ -223,9 +239,40 @@ export default function imagePreviewViewer(app) {
         else void tutorial.restart();
     }
 
+    function viewerContext({ images, rowData, sessionId, rowId, field }) {
+        const expected = { 'navigate-city': 'CITY-001', 'zoom-seaside': 'SEA-001', 'natural-size-retro': 'RETRO-001' };
+        const capture = tutorial.capture();
+        if (destroyed || !tutorialStarted || !tutorialState || tutorialState.hidden || tutorialState.complete
+            || tutorialState.resetting || !capture || !images.length || field !== 'images'
+            || rowId !== expected[tutorialState.stepId] || rowData?.id !== rowId) return null;
+        const session = { sessionId, rowId, field, context: capture, generation: scenarioGeneration,
+            opened: false, newYorkViewed: false, tokyoAfterNewYork: false, zoomed: false, naturalSize: false };
+        contextSession = session;
+        const element = document.createElement('div');
+        element.className = 'demo-image-tutorial-viewer';
+        element.append(tutorialPanel);
+        tutorial.refresh();
+        return { element, cleanup() {
+            if (contextSession !== session) return;
+            contextSession = null;
+            if (!session.opened && activeSession === session) activeSession = null;
+            if (panelNextSibling?.parentNode === panelHome) panelHome.insertBefore(tutorialPanel, panelNextSibling);
+            else panelHome.append(tutorialPanel);
+            if (!destroyed) { tutorial.refresh(); syncTutorialHighlight(); }
+        } };
+    }
+
+    function closeTutorialContext() {
+        scenarioGeneration += 1;
+        activeSession = null;
+        grid.closeImageViewer();
+        return true;
+    }
+
     async function resetTutorialScenario() {
         const generation = ++scenarioGeneration;
         activeSession = null;
+        pendingLocaleRefresh = false;
         clearTutorialHighlight();
         grid.closeImageViewer();
         try {

@@ -7,7 +7,7 @@ const row = (page, id) => grid(page).locator('.tabulator-row').filter({
     has: page.locator('[tabulator-field="id"]', { hasText: id })
 });
 const image = (page, id) => row(page, id).locator('[tabulator-field="images"] button.amb-image--viewable');
-const tutorial = page => page.locator('#feature-example .demo-action-tutorial');
+const tutorial = page => page.locator('#image-preview-viewer-tutorial');
 const launch = page => page.locator('#feature-example [data-action="tutorial-launch"]');
 const openExample = async page => {
     await page.goto('/src/demo/index.html#feature-examples');
@@ -73,6 +73,7 @@ test('supports close, reopen, restart and cleanup across examples', async ({ pag
     await tutorial(page).locator('[data-tutorial-action="skip"]').click();
     await expect(tutorial(page)).toBeHidden();
     await image(page, 'CITY-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toHaveCount(0);
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Escape');
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
@@ -88,6 +89,7 @@ test('supports close, reopen, restart and cleanup across examples', async ({ pag
     await expect(grid(page).locator('.tabulator-row')).toHaveCount(3);
     await expect(tutorial(page)).toBeHidden();
     await image(page, 'CITY-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toHaveCount(0);
     await expect(viewer(page)).toBeVisible();
     await page.evaluate(() => document.querySelector('[data-example="validation"]').click());
     await expect(viewer(page)).toHaveCount(0);
@@ -95,15 +97,66 @@ test('supports close, reopen, restart and cleanup across examples', async ({ pag
     await expect(grid(page)).toHaveCount(0);
 });
 
+test('moves the original tutorial only for the matching session and restores it on restart and close', async ({ page }) => {
+    await openExample(page);
+    await launch(page).click();
+    await expect(tutorial(page)).toHaveAttribute('data-resetting', 'false');
+    await page.evaluate(() => { window.__imageTutorialPanel = document.querySelector('#image-preview-viewer-tutorial'); });
+    await image(page, 'SEA-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
+    await image(page, 'CITY-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toBeVisible();
+    expect(await page.evaluate(() => window.__imageTutorialPanel === document.querySelector('#image-preview-viewer-tutorial'))).toBe(true);
+    await page.evaluate(() => {
+        document.documentElement.lang = 'en';
+        window.dispatchEvent(new CustomEvent('amb-demo-language-change', { detail: { language: 'en' } }));
+    });
+    await expect(tutorial(page)).toContainText('Move from the New York photograph');
+    await tutorial(page).locator('[data-tutorial-action="restart"]').click();
+    await expect(viewer(page)).toHaveCount(0);
+    await expect(tutorial(page)).toHaveAttribute('data-resetting', 'false');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
+    await expect(tutorial(page)).toContainText('Open the Great cities of the world collection');
+    expect(await page.evaluate(() => window.__imageTutorialPanel === document.querySelector('#feature-example #image-preview-viewer-tutorial'))).toBe(true);
+    await image(page, 'CITY-001').dblclick();
+    await expect(page.locator('.amb-image-viewer #image-preview-viewer-tutorial')).toBeVisible();
+    await tutorial(page).locator('[data-tutorial-action="skip"]').click();
+    await expect(page.locator('.amb-image-viewer')).toHaveCount(0);
+    await expect(tutorial(page)).toBeHidden();
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
+    await expect(page.locator('#image-preview-viewer-tutorial')).toHaveCount(1);
+});
+
+test('restores the same tutorial after a photograph fails to load', async ({ page }) => {
+    await page.route('**/*citta-tokyo-shibuya-crossing*', route => route.abort());
+    await openExample(page);
+    await launch(page).click();
+    await expect(tutorial(page)).toHaveAttribute('data-resetting', 'false');
+    await page.evaluate(() => { window.__imageTutorialPanel = document.querySelector('#image-preview-viewer-tutorial'); });
+    await image(page, 'CITY-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toBeVisible();
+    await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await page.keyboard.press('ArrowRight');
+    await expect(status(page)).toContainText('originale non disponibile');
+    await page.keyboard.press('Escape');
+    await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
+    expect(await page.evaluate(() => window.__imageTutorialPanel === document.querySelector('#feature-example #image-preview-viewer-tutorial'))).toBe(true);
+});
+
 test('completes the tutorial only after the required loaded photos and user actions', async ({ page }) => {
     await openExample(page);
     await launch(page).click();
     await expect(tutorial(page)).toHaveAttribute('data-resetting', 'false');
     await image(page, 'CITY-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toBeVisible();
+    await expect(tutorial(page)).toContainText('New York');
     await expect(status(page)).toContainText('New York');
     await expect(viewer(page).locator('.viewer-canvas img')).toHaveJSProperty('complete', true);
     await page.keyboard.press('Escape');
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
+    await expect(page.locator('#feature-example #image-preview-viewer-tutorial')).toBeVisible();
     await image(page, 'CITY-001').dblclick();
     await expect(status(page)).toContainText('New York');
     await expect(viewer(page).locator('.viewer-canvas img')).toHaveJSProperty('naturalWidth', 1916);
@@ -114,6 +167,7 @@ test('completes the tutorial only after the required loaded photos and user acti
     await page.keyboard.press('Escape');
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'zoom-seaside');
     await image(page, 'SEA-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toContainText('freccia su');
     await expect(status(page)).toContainText('Cala Brandinchi');
     await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
     await page.keyboard.press('Escape');
@@ -124,6 +178,7 @@ test('completes the tutorial only after the required loaded photos and user acti
     await page.keyboard.press('Escape');
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'natural-size-retro');
     await image(page, 'RETRO-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toContainText('Piaggio Ciao');
     await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
     await viewer(page).locator('[data-viewer-action="zoom-in"]').click();
     await page.keyboard.press('Escape');
@@ -133,7 +188,32 @@ test('completes the tutorial only after the required loaded photos and user acti
     await viewer(page).locator('[data-viewer-action="one-to-one"]').click();
     await page.keyboard.press('Escape');
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'complete');
+    await image(page, 'CITY-001').dblclick();
+    await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toHaveCount(0);
+    await page.keyboard.press('Escape');
 });
+
+for (const [width, height] of [[1280, 720], [768, 1024], [390, 844], [844, 390]]) {
+    test(`keeps the active tutorial and viewer controls accessible at ${width}x${height}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await openExample(page);
+        await launch(page).click();
+        await expect(tutorial(page)).toHaveAttribute('data-resetting', 'false');
+        await image(page, 'CITY-001').dblclick();
+        const dialog = viewer(page);
+        await expect(dialog.locator('#image-preview-viewer-tutorial')).toBeVisible();
+        await expect(dialog.locator('[data-tutorial-action="restart"]')).toBeVisible();
+        await expect(dialog.locator('[data-tutorial-action="skip"]')).toBeVisible();
+        await expect(dialog.locator('[data-viewer-action="zoom-in"]')).toBeVisible();
+        await expect(dialog.locator('.viewer-navbar')).toBeVisible();
+        const box = await dialog.locator('#image-preview-viewer-tutorial').boundingBox();
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        await page.keyboard.press('Escape');
+        await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
+    });
+}
 
 test('updates collection text and later viewer captions after a language change', async ({ page }) => {
     await openExample(page);
