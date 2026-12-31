@@ -171,7 +171,7 @@ export default function imagePreviewViewer(app) {
             if (session?.field === 'images' && session.rowId === 'RETRO-001'
                 && session.context?.stepId === 'natural-size-retro' && event.action === 'actualSize'
                 && event.origin === 'user' && event.index === 0 && event.loadState === 'loaded'
-                && event.reachedActualSize && event.changed) session.naturalSize = true;
+                && event.reachedActualSize) session.naturalSize = true;
         }),
         grid.onImageViewer('closed', event => {
             const session = currentSession(event);
