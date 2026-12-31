@@ -28,14 +28,14 @@ describe('installation page', () => {
         const css = read('src/demo/installation.css');
         const developmentVersion = JSON.parse(read('package.json')).version;
         for (const fragment of [
-            'Due modalità, una sola API', 'Two modes, one API',
+            'Una sola API, qualunque sia il tuo ambiente', 'One API, whatever your environment',
             'demo-guide-integration installation-modes',
             'installation-mode installation-mode--modern', 'installation-mode installation-mode--legacy',
             "demoIcon('modern'", "demoIcon('legacy'", "demoIcon('validation'",
             'installation-mode__content--modern', 'installation-standalone-options', 'installation-verification__layout',
             'installation-code-group', 'installation-section-description',
             'installation-section-header', 'installation-section-header__identity',
-            'bothModes: \'Entrambe le modalità\'', 'bothModes: \'Both modes\'',
+            'bothModes: \'API comune\'', 'bothModes: \'Common API\'',
             'Modern JavaScript / npm', 'Standalone / UMD',
             'npm install', "'amb-grid/style.css'", './vendor/amb-grid/amb-grid.css',
             './vendor/amb-grid/amb-grid.umd.js', 'installation-standalone-option--local', 'installation-standalone-option--cdn',
@@ -44,13 +44,13 @@ describe('installation page', () => {
             'amb-grid.umd.js', 'amb-grid.css', 'README.md', 'LICENSE', 'VERSION.txt',
             'installation-download', 'installation-all-releases',
             'https://github.com/ambruoso-luigi/amb-grid/releases',
-            'step1', 'Estrai lo ZIP in ./vendor/amb-grid/',
-            'Extract the ZIP into ./vendor/amb-grid/',
+            'step1', 'ottenendo la directory ./vendor/amb-grid/',
+            'to obtain the ./vendor/amb-grid/ directory',
             'id</span>=<span class="syntax-string">"grid"',
             String.raw`Verifica l\'installazione`, 'Verify the installation',
             'installation-verification__code', 'installation-preview__grid',
             'Continua con la tua integrazione', 'Continue with your integration',
-            'href="/#getting-started-javascript"', '/docs/${language}/integrations/${name}',
+            'href="#first-grid"', '/docs/${language}/integrations/${name}',
             "integrationCard('javascript'", "integrationCard('react'", "integrationCard('vue'", "integrationCard('angular'", "integrationCard('legacy'"
         ]) expect(source).toContain(fragment);
         for (const fragment of ['AMB.editors', 'AMB.formatters', 'Package not yet published', 'Package non ancora pubblicato', 'coming soon', 'in arrivo', 'installation-paths']) {
@@ -65,8 +65,8 @@ describe('installation page', () => {
         expect(source).not.toContain('installation-modes__panel');
         expect(source.indexOf('installation-modes__intro')).toBeLessThan(source.indexOf('id="npm"'));
         expect(source.indexOf('id="npm"')).toBeLessThan(source.indexOf('id="standalone"'));
-        expect(source.indexOf('id="standalone"')).toBeLessThan(source.indexOf('class="installation-verification"'));
-        expect(source.indexOf('class="installation-verification"')).toBeLessThan(source.indexOf('class="installation-next"'));
+        expect(source.indexOf('id="standalone"')).toBeLessThan(source.indexOf('id="first-grid"'));
+        expect(source.indexOf('id="first-grid"')).toBeLessThan(source.indexOf('class="installation-next"'));
         expect(source.indexOf('class="installation-next"')).toBeLessThan(source.indexOf('mountDemoFooter(footerHost)'));
         expect(source).toContain('AMB Grid è indipendente dal framework utilizzato.');
         expect(source).toContain('AMB Grid is framework-agnostic.');
