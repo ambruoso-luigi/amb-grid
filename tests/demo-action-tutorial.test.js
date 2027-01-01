@@ -58,6 +58,19 @@ afterEach(() => {
 });
 
 describe('demo action tutorial controller', () => {
+    test('rewind preserves earlier progress and invalidates contexts from the abandoned step', () => {
+        const { controller, root, steps } = mount();
+        expect(controller.rewind(steps[0].id)).toBe(false);
+        expect(controller.notify(steps[0].actionId, { succeeded: true }, controller.capture())).toBe(true);
+        expect(controller.notify(steps[1].actionId, { succeeded: true }, controller.capture())).toBe(true);
+        const stale = controller.capture();
+        expect(controller.rewind(steps[1].id)).toBe(true);
+        expect(root.getAttribute('data-tutorial-step')).toBe(steps[1].id);
+        expect(find(root, element => element.className === 'demo-action-tutorial__counter').textContent).toBe('2 of 5');
+        expect(controller.notify(steps[2].actionId, { succeeded: true }, stale)).toBe(false);
+        expect(controller.notify(steps[1].actionId, { succeeded: true }, controller.capture())).toBe(true);
+        expect(controller.notify(steps[2].actionId, { succeeded: true }, stale)).toBe(false);
+    });
     test('React exposes seven real phases and rejects generic success flags', () => {
         expect(REACT_INVENTORY_TUTORIAL_ENABLED).toBe(true);
         expect(reactInventoryTutorialSteps).toHaveLength(7);

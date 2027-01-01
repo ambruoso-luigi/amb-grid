@@ -377,6 +377,17 @@ export function createDemoActionTutorial({ host, steps, locale = 'it', titleKey,
     render();
 
     return {
+        rewind(stepId) {
+            if (destroyed || resetting || beforeRestartPending || skipPending || completeActionPending) return false;
+            const target = steps.findIndex(step => step.id === stepId);
+            if (target < 0 || target >= index) return false;
+            clearFeedback();
+            index = target;
+            actionIndex = 0;
+            generation += 1;
+            render();
+            return true;
+        },
         capture: () => destroyed || hidden || resetting || beforeRestartPending || skipPending || restartFailed || index === steps.length ? null : {
             generation, stepId: steps[index].id,
             ...(hasMicroActions(steps[index]) ? { actionIndex } : {})

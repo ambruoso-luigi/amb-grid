@@ -93,7 +93,11 @@ export default function imagePreviewViewer(app) {
         completedKey: `${prefix}.tutorialCompleted`,
         onRestart: resetTutorialScenario,
         onBeforeSkip: closeTutorialContext,
-        instructionKeyFor: step => contextSession ? `${prefix}.${{ 'navigate-city': 'tutorialGalleryViewer', 'zoom-seaside': 'tutorialZoomViewer', 'natural-size-retro': 'tutorialNaturalSizeViewer' }[step.id]}` : undefined,
+        instructionKeyFor: step => contextSession ? `${prefix}.${{ 'navigate-city': 'tutorialGalleryViewer', 'close-city': 'tutorialCloseCity', 'zoom-seaside': 'tutorialZoomViewer', 'close-seaside': 'tutorialCloseSeaside', 'natural-size-retro': 'tutorialNaturalSizeViewer', 'close-retro': 'tutorialCloseRetro' }[step.id]}` : undefined,
+        onSkipSuccess: () => {
+            const previous = { 'close-city': 'navigate-city', 'close-seaside': 'zoom-seaside', 'close-retro': 'natural-size-retro' }[tutorialState?.stepId];
+            if (previous) tutorial.rewind(previous);
+        },
         onCompleteAction: () => true,
         onCompleteSuccess: finishTutorial,
         onStateChange: state => {
@@ -105,17 +109,20 @@ export default function imagePreviewViewer(app) {
         },
         steps: [
             {
-                id: 'navigate-city', actionId: 'viewer-closed', instructionKey: `${prefix}.tutorialGallery`,
+                id: 'navigate-city', actionId: 'city-viewed', instructionKey: `${prefix}.tutorialGallery`,
                 isComplete: ({ galleryId, tokyoAfterNewYork }) => galleryId === 'CITY-001' && tokyoAfterNewYork === true
             },
+            { id: 'close-city', actionId: 'viewer-closed', instructionKey: `${prefix}.tutorialCloseCity`, isComplete: ({ galleryId }) => galleryId === 'CITY-001' },
             {
-                id: 'zoom-seaside', actionId: 'viewer-closed', instructionKey: `${prefix}.tutorialZoom`,
+                id: 'zoom-seaside', actionId: 'seaside-zoomed', instructionKey: `${prefix}.tutorialZoom`,
                 isComplete: ({ galleryId, zoomed }) => galleryId === 'SEA-001' && zoomed === true
             },
+            { id: 'close-seaside', actionId: 'viewer-closed', instructionKey: `${prefix}.tutorialCloseSeaside`, isComplete: ({ galleryId }) => galleryId === 'SEA-001' },
             {
-                id: 'natural-size-retro', actionId: 'viewer-closed', instructionKey: `${prefix}.tutorialNaturalSize`,
+                id: 'natural-size-retro', actionId: 'retro-sized', instructionKey: `${prefix}.tutorialNaturalSize`,
                 isComplete: ({ galleryId, naturalSize }) => galleryId === 'RETRO-001' && naturalSize === true
-            }
+            },
+            { id: 'close-retro', actionId: 'viewer-closed', instructionKey: `${prefix}.tutorialCloseRetro`, isComplete: ({ galleryId }) => galleryId === 'RETRO-001' }
         ]
     });
     const tutorialPanel = panelHome.querySelector('.demo-action-tutorial');
@@ -148,13 +155,23 @@ export default function imagePreviewViewer(app) {
         const root = session?.element.closest('.amb-image-viewer');
         const title = root?.querySelector('.viewer-title');
         if (!title) return;
-        const counter = translate(event.locale, 'viewerCount')
+        const counter = translate(currentLocale, 'viewerCount')
             .replace('{current}', String(event.index + 1)).replace('{total}', String(event.count));
+        const collection = imagePreviewViewerCatalog.collections.find(item => item.id === session.rowId);
+        const photoId = collection?.photoIds[event.index];
+        const altKey = imagePreviewViewerCatalog.photographs[photoId]?.formatter.altKey;
+        const caption = altKey ? translateKey(currentLocale, altKey) : event.currentImage.alt;
         title.dataset.demoImageCount = counter;
+        title.textContent = caption;
         title.setAttribute('role', 'status');
         title.setAttribute('aria-live', 'polite');
-        title.setAttribute('aria-label', `${counter} — ${event.currentImage.alt}`);
+        title.setAttribute('aria-label', `${counter} — ${caption}`);
         session.element.dataset.imageError = String(event.loadState === 'error');
+    };
+    const advanceSession = (session, action, payload, expectedStep) => {
+        if (tutorial.notify(action, payload, session.context) && tutorialState?.stepId === expectedStep) {
+            session.context = tutorial.capture();
+        }
     };
     const subscriptions = [
         grid.onImageViewer('opened', event => {
@@ -164,6 +181,7 @@ export default function imagePreviewViewer(app) {
             activeSession = contextSession;
             activeSession.opened = true;
             updateGuidedCaption(event);
+            reserveInstructionSpace(activeSession);
             clearTutorialHighlight();
         }),
         grid.onImageViewer('imageChanged', updateGuidedCaption),
@@ -174,21 +192,30 @@ export default function imagePreviewViewer(app) {
             if (!session || session.field !== 'images' || session.rowId !== 'CITY-001'
                 || session.context?.stepId !== 'navigate-city' || event.loadState !== 'loaded') return;
             if (event.index === 0) session.newYorkViewed = true;
-            if (event.index === 1 && session.newYorkViewed) session.tokyoAfterNewYork = true;
+            if (event.index === 1 && session.newYorkViewed) {
+                session.tokyoAfterNewYork = true;
+                advanceSession(session, 'city-viewed', { galleryId: session.rowId, tokyoAfterNewYork: true }, 'close-city');
+            }
         }),
         grid.onImageViewer('zoomed', event => {
             const session = currentSession(event);
             if (session?.field === 'images' && session.rowId === 'SEA-001'
                 && session.context?.stepId === 'zoom-seaside' && event.loadState === 'loaded'
                 && event.origin === 'user' && event.ratio > event.previousRatio
-                && Number.isFinite(event.initialZoomRatio) && event.ratio > event.initialZoomRatio + 0.001) session.zoomed = true;
+                && Number.isFinite(event.initialZoomRatio) && event.ratio > event.initialZoomRatio + 0.001) {
+                session.zoomed = true;
+                advanceSession(session, 'seaside-zoomed', { galleryId: session.rowId, zoomed: true }, 'close-seaside');
+            }
         }),
         grid.onImageViewer('action', event => {
             const session = currentSession(event);
             if (session?.field === 'images' && session.rowId === 'RETRO-001'
                 && session.context?.stepId === 'natural-size-retro' && event.action === 'actualSize'
                 && event.origin === 'user' && event.index === 0 && event.loadState === 'loaded'
-                && event.reachedActualSize) session.naturalSize = true;
+                && event.reachedActualSize) {
+                session.naturalSize = true;
+                advanceSession(session, 'retro-sized', { galleryId: session.rowId, naturalSize: true }, 'close-retro');
+            }
         }),
         grid.onImageViewer('closed', event => {
             const session = currentSession(event);
@@ -200,6 +227,7 @@ export default function imagePreviewViewer(app) {
                 return;
             }
             activeSession = null;
+            tutorialPanel.querySelector('.demo-action-tutorial__instruction').style.minHeight = '';
             tutorial.notify('viewer-closed', { galleryId: session.rowId, tokyoAfterNewYork: session.tokyoAfterNewYork,
                 zoomed: session.zoomed, naturalSize: session.naturalSize }, session.context);
             syncTutorialHighlight();
@@ -218,10 +246,17 @@ export default function imagePreviewViewer(app) {
         syncTutorialLaunchLabel();
         const headers = [['id', 'column.id'], ['subject', 'column.subject'], ['description', 'column.description'], ['images', 'column.images']];
         headers.forEach(([field, key]) => updateHeader(field, key));
-        if (grid.getImageViewerState()) pendingLocaleRefresh = true;
+        const viewerState = grid.getImageViewerState();
+        if (viewerState) {
+            pendingLocaleRefresh = true;
+            updateGuidedCaption(viewerState);
+            if (activeSession) reserveInstructionSpace(activeSession);
+        }
         else void grid.setData(imageRows(currentLocale));
     };
     window.addEventListener('amb-demo-language-change', onLanguageChange);
+    const onResize = () => { if (activeSession) reserveInstructionSpace(activeSession); };
+    window.addEventListener('resize', onResize);
 
     return {
         destroy() {
@@ -237,6 +272,7 @@ export default function imagePreviewViewer(app) {
             subscriptions.forEach(unsubscribe => unsubscribe());
             activeSession = null;
             window.removeEventListener('amb-demo-language-change', onLanguageChange);
+            window.removeEventListener('resize', onResize);
             commandGuideToolbar.destroy();
             tutorial.destroy();
             grid.destroy();
@@ -256,6 +292,37 @@ export default function imagePreviewViewer(app) {
         else void tutorial.restart();
     }
 
+    function reserveInstructionSpace(session) {
+        const instruction = session.element.querySelector('.demo-action-tutorial__instruction');
+        if (!instruction?.isConnected) return;
+        const keys = {
+            'CITY-001': ['tutorialGalleryViewer', 'tutorialCloseCity'],
+            'SEA-001': ['tutorialZoomViewer', 'tutorialCloseSeaside'],
+            'RETRO-001': ['tutorialNaturalSizeViewer', 'tutorialCloseRetro']
+        }[session.rowId];
+        if (!keys) return;
+        const probe = instruction.cloneNode(false);
+        probe.setAttribute('aria-hidden', 'true');
+        Object.assign(probe.style, { position: 'fixed', visibility: 'hidden', pointerEvents: 'none',
+            width: `${instruction.getBoundingClientRect().width}px`, minHeight: '0', height: 'auto',
+            maxHeight: 'none', boxSizing: 'border-box', top: '0', left: '0', animation: 'none' });
+        instruction.parentElement.append(probe);
+        let height = 0;
+        try {
+            for (const key of keys) {
+                const nodes = translate(currentLocale, key).split(/(\[\[[^\]]+\]\])/g).filter(Boolean).map(part => {
+                    if (!part.startsWith('[[')) return document.createTextNode(part);
+                    const strong = document.createElement('strong');
+                    strong.textContent = part.slice(2, -2);
+                    return strong;
+                });
+                probe.replaceChildren(...nodes);
+                height = Math.max(height, probe.getBoundingClientRect().height);
+            }
+        } finally { probe.remove(); }
+        instruction.style.minHeight = `${height}px`;
+    }
+
     function viewerContext({ images, rowData, sessionId, rowId, field }) {
         const expected = { 'navigate-city': 'CITY-001', 'zoom-seaside': 'SEA-001', 'natural-size-retro': 'RETRO-001' };
         const capture = tutorial.capture();
@@ -273,6 +340,7 @@ export default function imagePreviewViewer(app) {
         return { element, cleanup() {
             if (contextSession !== session) return;
             contextSession = null;
+            tutorialPanel.querySelector('.demo-action-tutorial__instruction').style.minHeight = '';
             if (!session.opened && activeSession === session) activeSession = null;
             if (panelNextSibling?.parentNode === panelHome) panelHome.insertBefore(tutorialPanel, panelNextSibling);
             else panelHome.append(tutorialPanel);
