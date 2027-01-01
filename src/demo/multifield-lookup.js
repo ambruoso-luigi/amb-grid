@@ -8,6 +8,7 @@ import { createDemoColumnGuide } from './utils/demo-column-guide.js';
 import { decorateDemoEditorButtons } from './utils/decorate-demo-editor-button.js';
 import { createDemoCommandGuideToolbar } from './utils/demo-command-guide-toolbar.js';
 import { createDemoActionTutorial } from './components/demo-action-tutorial.js';
+import { createLookupTutorialContext } from './components/demo-tutorial-context.js';
 import { demoIcon } from './demo-icons.js';
 import { publicExampleTranslations } from './example-copy.js';
 
@@ -319,6 +320,10 @@ export default function multifieldLookup(app) {
         }
     });
     const municipalityDialog = new AMB.LookupDialog();
+    const originalDialogClose = municipalityDialog.close.bind(municipalityDialog);
+    const originalDialogDestroy = municipalityDialog.destroy.bind(municipalityDialog);
+    municipalityDialog.close = (...args) => { activeDialog?.contextBar?.destroy(); return originalDialogClose(...args); };
+    municipalityDialog.destroy = (...args) => { activeDialog?.contextBar?.destroy(); return originalDialogDestroy(...args); };
     const originalDialogOpen = municipalityDialog.open.bind(municipalityDialog);
     municipalityDialog.open = options => {
         const edit = activeEdit;
@@ -336,6 +341,9 @@ export default function multifieldLookup(app) {
             : null;
         const dialog = activeDialog;
         if (opened && dialog && !tutorialState.hidden) {
+            const locale = document.documentElement.lang === 'en' ? 'en' : 'it';
+            dialog.contextBar = createLookupTutorialContext(municipalityDialog, { locale, palette: 'blue',
+                instruction: publicExampleTranslations[locale]['demoTutorialContext.municipality'] });
             dialogHighlightObserver?.disconnect();
             dialogHighlightObserver = new MutationObserver(syncTutorialHighlight);
             dialogHighlightObserver.observe(municipalityDialog.overlay, {
@@ -356,8 +364,9 @@ export default function multifieldLookup(app) {
             }
             return selected;
         }).finally(() => {
+            dialog?.contextBar?.destroy();
             highlightObserver?.disconnect();
-            if (dialogHighlightObserver === highlightObserver) stopDialogHighlight();
+            if (highlightObserver && dialogHighlightObserver === highlightObserver) stopDialogHighlight();
             syncTutorialHighlight();
         });
     };
@@ -589,6 +598,8 @@ export default function multifieldLookup(app) {
 
     function syncTutorialLaunchLabel() {
         tutorialLaunchLabel.textContent = t(tutorialStarted ? 'tutorialResume' : 'tutorialStart');
+        const locale = document.documentElement.lang === 'en' ? 'en' : 'it';
+        activeDialog?.contextBar?.update({ locale, instruction: publicExampleTranslations[locale]['demoTutorialContext.municipality'] });
     }
 
     function handleTutorialLaunch() {
@@ -644,6 +655,7 @@ export default function multifieldLookup(app) {
     }
 
     function stopDialogHighlight() {
+        activeDialog?.contextBar?.destroy();
         dialogHighlightObserver?.disconnect();
         dialogHighlightObserver = null;
         window.removeEventListener('resize', syncTutorialHighlight);

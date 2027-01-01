@@ -214,6 +214,7 @@ test('inventory tutorial reaches and completes the F2 lookup through real intera
     const oldStatus = await statusInput.inputValue();
     const newStatus = oldStatus === 'AB03' ? 'A085' : 'AB03';
     await statusInput.fill(newStatus);
+    await expect(page.locator('.demo-tutorial-context')).toHaveCount(0);
     await statusInput.press('Enter');
     await expect(cell('status')).toHaveText(newStatus);
     await step('dialog-lookup');
@@ -225,12 +226,20 @@ test('inventory tutorial reaches and completes the F2 lookup through real intera
     const dialog = page.locator('.amb-lookup-dialog');
     await expect(dialog).toBeVisible();
     await step('dialog-lookup', '1');
+    const help = dialog.locator('.demo-tutorial-context');
+    await expect(help).toContainText('ricerca');
+    await help.evaluate(element => { window.__statusTutorialBar = element; });
     await dialog.locator('.amb-lookup-dialog__search').fill(lookupStatus);
     await step('dialog-lookup', '2');
+    await expect(help).toContainText('Seleziona uno dei risultati');
+    expect(await help.evaluate(element => element === window.__statusTutorialBar)).toBe(true);
+    await expect(dialog.locator('.amb-lookup-dialog__search')).toHaveValue(lookupStatus);
+    await expect(dialog.locator('.amb-lookup-dialog__search')).toBeFocused();
     const result = dialog.locator('.amb-lookup-dialog__row').filter({ hasText: lookupStatus });
     await expect(result).toBeVisible();
     await result.click();
-    await dialog.locator('.amb-lookup-dialog__button--primary').click();
+    await dialog.locator('.amb-lookup-dialog__button--primary').focus();
+    await page.keyboard.press('Enter');
     await expect(dialog).toHaveCount(0);
     await step('date-picker');
     await expect.poll(() => sameStatus.evaluate(element => {
@@ -302,6 +311,24 @@ test('inventory tutorial reaches and completes the F2 lookup through real intera
     await expect(dateInput).toBeVisible();
     await dateInput.press('Enter');
     await step('notes');
+    const notesCell = cell('notes');
+    await notesCell.dblclick();
+    const notesDialog = page.locator('.amb-large-text-editor');
+    await expect(notesDialog).toBeVisible();
+    const notesHelp = notesDialog.locator('.demo-tutorial-context');
+    await expect(notesHelp).toContainText('breve nota');
+    await notesHelp.evaluate(element => { window.__notesTutorialBar = element; });
+    const textarea = notesDialog.locator('.amb-large-text-editor__textarea');
+    await textarea.fill('Nota tutorial aggiornata');
+    await expect(notesHelp).toContainText('Premi Save');
+    await expect(textarea).toHaveValue('Nota tutorial aggiornata');
+    await expect(textarea).toBeFocused();
+    await expect.poll(() => textarea.evaluate(element => element.selectionStart)).toBe('Nota tutorial aggiornata'.length);
+    expect(await notesHelp.evaluate(element => element === window.__notesTutorialBar)).toBe(true);
+    await notesDialog.locator('.amb-large-text-editor__button--primary').click();
+    await expect(notesDialog).toHaveCount(0);
+    await step('add');
+    await expect(notesCell).toContainText('Nota tutorial aggiornata');
 });
 
 test('adding a product displays its new row on the first page and opens Product name', async ({ page }) => {

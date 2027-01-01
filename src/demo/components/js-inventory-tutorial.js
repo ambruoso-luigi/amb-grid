@@ -1,5 +1,6 @@
 import { createDemoActionTutorial } from './demo-action-tutorial.js';
 import { publicExampleTranslations } from '../example-copy.js';
+import { createDemoTutorialContext, createLookupTutorialContext } from './demo-tutorial-context.js';
 
 const prefix = 'examples.javascriptInventory';
 const action = (actionId, instruction, isComplete) => ({ actionId, instructionKey: `${prefix}.${instruction}`, isComplete });
@@ -79,6 +80,8 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
     let notesRequest = null;
     let popupSession = null;
     let popupObserver = null;
+    let statusContextBar = null;
+    let notesContextBar = null;
     let partialSummary = null;
     const label = launch.querySelector('span');
     const translate = key => publicExampleTranslations[document.documentElement.lang === 'en' ? 'en' : 'it'][`${prefix}.${key}`];
@@ -87,6 +90,22 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
         ? translate('partialSummary').replace('{saved}', partialSummary.saved).replace('{pending}', partialSummary.pending)
         : current?.stepId === 'pages' && current.actionIndex === 0 && demo.table.getPage?.() >= demo.table.getPageMax?.() ? pageNote() : '';
     const originalOpen = statusDialog.open;
+    const originalClose = statusDialog.close;
+    const originalDestroy = statusDialog.destroy;
+    const clearStatusContext = () => { statusContextBar?.destroy(); statusContextBar = null; };
+    const clearNotesContext = () => { notesContextBar?.destroy(); notesContextBar = null; };
+    const syncContextBars = () => {
+        const locale = document.documentElement.lang === 'en' ? 'en' : 'it';
+        const copy = key => publicExampleTranslations[locale][`demoTutorialContext.${key}`];
+        if (statusContextBar && dialogCandidate && state?.stepId === 'dialog-lookup' && !state.hidden) {
+            statusContextBar.update({ locale, instruction: copy(state.actionIndex >= 2 ? 'statusSelect' : 'statusSearch') });
+        }
+        if (notesContextBar && popupSession?.kind === 'notes' && state?.stepId === 'notes' && !state.hidden) {
+            notesContextBar.update({ locale, instruction: copy(state.actionIndex >= 2 ? 'notesSave' : 'notesInput') });
+        }
+    };
+    statusDialog.close = function (...args) { clearStatusContext(); return originalClose.apply(this, args); };
+    statusDialog.destroy = function (...args) { clearStatusContext(); return originalDestroy.apply(this, args); };
     const notify = (id, payload, context = tutorial.capture()) => tutorial.notify(id, payload, context);
     let note = null;
     const syncNote = current => {
@@ -185,6 +204,7 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
         }
     };
     const clearTracking = () => {
+        clearStatusContext(); clearNotesContext();
         active = null; intent = null; move = null; targetRow = null; navigationStartRow = null; pageIntent = null; originalPage = null; dialogCandidate = null; f2Intent = null;
         preferredRow = null; partialButton = null; dialogObserver?.disconnect(); dialogObserver = null;
         commitObserver?.disconnect(); commitObserver = null; clearHighlight();
@@ -244,6 +264,8 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
                 if (next.stepId === 'dialog-lookup') suggestedStatusRow = null;
             }
             if (next.hidden || (state?.stepId && state.stepId !== next.stepId)) {
+                clearNotesContext();
+                clearStatusContext();
                 dateRequest = null; notesRequest = null; popupSession = null;
                 popupObserver?.disconnect(); popupObserver = null;
                 if (next.hidden) {
@@ -259,6 +281,7 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
                 }
             }
             state = next;
+            syncContextBars();
             launch.hidden = !next.hidden;
             launch.setAttribute('aria-expanded', String(!next.hidden));
             label.textContent = translate(started ? 'tutorialResume' : 'tutorialStart');
@@ -273,6 +296,14 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
     });
     root = app.querySelector('#inventory-table');
     const cellOf = target => target?.closest?.('.tabulator-cell');
+    const attachNotesContext = textarea => {
+        if (!textarea?.parentElement) return;
+        clearNotesContext();
+        const locale = document.documentElement.lang === 'en' ? 'en' : 'it';
+        notesContextBar = createDemoTutorialContext({ container: textarea.parentElement, before: textarea, control: textarea,
+            locale, palette: 'blue', instruction: publicExampleTranslations[locale]['demoTutorialContext.notesInput'] });
+        syncContextBars();
+    };
     const observePopup = () => {
         popupObserver?.disconnect();
         if (typeof MutationObserver === 'function' && document.body) {
@@ -282,6 +313,10 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
         queueMicrotask(checkPopup);
     };
     const checkPopup = () => {
+        if (popupSession?.kind === 'notes' && !popupSession.popup.isConnected) {
+            clearNotesContext();
+            popupObserver?.disconnect(); popupObserver = null;
+        }
         if (destroyed || !active) return;
         const request = dateRequest || notesRequest;
         if (!request || active.cell.getElement() !== request.cell) return;
@@ -297,8 +332,9 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
             : notify('notes-open', { doubleClick: true, opened: true, textarea: Boolean(textarea) }, context));
         if (accepted) {
             popupSession.context = tutorial.capture();
+            if (!date) attachNotesContext(textarea);
             dateRequest = null; notesRequest = null;
-            popupObserver?.disconnect(); popupObserver = null;
+            if (date) { popupObserver?.disconnect(); popupObserver = null; }
             syncHighlight();
         } else popupSession = null;
     };
@@ -322,6 +358,7 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
         if (!visible(popup)) return null;
         active.context = context;
         popupSession = { kind, popup, cell: active.cell, before: active.before, context, selected: false, saved: false };
+        if (kind === 'notes') { attachNotesContext(popup.querySelector('.amb-large-text-editor__textarea')); observePopup(); }
         syncHighlight();
         return popupSession;
     };
@@ -404,6 +441,7 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
     const onLanguage = () => {
         label.textContent = translate(started ? 'tutorialResume' : 'tutorialStart');
         syncNote(state);
+        syncContextBars();
     };
     const onPointer = event => {
         move = null;
@@ -573,7 +611,7 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
         f2Intent = null;
         const edit = active;
         active = null;
-        if (popupSession?.cell === cell) popupSession = null;
+        if (popupSession?.cell === cell) { clearNotesContext(); popupSession = null; }
         dateRequest = null; notesRequest = null; popupObserver?.disconnect(); popupObserver = null;
         if (edit.cancelled) notify('cancel', { before: edit.before, temporary: edit.temporary, after: cell.getValue(), closed: !cell.getElement().classList.contains('tabulator-editing'), cancelled: true, field: cell.getField(), continued: edit.continued }, edit.context);
         syncHighlight();
@@ -597,6 +635,11 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
             const accepted = context.actionIndex > 0 || notify('dialog-open', { opened, key: 'F2' }, request.context);
             if (opened && accepted) {
                 dialogCandidate = { context: tutorial.capture(), selected: null, searched: false };
+                clearStatusContext();
+                const locale = document.documentElement.lang === 'en' ? 'en' : 'it';
+                statusContextBar = createLookupTutorialContext(statusDialog, { locale, palette: 'blue',
+                    instruction: publicExampleTranslations[locale]['demoTutorialContext.statusSearch'] });
+                syncContextBars();
                 observeDialog();
                 syncHighlight();
             }
@@ -604,6 +647,7 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
         const candidate = dialogCandidate;
         const observer = dialogObserver;
         return selection.then(selected => {
+            if (candidate === dialogCandidate) clearStatusContext();
             if (candidate && candidate === dialogCandidate) {
                 if (selected) {
                     candidate.selected = selected;
@@ -622,10 +666,12 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
                 }
                 else { dialogCandidate = null; f2Intent = null; }
             }
-            observer?.disconnect();
-            if (dialogObserver === observer) dialogObserver = null;
-            syncHighlight();
             return selected;
+        }).finally(() => {
+            if (candidate && candidate === dialogCandidate) clearStatusContext();
+            observer?.disconnect();
+            if (observer && dialogObserver === observer) dialogObserver = null;
+            syncHighlight();
         });
     };
     launch.addEventListener('click', onLaunch);
@@ -689,6 +735,8 @@ export function createInventoryTutorial({ host, launch, app, demo, statusDialog,
             window.removeEventListener('resize', syncHighlight);
             window.removeEventListener('scroll', syncHighlight, true);
             statusDialog.open = originalOpen;
+            statusDialog.close = originalClose;
+            statusDialog.destroy = originalDestroy;
             tutorial.destroy();
             note?.remove();
         }
