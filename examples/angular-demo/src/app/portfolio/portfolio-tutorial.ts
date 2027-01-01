@@ -3,6 +3,10 @@ import { demoIcon } from '../../../../../src/demo/demo-icons.js';
 import type { PortfolioLanguage } from './portfolio-i18n';
 
 const prefix = 'angular.portfolio';
+export const portfolioInstrumentContext: Record<PortfolioLanguage, string> = {
+  it: 'Cerca [[NVIDIA]], seleziona lo strumento dai risultati e premi [[Seleziona]] per confermare la sostituzione.',
+  en: 'Search for [[NVIDIA]], select the instrument from the results and press [[Select]] to confirm the replacement.',
+};
 const translations: Record<PortfolioLanguage, Record<string, string>> = {
   it: {
     'portfolio.title': 'Esplora il portafoglio',
@@ -72,6 +76,7 @@ export function createPortfolioTutorial(options: {
   host: HTMLElement; launcher: HTMLButtonElement; locale: PortfolioLanguage;
   grid: ReturnType<typeof import('amb-grid').AMB.table>;
   reset: () => Promise<boolean>; openGuide: () => void; isQuantityResultValid: () => boolean;
+  onStateChange?: (state: TutorialState) => void;
 }) {
   const { host, launcher, grid, reset, openGuide, isQuantityResultValid } = options;
   const portfolio = host.closest<HTMLElement>('.portfolio-grid');
@@ -185,6 +190,7 @@ export function createPortfolioTutorial(options: {
     const stepKey = nextStep === 'quantity' ? `${nextStep}:${state.actionIndex}` : nextStep;
     const changed = stepKey !== activeStep;
     currentState = state;
+    options.onStateChange?.(state);
     if (changed) {
       activeStep = stepKey;
       revision++;

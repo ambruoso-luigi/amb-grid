@@ -5,6 +5,7 @@ import type { SavePayload } from './inventory-save';
 import type { CommittedEdit, InventoryTutorialEvents, TutorialFacts, TutorialTicket } from './react-inventory-tutorial';
 import { inventoryRows } from './data/inventory';
 import { publicExampleTranslations } from '../../../src/demo/example-copy.js';
+import { createLookupTutorialContext, type DemoTutorialContext } from '../../../src/demo/components/demo-tutorial-context.js';
 
 type Controller = ReturnType<typeof createDemoActionTutorial>;
 type ResultTone = 'neutral' | 'low-stock' | 'error' | 'success';
@@ -26,6 +27,14 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
 }) {
   let edit: CommittedEdit | null = null;
   let lookup: { origin: TutorialTicket; next: TutorialTicket | null; searched: boolean; before: unknown; selected: Record<string, unknown> | null; element: HTMLElement | null } | null = null;
+  let lookupBar: DemoTutorialContext | null = null;
+  const clearLookupBar = () => { lookupBar?.destroy(); lookupBar = null; };
+  const updateLookupBar = () => {
+    if (!lookupBar || !lookup) return;
+    const locale = language();
+    const key = lookup.searched ? 'supplierSelect' : lookup.origin.context.actionIndex === 2 ? 'supplierAgain' : 'supplierSearch';
+    lookupBar.update({ locale, instruction: publicExampleTranslations[locale][`demoTutorialContext.${key}`] });
+  };
   let payload: { next: TutorialTicket | null; signature: string; element: HTMLElement } | null = null;
   let partial: HTMLElement | null = null;
   let saving: Parameters<InventoryTutorialEvents['saved']>[0] | null = null;
@@ -336,12 +345,19 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
         captureBefore(event.ticket, event.code, event.field);
         if (event.ticket.context.actionIndex === 0 && !notify(event.ticket, 'lookup-open', { opened: true, code: event.code, field: 'supplierCode' })) return;
         lookup = { origin: event.ticket, next: capture(), before: event.before, searched: false, selected: null, element: event.element! };
+        clearLookupBar();
+        if (event.dialog) {
+          const locale = language();
+          const key = event.ticket.context.actionIndex === 2 ? 'supplierAgain' : 'supplierSearch';
+          lookupBar = createLookupTutorialContext(event.dialog, { locale, palette: 'react', instruction: publicExampleTranslations[locale][`demoTutorialContext.${key}`] });
+        }
         if (event.ticket.context.actionIndex === 2) recovery('examples.reactInventory.supplierSearchAgain');
       } else if (lookup && sameOperation(event.ticket, lookup.origin) && event.field === 'supplierCode' && event.code === 'ITM-1003') {
         if (event.type === 'search' && event.element === lookup.element && visible(lookup.element) && event.query?.trim()) {
           lookup.searched = true;
           recovery(null);
           if (lookup.next?.context.actionIndex === 1) { if (notify(lookup.next, 'lookup-search', { searched: true })) lookup.next = capture(); }
+          if (current(lookup.next)) updateLookupBar();
         }
         if (event.type === 'selection' && event.element === lookup.element && lookup.searched && current(lookup.next)) {
           lookup.selected = event.selected ?? null;
@@ -349,7 +365,9 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
           // dataChanged rather than cellEdited. Confirm the real selection against that update.
           if (event.selected) edit = { ticket: lookup.origin, code: event.code, field: 'supplierCode', before: lookup.before, after: event.selected.code };
         }
+        if (event.type === 'dismiss' && event.element === lookup.element) clearLookupBar();
         if (event.type === 'close' && event.element === lookup.element) {
+          clearLookupBar();
           lookup.element = null;
           if (!lookup.selected) { lookup = null; recovery('examples.reactInventory.tutorialRecovery'); }
         }
@@ -406,12 +424,12 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     stateChanged(state: TutorialState) {
       const changed = state.stepId !== previousStep; previousStep = state.stepId;
       if (changed) pendingScroll = true;
-      if (state.hidden || state.resetting || state.destroyed) { clearHighlight(); clearResults(); before = null; edit = null; lookup = null; payload = null; partial = null; saving = null; }
-      else if (state.complete) { clearHighlight(); edit = null; lookup = null; payload = null; partial = null; saving = null; }
-      else syncHighlight(pendingScroll);
+      if (state.hidden || state.resetting || state.destroyed) { clearLookupBar(); clearHighlight(); clearResults(); before = null; edit = null; lookup = null; payload = null; partial = null; saving = null; }
+      else if (state.complete) { clearLookupBar(); clearHighlight(); edit = null; lookup = null; payload = null; partial = null; saving = null; }
+      else { if (state.stepId !== 'supplier-lookup') clearLookupBar(); else updateLookupBar(); syncHighlight(pendingScroll); }
     },
-    reset() { edit = null; lookup = null; payload = null; partial = null; saving = null; before = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); clearResults(); },
-    refreshResults() { renderSummary(); const { grid, root } = surface(); if (grid && root) syncResultTargets(grid, root); },
-    destroy() { disposed = true; clearHighlight(); clearResults(); summary?.remove(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
+    reset() { clearLookupBar(); edit = null; lookup = null; payload = null; partial = null; saving = null; before = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); clearResults(); },
+    refreshResults() { updateLookupBar(); renderSummary(); const { grid, root } = surface(); if (grid && root) syncResultTargets(grid, root); },
+    destroy() { disposed = true; clearLookupBar(); clearHighlight(); clearResults(); summary?.remove(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
   };
 }

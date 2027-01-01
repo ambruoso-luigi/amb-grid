@@ -161,20 +161,27 @@ export function InventoryGrid({ language, request = fetch, tutorialEvents, onCon
     gridElement.addEventListener('keydown', onF2, true);
     gridElement.addEventListener('click', onLookupButton, true);
     const originalOpen = supplierDialog.open.bind(supplierDialog);
+    const originalClose = supplierDialog.close.bind(supplierDialog);
+    const originalDestroy = supplierDialog.destroy.bind(supplierDialog);
+    let dismissContext: (() => void) | null = null;
+    supplierDialog.close = value => { dismissContext?.(); dismissContext = null; originalClose(value); };
+    supplierDialog.destroy = () => { dismissContext?.(); dismissContext = null; originalDestroy(); };
     supplierDialog.open = options => {
       const operation = dialogIntent;
       dialogIntent = null;
       const result = originalOpen(options);
       const element = supplierDialog.overlay as HTMLElement | null;
       const search = element?.querySelector<HTMLInputElement>('.amb-lookup-dialog__search');
-      const emit = (type: 'open' | 'search' | 'selection' | 'close', selected?: object | null) => {
+      const emit = (type: 'open' | 'search' | 'selection' | 'close' | 'dismiss', selected?: object | null) => {
         if (!operation) return;
-        tutorialRef.current?.lookup({ type, ticket: operation.ticket, code: operation.code, field: operation.field, before: operation.before, element, selected: selected as Record<string, unknown> | null, query: search?.value });
+        tutorialRef.current?.lookup({ type, ticket: operation.ticket, code: operation.code, field: operation.field, before: operation.before, element, dialog: { search: search ?? null }, selected: selected as Record<string, unknown> | null, query: search?.value });
       };
       emit('open');
+      const dismiss = () => emit('dismiss');
+      dismissContext = dismiss;
       const onSearch = () => emit('search');
       search?.addEventListener('input', onSearch);
-      return result.then(selected => { emit('selection', selected); return selected; }).finally(() => { search?.removeEventListener('input', onSearch); emit('close'); });
+      return result.then(selected => { emit('selection', selected); return selected; }).finally(() => { if (dismissContext === dismiss) dismissContext = null; search?.removeEventListener('input', onSearch); emit('close'); });
     };
     const supplierLookup = createSupplierLookup(request);
     const tableOptions = {

@@ -145,15 +145,29 @@ test('Angular portfolio tutorial completes the live market walkthrough', async (
     await panel.getByRole('button', { name: 'Continua' }).click();
     await tutorialStep(page, 'instrument');
 
+    const unrelated = holdings(page).first();
+    const unrelatedDialog = await openInstrumentLookup(page, unrelated);
+    await expect(unrelatedDialog.locator('.demo-tutorial-context')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(unrelatedDialog).toBeHidden();
+    await cell(unrelated, 'instrument').locator('.amb-lookup-editor__input').press('Escape');
+    await tutorialStep(page, 'instrument');
+
     const microsoft = holdings(page).nth(1);
     await expect(cell(microsoft, 'instrument').locator('small')).toHaveText('MSFT');
     let dialog = await openInstrumentLookup(page, microsoft);
+    await expect(dialog.locator('.demo-tutorial-context')).toHaveClass(/demo-tutorial-context--angular/);
+    await expect(dialog.locator('.demo-tutorial-context')).toContainText('NVIDIA');
+    await expect(dialog.locator('.demo-tutorial-context')).toContainText('Seleziona');
+    await expect(dialog.locator('.amb-lookup-dialog__search')).toHaveAttribute('aria-describedby', /demo-tutorial-context-/);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+    await expect(page.locator('.demo-tutorial-context')).toHaveCount(0);
     await tutorialStep(page, 'instrument');
     await cell(microsoft, 'instrument').locator('.amb-lookup-editor__input').press('Escape');
     await expect(holding(page, 'MSFT')).toHaveCount(1);
     dialog = await openInstrumentLookup(page, microsoft);
+    await expect(dialog.locator('.demo-tutorial-context')).toHaveCount(1);
     await dialog.locator('.amb-lookup-dialog__search').fill('NVDA');
     await dialog.locator('.amb-lookup-dialog__row').filter({ hasText: 'NVDA' }).click();
     await dialog.locator('.amb-lookup-dialog__button--primary').click();
@@ -359,6 +373,7 @@ test('Instrument replacement keeps the full NVIDIA identity without filters', as
     await openPortfolio(page);
     await pauseMarket(page);
     const dialog = await openInstrumentLookup(page, holdings(page).first());
+    await expect(dialog.locator('.demo-tutorial-context')).toHaveCount(0);
     await dialog.locator('.amb-lookup-dialog__search').fill('NVDA');
     await dialog.locator('.amb-lookup-dialog__row').filter({ hasText: 'NVDA' }).click();
     await dialog.locator('.amb-lookup-dialog__button--primary').click();

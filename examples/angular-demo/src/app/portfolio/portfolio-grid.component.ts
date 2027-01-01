@@ -24,8 +24,9 @@ import { SimulatedMarketFeed } from './simulated-market-feed.service';
 import { calculateChangePercent, calculatePortfolioTotals, calculatePosition } from './portfolio-calculations';
 import { INITIAL_POSITIONS } from './portfolio-seed';
 import type { AssetCategory, Instrument } from './portfolio.models';
-import { createPortfolioTutorial } from './portfolio-tutorial';
+import { createPortfolioTutorial, portfolioInstrumentContext } from './portfolio-tutorial';
 import type { TutorialContext } from '../../../../../src/demo/components/demo-action-tutorial.js';
+import { createLookupTutorialContext, type DemoTutorialContext } from '../../../../../src/demo/components/demo-tutorial-context.js';
 
 interface HoldingsRow {
   id: string;
@@ -232,6 +233,7 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
   readonly categoryFilters = CATEGORY_FILTERS;
   private readonly feed = inject(SimulatedMarketFeed);
   private readonly lookupDialog = new AMB.LookupDialog();
+  private lookupContextBar: DemoTutorialContext | null = null;
   private grid: ReturnType<typeof AMB.table> | null = null;
   private tutorial: ReturnType<typeof createPortfolioTutorial> | null = null;
   private gridReady = false;
@@ -267,6 +269,8 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     const change = changes['language'];
     if (!change || change.previousValue === change.currentValue) return;
     this.tutorial?.setLocale(this.language());
+    this.lookupContextBar?.update({ locale: this.language(), instruction: portfolioInstrumentContext[this.language()] });
+    if (this.lookupContextBar && this.lookupDialog.selectButton) this.lookupDialog.selectButton.textContent = PORTFOLIO_MESSAGES[this.language()].choose;
     if (this.duplicateName) this.lookupError.set(PORTFOLIO_MESSAGES[this.language()].duplicate(this.duplicateName));
     if (this.grid && this.gridReady) this.refreshLanguage();
     this.tutorial?.refreshQuantityResult();
@@ -487,6 +491,10 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
 
   /** Creates the AMB-owned table once the Angular host exists and connects the simulated market. */
   ngAfterViewInit(): void {
+    const closeLookup = this.lookupDialog.close.bind(this.lookupDialog);
+    const destroyLookup = this.lookupDialog.destroy.bind(this.lookupDialog);
+    this.lookupDialog.close = value => { this.lookupContextBar?.destroy(); this.lookupContextBar = null; closeLookup(value); };
+    this.lookupDialog.destroy = () => { this.lookupContextBar?.destroy(); this.lookupContextBar = null; destroyLookup(); };
     const instrumentDialog = {
       open: async (options: object) => {
         if (this.resettingPortfolio || this.editingField !== 'instrument' || !this.activeLookupKey) return null;
@@ -496,7 +504,18 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
           ...options, title: messages.select, searchPlaceholder: messages.search,
           noResultsText: messages.none, selectText: messages.choose, cancelText: messages.cancel,
         };
-        const record = await this.lookupDialog.open(dialogOptions) as { id: string; name: string } | null;
+        const context = this.tutorial?.capture();
+        const pending = this.lookupDialog.open(dialogOptions);
+        let contextBar: DemoTutorialContext | null = null;
+        if (context?.stepId === 'instrument' && this.activeLookupKey === 'pos-002' && this.editingField === 'instrument') {
+          this.lookupContextBar?.destroy();
+          contextBar = createLookupTutorialContext(this.lookupDialog, { locale: this.language(), palette: 'angular',
+            instruction: portfolioInstrumentContext[this.language()] });
+          this.lookupContextBar = contextBar;
+        }
+        let record: { id: string; name: string } | null;
+        try { record = await pending as { id: string; name: string } | null; }
+        finally { contextBar?.destroy(); if (this.lookupContextBar === contextBar) this.lookupContextBar = null; }
         const key = this.activeLookupKey;
         if (!record || !key || !this.grid || this.resettingPortfolio || generation !== this.lookupGeneration) return null;
         if (isDuplicateInstrument(this.grid.getData() as HoldingsRow[], record.id, key)) {
@@ -750,6 +769,11 @@ export class PortfolioGridComponent implements AfterViewInit, OnChanges, OnDestr
     if (host && launcher) {
       this.tutorial = createPortfolioTutorial({
         host, launcher, grid, locale: this.language(),
+        onStateChange: state => {
+          if (state.hidden || state.complete || state.destroyed || state.resetting || state.beforeRestartPending || state.stepId !== 'instrument') {
+            this.lookupContextBar?.destroy(); this.lookupContextBar = null;
+          }
+        },
         isQuantityResultValid: () => this.isTutorialQuantityResultValid(),
         reset: () => {
           this.pendingTutorialResume = null;
