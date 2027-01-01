@@ -225,7 +225,7 @@ for (const navigation of ['next', 'thumbnail']) {
         // Warm the actual image cache through an ordinary viewer session.
         await image(page, 'CITY-001').dblclick();
         await waitForOriginal(page);
-        await viewer(page).locator('[data-viewer-action="next"]').click();
+        await viewer(page).locator('.viewer-toolbar [data-viewer-action="next"]').click();
         await expect(status(page)).toContainText('Tokyo');
         await waitForOriginal(page);
         await page.keyboard.press('Escape');
@@ -235,7 +235,7 @@ for (const navigation of ['next', 'thumbnail']) {
         await page.evaluate(() => { window.__imageTutorialPanel = document.querySelector('#image-preview-viewer-tutorial'); });
         await image(page, 'CITY-001').dblclick();
         await waitForOriginal(page);
-        if (navigation === 'next') await viewer(page).locator('[data-viewer-action="next"]').click();
+        if (navigation === 'next') await viewer(page).locator('.viewer-toolbar [data-viewer-action="next"]').click();
         else await viewer(page).locator('.viewer-list li').nth(1).click();
         await expect(status(page)).toContainText('Tokyo');
         await waitForOriginal(page);

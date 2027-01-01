@@ -305,10 +305,30 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         }
         return isCurrentSelection(candidate);
     };
+    const debugOriginal = (candidate, reason) => {
+        try {
+            if (doc.defaultView.localStorage.getItem('amb-image-tutorial-debug') !== '1') return;
+            const image = candidate.image;
+            let expectedUrl = null;
+            try { expectedUrl = new URL(items[candidate.index].src, doc.baseURI).href; } catch { /* Diagnostic only. */ }
+            console.debug('[AMB Image Tutorial Debug]', 'settleOriginal', {
+                reason, candidateIndex: candidate.index, viewerIndex: session.viewer?.index,
+                pendingSelection: candidate === pendingSelection, committedSelection: candidate === selection,
+                viewerImageMatches: session.viewer?.image === image,
+                activeDocumentSession: activeByDocument.get(doc) === session,
+                currentSelection: isCurrentSelection(candidate), opened, disposed,
+                finished: candidate.finished, failed: candidate.failed, complete: image.complete,
+                naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+                actualUrl: image.currentSrc || image.src, expectedUrl
+            });
+        } catch { /* Diagnostics must not affect image loading. */ }
+    };
     const settleOriginal = (candidate, failed = false) => {
-        if (!commitSelection(candidate) || candidate.finished) return;
+        if (!commitSelection(candidate)) { debugOriginal(candidate, 'selection not current'); return; }
+        if (candidate.finished) { debugOriginal(candidate, 'candidate already finished'); return; }
         if (failed) candidate.failed = true;
         if (candidate.failed) {
+            debugOriginal(candidate, 'image failed');
             candidate.finished = true;
             loadState = 'error';
             sync(currentIndex);
@@ -318,11 +338,15 @@ const openCollection = (items, trigger, owner, contextMetadata, locale, details)
         }
         const image = candidate.image;
         if (!image.complete || image.naturalWidth <= 0 || image.naturalHeight <= 0
-            || (image.currentSrc || image.src) !== new URL(items[currentIndex].src, doc.baseURI).href) return;
+            || (image.currentSrc || image.src) !== new URL(items[currentIndex].src, doc.baseURI).href) {
+            debugOriginal(candidate, 'incomplete image, invalid dimensions, or URL mismatch');
+            return;
+        }
         candidate.finished = true;
         loadState = 'loaded';
         naturalWidth = image.naturalWidth;
         naturalHeight = image.naturalHeight;
+        debugOriginal(candidate, 'emitting imageLoaded');
         details.events?.emit('imageLoaded', { ...session.getState(), origin: 'automatic' });
     };
 
