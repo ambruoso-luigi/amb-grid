@@ -5,7 +5,7 @@ import { INITIAL_POSITIONS } from './portfolio-seed.ts';
 import { SimulatedMarketFeed } from './simulated-market-feed.service.ts';
 
 vi.mock('amb-grid', () => ({ AMB: {
-  LookupDialog: class { destroy() {} },
+  LookupDialog: class { close() {} destroy() {} },
   table: vi.fn(),
   lookup: vi.fn(),
   multifieldLookup: () => ({
