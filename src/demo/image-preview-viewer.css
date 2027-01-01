@@ -61,12 +61,12 @@
 .demo-image-tutorial-viewer { font-family: var(--demo-tutorial-font-family); min-width: 0; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial {
     background: #f0f6fc; border: 1px solid #bfd2ec; border-radius: 10px; box-sizing: border-box;
-    height: auto; margin: 0 auto; max-width: 100%; min-width: 0; padding: 18px 20px; width: 960px;
+    height: auto; margin: 0 auto; max-width: 100%; min-width: 0; padding: 14px 18px; width: 960px;
     animation: none;
 }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__bar { gap: 10px 18px; }
-.demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__identity { gap: 12px; }
-.demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__icon { background: #dceaf7; border-radius: 9px; color: #164a78; flex-shrink: 0; }
+.demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__identity { gap: 10px; }
+.demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__icon { background: #dceaf7; border-radius: 9px; color: #164a78; flex: 0 0 40px; height: 40px; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__icon svg { height: 24px; width: 24px; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__title { color: #10233f; font-size: 19px; font-weight: 800; line-height: 1.25; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__label { color: #164a78; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
@@ -74,14 +74,14 @@
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__instruction { color: #334155; font-size: 15px; font-weight: 400; line-height: 1.5; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__instruction strong { color: #164a78; font-weight: 700; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__progress { gap: 5px; margin-top: 4px; }
-.demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__progress li { background: #cbdbea; border-radius: 4px; height: 7px; }
+.demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__progress li { background: #cbdbea; border-radius: 4px; height: 6px; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__progress li[data-complete="true"],
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__progress li[aria-current="step"] { background: #22658f; outline-color: #22658f; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__controls { gap: 8px; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__button { border-radius: 8px; font-size: 13px; font-weight: 600; gap: 7px; min-height: 36px; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__button-icon svg { height: 16px; width: 16px; }
 .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__button:focus-visible { outline: 2px solid #1d5f99; outline-offset: 3px; }
-@media (max-width: 1024px) { .demo-image-tutorial-viewer #image-preview-viewer-tutorial { padding: 16px; } }
+@media (max-width: 1024px) { .demo-image-tutorial-viewer #image-preview-viewer-tutorial { padding: 12px 16px; } }
 @media (max-width: 600px) {
     .demo-image-tutorial-viewer #image-preview-viewer-tutorial { border-radius: 8px; padding: 12px; }
     .demo-image-tutorial-viewer #image-preview-viewer-tutorial .demo-action-tutorial__title { font-size: 17px; }
@@ -111,7 +111,29 @@
     white-space: normal;
 }
 
+/* Only a viewer actually hosting this demo's tutorial uses the compact caption. */
+.amb-image-viewer.demo-image-example-viewer:has(.demo-image-tutorial-viewer) .amb-image-viewer-status {
+    display: none;
+}
+.amb-image-viewer.demo-image-example-viewer:has(.demo-image-tutorial-viewer[data-image-error="true"]) .amb-image-viewer-status {
+    display: block;
+}
+.amb-image-viewer.demo-image-example-viewer:has(.demo-image-tutorial-viewer) .viewer-title {
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    opacity: 1;
+    overflow: visible;
+    text-align: center;
+    white-space: normal;
+}
+.amb-image-viewer.demo-image-example-viewer:has(.demo-image-tutorial-viewer) .viewer-title::before {
+    content: attr(data-demo-image-count) ' — ';
+}
+
 @media (max-width: 640px) {
+    .amb-image-viewer.demo-image-example-viewer:has(.demo-image-tutorial-viewer) .viewer-title { font-size: 13px; }
     .amb-image-viewer.demo-image-example-viewer .amb-image-viewer-status {
         font-size: 12px;
         max-height: min(96px, 20vh);

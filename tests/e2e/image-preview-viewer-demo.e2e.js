@@ -60,6 +60,7 @@ test('shows three readonly collections with thirteen captions and bounded galler
     await expect(page.locator('.amb-image-preview img')).toHaveJSProperty('naturalWidth', 1916);
     for (const gallery of galleries) {
         await image(page, gallery.id).dblclick();
+        await expect(status(page)).toBeVisible();
         for (const [index, caption] of gallery.captions.entries()) {
             await expect(status(page)).toContainText('Immagine ' + (index + 1) + ' di ' + gallery.count);
             await expect(status(page)).toContainText(caption);
@@ -117,10 +118,17 @@ test('moves the original tutorial only for the matching session and restores it 
     await page.evaluate(() => { window.__imageTutorialPanel = document.querySelector('#image-preview-viewer-tutorial'); });
     await image(page, 'SEA-001').dblclick();
     await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toHaveCount(0);
+    await expect(status(page)).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
     await image(page, 'CITY-001').dblclick();
     await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toBeVisible();
+    await expect(status(page)).toBeHidden();
+    expect(await status(page).evaluate(element => element.getClientRects().length)).toBe(0);
+    await expect(viewer(page).locator('.viewer-title')).toHaveAttribute('aria-label', /Immagine 1 di 4.*Brooklyn/);
+    await page.keyboard.press('ArrowRight');
+    await expect(viewer(page).locator('.viewer-title')).toHaveAttribute('aria-label', /Immagine 2 di 4.*Shibuya/);
+    await expect(status(page)).toBeHidden();
     expect(await page.evaluate(() => window.__imageTutorialPanel === document.querySelector('#image-preview-viewer-tutorial'))).toBe(true);
     await page.evaluate(() => {
         document.documentElement.lang = 'en';
@@ -135,11 +143,16 @@ test('moves the original tutorial only for the matching session and restores it 
     expect(await page.evaluate(() => window.__imageTutorialPanel === document.querySelector('#feature-example #image-preview-viewer-tutorial'))).toBe(true);
     await image(page, 'CITY-001').dblclick();
     await expect(page.locator('.amb-image-viewer #image-preview-viewer-tutorial')).toBeVisible();
+    await expect(page.locator('.amb-image-viewer .viewer-title')).toHaveAttribute('aria-label', /Image 1 of 4.*Brooklyn/);
+    await expect(page.locator('.amb-image-viewer .amb-image-viewer-status')).toBeHidden();
     await tutorial(page).locator('[data-tutorial-action="skip"]').click();
     await expect(page.locator('.amb-image-viewer')).toHaveCount(0);
     await expect(tutorial(page)).toBeHidden();
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
     await expect(page.locator('#image-preview-viewer-tutorial')).toHaveCount(1);
+    await image(page, 'CITY-001').dblclick();
+    await expect(page.locator('.amb-image-viewer .amb-image-viewer-status')).toBeVisible();
+    await page.keyboard.press('Escape');
 });
 
 test('restores the same tutorial after a photograph fails to load', async ({ page }) => {
@@ -162,6 +175,7 @@ test('restores the same tutorial after a photograph fails to load', async ({ pag
     await expect.poll(() => viewer(page).locator('.viewer-canvas img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
     await page.keyboard.press('ArrowRight');
     await expect(status(page)).toContainText('originale non disponibile');
+    await expect(status(page)).toBeVisible();
     expect(aborted.length).toBeGreaterThan(0);
     await page.keyboard.press('Escape');
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'navigate-city');
@@ -216,6 +230,7 @@ test('completes the tutorial only after the required loaded photos and user acti
     await expect(tutorial(page)).toHaveAttribute('data-tutorial-step', 'complete');
     await image(page, 'CITY-001').dblclick();
     await expect(viewer(page).locator('#image-preview-viewer-tutorial')).toHaveCount(0);
+    await expect(status(page)).toBeVisible();
     await page.keyboard.press('Escape');
 });
 
@@ -303,6 +318,13 @@ for (const [width, height] of [[1280, 720], [768, 1024], [390, 844], [844, 390]]
         await expect(dialog.locator('[data-tutorial-action="skip"]')).toBeVisible();
         await expect(dialog.locator('[data-viewer-action="zoom-in"]')).toBeVisible();
         await expect(dialog.locator('.viewer-navbar')).toBeVisible();
+        await expect(dialog.locator('.viewer-title')).toBeVisible();
+        await expect(dialog.locator('.amb-image-viewer-status')).toBeHidden();
+        await expect.poll(async () => {
+            const title = await dialog.locator('.viewer-title').boundingBox();
+            const panel = await dialog.locator('#image-preview-viewer-tutorial').boundingBox();
+            return Boolean(title && panel && title.y + title.height <= panel.y + 1);
+        }).toBe(true);
         const box = await dialog.locator('#image-preview-viewer-tutorial').boundingBox();
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(width + 1);

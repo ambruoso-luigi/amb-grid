@@ -143,47 +143,38 @@ export default function imagePreviewViewer(app) {
             && event.sessionId === session.sessionId && event.rowId === session.rowId
             && event.field === session.field ? session : null;
     };
-    const debugTutorial = (name, event, details = {}) => {
-        try {
-            if (localStorage.getItem('amb-image-tutorial-debug') !== '1') return;
-            const matched = currentSession(event);
-            const session = matched || activeSession || contextSession;
-            console.debug('[AMB Image Tutorial Debug]', name, {
-                sessionId: event.sessionId ?? null, rowId: event.rowId ?? null,
-                field: event.field ?? null, index: event.index ?? null,
-                previousIndex: event.previousIndex ?? null, loadState: event.loadState ?? null,
-                scenarioGeneration, stepId: tutorialState?.stepId ?? null,
-                activeSession: Boolean(activeSession), currentSession: Boolean(matched),
-                newYorkViewed: session?.newYorkViewed ?? null,
-                tokyoAfterNewYork: session?.tokyoAfterNewYork ?? null, ...details
-            });
-        } catch { /* Diagnostics must not affect the tutorial. */ }
+    const updateGuidedCaption = event => {
+        const session = currentSession(event);
+        const root = session?.element.closest('.amb-image-viewer');
+        const title = root?.querySelector('.viewer-title');
+        if (!title) return;
+        const counter = translate(event.locale, 'viewerCount')
+            .replace('{current}', String(event.index + 1)).replace('{total}', String(event.count));
+        title.dataset.demoImageCount = counter;
+        title.setAttribute('role', 'status');
+        title.setAttribute('aria-live', 'polite');
+        title.setAttribute('aria-label', `${counter} — ${event.currentImage.alt}`);
+        session.element.dataset.imageError = String(event.loadState === 'error');
     };
     const subscriptions = [
         grid.onImageViewer('opened', event => {
             if (!contextSession || !event.hasContext || event.sessionId !== contextSession.sessionId
                 || event.rowId !== contextSession.rowId || event.field !== contextSession.field
-                || contextSession.generation !== scenarioGeneration) {
-                debugTutorial('opened', event, { accepted: false, hasContext: event.hasContext });
-                return;
-            }
+                || contextSession.generation !== scenarioGeneration) return;
             activeSession = contextSession;
             activeSession.opened = true;
-            debugTutorial('opened', event, { accepted: true, hasContext: event.hasContext });
+            updateGuidedCaption(event);
             clearTutorialHighlight();
         }),
-        grid.onImageViewer('imageChanged', event => debugTutorial('imageChanged', event)),
-        grid.onImageViewer('error', event => debugTutorial('error', event)),
+        grid.onImageViewer('imageChanged', updateGuidedCaption),
+        grid.onImageViewer('error', updateGuidedCaption),
         grid.onImageViewer('imageLoaded', event => {
             const session = currentSession(event);
-            const rejection = !session ? 'session mismatch' : session.field !== 'images' ? 'wrong field'
-                : session.rowId !== 'CITY-001' ? 'wrong row' : session.context?.stepId !== 'navigate-city' ? 'wrong step'
-                : event.loadState !== 'loaded' ? 'image not loaded' : null;
-            if (rejection) { debugTutorial('imageLoaded', event, { rejection }); return; }
+            updateGuidedCaption(event);
+            if (!session || session.field !== 'images' || session.rowId !== 'CITY-001'
+                || session.context?.stepId !== 'navigate-city' || event.loadState !== 'loaded') return;
             if (event.index === 0) session.newYorkViewed = true;
             if (event.index === 1 && session.newYorkViewed) session.tokyoAfterNewYork = true;
-            debugTutorial('imageLoaded', event, { rejection: event.index === 1 && !session.newYorkViewed
-                ? 'New York not yet loaded' : event.index !== 0 && event.index !== 1 ? 'untracked index' : null });
         }),
         grid.onImageViewer('zoomed', event => {
             const session = currentSession(event);
@@ -202,20 +193,15 @@ export default function imagePreviewViewer(app) {
         grid.onImageViewer('closed', event => {
             const session = currentSession(event);
             if (!session) {
-                debugTutorial('closed', event, { rejection: 'session mismatch' });
                 if (!destroyed && pendingLocaleRefresh && !grid.getImageViewerState()) {
                     pendingLocaleRefresh = false;
                     void grid.setData(imageRows(currentLocale));
                 }
                 return;
             }
-            const payload = { galleryId: session.rowId, tokyoAfterNewYork: session.tokyoAfterNewYork,
-                zoomed: session.zoomed, naturalSize: session.naturalSize };
-            debugTutorial('closed', event, { notifyPayload: payload, tutorialBefore: tutorialState && { ...tutorialState } });
             activeSession = null;
-            tutorial.notify('viewer-closed', payload, session.context);
-            debugTutorial('closed:afterNotify', event, { tutorialAfter: tutorialState && { ...tutorialState },
-                newYorkViewed: session.newYorkViewed, tokyoAfterNewYork: session.tokyoAfterNewYork });
+            tutorial.notify('viewer-closed', { galleryId: session.rowId, tokyoAfterNewYork: session.tokyoAfterNewYork,
+                zoomed: session.zoomed, naturalSize: session.naturalSize }, session.context);
             syncTutorialHighlight();
             if (pendingLocaleRefresh) { pendingLocaleRefresh = false; void grid.setData(imageRows(currentLocale)); }
         })
@@ -273,8 +259,6 @@ export default function imagePreviewViewer(app) {
     function viewerContext({ images, rowData, sessionId, rowId, field }) {
         const expected = { 'navigate-city': 'CITY-001', 'zoom-seaside': 'SEA-001', 'natural-size-retro': 'RETRO-001' };
         const capture = tutorial.capture();
-        debugTutorial('viewerContext', { sessionId, rowId, field }, { capture: capture ?? null,
-            tutorialStarted, imageCount: images.length, rowDataId: rowData?.id ?? null });
         if (destroyed || !tutorialStarted || !tutorialState || tutorialState.hidden || tutorialState.complete
             || tutorialState.resetting || !capture || !images.length || field !== 'images'
             || rowId !== expected[tutorialState.stepId] || rowData?.id !== rowId) return null;
@@ -283,6 +267,7 @@ export default function imagePreviewViewer(app) {
         contextSession = session;
         const element = document.createElement('div');
         element.className = 'demo-image-tutorial-viewer';
+        session.element = element;
         element.append(tutorialPanel);
         tutorial.refresh();
         return { element, cleanup() {
