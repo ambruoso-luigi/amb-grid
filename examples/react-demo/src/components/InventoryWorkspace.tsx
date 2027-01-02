@@ -8,6 +8,7 @@ import { createTutorialSession, type TutorialSession } from '../tutorial-session
 import { REACT_INVENTORY_TUTORIAL_ENABLED, REACT_INVENTORY_TUTORIAL_ID, reactInventoryTutorialPrefix as prefix, reactInventoryTutorialSteps } from '../react-inventory-tutorial';
 import type { InventoryTutorialEvents } from '../react-inventory-tutorial';
 import { createInventoryTutorialAdapter } from '../react-inventory-tutorial-adapter';
+import { supplierCopy, supplierReference } from '../react-inventory-supplier-copy';
 
 type Language = 'it' | 'en';
 
@@ -149,9 +150,15 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
         if (active) setTransitioning(false);
       }
     };
+    const translations: Record<Language, Record<string, string>> = { it: {}, en: {} };
+    for (const language of ['it', 'en'] as const) {
+      for (const key of [`${prefix}.supplierSearch`, `${prefix}.supplierApply`]) {
+        Object.defineProperty(translations[language], key, { enumerable: true, get: () => supplierCopy(publicExampleTranslations[language][key], supplierReference(training.current?.getGrid() ?? null)) });
+      }
+    }
     const instance = createDemoActionTutorial({
       host: host.current, variant: 'crud', initiallyHidden: true, externalOpenButton: launcher.current,
-      panelId: REACT_INVENTORY_TUTORIAL_ID, locale: locale.current, tutorialCopyPrefix: prefix,
+      panelId: REACT_INVENTORY_TUTORIAL_ID, locale: locale.current, tutorialCopyPrefix: prefix, translations,
       instructionKeyFor: (step, action) => {
         if (orderedRows.current && !(step.id === 'product-status' && !standardStatus.current)) return action.instructionKey;
         if (step.id === 'product-status') return `${prefix}.productStatusByCode`;
@@ -215,7 +222,7 @@ export function InventoryWorkspace({ language, tutorialEnabled = REACT_INVENTORY
     const message = recoveryElement.current;
     if (!message) return;
     message.hidden = !errorKey;
-    message.textContent = errorKey ? publicExampleTranslations[language][errorKey] : '';
+    message.textContent = errorKey ? supplierCopy(publicExampleTranslations[language][errorKey], supplierReference(training.current?.getGrid() ?? null)) : '';
   }, [errorKey, language]);
 
   return <>

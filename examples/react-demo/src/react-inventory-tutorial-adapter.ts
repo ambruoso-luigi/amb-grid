@@ -6,6 +6,7 @@ import type { CommittedEdit, InventoryTutorialEvents, TutorialFacts, TutorialTic
 import { inventoryRows } from './data/inventory';
 import { publicExampleTranslations } from '../../../src/demo/example-copy.js';
 import { createLookupTutorialContext, type DemoTutorialContext } from '../../../src/demo/components/demo-tutorial-context.js';
+import { supplierCopy, supplierReference, type SupplierReference } from './react-inventory-supplier-copy';
 
 type Controller = ReturnType<typeof createDemoActionTutorial>;
 type ResultTone = 'neutral' | 'low-stock' | 'error' | 'success';
@@ -26,14 +27,16 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
   host?: () => HTMLElement | null;
 }) {
   let edit: CommittedEdit | null = null;
-  let lookup: { origin: TutorialTicket; next: TutorialTicket | null; searched: boolean; before: unknown; selected: Record<string, unknown> | null; element: HTMLElement | null } | null = null;
+  let lookup: { origin: TutorialTicket; next: TutorialTicket | null; searched: boolean; before: unknown; selected: Record<string, unknown> | null; element: HTMLElement | null; supplier: SupplierReference; rejection: string | null } | null = null;
+  let supplierRecovery: string | null = null;
+  const supplierProblem = (key: string) => { supplierRecovery = key; recovery(key); };
   let lookupBar: DemoTutorialContext | null = null;
   const clearLookupBar = () => { lookupBar?.destroy(); lookupBar = null; };
   const updateLookupBar = () => {
     if (!lookupBar || !lookup) return;
     const locale = language();
     const key = lookup.searched ? 'supplierSelect' : lookup.origin.context.actionIndex === 2 ? 'supplierAgain' : 'supplierSearch';
-    lookupBar.update({ locale, instruction: publicExampleTranslations[locale][`demoTutorialContext.${key}`] });
+    lookupBar.update({ locale, instruction: supplierCopy(publicExampleTranslations[locale][`demoTutorialContext.${key}`], lookup.supplier) });
   };
   let payload: { next: TutorialTicket | null; signature: string; element: HTMLElement } | null = null;
   let partial: HTMLElement | null = null;
@@ -272,7 +275,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
     const actualPayload = grid.getSavePayload({ savePolicy: 'valid-only', includeInvalid: true });
     const payloadConsistent = JSON.stringify(shownPayload.changes) === JSON.stringify(actualPayload.changes);
     const prepared = prerequisites(report);
-    if (!prepared && capture()) recovery('examples.reactInventory.tutorialPrerequisites');
+    if (!prepared && capture() && !supplierRecovery) recovery('examples.reactInventory.tutorialPrerequisites');
     if (edit) {
       let ticket = edit.ticket;
       const candidate = report.rows.find(row => value(row.after, 'itemCode') === edit!.code);
@@ -302,7 +305,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
         searched: Boolean(lookup?.searched), confirmed: Boolean(lookup?.selected),
       };
       if (edit.field === 'supplierCode' && !lookup?.selected && ticket?.context.stepId === 'supplier-lookup') {
-        edit = null; before = null; recovery('examples.reactInventory.supplierF2AfterAutocomplete');
+        edit = null; before = null; if (!supplierRecovery) recovery('examples.reactInventory.supplierF2AfterAutocomplete');
       }
       else if (!current(ticket)) edit = null;
       else if (fieldCell?.classList.contains('tabulator-editing')) {
@@ -314,7 +317,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
         if (edit.field === 'supplierCode' && rowData) for (const field of ['supplierName', 'supplierCity']) verified.set(`${edit.code}.${field}`, { code: edit.code, field, value: value(rowData, field) });
         edit = null; lookup = null;
       }
-      else recovery('examples.reactInventory.tutorialRecovery');
+      else if (!supplierRecovery || edit.field !== 'supplierCode') recovery('examples.reactInventory.tutorialRecovery');
     }
     if (saving) {
       const saved = saving;
@@ -338,38 +341,52 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       clearHighlight();
       if (!(event.field === 'supplierCode' && before?.ticket.context.stepId === 'supplier-lookup')) captureBefore(event.ticket, event.code, event.field);
     },
-    committed: event => { edit = event; },
+    committed: event => { if (!(event.field === 'supplierCode' && supplierRecovery)) edit = event; },
     lookup: event => {
       if (event.type === 'open' && current(event.ticket) && event.ticket?.context.stepId === 'supplier-lookup' && event.code === 'ITM-1003' && event.field === 'supplierCode' && visible(event.element)) {
-        if (lookup?.selected) return;
         captureBefore(event.ticket, event.code, event.field);
         if (event.ticket.context.actionIndex === 0 && !notify(event.ticket, 'lookup-open', { opened: true, code: event.code, field: 'supplierCode' })) return;
-        lookup = { origin: event.ticket, next: capture(), before: event.before, searched: false, selected: null, element: event.element! };
+        const fromGrid = supplierReference(surface().grid);
+        const supplier = { supplierName: fromGrid.supplierName || event.supplierName || '', supplierCode: fromGrid.supplierCode || event.supplierCode || String(event.before ?? '') };
+        lookup = { origin: event.ticket, next: capture(), before: event.before, searched: false, selected: null, element: event.element!, supplier, rejection: null };
+        controller.refresh();
         clearLookupBar();
         if (event.dialog) {
           const locale = language();
           const key = event.ticket.context.actionIndex === 2 ? 'supplierAgain' : 'supplierSearch';
-          lookupBar = createLookupTutorialContext(event.dialog, { locale, palette: 'react', instruction: publicExampleTranslations[locale][`demoTutorialContext.${key}`] });
+          lookupBar = createLookupTutorialContext(event.dialog, { locale, palette: 'react', instruction: supplierCopy(publicExampleTranslations[locale][`demoTutorialContext.${key}`], supplier) });
         }
         if (event.ticket.context.actionIndex === 2) recovery('examples.reactInventory.supplierSearchAgain');
       } else if (lookup && sameOperation(event.ticket, lookup.origin) && event.field === 'supplierCode' && event.code === 'ITM-1003') {
-        if (event.type === 'search' && event.element === lookup.element && visible(lookup.element) && event.query?.trim()) {
+        if (event.type === 'search' && event.element === lookup.element && visible(lookup.element) && event.query?.trim() && current(lookup.next)) {
           lookup.searched = true;
+          lookup.rejection = null;
+          supplierRecovery = null;
           recovery(null);
           if (lookup.next?.context.actionIndex === 1) { if (notify(lookup.next, 'lookup-search', { searched: true })) lookup.next = capture(); }
           if (current(lookup.next)) updateLookupBar();
         }
-        if (event.type === 'selection' && event.element === lookup.element && lookup.searched && current(lookup.next)) {
-          lookup.selected = event.selected ?? null;
-          // mapToRow can update the cell before the editor closes, so the engine may emit
-          // dataChanged rather than cellEdited. Confirm the real selection against that update.
-          if (event.selected) edit = { ticket: lookup.origin, code: event.code, field: 'supplierCode', before: lookup.before, after: event.selected.code };
+        if (event.type === 'selection' && event.element === lookup.element && event.selected && current(lookup.next)) {
+          if (!lookup.searched) lookup.rejection = 'examples.reactInventory.supplierNoSearch';
+          else if (event.selected.code === lookup.before) lookup.rejection = 'examples.reactInventory.supplierSame';
+          if (lookup.rejection) { edit = null; before = null; supplierProblem(lookup.rejection); }
+          else if (current(lookup.next)) {
+            lookup.selected = event.selected;
+            // mapToRow can update the cell before the editor closes, so the engine may emit
+            // dataChanged rather than cellEdited. Confirm the real selection against that update.
+            edit = { ticket: lookup.origin, code: event.code, field: 'supplierCode', before: lookup.before, after: event.selected.code };
+          }
         }
         if (event.type === 'dismiss' && event.element === lookup.element) clearLookupBar();
         if (event.type === 'close' && event.element === lookup.element) {
           clearLookupBar();
           lookup.element = null;
-          if (!lookup.selected) { lookup = null; recovery('examples.reactInventory.tutorialRecovery'); }
+          if (!lookup.selected) {
+            const reason = lookup.rejection ?? 'examples.reactInventory.supplierCancelled';
+            const valid = current(lookup.next);
+            lookup = null;
+            if (valid) supplierProblem(reason);
+          }
         }
       }
       syncHighlight();
@@ -428,7 +445,7 @@ export function createInventoryTutorialAdapter({ controller, session, surface, l
       else if (state.complete) { clearLookupBar(); clearHighlight(); edit = null; lookup = null; payload = null; partial = null; saving = null; }
       else { if (state.stepId !== 'supplier-lookup') clearLookupBar(); else updateLookupBar(); syncHighlight(pendingScroll); }
     },
-    reset() { clearLookupBar(); edit = null; lookup = null; payload = null; partial = null; saving = null; before = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); clearResults(); },
+    reset() { clearLookupBar(); supplierRecovery = null; edit = null; lookup = null; payload = null; partial = null; saving = null; before = null; previousStep = null; pendingScroll = false; verified.clear(); clearHighlight(); clearResults(); },
     refreshResults() { updateLookupBar(); renderSummary(); const { grid, root } = surface(); if (grid && root) syncResultTargets(grid, root); },
     destroy() { disposed = true; clearLookupBar(); clearHighlight(); clearResults(); summary?.remove(); window.removeEventListener('resize', onViewport); window.removeEventListener('scroll', onViewport, true); },
   };

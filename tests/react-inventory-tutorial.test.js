@@ -3,9 +3,23 @@ import { tutorialConditions as condition, reactInventoryTutorialSteps } from '..
 import { createInventoryTutorialAdapter } from '../examples/react-demo/src/react-inventory-tutorial-adapter.ts';
 import { sendValidChanges } from '../examples/react-demo/src/inventory-save.ts';
 import { inventorySnapshot } from '../examples/react-demo/src/inventory-metrics.ts';
+import { supplierCopy, supplierReference } from '../examples/react-demo/src/react-inventory-supplier-copy.ts';
+import { publicExampleTranslations } from '../src/demo/example-copy.js';
 
 const edited = { committed: true, code: 'ITM-1002', field: 'stockQuantity', before: 12, after: 21, modified: true, valid: true, synchronized: true, derived: true, totals: true, formatted: true };
 afterEach(() => vi.unstubAllGlobals());
+
+test('supplier instructions use the current row in both languages', () => {
+    const data = { itemCode: 'ITM-1003', supplierName: 'Fornitore <B> $&', supplierCode: 'SUP-042' };
+    const grid = { getRows: () => [{ getData: () => data }] };
+    for (const language of ['it', 'en']) {
+        const text = supplierCopy(publicExampleTranslations[language]['examples.reactInventory.supplierSearch'], supplierReference(grid));
+        expect(text).toContain('Fornitore <B> $& (SUP-042)');
+        expect(text).not.toContain('{supplierName}');
+    }
+    data.supplierName = 'New supplier'; data.supplierCode = 'SUP-043';
+    expect(supplierCopy('{supplierName} ({supplierCode})', supplierReference(grid))).toBe('New supplier (SUP-043)');
+});
 
 test('quantity completion accepts conforming values and requires commit, record, validation and synchronized derivations', () => {
     expect(condition.stock(edited)).toBe(true);
@@ -53,7 +67,7 @@ test('lookup evidence is tied to its original operation and cannot credit a prev
     vi.stubGlobal('document', { activeElement: null });
     let sessionId = 'session-A';
     let context = { stepId: 'supplier-lookup', generation: 1, actionIndex: 0 };
-    const controller = { capture: () => context, notify: vi.fn(() => { context = { ...context, actionIndex: context.actionIndex + 1 }; return true; }) };
+    const controller = { capture: () => context, refresh: vi.fn(), notify: vi.fn(() => { context = { ...context, actionIndex: context.actionIndex + 1 }; return true; }) };
     const adapter = createInventoryTutorialAdapter({ controller, session: () => ({ id: sessionId, signal: new AbortController().signal }), surface: () => ({ grid: null, root: null }), language: () => 'en', recovery: vi.fn() });
     const element = { isConnected: true, getClientRects: () => [1], querySelector: () => null };
     const original = adapter.events.capture();
@@ -80,6 +94,40 @@ test('lookup evidence is tied to its original operation and cannot credit a prev
     sessionId = 'session-B';
     adapter.events.lookup({ type: 'open', ticket: original, code: 'ITM-1003', field: 'supplierCode', element });
     expect(controller.notify).toHaveBeenCalledTimes(2);
+    adapter.destroy();
+});
+
+test('supplier recovery distinguishes missing search, unchanged selection and cancellation', () => {
+    vi.stubGlobal('window', new EventTarget());
+    vi.stubGlobal('document', { activeElement: null });
+    let context = { stepId: 'supplier-lookup', generation: 1, actionIndex: 0 };
+    const recovery = vi.fn();
+    const controller = { capture: () => context, refresh: vi.fn(), notify: vi.fn(() => { context = { ...context, actionIndex: context.actionIndex + 1 }; return true; }) };
+    const adapter = createInventoryTutorialAdapter({ controller, session: () => ({ id: 'one', signal: new AbortController().signal }), surface: () => ({ grid: null, root: null }), language: () => 'en', recovery });
+    const element = { isConnected: true, getClientRects: () => [1], querySelector: () => null };
+    const send = (type, ticket, extra = {}) => adapter.events.lookup({ type, ticket, code: 'ITM-1003', field: 'supplierCode', before: 'SUP-003', element, ...extra });
+    let ticket = adapter.events.capture();
+    send('open', ticket);
+    send('selection', ticket, { selected: { code: 'SUP-001' } });
+    send('close', ticket);
+    expect(recovery).toHaveBeenLastCalledWith('examples.reactInventory.supplierNoSearch');
+    expect(context.actionIndex).toBe(1);
+    ticket = adapter.events.capture();
+    send('open', ticket);
+    send('search', ticket, { query: 'Milano' });
+    send('selection', ticket, { selected: { code: 'SUP-003' } });
+    send('close', ticket);
+    expect(recovery).toHaveBeenLastCalledWith('examples.reactInventory.supplierSame');
+    expect(context.actionIndex).toBe(2);
+    ticket = adapter.events.capture();
+    send('open', ticket);
+    send('close', ticket);
+    expect(recovery).toHaveBeenLastCalledWith('examples.reactInventory.supplierCancelled');
+    ticket = adapter.events.capture();
+    send('open', ticket);
+    send('search', ticket, { query: 'Ancona' });
+    send('selection', ticket, { selected: { code: 'SUP-001' } });
+    expect(context.actionIndex).toBe(2);
     adapter.destroy();
 });
 

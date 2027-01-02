@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { enterNavigationWithClick, openEditorFromNavigation } from './helpers/focus-diagnostics.js';
 
-test('React inventory tutorial completes seven real phases and restores the ordinary pending change', async ({ page }) => {
+for (const initialMode of ['F2', 'lens']) test(`React inventory tutorial opens the first supplier lookup using ${initialMode}`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('amb-grid-demo-language', 'en'));
     await page.goto('/#getting-started-react');
     const ordinary = page.locator('#inventory-operations');
@@ -77,17 +77,45 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await noRowResults();
 
     await enterNavigationWithClick(page, cell(training, 'ITM-1003', 'supplierCode'), 'Tutorial supplier lookup', '#react-tutorial-operations .react-demo-grid');
-    await page.keyboard.press('F2');
+    if (initialMode === 'F2') await page.keyboard.press('F2');
+    else {
+        await page.keyboard.press('Enter');
+        await cell(training, 'ITM-1003', 'supplierCode').locator('.amb-lookup-editor__button').click();
+    }
     const lookup = page.locator('.amb-lookup-dialog');
     await expect(lookup).toBeVisible();
     await step('supplier-lookup', '1');
     const help = lookup.locator('.demo-tutorial-context');
     await expect(help).toHaveClass(/demo-tutorial-context--react/);
-    await expect(help).toContainText('Search for another supplier');
+    await expect(help).toContainText('Lombarda Industrial (SUP-003)');
+    if (initialMode === 'lens') {
+        await lookup.getByRole('button', { name: 'Cancel', exact: true }).click();
+        await expect(page.locator('.demo-tutorial-context')).toHaveCount(0);
+        await expect(tutorial.locator('.react-tutorial-recovery')).toContainText('Reopen the lookup');
+        return;
+    }
+    await lookup.locator('tbody tr').filter({ hasText: 'SUP-002' }).click();
+    await lookup.locator('.amb-lookup-dialog__button--primary').click();
+    await expect(lookup).toHaveCount(0);
+    await expect(tutorial.locator('.react-tutorial-recovery')).toContainText('enter a name');
+    await step('supplier-lookup', '1');
+    await cell(training, 'ITM-1003', 'supplierCode').locator('.amb-lookup-editor__button').click();
+    await expect(lookup).toBeVisible();
+    await expect(help).toContainText('Emilia Tech Supplies (SUP-002)');
+    await expect(tutorial.locator('.demo-action-tutorial__instruction')).toContainText('Emilia Tech Supplies (SUP-002)');
+    await lookup.locator('.amb-lookup-dialog__search').pressSequentially('Emilia');
+    await step('supplier-lookup', '2');
+    await lookup.locator('tbody tr').filter({ hasText: 'SUP-002' }).click();
+    await lookup.locator('.amb-lookup-dialog__button--primary').click();
+    await expect(lookup).toHaveCount(0);
+    await expect(tutorial.locator('.react-tutorial-recovery')).toContainText('already assigned');
+    await cell(training, 'ITM-1003', 'supplierCode').locator('.amb-lookup-editor__button').click();
+    await expect(lookup).toBeVisible();
+    await expect(help).toContainText('Search for a supplier again');
     await help.evaluate(element => { window.__reactLookupHelp = element; });
     await lookup.locator('.amb-lookup-dialog__search').pressSequentially('Adriatica');
     await step('supplier-lookup', '2');
-    await expect(help).toContainText('different supplier');
+    await expect(help).toContainText('Choose a supplier other than Emilia Tech Supplies (SUP-002)');
     expect(await help.evaluate(element => element === window.__reactLookupHelp)).toBe(true);
     await expect(lookup.locator('.amb-lookup-dialog__search')).toHaveValue('Adriatica');
     await expect(lookup.locator('.amb-lookup-dialog__search')).toBeFocused();
@@ -102,7 +130,7 @@ test('React inventory tutorial completes seven real phases and restores the ordi
     await step('supplier-lookup', '2');
     await expect(lookup.locator('.demo-tutorial-context')).toContainText('Search for a supplier again');
     await lookup.locator('.amb-lookup-dialog__search').pressSequentially('adriatica');
-    await expect(lookup.locator('.demo-tutorial-context')).toContainText('different supplier');
+    await expect(lookup.locator('.demo-tutorial-context')).toContainText('Choose a supplier other than Emilia Tech Supplies (SUP-002)');
     await lookup.locator('tbody tr').filter({ hasText: 'SUP-001' }).click();
     await lookup.locator('.amb-lookup-dialog__button--primary').click();
     await expect(lookup).toHaveCount(0);

@@ -22,7 +22,7 @@
                 "output": "assets"
               }
             ],
-            "styles": ["amb-grid/style.css", "src/styles.css"],
+            "styles": ["amb-grid/style.css", "../../src/demo/components/demo-tutorial-context.css", "src/styles.css"],
             "outputPath": "dist/angular-demo"
           },
           "configurations": {

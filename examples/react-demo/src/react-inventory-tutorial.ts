@@ -13,7 +13,7 @@ export type TutorialFacts = {
   formatted?: boolean; opened?: boolean; searched?: boolean; confirmed?: boolean; consistent?: boolean;
   excluded?: boolean; invalid?: boolean; closed?: boolean; saved?: boolean; pendingInvalid?: boolean;
 };
-export type CommittedEdit = { ticket: TutorialTicket | null; code: string; field: string; before: unknown; after: unknown };
+export type CommittedEdit = { ticket: TutorialTicket | null; code: string; field: string; before: unknown; after: unknown; supplierName?: string; supplierCode?: string };
 const edit = (p: TutorialFacts, code: string, field: string) => p.committed === true && p.code === code && p.field === field && p.modified === true && p.synchronized === true;
 export const tutorialConditions = {
   stock: (p: TutorialFacts) => edit(p, 'ITM-1002', 'stockQuantity') && p.valid === true && Number.isInteger(p.after) && Number(p.after) >= LOW_STOCK_THRESHOLD && p.after !== p.before && p.after !== 12 && p.derived === true && p.totals === true && p.formatted === true,
@@ -43,7 +43,7 @@ export type InventoryTutorialEvents = {
   capture: () => TutorialTicket | null;
   editing: (edit: CommittedEdit) => void;
   committed: (edit: CommittedEdit) => void;
-  lookup: (event: { type: 'open' | 'search' | 'selection' | 'close' | 'dismiss'; ticket: TutorialTicket | null; code: string; field: string; before: unknown; element?: HTMLElement | null; dialog?: { search: HTMLInputElement | null }; selected?: Record<string, unknown> | null; query?: string }) => void;
+  lookup: (event: { type: 'open' | 'search' | 'selection' | 'close' | 'dismiss'; ticket: TutorialTicket | null; code: string; field: string; before: unknown; supplierName?: string; supplierCode?: string; element?: HTMLElement | null; dialog?: { search: HTMLInputElement | null }; selected?: Record<string, unknown> | null; query?: string }) => void;
   payload: (event: { element: HTMLElement | null; ticket: TutorialTicket | null; payload: Pick<SavePayload, 'changes'> }) => void;
   payloadClosed: (event: { payload: Pick<SavePayload, 'changes'> }) => void;
   partial: (event: { element: HTMLElement | null; ticket: TutorialTicket | null; review: SaveReview | null }) => void;

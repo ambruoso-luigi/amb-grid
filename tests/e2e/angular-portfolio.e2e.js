@@ -159,6 +159,12 @@ test('Angular portfolio tutorial completes the live market walkthrough', async (
     await expect(dialog.locator('.demo-tutorial-context')).toHaveClass(/demo-tutorial-context--angular/);
     await expect(dialog.locator('.demo-tutorial-context')).toContainText('NVIDIA');
     await expect(dialog.locator('.demo-tutorial-context')).toContainText('Seleziona');
+    await expect(dialog.locator('.demo-tutorial-context')).toHaveCSS('display', 'flex');
+    await expect(dialog.locator('.demo-tutorial-context')).toHaveCSS('background-color', 'rgb(248, 243, 245)');
+    await expect(dialog.locator('.demo-tutorial-context')).toHaveCSS('border-top-color', 'rgb(221, 201, 208)');
+    await expect(dialog.locator('.demo-tutorial-context__icon')).toHaveCSS('width', '36px');
+    await expect(dialog.locator('.demo-tutorial-context__icon')).toHaveCSS('height', '36px');
+    await expect(dialog.locator('.demo-tutorial-context__icon')).toHaveCSS('color', 'rgb(133, 67, 90)');
     await expect(dialog.locator('.amb-lookup-dialog__search')).toHaveAttribute('aria-describedby', /demo-tutorial-context-/);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();

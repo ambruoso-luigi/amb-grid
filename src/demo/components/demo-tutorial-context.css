@@ -8,8 +8,8 @@
 }
 .demo-tutorial-context--react { --tutorial-text: #10243e; --tutorial-emphasis: #10243e; }
 .demo-tutorial-context--angular {
-    --tutorial-bg: #faf3f4; --tutorial-border: #e2c9ce; --tutorial-icon-bg: #f0e0e3;
-    --tutorial-icon-border: #e2c9ce; --tutorial-accent: #884653; --tutorial-text: #334155; --tutorial-emphasis: #884653;
+    --tutorial-bg: #f8f3f5; --tutorial-border: #ddc9d0; --tutorial-icon-bg: #efe1e7;
+    --tutorial-icon-border: #ddc9d0; --tutorial-accent: #85435a; --tutorial-text: #334155; --tutorial-emphasis: #73394e;
 }
 .demo-tutorial-context__icon {
     align-items: center; background: var(--tutorial-icon-bg); border: 1px solid var(--tutorial-icon-border);
